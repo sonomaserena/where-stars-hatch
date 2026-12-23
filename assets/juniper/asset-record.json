@@ -1,0 +1,102 @@
+{
+  "assetId": "CH-20-juniper",
+  "sourceRevision": "concept-art/characters/CH-20-identity-turnaround-r01.png sha256 289d51d5614121c32b5064a1e5ae304bc33f2d7e7ba490e3f2fa4282a719170a (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "arms clear of overalls",
+      "legs separate to crotch",
+      "pointing finger (separate piece)",
+      "thumb clear for the basket handle"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "curls"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-20, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/juniper/reference/reference.json",
+        "assets/juniper/reference/CH-20-plain-front.png",
+        "assets/juniper/reference/CH-20-plain-side.png",
+        "assets/juniper/reference/CH-20-plain-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Legs part to about 24%; arms clear. A 55-vertex loose scrap needs removing. The nose is longer than drawn. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Basket: 01a2a3a0-69e8, hollow, handle open.",
+      "evidence": [
+        "assets/juniper/evidence/clay-01a2a388-885d.jpg",
+        "assets/juniper/meshy/01a2a388-885d/gaps.txt",
+        "assets/juniper/evidence/clay-01a2a3a0-69e8.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/juniper/meshy/01a2a388-885d/model.glb",
+      "sha256": "efb86624f1fd1f2bd754fb0aa1a3f3cbca461ceca31399e63e1a321e4f353d41"
+    },
+    {
+      "path": "assets/juniper/meshy/01a2a3a0-69e8/model.glb",
+      "sha256": "5133c677da4dac909fa33b31f3d75a1951ff272a118dceb176d063d0562c3d7d"
+    }
+  ],
+  "failures": [],
+  "measurements": {
+    "credits": 40,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-20-identity-turnaround-r01; CH-20-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

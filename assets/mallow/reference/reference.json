@@ -1,0 +1,19 @@
+{
+ "source": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+ "source_sha256": "d17b0ee941f7f6b9a5af44516b279a15e8cf63a298ade3805854fcffeb716210",
+ "edits": "cut square, paper evened, floor wash and label removed, enlarged",
+ "views": {
+  "front": {
+   "file": "assets/mallow/reference/CH-22-plain-front.png",
+   "sha256": "5a0cb572b0dd6531f5768d3a2d5c3a9b0026003ab8a73281f3e63192fd649972"
+  },
+  "side": {
+   "file": "assets/mallow/reference/CH-22-plain-side.png",
+   "sha256": "e803f5ce2725dd638f617d2b31d234dd7d0475b0992efe944f53378b4fc4628a"
+  },
+  "back": {
+   "file": "assets/mallow/reference/CH-22-plain-back.png",
+   "sha256": "e74c5fb34c1be889c9b83aca705b66dd59a61e42c2025af2b7b312a7c622fede"
+  }
+ }
+}

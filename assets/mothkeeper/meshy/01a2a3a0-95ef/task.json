@@ -1,0 +1,21 @@
+{
+ "id": "01a2a3a0-95ef-71da-8b35-ade3875894bd",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 80000,
+  "topology": "triangle",
+  "images": [
+   "assets/mothkeeper/reference/CH-19-lantern.png"
+  ],
+  "images_at_commit": "db65b3e544a6c36cb38ecc67abf1c7c443d574e0"
+ },
+ "output": {
+  "file": "assets/mothkeeper/meshy/01a2a3a0-95ef/model.glb",
+  "sha256": "155bb774894ebbcd360870c8c884768eb96e5e18603d2b4a5d2162bce4427f71"
+ }
+}

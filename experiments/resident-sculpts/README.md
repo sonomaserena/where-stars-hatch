@@ -1,0 +1,55 @@
+# The residents' first sculpts
+
+Started December 23, 2026, for [the resident plan](../../research/resident-rigging-plan.md). These are raw material: grey shapes with no colour, wool, bones or movement.
+
+![Approved art on the left, the sculpts on the right](six-sculpts.jpg)
+
+**Where they stand:** Serena saw this first round and asked for the redos and separate pieces below. She hasn't said any of them is right yet. Thirty-four sculpts so far, 580 credits, 205 of 785 left. That's kept for Clover, Peregrine, Fern, Nettle, the Cartographer and Wisp (120) and for their coats, poncho and satchel (about 80).
+
+| | What's right | What isn't |
+| --- | --- | --- |
+| The Angler | Weave, curls, stitching. Legs and arms free. | A third button. Sleeves lost their flare. The cardigan is one solid with the sweater. |
+| The Gardener | Knit, pockets, moons, crossed straps | Trouser legs joined. No legs inside the apron, so no kneeling yet. |
+| The Mothkeeper | The coat is hollow and clear of her legs. Sleeves hang open. Beads and bow. | Her twists turn soft and wavy around the face. |
+| Juniper | Curls, patches, pockets, pencil and leaf. Legs and arms free. | The nose is too long. One tiny loose scrap. |
+| Bramble | Cap, beard, tools, crossed straps. The apron front hangs free at the hem. | Nothing large |
+| Mallow | Bandana, hair, daisies. Apron front and back hang free. | Trouser legs joined |
+
+## Second round
+
+![Art on the left, sculpts on the right](second-round.jpg)
+
+- **Mallow** (`01a2a391-9126`): legs free. Use this one.
+- **The Gardener** (`01a2a391-6492`): legs free. The apron is still solid inside. The head is replaced below.
+- **The Mothkeeper:** use the head-only sculpt (`01a2a396-b501`) on the first body (`01a2a388-73a3`). The whole-body retake (`01a2a391-7a94`) turned her hands into balls. The two small side bows come off, because the sheet has one big bow whose ends show from the front.
+- **The Angler's cardigan** (`01a2a392-9fca`): hollow, open sleeves, two buttons, the flare is back. It was sculpted with the arms down and hasn't been fitted.
+- **The Gardener's trousers** (`01a2a392-afb5`): two free legs, for kneeling. Nobody has drawn what's under the apron, so the picture was a guess.
+
+Nothing has been joined, fitted or moved yet.
+
+## Props, and the Gardener's head
+
+![Art beside sculpts](props.jpg)
+
+- **The Gardener's head** (`01a2a3a3-6f31`): Serena chose curls on the crown, as in the side view. Leaving the back picture out gave the best result, the same plump curls all round. The knot at the nape is missing and comes from the body sculpt. Two tries with a painted-in back came out pebbly and ragged.
+- **Basket** (`01a2a3a0-69e8`), **watering can** (`01a2a3a0-7a9f`), **tray** (`01a2a3a0-8824`), **pole** (`01a2a3a0-a36b`) and **cork** (`01a2a3a0-bd1b`): good. Handles and hook are open. The pastries are joined to the tray.
+- **Lantern** (`01a2a3a0-95ef`): the leading is neat at the front and wanders at the sides. Repeat the front panel round.
+- **Rod** (`01a2a3a0-b0a1`): made at a third of its length, because Meshy loses thin things. Stretch it by 3. The line still has to be made.
+
+None of it has been sized to a hand yet.
+
+## Smaller props
+
+![Art beside sculpts](small-props.jpg)
+
+- **At half price** (`meshy-smart-topology-latest`, 10 credits, 15,000 to 20,000 triangles) hard things come out crisp, often in separate parts: tackle box (`01a2a3ac-800e`), tool roll (`01a2a3ac-8fb2`), trowel (`01a2a3ad-b356`), seed tray (`01a2a3ad-c104`), chisel (`01a2a3ad-cdda`), hammer (`01a2a3ad-db84`), sheathed knife (`01a2a3ad-e7e2`) and recipe book (`01a2a3ae-0130`).
+- **Check the seams before baking.** Only the seed tray, chisel, hammer and full-price mitt are fully closed. The tool roll has the most open edges (1,344), then the recipe book (218), knife (136), tackle box (38) and trowel (37).
+- **It fails on soft and stitched things.** The first oven mitt came out torn, so use the full-price one (`01a2a3ae-0f3d`). The notebook (`01a2a3ad-f4b5`) is lumpy: make it by hand.
+- **Also by hand:** Juniper's apple (its picture is ready) and pencil, Mallow's rolling pin (picture ready), and the recipe book's ribbon loop and flower.
+
+## How to make the next one
+
+1. Add them to `WHO` in `cut_views.py` and run it. It cuts the front, side and back from the approved sheet, cleans the paper and floor shadow, and parts the legs. Where a hem hides the crotch, a wedge is too thin: add them to `RETAKE`, which moves the legs apart from the hem down and adds the three-quarter view. `pieces.py` makes pictures of single garments and heads, and `props.py` of props. When two views disagree, leave one out.
+2. Push the pictures. Meshy reads them from GitHub at that commit.
+3. Send them to `multi_image_to_3d`: `meshy-7.5`, `t-pose`, no texture, 200,000 triangles. 20 credits.
+4. `fetch.sh` saves the sculpt, slices it (`gaps.py`) and draws it (`clay.py`; add `head` to compare hair). Trust the slices over the picture. The Angler's first try (`01a2a381`) looked right and was fused from the ankles up.

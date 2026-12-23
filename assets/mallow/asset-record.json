@@ -1,0 +1,126 @@
+{
+  "assetId": "CH-22-mallow",
+  "sourceRevision": "concept-art/characters/CH-22-identity-turnaround-r01.png sha256 d17b0ee941f7f6b9a5af44516b279a15e8cf63a298ade3805854fcffeb716210 (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "arms clear of apron",
+      "legs separate to crotch",
+      "apron panels clear of trousers",
+      "thumbs clear for the tray"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "apron panels",
+      "bandana tails and hair ends"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-22, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/mallow/reference/reference.json",
+        "assets/mallow/reference/CH-22-plain-front.png",
+        "assets/mallow/reference/CH-22-plain-side.png",
+        "assets/mallow/reference/CH-22-plain-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Use 01a2a391-9126: legs part to about 22%, arms clear, apron panels separate from about 22% to 26%, side strings clear. Closed surfaces, sliced at twelve heights, not tested in motion. Tray: 01a2a3a0-8824, six pastries, joined to the tray. Oven mitt 01a2a3ae-0f3d (mirror it for the other hand); 01a2a3ac-9d13 is torn and not for building. Recipe book 01a2a3ae-0130: plain cover, so the flower and stitching go on as thread; the ribbon loop is made by hand.",
+      "evidence": [
+        "assets/mallow/evidence/clay-01a2a388-b0fd.jpg",
+        "assets/mallow/meshy/01a2a388-b0fd/gaps.txt",
+        "assets/mallow/evidence/clay-01a2a391-9126.jpg",
+        "assets/mallow/meshy/01a2a391-9126/gaps.txt",
+        "assets/mallow/evidence/clay-01a2a3a0-8824.jpg",
+        "assets/mallow/evidence/clay-01a2a3ac-9d13.jpg",
+        "assets/mallow/evidence/clay-01a2a3ae-0130.jpg",
+        "assets/mallow/evidence/clay-01a2a3ae-0f3d.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/mallow/meshy/01a2a388-b0fd/model.glb",
+      "sha256": "d7cff172a0274499b3755779336c5985ad1ffa70465d4d5a640d26dc2658f58b"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a391-9126/model.glb",
+      "sha256": "7fa82196167b86a35369851df1008c9bbb4310b73fe54b5748768629d5520612"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a3a0-8824/model.glb",
+      "sha256": "75698a3f51582136b004fba92bc4ff0b2a6d1e0e23dbbbf97f02d03f1a6c587b"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a3ac-9d13/model.glb",
+      "sha256": "dd0c1c186b1bf0babf8e1dedf2a996508e5ac9217f32969118d3079adda0f974"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a3ae-0130/model.glb",
+      "sha256": "78a8e868831b8ff227c0dede1c58fcc55b673856427a7c41cd268c343255ece8"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a3ae-0f3d/model.glb",
+      "sha256": "bd3522faf5de9f17ef3d01b33ac220cbea021b8c65836a567415e7354bc70a52"
+    }
+  ],
+  "failures": [
+    "First sculpt (01a2a388-b0fd): same fused legs, same cause."
+  ],
+  "measurements": {
+    "credits": 100,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-22-identity-turnaround-r01; CH-22-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

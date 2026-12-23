@@ -1,0 +1,41 @@
+{
+ "edits": "Floor wash removed, enlarged 2x. Nothing else changed.",
+ "views": {
+  "plain-front": {
+   "source": "concept-art/characters/turnarounds/CH-01-angler-front.png",
+   "source_sha256": "0367a89a278152960aab24ca5b480806c0281912023327fb417dde27fe126498",
+   "file": "assets/angler/reference/CH-01-plain-front.png",
+   "sha256": "49677aa1b7858a24ac3c366b9a195988f7ccdbace641a5de2887b0b42831fb68"
+  },
+  "plain-side": {
+   "source": "concept-art/characters/turnarounds/CH-01-angler-side.png",
+   "source_sha256": "2a95110cca6008ab6f40881805c3db93b926b9f3bc8d02844654ac8c38407a10",
+   "file": "assets/angler/reference/CH-01-plain-side.png",
+   "sha256": "a835fd14873da363bc5ccc220a81c186235d24bb3dae5ff63ba75f5e2929b1ab"
+  },
+  "plain-back": {
+   "source": "concept-art/characters/turnarounds/CH-01-angler-back.png",
+   "source_sha256": "a7eea584a543f587097f66a28c721ca990ff1b7f76b775320911fe05c2ce238d",
+   "file": "assets/angler/reference/CH-01-plain-back.png",
+   "sha256": "8ce801d8a208015c51a902e3e36f1279100ff0694b6ca571a1dce410ac4635e6"
+  },
+  "parted-front": {
+   "file": "assets/angler/reference/CH-01-parted-front.png",
+   "sha256": "03c0f2fa7aac467047c32c94d200ae20cf2b5b34c86421440e8d866a49c342e6",
+   "edit": "plain, with the legs parted"
+  },
+  "parted-back": {
+   "file": "assets/angler/reference/CH-01-parted-back.png",
+   "sha256": "7977bdfaad79597ced3e1142e53f2adc2b28958a20b0c8a6c7bb45bf51145ed4",
+   "edit": "plain, with the legs parted"
+  }
+ },
+ "meshy": {
+  "task": "01a2a381-97c5-76fe-bde5-4c498cd1815e",
+  "sent": "2026-12-23",
+  "model": "meshy-7.5",
+  "pose_mode": "a-pose",
+  "credits": 20,
+  "result": "Legs and sleeves fused. Replaced by 01a2a386."
+ }
+}

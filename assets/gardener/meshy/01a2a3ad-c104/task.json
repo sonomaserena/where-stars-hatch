@@ -1,0 +1,20 @@
+{
+ "id": "01a2a3ad-c104-7662-8fa7-df50a0438f81",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 10,
+ "input": {
+  "ai_model": "meshy-smart-topology-latest",
+  "should_texture": false,
+  "target_polycount": 20000,
+  "topology": "triangle",
+  "images": [
+   "assets/gardener/reference/CH-17-seed-tray.png"
+  ],
+  "images_at_commit": "c16761f257332b9dfec62dbb49ee72988591842c"
+ },
+ "output": {
+  "file": "assets/gardener/meshy/01a2a3ad-c104/model.glb",
+  "sha256": "a709bcab1422fc8e5ce92cbff85dcb92c362a70f658d42d9cc60a764e19f56f8"
+ }
+}

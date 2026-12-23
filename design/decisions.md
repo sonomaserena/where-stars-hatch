@@ -795,3 +795,13 @@ It doesn't authorize spending beyond Muse's subscription.
 - Without charts he is still the fox she accepted, to the byte. No curl moved. His mask, socks, nose and the end of his tail stay his own.
 - **The bear, the same day, with Serena's yes.** He hid the first person's colour almost as well as the fox did. His coat is now dyed to CH-05's painted pairs and stays honey, and just under half his curls are the first person's own colour. His ears keep their pale lace, now tinted with the colour of the person whose Venus it is. Without charts he is the bear she accepted. She hasn't seen this yet.
 - The bunny and the axolotl already show both colours plainly, and are unchanged.
+
+## D-098 · The residents' own bodies, and Meshy while it lasts
+
+**December 23, 2026. Founder direction.** (D-097 is the felt fox's colours, on its own branch when this was written.) The plan is [How the residents get their bodies](../research/resident-rigging-plan.md).
+
+- **Meshy may be used freely** until the subscription ends on December 28: "no more Meshy restrictions". This covers the credits she already has. Buying more, or renewing, still needs her OK.
+- **The Angler gets their own body** at step 04S, not new skin on the test doll that plays them now.
+- **Mrs. Birdsong's wool may be changed to cure her lag,** as long as she doesn't look different. Serena felt "a very slight lag" walking up to her. Compare her side by side with the accepted version first.
+- **The Gardener has curls on the crown,** above the wrap, as the side view shows. The turnaround's back view shows cloth there and is wrong on this point.
+- **Filmed people are sculpted first:** the Angler, Juniper, the Mothkeeper, the Gardener, Bramble and Mallow. The rest wait for their clips until December 27.

@@ -1,0 +1,22 @@
+{
+ "id": "01a2a392-afb5-71b6-baed-daa9bd6102a9",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 60000,
+  "topology": "triangle",
+  "images": [
+   "assets/gardener/reference/CH-17-trousers-front.png",
+   "assets/gardener/reference/CH-17-trousers-side.png",
+   "assets/gardener/reference/CH-17-trousers-back.png"
+  ]
+ },
+ "output": {
+  "file": "assets/gardener/meshy/01a2a392-afb5/model.glb",
+  "sha256": "37bcfd3e4533d27e72b4791077992bb681bdd1ffbe34e16d13461715cf4cf60d"
+ }
+}

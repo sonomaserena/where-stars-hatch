@@ -1,0 +1,21 @@
+{
+ "id": "01a2a3a0-7a9f-7762-b881-7d897f2d41e1",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 60000,
+  "topology": "triangle",
+  "images": [
+   "assets/gardener/reference/CH-17-can.png"
+  ],
+  "images_at_commit": "db65b3e544a6c36cb38ecc67abf1c7c443d574e0"
+ },
+ "output": {
+  "file": "assets/gardener/meshy/01a2a3a0-7a9f/model.glb",
+  "sha256": "a8c6af96f6979cd314816d0a8c0636a7e2b9d463b10da304ae0aa9025e6fc72c"
+ }
+}

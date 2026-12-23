@@ -1,0 +1,20 @@
+{
+ "id": "01a2a3ac-800e-73c5-8434-ff7dfee6d086",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 10,
+ "input": {
+  "ai_model": "meshy-smart-topology-latest",
+  "should_texture": false,
+  "target_polycount": 20000,
+  "topology": "triangle",
+  "images": [
+   "assets/angler/reference/CH-01-tackle-box.png"
+  ],
+  "images_at_commit": "c16761f257332b9dfec62dbb49ee72988591842c"
+ },
+ "output": {
+  "file": "assets/angler/meshy/01a2a3ac-800e/model.glb",
+  "sha256": "843302affc260ec92249c6f62029aa93d74fd2f1a73f5658d38d70c51b4145d9"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "01a2a3a0-8824-701e-b89f-3b468d5e52a6",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 100000,
+  "topology": "triangle",
+  "images": [
+   "assets/mallow/reference/CH-22-tray.png"
+  ],
+  "images_at_commit": "db65b3e544a6c36cb38ecc67abf1c7c443d574e0"
+ },
+ "output": {
+  "file": "assets/mallow/meshy/01a2a3a0-8824/model.glb",
+  "sha256": "75698a3f51582136b004fba92bc4ff0b2a6d1e0e23dbbbf97f02d03f1a6c587b"
+ }
+}

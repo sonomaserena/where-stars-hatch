@@ -1,0 +1,128 @@
+{
+  "assetId": "CH-19-mothkeeper",
+  "sourceRevision": "concept-art/characters/CH-19-identity-turnaround-r01.png sha256 4158b684a8ad834f61e64ee0086c724f4e30ce45409a8875dd515bdda635d16a (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "coat clear of legs and torso",
+      "sleeves open and clear of wrists",
+      "legs separate to crotch",
+      "twists and bow clear of coat"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "coat hem, split at the back",
+      "sleeves",
+      "twists, beads and bow tails"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-19, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/mothkeeper/reference/reference.json",
+        "assets/mothkeeper/reference/CH-19-plain-front.png",
+        "assets/mothkeeper/reference/CH-19-plain-side.png",
+        "assets/mothkeeper/reference/CH-19-plain-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Use the head and hair of 01a2a396-b501 on the body of 01a2a388-73a3. That body has a hollow coat clear of the legs, open sleeves and shaped hands; 01a2a391-7a94 has better twists than it but ball hands. Still to do: join them, clear six tiny scraps from the head sculpt, and take off the two small side bows, which come from the ends of the one big bow showing in the front view. Closed surfaces, sliced at twelve heights, not tested in motion. Lantern: 01a2a3a0-95ef; the leading is neat at the front and wanders at the sides, so repeat the front panel round. Pole: 01a2a3a0-a36b, no lantern on it, hook open. Notebook 01a2a3ad-f4b5 is a size and shape guide only (lumpy stitching, a ghost of the moth on the back): make it by hand.",
+      "evidence": [
+        "assets/mothkeeper/evidence/clay-01a2a388-73a3.jpg",
+        "assets/mothkeeper/meshy/01a2a388-73a3/gaps.txt",
+        "assets/mothkeeper/evidence/clay-01a2a391-7a94.jpg",
+        "assets/mothkeeper/meshy/01a2a391-7a94/gaps.txt",
+        "assets/mothkeeper/evidence/clay-01a2a396-b501.jpg",
+        "assets/mothkeeper/meshy/01a2a396-b501/gaps.txt",
+        "assets/mothkeeper/evidence/clay-01a2a3a0-95ef.jpg",
+        "assets/mothkeeper/evidence/clay-01a2a3a0-a36b.jpg",
+        "assets/mothkeeper/evidence/clay-01a2a3ad-f4b5.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/mothkeeper/meshy/01a2a388-73a3/model.glb",
+      "sha256": "42f4dac6e6bc1b5d424699e6e2f4bfd38d55b4384e435d0ab18c2c6749f8ab54"
+    },
+    {
+      "path": "assets/mothkeeper/meshy/01a2a391-7a94/model.glb",
+      "sha256": "45dc5949d2f8c825b14e0b4b484fadf3b6982303c6f5034402be3b47909533ba"
+    },
+    {
+      "path": "assets/mothkeeper/meshy/01a2a396-b501/model.glb",
+      "sha256": "7d87d7ba243108d9ddb4165c944aa614272b6376b951853f097e66baf4532502"
+    },
+    {
+      "path": "assets/mothkeeper/meshy/01a2a3a0-95ef/model.glb",
+      "sha256": "155bb774894ebbcd360870c8c884768eb96e5e18603d2b4a5d2162bce4427f71"
+    },
+    {
+      "path": "assets/mothkeeper/meshy/01a2a3a0-a36b/model.glb",
+      "sha256": "a7487a6ba0acc738560533cac326b11f03417a6eeb8d5b0463faf8a9fba14991"
+    },
+    {
+      "path": "assets/mothkeeper/meshy/01a2a3ad-f4b5/model.glb",
+      "sha256": "3a2fd48f4a7e8426d9f4fe4c043a8dbb0db8a41fe4b10ccd460ca41bbab2cdf5"
+    }
+  ],
+  "failures": [
+    "Second sculpt (01a2a391-7a94): hands came out as balls."
+  ],
+  "measurements": {
+    "credits": 110,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-19-identity-turnaround-r01; CH-19-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

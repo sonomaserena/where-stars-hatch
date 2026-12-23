@@ -1,0 +1,121 @@
+{
+  "assetId": "CH-01-angler",
+  "sourceRevision": "concept-art/characters/CH-01-identity-turnaround-r01.png sha256 4326f17168bd74203f9c0d04056cd3a9de22eb2922da6bb7a0c326b40add7042 (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "arms clear of cardigan",
+      "legs separate from shoes to crotch",
+      "thumb clear for the rod",
+      "cardigan clear of sweater and trousers"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "cardigan fronts",
+      "ribbon tails"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-01, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/angler/reference/reference.json",
+        "assets/angler/reference/CH-01-parted-front.png",
+        "assets/angler/reference/CH-01-plain-side.png",
+        "assets/angler/reference/CH-01-parted-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Use 01a2a386 for the body and 01a2a392-9fca for the cardigan: hollow, open at the front and sleeves, two buttons, flared. It was sculpted arms-down, so it has to be posed to the body. The body's own cardigan still has to come off, leaving the sweater. Neither is done, so the fit is untested. Closed surfaces, sliced at twelve heights, not tested in motion. Rod: 01a2a3a0-b0a1, sculpted at a third of its length, so stretch it by 3 along its length; the line is still to make. Cork float: 01a2a3a0-bd1b. Tackle box: 01a2a3ac-800e; lid, body and latch are separate pieces.",
+      "evidence": [
+        "assets/angler/evidence/clay-01a2a386.jpg",
+        "assets/angler/meshy/01a2a386/gaps.txt",
+        "assets/angler/evidence/clay-01a2a392-9fca.jpg",
+        "assets/angler/meshy/01a2a392-9fca/gaps.txt",
+        "assets/angler/evidence/clay-01a2a3a0-b0a1.jpg",
+        "assets/angler/evidence/clay-01a2a3a0-bd1b.jpg",
+        "assets/angler/evidence/clay-01a2a3ac-800e.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/angler/meshy/01a2a386/model.glb",
+      "sha256": "91e6d1d7b5c22ba1dcd75c71f7de7dec1daf762d91e7c0367dc98bbdac23a97e"
+    },
+    {
+      "path": "assets/angler/meshy/01a2a392-9fca/model.glb",
+      "sha256": "3d36db09a9eb718f0af0fc5edefe11de9f3b005c9ebf8d30f0f432aa942e9fee"
+    },
+    {
+      "path": "assets/angler/meshy/01a2a3a0-b0a1/model.glb",
+      "sha256": "31d5b3ff9dc1fbb0e57c55ccca066b6a08d524b7db689692b12933f79fb07bd8"
+    },
+    {
+      "path": "assets/angler/meshy/01a2a3a0-bd1b/model.glb",
+      "sha256": "3f4f50e457d761e45472b91644504b017ed00b14b4b0718a6653aa82785cf975"
+    },
+    {
+      "path": "assets/angler/meshy/01a2a3ac-800e/model.glb",
+      "sha256": "843302affc260ec92249c6f62029aa93d74fd2f1a73f5658d38d70c51b4145d9"
+    }
+  ],
+  "failures": [
+    "First sculpt (01a2a381, a-pose, legs not parted): trousers fused from the ankles, sleeves fused to the cardigan. Not for building."
+  ],
+  "measurements": {
+    "credits": 110,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-01-identity-turnaround-r01; CH-01-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

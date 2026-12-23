@@ -1,0 +1,23 @@
+{
+ "id": "01a2a386-2ea9-71b0-9ddb-552ae3a2a185",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "pose_mode": "t-pose",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 200000,
+  "topology": "triangle",
+  "images": [
+   "assets/angler/reference/CH-01-parted-front.png",
+   "assets/angler/reference/CH-01-plain-side.png",
+   "assets/angler/reference/CH-01-parted-back.png"
+  ]
+ },
+ "output": {
+  "file": "assets/angler/meshy/01a2a386/model.glb",
+  "sha256": "91e6d1d7b5c22ba1dcd75c71f7de7dec1daf762d91e7c0367dc98bbdac23a97e"
+ }
+}

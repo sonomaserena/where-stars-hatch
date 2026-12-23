@@ -1,0 +1,142 @@
+{
+  "assetId": "CH-17-gardener",
+  "sourceRevision": "concept-art/characters/CH-17-identity-turnaround-r01.png sha256 2b73692ac34ff8c54e35803b650b68e8c9a6548c3bbcb0c9c86c5f15fa7517c5 (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "arms clear of apron",
+      "legs separate to crotch",
+      "apron skirt clear of trousers all round",
+      "thumb clear for the can"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "apron skirt, gathered by the left hand",
+      "wrap tails"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-17, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/gardener/reference/reference.json",
+        "assets/gardener/reference/CH-17-plain-front.png",
+        "assets/gardener/reference/CH-17-plain-side.png",
+        "assets/gardener/reference/CH-17-plain-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Use 01a2a391-6492 for the body: legs part to about 16% of height, arms clear. The apron skirt is still solid inside, so it needs hollowing, and the separate trousers (01a2a392-afb5, legs parted past half their height) go under it. The shape under the apron is a guess: nobody has drawn it. Closed surfaces, sliced at twelve heights, not tested in motion. Head: use 01a2a3a3-6f31, curls on the crown all round (Serena, December 23, 2026). The nape knot is missing and comes from 01a2a391-6492. 01a2a3a0-5285 (pebbly curls) and 01a2a3a3-59f7 (ragged curls) are not for building. Watering can: 01a2a3a0-7a9f. Trowel 01a2a3ad-b356, seed tray 01a2a3ad-c104.",
+      "evidence": [
+        "assets/gardener/evidence/clay-01a2a388-5bda.jpg",
+        "assets/gardener/meshy/01a2a388-5bda/gaps.txt",
+        "assets/gardener/evidence/clay-01a2a391-6492.jpg",
+        "assets/gardener/meshy/01a2a391-6492/gaps.txt",
+        "assets/gardener/evidence/clay-01a2a392-afb5.jpg",
+        "assets/gardener/meshy/01a2a392-afb5/gaps.txt",
+        "assets/gardener/evidence/clay-01a2a3a0-5285.jpg",
+        "assets/gardener/evidence/clay-01a2a3a0-7a9f.jpg",
+        "assets/gardener/evidence/clay-01a2a3a3-59f7.jpg",
+        "assets/gardener/evidence/clay-01a2a3a3-6f31.jpg",
+        "assets/gardener/evidence/clay-01a2a3ad-b356.jpg",
+        "assets/gardener/evidence/clay-01a2a3ad-c104.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/gardener/meshy/01a2a388-5bda/model.glb",
+      "sha256": "a98f041ec0f74a53dbc6401e692d799388099d52c5a5c69048643c32f0ded749"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a391-6492/model.glb",
+      "sha256": "3d97070bc387b5e46f652b40e9aca9472a8dc79a0d7776fae09fb9f4ff442c00"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a392-afb5/model.glb",
+      "sha256": "37bcfd3e4533d27e72b4791077992bb681bdd1ffbe34e16d13461715cf4cf60d"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3a0-5285/model.glb",
+      "sha256": "63f085e4d5a93b516cd7c187fcb91974f85be6db52c5269c8cb7ccc8970aabb6"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3a0-7a9f/model.glb",
+      "sha256": "a8c6af96f6979cd314816d0a8c0636a7e2b9d463b10da304ae0aa9025e6fc72c"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3a3-59f7/model.glb",
+      "sha256": "2b44dddc39833b78dcd2f44de7be6d0c8f6389ba504b912493c8af1e0e6961d1"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3a3-6f31/model.glb",
+      "sha256": "cd98db9cc2d7ef0b17034007fa03f1d667e544a7ed4e3eace7568d9296949163"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3ad-b356/model.glb",
+      "sha256": "3bf738965203ed340d5ae35d7f3c9328f0eafc85b9680b51d958447d66f11f1b"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3ad-c104/model.glb",
+      "sha256": "a709bcab1422fc8e5ce92cbff85dcb92c362a70f658d42d9cc60a764e19f56f8"
+    }
+  ],
+  "failures": [
+    "First sculpt (01a2a388-5bda): trouser legs fused, because the gap in the picture started as a point at the hem."
+  ],
+  "measurements": {
+    "credits": 160,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-17-identity-turnaround-r01; CH-17-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

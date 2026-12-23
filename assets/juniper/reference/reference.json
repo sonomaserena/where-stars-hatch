@@ -1,0 +1,19 @@
+{
+ "source": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+ "source_sha256": "289d51d5614121c32b5064a1e5ae304bc33f2d7e7ba490e3f2fa4282a719170a",
+ "edits": "cut square, paper evened, floor wash and label removed, enlarged",
+ "views": {
+  "front": {
+   "file": "assets/juniper/reference/CH-20-plain-front.png",
+   "sha256": "ebf944118bc5e49a31c87ade84b2daea61c4189b17064d791018ae5880e44afd"
+  },
+  "side": {
+   "file": "assets/juniper/reference/CH-20-plain-side.png",
+   "sha256": "b46b08ae7276bb77b367b772dde15406004b57c65c5431c365389bc91368bf2c"
+  },
+  "back": {
+   "file": "assets/juniper/reference/CH-20-plain-back.png",
+   "sha256": "65a06309e4287101f68dbb078c2bd03b90798007b940d214c0736011ba62a492"
+  }
+ }
+}

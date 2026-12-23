@@ -1,0 +1,20 @@
+{
+ "id": "01a2a3ad-db84-74af-add0-aa0cf9bd8fbf",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 10,
+ "input": {
+  "ai_model": "meshy-smart-topology-latest",
+  "should_texture": false,
+  "target_polycount": 15000,
+  "topology": "triangle",
+  "images": [
+   "assets/bramble/reference/CH-21-hammer.png"
+  ],
+  "images_at_commit": "c16761f257332b9dfec62dbb49ee72988591842c"
+ },
+ "output": {
+  "file": "assets/bramble/meshy/01a2a3ad-db84/model.glb",
+  "sha256": "fdd65f7f33e1ac8e42c2b556373a0c30677b64dedb7d5c7f6801f4059b9f1dfd"
+ }
+}

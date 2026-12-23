@@ -1,0 +1,24 @@
+{
+ "id": "01a2a3a3-59f7-713e-a71c-86183601a8a9",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 300000,
+  "topology": "triangle",
+  "images": [
+   "assets/gardener/reference/CH-17-head-front.png",
+   "assets/gardener/reference/CH-17-head-threequarter.png",
+   "assets/gardener/reference/CH-17-head-side.png",
+   "assets/gardener/reference/CH-17-head-back.png"
+  ],
+  "images_at_commit": "33c325b163b7008af4b2c9918cf095dafa432d5c"
+ },
+ "output": {
+  "file": "assets/gardener/meshy/01a2a3a3-59f7/model.glb",
+  "sha256": "2b44dddc39833b78dcd2f44de7be6d0c8f6389ba504b912493c8af1e0e6961d1"
+ }
+}
