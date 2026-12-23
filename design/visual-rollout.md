@@ -15,7 +15,7 @@ All six stages required. This is an implementation sequence, not a list of optio
 
 | Step | What | Comes after | Status |
 | --- | --- | --- | --- |
-| 04N | Button finished: his questions and his Look Closer page (D-090) | On the hill (D-088) | In the game, waiting for Serena's look. The drip on the rail waits for rain (Stage 06). Dock, orchard and bench visits come with the residents they need. Carrying gifts waits for shared gardens |
+| 04N | Button finished: his questions and his Look Closer page (D-090) | On the hill (D-088) | Done. Serena, December 23, 2026: "Just tested button and he's great!" The drip on the rail waits for rain (Stage 06). Dock, orchard and bench visits come with the residents they need. Carrying gifts waits for shared gardens |
 | 04P | Mrs. Birdsong finished: [felt skin and a sewn face](doll-skin.md) like the axolotl's (D-089), then her rose felt spring hat, her straw summer hat and her own Look Closer page. She's the trial for every person | 04N | **Now.** Test page first, beside the axolotl, then the game |
 | 04A | All four Hatchlings remade in felt with their drawn faces, through the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) | 04P, and their approved sheets and motion studies | After 04P. Bunny done (D-079). Axolotl in the game, waiting for Serena's look there (D-080). Bear built outside the game, waiting for Serena's first look ([notes](../experiments/felt-bear/README.md)). Then the fox |
 | 04T | [Talking, with their face still in view](game-design.md#talking-with-their-face-still-in-view): the small speech card (D-089) | 04A, before 04B, so nobody's new face is hidden behind a card | Planned |

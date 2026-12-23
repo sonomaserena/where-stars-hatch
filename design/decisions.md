@@ -705,7 +705,7 @@ It doesn't authorize spending beyond Muse's subscription.
 
 ## D-090 · Button's questions and his page
 
-**December 23, 2026.** What was left of Button that the hill can hold, from Volume I, sections E and G.
+**December 23, 2026. Founder accepted in the game:** "Just tested button and he's great!" What was left of Button that the hill can hold, from Volume I, sections E and G.
 
 - **Tap him and he may have a question for you to ask.** With his pebble: "What did you find?" and, once you've seen the fleck, "Can I see it again?" On the empty chair: "Room for one more?" One at a time, once an evening each, and it goes away by itself. Asleep or on her hat he has none.
 - **He answers with his whole body.** He turns the pebble over under his feet and gets off it so you can see. He nudges it too far, fetches it back by the beak and keeps a foot behind it. He moves a bird's width, looks at you, and moves a good deal further.
