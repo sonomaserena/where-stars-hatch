@@ -8,6 +8,7 @@
 import { softNormals, napLengths, roughness } from './nap.js';
 import { prepareFelt, feltPose } from './felt.js';
 import { prepareBunny, bunnyPose } from './felt-bunny.js';
+import { prepareBear, bearPose } from './felt-bear.js';
 import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
@@ -56,22 +57,22 @@ export const FAMILIES = {
     face: { eyes: [0.25, 0.15], seat: 1.05, cheeks: [0.43, -0.025], mouth: [0.036, 0.015], spots: [[0.08, 0.12, 0.9], [-0.1, 0.0, 0.8], [0.04, -0.14, 0.7], [-0.03, 0.26, 0.75]], brow: 0.38 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
   },
-  bear: { // CH-05: honey felt with a cream belly and muzzle; the hind feet step, the ears stay still
-    file: 'hatchling-bear.glb', sha256: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277',
-    height: 0.62, bounds: { floor: -0.9524, top: 0.9488 },
-    coat: { base: '#C6955B', belly: '#F3DFBB', muzzle: '#F4DBB7', inner: '#96623E', tip: '#F5DEBD', nose: '#604038', blush: '#E58D8D', eye: '#3b2f4a', freckle: '#9A6043' },
-    tint: { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.25] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
-    zones: [
-      { color: 'belly', amount: 0.95, mask: [['z', 0.2, 0.43], ['-y', 0.18, 0.32], ['x', -0.32, -0.2], ['-x', -0.32, -0.2]] },
-      { color: 'muzzle', amount: 0.94, mask: [['z', 0.64, 0.79], ['x', -0.29, -0.2], ['-x', -0.29, -0.2], ['y', -0.04, 0.04], ['-y', -0.46, -0.36]] },
-      { color: 'inner', amount: 0.9, mask: [['ax', 0.32, 0.47], ['x', -0.72, -0.62], ['-x', -0.72, -0.62], ['y', 0.45, 0.59], ['-y', -0.88, -0.78], ['z', -0.01, 0.11]] },
-      { color: 'tip', amount: 0.95, mask: [['-z', 0.7, 0.85], ['-y', 0.2, 0.35]] },
-      { color: 'nose', amount: 1, mask: [['z', 0.924, 0.943], ['x', -0.075, -0.045], ['-x', -0.075, -0.045], ['y', 0.265, 0.3], ['-y', -0.39, -0.35]] },
+  bear: { // CH-05, as the felt bear Serena accepted (D-095): felt-bear.js dresses and moves him, render/felt.js draws him
+    felt: 'bear', file: 'hatchling-bear-felt.glb', sha256: '060b7bd81dfd4d87b7af1cd445ab7a36eef006d838f39419cd79709bccd94911',
+    height: 0.62, bounds: { floor: 0.004, top: 2.8162, under: -0.1804 },   // under: his torso is round beneath, below the ground, and the shader flattens it as he sits
+    rides: 1.479,   // how much bigger his units are than the old models', for what they were made to hold (buds, an apple)
+    coat: { base: '#ee9846', inner: '#d8794b', belly: '#fcd8ac' },   // his own felts at their middle; the painted model has the rest
+    tint: { base: ['A', 0.08], inner: ['B', 0.7], belly: ['B', 0.46] },   // (measured from CH-05's colour pairs: the coat only leans, so he's always a honey bear; the ears and front are a little clearer than drawn)
+    zones: [   // (the cream's ragged edge is drawn: patchAt)
+      { color: 'belly', amount: 1, mask: [['ax', 0.38, 0.30], ['z', 0, 0.10], ['y', 1.14, 1.0]] },
+      { color: 'inner', amount: 1, mask: [['ell', 1.0, 0.8, [0.80, 2.24, -0.12], [0.36, 0.48, 0.34], 'ax']] },
     ],
     ornament: 'inner',
-    bud: [0.26, -0.34, -0.27],
-    face: { eyes: [0.27, 0.32], seat: 1.06, cheeks: [0.47, 0.17], mouth: [0.043, 0.2], spots: [[0.12, 0.2, 1], [-0.14, 0.05, 0.85], [0.06, -0.12, 0.75], [-0.05, 0.28, 0.8]], brow: 0.5 },
-    bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
+    bud: [0.25, 0.9, -0.8],
+    face: { eyes: [0.398, 1.69], cheeks: [0.615, 1.48], mouth: [0.08, 1.40], brow: 2.01 },
+    bones: { felt: 'bear', hops: true, nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2'], unit: 4.536,   // hops: he keeps to the ground by himself. unit: his units in a metre
+      sway: { left: ['ear1.L', 'ear2.L'], right: ['ear1.R', 'ear2.R'] },
+      legs: [['frontUpr.L', 1], ['frontUpr.R', 1], ['hindUpr.L', 1], ['hindUpr.R', 1]] },
   },
   axolotl: { // CH-07, as the felt axolotl Serena chose (D-075): felt.js dresses and moves her, render/felt.js draws her
     felt: true, file: 'hatchling-axolotl-felt.glb', sha256: '04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d',
@@ -352,9 +353,10 @@ function ornamentPiece(C, o, size = 1) {
 // venus: [A's, B's] { shape, colour } };
 // without it the hatchling wears its family's own felt and plain face.
 // stage: which model the bytes are (modelFor): a budling's own, or the hatchling's
+const PREPARE = { bunny: prepareBunny, bear: prepareBear };   // (the axolotl's are felt.js's)
 export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'hatchling') {
   const model = modelFor(family, stage), spec = model.spec;
-  if (spec.felt) return (spec.felt === 'bunny' ? prepareBunny : prepareFelt)(bytes, spec, look, model.stage);
+  if (spec.felt) return (PREPARE[spec.felt] || prepareFelt)(bytes, spec, look, model.stage);
   const g = readGlb(bytes), { json } = g;
   const prim = json.meshes[0].primitives[0];
   const positions = accessor(g, prim.attributes.POSITION), indices = accessor(g, prim.indices);
@@ -478,8 +480,9 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
+const POSE = { bunny: bunnyPose, bear: bearPose };
 export function creaturePose(bones, s) {
-  if (bones.felt) return (bones.felt === 'bunny' ? bunnyPose : feltPose)(bones, s);
+  if (bones.felt) return (POSE[bones.felt] || feltPose)(bones, s);
   const t = s.t, still = !!s.reduced, wig = still ? 0 : s.wiggle || 0, sleep = !!s.asleep, moving = !!s.moving;
   const face = targetPose('companion', s.expression || 'delighted', s.expression ? (s.intensity ?? 1) : (sleep ? 0 : s.delight || 0));
   const turns = {};

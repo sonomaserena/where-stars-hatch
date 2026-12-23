@@ -26,9 +26,10 @@ for (const family of ['bunny', 'fox', 'bear', 'axolotl']) {
     const [eyeL, eyeR] = ['eyeL', 'eyeR'].map(n => prep.pins.find(p => p.name === n)), mouth = prep.pins.find(p => p.name === 'mouth');
     assert.ok(eyeL.p[0] < 0 && eyeR.p[0] > 0, 'eyes either side');
     assert.ok(eyeL.p[1] > mouth.p[1], 'eyes above the mouth');
-    // the bounds are the mesh's own, so every family stands on the ground at the same height
+    // the bounds are the mesh's own, so every family stands on the ground at the same height (the bear is round underneath, and
+    // his feet, not his seat, are at floor: felt-bear.test.js)
     const pos = g.json.accessors[prim.attributes.POSITION];
-    assert.ok(Math.abs(pos.min[1] - spec.bounds.floor) < 0.02 && Math.abs(pos.max[1] - spec.bounds.top) < 0.02, `${family} bounds ${pos.min[1]} ${pos.max[1]}`);
+    assert.ok(Math.abs(pos.min[1] - (spec.bounds.under ?? spec.bounds.floor)) < 0.02 && Math.abs(pos.max[1] - spec.bounds.top) < 0.02, `${family} bounds ${pos.min[1]} ${pos.max[1]}`);
     // it moves: breathing, a swaying tail, and legs that step where it has them
     const walk = creaturePose(spec.bones, { t: 0.2, moving: true, eyes: 1 });
     for (const [b] of spec.bones.legs) assert.notEqual(walk.turns[b][0], 0);
@@ -278,7 +279,7 @@ test('the tail comes round after the turn, base first, and settles', () => {
 test('every family and budling follows with its tail and blinks; reduced motion does neither', () => {
   const trail = { root: 0, tip: 0, tail: -0.2, tailTip: -0.3, eyes: 0.12 };
   for (const { bones: B } of [...Object.values(FAMILIES), ...Object.values(BUDLINGS)]) {
-    const p = creaturePose(B, { t: 1, eyes: 1, trail }), base = creaturePose(B, { t: 1, eyes: 1 }), still = creaturePose(B, { t: 1, eyes: 1, reduced: true, trail });
+    const p = creaturePose(B, { t: 2, eyes: 1, trail }), base = creaturePose(B, { t: 2, eyes: 1 }), still = creaturePose(B, { t: 2, eyes: 1, reduced: true, trail });   // (at one second the bear is blinking by himself)
     const along = B.tail.reduce((a, b) => a + p.turns[b][1] - base.turns[b][1], 0);
     assert.ok(Math.abs(along + 0.3) < 1e-9, B.tail[0] + ' ' + along);
     assert.ok(p.eyes < 0.2 && base.eyes > 0.9 && still.eyes > 0.9);

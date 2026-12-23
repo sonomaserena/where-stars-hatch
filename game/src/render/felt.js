@@ -1,6 +1,6 @@
 // Draws the felt companions. The studio at the end is shared: the skeleton, the garden's light and how thickly the
 // wool is drawn. The cloth in this file is the axolotl's (src/core/felt.js, D-075), in the shaders Serena approved in
-// experiments/felt-axolotl; the bunny's is in felt-bunny.js (D-079). PlayCanvas's own materials aren't used, so the
+// experiments/felt-axolotl; the bunny's is in felt-bunny.js (D-079) and the bear's in felt-bear.js (D-095). PlayCanvas's own materials aren't used, so the
 // camera's filmic colour doesn't touch them: felt is painted as it is seen, then dimmed and tinted by the garden's light.
 import { Entity, Mesh, MeshInstance, ShaderMaterial, VertexBuffer, VertexFormat, IndexBuffer, BoundingBox, Texture, Mat4, Quat, Vec3,
   SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8,
@@ -8,23 +8,26 @@ import { Entity, Mesh, MeshInstance, ShaderMaterial, VertexBuffer, VertexFormat,
   FILTER_LINEAR, FILTER_LINEAR_MIPMAP_LINEAR, BLEND_NORMAL, CULLFACE_NONE } from 'playcanvas';
 import { NF, wool, yarn } from '../core/felt.js';
 import { bunnyCloth } from './felt-bunny.js';
+import { bearCloth } from './felt-bear.js';
 import { buttonCloth } from './felt-button.js';
 import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
 // matted wool: curly strands drawn over and over, then read back as height and slope
 const drawn = new Map();   // drawing it takes a phone a moment, so each is drawn once
-export function woolTile(S, draw = strands) {
+export function woolTile(S, draw = strands, height = slopes) {
   const kept = drawn.get(draw); if (kept?.S === S) return kept.d;
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
   g.fillStyle='rgb(128,128,128)';g.fillRect(0,0,S,S);g.lineCap='round';
   const wrap=(x,y,r,f)=>{for(const a of[-S,0,S])for(const b of[-S,0,S])if(x+a>-r&&x+a<S+r&&y+b>-r&&y+b<S+r){g.save();g.translate(x+a,y+b);f();g.restore()}};
   draw(g,S,rnd,wrap);
-  const im=g.getImageData(0,0,S,S),d=im.data,h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=d[i*4]/255;
+  const d=g.getImageData(0,0,S,S).data;height(d,S);
+  const out = new Uint8Array(d.buffer.slice(0)); drawn.set(draw, { S, d: out }); return out;}
+function slopes(d,S){
+  const h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=d[i*4]/255;
   const m=S-1;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;
     const dx=h[y*S+((x+2)&m)]-h[y*S+((x-2)&m)]+h[y*S+((x+1)&m)]-h[y*S+((x-1)&m)],dy=h[((y+2)&m)*S+x]-h[((y-2)&m)*S+x]+h[((y+1)&m)*S+x]-h[((y-1)&m)*S+x];
-    d[i*4]=128-dx*110;d[i*4+1]=128-dy*110;d[i*4+2]=h[i]*255;d[i*4+3]=255}
-  const out = new Uint8Array(d.buffer.slice(0)); drawn.set(draw, { S, d: out }); return out;}
+    d[i*4]=128-dx*110;d[i*4+1]=128-dy*110;d[i*4+2]=h[i]*255;d[i*4+3]=255}}
 function strands(g,S,rnd,wrap){
   for(let i=0;i<420;i++){const r=26+rnd()*60,x=rnd()*S,y=rnd()*S,l=rnd()<.5?70:190,a=.10+rnd()*.12;
     wrap(x,y,r,()=>{const q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,`rgba(${l},${l},${l},${a})`);q.addColorStop(1,`rgba(${l},${l},${l},0)`);g.fillStyle=q;g.fillRect(-r,-r,2*r,2*r)})}
@@ -138,7 +141,7 @@ export const STAGE = { day: [1, 1, 1], night: [0.86, 0.84, 0.94] };
 export function feltStudio(app, camera, fov) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8];
   const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, quad = null; const tiles = {}, strandOf = {};
-  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }), button: buttonCloth({ VERT, skin, air }) };
+  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }), bear: bearCloth({ VERT, skin, air }), button: buttonCloth({ VERT, skin, air }) };
   const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
   // streams: [[name, array, components, normalised]]
   function buffer(streams, count, first = 0) {
@@ -155,7 +158,7 @@ export function feltStudio(app, camera, fov) {
   // what every companion of a kind shares, made the first time one is drawn and kept for the next
   function shared(kind) {
     const S = 1024, cloth = CLOTH[kind];
-    tiles[kind] ??= new Texture(gd, { name: 'wool-' + kind, width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S, cloth.tile)] });
+    tiles[kind] ??= new Texture(gd, { name: 'wool-' + kind, width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S, cloth.tile, cloth.height)] });
     if (!strandOf[kind]) {
       const s = [], si = [], n = cloth.bends; for (let i = 0; i <= n; i++) { s.push(i / n, -1, 0, i / n, 1, 0); if (i < n) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
       strandOf[kind] = shape([['aPos', new Float32Array(s), 3]], s.length / 3, si); strandOf[kind].mesh.incRefCount();   // kept, though the engine drops a mesh with its last user
@@ -196,7 +199,7 @@ export function feltStudio(app, camera, fov) {
       const thread = shape([['aPos', Y.pos, 3], ['aNor', Y.nor, 3], ['aCol', Y.col, 4, 1], ['aJ', Y.jnt, 4], ['aW', Y.wgt, 4, 1], ['aT', tw, 4]], Y.twist.length, Y.idx);
       draw('yarn', thread.mesh, material('yarn', cloth.YARN_VS(n), cloth.YARN_FS, thread.at));
       const each = buffer([['iP', W.root, 3], ['iN', W.way, 4, 1], ['iT', W.lie, 4, 1], ['iC', W.tone, 4, 1], ['iS', W.shape, 4], ['iJ', W.bone, 4], ['iW', W.hold, 4, 1]], W.count, 1);
-      const fur = draw('wool', strand.mesh, material('wool', cloth.WOOL_VS(n), WOOL_FS, { ...strand.at, ...each.at }, { blend: true }), inner, -0.02); fur.mi.setInstancing(each.vb);
+      const fur = draw('wool', strand.mesh, material('wool', cloth.WOOL_VS(n), cloth.WOOL_FS || WOOL_FS, { ...strand.at, ...each.at }, { blend: true }), inner, -0.02); fur.mi.setInstancing(each.vb);
       const shade = draw('shade', quad.mesh, material('shade', SHADE_VS, cloth.SHADE_FS, quad.at, { blend: true }), inner, 0.4);
       // the skeleton: her pose in her own space, handed to the shaders as one list of matrices
       const list = new Float32Array(16 * n), index = Object.fromEntries(P.bones.map((b, i) => [b.name, i])), at = P.bones.map(() => new Mat4()), local = new Mat4(), home = P.bones.map(b => new Mat4().setTranslate(-b.rest[0], -b.rest[1], -b.rest[2])), out = new Mat4();

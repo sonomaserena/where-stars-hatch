@@ -2,15 +2,11 @@
 
 The Bear Hatchling, third through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and part of step 04A in the [rollout](../../design/visual-rollout.md). Serena asked for him on December 22, 2026.
 
-**Where he stands: accepted outside the game, and not in it yet.** Serena, December 23, 2026, of his test page: "he looks good in the test." Next is step 5 of the flow, bringing him in unchanged. Nothing in `game/` has changed so far. Spending and buying aren't authorized.
+**Where he stands: in the game, waiting for Serena's look there** ([D-095](../../design/decisions.md#d-095--the-felt-bear-joins-the-game)). She accepted this page on December 23, 2026: "he looks good in the test." Spending and buying aren't authorized.
 
-**To bring him in,** start from the bunny's two files, `felt-bunny.js` in `game/src/core` and `game/src/render`:
+In the game he's drawn by `game/src/render/felt-bear.js` and dressed and moved by `game/src/core/felt-bear.js`. His poses there were copied from `pose.js`, except the walk, which is new and quicker. Change the game's files, not these, unless the model itself changes.
 
-- His cloth and wool in PlayCanvas, matching this page.
-- The couple's two colours, which `fresh()` keeps clear, then the four ear patterns, three Moon marks and the tails. They're in the model, but this page wears only one of each.
-- All fourteen faces, and a moment in the game that calls for each.
-- His sit, walk, hop, nap and paw pat, joined to what hatchlings do in the garden. The walk here is slow, so the game needs a quicker one. The game's posing also needs `w` (below).
-- The Test room, `design/looks.json`, both builds, and a second look from Serena.
+![The sheet's colour pairs above his own, then him in the garden](in-game.jpg)
 
 ![The CH-05 turnaround on the left, the model on the right](look.jpg)
 
@@ -51,7 +47,7 @@ A frame draws about 332,000 triangles, against about 328,000 for the bunny.
 ## Different from the sheets, or missing
 
 - **The two sheets draw slightly different bears.** The body, heart-shaped patch and cream stitching come from the turnaround, and the eyebrows from the expression sheet. The green leaves and pink scallops on the expression sheet weren't used.
-- The sample couple's colour pairs (sage and lavender) aren't made. The game's colour code will do them.
+- This page has no colour pairs. The game has them, measured from the sheet.
 - The page wears only the sample couple: a sprig, scallops, the crescent and a short tail. The other patterns, marks and tails are in the model and in `charts.jpg`.
 - From three-quarters the far ear is nearly edge-on, and from the side less of the eye shows. The sheet turns both toward us.
 - A hind foot peeks out beside each front paw in the calm sit. From the side, the thigh and paw are less distinct than drawn.
@@ -107,17 +103,6 @@ The leaves, scallops, crescent and colours on the sheets belong to a sample coup
 - **Moon marks:** rosier cheeks, dark freckles, three pale gold petals with a drop beneath them, or a gold crescent.
 - **Mars tail:** the pom-pom sitting short, on an upward curl, or at the end of a long sweep.
 
-## After she loves it
+## If the model changes
 
-The model, colours and shaders go into the game unchanged. The bunny's commit `eac9e5a` and the axolotl's `945cbdf` show every file that changes. For the bear:
-
-- `game/src/core/felt-bear.js` and `game/src/render/felt-bear.js`, modelled on the bunny's two. The face patches are shared, in `render/felt-face.js`. Add the bear to `CLOTH` in `render/felt.js`.
-- `FAMILIES.bear` in `core/creatures.js` becomes a `felt: 'bear'` entry. `prepareCreature` and `creaturePose` choose by that name, and today they only know the bunny and everyone else.
-- The model's fingerprint goes in `creatures.js`, `build.mjs` (which also lists the families whose file ends in `-felt`) and `design/looks.json`. Keep the old GLB, unused.
-- The game lifts every hatchling a little with each step unless its bones say `hops`. The bear's feet should stay on the ground.
-- Moments that call for a move arrive as `stretch`, `cheer`, `rock` and `drowsy`. `LONG_STRETCH` in `core/game.js` holds a waking hatchling still until its yawn is done. Add the bear.
-- The Test room's Movement choice is for the axolotl only. Open it to the bear.
-- There is no bear Budling yet, so the game draws the Hatchling larger with wing buds. Check it still looks right.
-- Some tests treat the bear's ears and tail as the old model's (`test/traits.test.js`, `test/creatures.test.js`).
-
-Pushing a change to `game/` or the hatchlings' model files updates her private game by itself. Run the full test suite once, just before that push. Then give her the second look, record her words in the ledger, and update step 04A in the rollout. The fox is the last of the four.
+Rebuild it here, copy it to `assets/hatchlings/hatchling-bear-felt.glb`, and put its fingerprint in `game/src/core/creatures.js`, `game/build.mjs` and `design/looks.json`. Pushing a change to `game/` or the hatchlings' model files updates her private game by itself. Run the full test suite once, just before that push.

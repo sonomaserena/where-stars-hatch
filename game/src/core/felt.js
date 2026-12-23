@@ -133,15 +133,15 @@ export function wool({ coat: { pos, nor, col, jnt, wgt, zone, idx }, head: H, pi
 export const spline = (P, n) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)), f = t - k, a = P[Math.max(0, k - 1)], b = P[k], c = P[k + 1], d = P[Math.min(P.length - 1, k + 2)];
   return [0, 1, 2].map(j => 0.5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f * f * f)); });
 // The needle: tubes of yarn and felted dots, each point pinned to the nearest felt of its zone, so it moves with it.
-// flat (0..1) presses a tube down against the felt it lies on.
+// flat (0..1) presses a tube down against the felt it lies on. sides: 6 is plenty for yarn; something that shines needs more.
 export function needle({ pos, nor, jnt, wgt, zone }) {
   const cell = 0.09, grid = new Map(), key = (x, y, z) => Math.floor(x / cell) + ',' + Math.floor(y / cell) + ',' + Math.floor(z / cell);
   for (let i = 0; i < zone.length; i++) { const k = key(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); }
   const nearest = (p, z) => { let best = 0, bd = 1e9; for (let r = 1; r < 4 && bd > 1e8; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) for (const i of grid.get(key(p[0] + a * cell, p[1] + b * cell, p[2] + c * cell)) || []) { if (zone[i] !== z) continue; const d = near(pos, i * 3, ...p); if (d < bd) { bd = d; best = i; } } return best; };
   const out = { pos: [], nor: [], col: [], jnt: [], wgt: [], twist: [], lips: [], idx: [] };
   const point = (p, n, rgb, dk, tw, i, lips = 0) => { out.pos.push(...p); out.nor.push(...n); out.col.push(...rgb.map(x => Math.round(clamp(x, 0, 1) * 255)), dk * 255); out.twist.push(tw); out.lips.push(lips); for (let q = 0; q < 4; q++) { out.jnt.push(jnt[i * 4 + q]); out.wgt.push(wgt[i * 4 + q]); } };
-  const tube = (P, thick, rgb, twist, dk, z, lips = 0, flat = 0) => {
-    const n = P.length - 1, Q = 6, b0 = out.twist.length; let N = null;
+  const tube = (P, thick, rgb, twist, dk, z, lips = 0, flat = 0, sides = 6) => {
+    const n = P.length - 1, Q = sides, b0 = out.twist.length; let N = null;
     for (let i = 0; i <= n; i++) {
       const T = v.norm(v.sub(P[Math.min(n, i + 1)], P[Math.max(0, i - 1)])); N = N || v.cross(T, Math.abs(T[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]); N = v.norm(v.sub(N, v.mul(T, v.dot(N, T))));
       const B = v.cross(T, N), at = nearest(P[i], z), r = typeof thick === 'function' ? thick(i / n) : thick * Math.min(1, 0.15 + Math.sin(Math.PI * Math.min(0.5, Math.min(i, n - i) * 0.5)));

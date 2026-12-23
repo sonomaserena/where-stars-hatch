@@ -126,7 +126,7 @@ test('the sample couple’s look dresses the hatchling, and each kind of mark si
 });
 
 test('a short tail shrinks from its nub, a sweeping one grows and swings wider, a curl bends up', () => {
-  for (const family of ['fox', 'bear', 'axolotl']) {   // (the bunny's tails are three shapes of their own: felt-bunny.test.js)
+  for (const family of ['fox', 'axolotl']) {   // (the bunny's and the bear's tails are three shapes of their own: felt-bunny.test.js, felt-bear.test.js)
     const B = FAMILIES[family].bones, scaleOf = (tail, bone) => readGlb(prepareCreature(glb(family), family, { coat: ['#ff9f86', '#ffd866'], markings: [], tail }).glb).json.nodes.find(n => n.name === bone).scale?.[0] ?? 1;
     assert.ok(scaleOf('short', B.nub) < 0.7, family + ' short');
     assert.ok(scaleOf('sweep', B.tail[0]) > 1.1, family + ' sweep');
@@ -149,7 +149,7 @@ test('a Venus ornament sits inside each ear, facing you, and rides the bone that
     const look = { coat: ['#ff9f86', '#ad94ea'], markings: [], tail: 'curl', venus: [{ shape: 'teardrop', colour: '#ff9f86' }, { shape: 'waves', colour: '#ad94ea' }] };
     const V = prepareCreature(glb(family), family, look).pins.filter(p => p.name === 'venus');
     assert.equal(V.length, 2, family);
-    if (family !== 'bear') assert.ok(V.every(p => p.bone !== FAMILIES[family].bones.head), family + ': on the ear, not the head');
+    assert.ok(V.every(p => p.bone !== FAMILIES[family].bones.head), family + ': on the ear, not the head');
     for (const shape of ['sprig', 'scallops']) assert.equal(prepareCreature(glb(family), family, { ...look, venus: [{ shape, colour: '#98cc86' }, { shape, colour: '#ffd866' }] }).pins.filter(p => p.name === 'venus').length, 2);
   }
 });

@@ -22,12 +22,12 @@
     },
     {
       "id": "bear-hatchling",
-      "model": "assets/hatchlings/hatchling-bear.glb",
-      "sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277",
+      "model": "assets/hatchlings/hatchling-bear-felt.glb",
+      "sha256": "060b7bd81dfd4d87b7af1cd445ab7a36eef006d838f39419cd79709bccd94911",
       "target": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
       "motion": "design/animation-references/CH-05-bear-hatchling-motion-study-r01.mp4",
-      "state": "drifted",
-      "note": "Pale mustard where the sheet is warm honey brown. Smooth, with no wool or stitching. Ears lack their scalloped felt lining, the muzzle is a painted patch, and it has a long tail where the sheet has a round one. Filmed December 22, 2026; read the clip notes before building, because some of the clips' ears are wrong."
+      "state": "unchecked",
+      "note": "The model Serena accepted on its test page, December 23, 2026 (\"he looks good in the test\"), now in the game and waiting for her look there. His ears are nearly edge-on from the side, where the sheet turns both toward us. The two sheets draw slightly different bears: his body and stitching follow the turnaround, his eyebrows the expression sheet. His ear linings take the second person's colour, as the sheet's plan says, where its painted colour pairs show the first's. No bear Budling exists, so he is drawn larger with wing buds."
     },
     {
       "id": "bunny-hatchling",

@@ -1,7 +1,7 @@
 // The test room's door and its list of choices (core/tryout.js makes the pretend garden). Choosing reopens the
 // page on that garden; a mark in this tab's session storage says which one, so closing the tab, or Back to my
 // garden, always returns to the founder's own. Play testing only: a build made with --players keeps it shut.
-import { CHOICES, GROUPS, LOOKS, cleanChoices, choicesFrom, shuffleLooks, settle } from '../core/tryout.js';
+import { CHOICES, GROUPS, LOOKS, MOVES, cleanChoices, choicesFrom, shuffleLooks, settle } from '../core/tryout.js';
 
 const OPEN = 'wsh-testroom', LAST = 'wsh-testroom-last', $ = id => document.getElementById(id);
 const read = (s, k) => { try { return JSON.parse(globalThis[s].getItem(k)); } catch { return null; } };
@@ -22,9 +22,9 @@ export function setUpTestRoom({ now, note, ownGarden, beforeLeaving, enter }) {
   const fill = () => { for (const s of room.querySelectorAll('select')) s.value = choices[s.dataset.k]; dim(); };
   // choices that wait on another: a first evening has nobody waiting, a grown one's book is already full
   const dim = () => {
-    const c = choices, off = { mood: ['egg', 'waking'].includes(c.age), move: c.family !== 'axolotl' || ['egg', 'waking'].includes(c.age), arrive: c.evening === 'first' || ['egg', 'waking'].includes(c.age), pages: c.age !== 'hatchling', habit: ['egg', 'waking', 'sleepy'].includes(c.age),
+    const c = choices, off = { mood: ['egg', 'waking'].includes(c.age), move: !MOVES[c.family] || ['egg', 'waking'].includes(c.age), arrive: c.evening === 'first' || ['egg', 'waking'].includes(c.age), pages: c.age !== 'hatchling', habit: ['egg', 'waking', 'sleepy'].includes(c.age),
       evening: c.age === 'egg', light: c.age === 'waking', clock: c.age === 'waking', place: ['egg', 'waking'].includes(c.age) };
-    for (const s of room.querySelectorAll('select')) s.disabled = !!off[s.dataset.k];
+    for (const s of room.querySelectorAll('select')) { s.disabled = !!off[s.dataset.k]; if (s.dataset.k === 'move') for (const o of s.options) o.hidden = o.disabled = !!o.value && !MOVES[c.family]?.includes(o.value); }
   };
   for (const [title, keys] of GROUPS) {
     const h = document.createElement('h3'); h.textContent = title; $('testroom-list').append(h);

@@ -9,7 +9,8 @@ The sculpted hatchling creatures from the Astral Bloom prototype, brought in und
 | `hatchling-bunny-felt.glb` (1,270,360 bytes, **in the game**) | `19f968f63713cacd2f221c602de6ed4bf1fa2533a814e20cede5710c720c1f6f` | Built in this repository: `experiments/felt-bunny/build_model.py` |
 | `hatchling-bunny.glb` (783,488 bytes, no longer used) | `808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da` | Astral Bloom archive `f29d451`, `prototype/world/models/hatchling-bunny.glb` |
 | `hatchling-fox.glb` (784,356 bytes) | `9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d` | Astral Bloom archive `f29d451`, `prototype/world/models/hatchling-fox.glb` |
-| `hatchling-bear.glb` (864,752 bytes) | `d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277` | Astral Bloom archive `f29d451`, `prototype/world/models/hatchling-bear.glb` |
+| `hatchling-bear-felt.glb` (1,422,140 bytes, **in the game**) | `060b7bd81dfd4d87b7af1cd445ab7a36eef006d838f39419cd79709bccd94911` | Built in this repository: `experiments/felt-bear/build_model.py` |
+| `hatchling-bear.glb` (864,752 bytes, no longer used) | `d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277` | Astral Bloom archive `f29d451`, `prototype/world/models/hatchling-bear.glb` |
 | `hatchling-axolotl-felt.glb` (1,052,084 bytes, **in the game**) | `04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d` | Built in this repository: `experiments/felt-axolotl/build_model.py` |
 | `hatchling-axolotl.glb` (907,536 bytes, no longer used) | `806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662` | Astral Bloom archive `f29d451`, `prototype/world/models/hatchling-axolotl.glb` |
 
@@ -21,9 +22,11 @@ The fox, bear and axolotl came in on December 9, 2026, for the hatchling familie
 
 **Provenance (fox).** Fox Hatchling, CH-04. Meshy tasks `01a2208d`, `01a2208e-5849` and `01a2208e-fcd7`. The founder approved the shape on November 27, 2026 (model `9dfa2054…`). No local edits. Its rig is a seated one with no legs, so only the ear tips sway.
 
-**Provenance (bear).** Bear Hatchling, CH-05. Meshy tasks `01a22093`, `01a22094` and `01a22095-0686`. One local edit added hind thigh and foot joints and their weights, leaving the mesh unchanged (Astral Bloom `workshop/fixes/bear_paws.py`, from `6fb4b496…` to `d8904835…`). The founder approved the shape on November 27, 2026. The feet step; the ears stay still.
+**Provenance (first bear, retired).** Bear Hatchling, CH-05. Meshy tasks `01a22093`, `01a22094` and `01a22095-0686`. One local edit added hind thigh and foot joints and their weights, leaving the mesh unchanged (Astral Bloom `workshop/fixes/bear_paws.py`, from `6fb4b496…` to `d8904835…`). The founder approved the shape on November 27, 2026. The feet step; the ears stay still.
 
 **Provenance (felt axolotl, D-077).** Written by `shape.py` and `build_model.py` in [experiments/felt-axolotl](../../experiments/felt-axolotl/README.md), December 22, 2026, with no Meshy source and no credits. 34,500 triangles, 28 joints, painted colours with baked shade in alpha, and the patches her face is drawn on (D-080). It is a copy: rebuild it there, copy it here, and update the SHA-256 in `game/src/core/creatures.js` and `game/build.mjs`. `game/src/core/felt.js` adds her colours, wool, yarn and movement, and `game/src/render/felt.js` draws her. Serena accepted the look on her phone, on the test page and then in the game.
+
+**Provenance (felt bear, D-095).** Written by `shape.py` and `build_model.py` in [experiments/felt-bear](../../experiments/felt-bear/README.md), December 22, 2026, with no Meshy source and no credits. 48,009 triangles including the stalks of two tails, 21 joints. It is a copy: rebuild it there, copy it here, and update the SHA-256 in `game/src/core/creatures.js`, `game/build.mjs` and `design/looks.json`.
 
 **Provenance (felt bunny, D-079).** Written by `shape.py` and `build_model.py` in [experiments/felt-bunny](../../experiments/felt-bunny/README.md), December 22, 2026, with no Meshy source and no credits. 44,314 triangles including the stalks of all three tails, 23 joints. It is a copy: rebuild it there, copy it here, and update the SHA-256 in `game/src/core/creatures.js`, `game/build.mjs` and `design/looks.json`. `game/src/core/felt-bunny.js` adds her colours, marks, curls, faces and movement, and `game/src/render/felt-bunny.js` draws her.
 
