@@ -24,6 +24,19 @@ prop(0, 'CH-19-the-mothkeeper.png', (1372, 378, 1462, 526), 'mothkeeper/referenc
      keep=[(1416, 383.5), (1425, 386.5), (1430, 394), (1429, 403), (1425, 409), (1431, 414), (1431, 420), (1442, 430), (1449, 433), (1449, 438), (1445, 440), (1454, 452), (1458, 466), (1456, 482), (1449, 496), (1443, 503), (1440, 507), (1442, 517), (1440, 520), (1416, 522), (1392, 520), (1390, 517), (1394, 507), (1390, 503), (1383, 496), (1377, 482), (1375, 466), (1379, 452), (1387, 440), (1384, 438), (1384, 433), (1391, 430), (1401, 420), (1401, 414), (1407, 409), (1403, 403), (1402, 394), (1407, 386.5)],
      drop=[[(1416, 388), (1423, 391), (1426, 397), (1422, 404), (1419.5, 402.5), (1416.5, 401), (1413, 403), (1410, 404), (1406.5, 397), (1409, 391)]])
 prop(0, 'CH-19-the-mothkeeper.png', (434, 350, 556, 584), 'mothkeeper/reference/CH-19-pole', keep=[(434, 350), (556, 350), (556, 392), (538, 392), (529, 389), (516, 389), (505, 372), (490, 372), (490, 484), (470, 500), (462, 581), (438, 581)], low=110)
+# the smaller things, for Meshy's half-price smart topology
+prop(0, 'CH-01-the-angler.png', (704, 796, 860, 908), 'angler/reference/CH-01-tackle-box', low=130)
+prop(0, 'CH-17-the-gardener.png', (1000, 206, 1042, 326), 'gardener/reference/CH-17-trowel', low=130, drop=[[(1000, 314), (1006.5, 314), (1006.5, 326), (1000, 326)]])
+prop(0, 'CH-17-the-gardener.png', (1332, 228, 1458, 322), 'gardener/reference/CH-17-seed-tray', low=130)
+prop(0, 'CH-19-the-mothkeeper.png', (862, 418, 958, 530), 'mothkeeper/reference/CH-19-notebook', low=130)
+prop(0, 'CH-20-juniper.png', (352, 798, 426, 886), 'juniper/reference/CH-20-apple', low=150)
+prop(0, 'CH-21-bramble.png', (630, 354, 782, 420), 'bramble/reference/CH-21-tool-roll')
+prop(0, 'CH-21-bramble.png', (842, 354, 878, 498), 'bramble/reference/CH-21-chisel')
+prop(0, 'CH-21-bramble.png', (1026, 354, 1090, 498), 'bramble/reference/CH-21-hammer')
+prop(0, 'CH-21-bramble.png', (1210, 354, 1262, 498), 'bramble/reference/CH-21-knife')
+prop(0, 'CH-22-mallow.png', (422, 370, 512, 488), 'mallow/reference/CH-22-mitt', [(435, 467)], low=95)
+prop(0, 'CH-22-mallow.png', (988, 368, 1124, 496), 'mallow/reference/CH-22-recipe-book', low=125, drop=[[(988, 450), (1008, 450), (1012, 466), (1017, 478), (988, 478)], [(988, 400), (998, 400), (1007, 450), (988, 450)]])          # the ribbon loop is made by hand
+prop(0, 'CH-22-mallow.png', (1222, 386, 1484, 466), 'mallow/reference/CH-22-rolling-pin')
 # the rod: outlined by hand, the grip where a hand covers it filled with the cane just above
 im = cv2.imread(P + 'CH-01-the-angler.png'); line = lambda y: 65.5 + (y - 25) * (107.5 - 65.5) / (337 - 25); r = im.copy(); w = 6
 for y in range(183, 227):
