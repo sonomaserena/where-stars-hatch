@@ -111,11 +111,12 @@ export const DOCK = (() => {
     at,
     pond: { centre: at(0, -1.9), radius: 2.35 },
     // the bench faces the pond (-z). Seats are where a sitter's feet stand (the Sit clip moves the
-    // body 0.22 m back onto the seat). The Angler starts in the middle and shifts to the dry end.
+    // body 0.22 m back onto the seat). The Angler shifts to his right, by the jetty, as in his clip (CH-01), which clears
+    // the end you come to from the cottage. How far he goes is the clip's own (ROOM.far in angler.js).
     bench: { x: -0.85, z: 1.3, halfWidth: 0.98, seatHeight: 0.3 },
-    seats: { anglerStart: [-0.95, 1.08], anglerEnd: [-1.55, 1.08], hatchling: [-0.85, 1.3], player: [-0.15, 1.08] },
+    seats: { anglerStart: [-0.49, 1.08], anglerEnd: [-0.15, 1.08], hatchling: [-0.85, 1.3], player: [-1.55, 1.08] },
     lily: [0.15, -0.95],        // the pink lily the frog uses, just off the jetty
-    float: [-1.5, -1.45],       // where the Angler's float rests
+    float: [-1.15, -1.6],      // where the Angler's float rests
     lookSpot: [0.82, -0.9],     // on the jetty, beside the lily
     jetty: { x: 0.95, from: 0.95, to: -1.53, halfWidth: 0.42 },
     lantern: [1.55, 1.15, 2.0], // x, z, height of the lantern globe
@@ -278,8 +279,8 @@ export function buildDecor({ season = 'autumn' } = {}) {
     box(mb, bf, [0, B.seatHeight + 0.3, 0.22], [B.halfWidth, 0.11, 0.035], mix(P.timber, P.plank, 0.5));
     for (const x of [-B.halfWidth + 0.08, 0, B.halfWidth - 0.08]) box(mb, bf, [x, B.seatHeight / 2 - 0.05, 0], [0.04, B.seatHeight / 2 + 0.02, 0.16], P.timber);
     for (const x of [-B.halfWidth + 0.08, B.halfWidth - 0.08]) box(mb, bf, [x, B.seatHeight + 0.15, 0.22], [0.035, 0.18, 0.03], P.timber);
-    // a tackle tin at the dry end
-    box(mb, gf(B.x - B.halfWidth - 0.22, B.z - 0.05), [0, 0.08, 0], [0.13, 0.08, 0.09], hex('#87bdbd'));
+    // a tackle tin at the Angler's end
+    box(mb, gf(B.x + B.halfWidth + 0.24, B.z - 0.05), [0, 0.08, 0], [0.13, 0.08, 0.09], hex('#87bdbd'));
     // lantern post at the land end of the jetty: the light that draws the player over the rise
     const [lx, lz, lh] = D.lantern, lf = gf(lx, lz);
     lathe(mb, lf, [[0.07, 0], [0.055, lh - 0.12], [0.001, lh - 0.12]], P.timber, 8);

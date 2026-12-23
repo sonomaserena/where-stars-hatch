@@ -809,3 +809,14 @@ It doesn't authorize spending beyond Muse's subscription.
 ## D-099 · Where Wonder Sleeps adopts the founder's new title-screen direction
 
 **December 23, 2026. Founder decision.** Serena chose and accepted Pilcrow's six branding/title-screen studies (ten pages) and expressly directed Momo to file the new visual direction without judging the design changes against the older plan. D-031's flat clean-serif exploration and toy-chest composition are superseded for the title screen by the stitched appliqué wordmark with paired stars/chart rings and the fine colored-pencil, left curtain/window and tall worn right bookshelf reference corner. Felt dolls sit limply and remain inanimate; the quiet wall reserves room for independent live title and menu. Maintain original PNGs, revised r02 plan/brief records, and exact asset/manifest links. See [current title screen](title-screen.md) and its production caveats. The next prototype must reconcile lettering/contrast, responsive and reduced-motion states, literal labels and toy scale against the accepted masters; these are implementation checks, not requests to redo the art. Name, rights, final vector/layers, prototype, implementation and device acceptance remain separate. No gameplay change or commercial release in this filing.
+
+## D-100 · The Angler joins the game
+
+**December 23, 2026.** Serena, of his pictures: "AMAZING probably the best one we've made yet." She'll play test him next, so he's in the private build and not yet accepted there. She calls him a boy, so our own notes say "he".
+
+- **The bench is turned round.** Her clip and CH-01 have him scoot to his right with his left hand on the seat he's giving up. The game slid him the other way. Now he moves toward the jetty, and the seats he clears are at the end you reach first from the cottage. Your seat, the float and the tackle tin swapped sides with him.
+- **Making room takes about four seconds**, two small scoots with planted feet, in place of one glide of 1.3. The hatchling waits until his hand comes away. The slide in `scoot` (`game/src/core/angler.js`) has to stay the same curve as his clip, and a test holds it there.
+- **What he does:** watches the float, lifts the rod tip now and then, makes room, and works at the button on snag evenings with the rod across his knee and one line from tip to button to cork. He looks round at you when he speaks. All of it can be chosen in the Test room, under The Angler, and there's a new start beside the dock.
+- **Not in yet:** his walk, wave and brim touch, because he never stands up; the line looping onto his wrist; the knee taps; a Look Closer page.
+- **What players read is unchanged.** Those lines already call the Angler "they". Serena wondered on December 23 about "they" for every resident. That's hers to decide.
+- **Weight:** about 336,000 triangles, against Mrs. Birdsong's 430,000. Checked only in a desktop browser drawing in software, so speed on her phone is unknown.

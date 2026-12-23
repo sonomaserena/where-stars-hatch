@@ -12,6 +12,9 @@ export const FACES = {
   finish: { browDown: 0.3, browFlat: 0.8, half: 0.75, level: 1 },
   mend: { browFlat: 0.5, browWorry: 0.5, mend: 1, small: 1, pitch: 13, yaw: 9 },
   laugh: { browUp: 0.8, laugh: 1, wide: 1, roll: -3 },
+  // the Angler's (CH-01): glad of the company, and bothered by a cardigan button. His clips already turn his head
+  room: { browUp: 0.4, wide: 0.8 },
+  snag: { browWorry: 1, level: 1 },
 };
 
 // 0 before a, 1 from b, eased between

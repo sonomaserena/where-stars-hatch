@@ -11,6 +11,7 @@ import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, r
 import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, dist, onWalkway } from './world.js';
 import { createBirdsong } from './hill.js';
 import { createButton } from './songbird.js';
+import { anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
@@ -53,7 +54,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '' }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '' }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -78,12 +79,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // the evening starts a few steps down the path from the door, facing the way to the dock
   const doorStep = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, 2.0 / RADIUS)));
   // the test room can start a visit up the hill instead, a few steps in front of Mrs. Birdsong
-  const uphill = start === 'hill', begins = uphill ? HILL.at(1.7, -1.6) : doorStep, faces = uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : PLACES.dock;
+  // or on the path to the dock, just before the Angler sees you coming
+  const uphill = start === 'hill', begins = uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : doorStep, faces = uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : PLACES.dock;
   const player = { w: walker(begins, tangent(v.sub(faces, begins), begins)), speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
-  const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0 };
+  const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0 };
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false };
   // the camera starts a little to one side, so the path and the lantern show past the player
   const cam = { heading: rotate(player.w.f, player.w.n, uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
@@ -184,7 +186,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const benchFront = () => at(D.seats.player[0] + 0.1, D.seats.player[1] - 0.28);
   const near = (p, r) => dist(player.w.n, p) < r;
 
-  function say(who, text, opts = {}) { emit('say', { who, text, choices: opts.choices || [], voice: opts.voice }); }
+  function say(who, text, opts = {}) {
+    if (opts.voice === 'angler') { angler.talk = Math.min(3.5, text.length * 0.045); angler.heed = 2.5 + text.length * 0.06; }
+    emit('say', { who, text, choices: opts.choices || [], voice: opts.voice }); }
   function caption(text) { emit('caption', { text }); }
   // a hatchling line in the words for this one's body: an axolotl has frills, not ears (D-024)
   const ownEars = text => EARS[garden.hatched?.family] === 'frills' ? text.replace(/\bears\b/g, 'frills').replace(/\bear\b/g, 'frill') : text;
@@ -197,7 +201,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function makeRoom() {
     if (angler.madeRoom) return;
     angler.madeRoom = true;
-    angler.shift = { from: [...angler.seat], to: [...D.seats.anglerEnd], t: 0 };
+    angler.shift = { from: [...angler.seat], to: [...D.seats.anglerEnd] }; angler.room = 0;
     caption(ANGLER.makeRoom);
     emit('sound', { name: 'shuffle' });
   }
@@ -539,7 +543,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'hatchling' && orchard.held && dist(player.w.n, hatch.w.n) < 2.5) { orchardTap('orchard:give'); return; }
     if (id === 'hatchling' && quirkOpen()) { if (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting') respondQuirk(); else walkTo(hatch.w.n, 'quirk', 0.8); return; }
     if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
-    if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] + 0.15, angler.seat[1] - 0.55), 'talk', 0.3); return; }
+    if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] - 0.42, angler.seat[1] - 0.6), 'talk', 0.3); return; }
     if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
     if (id === 'bench') { sit(); return; }
     if (id === 'button') { if (button.flying) return; if (dist(player.w.n, button.n) < 2.4) greetButton(); else walkTo(button.st.at === 'hat' ? birdsong.talkSpot() : HILL.at(...(button.st.at === 'chair' ? [2.35, 0.0] : [1.55, -0.25])), 'button', 0.3); return; }
@@ -811,13 +815,16 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // close enough to see it happen: the Angler shifts along once the player is nearly at the bench
     if (!angler.madeRoom && visit.time > 1 && dist(player.w.n, at(D.bench.x, D.bench.z)) < 2.4) makeRoom();
     if (angler.shift) {
-      angler.shift.t = Math.min(1, angler.shift.t + dt / 1.3);
-      const t = smooth(angler.shift.t);
+      const t = scoot(angler.room);
       angler.seat = [angler.shift.from[0] + (angler.shift.to[0] - angler.shift.from[0]) * t, angler.shift.from[1]];
-      if (angler.shift.t >= 1) angler.shift = null;
+      if (angler.room >= ROOM.free) angler.shift = null;
     }
+    if (angler.room != null) angler.room += dt;
+    angler.heed = Math.max(0, angler.heed - dt); angler.talk = Math.max(0, angler.talk - dt);
     angler.bob += dt;
     angler.tip = angler.activity === 'snag' ? 0.2 + Math.sin(angler.bob * 2.3) * 0.05 : Math.sin(angler.bob * 0.7) * 0.04 + (Math.sin(angler.bob * 0.23) > 0.92 ? 0.12 : 0);
+    if (angler.lift != null && (angler.lift += dt) >= LIFT) angler.lift = null;
+    if (angler.lift == null && (angler.kick === 1 || Math.sin(angler.bob * 0.23) > 0.995)) angler.lift = 0;
     angler.kick = Math.max(0, (angler.kick || 0) - dt * 2.5); angler.tip += Math.sin(angler.kick * Math.PI) * 0.14;
     if (angler.activity === 'snag' && nearBench && angler.madeRoom && !angler.shift) {
       angler.snagT += dt;
@@ -915,7 +922,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function benchPose() {
     const fr = D.frame, up = at(-0.6, 0.6);
-    return { pos: place(fr, -0.8, 3.1, 5.3), target: place(fr, -0.95, 0.2, -0.6), up };
+    return { pos: place(fr, -0.72, 3.1, 5.3), target: place(fr, -0.75, 0.2, -0.6), up };
   }
   // low, from the path a little to one side of the cushion, with the door and its jamb beyond
   function cushionPose() {
@@ -1368,8 +1375,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const key = marks.map(m => m.stage + (m.reached ? 1 : 0)).join();
     frame.marksChanged = key !== frame.marksKey; frame.marksKey = key; frame.marks = marks;
     frame.morning = visit.morning;
-    const A = frame.angler, seat = seatPoint(angler.seat);
+    const A = frame.angler, held = heldMoment(heldAngler, angler.bob);
+    const seat = seatPoint(held ? [D.seats.anglerStart[0] + ROOM.far * (held.clip === 'MakeRoom' ? scoot(held.at) : held.moved ? 1 : 0), D.seats.anglerStart[1]] : angler.seat);
     A.pos = surface(seat); A.quat = basisQuat(seat, facePond(seat));
+    const now = held || anglerClip({ room: angler.room, lift: angler.lift, snagged: angler.activity === 'snag' }); A.clip = now.clip; A.at = now.at;
+    // he looks round at you while he's talking to you
+    A.face = anglerFace(A.clip, A.at); A.talk = angler.talk; A.t = angler.bob; A.yaw = angler.heed > 0 && A.clip === 'Fish' ? glance(signedAngle(facePond(seat), toward({ n: seat }, player.w.n), seat)) : 0;
     // the rod: held at the lap, reaching out over the water to the float
     const fr = D.frame, grip = surface(at(angler.seat[0] + 0.12, angler.seat[1] - 0.32), 0.42);
     const floatN = at(D.float[0], D.float[1]), floatP = surface(floatN, 0.03 + Math.sin(angler.bob * 1.7) * 0.008);

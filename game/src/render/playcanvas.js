@@ -299,8 +299,10 @@ export function createRenderer(canvas) {
     },
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
-    // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file
-    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, armsIn = 0, free = [], lap = null, poses = {} }) {
+    // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
+    // cloth of theirs that catches the light its own way, from the same file. once: clips that play through and stop. sits: they
+    // never leave their seat, so the game does all the sliding along it
+    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }); app.assets.add(asset);
@@ -308,9 +310,9 @@ export function createRenderer(canvas) {
       };
       const [resource, weave] = await Promise.all([load('container', model, 'model/gltf-binary', name + '.glb'), load('texture', grain, 'image/webp', 'felt-grain.webp')]);
       weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
-      const holder = new Entity(name), who = wool.stand(resource, { grain: weave }), e = who.entity, durations = {}; e.name = name;
+      const holder = new Entity(name), who = wool.stand(resource, { grain: weave, looks }), e = who.entity, durations = {}; e.name = name;
       e.addComponent('anim', { activate: true });
-      for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !['Sit', 'Greeting'].includes(a.resource.name)); }
+      for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !once.includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
       const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [] });
@@ -324,6 +326,7 @@ export function createRenderer(canvas) {
       // movements when she's knitting, and a blink every few seconds. lively: false when motion is reduced
       doll.live = (dt, { lively = true, knitting = false, act = null } = {}) => {
         if (!holder.enabled) { lapK = null; return; }
+        if (sits) { const r = e.findByName('Root'), at = r.getLocalPosition(); r.setLocalPosition(0, at.y, at.z); }
         const fresh = lapK == null, now = acts?.now || {}, away = Math.max(now.point || 0, now.fix || 0, now.knob || 0);
         const down = lap && doll.state.current === 'Sit' ? 1 : 0; lapK = lapK == null ? down : lapK + Math.max(-dt * 2.5, Math.min(dt * 1.6, down - lapK));
         if (lapK > 0) doll.hold(lap, lapK * lapK * (3 - 2 * lapK));
@@ -338,6 +341,7 @@ export function createRenderer(canvas) {
       };
       // a spot measured from her head bone, and which way her face is turned: where Button stands
       const crownAt = new Vec3(); doll.crown = p => { const h = e.findByName('Head').getWorldTransform(), q = h.transformPoint(crownAt.set(p[0], p[1], p[2])), d = h.transformVector(new Vec3(0, 0, 1)); return { pos: [q.x, q.y, q.z], ahead: [d.x, d.y, d.z] }; };
+      doll.bone = (name, p = [0, 0, 0]) => { const b = e.findByName(name), at = b.getWorldTransform().transformPoint(new Vec3(p[0], p[1], p[2])), r = b.getRotation(); return { pos: [at.x, at.y, at.z], quat: [r.x, r.y, r.z, r.w] }; };
       doll.now = acts?.now || {}; doll.wear = season => { const knitted = acts?.wear(season), felt = skin.wear(season); return knitted || felt; };
       return doll;
     },

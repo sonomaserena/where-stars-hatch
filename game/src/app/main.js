@@ -1,7 +1,7 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { GESTURES, pose as birdPose } from '../core/acting.js';
-import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
+import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
 import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
@@ -15,6 +15,7 @@ import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, lapKnittingMesh, lapBookMesh, LAP, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
+import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, BUTTON, BIRDSONG } from '../core/content.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
@@ -96,6 +97,9 @@ const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; }
 // Mrs. Birdsong's own model comes down meanwhile too. The single-page build doesn't carry her, and keeps the stand-in
 const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-birdsong', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-birdsong-skin'].map(k => window.__asset(k)))
   .then(([model, grain, js, wasm, skin]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes, skin: skin.bytes })).catch(err => { console.error(err); return null; });
+// and the Angler's, with his rod. He's the one you meet first, but he's a walk away from the doorstep
+const anglerReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'].map(k => window.__asset(k)))
+  .then(([model, grain, js, wasm, skin, rod]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes, skin: skin.bytes, rod: rod.bytes })).catch(err => { console.error(err); return null; });
 // and Button, who is small enough to come along with her
 const buttonReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('resident-button').then(a => a.bytes).catch(err => { console.error(err); return null; });
 mark('titleShown');
@@ -165,7 +169,7 @@ async function begin(g) {
   let bird = standInBird;
   mark('dollReady');
   // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
-  // a stand-in until residents have their own models
+  // a stand-in for a page without his own model
   angler.tint('Knit sweater', [0.55, 0.72, 0.5]);
   angler.tint('Corduroy', [0.62, 0.48, 0.36]);
   const hat = R.node(hatMesh(), 'prop');
@@ -195,13 +199,24 @@ async function begin(g) {
       her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
   });
+  // The Angler himself (CH-01), in his own felt and yarn. "looks" is his straw, curls and jersey, from his character file
+  // (experiments/felt-angler/angler.json): the shared settings turned his dark curls dusty
+  const himself = anglerReady.then(async files => {
+    if (!files) return;
+    try {
+      const him = await R.loadResident(files, { name: 'The Angler', sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
+        looks: { hair2: { glow: [0.07, 0.032, 0.013], hollow: [0.30, 0.18, 0.10] }, hair: { glow: [0.40, 0.33, 0.22], hollow: [0.42, 0.28, 0.15] }, knit: { glow: [0.22, 0.20, 0.13], hollow: [0.22, 0.19, 0.10] } } });
+      const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
+      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; mark('anglerReady');
+    } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
+  });
   // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
   herself.then(() => buttonReady).then(async bytes => {
     if (!bytes || !parts.bird.live) return;
     try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); R.stage.include(parts.button); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
     catch (err) { console.error(err); errors.push('Button: ' + (err.message || err)); }
   });
-  await Promise.race([herself, new Promise(r => setTimeout(r, 6000))]);
+  await Promise.race([Promise.all([herself, himself]), new Promise(r => setTimeout(r, 6000))]);
   // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
@@ -213,7 +228,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -542,6 +557,7 @@ function draw(f, dt = 1 / 60) {
   if (P.carry > 0.01) P.player.hold(CARRY.bones, P.carry * P.carry * (3 - 2 * P.carry));
   P.angler.set(f.angler.pos, f.angler.quat);
   P.angler.show(f.angler.show);
+  if (P.angler.live) drawAngler(f, dt);
   const Bd = f.birdsong;
   P.bird.show(Bd.show);
   // coming into view she is already in her pose; seen, she sits down or gets up as it happens
@@ -582,9 +598,11 @@ function draw(f, dt = 1 / 60) {
   P.frog.show(f.frog.visible);
   if (f.frog.visible) { P.frog.set(f.frog.pos, f.frog.quat); P.throat.local(P.F.throatAt, null, [f.frog.puff, f.frog.puff, f.frog.puff]); }
   P.ripples.forEach((r, i) => { const x = f.frog.ripples[i]; r.show(!!x && f.frog.visible); if (x && f.frog.visible) { r.set(x.pos, x.quat, [x.scale, 1, x.scale]); r.brightness(x.alpha * 0.8); } });
-  P.rod.set(f.rod.grip, f.rod.quat, [1, f.rod.length, 1]);
-  P.line.set(f.rod.line.pos, f.rod.line.quat, [1, f.rod.line.length, 1]);
-  P.float.set(f.rod.float, f.rod.floatQuat);
+  if (!P.angler.live) {
+    P.rod.set(f.rod.grip, f.rod.quat, [1, f.rod.length, 1]);
+    P.line.set(f.rod.line.pos, f.rod.line.quat, [1, f.rod.line.length, 1]);
+    P.float.set(f.rod.float, f.rod.floatQuat);
+  }
   // glows face the camera and grow toward dusk
   f.halos.forEach((h, i) => {
     const toCam = v.norm(v.sub(f.camera.pos, h.pos)), side = Math.abs(toCam[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
@@ -693,6 +711,21 @@ function drawButton(b) {
   const a = place(b.from), at = b.to ? along(a, place(b.to), b.k) : a, { turns, chest, more } = rig(P.buttonX, b.pose);
   more.shade = b.shade; P.button.pose(turns, chest, more); P.button.set(at.pos, at.quat);
   game.button.seen(v.add(at.pos, v.mul(v.norm(at.pos), 0.13)));
+}
+// the Angler: his clip, his face, and the rod in his hand with its line out to the cork, or caught on his button
+const stretch = (node, from, to) => { const d = v.sub(to, from), l = v.len(d); node.set(from, quatFromY(v.mul(d, 1 / (l || 1))), [1, l, 1]); };
+function drawAngler(f, dt) {
+  const P = parts, A = f.angler, him = P.angler, lively = !reduced(); for (const n of [P.rod, P.line, P.float]) n.show(A.show);
+  if (!A.show) { P.rodDown = null; P.dangle.show(false); return; }
+  const fresh = P.rodDown == null, timed = A.clip === 'MakeRoom' || A.clip === 'Lift', fishing = A.clip === 'Lift' ? 0.3 : 0.5;
+  him.play(A.clip, 1, timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
+  him.live(dt, { lively, act: { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw } });
+  const want = A.clip === 'Button' ? 1 : 0; P.rodDown = fresh ? want : P.rodDown + clamp(want - P.rodDown, -dt * 2.2, dt * 2.2);
+  const rod = rodAt(him.bone(ROD.bone), A, P.rodDown), k = smooth(P.rodDown); P.rod.set(rod.pos, rod.quat);
+  const up = v.norm(A.pos), snag = him.bone(BUTTON_AT.bone, BUTTON_AT.p).pos, hang = corkAt(snag, A);
+  const cork = v.lerp(f.rod.float, hang, k); P.float.set(cork, f.rod.floatQuat, [0.7, 0.7, 0.7]); P.dangle.show(k > 0.5);
+  // one line all the way: tip to cork, or tip to button and on down to the cork
+  if (k > 0.5) { stretch(P.line, snag, rod.tip); stretch(P.dangle, v.add(cork, v.mul(up, 0.1)), snag); } else stretch(P.line, v.add(cork, v.mul(up, 0.1)), rod.tip);
 }
 // the test room's choice for Mrs. Birdsong: a face held, or a gesture over and over with a rest between
 let birdHeld = null;   // local checks stop her at one moment: __wsh.tryBird('mend', 3)

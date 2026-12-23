@@ -27,6 +27,8 @@ Run from the repository root. Needs numpy below 2.6, scipy, trimesh, embreex, rt
 
 ## For whoever brings the Angler into the game
 
+Done on December 23, 2026 ([D-100](../../design/decisions.md#d-100--the-angler-joins-the-game)). The bench was turned round to match the clip. `rod_for_game.py` thins his rod for the phone.
+
 - The finished model is `experiments/felt-angler/angler-finished.glb`. It isn't in `assets/residents/` because Serena hasn't accepted it yet. Copy it there as `angler.glb`, then run `skin.py` without flags to write its skin.
 - Give `stand()` the `looks` from `experiments/felt-angler/angler.json`, or the curls go dusty.
 - The rod hangs on the `Grip.R` bone, .17 from its butt. The file says so under `extras.holds`.

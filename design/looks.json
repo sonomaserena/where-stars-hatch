@@ -65,12 +65,20 @@
     },
     {
       "id": "angler",
-      "model": "assets/doll/h-doll-slim-half-light-packed.glb",
-      "sha256": "b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9",
+      "model": "assets/residents/angler.glb",
+      "sha256": "9d37bb97df2bf8feb38391697006594e3ef67485dc992450434bbabb6ca10071",
       "target": "concept-art/characters/CH-01-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-01-angler-motion-study-r01.mp4",
       "state": "unchecked",
-      "note": "Played by the shared test doll. Not yet compared with the sheet. Filmed December 22, 2026; read the clip notes before building their own model. They list what it needs."
+      "note": "Serena, of his pictures outside the game, December 23, 2026: “AMAZING probably the best one we've made yet.” In the game since D-100, and waiting for her play test there. Differs from the sheet: curls fewer and rounder, the rod doesn't bend, one hand on the rod and one in his lap, shoes yellower. The single-page build is too small to hold him and still shows the tinted doll."
+    },
+    {
+      "id": "angler-rod",
+      "model": "assets/residents/angler-rod.glb",
+      "sha256": "35a3c106045503ce5d7598a4811b6939d76c92b71273fcc30b9947d17b6b9981",
+      "target": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "state": "unchecked",
+      "note": "The Angler's sculpted rod and cork, thinned for the phone (D-100). The sheet's rod bends and this one is straight. Waiting for Serena's play test."
     },
     {
       "id": "mrs-birdsong",
