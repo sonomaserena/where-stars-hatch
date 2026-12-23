@@ -1,0 +1,35 @@
+{
+  "code": "LGT-002",
+  "revision": 1,
+  "category": "lighting",
+  "title": "Atmosphere & Astral Horizon",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "Crisp air, layered low mist, warm dawn horizon, night moon halo, fog/glow stack and close astral detail; soft depth falloff and quiet horizon beauty.",
+  "materials": "Separate translucent fog, halo, gradient and local light layers; stable base colors and muted glow.",
+  "scale": "Illustrative 100/40/15% fog and 10% shadow-detail targets; test actual device/visibility.",
+  "states": "Six clarity/glow states, depth layers, horizon and halo track, swatches, reduced effects and transitions.",
+  "clearances": "Maintain atmosphere separate from structure/adornment, paths and door/character visibility, no white-out or bright flash.",
+  "variation": "Clear through mist, atmospheric state and user reduced-motion/effect preferences; sky follows real versus symbolic boundaries.",
+  "sourceStatus": "art-approved"
+}

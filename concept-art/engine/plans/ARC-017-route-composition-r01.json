@@ -1,0 +1,27 @@
+{
+  "code": "ARC-017",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Midnight Railway Route Composition",
+  "references": [
+    {
+      "path": "design/midnight-railway.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    }
+  ],
+  "identity": "A short atmospheric scenic single track between two concealed woodland arch portals, separate cottage, pond, reed edge, forest habitats and walking route; quiet warm windows, foliage concealment, close/mid/Little Universe camera cues.",
+  "materials": "Mossy stone, leaf litter, woodland ground, timber rails, sage plants, warm window glow.",
+  "scale": "Illustrative schematic of short scenic stretch and camera-distance views; actual spherical globe, route and vehicle clearance unmeasured.",
+  "states": "Plan/Little Universe view, two portal identities, hidden recessed path, close/mid/whole view, train absent/present and unblocked routes.",
+  "clearances": "No globe loop, visible teleport, station, blocked habitat or essential path; preserve entire walkable spherical planet and existing cottage placement.",
+  "variation": "Adjust route and train size at measured blockout; conceal both ends, not off-world map or new geography.",
+  "sourceStatus": "art-approved"
+}

@@ -1,0 +1,31 @@
+{
+  "code": "PRP-029",
+  "revision": 1,
+  "category": "prop",
+  "title": "Starletter Fold & Flight",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Folded parchment and indigo celestial paper bird derived from one sealed letter; cream/indigo faces with gold stars, magical fold/flight/landing/restored paper; static alternative.",
+  "materials": "Matte paper, score lines, wax, ribbon and subtle amber stitched-like chart ornament, no additional wildlife or inventory object.",
+  "scale": "Illustrative 12 cm wingspan, 135° wing fold, 18 cm turning clearance, 16×11 cm letter; real hand only reference, actual doll scale unverified.",
+  "states": "Sealed/unseal/fold/bird; takeoff/glide/bank/hover; land/unfold/letter restored; perched, folded and flat static; day/night.",
+  "clearances": "Preserve one letter identity, private content, no required animation, no glued or clipped wings or collision; optional alternate courier.",
+  "variation": "Silent gentle delivery, any valid book route remains available.",
+  "sourceStatus": "art-approved"
+}

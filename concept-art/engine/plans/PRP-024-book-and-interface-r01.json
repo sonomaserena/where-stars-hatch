@@ -1,0 +1,31 @@
+{
+  "code": "PRP-024",
+  "revision": 1,
+  "category": "prop",
+  "title": "Correspondence Book & Interface",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Portable indigo cloth-bound correspondence book with brass star, pressed flowers, parchment, wax and ribbon. Contacts/Letters/Parcels share one per-garden history, live accessible responsive overlay from anywhere, example contacts/messages are invented synthetic placeholders.",
+  "materials": "Indigo painted cloth, warm parchment, mulberry wax seal, brass and muted botanical accents; readable live UI independent of decorative art.",
+  "scale": "Illustrative book, phone/tablet mockups, focus and scaling 100–200%; actual on-device sizing and contrast unverified.",
+  "states": "P1 closed/open/spine/details, three tabs, thread/read/reply/archive, compose/gift, pending/claimed and quiet notification; P2 empty/queued/unread/disabled/privacy, offline drafts, accept/decline, archive/delete, block/mute/report, accessibility and unified exactly-once flow.",
+  "clearances": "No in-world cellphone, stranger contact, public presence/read receipt, paygate or pressure; scoped private access, no real data, one delivery/claim with authorized recipient. Free-form messaging only when protections verified.",
+  "variation": "Resident authored correspondence vs consenting real invited person; book/mailbox/desk are alternate views, not separate record routes.",
+  "sourceStatus": "art-approved"
+}

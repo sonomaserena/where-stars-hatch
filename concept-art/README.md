@@ -237,3 +237,15 @@ The founder accepted Pilcrow's six BRD assignments (ten original PNG pages). See
 ## Book of Two Stars concepts — December 23, 2026
 
 Five founder-accepted onboarding/interface assignments from Pilcrow (eight original pages): [current onboarding specification](../design/book-of-two-stars.md), [Asset Register](../design/asset-register.json), [manifest](manifest.tsv). Retrospective first plans record art approval and page-specific production caveats. No actual UI or code change.
+
+## Starpost focused concepts — December 23, 2026
+
+Nine additional founder-accepted Pilcrow assignments, ten original pages, complete all eleven Starpost concept assignments alongside the previously accepted display and system studies. See [Starpost](../design/starpost.md), [Asset Register](../design/asset-register.json) and [manifest](manifest.tsv). Retrospective first records identify production caveats; no game-ready assets or runtime validation claimed.
+
+## Midnight Railway concepts — December 23, 2026
+
+Six founder-accepted original Pilcrow pages complete required railway concept coverage. See [Midnight Railway](../design/midnight-railway.md), [Asset Register](../design/asset-register.json) and [manifest](manifest.tsv). Retrospective first plans preserve art and identify production-only scale/route/clearance notes. No game-ready models, route or runtime validation claimed.
+
+## World dressing and atmosphere — December 23, 2026
+
+Ten founder-accepted Pilcrow pages close the existing 214 required assignments. See [Visual Specification](../design/visual-spec.md), [Asset Register](../design/asset-register.json) and [manifest](manifest.tsv). COL-027/COL-028 are decoration overlays only; existing ARC-001 cottage and garden stay unchanged. Retrospective plans document actual art, production caveats and boundaries. Additional Mrs. Birdsong sheets are planned by the founder; not counted in this existing register. Concept approval is not production completion.

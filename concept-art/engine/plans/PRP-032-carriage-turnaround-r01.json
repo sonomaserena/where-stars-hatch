@@ -1,0 +1,27 @@
+{
+  "code": "PRP-032",
+  "revision": 1,
+  "category": "prop",
+  "title": "Midnight Railway Carriage",
+  "references": [
+    {
+      "path": "design/midnight-railway.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    }
+  ],
+  "identity": "Two matching repeatable mulberry-and-sage passenger carriages, aged brass star/crescent, carefully arched roof and tall arched windows, warm interior light and curtain. Bogie/swivel wheels, loop coupling and soft buffers; no identifiable passengers or playable interior.",
+  "materials": "Painted wood, aged brass, matte cloth curtains, warm glass; matching locomotive palette.",
+  "scale": "Illustrative 38 cm length, 12 cm doll, 16.5 mm track gauge and ±18° carriage sway; unvalidated.",
+  "states": "Hero paired carriages, front/side/three-quarter, bogies/couplings, curtain/window and glow, roof, curve and clearance.",
+  "clearances": "Common gauge, coupling swing and buffer gap, bogie yaw, body overhang, grade/curve/portal clearance, no player boarding.",
+  "variation": "Two carriages as production target, variant window glow only; no gameplay doors or actual passenger identities.",
+  "sourceStatus": "art-approved"
+}

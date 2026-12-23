@@ -1,0 +1,35 @@
+{
+  "code": "SKY-002",
+  "revision": 1,
+  "category": "cosmos",
+  "title": "Symbolic Gardens",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "One symbolic solo birth star or two equal shared birth stars, subtle constellation/thread/chart ring art, four seasonal moods and stable personalized derived sky identity, plain symbolic alternative when chart data unknown. Synthetic examples only, no score/prediction.",
+  "materials": "Quiet colored star/nebula accents, faint dotted symbolic rings, soft warm/cool sky palette with garden motifs; no private data embedded.",
+  "scale": "Illustrative sky/pattern framing, actual Wander/Little Universe views and deterministic seed not tested.",
+  "states": "Solo/shared, chart ring, season moods, intertwined shared motifs, unknown-time plain symbolic sky, birth-star/ring and full/minimal readability examples.",
+  "clearances": "Preserve real sky and actual time/day cycle separately from symbolic identity; no birth-data transmission, identifying output, romantic assumption or hierarchy. No mandatory new physical inlay/geometry or crop covering cottage/path.",
+  "variation": "Unknown inputs use explicitly symbolic alternatives; all gardens equally beautiful; stable selected derived accents and optional subtle symbolic overlay.",
+  "sourceStatus": "art-approved"
+}

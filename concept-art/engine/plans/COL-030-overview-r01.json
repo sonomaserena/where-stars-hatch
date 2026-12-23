@@ -1,0 +1,35 @@
+{
+  "code": "COL-030",
+  "revision": 1,
+  "category": "effect",
+  "title": "Living Atmosphere Overview",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "FX-005 firefly glow, FX-006 pond ripples, FX-007 chimney smoke; quiet sparse light points, local frog/fish/ambient ripple origins, soft smoke curls and balanced combined night.",
+  "materials": "Muted amber soft halo, shallow surface rings and translucent cool smoke, no glitter/sharp bloom.",
+  "scale": "Illustrative intensity/opacity/trail length and comparative staging only.",
+  "states": "Firefly glow/trail/density, ambient and sourced ripples, smoke curl/wind, combined night, isolated motion/density and reduced/static/off alternatives.",
+  "clearances": "No excessive trails, swarm wall, obscured paths, unrelated wildlife or extra collision. Actual species and encounter schedule remain authoritative.",
+  "variation": "Ambient versus local ripple causes, faint/ambient/lively, quiet still and reduced settings.",
+  "sourceStatus": "art-approved"
+}

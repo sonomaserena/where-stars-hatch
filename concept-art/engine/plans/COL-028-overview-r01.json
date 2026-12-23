@@ -1,0 +1,35 @@
+{
+  "code": "COL-028",
+  "revision": 1,
+  "category": "decor",
+  "title": "Holiday Kit Overview",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "Optional winter-holiday decorative kit: existing tree with ornaments and warm lights, wreath, festive window, lights/lanterns, garland, ribbons, gifts, ornaments, food accents. Core season independent.",
+  "materials": "Matte pine, warm muted natural paper/ceramic/wood ornaments, fabric ribbons, warm lanterns, no neon or flash.",
+  "scale": "Illustrative same-context size and nominal >60 cm path; adapt to actual ARC cottage and existing foliage.",
+  "states": "Holiday placement, lit/unlit, mounting/clearance, cottage/pond/path scale/finishes.",
+  "clearances": "No cottage renovation, new tree geometry, blocked openings, path obstructions or loss of habitat; no holiday required for winter beauty.",
+  "variation": "Holiday overlay on/off separate from cozy and core season, stable mounts across lit/unlit.",
+  "sourceStatus": "art-approved"
+}

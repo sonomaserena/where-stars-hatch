@@ -1,0 +1,27 @@
+{
+  "code": "ARC-017",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Midnight Railway Encounter States",
+  "references": [
+    {
+      "path": "design/midnight-railway.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    }
+  ],
+  "identity": "Rare quiet night encounter: empty track, distant warm cue, one steam locomotive with about two carriages emerges, slow short traverse then concealed departure; quiet after. Sound-independent visual cue, reduced-motion still equivalent and optional resident viewing at separate path.",
+  "materials": "Warm headlamp and window light, subdued steam, mulberry/sage/brass vehicle, woodland background.",
+  "scale": "30–60s illustrative traverse comfort range; no public clock/countdown, no measured timing or sound level.",
+  "states": "Before/cue/arrival/traverse/after, one pass; soft sound and visual cues, reduced motion/static, resident optional observation, explicit no station/boarding/reward.",
+  "clearances": "Keep track and path separate; no collision/pursuit/startle, no false unscheduled audio cue; deterministic schedule shared per garden and no missed-event backlog.",
+  "variation": "One/two eligible nights per week, quiet default, muted and reduced-motion alternatives, no player obligation.",
+  "sourceStatus": "art-approved"
+}

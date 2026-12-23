@@ -1,0 +1,35 @@
+{
+  "code": "COL-029",
+  "revision": 1,
+  "category": "effect",
+  "title": "Weather Effects Overview",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "FX-001 rain, FX-002 snow, FX-003 leaves, FX-004 petals; light/steady precipitation, seasonal drift and subtle wet sheen/snow accumulation/leaf-petal scatter.",
+  "materials": "Soft bounded translucent streaks, felt/paper-like flakes, warm leaves, rose petals, ground materials unchanged except legitimate seasonal weather layer.",
+  "scale": "Illustrative particle intensity 15/60/100%, ground footprint and start/mid/end to verify.",
+  "states": "Light/steady rain, light/steady snow, leaves/petals, particle silhouettes, accumulation, density and reduced/static/off.",
+  "clearances": "No routes/habitats/controls obstructed, no storms/flash, no forced delay, no items spoil. Core weather independent of holiday overlays.",
+  "variation": "Weather appropriate to seasonal states and player settings, no enforced effects; retain actual settled season from COL-026.",
+  "sourceStatus": "art-approved"
+}

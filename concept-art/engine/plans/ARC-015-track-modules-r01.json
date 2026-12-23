@@ -1,0 +1,27 @@
+{
+  "code": "ARC-015",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Midnight Railway Track Modules",
+  "references": [
+    {
+      "path": "design/midnight-railway.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    }
+  ],
+  "identity": "Quiet modular single line of brass-toned rails on weathered timber sleepers, moss-settled stone ballast, straight, curve, grade, transition modules, flush separate paths and no blocking gate.",
+  "materials": "Weathered timber, moss/stone ballast, muted brass rails/fishplates, soft woodland bed.",
+  "scale": "Illustrative 30 cm module, curve R30 cm / 45°, 16.5 mm gauge, 10 mm clearance and 25 mm path separation; no measured common game scale.",
+  "states": "Straight/curve/slope/transition, rail joint and sleeper peg, profile/ballast, train/doll/route envelope, assembly sequence and scale.",
+  "clearances": "Actual vehicle/coupler sweep, rail continuity and accessible separated pedestrian route; no collision or crossing delays.",
+  "variation": "Adjust short track length, radius and grade only after measured globe blockout, no planet size change.",
+  "sourceStatus": "art-approved"
+}

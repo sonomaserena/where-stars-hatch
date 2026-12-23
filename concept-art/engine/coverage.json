@@ -109,28 +109,28 @@
     "referenceIndex": "CF-03, CF-06B",
     "required": "planters, fairy lights, lantern strings, Christmas tree, ornaments, wreaths, ribbons, garland, windows, gifts, candles, table/path dressing; D-030 correspondence board and private/shared display study (design/starpost.md).",
     "panels": "Matched season-only, cozy-only, festive-only and combined views; mounts, lit/unlit, clearance and static alternative.",
-    "status": "reference indexed; production coverage open"
+    "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "lighting": {
     "category": "Lighting and atmosphere",
     "referenceIndex": "CF-03, CF-04, CF-05A",
     "required": "dawn, afternoon, dusk, night × seasons; fog, shadow, glow, Astral Horizon",
     "panels": "One fixed garden camera at each phase; neutral swatches, path and face values; Wander and Little Universe rim comparison.",
-    "status": "reference indexed; production coverage open"
+    "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "effect": {
     "category": "Ambient effects",
     "referenceIndex": "CF-06B, CF-05A",
     "required": "rain, snow, leaves, petals, fireflies, ripples, smoke, sky particles",
     "panels": "Start, middle, end over fixed ground; particle footprint, density ceiling, frozen equivalent and gameplay exclusion.",
-    "status": "reference indexed; production coverage open"
+    "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "cosmos": {
     "category": "Sky and symbolic cosmos",
     "referenceIndex": "CF-04",
     "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens",
     "panels": "Fixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.",
-    "status": "reference indexed; production coverage open"
+    "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "branding": {
     "category": "Brand identity and opening screen",

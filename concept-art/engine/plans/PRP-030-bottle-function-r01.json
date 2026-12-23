@@ -1,0 +1,31 @@
+{
+  "code": "PRP-030",
+  "revision": 1,
+  "category": "prop",
+  "title": "Starpost Bottle",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Rounded clear sea-tinted glass bottle with snug cork/wax, blue ribbon, brass star charm, parchment rolled letter; quiet dock drift, retrieve/open, solo washback or shared intended-recipient delivery.",
+  "materials": "Transparent glass, natural cork, matte fibrous paper, wax/ribbon and brass; soft lantern glow.",
+  "scale": "Illustrative 18 cm bottle, 6 cm diameter, 2 mm wall, 0.5 mm neck fit, hand scale reference only.",
+  "states": "Sealed/unsealed/open/letter, upright drift and shore, reach/lift/open, solo/shared return, day/dusk/night and neck fit.",
+  "clearances": "Retrieval from safe reachable dock edge, no wading, no snag, no punitive timer or loss. One logical delivery, intended recipient only.",
+  "variation": "Solo later return, shared other authorized person's find, static/remote alternative without waiting for scene.",
+  "sourceStatus": "art-approved"
+}

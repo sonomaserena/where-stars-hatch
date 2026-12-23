@@ -1,0 +1,31 @@
+{
+  "code": "COL-043",
+  "revision": 1,
+  "category": "prop",
+  "title": "Stationery & Envelopes",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Matte cream, indigo, pond sage, dust blue and blush paper/envelopes with botanical, pond, celestial and fungi motifs; folded/private interiors; shared resident paper and freely selected player paper, reuse Mercury letters.",
+  "materials": "Fibrous matte paper, linen weave, felted card edges, wax and twine; no adhesive gloss.",
+  "scale": "Illustrative 16×11, 12×8, 9×6 cm envelope families, no measured fit.",
+  "states": "Resident/player paper, envelope sizes/colors, flat/fold/slide/seal, motif grid and material/color, mailbox/book scale.",
+  "clearances": "Keep written content private; live readable words where authorized, sealed/picture-face displays otherwise; no real addresses or mandatory postage.",
+  "variation": "Choose color and motif independently, preserve existing Mercury-letter identity.",
+  "sourceStatus": "art-approved"
+}

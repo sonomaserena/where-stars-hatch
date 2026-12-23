@@ -1,0 +1,35 @@
+{
+  "code": "COL-028",
+  "revision": 1,
+  "category": "decor",
+  "title": "Decor Overlay Comparison",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "Independent core season, cozy and festive decoration channels on same existing cottage/garden; base season-only, cozy-only, festive-only, combined lit and combined unlit reference.",
+  "materials": "Core season and geometry stay fixed; only cloth, lantern, local glow, wreath, ornaments, garlands, gifts and other overlay motifs change.",
+  "scale": "Same-camera concept target, actual mounts and paths not measured.",
+  "states": "A base, B cozy only, C festive only, D combined lit, E combined unlit; keys, path/door/window clearance, lamps on/off.",
+  "clearances": "Use ARC-001 accepted exterior and COL-026 season geometry; doors/windows/paths remain open. No new building, bridge, paths or tree geometry.",
+  "variation": "All four independent overlay combinations valid at any allowed season; lit/unlit independent of both time and decor.",
+  "sourceStatus": "art-approved"
+}

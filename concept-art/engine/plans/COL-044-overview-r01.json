@@ -1,0 +1,31 @@
+{
+  "code": "COL-044",
+  "revision": 1,
+  "category": "prop",
+  "title": "Wax Seals & Stamps",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Wax seal family in burgundy, indigo, sage, dusty blue and muted cream; stars/moon/botanical/pond/fungi/celestial embossing, interchangeable aged brass tools, perforated decorative cottage stamps.",
+  "materials": "Matte-edged soft wax, aged brass, flecked paper; no mandatory postage currency.",
+  "scale": "Illustrative 22 mm seal, 12×8 cm envelope, hand scale not player measurement.",
+  "states": "Wax colors/gloss, six motifs, stamp handles/heads, decorative postage-like art, melt/pour/press/lift study, sealed/opened/broken and free choice.",
+  "clearances": "No required hot-wax interaction or currency; keep seal and message privacy independent, editable clean patterns.",
+  "variation": "Free color/motif/stamp pairing; no locked or rarity/reward flags.",
+  "sourceStatus": "art-approved"
+}

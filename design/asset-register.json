@@ -1304,14 +1304,20 @@
       "name": "Day-phase study",
       "category": "lighting",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/LGT-001-phase-comparison-r01.png"
+      ]
     },
     {
       "id": "LGT-002",
       "name": "Atmosphere / Astral Horizon",
       "category": "lighting",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/LGT-002-atmosphere-r01.png"
+      ]
     },
     {
       "id": "FX-001",
@@ -1370,21 +1376,30 @@
       "name": "Celestial particles",
       "category": "effect",
       "kind": "effect",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/FX-008-particle-study-r01.png"
+      ]
     },
     {
       "id": "SKY-001",
       "name": "Natural sky",
       "category": "cosmos",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/SKY-001-sky-comparison-r01.png"
+      ]
     },
     {
       "id": "SKY-002",
       "name": "Personalized Little Universe",
       "category": "cosmos",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/SKY-002-symbolic-gardens-r01.png"
+      ]
     },
     {
       "id": "ARC-012",
@@ -1989,7 +2004,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/starpost.md",
-      "note": "Exterior cottage anchor; articulated flag and door, accessible reach."
+      "note": "Exterior cottage anchor; articulated flag and door, accessible reach.",
+      "referencePaths": [
+        "concept-art/places/PRP-023-mailbox-function-r01.png"
+      ]
     },
     {
       "id": "PRP-024",
@@ -1999,7 +2017,11 @@
       "identityStatus": "reserved",
       "parentId": "PRP-005",
       "specification": "design/starpost.md",
-      "note": "Portable book plus UI representation, one shared correspondence record."
+      "note": "Portable book plus UI representation, one shared correspondence record.",
+      "referencePaths": [
+        "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+        "concept-art/places/PRP-024-book-and-interface-r01-page-2.png"
+      ]
     },
     {
       "id": "PRP-025",
@@ -2009,7 +2031,10 @@
       "identityStatus": "reserved",
       "parentId": "PRP-011",
       "specification": "design/starpost.md",
-      "note": "Reusable paper forms, not a new Mercury-letter identity."
+      "note": "Reusable paper forms, not a new Mercury-letter identity.",
+      "referencePaths": [
+        "concept-art/places/COL-043-overview-r01.png"
+      ]
     },
     {
       "id": "PRP-026",
@@ -2019,7 +2044,10 @@
       "identityStatus": "reserved",
       "parentId": "PRP-025",
       "specification": "design/starpost.md",
-      "note": "Decorative marks and materials; no postage currency."
+      "note": "Decorative marks and materials; no postage currency.",
+      "referencePaths": [
+        "concept-art/places/COL-044-overview-r01.png"
+      ]
     },
     {
       "id": "PRP-027",
@@ -2029,7 +2057,10 @@
       "identityStatus": "reserved",
       "parentId": "FOD-006",
       "specification": "design/starpost.md",
-      "note": "Packaging for existing gift identities."
+      "note": "Packaging for existing gift identities.",
+      "referencePaths": [
+        "concept-art/places/COL-045-overview-r01.png"
+      ]
     },
     {
       "id": "PRP-028",
@@ -2039,7 +2070,10 @@
       "identityStatus": "reserved",
       "parentId": "PRP-025",
       "specification": "design/starpost.md",
-      "note": "Authored illustrated correspondence, no additional playable locations."
+      "note": "Authored illustrated correspondence, no additional playable locations.",
+      "referencePaths": [
+        "concept-art/places/COL-046-overview-r01.png"
+      ]
     },
     {
       "id": "PRP-029",
@@ -2048,7 +2082,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/starpost.md",
-      "note": "Folded letter delivery form; not a new wildlife creature."
+      "note": "Folded letter delivery form; not a new wildlife creature.",
+      "referencePaths": [
+        "concept-art/places/PRP-029-fold-and-flight-r01.png"
+      ]
     },
     {
       "id": "PRP-030",
@@ -2057,7 +2094,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/starpost.md",
-      "note": "Dock correspondence encounter; floating and retrieval states."
+      "note": "Dock correspondence encounter; floating and retrieval states.",
+      "referencePaths": [
+        "concept-art/places/PRP-030-bottle-function-r01.png"
+      ]
     },
     {
       "id": "DEC-019",
@@ -2118,7 +2158,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Handcrafted locomotive, articulated wheels and quiet light/steam."
+      "note": "Handcrafted locomotive, articulated wheels and quiet light/steam.",
+      "referencePaths": [
+        "concept-art/places/PRP-031-locomotive-turnaround-r01.png"
+      ]
     },
     {
       "id": "PRP-032",
@@ -2127,7 +2170,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Repeatable carriage; coupling, warm windows and clearance."
+      "note": "Repeatable carriage; coupling, warm windows and clearance.",
+      "referencePaths": [
+        "concept-art/places/PRP-032-carriage-turnaround-r01.png"
+      ]
     },
     {
       "id": "ARC-015",
@@ -2136,7 +2182,10 @@
       "kind": "kit",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Modular track, sleepers, curves, grades and safe separation."
+      "note": "Modular track, sleepers, curves, grades and safe separation.",
+      "referencePaths": [
+        "concept-art/places/ARC-015-track-modules-r01.png"
+      ]
     },
     {
       "id": "ARC-016",
@@ -2145,7 +2194,10 @@
       "kind": "component",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Reusable arrival/departure arch or tunnel and foliage concealment."
+      "note": "Reusable arrival/departure arch or tunnel and foliage concealment.",
+      "referencePaths": [
+        "concept-art/places/ARC-016-portal-construction-r01.png"
+      ]
     },
     {
       "id": "ARC-017",
@@ -2154,7 +2206,11 @@
       "kind": "system",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Short scenic route, whole-planet concealment and scheduled state composition; not standalone mesh."
+      "note": "Short scenic route, whole-planet concealment and scheduled state composition; not standalone mesh.",
+      "referencePaths": [
+        "concept-art/places/ARC-017-route-composition-r01.png",
+        "concept-art/places/ARC-017-encounter-states-r01.png"
+      ]
     },
     {
       "id": "UI-001",
@@ -2544,7 +2600,10 @@
         "DEC-008",
         "DEC-009"
       ],
-      "planCode": "COL-027"
+      "planCode": "COL-027",
+      "referencePaths": [
+        "concept-art/environment/COL-027-overview-r01.png"
+      ]
     },
     {
       "id": "COL-DEC-03",
@@ -2560,7 +2619,10 @@
         "PRP-007",
         "FOD-006"
       ],
-      "planCode": "COL-028"
+      "planCode": "COL-028",
+      "referencePaths": [
+        "concept-art/environment/COL-028-overview-r01.png"
+      ]
     },
     {
       "id": "COL-FX-01",
@@ -2572,7 +2634,10 @@
         "FX-003",
         "FX-004"
       ],
-      "planCode": "COL-029"
+      "planCode": "COL-029",
+      "referencePaths": [
+        "concept-art/environment/COL-029-overview-r01.png"
+      ]
     },
     {
       "id": "COL-FX-02",
@@ -2583,7 +2648,10 @@
         "FX-006",
         "FX-007"
       ],
-      "planCode": "COL-030"
+      "planCode": "COL-030",
+      "referencePaths": [
+        "concept-art/environment/COL-030-overview-r01.png"
+      ]
     },
     {
       "id": "COL-ARC-02",
@@ -2805,7 +2873,10 @@
         "PRP-011"
       ],
       "planCode": "COL-043",
-      "specification": "design/starpost.md"
+      "specification": "design/starpost.md",
+      "referencePaths": [
+        "concept-art/places/COL-043-overview-r01.png"
+      ]
     },
     {
       "id": "COL-PRP-06",
@@ -2816,7 +2887,10 @@
         "PRP-025"
       ],
       "planCode": "COL-044",
-      "specification": "design/starpost.md"
+      "specification": "design/starpost.md",
+      "referencePaths": [
+        "concept-art/places/COL-044-overview-r01.png"
+      ]
     },
     {
       "id": "COL-PRP-07",
@@ -2828,7 +2902,10 @@
         "DEC-004"
       ],
       "planCode": "COL-045",
-      "specification": "design/starpost.md"
+      "specification": "design/starpost.md",
+      "referencePaths": [
+        "concept-art/places/COL-045-overview-r01.png"
+      ]
     },
     {
       "id": "COL-PRP-08",
@@ -2839,7 +2916,10 @@
         "PRP-025"
       ],
       "planCode": "COL-046",
-      "specification": "design/starpost.md"
+      "specification": "design/starpost.md",
+      "referencePaths": [
+        "concept-art/places/COL-046-overview-r01.png"
+      ]
     },
     {
       "id": "COL-DEC-05",
@@ -5398,8 +5478,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-DEC-02"
+      "status": "art-approved",
+      "collectionId": "COL-DEC-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-027-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-027-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Founder explicitly directed that this is an overlay only. The hero shows a different ivy-covered gabled timber cottage, not the existing round rose-roof ARC-001 with lavender paired-star door and round companion window. Do not model or replace that shell, bridge or landscape; extract decoration ideas and adapt mounts to accepted ARC-001 r02 blueprint/exterior and COL-026. Hero is heavily decorated; choose bounded local accents so route/door/window stay readable, no real scale inferred. Lit/unlit diagrams are illustrative, not matched runtime or measured clearance. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-028-overview",
@@ -5419,8 +5506,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-DEC-03"
+      "status": "art-approved",
+      "collectionId": "COL-DEC-03",
+      "planPaths": [
+        "concept-art/engine/plans/COL-028-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-028-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Founder clarified decor only; existing cottage, tree identities, pond, bridge and layout remain unchanged. The context shows a different gabled cottage and evergreen placement; not an ARC-001 redesign or mandate for a new tree, and the shown green landscape is not canonical winter. Lit/unlit example still looks warm and similar; distinguish actual emissive off vs ambient light at fixed time. Gifts/food are decorative/reused identities and not new reward systems. Mount/door/window fabric placement and duplicate 03 panel labels require production cleanup. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-028-overlay-comparison",
@@ -5444,8 +5538,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "note": "Season-only, cozy-only, festive-only, combined, lit/unlit; same camera."
+      "status": "art-approved",
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Explicit founder instruction: no cottage architecture redesign. Visual comparison is not fully isolated: B cozy-only still has wreath-like trim, C festive-only still shows glowing cozy candles/lanterns despite 'lights off'/'no candle clusters', D combined captions incorrectly say tree plain/overlay=0, E unlit also switches to daylight. Base includes some table dressing. Create genuinely matched state test with same camera/time/season and independent flags; verify base winter remains beautiful and no festive leakage. Approved art is mood/overlay target, not a tested toggle behavior or changed scene geometry. Concept art only; runtime/production validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/COL-028-overlay-comparison-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-028-overlay-comparison-r01.png"
+      ]
     },
     {
       "id": "LGT-001-phase-comparison",
@@ -5458,7 +5558,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/LGT-001-phase-comparison-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/LGT-001-phase-comparison-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Lighting-only panels actually change holiday ornaments, gifts, ribbons/table linens and sometimes tree/plant arrangement between phases. Hold independent overlay/season/geometry fixed in production comparison and use accepted round cottage not pictured gabled shell. Moon-night-only label/track is illustrative, never overrides real astronomy (Moon can be visible in daylight). Window, lantern and exposure guidance provisional; test faces/paths on phones and across seasons, no actual contrast or timing proof. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "LGT-002-atmosphere",
@@ -5471,7 +5578,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/LGT-002-atmosphere-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/LGT-002-atmosphere-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Scenes change holiday dressing, ribbon/tree ornaments, sky crop and exposure despite 'same camera'/'atmosphere only'. Use approved cottage, freeze geometry, season and overlays when comparing fog. Reduced/minimal examples remain visibly fogged; provide genuine clear/off or static equivalent without route loss. Moon halo/constellation cues are illustrative; natural versus symbolic layers remain distinct and actual sky authoritative; no guaranteed 10% detail or measured contrast. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-029-overview",
@@ -5487,8 +5601,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-FX-01"
+      "status": "art-approved",
+      "collectionId": "COL-FX-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-029-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-029-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Visual scenes introduce holiday lights/gifts in snow/leaf panels, different blossoms/foliage, varying exposure/camera crop and dense petals beyond quiet guidance. Effects-only production tests must hold seasonal baseline and overlays fixed, with actual species-appropriate bare winter and exposed routes. Static/off must eliminate active falling motion without deleting stable wet/snow/litter art. No validated density ceiling or start/mid/end particle implementation; numbers illustrative. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-030-overview",
@@ -5503,8 +5624,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-FX-02"
+      "status": "art-approved",
+      "collectionId": "COL-FX-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-030-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-030-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. B shows long tangled firefly trails and density strip includes a swarm contrary to no continuous long streaks/no swarm; select sparse gentle points consistent with accepted WLD studies, not constant animated wing trails. Ripple panel says no ripple without source while ambient ripples are also permitted; distinguish background water/wind from local discrete events. Smoke curls overly patterned in combined render; keep soft and low. Scenes vary festive dressing/crop/planting; static/off illustration still shows smoke, not actual no-motion proof. No generated wildlife availability or new creatures. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "FX-008-particle-study",
@@ -5517,7 +5645,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/FX-008-particle-study-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/FX-008-particle-study-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Thread panel depicts long continuous web-like lines and much denser trails than 'fine dotted thread/no geometric grid'; use restrained short accent arcs. Swarm example and combined busy sky are illustrative intensity boundaries, not default. Moon dust shot also adds ripple/holiday changes, not isolated particle test. Birth/hatch/chart moments cannot imply actual astrological effects or reveal before birth entry; keep optional and privacy safe. Footer typo 'LARTTICLE' is label artifact; actual particle counts, lifecycle and no-flash performance unverified. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "SKY-001-sky-comparison",
@@ -5530,7 +5665,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/SKY-001-sky-comparison-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/SKY-001-sky-comparison-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Moon-phase row has duplicate garbled captions and new-moon graphic resembles a bright crescent; waxing/waning and quarter shapes are not astronomical data. Render real lunar phase and sky positions from actual calculation, not illustration (Moon may appear by day). Aurora, comet and meteor are not explicitly illustrated; retain required implementation/visual validation rather than assume covered by these panes. Actual Little Universe/three crops not measured; generic constellations are symbolic placeholders unless verified real sky. Header misspells game name. Existing accepted cottage and season geometry govern. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "SKY-002-symbolic-gardens",
@@ -5543,7 +5685,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/SKY-002-symbolic-gardens-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/SKY-002-symbolic-gardens-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Unknown-time plain sky means unknown chart time, not stopping real day/night or hiding valid astronomy; text 'no sun/moon time tell' is symbolic layer only. Ring and ground inlay are enormous compared with subtle Wander goal, use restrained optional sky overlay and preserve canonical existing cottage/ground. Shared scene adds heart plaques which could imply romance; do not require hearts or romantic framing for all connections. Shows solo vs shared rather than two distinct synthetic derived pair profiles or expansive Little Universe framing; retain those production checks. No astrological inference, prediction or score from art, no raw birth data. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "ARC-001-blueprint",
@@ -7065,9 +7214,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Turnarounds, mounting, flag up/down, door open/closed, collection and reach."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Prior system art depicted lavender/rose curved roof and bottom-opening flap; latest focused indigo/brass design governs, but establish one exact hinge/handing (open panel is side-hinged while diagram suggests down/out swing). Other new sheets draw different mailbox shapes and finishes; use this art rather than contextual variants. Turnaround third view reads much like side and fourth appears side/back; final orthos, actual player reach, parcel clearance and foundation fit unmeasured. Cottage background is illustrative, not an approved cottage replacement. Concept art only; fit/runtime/accessibility remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-023-mailbox-function-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-023-mailbox-function-r01.png"
+      ]
     },
     {
       "id": "PRP-024-book-and-interface",
@@ -7080,9 +7235,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Physical book and responsive Contacts/Letters/Parcels UI; accessible text, status, compose, read, archive, gifts."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. The phone/tablet illustrations are real-device UI mockups only, NOT conventional cellphones in the game; p2 'book or phone' wording is misleading. P1 shows a green dot and 'Read — Evening' plus a duplicate Archive button: never build online presence or other-person read receipts; local unread status and broad authored resident timing only. Placeholder Milo Bear, Wren Hare, Odette Owl and Finn Fox are not canon residents; Wren Hare has bear avatar in one panel. Safety panel uses a synthetic resident for real-person-only actions and says block & mute stop delivery instantly although mute's own label says no pings: mute silences, block prevents new communication, report reserved for authorized real users; actual moderation/consent/revocation required. Delete wording must distinguish local removal, shared withdrawal and retained copies; no absolute irreversible guarantee. No physical mail visit, account or delivery animation required; dedupe atomic claim as well as send IDs. The new book's indigo finish supersedes earlier context-only rose book look for this identity, keeping system art as workflow reference. Concept art only; fit/runtime/accessibility remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-024-book-and-interface-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+        "concept-art/places/PRP-024-book-and-interface-r01-page-2.png"
+      ]
     },
     {
       "id": "PRP-029-fold-and-flight",
@@ -7096,9 +7258,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Letter-to-paper-bird transformation, flight, landing/unfolding and static equivalent."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Hero bird has apparently separate claw-like feet and tail strips despite single-sheet no-cut rule; fold sequence is conceptual, not proven topology, retain recognizable paper folds and verify all parts derive from one sheet. Hero mailbox is not PRP-023 design; use dedicated mailbox. Single delivered page says 1 of 2; record actual one-page acceptance. 'Evening only' is an illustration, not time-gated mail. Human hand scale and dimensions not valid player-body fit. Concept art only; fit/runtime/accessibility remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-029-fold-and-flight-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-029-fold-and-flight-r01.png"
+      ]
     },
     {
       "id": "PRP-030-bottle-function",
@@ -7111,9 +7279,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Sealed/open, float, drift, retrieval, safe dock reach, solo return and shared delivery."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Sealed/held/float hero bottles look empty, so preserve visible enclosed rolled letter in sealed state and separate lid/letter when opened. Retrieval panel introduces a hook without established asset; don't require tool/wading. 'First finder only' conflicts with intended recipient; use authorized recipient (or solo self) and atomic claim. Evening-only caption does not gate mail. Actual float stability, glass/cork fit and reach not measured, realistic hand not player scale. Header 1 of 2; one accepted page. Concept art only; fit/runtime/accessibility remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-030-bottle-function-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-030-bottle-function-r01.png"
+      ]
     },
     {
       "id": "COL-043-overview",
@@ -7127,10 +7301,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Resident and player paper, envelopes, folded states and legible text.",
-      "collectionId": "COL-PRP-05"
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Sheet says '5 sizes, 5 tints' but only three unique size labels; folded sequence numbering skips 1/repeats and folds are illustrative. Hero/context mailbox differs from PRP-023. Hand scale and paper weight are provisional. Generated writing examples synthetic only; don't bake messages into production art or treat decorative handwriting as actual accessible text. Header 1 of 2; one accepted page. Concept art only; fit/runtime/accessibility remain open.",
+      "collectionId": "COL-PRP-05",
+      "planPaths": [
+        "concept-art/engine/plans/COL-043-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-043-overview-r01.png"
+      ]
     },
     {
       "id": "COL-044-overview",
@@ -7144,10 +7324,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Wax seals, embossed motifs, stamp designs and materials.",
-      "collectionId": "COL-PRP-06"
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Color row says five waxes but shows four labeled chips plus cream texture close-up; confirm production palette without inventing missing category. Some decorative stamps say 'tear or cut' and show perforations, but don't turn these into cost or mandatory action. Hand/tool manipulation and temperatures not validated, no claim of physical safety or actual seal fit. Header 1 of 2; one accepted page. Concept art only; fit/runtime/accessibility remain open.",
+      "collectionId": "COL-PRP-06",
+      "planPaths": [
+        "concept-art/engine/plans/COL-044-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-044-overview-r01.png"
+      ]
     },
     {
       "id": "COL-045-overview",
@@ -7162,10 +7348,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Wrapping, tags, tied/open states, representative contents, recipient acceptance.",
-      "collectionId": "COL-PRP-07"
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Hero/states show real hand and a different rectangular wooden mailbox, not canonical prop scale/shape. 'Fragile' and 'keep dry' are decorative tags, not new failure/breakage systems. Verify wrapping dimensions, Button payload limits and fit; no gauge of actual 12 cm capacity. Use existing approved gift identities; not new collectible variants by illustration alone. Header 1 of 2; one accepted page. Concept art only; fit/runtime/accessibility remain open.",
+      "collectionId": "COL-PRP-07",
+      "planPaths": [
+        "concept-art/engine/plans/COL-045-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-045-overview-r01.png"
+      ]
     },
     {
       "id": "COL-046-overview",
@@ -7179,10 +7371,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Distinct authored resident stationery/postcards, non-identifying scenic illustrations.",
-      "collectionId": "COL-PRP-08"
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Front lineup covers 14, but signature/seal grid repeats Mothkeeper-like labels, misspells Nettle/Wisp and has 13 visible cells rather than a clean 14-author key. Rebuild exact signature assignments from D-030 resident list; no invented residents from generated lettering. Back 'address right' may be in-world recipient only, never real address. Generic postcard bird is scenic, not Button redesign. Mailbox/hand reference not canonical prop/model. Header 1 of 2; one accepted page. Concept art only; fit/runtime/accessibility remain open.",
+      "collectionId": "COL-PRP-08",
+      "planPaths": [
+        "concept-art/engine/plans/COL-046-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-046-overview-r01.png"
+      ]
     },
     {
       "id": "COL-047-overview",
@@ -7225,9 +7423,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/starpost.md",
-      "note": "Preserve Button identity; carry, perch, takeoff, flight, drop/retrieve, safe grip/clearance and static alternative."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Pilcrow identified incorrect flower/parcel grips: Flower panel repeats letter, Small parcel panel shows flower, Never carry shows two items. Continuous flight diagram drops letter on crouch then has letter plus flower in takeoff; preserve one item continuously, no disappearing/duplicating; drop/retrieve panel labeled flower/parcel still shows letter. Dedicated letter grip, written rules and accepted CH-03 identity control; revise animation/rig for actual stem and twine-loop grip. No-carry still/perch alone is not equivalent to pending delivery: book remains immediately accessible if absent or reduced motion. 'Button absent = delivery paused' means cosmetic courier scene only; no real mail delay. Mailbox is wooden context variant, use PRP-023 focused art. Concept art only; fit/runtime/accessibility remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/CH-03-delivery-motion-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/characters/CH-03-delivery-motion-r01.png"
+      ]
     },
     {
       "id": "PRP-024-starpost-system",
@@ -7425,9 +7629,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Turnaround, chassis, wheels, light/steam, relative scale and motion."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. 38 cm locomotive height conflicts with 14 cm portal opening and 12 cm clear rear in ARC-016; 16.5 mm model railway gauge cannot simply be assumed game-world ratio. Reconcile all dimensions against existing felt player/globe and vehicle envelopes before production. 'Three-quarter' reads another end view; rear/end features, wheel count, lead truck and rod geometry must be resolved in actual turntable/blockout, no interpenetration. Palette's first dark swatch appears navy while hero is mulberry; use approved visual finish and measured production tokens. Light/steam and wheel rotation diagram not a verified rig. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-031-locomotive-turnaround-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-031-locomotive-turnaround-r01.png"
+      ]
     },
     {
       "id": "PRP-032-carriage-turnaround",
@@ -7441,9 +7651,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Carriage, wheels, coupling, windows, curvature and clearance."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Turnaround omits a clearly separate rear and 'three-quarter' is nearly another end view. Side views differ in visible window and wheel arrangement; freeze an agreed common chassis and window count against hero before building. Bogie count, 18° sway and 38 cm length are illustrative; check coherent vehicle scale against ARC-015/016. Doors and steps are decorative, not boarding. No passenger models implied by indistinct silhouettes. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-032-carriage-turnaround-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-032-carriage-turnaround-r01.png"
+      ]
     },
     {
       "id": "ARC-015-track-modules",
@@ -7458,9 +7674,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Track kit, modules, curves, slopes, joints, clearance."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Slope text combines 1:24 with 6 cm rise over 30 cm (1:5 grade), internally inconsistent if 1:24 describes slope; treat as illustrative model scale or undefined, calculate actual grade/radius and wheel/coupler bounds. 16.5 mm model gauge/12 cm doll and 38 cm loco are not validated shared dimensions. Diagram shows flush path crossing yet D-033 prioritizes avoiding essential crossings or genuinely safe accessible separation; no wait/gate/collision. Assembly hand, joint gaps, bolt sizes and ballast depths are concept-only. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-015-track-modules-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-015-track-modules-r01.png"
+      ]
     },
     {
       "id": "ARC-016-portal-construction",
@@ -7474,9 +7696,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Concealed arrival/departure, arch/tunnel, foliage, cross section and sweep."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. The nominal 14 cm arch opening cannot fit the locomotive sheet's nominal 38 cm height: reconcile with a single consistent scaled blockout; 12 cm rear opening and 18 cm front also require actual sweep. Side/rear illustrate tunnel shell but concealment is not demonstrated from all globe cameras. Keep hidden walking path separated, no player track entry or required crossing. Do not treat art as fabrication/clearance spec. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-016-portal-construction-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-016-portal-construction-r01.png"
+      ]
     },
     {
       "id": "ARC-017-route-composition",
@@ -7493,9 +7721,15 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Scaled scenic route and whole planet views, no blocked paths."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Hero/plan read as a near-complete loop around a floating fragment, with rail ending visually at pond/path rather than explicitly connecting to both portals. Do not copy this geometry: D-033 requires one short continuous visible scenic stretch between two concealed portals on existing fully walkable sphere, no globe loop or teleport. Island fragment/cottage/pond/habitat shapes are illustrative, not planet or ARC-001 redesign. Verify concealment from Little Universe and accessibility; no measured routing. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-017-route-composition-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-017-route-composition-r01.png"
+      ]
     },
     {
       "id": "ARC-017-encounter-states",
@@ -7511,9 +7745,15 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Before/during/after, nighttime light, steam, motion, sound/visual and static alternatives."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Hero calls it 'one continuous loop of track' and floating rail spans top of collage; these are illustrative, not route authority. It depicts locomotive alone while D-033 specifies approximately two carriages; static inset and dedicated PRP-032 govern consist. 'No schedule' means no public timetable, not removal of stable hidden per-garden scheduling. Static panel depicts vapor despite 'no steam drift'; implementation still equivalent, no animated steam. Cue says light only yet sound panel allows gentle distant audio; preserve optional sound and visual equivalent, no false cue. No public timetable, station, boarding, reward or collision; no actual timing/audio/runtime validation. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-017-encounter-states-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-017-encounter-states-r01.png"
+      ]
     },
     {
       "id": "UI-001-birth-entry",

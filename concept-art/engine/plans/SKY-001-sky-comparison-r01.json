@@ -1,0 +1,35 @@
+{
+  "code": "SKY-001",
+  "revision": 1,
+  "category": "cosmos",
+  "title": "Natural Sky Comparison",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "Clear/overcast day, dawn, violet dusk, clear star night and moonlit night with cloud and soft gradients; moon-phase strip, star/constellation examples, cloud forms and readability.",
+  "materials": "Layered gradient/cloud/textural sky, soft natural light, subtle stars; stable environment geometry and local warm anchors.",
+  "scale": "Fixed horizon/three camera crops required at production; illustrated comparison palette/temperature not measured.",
+  "states": "Six weather/day phases, moon phases, constellations/stars, gradients/clouds, readability and light temperature.",
+  "clearances": "Real astronomical sun/moon/chart sky authority, distinguish fictional overlays; no constant fireworks, path loss or optical strobe.",
+  "variation": "Occasional meteor, comet, aurora, full moon must remain in production scope with static/reduced alternative; never a progression gate.",
+  "sourceStatus": "art-approved"
+}

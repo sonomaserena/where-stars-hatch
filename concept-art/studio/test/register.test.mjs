@@ -90,9 +90,65 @@ test('the five accepted Book of Two Stars assignments link exactly eight origina
   assert.equal(new Set(ui.flatMap(s => s.output)).size, 8);
 });
 
+test('nine newly accepted Starpost studies link exactly ten original pages', () => {
+  const ids = ["PRP-023-mailbox-function","PRP-024-book-and-interface","PRP-029-fold-and-flight","PRP-030-bottle-function","COL-043-overview","COL-044-overview","COL-045-overview","COL-046-overview","CH-03-delivery-motion"];
+  const pages = [];
+  for (const id of ids) {
+    const s = st(id);
+    assert.equal(s.stage, 'art-approved', id);
+    assert.equal(s.review.founder, 'approved');
+    assert.equal(s.plan.status, 'retrospective');
+    assert.equal(s.output.length, id === 'PRP-024-book-and-interface' ? 2 : 1);
+    assert.deepEqual([...s.output].sort(), [...s.assignment.referencePaths].sort());
+    pages.push(...s.output);
+  }
+  assert.equal(new Set(pages).size, 10);
+  assert.equal(st('PRP-024-starpost-system').stage, 'art-approved');
+  assert.equal(st('COL-047-overview').stage, 'art-approved');
+});
+
+test('six accepted Midnight Railway studies link six original pages', () => {
+  const ids = ["PRP-031-locomotive-turnaround","PRP-032-carriage-turnaround","ARC-015-track-modules","ARC-016-portal-construction","ARC-017-route-composition","ARC-017-encounter-states"];
+  const pages = [];
+  for (const id of ids) {
+    const s = st(id);
+    assert.equal(s.stage, 'art-approved', id);
+    assert.equal(s.review.founder, 'approved');
+    assert.equal(s.plan.status, 'retrospective');
+    assert.equal(s.output.length, 1);
+    assert.deepEqual(s.output, s.assignment.referencePaths);
+    pages.push(...s.output);
+  }
+  assert.equal(new Set(pages).size, 6);
+});
+
+test('ten accepted world dressing and atmosphere studies link ten original pages', () => {
+  const ids = ["COL-027-overview","COL-028-overview","COL-028-overlay-comparison","LGT-001-phase-comparison","LGT-002-atmosphere","COL-029-overview","COL-030-overview","FX-008-particle-study","SKY-001-sky-comparison","SKY-002-symbolic-gardens"];
+  const pages = [];
+  for (const id of ids) {
+    const s = st(id);
+    assert.equal(s.stage, 'art-approved', id);
+    assert.equal(s.review.founder, 'approved');
+    assert.equal(s.plan.status, 'retrospective');
+    assert.equal(s.output.length, 1);
+    assert.deepEqual(s.output, s.assignment.referencePaths);
+    pages.push(...s.output);
+  }
+  assert.equal(new Set(pages).size, 10);
+});
+
 test('recommendation explains itself and respects dependencies', () => {
   const rec = R.recommend(prod, ix, states);
-  assert.ok(rec.pick && rec.reasons.length >= 2);
+  const pending = states.filter(s => s.assignment.requirement === 'required' &&
+    s.stage !== 'art-approved' && s.stage !== 'paused' && s.blockedBy.length === 0);
+  if (pending.length) {
+    assert.ok(rec.pick && rec.reasons.length >= 2);
+    assert.ok(pending.some(s => s.id === rec.pick.id));
+  } else {
+    assert.equal(rec.pick, null, 'completed required queue has no recommendation');
+    assert.deepEqual(rec.alternatives, []);
+    assert.deepEqual(rec.founderActions, []);
+  }
   const eligible = states.filter((s) => s.stage === 'not-started' && s.next.action !== 'verify-reference' &&
     s.blockedBy.length === 0 && s.assignment.requirement === 'required');
   assert.equal(rec.nextPlanning?.id, eligible[0]?.id, 'first actionable unstarted required assignment in register order');
