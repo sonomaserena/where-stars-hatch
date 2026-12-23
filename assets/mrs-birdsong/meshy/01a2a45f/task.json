@@ -1,0 +1,24 @@
+{
+ "id": "01a2a45f-25b4-73be-916d-5c7b7dfb7442",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "created_at": 1798054031916,
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "pose_mode": "t-pose",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 200000,
+  "topology": "triangle",
+  "images": [
+   "assets/mrs-birdsong/reference/CH-02-r02-front.png",
+   "assets/mrs-birdsong/reference/CH-02-r02-side.png",
+   "assets/mrs-birdsong/reference/CH-02-r02-back.png"
+  ]
+ },
+ "output": {
+  "file": "assets/mrs-birdsong/meshy/01a2a45f/model.glb",
+  "sha256": "28ea7b9d9d900e97219e025994529dd78b3fec9ae1fa739a24f17a9f33325a10"
+ }
+}

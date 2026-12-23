@@ -74,6 +74,12 @@ An automatic hole-closer reported the tool roll as mended when it had eaten most
 
 Nobody has been moved yet. Serena has been sent the four joined models and hasn't commented yet.
 
+## Mrs. Birdsong's second body
+
+![Your art, the new sculpt, and its head close up](../../assets/mrs-birdsong/evidence/CH-02-second-sculpt-beside-art.jpg)
+
+`01a2a45f`, December 23, 2026, 20 credits, 185 left. For her rebuild (D-103); the one in the game is untouched. Her pictures come from `birdsong_views.py`: the legs are taken whole from the art and leaned apart, because cutting the gap had sliced the inside off both boots. Her legs, arms and thumbs are free. Her hair strands are broader and smoother than drawn, as on her first sculpt. If Serena wants them closer to the art, a sculpt of her head alone is the next thing to try. Waiting for her eye.
+
 ## How to make the next one
 
 1. Add them to `WHO` in `cut_views.py` and run it. It cuts the front, side and back from the approved sheet, cleans the paper and floor shadow, and parts the legs. Where a hem hides the crotch, a wedge is too thin: add them to `RETAKE`, which moves the legs apart from the hem down and adds the three-quarter view. `pieces.py` makes pictures of single garments and heads, and `props.py` of props. When two views disagree, leave one out.
