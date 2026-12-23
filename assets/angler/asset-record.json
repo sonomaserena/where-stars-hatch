@@ -43,7 +43,7 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Working model: assets/angler/joined/CH-ANGLER-joined-r01.glb. Built from 01a2a386 by experiments/resident-sculpts/join_angler.py: Head, Body and Cardigan, three closed pieces, no overlap between body and cardigan. The solid cardigan was hollowed instead of fitting the separate one (01a2a392-9fca), which is no longer needed. Middle thickness .026, thinnest 1% .004, at the edges. The third button is off; two hem-line stitches went with it and come back in the texture. Still to do: motion test, eyes and mouth, rod sizing and line. Serena has not seen it. Earlier notes on the raw sculpts: Use 01a2a386 for the body and 01a2a392-9fca for the cardigan: hollow, open at the front and sleeves, two buttons, flared. It was sculpted arms-down, so it has to be posed to the body. The body's own cardigan still has to come off, leaving the sweater. Neither is done, so the fit is untested. Closed surfaces, sliced at twelve heights, not tested in motion. Rod: 01a2a3a0-b0a1, sculpted at a third of its length, so stretch it by 3 along its length; the line is still to make. Cork float: 01a2a3a0-bd1b. Tackle box: 01a2a3ac-800e; lid, body and latch are separate pieces.",
+      "note": "Working model: assets/angler/joined/CH-ANGLER-joined-r01.glb. Built from 01a2a386 by experiments/resident-sculpts/join_angler.py: Head, Body and Cardigan, three closed pieces, no overlap between body and cardigan. The solid cardigan was hollowed instead of fitting the separate one (01a2a392-9fca), which is no longer needed. Middle thickness .026, thinnest 1% .004, at the edges. The third button is off; two hem-line stitches went with it and come back in the texture. Still to do: motion test, eyes and mouth, rod sizing and line. Serena has not seen it. Earlier notes on the raw sculpts: Use 01a2a386 for the body and 01a2a392-9fca for the cardigan: hollow, open at the front and sleeves, two buttons, flared. It was sculpted arms-down, so it has to be posed to the body. The body's own cardigan still has to come off, leaving the sweater. Neither is done, so the fit is untested. Closed surfaces, sliced at twelve heights, not tested in motion. Rod: 01a2a3a0-b0a1, sculpted at a third of its length, so stretch it by 3 along its length; the line is still to make. Cork float: 01a2a3a0-bd1b. Tackle box: 01a2a3ac-800e; lid, body and latch are separate pieces. Props by hand: assets/angler/props/. The rod is built new, in the Angler's own units, slightly taller than they are, with its line and the sculpted cork as separate pieces. The tackle box had one hole, now closed. Every piece is closed. Nothing sized to a hand yet; Serena has not commented.",
       "evidence": [
         "assets/angler/evidence/clay-01a2a386.jpg",
         "assets/angler/meshy/01a2a386/gaps.txt",
@@ -53,7 +53,9 @@
         "assets/angler/evidence/clay-01a2a3a0-bd1b.jpg",
         "assets/angler/evidence/clay-01a2a3ac-800e.jpg",
         "assets/angler/evidence/clay-joined-r01.jpg",
-        "assets/angler/evidence/slices-joined-r01.png"
+        "assets/angler/evidence/slices-joined-r01.png",
+        "assets/angler/evidence/clay-CH-01-rod-and-line-r01.jpg",
+        "assets/angler/evidence/clay-CH-01-tackle-box-r01.jpg"
       ]
     },
     "articulation": {
@@ -101,6 +103,14 @@
     {
       "path": "assets/angler/joined/CH-ANGLER-joined-r01.glb",
       "sha256": "5146f31fcda02ce1c7ca31a2a78f381703aa644cbb8906c2aee6d9929839eba3"
+    },
+    {
+      "path": "assets/angler/props/CH-01-rod-and-line-r01.glb",
+      "sha256": "d4d1f809bb91402cd430e3a9008daf3c5332a39a6fb882665ae4a8dbf5ebd1fe"
+    },
+    {
+      "path": "assets/angler/props/CH-01-tackle-box-r01.glb",
+      "sha256": "dfe7d528bd70b215bbc28b94ffcdfb78241db2a119e04e25e5ea5aeed31d095c"
     }
   ],
   "failures": [

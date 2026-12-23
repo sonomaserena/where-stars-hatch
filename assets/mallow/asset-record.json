@@ -43,7 +43,7 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Use 01a2a391-9126: legs part to about 22%, arms clear, apron panels separate from about 22% to 26%, side strings clear. Closed surfaces, sliced at twelve heights, not tested in motion. Tray: 01a2a3a0-8824, six pastries, joined to the tray. Oven mitt 01a2a3ae-0f3d (mirror it for the other hand); 01a2a3ac-9d13 is torn and not for building. Recipe book 01a2a3ae-0130: plain cover, so the flower and stitching go on as thread; the ribbon loop is made by hand.",
+      "note": "Use 01a2a391-9126: legs part to about 22%, arms clear, apron panels separate from about 22% to 26%, side strings clear. Closed surfaces, sliced at twelve heights, not tested in motion. Tray: 01a2a3a0-8824, six pastries, joined to the tray. Oven mitt 01a2a3ae-0f3d (mirror it for the other hand); 01a2a3ac-9d13 is torn and not for building. Recipe book 01a2a3ae-0130: plain cover, so the flower and stitching go on as thread; the ribbon loop is made by hand. Props by hand: assets/mallow/props/. Rolling pin built new. The recipe book is the sculpt with its holes closed, plus a ribbon, thread flower and stitches; it does not open. Every piece is closed. Nothing sized to a hand yet; Serena has not commented.",
       "evidence": [
         "assets/mallow/evidence/clay-01a2a388-b0fd.jpg",
         "assets/mallow/meshy/01a2a388-b0fd/gaps.txt",
@@ -52,7 +52,9 @@
         "assets/mallow/evidence/clay-01a2a3a0-8824.jpg",
         "assets/mallow/evidence/clay-01a2a3ac-9d13.jpg",
         "assets/mallow/evidence/clay-01a2a3ae-0130.jpg",
-        "assets/mallow/evidence/clay-01a2a3ae-0f3d.jpg"
+        "assets/mallow/evidence/clay-01a2a3ae-0f3d.jpg",
+        "assets/mallow/evidence/clay-CH-22-recipe-book-r01.jpg",
+        "assets/mallow/evidence/clay-CH-22-rolling-pin-r01.jpg"
       ]
     },
     "articulation": {
@@ -100,6 +102,14 @@
     {
       "path": "assets/mallow/meshy/01a2a3ae-0f3d/model.glb",
       "sha256": "bd3522faf5de9f17ef3d01b33ac220cbea021b8c65836a567415e7354bc70a52"
+    },
+    {
+      "path": "assets/mallow/props/CH-22-recipe-book-r01.glb",
+      "sha256": "1d039ab55bcdac1cf0bf00484cca91c191193bc16ba6f7f37b4e9f72b4414789"
+    },
+    {
+      "path": "assets/mallow/props/CH-22-rolling-pin-r01.glb",
+      "sha256": "f6951620efe1d9ed63a05619019818a0eaabb4c95efd32c15015c0847e6213ae"
     }
   ],
   "failures": [

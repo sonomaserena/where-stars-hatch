@@ -56,14 +56,16 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Legs part to about 20%; arms clear. The apron front is a separate layer at about 18% and joins the body above. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Tool roll 01a2a3ac-8fb2, chisel 01a2a3ad-cdda, hammer 01a2a3ad-db84, knife in its sheath 01a2a3ad-e7e2.",
+      "note": "Legs part to about 20%; arms clear. The apron front is a separate layer at about 18% and joins the body above. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Tool roll 01a2a3ac-8fb2, chisel 01a2a3ad-cdda, hammer 01a2a3ad-db84, knife in its sheath 01a2a3ad-e7e2. Props by hand: assets/bramble/props/. The tool roll's canvas, ties, cords and stitches are built new round the sculpt's own strap and buckle. The knife has a new handle in the sculpt's sheath. The knife does not draw out: no blade is drawn. Every piece is closed. Nothing sized to a hand yet; Serena has not commented.",
       "evidence": [
         "assets/bramble/evidence/clay-01a2a388-9d59.jpg",
         "assets/bramble/meshy/01a2a388-9d59/gaps.txt",
         "assets/bramble/evidence/clay-01a2a3ac-8fb2.jpg",
         "assets/bramble/evidence/clay-01a2a3ad-cdda.jpg",
         "assets/bramble/evidence/clay-01a2a3ad-db84.jpg",
-        "assets/bramble/evidence/clay-01a2a3ad-e7e2.jpg"
+        "assets/bramble/evidence/clay-01a2a3ad-e7e2.jpg",
+        "assets/bramble/evidence/clay-CH-21-knife-r01.jpg",
+        "assets/bramble/evidence/clay-CH-21-tool-roll-r01.jpg"
       ]
     },
     "articulation": {
@@ -107,6 +109,14 @@
     {
       "path": "assets/bramble/meshy/01a2a3ad-e7e2/model.glb",
       "sha256": "cd6d477b06b2a6eb94b7971ea4a41d2610d3734aa634a0b8ab06ee9eb485c357"
+    },
+    {
+      "path": "assets/bramble/props/CH-21-knife-r01.glb",
+      "sha256": "93ad0000513519ff300765d544f3c63524a0401b9de371b0d56a80ccb0575d5f"
+    },
+    {
+      "path": "assets/bramble/props/CH-21-tool-roll-r01.glb",
+      "sha256": "66ca9e4c995953aeb214acfcbeb2c5cc8e06c3eb8fefe0b5d04493496863c91e"
     }
   ],
   "failures": [],

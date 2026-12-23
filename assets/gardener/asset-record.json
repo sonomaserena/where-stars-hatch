@@ -43,7 +43,7 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Working model: assets/gardener/joined/CH-GARDENER-joined-r01.glb. Built from 01a2a3a3-6f31 (head), 01a2a391-6492 (body, apron, nape knot, cuffs, boots) and 01a2a392-afb5 (upper trousers) by experiments/resident-sculpts/join_gardener.py: Head, Body and Legs, three closed pieces. The apron is hollow to the waist and the trousers part up to y -.44. The hips join the body inside the waist on purpose. The trouser shape under the apron is a guess: nobody has drawn it. Still to do: kneeling and other motion tests. Serena has not seen it. Earlier notes on the raw sculpts: Use 01a2a391-6492 for the body: legs part to about 16% of height, arms clear. The apron skirt is still solid inside, so it needs hollowing, and the separate trousers (01a2a392-afb5, legs parted past half their height) go under it. The shape under the apron is a guess: nobody has drawn it. Closed surfaces, sliced at twelve heights, not tested in motion. Head: use 01a2a3a3-6f31, curls on the crown all round (Serena, December 23, 2026). The nape knot is missing and comes from 01a2a391-6492. 01a2a3a0-5285 (pebbly curls) and 01a2a3a3-59f7 (ragged curls) are not for building. Watering can: 01a2a3a0-7a9f. Trowel 01a2a3ad-b356, seed tray 01a2a3ad-c104.",
+      "note": "Working model: assets/gardener/joined/CH-GARDENER-joined-r01.glb. Built from 01a2a3a3-6f31 (head), 01a2a391-6492 (body, apron, nape knot, cuffs, boots) and 01a2a392-afb5 (upper trousers) by experiments/resident-sculpts/join_gardener.py: Head, Body and Legs, three closed pieces. The apron is hollow to the waist and the trousers part up to y -.44. The hips join the body inside the waist on purpose. The trouser shape under the apron is a guess: nobody has drawn it. Still to do: kneeling and other motion tests. Serena has not seen it. Earlier notes on the raw sculpts: Use 01a2a391-6492 for the body: legs part to about 16% of height, arms clear. The apron skirt is still solid inside, so it needs hollowing, and the separate trousers (01a2a392-afb5, legs parted past half their height) go under it. The shape under the apron is a guess: nobody has drawn it. Closed surfaces, sliced at twelve heights, not tested in motion. Head: use 01a2a3a3-6f31, curls on the crown all round (Serena, December 23, 2026). The nape knot is missing and comes from 01a2a391-6492. 01a2a3a0-5285 (pebbly curls) and 01a2a3a3-59f7 (ragged curls) are not for building. Watering can: 01a2a3a0-7a9f. Trowel 01a2a3ad-b356, seed tray 01a2a3ad-c104. Props by hand: assets/gardener/props/. The trowel had one hole, now closed. Every piece is closed. Nothing sized to a hand yet; Serena has not commented.",
       "evidence": [
         "assets/gardener/evidence/clay-01a2a388-5bda.jpg",
         "assets/gardener/meshy/01a2a388-5bda/gaps.txt",
@@ -58,7 +58,8 @@
         "assets/gardener/evidence/clay-01a2a3ad-b356.jpg",
         "assets/gardener/evidence/clay-01a2a3ad-c104.jpg",
         "assets/gardener/evidence/clay-joined-r01.jpg",
-        "assets/gardener/evidence/slices-joined-r01.png"
+        "assets/gardener/evidence/slices-joined-r01.png",
+        "assets/gardener/evidence/clay-CH-17-trowel-r01.jpg"
       ]
     },
     "articulation": {
@@ -122,6 +123,10 @@
     {
       "path": "assets/gardener/joined/CH-GARDENER-joined-r01.glb",
       "sha256": "a092dc37c05ea31f7ce730c2797686b0ef00bd63328db9de5bb832c5d24cb217"
+    },
+    {
+      "path": "assets/gardener/props/CH-17-trowel-r01.glb",
+      "sha256": "5a2bd76914aa6aebc40891a32e988abf614fb2ffbcc84afef129db46666c373b"
     }
   ],
   "failures": [
