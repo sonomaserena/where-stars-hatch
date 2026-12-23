@@ -42,11 +42,12 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Legs part to about 24%; arms clear. A 55-vertex loose scrap needs removing. The nose is longer than drawn. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Basket: 01a2a3a0-69e8, hollow, handle open.",
+      "note": "Working model: assets/juniper/joined/CH-20-juniper-joined-r01.glb. Built from 01a2a388-885d by experiments/resident-sculpts/fix_juniper.py: nose drawn in to half its length, loose scrap gone, one closed piece. The neck shows a little more than on the sheet; settle the head when the bones go in. Still to do: motion test. Serena has not seen it. Earlier notes on the raw sculpts: Legs part to about 24%; arms clear. A 55-vertex loose scrap needs removing. The nose is longer than drawn. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Basket: 01a2a3a0-69e8, hollow, handle open.",
       "evidence": [
         "assets/juniper/evidence/clay-01a2a388-885d.jpg",
         "assets/juniper/meshy/01a2a388-885d/gaps.txt",
-        "assets/juniper/evidence/clay-01a2a3a0-69e8.jpg"
+        "assets/juniper/evidence/clay-01a2a3a0-69e8.jpg",
+        "assets/juniper/evidence/clay-joined-r01.jpg"
       ]
     },
     "articulation": {
@@ -62,8 +63,8 @@
   },
   "artifacts": {
     "master": {
-      "path": "",
-      "sha256": ""
+      "path": "assets/juniper/joined/CH-20-juniper-joined-r01.glb",
+      "sha256": "1d26b9a5ed0fb111c5f8dd05fc15c5a80afbc6c97ce9e44cc3901110c94e7fc7"
     },
     "runtime": {
       "path": "",
@@ -78,6 +79,10 @@
     {
       "path": "assets/juniper/meshy/01a2a3a0-69e8/model.glb",
       "sha256": "5133c677da4dac909fa33b31f3d75a1951ff272a118dceb176d063d0562c3d7d"
+    },
+    {
+      "path": "assets/juniper/joined/CH-20-juniper-joined-r01.glb",
+      "sha256": "1d26b9a5ed0fb111c5f8dd05fc15c5a80afbc6c97ce9e44cc3901110c94e7fc7"
     }
   ],
   "failures": [],

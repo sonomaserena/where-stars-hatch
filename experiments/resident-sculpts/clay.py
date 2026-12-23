@@ -6,7 +6,10 @@ import bpy, sys, math, json, os, numpy as np
 from mathutils import Vector
 src, out, *head = sys.argv[sys.argv.index('--') + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=src)
-o = [x for x in bpy.data.objects if x.type == 'MESH'][0]; me = o.data
+M = [x for x in bpy.data.objects if x.type == 'MESH']; o = M[0]
+if len(M) > 1:
+    with bpy.context.temp_override(active_object=o, object=o, selected_objects=M, selected_editable_objects=M): bpy.ops.object.join()
+me = o.data
 co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
 e = np.empty(len(me.edges) * 2, int); me.edges.foreach_get('vertices', e); e = e.reshape(-1, 2)
 _, same = np.unique(np.round(co, 5), axis=0, return_inverse=True); e = same.ravel()[e]; root = np.arange(same.max() + 1)
