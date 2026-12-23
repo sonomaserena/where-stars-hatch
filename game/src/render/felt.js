@@ -160,7 +160,7 @@ export function feltStudio(app, camera, fov) {
   function shared(kind) {
     const S = 1024, cloth = CLOTH[kind];
     tiles[kind] ??= new Texture(gd, { name: 'wool-' + kind, width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S, cloth.tile, cloth.height)] });
-    if (!strandOf[kind]) {
+    if (cloth.wool && !strandOf[kind]) {
       const s = [], si = [], n = cloth.bends; for (let i = 0; i <= n; i++) { s.push(i / n, -1, 0, i / n, 1, 0); if (i < n) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
       strandOf[kind] = shape([['aPos', new Float32Array(s), 3]], s.length / 3, si); strandOf[kind].mesh.incRefCount();   // kept, though the engine drops a mesh with its last user
     }
@@ -180,8 +180,9 @@ export function feltStudio(app, camera, fov) {
       let lamp = [0, 0, 0, 0], best = 9; for (const [x, y, z] of world.lamps) { const f = Math.hypot(x - p.x, y - p.y, z - p.z); if (f < best) { best = f; lamp = [x, y, z, Math.max(0, world.glow - 0.3)]; } }
       return { sky: world.sky, dir: world.sun, lamp };
     },
+    // A kind can bring its own cloth (P.cloth), and a cloth can leave out loose wool or yarn: a small animal is only its coat.
     build(fit) {
-      const P = fit.felt(), who = P.kind || 'axolotl', cloth = CLOTH[who], W = cloth.wool(P), Y = cloth.yarn(P), n = P.bones.length, mats = []; shared(who); const tex = tiles[who], strand = strandOf[who];
+      const P = fit.felt(), who = P.kind || 'axolotl', cloth = CLOTH[who] ??= P.cloth({ VERT, skin, air }), W = cloth.wool?.(P), Y = cloth.yarn?.(P), n = P.bones.length, mats = []; shared(who); const tex = tiles[who], strand = strandOf[who];
       const material = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => {
         const m = new ShaderMaterial({ uniqueName: 'felt-' + who + '-' + name + '-' + n, vertexGLSL, fragmentGLSL, attributes });
         if (o.blend) { m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE; }
@@ -196,11 +197,13 @@ export function feltStudio(app, camera, fov) {
       };
       const c = P.coat, coat = shape([['aPos', c.pos, 3], ['aNor', c.nor, 3], ['aCol', c.col, 4, 1], ['aJ', c.jnt, 4], ['aW', c.wgt, 4, 1], ['aZ', c.zone, 1], ...(c.cut ? [['aCut', c.cut, 1]] : [])], c.zone.length, c.idx);
       draw('coat', coat.mesh, material('coat', cloth.COAT_VS(n), cloth.COAT_FS(P), coat.at));
+      if (Y) {
       const tw = new Float32Array(Y.twist.length * 4); Y.twist.forEach((x, i) => { tw[i * 4] = x; tw[i * 4 + 1] = Y.lips[i]; });
       const thread = shape([['aPos', Y.pos, 3], ['aNor', Y.nor, 3], ['aCol', Y.col, 4, 1], ['aJ', Y.jnt, 4], ['aW', Y.wgt, 4, 1], ['aT', tw, 4]], Y.twist.length, Y.idx);
       draw('yarn', thread.mesh, material('yarn', cloth.YARN_VS(n), cloth.YARN_FS, thread.at));
-      const each = buffer([['iP', W.root, 3], ['iN', W.way, 4, 1], ['iT', W.lie, 4, 1], ['iC', W.tone, 4, 1], ['iS', W.shape, 4], ['iJ', W.bone, 4], ['iW', W.hold, 4, 1]], W.count, 1);
-      const fur = draw('wool', strand.mesh, material('wool', cloth.WOOL_VS(n), cloth.WOOL_FS || WOOL_FS, { ...strand.at, ...each.at }, { blend: true }), inner, -0.02); fur.mi.setInstancing(each.vb);
+      }
+      const each = W && buffer([['iP', W.root, 3], ['iN', W.way, 4, 1], ['iT', W.lie, 4, 1], ['iC', W.tone, 4, 1], ['iS', W.shape, 4], ['iJ', W.bone, 4], ['iW', W.hold, 4, 1]], W.count, 1);
+      const fur = W && draw('wool', strand.mesh, material('wool', cloth.WOOL_VS(n), cloth.WOOL_FS || WOOL_FS, { ...strand.at, ...each.at }, { blend: true }), inner, -0.02); fur?.mi.setInstancing(each.vb);
       const shade = draw('shade', quad.mesh, material('shade', SHADE_VS, cloth.SHADE_FS, quad.at, { blend: true }), inner, 0.4);
       // the skeleton: her pose in her own space, handed to the shaders as one list of matrices
       const list = new Float32Array(16 * n), index = Object.fromEntries(P.bones.map((b, i) => [b.name, i])), at = P.bones.map(() => new Mat4()), local = new Mat4(), home = P.bones.map(b => new Mat4().setTranslate(-b.rest[0], -b.rest[1], -b.rest[2])), out = new Mat4();
@@ -216,7 +219,7 @@ export function feltStudio(app, camera, fov) {
           holder.setPosition(p[0], p[1], p[2]); holder.setRotation(r[0], r[1], r[2], r[3]); holder.setLocalScale(S[0], S[1], S[2]);
           const eye = camera.getPosition(), far = Math.hypot(eye.x - p[0], eye.y - p[1], eye.z - p[2]), px = 2 * far * Math.tan(fov * Math.PI / 360) / Math.max(1, gd.height), size = fit.scale * S[1];
           // thinner from far off, each fibre drawn a little wider so she never looks shorn
-          const want = Math.max(0.14, Math.min(1, size * 2.6 / px / 620)); if (Math.abs(want - thick) > 0.04) { thick = want; fur.mi.instancingCount = Math.round(W.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
+          const want = Math.max(0.14, Math.min(1, size * 2.6 / px / 620)); if (fur && Math.abs(want - thick) > 0.04) { thick = want; fur.mi.instancingCount = Math.round(W.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
           const up = holder.up, sun = stage ? [-0.3, 0.86, 0.5] : world.sun, d = sun[0] * up.x + sun[1] * up.y + sun[2] * up.z;
           let side = [sun[0] - up.x * d, sun[1] - up.y * d, sun[2] - up.z * d]; const l = Math.hypot(...side) || 1; side = side.map(x => x / l * 0.51);
           let lamp = [0, 0, 0, 0]; if (!stage) { let best = 9; for (const [x, y, z] of world.lamps) { const f = Math.hypot(x - p[0], y - p[1], z - p[2]); if (f < best) { best = f; lamp = [x, y, z, Math.max(0, world.glow - 0.3)]; } } }
@@ -237,7 +240,7 @@ export function feltStudio(app, camera, fov) {
         show(on) { holder.enabled = on; },
         entity: holder,
       };
-      holder.once('destroy', () => each.vb.destroy());
+      holder.once('destroy', () => each?.vb.destroy());
       api.set([0, 0, 0], [0, 0, 0, 1]); api.pose({}, null);
       return api;
     },
