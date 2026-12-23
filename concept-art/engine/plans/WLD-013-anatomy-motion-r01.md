@@ -1,6 +1,6 @@
 # WLD-013 — Moon-coloured Beetle anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_30bce66b1154819198c2e440b44283bc); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22, Sentinel_606cc47e82cc819196af011bb2ba5e16).
 - Assignment: WLD-013-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-013-anatomy-motion-r01.png`.
 - Pinned source: `61438b50ae22c49876f23d8378315aabc30715e3`.
@@ -82,5 +82,12 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-22 (Sentinel_606cc47e82cc819196af011bb2ba5e16). Momo and independent Selvedge opened exact final PNG and three accepted references; PASS. Revised crescent embroidery on paired rear and isolated covers; correct six-leg ventral and two antennae, separate hinges and paired membranes, five poses, contact/release/return, night distance, static, six swatches and two macros. No glow. Nonblocking similar side/three-quarter angles, slight marking visibility by perspective and brighter close studies. Ventral and hinge panels govern anatomy. Concept art only; no measured rig, clearance, timing, accessibility or gameplay validation.
+
+- Artwork: `concept-art/environment/WLD-013-anatomy-motion-r01.png`
+- SHA-256: `400fe7e1a7d5af3901f0fef3812bec654089bfc5eb9959addfcc1c7a65d24719`
+- Bytes: 2504180

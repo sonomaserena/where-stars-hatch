@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "WLD-013-anatomy-motion-r01",
-  "planSha256": "e4fdf92103160c0038eeb2fdfb0480caed2ae5a1c3731004fd9d90926365f7e2",
+  "planSha256": "31caa3a44b2dc4eef82c4759518f2f04c95074c2f7b76996ca6f0f18e8ef12d5",
   "family": "wildlife-study@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -343,7 +343,6 @@
     }
   },
   "open": [
-    "Founder artistic acceptance pending.",
     "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation."
   ]
 }

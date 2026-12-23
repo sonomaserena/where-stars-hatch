@@ -6846,12 +6846,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/WLD-013-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-22 (Sentinel_606cc47e82cc819196af011bb2ba5e16). Momo and independent Selvedge opened exact final PNG and three accepted references; PASS. Revised crescent embroidery on paired rear and isolated covers; correct six-leg ventral and two antennae, separate hinges and paired membranes, five poses, contact/release/return, night distance, static, six swatches and two macros. No glow. Nonblocking similar side/three-quarter angles, slight marking visibility by perspective and brighter close studies. Ventral and hinge panels govern anatomy. Concept art only; no measured rig, clearance, timing, accessibility or gameplay validation.",
+      "referencePaths": [
+        "concept-art/environment/WLD-013-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "WLD-014-anatomy-motion",
