@@ -1,6 +1,6 @@
 # WLD-015 — Luminous Snail anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_62e1c8f5bcd081918a6ebc6c7c2302e6); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22, Sentinel_6be110aff5b08191b89256879cb5320a).
 - Assignment: WLD-015-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-015-anatomy-motion-r01.png`.
 - Pinned source: `d15ea8d0c61ec5cabbc5155effec70be8c32fcb9`.
@@ -82,5 +82,12 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, clearance, rigging, motion timing, accessibility and gameplay require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-22 (Sentinel_6be110aff5b08191b89256879cb5320a). Momo and independent Selvedge opened the exact final PNG and three approved references; PASS. Dusty lavender felt shell with softly luminous gold spiral and caramel lip, cream wool continuous foot, two upper bead-eye stalks and two lower sensory tentacles. Attached shell, withdrawal, four views, scale, misty pond context, quiet static alternative, five motion poses, contact, two detail panels and six swatches. Rear view occludes stalks; other panels establish anatomy. Pond vignette foregrounds creature for readability; macro eye-tip callout is reinforced by the anatomy views. Concept art only: no measured geometry, rig, clearance, timing, glow, accessibility or runtime validation.
+
+- Artwork: `concept-art/environment/WLD-015-anatomy-motion-r01.png`
+- SHA-256: `a7372f3ce8958209136e6d9d3425c558897948344eff5cbec8607c3c50589fb1`
+- Bytes: 2927683
