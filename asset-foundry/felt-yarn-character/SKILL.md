@@ -1,6 +1,6 @@
 ---
 name: felt-yarn-character
-description: Give a Where Stars Hatch resident or the playable character the look Serena approved on Mrs. Birdsong: soft spun yarn, loose felted wool for skin, and a face that looks sewn, from a rigged Meshy model to small phone-ready files in the game. Use when asked to texture, retexture, bake or finish a human character in felt and yarn, to give someone "Mrs. Birdsong's look", to make a person's skin, eyes or face look handmade like the hatchlings', to match a character's colours to their sheet, to shrink a character for the phone, or to put one in the game. Not for hatchlings and other plush animals (they have their own shaders), flowers, props, or drawing concept sheets.
+description: Give a Where Stars Hatch resident or the playable character the look Serena approved on Mrs. Birdsong, with soft spun yarn, loose felted wool for skin and a face that looks sewn. Goes from a rigged Meshy model to small phone-ready files in the game. Use when asked to texture, retexture, bake or finish a human character in felt and yarn, to give someone "Mrs. Birdsong's look", to make a person's skin, eyes or face look handmade like the hatchlings', to match a character's colours to their sheet, to shrink a character for the phone, or to put one in the game. Not for hatchlings and other plush animals (they have their own shaders), flowers, props, or drawing concept sheets.
 license: Founder-owned; all rights reserved
 metadata:
   version: "0.2.0"
