@@ -127,6 +127,48 @@ export function pebbling(t) {
   if (u < 12.7) { const k = ez(0, 0.35, u - 10.55) * (1 - ez(1.8, 2.15, u - 10.55)); return mixed(on({}), on({ sq: -0.05, hx: -0.12, by: 0.06, puff: 0.7, tl: 0.15, blush: 0.25 }), k); }
   return leap(Math.min(u - 12.7, HOP), B, A, H, 0);
 }
+// What he does when he's asked (Volume I, "Conversational Curiosity through action"; D-090). Each gives his pose, how far the
+// pebble has turned over since it lay dull side up (PI and the pale fleck is on top), how far it has rolled, and how far he has
+// shuffled along a rail. on: he was already standing on it. yaw: where you are. from: how the pebble lay when you asked.
+export const ASKED = { found: on => (on ? 0 : HOP) + 6.9, again: on => (on ? HOP : 0) + 10.4, room: () => 6 };
+export const SHOWN = { found: on => (on ? 0 : HOP) + 2.7, again: on => (on ? HOP : 0) + 7.4, room: () => 0.4 };
+const A = -0.62, atA = o => ({ ...still(o), z: A }), atop = o => ({ ...still(o), z: PEBBLE.z, y: PEBBLE.top, by: (o.by || 0) - 0.05, grip: 0.35 });
+// the pebble is flat, so turning over it stands on its edge halfway and lifts whoever is on it
+export const edge = a => Math.hypot(0.17 * Math.cos(a), 0.33 * S(a));
+export function found(t, on, yaw = 0, from = 0) {
+  if (!on) { if (t < HOP) return { p: leap(t, A, PEBBLE.z, 0, PEBBLE.top), turn: from, roll: 0, slide: 0 }; t -= HOP; }
+  const turn = from + (PI + (from ? PI : 0)) * ez(0.75, 1.75, t), busy = bell(0.6, 1.2, 1.9, t); let p;
+  if (t < 2.0) p = atop({ hx: 0.22 * ez(0, 0.35, t) * (1 - ez(1.7, 2.0, t)), lift: 0.5 * busy, br: S(t * 15) * 0.09 * busy, bx: 0.05 * busy, tb: 0.12 * busy });
+  else if (t < 2.0 + HOP) p = leap(t - 2.0, PEBBLE.z, A, PEBBLE.top, 0);           // off it, just long enough for you to see
+  else if (t < 5.65) { const w = t - 2.0 - HOP; p = between(atA({}), atA({ hx: -0.04, hy: yaw * 0.8, jaw: 0.4 * bell(0.3, 0.45, 0.8, w), lift: 0.25, tl: 0.2, blush: 0.25, size: 0.05, by: 0.03 }), ez(0, 0.3, w) * (1 - ez(1.95, 2.35, w))); }
+  else p = leap(Math.min(t - 5.65, HOP), A, PEBBLE.z, 0, PEBBLE.top);               // and back on top of it
+  if (t < 2.0) p.y += edge(turn) - 0.17;
+  return { p, turn, roll: 0, slide: 0 };
+}
+export function again(t, on, yaw = 0, from = 0) {
+  if (on) { if (t < HOP) return { p: leap(t, PEBBLE.z, A, PEBBLE.top, 0), turn: from, roll: 0, slide: 0 }; t -= HOP; }
+  const FAR = 1.15, dull = from ? 3 * PI : 2 * PI, out = ez(0.45, 1.6, t), turn = dull * out + (from ? from * (1 - out) : 0) + PI * ez(6.5, 7.2, t), peck = bell(0.1, 0.45, 0.75, t); let p, roll = FAR * out;
+  const reach = atA({ bx: 0.34, by: 0.08, bz: -0.06, hx: 0.34, tb: 0.15 }), LEAN = 0.20;
+  if (t < 0.9) p = between(atA({}), reach, peck);
+  else if (t < 2.0) p = between(atA({}), { ...FACES.what[1], z: A, hx: 0.05 }, bell(0.95, 1.2, 1.95, t));       // it's still going
+  else if (t < 2.0 + HOP) p = leap(t - 2.0, A, A + FAR);
+  else if (t < 5.95) {                                                                                          // by the beak, backwards, two hops
+    const w = t - 2.0 - HOP, hold = ez(0, 0.35, w), u = clamp((w - 0.35) / 1.9, 0, 1) * 2, n = Math.min(1, Math.floor(u)), k = u - n, back = n === 1 && u >= 2 ? 1 : (n + smooth(clamp((k - 0.15) / 0.6, 0, 1))) / 2, up = 4 * Math.max(0, (k - 0.15) / 0.6) * Math.max(0, 1 - (k - 0.15) / 0.6);
+    p = between(atA({}), reach, hold); p.z = A + FAR * (1 - back); p.y = 0.16 * up; p.lift = 0.35 * up; p.jaw = 0.12 * hold; roll = FAR * (1 - back);
+  } else {
+    const w = t - 5.95, foot = ez(0.05, 0.4, w) * (1 - ez(3.6, 4.1, w)), look = ez(1.35, 1.7, w) * (1 - ez(3.4, 3.9, w)); roll = 0;
+    p = between(reach, atA({ foot, hx: 0.22, bx: 0.10 + 0.10 * bell(0.5, 0.8, 1.3, w) }), ez(0, 0.35, w)); p = between(p, atA({ foot, hx: -0.02, hy: yaw * 0.75, jaw: 0.4 * bell(1.5, 1.65, 2.0, w), lift: 0.2 * look, blush: 0.25, size: 0.05, tl: 0.15 }), look);
+    p = between(p, atA({}), ez(3.9, 4.4, w));
+  }
+  return { p, turn, roll, slide: 0, lean: LEAN };
+}
+// "Room for one more?" A bird's width. He looks at you. Then a good deal further.
+export function room(t, yaw = 0) {
+  const steps = [[0.35, 0.75, 0.26], [3.0, 3.35, 0.36], [3.45, 3.8, 0.36]]; let slide = 0, up = 0;
+  for (const [a, b, d] of steps) { slide += d * ez(a, b, t); up += bell(a, (a + b) / 2, b, t); }
+  const look = ez(1.0, 1.15, t) * (1 - ez(2.75, 2.95, t)), last = ez(4.0, 4.3, t) * (1 - ez(5.4, 5.8, t));
+  return { p: still({ grip: 1 - 0.7 * Math.min(1, up), y: 0.13 * up, lift: 0.35 * up, tb: -0.08 * up, hy: yaw * 0.9 * Math.max(look, last), hz: 0.16 * look, hd: 0.05 * last, puff: 0.5 * last, by: -0.03 * last }), turn: 0, roll: 0, slide };
+}
 // The letter, by its corner. He brings it in one hop, leans his whole body down, lets go, and looks at it a moment longer.
 export function posting(t) {
   const u = t % 9, k = ez(2.0, 2.7, u) * (1 - ez(4.4, 5.0, u)); let p = u > 0.6 && u < 1.85 ? leap(u - 0.6, -0.75, -0.1) : still({ z: u <= 0.6 ? -0.75 : -0.1 });

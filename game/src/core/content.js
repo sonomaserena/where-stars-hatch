@@ -337,7 +337,27 @@ export const BUTTON = {
   tucked: 'Button glances up. One foot stays tucked.',
   asleep: 'One eye opens. The other gets the afternoon off.',
   asleepLate: 'One eye opens. The other has already gone to bed.',
-  pebble: 'He takes his foot off it, just long enough for you to see.',
+  pebble: 'Button has a pebble under one foot. Clutched tight, it looks quite dull.',
+  // what you can ask him, and what the narrator says of his answers (Volume I, section E)
+  questions: { found: 'What did you find?', again: 'Can I see it again?', room: 'Room for one more?' },
+  asked: {
+    found: ['There’s a pale fleck underneath. He gets off it, just long enough for you to see.'],
+    again: ['One nudge, and it goes a little too far.', 'This time he keeps one foot behind it.'],
+    room: ['He moves a bird’s width. Then he looks at you, and moves a good deal further.'],
+  },
+  // his Look Closer page (Volume I, section G). `now` is only ever what he's really doing
+  notes: {
+    sub: 'Mrs. Birdsong’s songbird',
+    look: 'Russet and cream felt, with a tuft that stays up while he does. Someone has stitched all the way round his wings in lavender.',
+    haunts: 'Her hat, the back of the empty chair, and one particular pebble.',
+    likes: 'A broad, dry perch. A bit of sun on one tucked foot. Finding out whether a thing will do something twice.',
+    her: 'When her finger goes up, he settles in for a long one. When she lets someone else finish, one eye opens.',
+    fleck: 'He once turned a dull pebble over for you. The bright bit was underneath.',
+    now: {
+      hat: 'On her hat, keeping an eye on things.', bun: 'On her hair, keeping an eye on things.', tucked: 'One foot tucked. One eye open.', asleep: 'Asleep, with his tuft down.',
+      pebble: 'Busy with his pebble.', beside: 'Sitting by his pebble. Neither of them is doing anything.', chair: 'On the empty chair, as if it had been left for him.', flying: 'On his way somewhere.',
+    },
+  },
   beside: 'The pebble lies still. Button settles beside you.',
 };
 

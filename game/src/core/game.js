@@ -623,6 +623,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'scope:look') return birdsong.canLook() ? lookThrough() : undefined;
     if (id === 'scope:later') return birdsong.toChair();
     if (id.startsWith('chart:show:')) return emit('chart', { aspect: +id.slice(11) });
+    if (id === 'button:closer') return !button.flying;
+    if (id.startsWith('button:')) { if (dist(player.w.n, button.n) > 3.4) return; turnToward(player.w, toward(player.w, button.n), Math.PI); const s = button.ask(id.slice(7), player.w.n); if (s) greetT = s + 0.4; return; }
     if (id === 'closer:open') return openCloser();
     if (id === 'closer:preview') return !!garden.hatched && !opening;   // the founder's look at another family's budling: the little one needn't sit for it
     if (id === 'admire') return admire();

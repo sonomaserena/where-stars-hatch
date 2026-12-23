@@ -702,3 +702,16 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Order:** the [rollout](visual-rollout.md), steps 04N to 04F.
 
 **What the research gave.** Subtitle advice for phones is two lines at most and about 38 characters a line ([GameAnalytics](https://gameanalytics.com/?p=12198)). Restless keeps its bubbles short and puts about three choices directly under the talk, where the eye already is ([Game Developer](https://www.gamedeveloper.com/design/restless-making-a-new-conversation-ui)). Animal Crossing: New Horizons lets you turn someone to face the camera and, later, stand the camera on a tripod and walk into the shot ([Digital Trends](https://digitaltrends.com/?p=2489565)). Saved angles and framing guides help people who aren't photographers ([Game Developer](https://gamedeveloper.com/art/how-to-help-players-shoot-better-in-game-photos-for-no-cost)). No source was found that measures Animal Crossing's own speech box, so nothing here rests on it. A double tap to reset the camera was left out, because it gets in the way of single taps.
+
+## D-090 · Button's questions and his page
+
+**December 23, 2026.** What was left of Button that the hill can hold, from Volume I, sections E and G.
+
+- **Tap him and he may have a question for you to ask.** With his pebble: "What did you find?" and, once you've seen the fleck, "Can I see it again?" On the empty chair: "Room for one more?" One at a time, once an evening each, and it goes away by itself. Asleep or on her hat he has none.
+- **He answers with his whole body.** He turns the pebble over under his feet and gets off it so you can see. He nudges it too far, fetches it back by the beak and keeps a foot behind it. He moves a bird's width, looks at you, and moves a good deal further.
+- **One change from Volume I.** There he takes his foot off the pebble. He's so round that he hid it, so he hops off instead, then back on top. The narrator's line says "gets off it."
+- **The pebble has two sides now:** dull, with the pale fleck underneath. The garden remembers that you've seen it (`birdsong.fleck`).
+- **Look closer** opens his own field notes on the felt rug: Face, Full and Back, what he's doing right now, and "He once turned a dull pebble over for you" if he has.
+- **While he answers, the narrator says nothing else.**
+- **To see any of it:** Test room, "Button": Turning his pebble over, Chasing his pebble, Making room for you.
+- **Still waiting:** the drip on the rail. The game has no rain, and Volume I says "No phantom drip."

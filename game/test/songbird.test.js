@@ -63,3 +63,19 @@ test('at dusk she gets up for the telescope, and he leaves the hat for the empty
   const g = evening(); g.visit.hour = 17.3; run(g, 3); g.visit.hour = 18.9; g.garden.journal.pondFrog = { foundAt: 'x' };
   assert.ok(run(g, 60, () => g.button.st.at === 'chair')); assert.notEqual(g.birdsong.bird.state, 'quiet');
 });
+test('asked, he answers whatever he was doing, and never jumps from one place to another', () => {
+  for (const kind of ['found', 'again']) for (let wait = 0.5; wait < 13.9; wait += 0.7) {
+    const g = evening({ button: 'pebble' }); g.garden.birdsong.fleck = kind === 'again'; run(g, wait); let was = g.frame.button.pose, seen = false; assert.equal(g.button.question(), kind); assert.ok(g.button.ask(kind, HILL.at(1.75, 0)) > 5);
+    run(g, 18, () => { const p = g.frame.button.pose; assert.ok(Math.abs(p.z - was.z) < 0.24 && Math.abs(p.y - was.y) < 0.24, `${kind} asked at ${wait}: ${was.z},${was.y} to ${p.z},${p.y}`); was = p; if (Math.cos(g.button.st.turn) < -0.99) seen = true; });
+    assert.ok(seen, 'the fleck came up'); assert.equal(g.garden.birdsong.fleck, true); assert.equal(g.button.st.ask, null);
+  }
+});
+test('the pebble stays on the ground however it turns, and he makes room without leaving the chair', () => {
+  const g = evening({ button: 'pebble' }); g.garden.birdsong.fleck = true; run(g, 1); g.button.ask('again', HILL.at(1.75, 0));
+  run(g, 14, () => { const b = g.frame.button.pebble; assert.ok(b.quat.every(Number.isFinite)); assert.ok(Math.abs(v.len(b.pos) - RADIUS) < 0.05); });
+  const c = evening({ button: 'chair' }); run(c, 1); assert.equal(c.button.question(), 'room'); assert.equal(c.button.ask('found'), 0); c.button.ask('room', HILL.at(1.75, 0)); run(c, 7); assert.ok(Math.abs(c.button.st.slide) > 0.9 && Math.abs(c.button.st.slide) < 1.01);
+});
+test('on her hat or asleep he has no questions, and each question comes up once an evening', () => {
+  for (const hold of ['hat', 'tucked', 'asleep']) { const g = evening({ button: hold }); run(g, 2); assert.equal(g.button.question(), null); }
+  const g = evening(); g.visit.hour = 17.2; g.button.go('pebble'); run(g, 3); assert.equal(g.button.question(), 'found'); g.button.ask('found', HILL.at(1.75, 0)); run(g, 10); assert.equal(g.button.question(), 'again');
+});

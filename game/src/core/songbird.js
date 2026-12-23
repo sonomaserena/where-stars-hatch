@@ -4,10 +4,10 @@
 // now and then he flies down to a pebble he likes, or to the back of the empty chair, and back again. None of it
 // waits for anyone. He never points the way, never carries a clue and never touches anything a player left.
 // How he looks and moves is in felt-button.js; this file is where he is and why.
-import { v, tangent, basisQuat, smooth, clamp, signedAngle } from './math.js';
+import { v, tangent, basisQuat, quatMul, quatAxis, smooth, clamp, signedAngle } from './math.js';
 import { RADIUS, HILL, dist } from './world.js';
 import { BUTTON } from './content.js';
-import { still, between, idle, nap, hop, perched, pebbling, PEBBLE, HOP } from './felt-button.js';
+import { still, between, idle, nap, hop, perched, pebbling, PEBBLE, HOP, ASKED, SHOWN, edge, found, again, room } from './felt-button.js';
 
 export const SIZE = 0.30 / 3.5;                      // 0.30 m tall with his tuft, a little under half a bunny hatchling (D-086)
 // where he stands on her, from her head bone: the same spots as `perch` in her character file (a test compares them)
@@ -48,21 +48,22 @@ const SAY = { hat: 'hello', chair: 'hello', tucked: 'tucked', asleep: 'asleep', 
 export function createButton({ garden, visit, emit, rand, season, birdsong, reducedMotion = false, hold = '' }) {
   const mem = garden.birdsong, her = birdsong.bird;
   // at: where he is. doing: what he's up to there. t: for how long. until: when he thinks again
-  const st = { at: 'hat', doing: 'idle', t: 0, until: 9 + rand() * 9, trip: null, seenAt: null, answer: null, last: '', ride: 0, copy: 0, copied: '' };
-  const said = {}; let clock = rand() * 40, pose = still();
+  const st = { at: 'hat', doing: 'idle', t: 0, until: 9 + rand() * 9, trip: null, seenAt: null, answer: null, last: '', ride: 0, copy: 0, copied: '', ask: null, stay: 0, turn: 0, slide: 0 };
+  const said = {}, asked = {}; let clock = rand() * 40, pose = still();
   const late = () => visit.hour >= 20.2, chirp = (delay = 0) => emit('sound', { name: 'button', delay });
   function start(doing, until) { st.doing = doing; st.t = 0; st.until = until; }
-  function go(to) { if (st.trip || to === st.at) return; st.trip = { from: st.at, to, t: 0 }; st.answer = null; }
+  function go(to) { if (st.trip || to === st.at) return; st.trip = { from: st.at, to, t: 0 }; st.answer = null; st.stay = 0; }
   function arrive(at) {
-    st.at = at; st.trip = null; st.last = at;
-    if (at === 'pebble') start('pebble', 14 - 1.32); else if (at === 'chair') start(hold === 'chair' || !late() ? 'perch' : 'asleep', hold === 'chair' ? Infinity : late() ? 40 : 11 + rand() * 11); else start('idle', hold === 'flying' ? 1 : 14 + rand() * 14);
+    st.at = at; st.trip = null; st.last = at; st.slide = 0; if (at !== 'pebble') st.turn = 0;
+    if (at === 'pebble') start('pebble', 14); else if (at === 'chair') start(hold === 'chair' || !late() ? 'perch' : 'asleep', hold === 'chair' ? Infinity : late() ? 40 : 11 + rand() * 11); else start('idle', hold === 'flying' ? 1 : 14 + rand() * 14);
   }
   // held to one thing in the Test room, he starts there
-  if (hold === 'pebble' || hold === 'chair') arrive(hold); else if (hold === 'tucked' || hold === 'asleep') start(hold, Infinity); else if (hold === 'flying') st.until = 1.5; else if (hold === 'hat') st.until = Infinity;
+  if (hold === 'pebble' || hold === 'chair') arrive(hold); else if (ASKED[hold]) { arrive(hold === 'room' ? 'chair' : 'pebble'); st.until = 0.8; } else if (hold === 'tucked' || hold === 'asleep') start(hold, Infinity); else if (hold === 'flying') st.until = 1.5; else if (hold === 'hat') st.until = Infinity;
   if (!hold && late()) start('asleep', 60);
 
   function decide() {
     if (hold === 'pebble') { start('pebble', 14); return; }
+    if (ASKED[hold]) { ask(hold); return; }
     if (hold === 'flying') { go(st.at === 'hat' ? 'chair' : st.at === 'chair' ? 'pebble' : 'hat'); return; }
     if (hold) return;
     if (st.at === 'pebble') { if (st.doing === 'pebble') start('beside', 6 + rand() * 5); else go(rand() < 0.35 ? 'chair' : 'hat'); return; }
@@ -76,26 +77,53 @@ export function createButton({ garden, visit, emit, rand, season, birdsong, redu
   const spotN = () => (st.at === 'hat' ? her.n : SPOTS[st.at].n), facing = () => (st.at === 'hat' ? her.f : SPOTS[st.at].f);
   // the player says hello. He finishes what he's doing: a second tap keeps the first answer
   function hello(playerN) {
-    if (st.trip || st.answer) return;
+    if (st.trip || st.answer || st.ask) return;
+    st.yaw = lookAt(playerN);
     const n = spotN(), yaw = clamp(signedAngle(facing(), tangent(v.sub(playerN, n), n), n), -1.35, 1.35), doing = st.at === 'pebble' ? st.doing : st.doing === 'asleep' ? 'asleep' : st.doing === 'tucked' ? 'tucked' : st.at;
-    if (doing === 'pebble' && !onPebble()) { st.answer = { kind: 'glance', t: 0, yaw }; chirp(); return; }
-    st.answer = { kind: doing === 'asleep' ? 'wink' : doing === 'pebble' ? 'show' : doing === 'beside' ? 'settle' : 'glance', t: 0, yaw };
+    const q = question(); emit('ask', { who: 'button', kind: q }); st.stay = q ? 9 : 0;   // a question for him, if there's one that fits, and Look closer
+    st.answer = { kind: doing === 'asleep' ? 'wink' : doing === 'beside' ? 'settle' : 'glance', t: 0, yaw };
     if (doing !== 'asleep' && doing !== 'beside') chirp(0.15);
     const first = !mem.button; if (first) { mem.button = true; emit('save'); }
-    const line = first && doing !== 'asleep' ? 'first' : SAY[doing], text = line === 'asleep' && visit.hour >= 18 ? BUTTON.asleepLate : BUTTON[line];
+    const u = st.t % 14, line = first && doing !== 'asleep' ? 'first' : doing === 'pebble' && !((u > 2.3 && u < 6.6) || (u > 10.6 && u < 12.6)) ? 'busy' : SAY[doing], text = line === 'asleep' && visit.hour >= 18 ? BUTTON.asleepLate : BUTTON[line];
     if (!said[line]) { said[line] = true; if (text) emit('caption', { text }); }
   }
-  // standing on it, wondering where it went (pebbling, in felt-button.js)
-  const onPebble = () => { const u = st.t % 14; return (u > 2.3 && u < 6.6) || (u > 10.6 && u < 12.6); };
+  const lookAt = playerN => { const n = spotN(); return clamp(signedAngle(facing(), tangent(v.sub(playerN, n), n), n), -1.35, 1.35); };
+  // The question that fits what he's doing, if any. Each comes up once an evening. Asleep, or on her hat, he has none
+  function question() {
+    if (st.trip || st.ask) return null;
+    const q = st.at === 'pebble' ? (mem.fleck ? 'again' : 'found') : st.at === 'chair' && st.doing === 'perch' ? 'room' : null;
+    return q && (hold || !asked[q]) ? q : null;
+  }
+  // He's asked, and answers with his whole body. In mid-hop he lands first. Gives back how long it takes
+  function ask(kind, playerN = null) {
+    if (st.trip || st.ask || !ASKED[kind] || (kind === 'room') !== (st.at === 'chair')) return 0;
+    if (playerN) st.yaw = lookAt(playerN);
+    const u = st.t % 14, wait = st.doing !== 'pebble' ? 0 : u > 1 && u < 2.25 ? 2.25 - u : u > 6.7 && u < 7.95 ? 7.95 - u : u > 9.3 && u < 10.55 ? 10.55 - u : u > 12.7 ? 14 - u : 0;
+    const later = u + wait, on = st.doing === 'pebble' && ((later >= 2.25 && later < 6.7) || (later >= 10.55 && later < 12.7));
+    st.ask = { kind, t: -wait, on, yaw: st.yaw || 0, from: st.turn, side: (st.yaw || 0) > 0 ? -1 : 1, was: null }; st.answer = null; st.stay = 0; asked[kind] = true;
+    chirp(wait + 0.1); if (kind !== 'room') chirp(wait + SHOWN[kind](on) + 0.3);
+    if (!ASKED[hold]) { const line = BUTTON.asked[kind]; emit('caption', { from: 'button', text: line[0], delay: wait + (kind === 'found' ? SHOWN.found(on) : 0.5) }); if (line[1]) emit('caption', { from: 'button', text: line[1], delay: wait + SHOWN[kind](on) }); }
+    return wait + ASKED[kind](on);
+  }
+  function answering() {
+    const a = st.ask, r = a.kind === 'found' ? found(a.t, a.on, a.yaw, a.from) : a.kind === 'again' ? again(a.t, a.on, a.yaw, a.from) : room(a.t, a.yaw);
+    st.turn = r.turn; st.roll = r.roll; if (a.kind === 'room') st.slide = r.slide * a.side;
+    return a.was ? between(a.was, r.p, smooth(a.t / 0.3)) : r.p;    // from however he was standing
+  }
 
   function update(dt, { act = null } = {}) {
-    clock += dt; if (!st.answer || st.answer.kind !== 'show') st.t += dt;   // showing you the pebble, he stops where he is
+    clock += dt; st.stay = Math.max(0, st.stay - dt); if (!st.ask || st.ask.t < 0) st.t += dt;
+    if (st.ask) {
+      const a = st.ask, was = a.t; a.t += dt; if (was < 0 && a.t >= 0 || !a.was) a.was = { ...pose };
+      if (a.kind !== 'room' && !mem.fleck && a.t >= SHOWN[a.kind](a.on)) { mem.fleck = true; emit('save'); }   // you've seen it
+      if (a.t >= ASKED[a.kind](a.on)) { st.ask = null; st.turn = a.kind === 'room' ? 0 : Math.PI; st.roll = 0; if (a.kind === 'room') start('perch', hold ? 1.5 : 12 + rand() * 8); else if (a.kind === 'again') start('beside', hold ? 1.5 : 9 + rand() * 6); else { start('pebble', 14); st.t = 10.55; } }
+    }
     if (st.trip) { st.trip.t += dt; if (st.trip.t >= AIR + LANDED) arrive(st.trip.to); }
     else {
-      if (st.answer) { st.answer.t += dt; if (st.answer.t > (st.answer.kind === 'show' ? 2.8 : 2.4)) st.answer = null; }
+      if (st.answer) { st.answer.t += dt; if (st.answer.t > 2.4) st.answer = null; }
       // she gets up to set the telescope: he goes to the empty chair and leaves her the hat
       if (!hold && !reducedMotion && st.at === 'hat' && her.state === 'rising' && her.move && her.move.t < 0.3) go('chair');
-      else if (st.t >= st.until && !st.answer) decide();
+      else if (st.t >= st.until && !st.answer && !st.ask && !st.stay) decide();
     }
     const riding = st.at === 'hat' && !!her.move; st.ride += ((riding ? 1 : 0) - st.ride) * Math.min(1, dt * 5);
     // her finger goes up and he puffs, with one small chirp in the gap; she turns her cuff over and he tips his head with her, a beat late
@@ -105,6 +133,7 @@ export function createButton({ garden, visit, emit, rand, season, birdsong, redu
 
   const ending = s => (Number.isFinite(st.until) ? 1 - ez(st.until - s, st.until, st.t) : 1);   // waking, or putting the foot down, before he does the next thing
   function posture() {
+    if (st.ask && st.ask.t >= 0) return answering();
     if (st.trip) return flightPose(st.trip.t, st.trip.from === 'pebble' ? A : 0, st.trip.to === 'pebble' ? A : 0);
     const t = reducedMotion ? 0 : st.t, lively = reducedMotion ? 0 : 1, cold = season === 'winter' ? 0.45 : 0;
     let p;
@@ -128,20 +157,27 @@ export function createButton({ garden, visit, emit, rand, season, birdsong, redu
       if (a.kind === 'glance') { const eye = a.yaw > 0 ? -0.55 : 0.55; p.hy = p.hy * (1 - k) + (a.yaw + eye) * k; p.hz = p.hz * (1 - k) + 0.16 * Math.sign(eye) * k; p.hx *= 1 - k; p.jaw = Math.max(p.jaw, bell(0.15, 0.26, 0.44, a.t) * 0.7); p.lid = 0; }
       if (a.kind === 'wink') p.wake = Math.min(ez(0.1, 0.4, a.t), 1 - ez(1.6, 2.1, a.t));
       if (a.kind === 'settle') { p.flop = Math.max(p.flop, 0.55 * k); p.by -= 0.06 * k; p.puff = Math.max(p.puff, 0.5 * k); p.hy = p.hy * (1 - k) + a.yaw * 0.7 * k; }
-      if (a.kind === 'show') { const K = Math.min(ez(0, 0.35, a.t), 1 - ez(2.2, 2.7, a.t)); p = between(p, { ...still({ foot: 1, br: -0.10, bx: 0.10, hx: 0.05, hy: a.yaw * 0.7, by: 0.05, blush: 0.2, size: 0.05, grip: 0.35 }), z: p.z, y: p.y }, K); }
     }
     return p;
   }
 
   // where to draw him: on her hat, at one of his spots, or on the way. The renderer knows where her hat is
-  const anchor = at => (at === 'hat' ? 'hat' : { pos: SPOTS[at].pos, quat: SPOTS[at].quat });
+  const anchor = at => (at === 'hat' ? 'hat' : { pos: at === 'chair' ? v.add(SPOTS.chair.pos, v.mul(tangent(side, SPOTS.chair.n), st.slide * 0.14)) : SPOTS[at].pos, quat: SPOTS[at].quat });
+  // the pebble, turned over about its own middle and resting on whichever part of it is lowest
+  function pebbleAt() {
+    const s = SPOTS.pebble, q = quatMul(s.quat, quatAxis([1, 0, 0], st.turn)), up = v.add(v.mul(s.n, Math.cos(st.turn)), v.mul(s.f, Math.sin(st.turn)));
+    const mid = v.add(s.pos, v.add(v.mul(s.f, (PEBBLE.z + (st.roll || 0)) * SIZE), v.mul(s.n, (edge(st.turn) - 0.02) * SIZE)));
+    return { pos: v.sub(mid, v.mul(up, 0.15 * SIZE)), quat: q };
+  }
   function frame() {
     const trip = st.trip;
     return { from: anchor(trip ? trip.from : st.at), to: trip ? anchor(trip.to) : null, k: trip ? travelled(trip.t) : 0, pose, shade: !trip && st.at !== 'chair',
-      pebble: { pos: v.add(SPOTS.pebble.pos, v.mul(SPOTS.pebble.f, PEBBLE.z * SIZE)), quat: SPOTS.pebble.quat } };
+      pebble: pebbleAt() };
   }
+  // what he's doing this minute, for his Look Closer page
+  const now = () => (st.trip ? 'flying' : st.at === 'pebble' ? (st.ask || st.doing === 'pebble' ? 'pebble' : 'beside') : st.doing === 'asleep' || st.doing === 'tucked' ? st.doing : st.at === 'chair' ? 'chair' : season === 'autumn' || season === 'winter' ? 'hat' : 'bun');
   const middle = () => st.seenAt || (st.at === 'hat' ? v.mul(her.n, RADIUS + 1.35) : v.add(SPOTS[st.at].pos, v.mul(SPOTS[st.at].n, 0.13)));
-  return { st, update, frame, hello, go,
+  return { st, update, frame, hello, ask, question, now, go,
     seen(pos) { st.seenAt = pos; },                  // the renderer says where he really is, so a tap finds him
     get n() { return v.norm(middle()); }, get flying() { return !!st.trip; },
     target: () => ({ id: 'button', centre: middle(), radius: 0.17 }) };
