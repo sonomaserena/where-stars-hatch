@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-023-availability-r01",
-  "planSha256": "e13dbe263c90bb5ea7fe5f9fe51a9e177a05be12cc3d523773989373ffdc938f",
+  "planSha256": "4cebe59d639857e8807249cd63d30e4121ff4bbe5ace0a3d26c9595ebcaa2aec",
   "family": "system-study@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -235,7 +235,6 @@
     }
   },
   "open": [
-    "Founder artistic acceptance pending.",
     "Runtime scheduling, determinism, shared-state, clock, weather, eligibility, scale, phone performance and accessibility require production validation."
   ]
 }

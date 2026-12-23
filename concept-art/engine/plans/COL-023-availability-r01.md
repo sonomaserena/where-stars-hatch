@@ -1,6 +1,6 @@
 # COL-023 — Wildlife availability and Living Rhythm r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-23, Sentinel_d80077dbc52881918ff35f9b7698dfa9); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-23, Sentinel_d11c5b3b35088191b80b6d7e9c9902bb).
 - Assignment: COL-023-availability, required wildlife system, revision 1. No prior plan.
 - Output: `concept-art/environment/COL-023-availability-r01.png`.
 - Pinned source: `8bc1fced0e5c7cc8e5170a6a4f57950a4bc5a006`.
@@ -92,5 +92,12 @@ Needle-felt foliage, wool creatures, warm restrained lanterns, golden autumn and
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Runtime scheduling, determinism, shared-state, clock, weather, eligibility, scale, phone performance and accessibility require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-23 (Sentinel_d11c5b3b35088191b80b6d7e9c9902bb). Momo and independent Selvedge inspected the exact final PNG and five approved references; PASS. Same landscape across seasons; correct eligible/ineligible owl and present/empty dove, wet/dry frog and snail, away absence and return; eligibility is not a guarantee, quiet static/sound-off/revisit alternatives. Corrected away panel contains no person. Minor illustrative apples persist across seasons and foreground animals are enlarged; full roster in plan governs. Concept only; no new geography, measured scale, schedule, deterministic runtime or phone accessibility validation.
+
+- Artwork: `concept-art/environment/COL-023-availability-r01.png`
+- SHA-256: `e4c828b0b139d6c7442546cb4ec85d191ba80ed77ac37c5c12c2d42b6b532d55`
+- Bytes: 2853220

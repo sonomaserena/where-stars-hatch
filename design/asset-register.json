@@ -6966,12 +6966,15 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-WLD-01",
-      "note": "Founder continuation authorizes one system comparison plate; artistic acceptance pending.",
+      "note": "Founder accepted 2026-12-23 (Sentinel_d11c5b3b35088191b80b6d7e9c9902bb). Momo and independent Selvedge inspected the exact final PNG and five approved references; PASS. Same landscape across seasons; correct eligible/ineligible owl and present/empty dove, wet/dry frog and snail, away absence and return; eligibility is not a guarantee, quiet static/sound-off/revisit alternatives. Corrected away panel contains no person. Minor illustrative apples persist across seasons and foreground animals are enlarged; full roster in plan governs. Concept only; no new geography, measured scale, schedule, deterministic runtime or phone accessibility validation.",
       "planPaths": [
         "concept-art/engine/plans/COL-023-availability-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-023-availability-r01.png"
       ]
     },
     {
