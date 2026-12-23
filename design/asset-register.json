@@ -6070,13 +6070,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-WLD-02",
       "planPaths": [
         "concept-art/engine/plans/COL-039-overview-r01.md"
       ],
-      "note": "Founder continuation authorizes one group comparison plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-23 (Sentinel_633d4ce1dfa08191a66bc112eddd8b53). Momo and independent Selvedge inspected exact PNG and five accepted references; PASS. Owl and mourning dove retain distinct accepted identities, wool materials, folded and spread wings, perch and dove forage. Isolated owl feet two forward/two back; dove three forward/one back. Resident scale, comparative silhouettes, night woodland owl and empty perch, daytime orchard dove and empty path, quiet static sound-off, all-season day phase and non-guaranteed eligible night target, four details and six swatches. Nonblocking owl silhouette slightly frontal, hero spots and digits simplified or occluded; individual diagrams govern. Concept art only: no measured geometry, size, clearance, animation, schedule, accessibility or gameplay validation.",
+      "referencePaths": [
+        "concept-art/environment/COL-039-overview-r01.png"
+      ]
     },
     {
       "id": "COL-040-overview",

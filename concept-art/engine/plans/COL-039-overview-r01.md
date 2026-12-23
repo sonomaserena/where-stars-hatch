@@ -1,6 +1,6 @@
 # COL-039 — Bird comparison r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-23, Sentinel_4283e457deb08191aa232942a044f7e6); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-23, Sentinel_633d4ce1dfa08191a66bc112eddd8b53).
 - Assignment: COL-039-overview, required wildlife group, revision 1. No prior plan.
 - Output: `concept-art/environment/COL-039-overview-r01.png`.
 - Pinned source: `62ca5b7349e9a374b7c082cde6bd3bf49cf85691`.
@@ -72,5 +72,12 @@ Each has exactly two wings and two legs, folded or spread, no extra wings, plaus
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, clearance, rigging, motion timing, schedule, accessibility and gameplay require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-23 (Sentinel_633d4ce1dfa08191a66bc112eddd8b53). Momo and independent Selvedge inspected exact PNG and five accepted references; PASS. Owl and mourning dove retain distinct accepted identities, wool materials, folded and spread wings, perch and dove forage. Isolated owl feet two forward/two back; dove three forward/one back. Resident scale, comparative silhouettes, night woodland owl and empty perch, daytime orchard dove and empty path, quiet static sound-off, all-season day phase and non-guaranteed eligible night target, four details and six swatches. Nonblocking owl silhouette slightly frontal, hero spots and digits simplified or occluded; individual diagrams govern. Concept art only: no measured geometry, size, clearance, animation, schedule, accessibility or gameplay validation.
+
+- Artwork: `concept-art/environment/COL-039-overview-r01.png`
+- SHA-256: `f00c03627d33ea052b56e54420a23642c0187208a5905f367c2fff02ea0f31a3`
+- Bytes: 2708814
