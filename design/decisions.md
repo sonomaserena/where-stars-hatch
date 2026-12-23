@@ -868,7 +868,7 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 - The new one weighs no more than the Angler, about 336,000 triangles. The present one is about 430,000.
 - Her hair and hats are made for the new body. This takes in the later pass planned in D-093.
 
-**Built and accepted the same day.** Serena: "you can work through Mrs. Birdsong without stopping to ask," and then, after pictures of both side by side: "Yes the new Birdsong can replace the one in game." She's in every garden now, and the test room no longer offers a choice. The first body's files stay in the repository and don't ship.
+**Built and accepted the same day.** Serena: "you can work through Mrs. Birdsong without stopping to ask," and then, after pictures of both side by side: "Yes the new Birdsong can replace the one in game." She's in every garden now, and the test room no longer offers a choice. In the game, on her phone, the same day: "She looks great." The first body's files stay in the repository and don't ship.
 
 - **Weight:** 301,957 triangles, and 333,029 with the summer hat, her heaviest. The Angler is 335,877 and the first Mrs. Birdsong 429,544.
 - **Movements of her own:** she sits down, knits with two needles, turns a page, puts her eye to the telescope with a hand on its brass knob, straightens her hat when she has nothing to do, and waves. She keeps all nine faces and six gestures.
@@ -925,3 +925,22 @@ Dragging to turn, pinching closer and tapping already work, so this mostly takes
 **Still to settle in the build.** Where exactly it stands, how many strands the roof can hold, and D-101's open questions. The strands need choosing in the Test room (D-073).
 
 **The art, approved the same day.** Serena on the [three pages](../concept-art/places/ARC-018-exterior-r01.png): "Those are freaking fantastic the face that you thought up to make the roof look like a nested version of Mrs. Birdsongs hair is WILD. Definitely approved push it to main". The roof wound like her hair is the heart of the house, so the model has to keep it. Where the art and the plan differ, the art leads, and the plan's review record lists where.
+
+## D-106 · Looking around from the bench
+
+**December 23, 2026. Founder direction, for the plan. Not built, and not to be started until Serena says so.** Serena, after sitting with the Angler on her phone: "When you select to sit with him the camera fixes behind them. There's no way to turn it to face them either." Moving the thumbstick makes the player get up and walk off.
+
+**What's happening.** The game ignores turning and zooming the view while the player is sitting, and the stick always means "walk" (`turnCamera`, `zoom` and the sitting check in `game/src/core/game.js`).
+
+**Decided**
+
+- While you're sitting, you can turn the view, including all the way round to face the two of you.
+
+**Suggested by Claude, not decided**
+
+- **Dragging turns the view and pinching comes closer,** the same as when you're standing. The view still opens behind you, looking at the water, because that's what you sat down for.
+- **The stick turns the view too, while you're sitting.** Only the "Stand up" button gets you up, so nobody leaves the bench by accident.
+- **The bench, the reeds and the rod stay out of the way** of the two faces, and the view never dips into the pond.
+- **It works the same for every seat** that comes later, starting with the Nest.
+
+**Where it goes.** With [the camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone), step 04V.
