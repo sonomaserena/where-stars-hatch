@@ -107,6 +107,21 @@ test('nine newly accepted Starpost studies link exactly ten original pages', () 
   assert.equal(st('COL-047-overview').stage, 'art-approved');
 });
 
+test('six accepted Midnight Railway studies link six original pages', () => {
+  const ids = ["PRP-031-locomotive-turnaround","PRP-032-carriage-turnaround","ARC-015-track-modules","ARC-016-portal-construction","ARC-017-route-composition","ARC-017-encounter-states"];
+  const pages = [];
+  for (const id of ids) {
+    const s = st(id);
+    assert.equal(s.stage, 'art-approved', id);
+    assert.equal(s.review.founder, 'approved');
+    assert.equal(s.plan.status, 'retrospective');
+    assert.equal(s.output.length, 1);
+    assert.deepEqual(s.output, s.assignment.referencePaths);
+    pages.push(...s.output);
+  }
+  assert.equal(new Set(pages).size, 6);
+});
+
 test('recommendation explains itself and respects dependencies', () => {
   const rec = R.recommend(prod, ix, states);
   assert.ok(rec.pick && rec.reasons.length >= 2);

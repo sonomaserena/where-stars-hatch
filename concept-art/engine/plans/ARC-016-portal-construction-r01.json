@@ -1,0 +1,27 @@
+{
+  "code": "ARC-016",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Midnight Railway Portal Construction",
+  "references": [
+    {
+      "path": "design/midnight-railway.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    }
+  ],
+  "identity": "Concealed stone arch and dark timber rib-lined tunnel, moss/root/soil bank, ivy/ferns and soft lantern/steam cue. Two concealed arrival/departure passages from reusable architectural kit.",
+  "materials": "Coursed mossy rough stone, weathered dark timber, foliage and soil bank, quiet warm light.",
+  "scale": "18 cm front width, 14 cm height, 30 cm length, 12 cm rear clear, R30 cm and 10 mm envelope shown as illustrative.",
+  "states": "Front/side/rear/top, layered stone/timber/foliage, sweep and nearby path, dark→warm cue→emergence→passage and scale.",
+  "clearances": "Actual vehicle envelope through both concealed portals including curved approach, stack/steam and carriage overhang; no popping/visible teleport, no physical interaction with portal.",
+  "variation": "Dark/quiet when absent; optional muted/static cue without forced wait, reuse foliage without blocking routes.",
+  "sourceStatus": "art-approved"
+}

@@ -2143,7 +2143,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Handcrafted locomotive, articulated wheels and quiet light/steam."
+      "note": "Handcrafted locomotive, articulated wheels and quiet light/steam.",
+      "referencePaths": [
+        "concept-art/places/PRP-031-locomotive-turnaround-r01.png"
+      ]
     },
     {
       "id": "PRP-032",
@@ -2152,7 +2155,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Repeatable carriage; coupling, warm windows and clearance."
+      "note": "Repeatable carriage; coupling, warm windows and clearance.",
+      "referencePaths": [
+        "concept-art/places/PRP-032-carriage-turnaround-r01.png"
+      ]
     },
     {
       "id": "ARC-015",
@@ -2161,7 +2167,10 @@
       "kind": "kit",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Modular track, sleepers, curves, grades and safe separation."
+      "note": "Modular track, sleepers, curves, grades and safe separation.",
+      "referencePaths": [
+        "concept-art/places/ARC-015-track-modules-r01.png"
+      ]
     },
     {
       "id": "ARC-016",
@@ -2170,7 +2179,10 @@
       "kind": "component",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Reusable arrival/departure arch or tunnel and foliage concealment."
+      "note": "Reusable arrival/departure arch or tunnel and foliage concealment.",
+      "referencePaths": [
+        "concept-art/places/ARC-016-portal-construction-r01.png"
+      ]
     },
     {
       "id": "ARC-017",
@@ -2179,7 +2191,11 @@
       "kind": "system",
       "identityStatus": "reserved",
       "specification": "design/midnight-railway.md",
-      "note": "Short scenic route, whole-planet concealment and scheduled state composition; not standalone mesh."
+      "note": "Short scenic route, whole-planet concealment and scheduled state composition; not standalone mesh.",
+      "referencePaths": [
+        "concept-art/places/ARC-017-route-composition-r01.png",
+        "concept-art/places/ARC-017-encounter-states-r01.png"
+      ]
     },
     {
       "id": "UI-001",
@@ -7517,9 +7533,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Turnaround, chassis, wheels, light/steam, relative scale and motion."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. 38 cm locomotive height conflicts with 14 cm portal opening and 12 cm clear rear in ARC-016; 16.5 mm model railway gauge cannot simply be assumed game-world ratio. Reconcile all dimensions against existing felt player/globe and vehicle envelopes before production. 'Three-quarter' reads another end view; rear/end features, wheel count, lead truck and rod geometry must be resolved in actual turntable/blockout, no interpenetration. Palette's first dark swatch appears navy while hero is mulberry; use approved visual finish and measured production tokens. Light/steam and wheel rotation diagram not a verified rig. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-031-locomotive-turnaround-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-031-locomotive-turnaround-r01.png"
+      ]
     },
     {
       "id": "PRP-032-carriage-turnaround",
@@ -7533,9 +7555,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Carriage, wheels, coupling, windows, curvature and clearance."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Turnaround omits a clearly separate rear and 'three-quarter' is nearly another end view. Side views differ in visible window and wheel arrangement; freeze an agreed common chassis and window count against hero before building. Bogie count, 18° sway and 38 cm length are illustrative; check coherent vehicle scale against ARC-015/016. Doors and steps are decorative, not boarding. No passenger models implied by indistinct silhouettes. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-032-carriage-turnaround-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-032-carriage-turnaround-r01.png"
+      ]
     },
     {
       "id": "ARC-015-track-modules",
@@ -7550,9 +7578,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Track kit, modules, curves, slopes, joints, clearance."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Slope text combines 1:24 with 6 cm rise over 30 cm (1:5 grade), internally inconsistent if 1:24 describes slope; treat as illustrative model scale or undefined, calculate actual grade/radius and wheel/coupler bounds. 16.5 mm model gauge/12 cm doll and 38 cm loco are not validated shared dimensions. Diagram shows flush path crossing yet D-033 prioritizes avoiding essential crossings or genuinely safe accessible separation; no wait/gate/collision. Assembly hand, joint gaps, bolt sizes and ballast depths are concept-only. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-015-track-modules-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-015-track-modules-r01.png"
+      ]
     },
     {
       "id": "ARC-016-portal-construction",
@@ -7566,9 +7600,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Concealed arrival/departure, arch/tunnel, foliage, cross section and sweep."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. The nominal 14 cm arch opening cannot fit the locomotive sheet's nominal 38 cm height: reconcile with a single consistent scaled blockout; 12 cm rear opening and 18 cm front also require actual sweep. Side/rear illustrate tunnel shell but concealment is not demonstrated from all globe cameras. Keep hidden walking path separated, no player track entry or required crossing. Do not treat art as fabrication/clearance spec. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-016-portal-construction-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-016-portal-construction-r01.png"
+      ]
     },
     {
       "id": "ARC-017-route-composition",
@@ -7585,9 +7625,15 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Scaled scenic route and whole planet views, no blocked paths."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Hero/plan read as a near-complete loop around a floating fragment, with rail ending visually at pond/path rather than explicitly connecting to both portals. Do not copy this geometry: D-033 requires one short continuous visible scenic stretch between two concealed portals on existing fully walkable sphere, no globe loop or teleport. Island fragment/cottage/pond/habitat shapes are illustrative, not planet or ARC-001 redesign. Verify concealment from Little Universe and accessibility; no measured routing. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-017-route-composition-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-017-route-composition-r01.png"
+      ]
     },
     {
       "id": "ARC-017-encounter-states",
@@ -7603,9 +7649,15 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/midnight-railway.md",
-      "note": "Before/during/after, nighttime light, steam, motion, sound/visual and static alternatives."
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Hero calls it 'one continuous loop of track' and floating rail spans top of collage; these are illustrative, not route authority. It depicts locomotive alone while D-033 specifies approximately two carriages; static inset and dedicated PRP-032 govern consist. 'No schedule' means no public timetable, not removal of stable hidden per-garden scheduling. Static panel depicts vapor despite 'no steam drift'; implementation still equivalent, no animated steam. Cue says light only yet sound panel allows gentle distant audio; preserve optional sound and visual equivalent, no false cue. No public timetable, station, boarding, reward or collision; no actual timing/audio/runtime validation. Concept art only; fit/runtime/device validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-017-encounter-states-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-017-encounter-states-r01.png"
+      ]
     },
     {
       "id": "UI-001-birth-entry",

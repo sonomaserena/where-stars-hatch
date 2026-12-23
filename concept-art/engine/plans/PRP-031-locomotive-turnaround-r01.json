@@ -1,0 +1,27 @@
+{
+  "code": "PRP-031",
+  "revision": 1,
+  "category": "prop",
+  "title": "Midnight Railway Locomotive",
+  "references": [
+    {
+      "path": "design/midnight-railway.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "bcb623b5d7714c7684295923670b42c005ee7394"
+    }
+  ],
+  "identity": "Rounded miniature steam locomotive, mulberry boiler/cab with sage panels, muted brass trim and stars/crescent, warm amber headlamp/window and gentle steam. Small spoked drivers and rods, loop coupling.",
+  "materials": "Painted mulberry wood and sage, aged muted brass, warm glass, gentle existing smoke/steam.",
+  "scale": "Illustrative 38 cm height and 12 cm felt doll, 16.5 mm model gauge; no common production scale established.",
+  "states": "Front/side/back/three-quarter, chassis wheels/rods/coupling, light/steam off and on, scale and wheel rotation.",
+  "clearances": "Common axle alignment, matched wheel-gauge/rail, rod and coupling sweep with carriage and portals; visual headlamp/steam not collision.",
+  "variation": "Quiet night encounter, inactive/train absent off-event; separate static and sound-off presentation.",
+  "sourceStatus": "art-approved"
+}
