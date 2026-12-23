@@ -6122,13 +6122,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-WLD-04",
       "planPaths": [
         "concept-art/engine/plans/COL-041-overview-r01.md"
       ],
-      "note": "Founder continuation authorizes one group comparison plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-23 (Sentinel_89381349fe788191b4af9f5d10896ce1). Momo and independent Selvedge inspected exact PNG and accepted reference images; PASS. Cinnamon cream squirrel with single tufted tail, acorn and bark grip; golden cream mouse with pink-lined ears, whiskers and single tapering pink tail, sniff and shelter; plum cocoa bat with rose ears, two mauve membrane wings and hind feet, spread and inverted folded hang. Distinct silhouettes, resident scale, correct dawn/day orchard, dusk grass/woodland and warmer-season night canopy, quiet static and no guaranteed sightings. All detail groups and six swatches; isolated bat hind foot five toes, cropped wing thumb and membrane ribs. Nonblocking: habitat vignettes enlarge creatures for readability, folded rear hang hides face, paw digits naturally occluded; accepted individual anatomy diagrams govern. Concept art only; no measured geometry, size, clearance, animation, schedule, accessibility or gameplay validated.",
+      "referencePaths": [
+        "concept-art/environment/COL-041-overview-r01.png"
+      ]
     },
     {
       "id": "COL-042-overview",

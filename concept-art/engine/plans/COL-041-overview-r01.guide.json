@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-041-overview-r01",
-  "planSha256": "3349679fa13e265ac832df3cf6676c35c54fb8b14eb49e96d801212a6babda2d",
+  "planSha256": "cf8c859a9c323d55a1b02ce4d885e814f666f5a43c575d97f4ffef97724e6b00",
   "family": "collection-lineup@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -251,7 +251,6 @@
     }
   },
   "open": [
-    "Founder artistic acceptance pending.",
     "Actual geometry, clearance, rigging, motion timing, schedule, accessibility and gameplay require production validation."
   ]
 }

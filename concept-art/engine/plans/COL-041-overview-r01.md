@@ -1,6 +1,6 @@
 # COL-041 — Mammal comparison r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-23, Sentinel_b5cb4095ca3881919db3f0346c8164b6); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-23, Sentinel_89381349fe788191b4af9f5d10896ce1).
 - Assignment: COL-041-overview, required wildlife group, revision 1. No prior plan.
 - Output: `concept-art/environment/COL-041-overview-r01.png`.
 - Pinned source: `890db47b8454d1d7d323ad50da82eea8df1ec29e`.
@@ -76,5 +76,12 @@ Squirrel and mouse four limbs and one continuous connected tail apiece; four mai
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, clearance, rigging, motion timing, schedule, accessibility and gameplay require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-23 (Sentinel_89381349fe788191b4af9f5d10896ce1). Momo and independent Selvedge inspected exact PNG and accepted reference images; PASS. Cinnamon cream squirrel with single tufted tail, acorn and bark grip; golden cream mouse with pink-lined ears, whiskers and single tapering pink tail, sniff and shelter; plum cocoa bat with rose ears, two mauve membrane wings and hind feet, spread and inverted folded hang. Distinct silhouettes, resident scale, correct dawn/day orchard, dusk grass/woodland and warmer-season night canopy, quiet static and no guaranteed sightings. All detail groups and six swatches; isolated bat hind foot five toes, cropped wing thumb and membrane ribs. Nonblocking: habitat vignettes enlarge creatures for readability, folded rear hang hides face, paw digits naturally occluded; accepted individual anatomy diagrams govern. Concept art only; no measured geometry, size, clearance, animation, schedule, accessibility or gameplay validated.
+
+- Artwork: `concept-art/environment/COL-041-overview-r01.png`
+- SHA-256: `fb58093f2a1204b7702738f03d0f8866597b04de8226c6f12b86fd1dae8ab55d`
+- Bytes: 2690970
