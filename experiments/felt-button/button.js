@@ -80,8 +80,9 @@ export function buttonYarn({ coat, X }) {
 //   y lift, px pitch, rz roll: all of him     by bz bodies up and forward, bx pitch, br roll, sq squash (+ is flatter), puff
 //   hx nod, hy turn, hz tilt, hd head sinks   open 0..1 the wing spreads, beat -1..1 down and up, lift its hem rises, wrap round his front
 //   tb tuft bends back(-) or forward, ts to the side, flop over    tl tail lifts, tf fans    tuck feet, reach forward, foot his left one lifted
+//   z along the ground, turn all of him about, tucked his left foot up in his belly, grip toes round a rail, shake side to side
 //   jaw opens, lid, cheek (closing as a smile), size, blush, air (for the shadow)
-const KEYS = ['y', 'px', 'rz', 'by', 'bz', 'bx', 'br', 'sq', 'puff', 'hx', 'hy', 'hz', 'hd', 'open', 'beat', 'lift', 'wrap', 'tb', 'ts', 'flop', 'tl', 'tf', 'tuck', 'reach', 'foot', 'jaw', 'lid', 'cheek', 'size', 'blush', 'air', 'turn'];
+const KEYS = ['y', 'px', 'rz', 'by', 'bz', 'bx', 'br', 'sq', 'puff', 'hx', 'hy', 'hz', 'hd', 'open', 'beat', 'lift', 'wrap', 'tb', 'ts', 'flop', 'tl', 'tf', 'tuck', 'reach', 'foot', 'jaw', 'lid', 'cheek', 'size', 'blush', 'air', 'turn', 'z', 'tucked', 'grip', 'shake'];
 export const still = (o = {}) => { const p = {}; for (const k of KEYS) p[k] = o[k] || 0; return p; };
 export const between = (a, b, t) => { const p = {}; for (const k of KEYS) p[k] = a[k] + (b[k] - a[k]) * t; return p; };
 const S = Math.sin, PI = Math.PI, ez = (a, b, x) => smooth((x - a) / (b - a)), bell = (a, b, c, x) => Math.min(ez(a, b, x), 1 - ez(b, c, x));
@@ -93,7 +94,7 @@ export const FACES = {
   what: ['What was that?', still({ hz: 0.42, hy: 0.10, hx: -0.04, br: 0.03, ts: -0.18, size: 0.05, by: 0.02 })],
   see: ['Did you see?', still({ hx: -0.16, hy: 0.18, by: 0.05, sq: -0.05, jaw: 0.42, lift: 0.25, tb: -0.10, tl: 0.2, blush: 0.25, size: 0.05 })],
   scold: ['One sharp scold', still({ jaw: 1, puff: 1, by: 0.05, hx: -0.06, sq: -0.03, lift: 0.42, tb: 0.05, tl: 0.35, tf: 0.8, size: 0.03 })],
-  where: ['Where did it go?', still({ bx: 0.46, by: 0.13, bz: -0.20, hx: 0.34, tb: 0.30, tl: 0.35, foot: 0.75, lift: 0.05 })],
+  where: ['Where did it go?', still({ bx: 0.50, by: 0.17, bz: -0.24, br: -0.07, hx: 0.52, tb: 0.30, tl: 0.35, foot: 1, lift: 0.05 })],
   room: ['I’ll make room', still({ br: 0.10, hz: -0.14, hy: 0.32, sq: 0.03, by: -0.03, hd: 0.02, ts: 0.12, blush: 0.2 })],
   settled: ['Settled', still({ by: -0.13, sq: 0.10, hd: 0.13, hx: 0.12, wrap: 1, flop: 1, lid: 1, foot: 0, hz: 0.04 })],
 };
@@ -103,8 +104,39 @@ export function hop(u, tall = 0.62) {
   const a = clamp((u - 0.22) / 0.46, 0, 1), air = 4 * a * (1 - a), down = bell(0, 0.14, 0.27, u), land = bell(0.66, 0.76, 1.05, u), up = bell(0.20, 0.32, 0.50, u), wob = u > 0.72 ? S((u - 0.72) * 17) * Math.exp(-(u - 0.72) * 6) : 0;
   return still({ y: air * tall, air, by: -down * 0.12 - land * 0.10, sq: down * 0.08 + land * 0.09 - air * 0.05, bx: down * 0.10 - up * 0.10 + land * 0.08, hx: -down * 0.05 + land * 0.05, lift: bell(0.34, 0.60, 0.92, u) * 0.85 + down * 0.10, tb: -up * 0.55 + bell(0.62, 0.78, 0.96, u) * 0.45 + wob * 0.25, tl: -up * 0.25 + bell(0.60, 0.74, 1.0, u) * 0.4, tuck: ez(0.30, 0.42, u) * (1 - ez(0.54, 0.66, u)), reach: bell(0.50, 0.62, 0.74, u) * 0.4, lid: bell(0.02, 0.10, 0.20, u) });
 }
-// flying on the spot, two beats a second; he rises a little on each downstroke
-export function fly(t) { const p = t * 2 * 2 * PI, b = S(p); return still({ y: 0.80 + S(p - 1.9) * 0.09 + S(t * 1.1) * 0.05, air: 1, px: -0.16, open: 1, beat: b, tuck: 1, jaw: 0.45, tb: S(p - 2.2) * 0.16 - 0.08, tl: S(p - 2.6) * 0.15 + 0.1, tf: 0.75, hx: -0.02 + S(p - 1.2) * 0.02, sq: S(p + 0.4) * 0.015, blush: 0.2, br: S(t * 0.9) * 0.04 }); }
+// carried over the ground while he's in the air: from one spot to another, up or down
+const leap = (u, z0, z1, y0 = 0, y1 = 0) => { const p = hop(u), k = clamp((u - 0.22) / 0.46, 0, 1); p.y += y0 + (y1 - y0) * k; p.z = z0 + (z1 - z0) * k; return p; };
+// turning on the spot, a sixth of the way round with each hop
+export function turning(t) { const T = 1.05, n = Math.floor(t / T), p = hop(t - n * T, 0.42), k = clamp((t - n * T - 0.22) / 0.46, 0, 1), a = (n % 6 + smooth(k)) * PI / 3; p.turn = a; p.hy = bell(0.04, 0.24, 0.62, t - n * T) * 0.35; return p; }
+// looking back over his shoulder: only the head goes round
+export function back(t) { const u = t % 5.2, k = ez(0.3, 0.75, u) * (1 - ez(3.6, 4.1, u)); return idle(t, still({ hy: 1.85 * k, hx: -0.05 * k, hz: 0.10 * bell(1.4, 1.9, 3.2, u) }), 0.12 + 0.6 * (1 - k)); }
+// shaking off a drip: eyes shut, a quick shiver that starts in the head, and the tuft whips after it
+export function shiver(t) { const u = t % 3.4, a = ez(0.25, 0.45, u) * (1 - ez(0.95, 1.45, u)), s = S((u - 0.25) * 46); return idle(t, still({ shake: s * a, lift: a * 0.35, puff: a * 0.8 + bell(1.3, 1.6, 2.6, u) * 0.4, lid: bell(0.12, 0.35, 1.5, u), ts: S((u - 0.33) * 46) * a * 0.75, tf: a, hd: a * 0.04 }), 1 - a); }
+// on a rail: toes round it, a look about, then one foot up in the warm
+export function perched(t) { const u = t % 11, k = ez(3.2, 3.9, u) * (1 - ez(8.6, 9.2, u)); return idle(t, still({ grip: 1, tucked: k, br: -0.055 * k, by: -0.03 - 0.02 * k, sq: 0.015 + 0.02 * k, hd: 0.03 * k, tl: -0.12, puff: 0.35 * k }), 1 - 0.55 * k); }
+// The pebble. He hops onto it, wonders where it went, looks underneath himself, hops back, finds it, and stands on it again, very proud.
+export const PEBBLE = { z: 0.55, top: 0.20 };
+export function pebbling(t) {
+  const u = t % 14, A = -0.62, B = PEBBLE.z, H = PEBBLE.top, on = o => ({ ...still(o), z: B, y: H, by: (o.by || 0) - 0.05, grip: 0.35 }), off = o => ({ ...still(o), z: A }), LOOK = off({ hx: 0.24, hz: 0.12, bx: 0.06 }), mixed = (a, b, k) => between(a, b, smooth(k));
+  if (u < 1.0) return mixed(off({}), LOOK, u / 0.35); if (u < 2.25) return leap(u - 1.0, A, B, 0, H);
+  if (u < 4.3) { const w = u - 2.25; return on({ hy: 0.75 * ez(0.25, 0.42, w) - 1.5 * ez(1.05, 1.25, w) + 0.75 * ez(1.85, 2.0, w), hx: 0.05, hz: 0.10 * bell(0.3, 0.5, 1.9, w) }); }
+  if (u < 6.7) { const w = u - 4.3, k = ez(0, 0.45, w) * (1 - ez(2.0, 2.4, w)); return mixed(on({}), { ...FACES.where[1], z: B, y: H, grip: 0.35, hz: 0.10 * S(w * 3.2), foot: ez(0.6, 0.95, w) }, k); }
+  if (u < 7.95) return leap(u - 6.7, B, A, H, 0);
+  if (u < 9.3) { const w = u - 7.95, k = ez(0, 0.25, w); return mixed(off({}), off({ bx: 0.14, hx: 0.20, jaw: 0.75 * (1 - ez(0.9, 1.2, w)), lift: 0.35, tb: 0.1 * S(w * 9), by: 0.03, blush: 0.3, size: 0.06 }), k); }
+  if (u < 10.55) return leap(u - 9.3, A, B, 0, H);
+  if (u < 12.7) { const k = ez(0, 0.35, u - 10.55) * (1 - ez(1.8, 2.15, u - 10.55)); return mixed(on({}), on({ sq: -0.05, hx: -0.12, by: 0.06, puff: 0.7, tl: 0.15, blush: 0.25 }), k); }
+  return leap(Math.min(u - 12.7, HOP), B, A, H, 0);
+}
+// The letter, by its corner. He brings it in one hop, leans his whole body down, lets go, and looks at it a moment longer.
+export function posting(t) {
+  const u = t % 9, k = ez(2.0, 2.7, u) * (1 - ez(4.4, 5.0, u)); let p = u > 0.6 && u < 1.85 ? leap(u - 0.6, -0.75, -0.1) : still({ z: u <= 0.6 ? -0.75 : -0.1 });
+  p = between(p, { ...still({ bx: 0.40, by: 0.13, bz: -0.10, hx: 0.34, tl: 0.4, tb: 0.15, lift: 0.06 }), z: -0.1 }, k); p.jaw = Math.max(p.jaw, 0.10, 0.5 * bell(3.0, 3.15, 3.7, u)); if (u > 3.7) p.jaw = 0;
+  if (u > 5) p = plus(p, { hx: 0.12 * bell(5.0, 5.4, 6.4, u), hz: 0.18 * bell(5.1, 5.5, 6.6, u), hy: 0.3 * bell(6.8, 7.0, 8.4, u) });
+  return { p, drop: ez(3.05, 3.45, u), swing: u < 3 ? S((u - 0.5) * 7) * 0.13 * bell(0.5, 0.9, 2.4, u) + S(u * 2.2) * 0.03 : 0, show: ez(0, 0.25, u) * (1 - ez(8.6, 9, u)), let: 3.05 };
+}
+// flying on the spot, two beats a second; he rises a little on each downstroke. It begins with a deep crouch and a jump.
+export function fly(t) { const j = ez(0.28, 0.75, t); return t > 0.75 ? flying(t) : plus(between(still(), flying(t), j), { by: -0.17 * bell(0, 0.2, 0.36, t), sq: 0.12 * bell(0, 0.2, 0.36, t), hx: 0.06 * bell(0, 0.2, 0.36, t) }); }
+function flying(t) { const p = t * 2 * 2 * PI, b = S(p); return still({ y: 0.80 + S(p - 1.9) * 0.09 + S(t * 1.1) * 0.05, air: 1, px: -0.16, open: 1, beat: b, tuck: 1, jaw: 0.45, tb: S(p - 2.2) * 0.16 - 0.08, tl: S(p - 2.6) * 0.15 + 0.1, tf: 0.75, hx: -0.02 + S(p - 1.2) * 0.02, sq: S(p + 0.4) * 0.015, blush: 0.2, br: S(t * 0.9) * 0.04 }); }
 export function nap(t) { const b = S(t * 1.5); return plus({ ...FACES.settled[1] }, { sq: -b * 0.012, by: b * 0.008, flop: b * 0.02 }); }
 // awake and standing: breathing, quick little looks about with a rest between, and a blink
 const hash = n => { const x = S(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
@@ -122,9 +154,9 @@ const HUG = { q: [-0.1209, -0.9271, 0.3548, -0.0089], q2: [-0.2145, -0.2403, 0.2
 export function rig(X, p) {
   const W = X.wing, R = conj(frame(W.d, W.u)), to = (d, u) => quatMul(frame(d, u), R), phi = 0.22 + p.beat * 0.82, c = Math.cos(phi), s = Math.sin(phi);
   const turns = {}, shifts = {}, sizes = {}, spins = {}, o = clamp(p.open, 0, 1), wr = clamp(p.wrap, 0, 1), flat = 1 + p.sq + p.puff * 0.045, tall = 1 - p.sq * 0.95 + p.puff * 0.02;
-  turns.root = [p.px, p.turn, p.rz]; shifts.root = [0, p.y, 0];
-  turns.body = [p.bx, 0, -p.br]; shifts.body = [p.br * 0.5, p.by, p.bz]; sizes.body = [flat, tall, flat + p.puff * 0.03];
-  turns.head = [p.hx, p.hy, -p.hz]; shifts.head = [p.hz * 0.10, -p.hd, 0.10 * Math.max(0, p.hx)];
+  turns.root = [p.px, p.turn, p.rz]; shifts.root = [Math.sin(p.turn) * p.z, p.y, Math.cos(p.turn) * p.z];
+  turns.body = [p.bx, p.shake * 0.10, -p.br - p.shake * 0.05]; shifts.body = [p.br * 0.5, p.by, p.bz]; sizes.body = [flat, tall, flat + p.puff * 0.03];
+  for (const n of ['neck1', 'neck2', 'head']) turns[n] = [p.hx / 3, (p.hy + p.shake * 0.55) / 3, -p.hz / 3]; shifts.head = [-p.hz * 0.06, -p.hd, 0.05 * Math.max(0, p.hx)];
   turns.jaw = [p.jaw * 0.80, 0, 0];
   turns.tuft = [p.tb * 0.55 + p.flop * 0.50, 0, -p.ts * 0.6 - p.flop * 0.62 - p.tb * 0.25]; turns.tuftTall = [p.tb * 0.75 + p.flop * 0.95, 0, -p.ts * 0.6 - p.flop * 1.05 - p.tb * 0.35]; turns.tuftSide = [p.tb * 0.3 + p.flop * 0.4, 0, -p.flop * 0.55];
   turns.tail = [p.tl * 0.6, 0, 0]; turns['tailFan.L'] = [0, p.tf * 0.42, p.tf * 0.15]; turns['tailFan.R'] = [0, -p.tf * 0.42, -p.tf * 0.15];
@@ -138,8 +170,20 @@ export function rig(X, p) {
     shifts['wing1.' + k] = sh([HUG.t[0] * wr - 0.02 * o, -0.26 * o + HUG.t[1] * wr, -0.46 * o + HUG.t[2] * wr]);
     shifts['wing3.' + k] = sh(v.mul(W.d, -0.06 * o)); shifts['hem.' + k] = sh(v.mul(W.u, 0.27 * o));
     X.feathers.forEach((f, i) => { const n = `f${i + 1}.${k}`, g = ez(0.10 + i * 0.04, 0.75, o), z = 0.001 + 0.999 * g; sizes[n] = [z, z, z]; spins[n] = side(quatAxis(v.norm(W.n), (1 - g) * f.turn * PI / 180 * 0.9 + late * 0.3)); shifts[n] = sh(v.mul(W.u, 0.10 * o)); });
-    const lifted = k === 'L' ? p.foot : 0; turns['foot.' + k] = [-p.reach * 0.7 + p.tuck * 0.55 + lifted * 0.35, 0, 0]; shifts['foot.' + k] = [m * -0.02 * p.tuck, p.tuck * 0.10 + lifted * 0.30 - p.wrap * 0.02, lifted * 0.42 + p.reach * 0.12 + p.tuck * 0.03]; turns['toes.' + k] = [p.tuck * 0.75 + lifted * 0.85, 0, 0];
+    const lifted = k === 'L' ? p.foot : 0; const up = k === 'L' ? p.tucked : 0; turns['foot.' + k] = [-p.reach * 0.7 + p.tuck * 0.55 + lifted * 0.10 + up * 0.25, 0, 0]; shifts['foot.' + k] = [m * -0.02 * p.tuck - lifted * 0.10 - up * 0.10 - p.grip * 0.09, p.tuck * 0.10 + lifted * 0.42 - p.wrap * 0.02 + up * 0.47, lifted * 0.66 + p.reach * 0.12 + p.tuck * 0.03 + up * 0.66]; turns['toes.' + k] = [p.tuck * 0.75 + lifted * 0.80 + up * 0.70 + p.grip * 0.95 * (1 - up), 0, 0];
   }
   const lid = smooth((p.lid - 0.2) / 0.7), e = [lid * (1 - p.cheek), p.cheek, 0, 0, 1 + p.size];
   return { turns, chest: null, more: { shifts, sizes, spins, face: [...e, ...e, p.blush, p.jaw], air: p.air, asleep: 0 } };
+}
+
+// Where the letter is: hanging from the tip of his beak by its corner, or lying on the ground where he let it go.
+const turnBy = (q, a) => { const [x, y, z, w] = q, t = v.mul(v.cross([x, y, z], a), 2); return v.add(v.add(a, v.mul(t, w)), v.cross([x, y, z], t)); }, euler = ([x, y, z]) => quatMul(quatMul(quatAxis([0, 1, 0], y), quatAxis([1, 0, 0], x)), quatAxis([0, 0, 1], z));
+export function beakTip(P, p) {
+  const { turns, more } = rig(P.X, p), up = {}; let q = [0, 0, 0, 1], o = [0, 0, 0], s = [1, 1, 1];
+  for (const n of ['root', 'body', 'neck1', 'neck2', 'head']) { const b = P.bones.find(b => b.name === n), at = v.add(b.at, more.shifts[n] || [0, 0, 0]); o = v.add(o, turnBy(q, at.map((x, i) => x * s[i]))); q = quatMul(q, euler(turns[n] || [0, 0, 0])); if (more.sizes[n]) s = more.sizes[n]; if (n === 'head') up.rest = b.rest; }
+  return v.add(o, turnBy(q, v.sub(P.X.tip, up.rest).map((x, i) => x * s[i])));
+}
+export function letterAt(P, p, drop, swing) {
+  const tip = v.add(beakTip(P, p), [0, 0, -0.035]), flat = [tip[0], 0.03, tip[2]], k = drop;
+  return { p: v.add(v.mul(tip, 1 - k * k), v.mul(flat, k * k)), r: quatMul(quatMul(quatAxis([0, 1, 0], p.turn), quatAxis([1, 0, 0], -PI / 2 * smooth(k))), quatAxis([0, 0, 1], -0.34 * (1 - k) + swing)) };
 }

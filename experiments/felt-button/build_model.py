@@ -1,10 +1,10 @@
-"""Builds felt-button.glb: one light mesh of separate felt pieces, a 32-bone skeleton, painted shade, and where his eyes, rope and stitches go."""
+"""Builds felt-button.glb: one light mesh of separate felt pieces, a 34-bone skeleton, painted shade, and where his eyes, rope and stitches go."""
 import json,struct
 import fast_simplification as fs
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from bird import *
-BONES=[('root',None,(0,0,0)),('body','root',(0,.36,0)),('head','body',(0,1.50,0)),('jaw','head',(0,1.845,.86)),
+BONES=[('root',None,(0,0,0)),('body','root',(0,.36,0)),('neck1','body',(0,1.12,0)),('neck2','neck1',(0,1.36,0)),('head','neck2',(0,1.60,0)),('jaw','head',(0,1.845,.86)),
  ('tuft','head',(.02,2.66,.02)),('tuftTall','tuft',(-.07,2.98,-.03)),('tuftSide','tuft',(.07,2.70,.06)),
  ('tail','body',(0,.86,-1.0)),('tailFan.L','tail',(.06,.86,-1.0)),('tailFan.R','tail',(-.06,.86,-1.0))]
 wp=lambda s,w=0.:fromw(V(s,w,float(drape(np.array(s),np.array(w)))+.03))
@@ -39,7 +39,7 @@ def col_body(p,n):
     c=np.tile(RUST,(len(p),1)); c=mix(c,C(200,108,78),ss(1.7,2.6,p[:,1])*.55); c=mix(c,DEEP,ss(1.3,.35,p[:,1])*.55); return mix(c,C(206,118,88),ss(.1,.8,noise(p*2.6+4))*.28)
 def col_wing(p,t=None):
     c=np.tile(ROSE,(len(p),1)); c=mix(c,C(208,118,98),ss(.0,.8,noise(p*3.1+8))*.4); return c if t is None else mix(c,C(168,76,68),ss(.45,0,t)*.55)
-v,t,n=part(body,(-1.25,.1,-1.3),(1.25,2.85,1.25),.026,13000); w=W(len(v)); h=ss(1.22,1.92,v[:,1]); w[:,IX['head']]=h; w[:,IX['body']]=1-h
+v,t,n=part(body,(-1.25,.1,-1.3),(1.25,2.85,1.25),.026,13000); w=W(len(v)); k1,k2,k3=(ss(c-.17,c+.17,v[:,1]) for c in(1.10,1.36,1.62)); w[:,IX['body']]=1-k1; w[:,IX['neck1']]=k1*(1-k2); w[:,IX['neck2']]=k2*(1-k3); w[:,IX['head']]=k3
 P.append((v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(body,1),(pads,.55),(footw,.4)]),.45)],np.where(under(v),.25,0),w))   # .25: under a folded wing, where the wool lies flat
 v,t,n=part(pad,(-.08,-.44,-.34),(L+.08,.60,.80),.018,3800); s,wd=v[:,0],v[:,1]; g=fromw(v); w=W(len(v)); a=ss(.36,.72,s); b=ss(.84,1.20,s); hm=ss(.04,-.22,wd)*.85+ss(.30,.04,wd)*.15
 for nme,k in(('wing1.L',(1-a)*(1-hm)),('wing2.L',a*(1-b)*(1-hm)),('wing3.L',b*(1-hm)),('hem.L',(1-b)*hm)): w[:,IX[nme]]=k

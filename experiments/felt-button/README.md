@@ -2,15 +2,16 @@
 
 Mrs. Birdsong's songbird (CH-03), as his own character ([D-086](../../design/decisions.md#d-086--the-beret-and-button-on-his-own), [D-087](../../design/decisions.md#d-087--button-made-in-felt)). He comes through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) like the axolotl and the bunny.
 
-**Where he stands, December 22, 2026: on his test page, waiting for Serena's first look.** He isn't in the game, and shouldn't go in until she loves him. No Meshy credits were used.
+**Where he stands, December 22, 2026: on his test page.** Serena, on seeing him: "He's adorable so far." His missing movements were made after that, and she hasn't seen them yet. He isn't in the game. No Meshy credits were used.
 
 ![The CH-03 views, the model from the same sides, then What was that, One sharp scold, Where did it go, hopping, flying and napping](look.jpg)
 
 ## What's here
 
-- `bird.py`, `build_model.py`: his shape, colours, shading, bones and where his rope, stitches and eyes go. They write `felt-button.glb` (40,084 triangles, 32 bones, 1.1 MB). `hug.py` works out how his wings wrap round him without sinking in.
+- `bird.py`, `build_model.py`: his shape, colours, shading, bones and where his rope, stitches and eyes go. They write `felt-button.glb` (40,084 triangles, 34 bones, 1.1 MB). `hug.py` works out how his wings wrap round him without sinking in.
 - `button.js`: his marking, wool, rope, faces and movement, with no engine in it. `cloth.js`: his felt, wood and eyes.
 - `main.js`, `page.html`, `build.sh`: the test page. It runs on PlayCanvas and **the game's own felt studio** (`game/src/render/felt.js`), so he'll look the same in the game. To bring him in, move `button.js` and `cloth.js` into `game/src`.
+- `props.js`: the pebble, letter and rail he uses on the page. The game has its own.
 - `round.py` takes pictures beside the sheet. `phone.py` presses every button at phone size.
 
 ## How he's made
@@ -30,13 +31,22 @@ The hop, wingbeat, sleep, bend and head tilt follow [the seven takes](../../desi
 - The drawn wool falls in bigger, clearer V's. His is finer and more tousled.
 - From straight on, more of each wing's outer face shows in the drawing. The drawing turns the wings toward us from every side, which a solid shape can't do.
 - His tail hangs lower from the side than drawn, so that it shows as three feathers from behind.
-- "Where did it go?" has him bent over with his foot barely lifted, not held up to look under.
-- **Not made yet:** the letter, the pebble, turning in hops, looking back over his shoulder, shaking off a drip, gripping a rail or a brim, take-off and landing, and one foot tucked up.
+- **Looking back** goes a little past his shoulder, not all the way round. Further than that, the wool on his back stretches.
+- **On the pebble**, some of it shows between his feet. In the clip he hides it completely.
+- **Not made yet:** standing on the beret, and flying from one place to another. Both belong in the game, with Mrs. Birdsong there.
 - **His size in the game** isn't settled. Start at 0.30 with his tuft (D-086).
+
+## His little scenes
+
+![The pebble, the letter, one foot tucked on a rail, and looking back](scenes.jpg)
+
+`pebbling`, `posting`, `perched`, `turning`, `back`, `shiver` and `fly` in `button.js` each take a time in seconds and give a pose. `letterAt` says where the letter is, held or dropped. Flying starts with a crouch and a jump, and the wings fold last when he lands.
+
+Two extra joints between his body and head (`neck1`, `neck2`) share out every turn and tilt.
 
 ## Checked
 
-Desktop Chromium, software rendering: four sides beside the sheet, six faces, the hop, wingbeat and nap frame by frame, and the page at 375 × 640, 393 × 760 and 430 × 850. Every button and a drag worked, with no page errors. Crown, back, side and breast colours were within a few shades of the sheet when measured. **Not checked:** a real phone, Safari, speed, or the Foundry's measured clearance tests.
+Desktop Chromium, software rendering: four sides beside the sheet, six faces, the hop, wingbeat, nap, pebble and letter in stills, and the page at 375 × 640, 393 × 760 and 430 × 850. Every button and a drag worked, with no page errors. Crown, back, side and breast colours were within a few shades of the sheet when measured. **Not checked:** a real phone, Safari, speed, or the Foundry's measured clearance tests.
 
 ## Traps already met
 
@@ -47,4 +57,4 @@ Desktop Chromium, software rendering: four sides beside the sheet, six faces, th
 
 ## His page
 
-`felt-button-test` on Serena's Netlify account, locked to her team login. Live since December 22, 2026 (deploy `6b2b713d636d3b27b9310679`). To update it, run `build.sh` and deploy a folder holding only `dist/index.html`.
+`felt-button-test` on Serena's Netlify account, locked to her team login. Live since December 22, 2026 (deploy `6b2b743b0775855914d57222`). To update it, run `build.sh` and deploy a folder holding only `dist/index.html`.

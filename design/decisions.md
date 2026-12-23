@@ -673,4 +673,6 @@ It doesn't authorize spending beyond Muse's subscription.
 - **He's built outside the game** in [experiments/felt-button](../experiments/felt-button/README.md), without Meshy credits. His sheet is CH-03, and his movement comes from his seven clips.
 - **He's drawn by the game's own felt studio,** which now accepts a cloth from outside (`more` in `feltStudio`). His test page shows him as the game would.
 - **Six of his seven faces have a button or a movement of their own,** and he stands in the seventh. He hops, flies on the spot and naps with his wings wrapped round him.
-- **Not in the game yet.** Serena has his test page. Wait until she loves him.
+- **Serena, on seeing him, December 22, 2026:** "He's adorable so far." His look is unchanged since.
+- **Then his missing movements were made:** the pebble, the letter, perching with one foot tucked, turning in hops, looking back, shaking off a drip, take-off and landing. She hasn't seen these yet.
+- **Not in the game yet.** Standing on the beret and flying from place to place come with that.

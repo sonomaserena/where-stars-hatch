@@ -62,7 +62,7 @@ void main(){float top=uF[0],bot=uF[1],sz=uF[4];vec2 r=vec2(.088,.132)*sz,p=vU/r;
         for (let y = 0; y < ny - 1; y++) for (let x = 0; x < nx - 1; x++) { const o = y * nx + x; idx.push(o, o + 1, o + nx, o + 1, o + nx + 1, o + nx); }
         const m = shape([['aPos', new Float32Array(pos), 3], ['aNor', new Float32Array(nor), 3], ['aUv', new Float32Array(uv), 2]], pos.length / 3, idx), mat = material('eye', EYE_VS(P.bones.length, head), EYE_FS, m.at, { blend: true }); mat.setParameter('uE', s); put('eye', m.mesh, mat, undefined, -0.04);
       }
-      return more => { const a = more.air || 0, k = 1 - a * 0.10; set('uF[0]', more.face ? Float32Array.from(more.face) : calm); set('uAir', a); shade.e.setLocalPosition(0, 0.02, -0.04); shade.e.setLocalScale(1.45 * k, 1, 1.25 * k); };
+      return more => { const a = more.air || 0, k = 1 - a * 0.10; set('uF[0]', more.face ? Float32Array.from(more.face) : calm); set('uAir', a); const at = more.shifts?.root || [0, 0, 0]; shade.e.setLocalPosition(at[0], 0.02, at[2] - 0.04); shade.e.setLocalScale(1.45 * k, 1, 1.25 * k); };
     },
   };
 }
