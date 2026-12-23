@@ -1,0 +1,19 @@
+{
+ "source": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+ "source_sha256": "68adc0f022f8d374b4acfad5ea2d4c863efa9bb544f274c505197de015cf308a",
+ "edits": "cut square, paper evened, floor wash and label removed, enlarged",
+ "views": {
+  "front": {
+   "file": "assets/bramble/reference/CH-21-plain-front.png",
+   "sha256": "6379efd08a5c2da07c703fa3d85e0bc99ca156afe63b866b6184c037612775bb"
+  },
+  "side": {
+   "file": "assets/bramble/reference/CH-21-plain-side.png",
+   "sha256": "519014e56f4b6ea47bdac80ba38a569c76ddbefe90b0945e5ba03a87f260da90"
+  },
+  "back": {
+   "file": "assets/bramble/reference/CH-21-plain-back.png",
+   "sha256": "03a585dc370287bef95e85098846740299606d6537f184a850a54ea9f966a0e6"
+  }
+ }
+}

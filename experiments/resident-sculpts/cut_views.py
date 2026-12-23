@@ -19,8 +19,9 @@ for code in sys.argv[1:] or WHO:
         g = np.full(c.shape[:2], cv2.GC_PR_BGD, np.uint8); d = np.abs(c.astype(int) - np.median(c[:, :12].reshape(-1, 3), 0)).sum(2); hsv = cv2.cvtColor(c, cv2.COLOR_BGR2HSV)
         g[d > 60] = cv2.GC_PR_FGD; core = nd.binary_erosion(nd.binary_fill_holes(nd.binary_closing(d > 95, iterations=2)), iterations=3); g[core] = cv2.GC_FGD
         l, r = a - x0 - 7, b - x0 + 7; g[:, :max(l, 0)] = cv2.GC_BGD; g[:, r:] = cv2.GC_BGD; g[:max(top - y0 - 4, 0)] = cv2.GC_BGD; g[sole - y0 + 1:] = cv2.GC_BGD
-        low = np.arange(side)[:, None] > sole - y0 - side * .05; g[low & (hsv[..., 2] > 130) & ((hsv[..., 1] < 80) | ((hsv[..., 0] > 115) & (hsv[..., 0] < 178)))] = cv2.GC_BGD          # the floor wash is pale and weak, a shoe isn't
-        cv2.grabCut(c, g, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); m = (g & 1).astype(bool)
+        low = np.arange(side)[:, None] > sole - y0 - side * .05; g[low & (((hsv[..., 2] > 180) & (hsv[..., 1] < 95)) | ((hsv[..., 2] > 130) & (hsv[..., 0] > 115) & (hsv[..., 0] < 178)))] = cv2.GC_BGD          # the floor wash is pale and weak, a shoe isn't
+        cv2.grabCut(c, g, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); m = (g & 1).astype(bool) & ~(low & (((hsv[..., 2] > 180) & (hsv[..., 1] < 95)) | ((hsv[..., 2] > 130) & (hsv[..., 0] > 115) & (hsv[..., 0] < 178))))
+        foot = np.arange(side)[:, None] > sole - y0 - side * .035; m &= ~foot | nd.binary_opening(m, np.ones((9, 5)))
         lab, n = nd.label(m); m = np.isin(lab, 1 + np.flatnonzero(nd.sum(m, lab, range(1, n + 1)) > .02 * m.sum())); hole, n = nd.label(~m); m |= np.isin(hole, 1 + np.flatnonzero(nd.sum(~m, hole, range(1, n + 1)) < 40))
         if view != 'side':
             q = np.zeros(m.shape, np.uint8); x, y = legs[view == 'back'] - x0, legs[2] - y0; e = side * .017

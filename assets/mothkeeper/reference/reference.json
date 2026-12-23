@@ -1,0 +1,19 @@
+{
+ "source": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+ "source_sha256": "4158b684a8ad834f61e64ee0086c724f4e30ce45409a8875dd515bdda635d16a",
+ "edits": "cut square, paper evened, floor wash and label removed, enlarged",
+ "views": {
+  "front": {
+   "file": "assets/mothkeeper/reference/CH-19-plain-front.png",
+   "sha256": "92be9b1aea6577c4deee9360a474fcc8df0b35a19210e88b24a923cd27c4e406"
+  },
+  "side": {
+   "file": "assets/mothkeeper/reference/CH-19-plain-side.png",
+   "sha256": "bbda116de4a0cc2e173edec66c73d7785b36f9730615b8a8fcb456d7cd2bc893"
+  },
+  "back": {
+   "file": "assets/mothkeeper/reference/CH-19-plain-back.png",
+   "sha256": "e59198238a4219e7f49fc5a92d446421546f3bcacc0b389f6c636d20fdc4fa03"
+  }
+ }
+}
