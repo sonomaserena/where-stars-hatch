@@ -1,6 +1,6 @@
 # WLD-012 — Dragonfly anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_c4177294ea2c819184635470224f4fdc); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22, Sentinel_f79a3ab9b6548191aadb7d56cad8fd21); production validation separate.
 - Assignment: WLD-012-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-012-anatomy-motion-r01.png`.
 - Pinned source: `29c6675d22ce7e3eb8fd4a5fe87b52cd34b42f1d`.
@@ -82,5 +82,12 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation.
+
+## Artistic acceptance
+
+Founder accepted 2026-12-22 (Sentinel_f79a3ab9b6548191aadb7d56cad8fd21). Momo and independent Selvedge inspected exact final PNG and COL-023, COL-040, WLD-003 references; PASS. Teal felt with honey rings, large paired eyes, minute antennae, four membranes and roots, six thoracic legs in ventral view, laterally spread resting wings, daylight pond, five poses, contact/release/return, quiet still alternative, six swatches. Hover caption stationary refers to the body, not wings; dorsal/ventral views govern leg and wing counts with natural far-side occlusion. No measured articulation, motion timing, scale, accessibility or gameplay validation.
+
+- Accepted artwork: `concept-art/environment/WLD-012-anatomy-motion-r01.png`
+- SHA-256: `f61bca53c612e3bfbdd1d8d8cebc6afe304aac5431d93e824a01a8041d267011`
+- Bytes: 2895592
