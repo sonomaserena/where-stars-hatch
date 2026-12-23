@@ -25,7 +25,7 @@ Started December 23, 2026, for [the resident plan](../../research/resident-riggi
 - **The Angler's cardigan** (`01a2a392-9fca`): hollow, open sleeves, two buttons, the flare is back. It was sculpted with the arms down and hasn't been fitted.
 - **The Gardener's trousers** (`01a2a392-afb5`): two free legs, for kneeling. Nobody has drawn what's under the apron, so the picture was a guess.
 
-Nothing has been joined, fitted or moved yet.
+These have since been joined: see [Handwork](#handwork).
 
 ## Props, and the Gardener's head
 
@@ -46,6 +46,21 @@ None of it has been sized to a hand yet.
 - **Check the seams before baking.** Only the seed tray, chisel, hammer and full-price mitt are fully closed. The tool roll has the most open edges (1,344), then the recipe book (218), knife (136), tackle box (38) and trowel (37).
 - **It fails on soft and stitched things.** The first oven mitt came out torn, so use the full-price one (`01a2a3ae-0f3d`). The notebook (`01a2a3ad-f4b5`) is lumpy: make it by hand.
 - **Also by hand:** Juniper's apple (its picture is ready) and pencil, Mallow's rolling pin (picture ready), and the recipe book's ribbon loop and flower.
+
+## Handwork
+
+![Approved art on the left, the joined models on the right](handwork.jpg)
+
+Each script rebuilds its model from the untouched sculpts. They need trimesh, rtree and manifold3d. The results are in `assets/<name>/joined/`, in closed pieces that can move apart from each other.
+
+- **The Mothkeeper** (`join_mothkeeper.py`): her good head on her good body, with a hidden neck inside the collar. The big bow, beads and twist ends come from the body sculpt. The bow is a third wider, so its ends show from the front as drawn.
+- **The Gardener** (`join_gardener.py`): curls, nape knot, a hollow apron and real trousers inside it.
+- **The Angler** (`join_angler.py`): the cardigan they were already wearing, hollowed out sleeves and all, over a sweatered body. The separate cardigan wasn't needed. The third button is off.
+- **Juniper** (`fix_juniper.py`): shorter nose, scrap gone. The neck shows a little more than drawn, so settle the head when the bones go in.
+
+Slice every join. The Gardener's apron looked finished from outside while it was still solid, and the Angler's cardigan was paper-thin behind the pockets.
+
+Nobody has been moved yet, and Serena hasn't seen these.
 
 ## How to make the next one
 
