@@ -1,0 +1,226 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-039-overview-r01",
+  "planSha256": "12a00c24af989df5e60e700f4c24917b05a1432a477395adfafd9b1a436ff952",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 2,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "WLD-007 Owl: tawny no-tuft rounded head, paired cream facial discs, amber-ring bead eyes, honey beak and feet, cream scalloped breast, russet layered wool feathers. Broad softly rounded wings, short rounded tail. Two feet, each four toes, two forward and two back in the accepted perch diagram; grasp securely. Night, occasional dusk, all seasons; woodland perch, occasional soft distant hoot, roughly one eligible visit night per 2–4 nights as target, not guarantee.\nWLD-008 Mourning dove: dusty mauve head, black bead eye, thin dark beak, blush felt breast, tawny layered wings with dark oval spots, long pointed tail, rose feet. Two feet, each three forward toes and one rear. Dawn/day, occasional dusk, all seasons; common intermittent cottage/orchard visits, gentle coo. Perch, walk, forage, fly.\nHandmade needle-felt wool, layered soft feather-shaped pieces, natural matte fur/felt surfaces, dark bead eyes, subdued plum/rose and tawny/cream. No star embellishment on birds, plastic gloss, photoreal feathers, extra appendages or redesign.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream Plush",
+      "hex": "#F8DDB7",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Russet Feather",
+      "hex": "#9D6244",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Honey Ochre",
+      "hex": "#D99A45",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty Mauve",
+      "hex": "#B69AA4",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Tawny Wing",
+      "hex": "#B88D6B",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Rose Foot",
+      "hex": "#B76E65",
+      "valueSource": "Matched accepted species reference; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "owl",
+      "path": "concept-art/environment/WLD-007-anatomy-motion-r01.png",
+      "role": "Accepted owl identity and foot structure",
+      "required": true
+    },
+    {
+      "id": "dove",
+      "path": "concept-art/environment/WLD-008-anatomy-motion-r01.png",
+      "role": "Accepted dove identity and foot structure",
+      "required": true
+    },
+    {
+      "id": "insects",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Comparison plate layout only",
+      "required": true
+    },
+    {
+      "id": "woodland",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Night woodland atmosphere",
+      "required": true
+    },
+    {
+      "id": "orchard",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Day orchard atmosphere and resident scale",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "WLD-007 Owl",
+      "required": true,
+      "subject": "WLD-007 Owl: tawny no-tuft rounded head, paired cream facial discs, amber-ring bead eyes, honey beak and feet, cream scalloped breast, russet layered wool feathers. Broad softly rounded wings, short rounded tail. Two feet, each four toes, two forward and two back in the accepted perch diagram; grasp securely. Night, occasional dusk, all seasons; woodland perch, occasional soft distant hoot, roughly one eligible visit night per 2–4 nights as target, not guarantee. Folded and spread wings with rest/perch.",
+      "purpose": "WLD-007 Owl",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "WLD-008 Mourning Dove",
+      "required": true,
+      "subject": "WLD-008 Mourning dove: dusty mauve head, black bead eye, thin dark beak, blush felt breast, tawny layered wings with dark oval spots, long pointed tail, rose feet. Two feet, each three forward toes and one rear. Dawn/day, occasional dusk, all seasons; common intermittent cottage/orchard visits, gentle coo. Perch, walk, forage, fly. Folded and spread wings with walk/forage.",
+      "purpose": "WLD-008 Mourning Dove",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "Two side silhouettes at common illustrative scale: compact owl and long-tailed dove.",
+      "purpose": "Relative silhouettes",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At game distance",
+      "required": true,
+      "subject": "Night woodland owl perched vs empty perch; day orchard dove and empty path; quiet static equivalent.",
+      "purpose": "At game distance",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With resident",
+      "required": true,
+      "subject": "Both birds small relative to same resident, illustrative comparison only.",
+      "purpose": "With resident",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Owl facial disc",
+      "required": true,
+      "subject": "Cream felt scalloped facial disc, amber-ring dark bead eyes",
+      "purpose": "Owl facial disc",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Dove wing",
+      "required": true,
+      "subject": "Tawny layered spotted feathers and blush felt breast",
+      "purpose": "Dove wing",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Owl perch foot",
+      "required": true,
+      "subject": "Four distinct toes, two forward and two back, isolated diagram",
+      "purpose": "Owl perch foot",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Dove perch foot",
+      "required": true,
+      "subject": "Four distinct toes, three forward and one back, isolated diagram",
+      "purpose": "Dove perch foot",
+      "from": "COL-039-overview plan §4",
+      "references": [
+        "owl",
+        "dove",
+        "insects",
+        "woodland",
+        "orchard"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, clearance, rigging, motion timing, schedule, accessibility and gameplay require production validation."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "code": "COL-039",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Bird comparison",
+  "references": [
+    {
+      "path": "concept-art/environment/WLD-007-anatomy-motion-r01.png",
+      "commit": "62ca5b7349e9a374b7c082cde6bd3bf49cf85691"
+    },
+    {
+      "path": "concept-art/environment/WLD-008-anatomy-motion-r01.png",
+      "commit": "62ca5b7349e9a374b7c082cde6bd3bf49cf85691"
+    },
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "62ca5b7349e9a374b7c082cde6bd3bf49cf85691"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "62ca5b7349e9a374b7c082cde6bd3bf49cf85691"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "62ca5b7349e9a374b7c082cde6bd3bf49cf85691"
+    }
+  ],
+  "identity": "WLD-007 Owl: tawny no-tuft rounded head, paired cream facial discs, amber-ring bead eyes, honey beak and feet, cream scalloped breast, russet layered wool feathers. Broad softly rounded wings, short rounded tail. Two feet, each four toes, two forward and two back in the accepted perch diagram; grasp securely. Night, occasional dusk, all seasons; woodland perch, occasional soft distant hoot, roughly one eligible visit night per 2–4 nights as target, not guarantee.\nWLD-008 Mourning dove: dusty mauve head, black bead eye, thin dark beak, blush felt breast, tawny layered wings with dark oval spots, long pointed tail, rose feet. Two feet, each three forward toes and one rear. Dawn/day, occasional dusk, all seasons; common intermittent cottage/orchard visits, gentle coo. Perch, walk, forage, fly.",
+  "materials": "Handmade needle-felt wool, layered soft feather-shaped pieces, natural matte fur/felt surfaces, dark bead eyes, subdued plum/rose and tawny/cream. No star embellishment on birds, plastic gloss, photoreal feathers, extra appendages or redesign.",
+  "scale": "Two medium wildlife birds with owl rounder/deeper and dove more elongated, side-by-side illustrative common scale relative to resident. At Wander small recognizable silhouettes in context; Look Closer material and feet; Little Universe subtle. No measured sizes.",
+  "states": "Owl: perch, turn, rest, fly away, return; night and occasional dusk, all seasons, intermittently eligible. Dove: perch, walk, coo, forage, takeoff and land, dawn/day/occasional dusk all seasons. Quiet static and absent perch/empty path, no forced observation or sound.",
+  "clearances": "Each has exactly two wings and two legs, folded or spread, no extra wings, plausible wing-root clearance. Owl foot two toes forward and two back, dove three forward and one back; isolated accepted diagrams govern. No rig or measured clearance.",
+  "variation": "Exactly two existing accepted birds, no new identities.",
+  "sourceStatus": "Founder continuation authorizes one group comparison plate; artistic acceptance pending."
+}
