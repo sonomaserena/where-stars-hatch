@@ -24,7 +24,7 @@ if not all(0 <= x <= 1 for x in tone): sys.exit('The tone goes from 0 to 1, not 
 if not os.path.exists(model): sys.exit(f'{model} is missing. Run make.py CHARACTER.json --act first')
 D = tempfile.mkdtemp(prefix='skin-')
 for a, b in ((model, 'person.glb'), (f'{ROOT}/assets/hatchlings/hatchling-axolotl-felt.glb', 'axolotl.glb'), (VIEW + '/felt-grain.webp', ''), (VIEW + '/draco/draco_decoder_gltf.js', ''), (VIEW + '/draco/draco_decoder_gltf.wasm', '')): shutil.copy(a, os.path.join(D, b))
-person = lambda: json.dump({'tone': tone, 'armsIn': C.get('armsIn', 0), 'plain': K.get('plain', False), 'blush': C.get('blush', [])}, open(D + '/person.json', 'w')); person(); open(D + '/index.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas><script type="module" src="b.js"></script>')
+person = lambda: json.dump({'tone': tone, 'armsIn': C.get('armsIn', 0), 'plain': K.get('plain', False), 'blush': C.get('blush', []), **({'looks': C['looks']} if 'looks' in C else {})}, open(D + '/person.json', 'w')); person(); open(D + '/index.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas><script type="module" src="b.js"></script>')
 subprocess.run(['npx', '--yes', 'esbuild@0.27.0', VIEW + '/skin.js', '--bundle', '--minify', '--format=esm', '--target=safari15.4', '--supported:top-level-await=true', f'--outfile={D}/b.js', '--log-level=warning'], check=True, env={**os.environ, 'NODE_PATH': ROOT + '/game/node_modules'})
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

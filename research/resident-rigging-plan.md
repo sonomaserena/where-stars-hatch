@@ -1,6 +1,6 @@
 # How the residents get their bodies
 
-**Status:** Approved by Serena, December 23, 2026, and under way since that afternoon. **Six people have a first sculpt** ([side by side with the art](../experiments/resident-sculpts/six-sculpts.jpg)), waiting for Serena's eye. Nobody new is in the game. Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
+**Status:** Approved by Serena, December 23, 2026, and under way since that afternoon. **Six people have a first sculpt** ([side by side with the art](../experiments/resident-sculpts/six-sculpts.jpg)), waiting for Serena's eye. **The Angler is finished outside the game**, with bones, ten movements and felt ([beside the art](../assets/angler/evidence/CH-01-angler-felt-r01.jpg)), and waits for her yes. Nobody new is in the game. Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
 
 ## The plan in short
 

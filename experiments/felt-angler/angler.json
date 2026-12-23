@@ -1,0 +1,255 @@
+{
+  "name": "The Angler",
+  "source": "assets/angler/rigged/CH-01-angler-rigged-r01.glb",
+  "labelled": "experiments/felt-angler/angler-labelled.glb",
+  "out": "experiments/felt-angler",
+  "file": "angler",
+  "wear": [
+    {
+      "cloth": "cloth",
+      "material": "coat"
+    },
+    {
+      "cloth": "cloth",
+      "material": "trousers"
+    },
+    {
+      "cloth": "shoe",
+      "material": "shoe"
+    },
+    {
+      "cloth": "shoe",
+      "material": "button"
+    },
+    {
+      "cloth": "shoe",
+      "material": "holes"
+    },
+    {
+      "cloth": "shoe",
+      "material": "stitch"
+    },
+    {
+      "cloth": "knit",
+      "material": "sweater"
+    },
+    {
+      "cloth": "rib",
+      "material": "ribbon"
+    },
+    {
+      "cloth": "hair2",
+      "material": "curls"
+    },
+    {
+      "cloth": "hair",
+      "material": "straw"
+    },
+    {
+      "cloth": "skin",
+      "material": "skin"
+    }
+  ],
+  "tone": {
+    "skin": [
+      196,
+      123,
+      72
+    ],
+    "rib": [
+      88,
+      104,
+      91
+    ],
+    "hair2": [
+      98,
+      47,
+      17
+    ],
+    "knit": [
+      190,
+      172,
+      112
+    ]
+  },
+  "headAbove": 1.12,
+  "fuzz": {
+    "cheeks": {
+      "x": 0.234,
+      "y": 1.303,
+      "rx": 0.1,
+      "ry": 0.08,
+      "minZ": 0.1
+    }
+  },
+  "blush": [
+    {
+      "at": [
+        0.234,
+        1.303,
+        0.066,
+        0.054
+      ],
+      "colour": [
+        196,
+        84,
+        58
+      ],
+      "both": true,
+      "strength": 0.75
+    },
+    {
+      "at": [
+        0,
+        1.335,
+        0.03,
+        0.026
+      ],
+      "colour": [
+        186,
+        94,
+        58
+      ],
+      "strength": 0.7
+    }
+  ],
+  "face": {
+    "eye": [
+      0.16,
+      1.4
+    ],
+    "eyeSize": [
+      0.8,
+      0.93
+    ],
+    "lashes": false,
+    "brow": [
+      [
+        0.143,
+        1.5405
+      ],
+      [
+        0.153,
+        1.5445
+      ],
+      [
+        0.165,
+        1.545
+      ],
+      [
+        0.178,
+        1.5405
+      ],
+      [
+        0.19,
+        1.5325
+      ],
+      [
+        0.2,
+        1.523
+      ],
+      [
+        0.207,
+        1.5145
+      ]
+    ],
+    "browThick": 0.42,
+    "smile": [
+      1.286,
+      0.052,
+      0.028
+    ]
+  },
+  "browColour": [
+    84,
+    48,
+    26
+  ],
+  "art": [
+    "concept-art/characters/turnarounds/CH-01-angler-front.png",
+    "concept-art/characters/turnarounds/CH-01-angler-side.png",
+    "concept-art/characters/turnarounds/CH-01-angler-back.png"
+  ],
+  "skin": {
+    "tone": [
+      0.613,
+      0.383,
+      0.219
+    ]
+  },
+  "looks": {
+    "hair2": {
+      "glow": [
+        0.07,
+        0.032,
+        0.013
+      ],
+      "hollow": [
+        0.3,
+        0.18,
+        0.1
+      ]
+    },
+    "hair": {
+      "glow": [
+        0.4,
+        0.33,
+        0.22
+      ],
+      "hollow": [
+        0.42,
+        0.28,
+        0.15
+      ]
+    },
+    "knit": {
+      "glow": [
+        0.22,
+        0.2,
+        0.13
+      ],
+      "hollow": [
+        0.22,
+        0.19,
+        0.1
+      ]
+    }
+  },
+  "dye": {
+    "0": [
+      0.97,
+      1.1063,
+      1.5708
+    ],
+    "1": [
+      8.472,
+      1.0537,
+      1.2508
+    ],
+    "2": [
+      1.2981,
+      2.3781,
+      3.8686
+    ],
+    "3": [
+      0.7631,
+      0.9375,
+      1.1078
+    ],
+    "4": [
+      1.6377,
+      1.2539,
+      1.5786
+    ],
+    "5": [
+      0.7598,
+      1.1589,
+      1.7493
+    ],
+    "6": [
+      1.1881,
+      1.0632,
+      1.4098
+    ]
+  }
+}
