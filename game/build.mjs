@@ -40,8 +40,8 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   // her second body (D-103), in the test room beside the one above until Serena has seen both
   'mrs-birdsong-r02': ['mrs-birdsong-r02.glb', '26ab26c61f0d30a17891e4ace76775b7b73b29d115df06de58617c0520fb387a'],
   'mrs-birdsong-r02-skin': ['mrs-birdsong-r02-skin.bin', '0cc26e7a0a9beb11dfa709bdf6d65764d74bc18b599f18cda610f7a54570eeed'],
-  'mrs-birdsong-r02-hat-autumn': ['mrs-birdsong-r02-hat-autumn.bin', '5c260d92043f070d7ab6dae0921879f8c9af1963666d03e41182f30770df523c'],
-  'mrs-birdsong-r02-hat-winter': ['mrs-birdsong-r02-hat-winter.bin', '17129a25f29ae11686e9f71ccf695d36323c01b72d64d43d5f08b12d34e34a38'],
+  'mrs-birdsong-r02-hat-autumn': ['mrs-birdsong-r02-hat-autumn.bin', '9e6c789051e5ee881d18afd86e16902769e78c4438c4635433d7f6c5a5d3b492'],
+  'mrs-birdsong-r02-hat-winter': ['mrs-birdsong-r02-hat-winter.bin', 'a906387347789e8071856a33ab40a17f35dcf921916483949c696cd90d365691'],
   'mrs-birdsong-r02-hat-spring': ['mrs-birdsong-r02-hat-spring.bin', 'e32f700bfd3ec0182d81ccea7fcdc3c2a5a5880264c86727a3a151548aef490c'],
   'mrs-birdsong-r02-hat-summer': ['mrs-birdsong-r02-hat-summer.bin', '121f8e81284123151c13f69b2ec9797533ea1e89a61beebedbccc98b4e068f9e'],
   'resident-angler': ['angler.glb', '9d37bb97df2bf8feb38391697006594e3ef67485dc992450434bbabb6ca10071'],
