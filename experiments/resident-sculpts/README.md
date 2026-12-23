@@ -60,7 +60,19 @@ Each script rebuilds its model from the untouched sculpts. They need trimesh, rt
 
 Slice every join. The Gardener's apron looked finished from outside while it was still solid, and the Angler's cardigan was paper-thin behind the pockets.
 
-Nobody has been moved yet, and Serena hasn't seen these.
+### Props by hand
+
+![Drawings beside the finished props](handmade-props.jpg)
+
+`props_by_hand.py` makes eleven props in `assets/<name>/props/`. It also needs pymeshfix. Name one prop to rebuild just that one.
+
+- **Built new from the drawings:** Juniper's apple and pencil, the rolling pin, the notebook, and the Angler's rod with its line. Stretching the short rod sculpt by three would have smeared the bamboo joints.
+- **Part sculpt, part new:** the lantern (one good pane, carried round), the recipe book (new ribbon, flower and stitches), the tool roll (new canvas under the sculpt's strap and buckle) and the knife (new handle in the sculpt's sheath).
+- **Sculpts with a hole closed:** tackle box and trowel.
+
+An automatic hole-closer reported the tool roll as mended when it had eaten most of it. Look at every repair. Only the notebook opens. Props still need sizing to a hand.
+
+Nobody has been moved yet. Serena has been sent the four joined models and hasn't commented yet.
 
 ## How to make the next one
 
