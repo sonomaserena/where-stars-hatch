@@ -513,6 +513,50 @@ Files: [the study](CH-17-gardener-motion-study-r01.mp4) (30 s), [the turnaround]
 
 No retake is needed. They have no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
+## CH-21 Bramble — Motion study, first four takes
+Files: [the study](CH-21-bramble-motion-study-r01.mp4) (30 s), [the turnaround](CH-21-bramble-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-21-bramble-motion-study-face-r01.mp4) (15 s) and [the loops](CH-21-bramble-motion-study-loop-r01.mp4) (20 s). Made by Serena's Muse, December 23, 2026. 720 × 960, 24 frames a second, cream backdrop. Stored unchanged. Muse reports that Serena approved each one, that none was remade and that nothing was bought. Its video limit stopped the last two takes, the missing chisel and making room, so [those go to Google Flow](../../research/google-flow/CH-21-bramble.md). Claude Code read all four from stills (once a second for the study, about three every two seconds for the rest), with the pockets, back, side-eye, walk and sanding closer still. The only cuts seen are between the loops. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **Patting the pockets**, 17–22.5 seconds of the study. The body bends from the hips, the shoulders roll forward and the elbows go out so that short arms can reach. The hands pat in turn, not together.
+- **Easing the back**, 24.7–27.5 seconds of the study. The right hand goes behind to the small of the back, the chest comes up and the chin lifts. They hold it for two seconds.
+- **Looking up**, 22.5–23 seconds of the study. The head comes up first and the shoulders follow.
+- **The walk**, 5.4–11.6 seconds of the loops. Two steps take about a second and a third, with short arm swings, and the stiff apron rocks from side to side with each step.
+- **Sanding**, 11.6–17.2 seconds of the loops. The left hand holds the plank, the right pushes a folded sheet along the grain and draws it back, and the shoulder does the work.
+- **A mug of tea**, 17.2–20 seconds of the loops. Eyes closed, both hands round the mug, boots flat.
+- **The back of the apron**, 3.7–5 seconds of the turnaround. Two crossed straps meet at one brass button, as on the sheet.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Workshop neutral | Face, 0–1 s |
+| Nearly got this | Study, 18–21 s, or the sanding loop |
+| Business as usual | Face, 5–7 s |
+| Where is my chisel? | Face, 7.7–9.6 s, for the tilt of the head and the brow only |
+| A little, perhaps | Face, 10–11.5 s |
+| You remembered | Face, 13–13.5 s |
+| Worth keeping | Face, 13.5–14 s |
+
+**Don't copy:**
+
+- **The whites of the eyes**, 7.5–9.6 seconds of the face take. The sheet has solid dark ovals. Turn the head instead of sliding the eyes.
+- **The worried "nearly got this"**, 1.9–4.4 seconds of the face take. The brows tip up in the middle and it reads as sadness. The sheet shows concentration, and the bent head in the study has it.
+- **The open mouth**, 11.9–13 seconds of the face take. "You remembered" is a small closed smile.
+- **The chest pocket changing shape**, 18–22 seconds of the study. It turns into a squiggle while they bend, then comes back.
+- **The missing nod**, 23–24.5 seconds of the study. We asked for one and it's barely there.
+
+**What their own model will need**, from these takes and the sheets:
+
+- A bend at the hips with shoulders that roll forward, so the hands reach the big pockets without longer arms.
+- A right arm that goes behind the back.
+- A stiff apron that rocks as one piece, a moment late, and lies over the knees when they sit.
+- Brows that move separately, and a mouth corner that lifts under the moustache. The beard stays almost still.
+- Eyes that stay solid, with the head doing the looking.
+- Tool handles fixed in the pockets.
+
+No retake is needed. Bramble has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

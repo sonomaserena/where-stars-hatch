@@ -7,7 +7,7 @@
 - **One resident at a time.** The next request goes out once the last set is viewed and filed.
 - **Small flaws get a note, not a retake.** Ask again only when a flaw hides the thing we needed to see, or changes who the character is.
 - **Everyone gets the same four takes:** the study (30 s), the turnaround (10 s), the face (15 s) and the loops (about 20 s). Then two or three shorts of the things only they do.
-- **Muse first, then Google Flow.** When Muse's video limit stops a resident partway, Serena finishes it in Flow on her Google AI Plus plan (founder direction, December 23, 2026). The setup and each resident's shots are in [google-flow](google-flow/README.md).
+- **Muse first, then Google Flow.** When Muse's video limit stops a resident partway, Serena finishes it in Flow on her Google AI Plus plan (founder direction, December 23, 2026). She uploads pictures and short clips, then sends one prompt per clip. What to upload and paste is in [google-flow](google-flow/README.md).
 - **Reread first.** Before writing a request, open that resident's chapter in the [Character Bible](../design/narrative/README.md) and both approved sheets. The notes below are a plan, not a finished brief.
 
 What Mrs. Birdsong's clips taught us, for every request:
@@ -61,4 +61,4 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | December 22, 2026 | Juniper | `wktu58` | Back, viewed and filed the same day. No retakes. |
 | December 22, 2026 | The Mothkeeper | `ypfl10` | Back, viewed and filed the same day. No retakes. |
 | December 22, 2026 | The Gardener | `lbvj04` | Back, viewed and filed December 23. No retakes. |
-| December 23, 2026 | Bramble | `rln503` | Waiting for Muse. [Flow shots](google-flow/CH-21-bramble.md) are ready for whatever is left. |
+| December 23, 2026 | Bramble | `rln503` | Four of six back, viewed and filed the same day. No retakes. The missing chisel and making room are [left for Google Flow](google-flow/CH-21-bramble.md). |

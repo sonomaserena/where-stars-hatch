@@ -55,3 +55,7 @@ a66f436c04b9c83ffc578496e0880fbdd090e5a7aac18e0941c9570c8621f234  CH-19-mothkeep
 86dd7135d53d6cdc1b94b31db74786ac07805757f1b1c31bd88d625af01c6c9a  CH-17-gardener-motion-study-turnaround-r01.mp4
 de3d853b045bd63c643f8dd5b520b2c644513ff1735f378a570bf3523dad5e38  CH-17-gardener-seedling-r01.mp4
 341187ec4522f4924ef504c2df39d654775a4b525cce57a02665663fb98574e4  CH-17-gardener-two-colours-r01.mp4
+af95e3527083d45b3af63041dafe36356669e87849f10082dfd9e21e3de3cdb2  CH-21-bramble-motion-study-face-r01.mp4
+87dd5216a2b8ebb9755727766f0cd3a3ca00e85558e408baa0db1f420393177f  CH-21-bramble-motion-study-loop-r01.mp4
+c4c4df554afb38650e947d12710706e1944c9b5db40d7fd6e7884d41c9901106  CH-21-bramble-motion-study-r01.mp4
+823230ded7c60b8cc9f0ea6b859f797babf181d2ad501f9c715cd82c239a064a  CH-21-bramble-motion-study-turnaround-r01.mp4

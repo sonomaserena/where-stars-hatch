@@ -1,104 +1,57 @@
-# Bramble (CH-21): shots for Google Flow
+# Bramble in Google Flow: the two clips left
 
-Bramble is a woodworker in their seventies: broad, compact, gruff on top and tender underneath. Please call them "they". They're old but not frail, and they move slowly because they're paying attention.
+Neema finished four of Bramble's six. These are the last two. Everything to upload is in the Drive folder "Upload these to Flow", with [the same files here](CH-21-bramble-uploads/). Send one prompt, look at what comes back, then send the other.
 
-**Where to start:** at the first shot Muse didn't finish.
+Choose the wide picture shape and 15 seconds if Flow offers them.
 
-| If Muse finished | Skip these shots | Start at |
-| --- | --- | --- |
-| Nothing | None | Shot 1 |
-| The study | 1–3 | Shot 4 |
-| The turnaround too | 1–4 | Shot 5 |
-| The face too | 1–6 | Shot 7 |
-| The loops too | 1–10 | Shot 11 |
-| The missing chisel too | 1–11 | Shot 12 |
+## 1. The missing chisel
 
-**The character:** make "Bramble" from `1-bramble-front` and `2-bramble-back`. Everything is Omni Flash 1.2, 360p, one output. All twelve shots come to about 134 credits, enlarging included.
+**Upload with it:** `1-bramble-front`, `2-at-the-bench`, `3-reaching-for-the-chisel` and `clip-sanding`
 
-**Try this first, whenever you like:** Shot 7. It's four seconds and four credits, and it shows whether Flow can hold Bramble's face and wool.
+> Make a new video of Bramble, the character in the attached pictures and clip. The attachments show what Bramble looks like, what their workbench looks like and how they move. Don't edit or continue the attached clip. This is a new scene.
+>
+> Bramble is a handmade needle-felted wool doll: an elderly woodworker, short and broad, with a big head, short arms and short legs. They have warm brown felt skin, a white wool beard and brows, a brown flat cap, a plum and olive plaid shirt with rolled sleeves, an ochre canvas apron with brown tool handles in its two big pockets, patched olive trousers and brown felt boots. Their eyes are solid dark ovals with one small highlight and no whites.
+>
+> The scene: Bramble stands behind the low wooden workbench. One plank lies on the left half of the bench. The right half is empty. There is no chisel anywhere in the picture.
+>
+> What happens, slowly:
+> 1. Looking down, absorbed, Bramble runs the thumb of the hand on the left of the picture along the grain of the plank.
+> 2. Without looking up, they reach out with the other hand for a tool and pat the empty half of the bench twice. The hand stops. Nothing is there.
+> 3. They turn their head and look at the empty spot.
+> 4. They pat the apron pocket on the left of the picture. Not there either.
+> 5. They slowly turn their head up toward the top right corner, at a bird we never see. Over two seconds, one white eyebrow lifts and one corner of the mouth follows. They're wounded but fond, not angry.
+> 6. They shake their head a little and go back to the plank.
+>
+> Plain warm cream background and floor, soft even light. The camera doesn't move. One continuous shot with no cuts. Bramble's whole body and the whole bench stay in the picture. Mouth closed, no teeth. No text, no music, no speech, no other characters.
 
-## The study
+If it has to be 10 seconds, leave out step 4.
 
-### Shot 1. Steps and a turn (tall, 10 seconds, 10 credits)
+## 2. Making room
 
-Picture: `3-bramble-three-quarter`
+**Upload with it:** `1-bramble-front`, `4-on-the-stool`, `5-making-room` and `clip-sitting`
 
-> Bramble, an elderly needle-felted woodworker doll, stands at rest on a plain cream floor, turned a little toward the right of the picture, and breathes for two seconds. They take three slow, solid steps on the spot, the heavy apron swinging a moment late. Then they turn on their feet, passing through a front view, until they face a little toward the left of the picture. Their back is never shown. The apron settles after the body stops. They stand still for the last two seconds with a calm, content face. Full body, still camera, one continuous shot, silent.
+> Make a new video of Bramble, the character in the attached pictures and clip. The attachments show what Bramble looks like, what their stools look like and how they sit. Don't edit or continue the attached clip. This is a new scene, and there is no mug in it.
+>
+> Bramble is a handmade needle-felted wool doll: an elderly woodworker, short and broad, with a big head, short arms and short legs. They have warm brown felt skin, a white wool beard and brows, a brown flat cap, a plum and olive plaid shirt with rolled sleeves, an ochre canvas apron with brown tool handles in its two big pockets, patched olive trousers and brown felt boots. Their eyes are solid dark ovals with one small highlight and no whites.
+>
+> The scene: Bramble sits on a low wooden stool, a little left of the middle of the picture, with both boots flat on the floor and both hands resting on their knees. A second wooden stool, empty, stands close beside them on the right. There is open floor to the right of it. Both stools are there from the very first frame.
+>
+> What happens, slowly:
+> 1. Bramble sits quietly, looking down at the floor.
+> 2. They look up and see a friend standing just past the camera.
+> 3. The hand on the right of the picture takes hold of the edge of the empty stool and slides it a short way to the right. All its legs stay on the floor.
+> 4. They pat the seat once: sit down, then.
+> 5. The hand comes back to their knee. They give one small nod.
+> 6. They settle, with a quiet closed-mouth smile.
+>
+> Plain warm cream background and floor, soft even light. The camera doesn't move. One continuous shot with no cuts. Bramble's whole body and both stools stay in the picture. No teeth. No text, no music, no speech, no other characters.
 
-### Shot 2. Patting the pockets (tall, 10 seconds, 10 credits)
+If it has to be 10 seconds, leave out step 1.
 
-Picture: `12-patting-pockets`
+## If it goes wrong
 
-> Bramble, an elderly needle-felted woodworker doll, stands facing us on a plain cream floor. They look down and pat both big lower pockets of their ochre apron, one hand on each, twice. Their arms are short and only just reach, so their shoulders roll forward to help. They pause, as if trying to remember what they were looking for, then let their arms drop and look up again. The brown tool handles stay in the pockets. Full body, still camera, one continuous shot, silent.
+- **It comes back as the old clip, slightly changed:** send the same prompt with the pictures only and no clip.
+- **It's nearly right:** keep it. Small flaws are fine.
+- **It stops looking like Bramble, or the hand never does its job:** send the same prompt again once.
 
-### Shot 3. Seeing a friend (tall, 10 seconds, 10 credits)
-
-Picture: none beyond the character
-
-> Bramble, an elderly needle-felted woodworker doll, stands facing us on a plain cream floor, head slightly down. They look up and notice a friend just past the camera. They give one slow nod, and one corner of the mouth lifts under the white wool beard. Then the hand on the left of the picture goes behind them to the small of the back, and they straighten up slowly over two seconds. The arm comes down and they stand at rest, content. Mouth closed, no teeth. Full body, still camera, one continuous shot, silent.
-
-## The turnaround
-
-### Shot 4. All the way round (tall, 10 seconds, 10 credits)
-
-Pictures: `3-bramble-three-quarter`, `4-bramble-side`
-
-> Bramble, an elderly needle-felted woodworker doll, stands still with arms a little away from the body and turns slowly once all the way round on the spot, as if on a turntable: front, side, back, other side, front. The speed is even and the pose doesn't change. The back shows two crossed leather straps meeting at one round brass button. Only one Bramble in the picture. Full body, still camera, one continuous shot, silent.
-
-## The face
-
-### Shot 5. Four faces (tall, 10 seconds, 10 credits)
-
-Picture: `5-faces-first-four`
-
-> Close-up of Bramble, an elderly needle-felted woodworker doll, head and shoulders, on plain cream. The reference chart shows four expressions of the same person. Show only one Bramble, moving through them in order and holding each for about two seconds: calm and attentive; looking down, white brows drawn together in concentration, not angry; one brow raised with a wry smile at one corner of the mouth; then a sideways glance with small wounded dignity, not a glare. They blink once between faces. Eyes are solid dark ovals with no whites. No teeth. Still camera, one continuous shot, silent.
-
-### Shot 6. Being remembered (tall, 10 seconds, 10 credits)
-
-Picture: `6-faces-last-three`
-
-> Close-up of Bramble, an elderly needle-felted woodworker doll, head and shoulders, on plain cream. The reference chart shows three expressions of the same person. Show only one Bramble. They start with a guarded glance down and a hesitant half smile, held for three seconds. Over the next two full seconds it slowly softens: the eyes lift, the middle of the brows rises, and it becomes a small grateful smile. They hold that for two seconds, then settle into quiet pride, looking straight at us with a closed-mouth smile. No teeth. Still camera, one continuous shot, silent.
-
-## The loops
-
-### Shot 7. Breathing (tall, 4 seconds, 4 credits)
-
-Picture: none beyond the character
-
-> Bramble, an elderly needle-felted woodworker doll, stands facing us on a plain cream floor, arms relaxed, and breathes slowly in and out. The chest and shoulders rise and fall a little, and they blink once. Nothing else moves. The last frame matches the first. Full body, still camera, one continuous shot, silent.
-
-### Shot 8. Walking (tall, 6 seconds, 6 credits)
-
-Picture: `3-bramble-three-quarter`
-
-> Bramble, an elderly needle-felted woodworker doll, walks on the spot as if on a treadmill, turned a little toward the right of the picture. The steps are steady and a little heavy, about one a second, heel first, with short arm swings. The stiff ochre apron sways a moment behind each step. They stay in the middle of the picture. Full body, still camera, one continuous shot, silent.
-
-### Shot 9. Sanding (wide, 8 seconds, 8 credits)
-
-Picture: `11-sanding`
-
-> Bramble, an elderly needle-felted woodworker doll, bends from the hips over a low wooden workbench with a plank on it. The hand on the right of the picture holds the plank still. The other hand pushes a small sanding block along the grain and draws it back, slowly and evenly, four times. The shoulders and back move with it. They look down at the wood, absorbed and content. The bench and plank don't move. Whole body and whole bench in the picture, still camera, one continuous shot, silent.
-
-### Shot 10. A mug of tea (tall, 6 seconds, 6 credits)
-
-Picture: `9-mug-in-both-hands`
-
-> Bramble, an elderly needle-felted woodworker doll, sits on a low wooden stool holding one plain cream mug in both hands, brown boots flat on the floor. Their eyes are closed and their shoulders are loose. They breathe slowly, and the mug rises and falls a little with the breath. The last frame matches the first. Full body, still camera, one continuous shot, silent.
-
-## Their own two scenes
-
-### Shot 11. The missing chisel (wide, 15 seconds, 25 credits)
-
-Pictures: `7-thumb-on-the-wood`, `8-missing-chisel`
-
-> Bramble, an elderly needle-felted woodworker doll, stands behind a low wooden workbench. One scrap of wood lies on the left side of the bench, and the right side is empty. There is no chisel anywhere. For three seconds, the hand on the left of the picture runs its thumb slowly along the grain of the scrap. Still looking at the wood, they reach out with the other hand and pat the empty part of the bench twice. The hand stops. They turn and look at the empty spot for a moment. The hand on the left leaves the wood and pats the apron pocket on that side: nothing. Then, slowly, they look sideways and up toward the top right of the picture, at someone we can't see. Over two seconds one white brow lifts and one corner of the mouth follows. They shake their head slightly and go back to the wood. No teeth, no glare. Still camera, one continuous shot, silent.
-
-### Shot 12. Making room (wide, 15 seconds, 25 credits)
-
-Picture: `10-making-room`
-
-> Bramble, an elderly needle-felted woodworker doll, sits on a low wooden stool left of the middle of the picture, brown boots flat on the floor, hands on their knees. A second, empty stool stands close beside them on the right, with open space beyond it. Both stools are there from the first frame. They look up and see someone just past the camera. The hand on the right of the picture takes the edge of the empty stool and slides it a short way to the right, all its legs staying on the floor. They pat the seat once, bring the hand back to their knee, give one small nod, and settle with a quiet closed-mouth smile. Whole body and both stools in the picture, still camera, one continuous shot, silent.
-
-## When you've made them
-
-Drop them in the workshop folder in Drive and tell Claude. Small flaws are fine. Make a shot again only if the movement can't be seen or it stops looking like Bramble.
+Put what you keep in the workshop folder in Drive and tell Claude.
