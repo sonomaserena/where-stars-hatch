@@ -61,3 +61,9 @@ c4c4df554afb38650e947d12710706e1944c9b5db40d7fd6e7884d41c9901106  CH-21-bramble-
 823230ded7c60b8cc9f0ea6b859f797babf181d2ad501f9c715cd82c239a064a  CH-21-bramble-motion-study-turnaround-r01.mp4
 ee23792c44e36fbf3ee8a1659e6d4eb1d6b91fa73fe0bb285d4c72cab48a8012  CH-21-bramble-missing-chisel-r01.mp4
 ec6912086a508853cb1d9d3bcef521710eead93211b60b98a8843177e19835b6  CH-21-bramble-making-room-r01.mp4
+35109654fa185cf998e07c84803490b0800eb6e833f0f38efc710feec7b3661f  CH-22-mallow-made-it-worse-r01.mp4
+87bcc92888817a4aae5a45ad00562e68ddfe3c833646fcf7e8b17d99eba6ebd9  CH-22-mallow-motion-study-face-r01.mp4
+7e2d3b2fe4ac5ecbe03d0d1021f3d1ed5dd4e8a68da80b77e36e07a6cb323d30  CH-22-mallow-motion-study-loop-r01.mp4
+13a632fe64662d8949e607a6fcd00fb62d62d4c1c40a461f621bbf45a342e729  CH-22-mallow-motion-study-r01.mp4
+f778927119ab87eb1a0c92891f0dcbf828c4b6d5cda7fbb439115043f62b4ea6  CH-22-mallow-motion-study-turnaround-r01.mp4
+a91f73668b8a6573134ef45f0c0905fc8b4e4147f924576c1320272a122289f7  CH-22-mallow-quiet-offer-r01.mp4

@@ -578,6 +578,51 @@ Files: [the missing chisel](CH-21-bramble-missing-chisel-r01.mp4) (15 s) and [ma
 
 No retake is needed. That completes Bramble's six.
 
+## CH-22 Mallow — Six takes, from Google Flow
+Files: [moving about](CH-22-mallow-motion-study-r01.mp4) (15 s), [the turnaround](CH-22-mallow-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-22-mallow-motion-study-face-r01.mp4) (15 s), [rolling dough](CH-22-mallow-motion-study-loop-r01.mp4) (10 s), [the quiet offer](CH-22-mallow-quiet-offer-r01.mp4) (15 s) and [making it worse](CH-22-mallow-made-it-worse-r01.mp4) (8 s). Made by Serena in Google Flow, December 23, 2026, from [these prompts](../../research/google-flow/CH-22-mallow.md). 24 frames a second, cream backdrop, with sound we don't use. The first five are 640 × 360 or 360 × 640. The last is 1280 × 720 and came out short when Flow ran low on credits. Stored unchanged. Claude Code read all six from stills twice a second, with the tray, the rolling pin and the flour closer still. The only cut found is in the face take, at 12 seconds. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **Can't bear to look**, 4.5–9.5 seconds of the quiet offer. The head turns right away to the side, the body follows a little and takes the tray along, and they hold it for about three seconds before the head creeps back. Six pastries stay six throughout.
+- **Smoothing the apron**, 7.3–9 seconds of moving about. The chin drops, both hands meet at the waist and slide down and apart.
+- **A very small wave**, 10.8–13.2 seconds of moving about. The left hand comes up beside the shoulder with the elbow tucked in, and goes straight back down.
+- **Making it worse**, 1.3–5.3 seconds of that take. Eyes closed, the right hand rubs the cheek in small strokes, and a neat white dab becomes a wide smear.
+- **They know**, 6–8 seconds of making it worse. They look down at both floury hands, look up, and the mouth goes flat and wobbly. Hold that.
+- **The walk**, 2–6.5 seconds of moving about. Short, low steps with quiet arms.
+- **The turn**, 0.7–6.5 seconds of the turnaround. The knot, both tails and the crossed straps match the sheet.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Bakery neutral | Face, 0–1.5 s |
+| Just a little longer | None. Use the sheet |
+| A tiny taste | Face, 4.5–5.7 s |
+| A little surprise | Face, 6.5–7.7 s |
+| Oh! It worked | Face, 8.5–9.7 s |
+| A little more pepper | Face, 10–11.9 s |
+| Flour again | Face, 12.5–15 s |
+
+**Don't copy:**
+
+- **The worried "just a little longer"**, 2–4 seconds of the face take. The brows tip up in the middle and it reads as sadness, as Bramble's did. The sheet has them drawn down.
+- **The whites of the eyes and the lashes** in the face take and at the end of the quiet offer. Keep solid dark ovals.
+- **The rolling pin going up and down.** It presses the dough where it lies and hardly travels. In the game it should roll away and come back. The dough also gets flatter, so the last frame doesn't meet the first.
+- **The tray staying close.** It moves sideways with the body and is never really held out. In the game the arms should reach toward the player.
+- **The jump closer** at 12 seconds of the face take.
+
+**Missing from the short take:** the second cheek, the dropped shoulders and the helpless smile. The joke lands without them, so they can be animated by hand if we want them.
+
+**What their own model will need**, from these takes and the sheets:
+
+- Hands that reach the cheek, meet at the waist and hold a tray level at both ends.
+- A neck that turns far enough to look right away while the tray stays put.
+- Brows that pull down as well as lift, and a mouth that can go flat and wobbly.
+- Bandana tails and hair ends that follow a moment late.
+- Flour on the cheek that can change from a dab to a smear.
+
+No retake is needed. Mallow has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

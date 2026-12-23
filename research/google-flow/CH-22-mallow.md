@@ -1,5 +1,7 @@
 # Mallow in Google Flow: six clips
 
+**Done, December 23, 2026.** All six are [filed](../../design/animation-references/README.md). The page is kept as it was written.
+
 Mallow is a quiet baker with a wild streak. They're shy about offering you a pastry and privately delighted that it has too much pepper in it. Please call them "they".
 
 The pictures are in this folder. Save Mallow as a character from `1-mallow-front` and `2-mallow-back`, then send the prompts to Flow's agent one at a time, each with the picture it names.
