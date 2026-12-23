@@ -30,7 +30,7 @@ export const CHOICES = {
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
-  move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Sitting back on its rump']]],
+  move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Sitting back on its rump'], ['pounce', 'Pouncing'], ['swish', 'Sweeping its tail']]],
   coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
   markA: ['First Moon mark', list(MARK)], markB: ['Second Moon mark', [...list(MARK)].reverse()],
   earA: ['Left ear pattern', list(EAR)], earB: ['Right ear pattern', [...list(EAR)].reverse()],
@@ -62,7 +62,7 @@ export function cleanChoices(c) {
 }
 // Two people with the same strongest element always hatch that element's animal, so for any other animal the
 // second color gives way to the animal's own. Returns the choices as the game can really make them, and why.
-export const MOVES = { axolotl: ['cheer', 'rock', 'stretch'], bear: ['cheer', 'rock', 'stretch', 'paw', 'lounge'] };   // who has moves of their own to choose
+export const MOVES = { axolotl: ['cheer', 'rock', 'stretch'], bear: ['cheer', 'rock', 'stretch', 'paw', 'lounge'], fox: ['cheer', 'stretch', 'pounce', 'swish'] };   // who has moves of their own to choose
 export function settle(c) {
   const out = cleanChoices(c), own = ELEMENT_OF_FAMILY[out.family];
   if (out.move && !MOVES[out.family]?.includes(out.move)) out.move = '';

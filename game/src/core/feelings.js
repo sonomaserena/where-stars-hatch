@@ -1,8 +1,8 @@
 // Which of its fourteen faces a little one makes, and why (game-design.md, "Reasons to show off", part one). A face
-// always answers something in the garden, lasts a few seconds, and then it's calm again. The bear is the first to have
-// them (D-095); the other three join him at step 04B of the rollout, by adding their family here.
+// always answers something in the garden, lasts a few seconds, and then it's calm again. The bear was the first to have
+// them (D-095), then the fox (D-096); the other two join them at step 04B of the rollout, by adding their family here.
 // No engine and no game rules: the garden says what's going on, and this says how it feels about it.
-export const FEELS = ['bear'];
+export const FEELS = ['bear', 'fox'];
 const between = (x, a, b) => x != null && x >= a && x < b;
 
 // its own face for each habit, at t seconds in; done: you've answered it

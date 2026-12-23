@@ -101,7 +101,7 @@ test('his moves: a stretch with a yawn, a happy hop, a sway, a paw pat and sitti
 });
 
 test('there is a moment in the garden for every one of his faces, and it passes', () => {
-  assert.deepEqual(FEELS, ['bear']);
+  assert.ok(FEELS.includes('bear'));
   const seen = new Set([null]), at = s => { const f = feeling({ mode: 'follow', ...s }); assert.ok(f === null || MOODS[f], f); seen.add(f); return f; };
   assert.equal(at({}), null, 'an ordinary moment is a calm one');
   assert.equal(at({ croak: 0.5 }), 'surprised'); assert.equal(at({ croak: 2 }), 'confused'); assert.equal(at({ croak: 9 }), null);
@@ -117,7 +117,7 @@ test('there is a moment in the garden for every one of his faces, and it passes'
 test('the Test room offers his moves to him, and to nobody who lacks them', () => {
   const pick = (family, move) => settle({ ...cleanChoices(null), family, move }).choices.move;
   for (const m of ['cheer', 'rock', 'stretch', 'paw', 'lounge']) assert.equal(pick('bear', m), m);
-  assert.equal(pick('axolotl', 'stretch'), 'stretch'); assert.equal(pick('axolotl', 'paw'), ''); assert.equal(pick('fox', 'cheer'), '');
+  assert.equal(pick('axolotl', 'stretch'), 'stretch'); assert.equal(pick('axolotl', 'paw'), ''); assert.equal(pick('bunny', 'cheer'), '');
 });
 
 // ---------- the same moments, in the game itself ----------

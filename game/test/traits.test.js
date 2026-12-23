@@ -113,8 +113,9 @@ test('the sample couple’s look dresses the hatchling, and each kind of mark si
     const all = { coat: ['#ff9f86', '#ffd866'], tail: 'curl', markings: ['freckles', 'spots', 'crescent', 'blush'].map(kind => ({ kind, colour: '#98cc86' })) };
     const prep = prepareCreature(glb(family), family, all), at = n => prep.pins.filter(p => p.name === n);
     const [eyeL, eyeR] = [at('eyeL')[0], at('eyeR')[0]], eyeY = (eyeL.p[1] + eyeR.p[1]) / 2;
-    assert.equal(at('freckle').length, 8, family + ' freckles');
-    assert.ok(at('freckle').filter(p => p.p[0] < 0).length === 4, family + ' freckles on both cheeks');
+    // (the fox's sheet draws three on each cheek)
+    assert.equal(at('freckle').length, family === 'fox' ? 6 : 8, family + ' freckles');
+    assert.ok(at('freckle').filter(p => p.p[0] < 0).length === at('freckle').length / 2, family + ' freckles on both cheeks');
     assert.ok(at('spot').length >= 3, family + ' spots: ' + at('spot').length);
     assert.equal(at('crescent').length, 1);
     assert.ok(at('crescent')[0].p[1] > eyeY && Math.abs(at('crescent')[0].p[0]) < 0.05, family + ' crescent above and between the eyes');
@@ -126,7 +127,7 @@ test('the sample couple’s look dresses the hatchling, and each kind of mark si
 });
 
 test('a short tail shrinks from its nub, a sweeping one grows and swings wider, a curl bends up', () => {
-  for (const family of ['fox', 'axolotl']) {   // (the bunny's and the bear's tails are three shapes of their own: felt-bunny.test.js, felt-bear.test.js)
+  for (const family of ['axolotl']) {   // (the others' tails are three shapes of their own: felt-bunny.test.js, felt-bear.test.js, felt-fox.test.js)
     const B = FAMILIES[family].bones, scaleOf = (tail, bone) => readGlb(prepareCreature(glb(family), family, { coat: ['#ff9f86', '#ffd866'], markings: [], tail }).glb).json.nodes.find(n => n.name === bone).scale?.[0] ?? 1;
     assert.ok(scaleOf('short', B.nub) < 0.7, family + ' short');
     assert.ok(scaleOf('sweep', B.tail[0]) > 1.1, family + ' sweep');

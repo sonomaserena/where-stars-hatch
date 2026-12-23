@@ -2,7 +2,11 @@
 
 The Fox Hatchling, fourth and last through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and part of step 04A in the [rollout](../../design/visual-rollout.md). Serena asked for it on December 23, 2026.
 
-**Where it stands: built, waiting for Serena's first look.** Nothing in the game has changed. Don't start there until she loves it.
+**Where he stands: in the game** ([D-096](../../design/decisions.md#d-096--the-felt-fox-joins-the-game)), waiting for Serena's look there. She accepted this page on December 23, 2026: "He looks great!"
+
+In the game he's drawn by `game/src/render/felt-fox.js` and dressed and moved by `game/src/core/felt-fox.js`. His poses were copied from `pose.js`, except the trot's pace. Change the game's files from now on. This page stays as she accepted it.
+
+![His colours, his moves, and him in the garden](in-game.jpg)
 
 ![The CH-04 turnaround on the left, the model on the right](look.jpg)
 
@@ -60,8 +64,6 @@ A frame draws about 336,000 triangles, against about 332,000 for the bear.
 
 Desktop Chromium, software rendering, December 23, 2026: four views, fourteen faces, the poses above, and the hop, trot, pounce and tail sweep in steps, all judged by eye. The page was run at 375 × 640 with every button, every mood and a pat, with no page errors, and the buttons fit at 393 × 760 and 430 × 850 too. After that run the nap's paws moved forward, and those were looked at in stills. Forehead, ear lining, blush, bib and leg are within about 20 of the sheet out of 255.
 
-**Not checked:** a real phone, Safari, speed, how far the paws slide in the trot, and the Foundry's measured clearance tests. At 375 × 640 the ear tips leave the top of the screen at the height of a hop.
+**Not checked:** a real phone, Safari, speed, and the Foundry's measured clearance tests. At 375 × 640 the ear tips leave the top of the screen at the height of a hop.
 
-## If she loves it
-
-Bring it into the game unchanged, from the bear's two files (`felt-bear.js` in `game/src/core` and `game/src/render`). The trot needs a quicker version for the garden, as the bear's walk did. Read the clip notes again first: [CH-04 motion study](../../design/animation-references/README.md#ch-04-fox-hatchling--motion-study-four-takes).
+The clip notes are in the [CH-04 motion study](../../design/animation-references/README.md#ch-04-fox-hatchling--motion-study-four-takes).

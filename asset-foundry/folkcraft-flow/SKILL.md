@@ -58,7 +58,7 @@ Same flow, different craft. Not everything should be fluffy.
 
 | Kind | Made of | How far it's proven |
 | --- | --- | --- |
-| Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on the axolotl, bunny and bear Hatchlings. Share `fresh()`, `needle()` and `spline()` from `game/src/core/felt.js`, and the studio in `game/src/render/felt.js`, where each kind brings its own cloth. Start a new one from the bear's two files, `felt-bear.js` in `core` and `render` (or the bunny's, for one that hops). The drawn face's patches are shared, in `render/felt-face.js`. |
+| Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on all four Hatchlings. Share `fresh()`, `needle()` and `spline()` from `game/src/core/felt.js`, and the studio in `game/src/render/felt.js`, where each kind brings its own cloth. Start a new one from the bear's two files, `felt-bear.js` in `core` and `render` (the bunny's for one that hops, the fox's for one with two colours of felt). The drawn face's patches are shared, in `render/felt-face.js`. |
 | Human residents and the player | Loose felted wool like the hatchlings', with eyes and a smile that look sewn ([doll skin](../../design/doll-skin.md)), real knits and corduroy, yarn hair and beards | Proven on [Mrs. Birdsong](../../experiments/felt-birdsong-skin/README.md), in the game. Use the [felt and yarn skill](../felt-yarn-character/SKILL.md) for everyone else. It keeps their own hair and sizes the twist to it. |
 | Button | Felt and wool bird | In the game (D-088). Made in [experiments/felt-button](../../experiments/felt-button/README.md). |
 | Wisp | Gauze | Not yet. |
@@ -97,3 +97,13 @@ Loose wool is costly: the axolotl has 34,000 fibres, thinned when she's small on
 - A walk made for a test page is too slow for the garden, where a little one goes from 0.6 to 3.6 metres a second. Work out the longest a paw can reach while it's down, then let speed set the stride, and measure the slip.
 - Give each face its reason at the same time as the face. `game/src/core/feelings.js` holds them in one place. Test them by playing the moment, not by asking for the face.
 - When the shared studio changes, draw the others before and after and compare the files. They should be identical.
+
+## What the fourth one taught us
+
+- Dye every animal in all four colours and look before going on. A strong coat with almost no blue in it goes pink with a drop of lavender. Ease off whatever the dye adds.
+- Where two colours of felt meet, store the distance to the edge in the model and let the wool's height rag the line. Painted edges look printed.
+- A tail is one straight chain of bones. Short, curled, swept and tucked in for a nap are all poses of it, so any two can blend.
+- Put two Moon marks on at once and look from the front. The petals sat on top of the crescent until a test said so.
+- Moves can be cut short in the garden. Ease each one in and out, and test it by interrupting it.
+- Any branch that carries on from the live build updates the private game when it's pushed. Run the full suite first.
+- **Never make a Claude artifact of a test page.** Serena's iPhone can't open one.

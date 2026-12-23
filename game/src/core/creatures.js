@@ -9,6 +9,7 @@ import { softNormals, napLengths, roughness } from './nap.js';
 import { prepareFelt, feltPose } from './felt.js';
 import { prepareBunny, bunnyPose } from './felt-bunny.js';
 import { prepareBear, bearPose } from './felt-bear.js';
+import { prepareFox, foxPose } from './felt-fox.js';
 import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
@@ -18,8 +19,7 @@ import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 // or ['n', e0, e1, direction, 'ax'?] (which way the felt faces, mirrored with 'ax': the bunny budling's ears are cupped, pink only inside).
 // face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
 // [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
-// The fox and bear's colours and eyes describe their models as they are, not the approved look. They have drifted
-// from the approved sheets (D-075: the art leads, the model follows). Match the sheet, never the other way round.
+// (D-075: the art leads, the model follows. Match the approved sheet, never the other way round.)
 export const FAMILIES = {
   bunny: { // CH-06, as the felt bunny Serena approved (D-079): felt-bunny.js dresses and moves her, render/felt.js draws her
     felt: 'bunny', file: 'hatchling-bunny-felt.glb', sha256: '19f968f63713cacd2f221c602de6ed4bf1fa2533a814e20cede5710c720c1f6f',
@@ -40,22 +40,22 @@ export const FAMILIES = {
       sway: { left: ['ear1.L', 'ear2.L', 'ear3.L', 'ear4.L'], right: ['ear1.R', 'ear2.R', 'ear3.R', 'ear4.R'] },
       legs: [['frontUpr.L', 1], ['frontUpr.R', 1], ['hindUpr.L', 1], ['hindUpr.R', 1]] },
   },
-  fox: { // CH-04: russet felt with a cream belly, muzzle and tail tip; a seated rig with no legs, so only the ear tips sway
-    file: 'hatchling-fox.glb', sha256: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
-    height: 0.62, bounds: { floor: -0.9519, top: 0.9507 },
-    coat: { base: '#D99258', belly: '#F4DEBA', muzzle: '#F6DCB9', inner: '#E8B38C', tip: '#FFF3DF', nose: '#604038', blush: '#E98C91', eye: '#3b2f4a', freckle: '#A95B49' },
-    tint: { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.3] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
-    zones: [
-      { color: 'belly', amount: 0.93, mask: [['z', 0.16, 0.37], ['-y', 0.27, 0.4], ['x', -0.33, -0.2], ['-x', -0.33, -0.2]] },
-      { color: 'muzzle', amount: 0.92, mask: [['z', 0.39, 0.68], ['y', -0.28, -0.14], ['-y', -0.23, -0.1]] },
-      { color: 'inner', amount: 0.9, mask: [['ax', 0.32, 0.43], ['y', 0.44, 0.6], ['z', 0.04, 0.24]] },
-      { color: 'tip', amount: 1, mask: [['-z', 0.68, 0.84], ['-y', 0.2, 0.35]] },
-      { color: 'nose', amount: 1, mask: [['z', 0.924, 0.944], ['x', -0.078, -0.047], ['-x', -0.078, -0.047], ['y', 0.065, 0.1], ['-y', -0.18, -0.14]] },
+  fox: { // CH-04, as the felt fox Serena accepted (D-096): felt-fox.js dresses and moves him, render/felt.js draws him
+    felt: 'fox', file: 'hatchling-fox-felt.glb', sha256: 'ebbf0fbcca82a2f885ac5e77b81f80fe72ec3931386e6fb9b8ee036fd65e0c08',
+    height: 0.62, bounds: { floor: 0.004, top: 3.0669, under: -0.0869 },   // under: he's round beneath, a little below the ground, and the shader flattens it as he sits
+    rides: 1.61,   // how much bigger his units are than the old models', for what they were made to hold (buds, an apple)
+    coat: { base: '#f17826', inner: '#f3b37b', belly: '#facf9e' },   // his own felts at their middle; the painted model has the rest
+    tint: { base: ['A', 0.16], inner: ['B', 0.22], belly: ['B', 0.45] },   // (measured from CH-04's colour pairs: his coat leans, his bib is plainly the second person's, and his mask, socks and tail tip stay his own)
+    zones: [   // (the second felt's ragged edge is in the model: _CUT)
+      { color: 'belly', amount: 1, mask: [['ax', 0.40, 0.32], ['z', 0.20, 0.30], ['y', 0.70, 0.76], ['-y', -1.18, -1.12]] },
+      { color: 'inner', amount: 1, mask: [['ell', 1.0, 0.8, [0.64, 2.36, -0.05], [0.44, 0.70, 0.30], 'ax']] },
     ],
     ornament: 'inner',
-    bud: [0.24, -0.38, -0.24],
-    face: { eyes: [0.25, 0.15], seat: 1.05, cheeks: [0.43, -0.025], mouth: [0.036, 0.015], spots: [[0.08, 0.12, 0.9], [-0.1, 0.0, 0.8], [0.04, -0.14, 0.7], [-0.03, 0.26, 0.75]], brow: 0.38 },
-    bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
+    bud: [0.25, 0.9, -0.8],
+    face: { eyes: [0.378, 1.672], cheeks: [0.6, 1.475], mouth: [0.08, 1.45], brow: 2.0 },
+    bones: { felt: 'fox', hops: true, nub: 'tail1', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail5', 'tail6'], unit: 4.94,   // hops: he keeps to the ground by himself. unit: his units in a metre
+      sway: { left: ['ear1.L', 'ear2.L', 'ear3.L'], right: ['ear1.R', 'ear2.R', 'ear3.R'] },
+      legs: [['frontUpr.L', 1], ['frontUpr.R', 1], ['hindUpr.L', 1], ['hindUpr.R', 1]] },
   },
   bear: { // CH-05, as the felt bear Serena accepted (D-095): felt-bear.js dresses and moves him, render/felt.js draws him
     felt: 'bear', file: 'hatchling-bear-felt.glb', sha256: '060b7bd81dfd4d87b7af1cd445ab7a36eef006d838f39419cd79709bccd94911',
@@ -113,9 +113,10 @@ export const BUDLINGS = {
   fox: budlingOf('fox', { // CH-34: cheek tufts, large ears with ember rims and cream insides, a full cream ruff, cocoa paws
     file: 'budling-fox.glb', sha256: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997',
     height: 0.775, bounds: { floor: 0.0006, top: 1.997 },   // (1.25 times the hatchling, floor to ear tips, as on CH-34's growth line)
-    // CH-34's own palette: Apricot is the hatchling's felt; Ember, Cream and Cocoa are the sheet's
-    coat: { belly: '#F4DFC0', muzzle: '#F4DFC0', inner: '#F4DFC0', rim: '#B86B39', paw: '#79513C' },
-    tint: { rim: ['A', 0.2] },
+    // CH-34's own palette: Apricot, Ember, Cream and Cocoa
+    // (the rest is what the first fox hatchling wore, which this model was painted from)
+    coat: { base: '#D99258', belly: '#F4DFC0', muzzle: '#F4DFC0', inner: '#F4DFC0', tip: '#FFF3DF', nose: '#604038', blush: '#E98C91', eye: '#3b2f4a', freckle: '#A95B49', rim: '#B86B39', paw: '#79513C' },
+    tint: { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.3], rim: ['A', 0.2] },
     zones: [
       // the ruff: from under the chin down the chest to a point between the front legs, layered as the felt is
       { color: 'belly', amount: 0.96, mask: [['ell', 1.0, 0.88, [0, 0.95, 0.42], [0.6, 0.62, 0.7]], ['z', 0.12, 0.28]] },
@@ -353,7 +354,7 @@ function ornamentPiece(C, o, size = 1) {
 // venus: [A's, B's] { shape, colour } };
 // without it the hatchling wears its family's own felt and plain face.
 // stage: which model the bytes are (modelFor): a budling's own, or the hatchling's
-const PREPARE = { bunny: prepareBunny, bear: prepareBear };   // (the axolotl's are felt.js's)
+const PREPARE = { bunny: prepareBunny, bear: prepareBear, fox: prepareFox };   // (the axolotl's are felt.js's)
 export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'hatchling') {
   const model = modelFor(family, stage), spec = model.spec;
   if (spec.felt) return (PREPARE[spec.felt] || prepareFelt)(bytes, spec, look, model.stage);
@@ -480,7 +481,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
-const POSE = { bunny: bunnyPose, bear: bearPose };
+const POSE = { bunny: bunnyPose, bear: bearPose, fox: foxPose };
 export function creaturePose(bones, s) {
   if (bones.felt) return (POSE[bones.felt] || feltPose)(bones, s);
   const t = s.t, still = !!s.reduced, wig = still ? 0 : s.wiggle || 0, sleep = !!s.asleep, moving = !!s.moving;

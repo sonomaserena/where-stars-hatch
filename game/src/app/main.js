@@ -565,12 +565,12 @@ function draw(f, dt = 1 / 60) {
   drawOrchard(f);
   drawHome(f);
   if (P.creature) {
-    // the bunny's hop and the bear's step are their own, so they start from the ground instead of the small lift the others bob along on
+    // the bunny's hop, the bear's step and the fox's trot are their own, so they start from the ground instead of the small lift the others bob along on
     P.creature.set(P.creatureBones.hops && H.bounce && !reduced() ? v.sub(H.pos, v.mul(v.norm(H.pos), H.bounce)) : H.pos, H.quat, hs);
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, expression: H.feeling || undefined, ...chosen(H.t) });
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, expression: H.feeling || undefined, ...chosen(H.t) });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
@@ -704,7 +704,7 @@ function birdTry(t) {
 // a feeling or a move chosen in the test room, held or played over and over
 function chosen(t) {
   if (!TRY) return null;
-  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' ? true : t % 6 - 1 } : {}) };
+  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' ? true : TRY.move === 'pounce' || TRY.move === 'swish' ? t % 8 - 1 : t % 6 - 1 } : {}) };
 }
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser(who = '') {

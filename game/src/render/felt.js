@@ -1,6 +1,6 @@
 // Draws the felt companions. The studio at the end is shared: the skeleton, the garden's light and how thickly the
 // wool is drawn. The cloth in this file is the axolotl's (src/core/felt.js, D-075), in the shaders Serena approved in
-// experiments/felt-axolotl; the bunny's is in felt-bunny.js (D-079) and the bear's in felt-bear.js (D-095). PlayCanvas's own materials aren't used, so the
+// experiments/felt-axolotl; the bunny's is in felt-bunny.js (D-079), the bear's in felt-bear.js (D-095) and the fox's in felt-fox.js (D-096). PlayCanvas's own materials aren't used, so the
 // camera's filmic colour doesn't touch them: felt is painted as it is seen, then dimmed and tinted by the garden's light.
 import { Entity, Mesh, MeshInstance, ShaderMaterial, VertexBuffer, VertexFormat, IndexBuffer, BoundingBox, Texture, Mat4, Quat, Vec3,
   SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8,
@@ -9,6 +9,7 @@ import { Entity, Mesh, MeshInstance, ShaderMaterial, VertexBuffer, VertexFormat,
 import { NF, wool, yarn } from '../core/felt.js';
 import { bunnyCloth } from './felt-bunny.js';
 import { bearCloth } from './felt-bear.js';
+import { foxCloth } from './felt-fox.js';
 import { buttonCloth } from './felt-button.js';
 import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
@@ -141,7 +142,7 @@ export const STAGE = { day: [1, 1, 1], night: [0.86, 0.84, 0.94] };
 export function feltStudio(app, camera, fov) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8];
   const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, quad = null; const tiles = {}, strandOf = {};
-  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }), bear: bearCloth({ VERT, skin, air }), button: buttonCloth({ VERT, skin, air }) };
+  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }), bear: bearCloth({ VERT, skin, air }), fox: foxCloth({ VERT, skin, air }), button: buttonCloth({ VERT, skin, air }) };
   const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
   // streams: [[name, array, components, normalised]]
   function buffer(streams, count, first = 0) {
@@ -193,7 +194,7 @@ export function feltStudio(app, camera, fov) {
         mi.calculateSortDistance = (d, eye, ahead) => { const p = holder.getPosition(); return (p.x - eye.x) * ahead.x + (p.y - eye.y) * ahead.y + (p.z - eye.z) * ahead.z + back; };
         e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); parent.addChild(e); return { e, mi };
       };
-      const c = P.coat, coat = shape([['aPos', c.pos, 3], ['aNor', c.nor, 3], ['aCol', c.col, 4, 1], ['aJ', c.jnt, 4], ['aW', c.wgt, 4, 1], ['aZ', c.zone, 1]], c.zone.length, c.idx);
+      const c = P.coat, coat = shape([['aPos', c.pos, 3], ['aNor', c.nor, 3], ['aCol', c.col, 4, 1], ['aJ', c.jnt, 4], ['aW', c.wgt, 4, 1], ['aZ', c.zone, 1], ...(c.cut ? [['aCut', c.cut, 1]] : [])], c.zone.length, c.idx);
       draw('coat', coat.mesh, material('coat', cloth.COAT_VS(n), cloth.COAT_FS(P), coat.at));
       const tw = new Float32Array(Y.twist.length * 4); Y.twist.forEach((x, i) => { tw[i * 4] = x; tw[i * 4 + 1] = Y.lips[i]; });
       const thread = shape([['aPos', Y.pos, 3], ['aNor', Y.nor, 3], ['aCol', Y.col, 4, 1], ['aJ', Y.jnt, 4], ['aW', Y.wgt, 4, 1], ['aT', tw, 4]], Y.twist.length, Y.idx);

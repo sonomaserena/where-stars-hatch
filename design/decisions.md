@@ -770,3 +770,17 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Not done.** His faces aren't written into captions. He has no Budling of his own, so an older bear is still the Hatchling drawn larger with wing buds. He has the design's cue of a light coming on only for the hill lamp.
 - **To see him:** Test room, "Animal", then "Movement" for his five moves and "Face" for all fourteen.
 - **Weight.** About 332,000 triangles up close, against the bunny's 328,000, thinned from further away. Not timed on a phone.
+
+## D-096 · The felt fox joins the game
+
+**December 23, 2026.** Serena accepted the [felt fox](../experiments/felt-fox/README.md) on his test page: "He looks great!" The fox Hatchling is now that model, in place of `hatchling-fox.glb`, which stays in the repository unused. **She hasn't seen him in the game yet.** [His colours, his moves, and him in the garden](../experiments/felt-fox/in-game.jpg).
+
+- **His look.** The accepted model and shaders, unchanged. With no charts he is painted as accepted, with the sheet's crescent, wave and fan of drops.
+- **Colours, measured from CH-04's colour pairs.** The first person's colour leans his coat, and he's always an orange fox. The second's fills his ears and his bib. Lavender turned him bubblegum pink at first, because his orange has almost no blue in it, so whatever a dye adds to his coat is eased off. **The [approved plan](../concept-art/engine/plans/CH-04-hatchling-turnaround-r01.md) asks for the second person's colour on his muzzle too.** The painted pairs leave the mask his own cream, and so does the game.
+- **Traits.** Each person's Venus is stitched in the ear on their side. Moon marks: three freckles a cheek, rosier cheeks, petals or a crescent. If a couple's Moons give both, smaller petals open above the crescent. His tail curls up, sits short, or sweeps along the ground.
+- **Trotting.** The test page's trot was too slow for the garden, so its pace is new. Opposite paws land together, and he takes quicker strides as he speeds up. Measured at four speeds, a planted paw drifts less than a tenth as fast as he travels, nine-tenths of the time.
+- **Moves.** A stretch with a yawn, a happy hop, and two of his own. Stand about and he bows, wiggles and pounces, then his tail goes slowly from side to side. In the pounce habit, he leaps for your fingers.
+- **Every face has a reason,** the same ones as the bear's (`game/src/core/feelings.js`), as his list asked. The bunny and the axolotl are unchanged.
+- **Not done.** His faces aren't written into captions. An older fox is still the CH-34 Budling, exactly as before. The Foundry's measured clearance tests weren't run.
+- **To see him:** Test room, "Animal", then "Movement" for his four moves and "Face" for all fourteen.
+- **Weight.** About 336,000 triangles up close, against the bear's 332,000, thinned from further away. Not timed on a phone.

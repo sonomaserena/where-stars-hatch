@@ -92,7 +92,7 @@ function marksOn({ X, look, coat }) {
   return out;
 }
 // the nearest place on his head to a point, a hair off the felt
-function onHead({ pos, zone, nor }, p) {
+export function onHead({ pos, zone, nor }, p) {
   let near = [], far = 9; for (let i = 0; i < zone.length; i++) if (zone[i] === 0) { const d = Math.hypot(pos[i * 3] - p[0], pos[i * 3 + 1] - p[1], pos[i * 3 + 2] - p[2]); if (d < 0.12) near.push([d, i]); far = Math.min(far, d); }
   if (!near.length) return p;
   let w = 0, off = 0, n = [0, 0, 0]; for (const [d, i] of near) { const k = 1 / (d * d + 0.0008), m = [nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]]; w += k; off += k * v.dot(v.sub(p, [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]]), m); n = v.add(n, v.mul(m, k)); }

@@ -305,7 +305,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
 
   // ---------- the hatchling ----------
-  const LONG_STRETCH = { axolotl: 3.8, bear: 4.8 };   // a stretch with a yawn in it, finished before it follows you
+  const LONG_STRETCH = { axolotl: 3.8, bear: 4.8, fox: 4.4 };   // a stretch with a yawn in it, finished before it follows you
   function wake() {
     if (hatch.mode !== 'waiting') return;
     hatch.wokeAt = visit.time;
@@ -1059,7 +1059,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       } else {
         // and then your fingers, which are much more interesting
         const j = Math.min(1, t / 0.5);
-        h.w.n = v.norm(v.lerp(q.from, q.to, smooth(j))); h.lift += Math.sin(Math.PI * j) * 0.32; faceYou(10); pose(j < 1 ? 0.2 : -0.15, 0, 0.5, 0);
+        h.w.n = v.norm(v.lerp(q.from, q.to, smooth(j))); h.lift += Math.sin(Math.PI * j) * (garden.hatched.family === 'fox' ? 0.2 : 0.32); faceYou(10); pose(j < 1 ? 0.2 : -0.15, 0, 0.5, 0);
         if (j >= 1 && once('land')) { h.squish = 1; h.earT = [0.01, 0.2]; emit('sound', { name: 'hop' }); }
       }
     } else if (k === 'tiptoe') {
@@ -1110,7 +1110,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     turnToward(h.w, h.sleepT < 1.8 ? toward(h.w, player.w.n) : toward(h.w, APPROACH), dt * 2.5);
     Object.assign(h.poseTo, { ears: -0.3, pitch: 0.05 });
     if (h.sleepT > 1.6 && h.sleepT < 2.1) h.eyesClosedUntil = visit.time + 0.1;
-    if (h.sleepT > (garden.hatched?.family === 'bear' ? 4.8 : 3)) { h.mode = 'homeward'; h.home = null; }
+    if (h.sleepT > ({ bear: 4.8, fox: 4.4 }[garden.hatched?.family] || 3)) { h.mode = 'homeward'; h.home = null; }
   }
   // the way home (growth.js homeRoute), at a sleepy pace, stopping to wait if you fall behind
   function updateHomeward(dt, stepToward) {
@@ -1339,14 +1339,18 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (!closed && !hatch.still && rand() < 0.004) hatch.eyes = 0.15; // a blink
     H.eyes = hatch.eyes;
     H.stretch = hatch.stretch; H.cheer = hatch.cheerAt == null ? null : visit.time - hatch.cheerAt; H.rock = hatch.mode === 'favourite' && hatch.favT ? hatch.favT - 0.8 : null; H.drowsy = drowsy;   // for a companion with moves of her own (felt.js)
-    { // how it feels about what's going on, and the bear's two ways of keeping you company while you stand about
-      const h = hatch, bear = garden.hatched?.family === 'bear', stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
+    { // how it feels about what's going on, and how the bear and the fox keep you company while you stand about
+      const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
       h.besideT = h.mode === 'bench' && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
       H.feeling = FEELS.includes(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: h.wokeAt == null ? null : ago(h.wokeAt) - (LONG_STRETCH[garden.hatched.family] || 1.5),
         croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.favT }) : null;
       H.paw = !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
       H.lounge = bear && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
+      // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your
+      // fingers he's after, the wiggle is over and he's already leaping (2.05 seconds in: LEAP in felt-fox.js)
+      H.pounce = !fox ? null : h.mode === 'quirk' && h.q.kind === 'pounce' && h.q.phase === 'resolve' ? 2.05 + h.q.t : stood > 6 && stood < 10.6 ? stood - 6 : null;
+      H.swish = fox && stood > 14 && (stood - 14) % 22 < 5.6 ? (stood - 14) % 22 : null;
     }
     H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish; H.speed = hatch.speed || 0; H.bounce = H.moving && hatch.hop === 1 ? hatch.bounce || 0 : 0;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0) + hatch.pose.ears);

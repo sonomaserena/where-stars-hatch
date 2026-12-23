@@ -20,7 +20,7 @@ const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
 // the four sculpted hatchling families (D-016, D-024), each checked against its recorded SHA-256
 const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, files: {
-  bunny: '19f968f63713cacd2f221c602de6ed4bf1fa2533a814e20cede5710c720c1f6f', fox: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
+  bunny: '19f968f63713cacd2f221c602de6ed4bf1fa2533a814e20cede5710c720c1f6f', fox: 'ebbf0fbcca82a2f885ac5e77b81f80fe72ec3931386e6fb9b8ee036fd65e0c08',
   bear: '060b7bd81dfd4d87b7af1cd445ab7a36eef006d838f39419cd79709bccd94911', axolotl: '04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d' } };
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
@@ -101,7 +101,7 @@ const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
 if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
 asset('doll', glb, { name: DOLL.file, bytes: glb.length, sha256: sum }, DOLL.shuffle);
 for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
-  const file = 'hatchling-' + family + (['axolotl', 'bunny', 'bear'].includes(family) ? '-felt' : '') + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
+  const file = 'hatchling-' + family + '-felt' + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset('hatchling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
 }
