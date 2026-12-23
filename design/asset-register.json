@@ -6966,10 +6966,13 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "plan-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-WLD-01",
-      "note": "Comparative habitat, time, season, weather, frequency and absence/return; day/night and reduced-motion/audio alternatives."
+      "note": "Founder continuation authorizes one system comparison plate; artistic acceptance pending.",
+      "planPaths": [
+        "concept-art/engine/plans/COL-023-availability-r01.md"
+      ]
     },
     {
       "id": "COL-035-meadow-composition",

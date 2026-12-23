@@ -1,0 +1,35 @@
+{
+  "code": "COL-023",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Wildlife availability and Living Rhythm",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "8bc1fced0e5c7cc8e5170a6a4f57950a4bc5a006"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "8bc1fced0e5c7cc8e5170a6a4f57950a4bc5a006"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "8bc1fced0e5c7cc8e5170a6a4f57950a4bc5a006"
+    },
+    {
+      "path": "concept-art/environment/COL-039-overview-r01.png",
+      "commit": "8bc1fced0e5c7cc8e5170a6a4f57950a4bc5a006"
+    },
+    {
+      "path": "concept-art/environment/COL-042-overview-r01.png",
+      "commit": "8bc1fced0e5c7cc8e5170a6a4f57950a4bc5a006"
+    }
+  ],
+  "identity": "One illustrative ecology system comparison, same fixed conceptual path from cottage/orchard through meadow and woodland/Lanternwood to pond. Four seasonal matched views (same camera, landmarks and route, no new map authority) and paired conditional examples. Preserve all 16 existing wildlife identities and resident design references; do not show all concurrently. No guaranteed encounter.",
+  "materials": "Needle-felt foliage, wool creatures, warm restrained lanterns, golden autumn and cool lavender winter, no harsh bloom, no festive assumptions, same scene geometry in all seasons.",
+  "scale": "Wander shows small identifiable wildlife at game-like scale beside resident; Look Closer detail via accepted individual art; Little Universe only subtle silhouettes/absence. No measured size or phone readability validation.",
+  "states": "Spring morning: dove, squirrel, optional butterfly/bee where eligible. Summer evening: occasional dusk moth, firefly in spring/summer only, frog near damp pond, sparse sightings. Autumn dusk: moth or field mouse and occasional dove, no fireflies; winter night: quiet branches, possibly owl on eligible night, no fireflies or warm-season bat. Illustrative selected samples only, not guaranteed schedule. Paired same view owl eligible vs ineligible (empty), dove daytime vs absent, damp frog/snail vs dry absence, resident departure behind cover vs return, no hidden off-world model.",
+  "clearances": "No obstructed paths, no simultaneous full roster, no forced animation or new measured fit.",
+  "variation": "Inputs season/hemisphere, day phase, weather, habitat, cadence and authored conditions; stable saved garden seed/versioned rules; no reroll on reload; same schedule for shared garden. Intermittent within window, absent outside, no forced wait, no mandatory audio or animation. Quiet static and sound-off alternatives, labeled revisit/preview, guidance and progress remain available. No new UI, no numerical schedule other than accepted owl target approximately one eligible visit night per 2–4 nights, not guaranteed.",
+  "sourceStatus": "Founder continuation authorizes one system comparison plate; artistic acceptance pending."
+}

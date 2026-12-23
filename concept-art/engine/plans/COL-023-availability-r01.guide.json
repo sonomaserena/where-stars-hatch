@@ -1,0 +1,241 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-023-availability-r01",
+  "planSha256": "e13dbe263c90bb5ea7fe5f9fe51a9e177a05be12cc3d523773989373ffdc938f",
+  "family": "system-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "cases": 4,
+      "comparison": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "conditions"
+    ]
+  },
+  "consistency": "One illustrative ecology system comparison, same fixed conceptual path from cottage/orchard through meadow and woodland/Lanternwood to pond. Four seasonal matched views (same camera, landmarks and route, no new map authority) and paired conditional examples. Preserve all 16 existing wildlife identities and resident design references; do not show all concurrently. No guaranteed encounter.\nInputs season/hemisphere, day phase, weather, habitat, cadence and authored conditions; stable saved garden seed/versioned rules; no reroll on reload; same schedule for shared garden. Intermittent within window, absent outside, no forced wait, no mandatory audio or animation. Quiet static and sound-off alternatives, labeled revisit/preview, guidance and progress remain available. No new UI, no numerical schedule other than accepted owl target approximately one eligible visit night per 2–4 nights, not guaranteed.",
+  "swatches": {
+    "system.materials.swatch-1": {
+      "name": "Spring Sage",
+      "hex": "#91AA78",
+      "valueSource": "Celestial Folkcraft illustrative anchor"
+    },
+    "system.materials.swatch-2": {
+      "name": "Summer Pond",
+      "hex": "#87BDBD",
+      "valueSource": "Celestial Folkcraft illustrative anchor"
+    },
+    "system.materials.swatch-3": {
+      "name": "Autumn Honey",
+      "hex": "#E8BD77",
+      "valueSource": "Celestial Folkcraft illustrative anchor"
+    },
+    "system.materials.swatch-4": {
+      "name": "Winter Pearl",
+      "hex": "#E8E4F5",
+      "valueSource": "Celestial Folkcraft illustrative anchor"
+    },
+    "system.materials.swatch-5": {
+      "name": "Night Indigo",
+      "hex": "#34365F",
+      "valueSource": "Celestial Folkcraft illustrative anchor"
+    },
+    "system.materials.swatch-6": {
+      "name": "Quiet Cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Celestial Folkcraft illustrative anchor"
+    }
+  },
+  "references": [
+    {
+      "id": "overview",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Accepted 16 species and scale",
+      "required": true
+    },
+    {
+      "id": "woodland",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Matched seasonal and phase landscapes",
+      "required": true
+    },
+    {
+      "id": "orchard",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Orchard path and resident scale",
+      "required": true
+    },
+    {
+      "id": "birds",
+      "path": "concept-art/environment/COL-039-overview-r01.png",
+      "role": "Owl and dove present/absent cues",
+      "required": true
+    },
+    {
+      "id": "magical",
+      "path": "concept-art/environment/COL-042-overview-r01.png",
+      "role": "Restrained magic and availability cues",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "system.overview.overview": {
+      "mode": "generate",
+      "label": "Route composition",
+      "required": true,
+      "subject": "Illustrative fixed route from cottage/orchard past meadow and woodland to pond, not canonical map",
+      "purpose": "Route composition",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.diagram.diagram": {
+      "mode": "generate",
+      "label": "Eligibility",
+      "required": true,
+      "subject": "Season, day phase, weather, habitat, cadence and authored condition; eligible may still be absent; stable schedule on reload",
+      "purpose": "Eligibility",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.cases.case-1": {
+      "mode": "generate",
+      "label": "Spring morning",
+      "required": true,
+      "subject": "Same route, daylight fresh plants, small dove and squirrel and maybe tiny butterfly",
+      "purpose": "Spring morning",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.cases.case-2": {
+      "mode": "generate",
+      "label": "Summer evening",
+      "required": true,
+      "subject": "Same route, teal/gold twilight, occasional firefly and moth, damp pond frog",
+      "purpose": "Summer evening",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.cases.case-3": {
+      "mode": "generate",
+      "label": "Autumn dusk",
+      "required": true,
+      "subject": "Same route, amber foliage, occasional moth/mouse, no firefly",
+      "purpose": "Autumn dusk",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.cases.case-4": {
+      "mode": "generate",
+      "label": "Winter night",
+      "required": true,
+      "subject": "Same route, snow lavender shade and amber window; quiet empty route, optional owl on eligible night, no warm-season firefly or bat",
+      "purpose": "Winter night",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.comparison.compare-1": {
+      "mode": "generate",
+      "label": "Owl nights",
+      "required": true,
+      "subject": "Same branch eligible night owl vs ineligible empty perch; target 1 eligible night per roughly 2–4 nights; not a guarantee",
+      "purpose": "Owl nights",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.comparison.compare-2": {
+      "mode": "generate",
+      "label": "Daytime dove",
+      "required": true,
+      "subject": "Daytime orchard dove vs same quiet path with no animal; intermittent gentle coo, sound off static equivalent",
+      "purpose": "Daytime dove",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.comparison.compare-3": {
+      "mode": "generate",
+      "label": "Wet and dry",
+      "required": true,
+      "subject": "Damp/rain pond edge frog and snail present vs same dry bank empty; illustrative, not guaranteed",
+      "purpose": "Wet and dry",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    },
+    "system.comparison.compare-4": {
+      "mode": "generate",
+      "label": "Resident departure and return",
+      "required": true,
+      "subject": "Same visible path: resident going behind cover/gate on departure then returned; away means no model on planet. No forced wait",
+      "purpose": "Resident departure and return",
+      "from": "COL-023-availability plan §4",
+      "references": [
+        "overview",
+        "woodland",
+        "orchard",
+        "birds",
+        "magical"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Runtime scheduling, determinism, shared-state, clock, weather, eligibility, scale, phone performance and accessibility require production validation."
+  ]
+}
