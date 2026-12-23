@@ -1,0 +1,35 @@
+{
+  "code": "COL-027",
+  "revision": 1,
+  "category": "decor",
+  "title": "Cozy Decor Overview",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "Year-round fairy lights, lantern strings, ribbon, bunting, candles, garland, warm-window treatment, table/path accents. Optional overlay on existing cottage/garden; never a cottage architecture redesign.",
+  "materials": "Handcrafted warm lantern glass/metal, soft ribbon and cloth, felt foliage, wood and stone, steady warm local light.",
+  "scale": "Illustrative 1.2–1.6 m hanging height, 40 cm fixing intervals, >60 cm path clearance; not validated ARC-001 scale.",
+  "states": "Decor placement, lit/unlit, mounting/clearance, cottage/pond/path scale and finishes.",
+  "clearances": "Existing ARC-001 shell, door/window openings, path, bridge, tree/habitat geometry unchanged; no obstructed movement or flashing.",
+  "variation": "Free optional cozy on/off and lit/unlit independently from seasons and holiday.",
+  "sourceStatus": "art-approved"
+}

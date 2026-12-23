@@ -1,0 +1,35 @@
+{
+  "code": "LGT-001",
+  "revision": 1,
+  "category": "lighting",
+  "title": "Day-Phase Lighting Comparison",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "Soft dawn, clear morning, neutral midday, golden hour, twilight dusk and moonlit night with warm navigation anchors; preserve actual day-cycle rules and natural sky.",
+  "materials": "Light/color/exposure only, stable albedo, subtle local windows/lanterns, no harsh glare or global bloom.",
+  "scale": "Fixed-camera goal, illustrative color chips, 60–120 s suggested fade not a measured requirement.",
+  "states": "Six moments, window/lantern states, sun/moon track, values and smooth transitions/readability.",
+  "clearances": "Keep paths/doors/faces legible in all seasons/cameras, no strobe or forced timing, no changes to cottage/foliage geometry.",
+  "variation": "Four required phases with dawn/morning/golden subdivisions where applicable; phase transitions do not toggle cozy/festive or actual user preferences.",
+  "sourceStatus": "art-approved"
+}

@@ -1304,14 +1304,20 @@
       "name": "Day-phase study",
       "category": "lighting",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/LGT-001-phase-comparison-r01.png"
+      ]
     },
     {
       "id": "LGT-002",
       "name": "Atmosphere / Astral Horizon",
       "category": "lighting",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/LGT-002-atmosphere-r01.png"
+      ]
     },
     {
       "id": "FX-001",
@@ -1370,21 +1376,30 @@
       "name": "Celestial particles",
       "category": "effect",
       "kind": "effect",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/FX-008-particle-study-r01.png"
+      ]
     },
     {
       "id": "SKY-001",
       "name": "Natural sky",
       "category": "cosmos",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/SKY-001-sky-comparison-r01.png"
+      ]
     },
     {
       "id": "SKY-002",
       "name": "Personalized Little Universe",
       "category": "cosmos",
       "kind": "system",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "referencePaths": [
+        "concept-art/environment/SKY-002-symbolic-gardens-r01.png"
+      ]
     },
     {
       "id": "ARC-012",
@@ -2585,7 +2600,10 @@
         "DEC-008",
         "DEC-009"
       ],
-      "planCode": "COL-027"
+      "planCode": "COL-027",
+      "referencePaths": [
+        "concept-art/environment/COL-027-overview-r01.png"
+      ]
     },
     {
       "id": "COL-DEC-03",
@@ -2601,7 +2619,10 @@
         "PRP-007",
         "FOD-006"
       ],
-      "planCode": "COL-028"
+      "planCode": "COL-028",
+      "referencePaths": [
+        "concept-art/environment/COL-028-overview-r01.png"
+      ]
     },
     {
       "id": "COL-FX-01",
@@ -2613,7 +2634,10 @@
         "FX-003",
         "FX-004"
       ],
-      "planCode": "COL-029"
+      "planCode": "COL-029",
+      "referencePaths": [
+        "concept-art/environment/COL-029-overview-r01.png"
+      ]
     },
     {
       "id": "COL-FX-02",
@@ -2624,7 +2648,10 @@
         "FX-006",
         "FX-007"
       ],
-      "planCode": "COL-030"
+      "planCode": "COL-030",
+      "referencePaths": [
+        "concept-art/environment/COL-030-overview-r01.png"
+      ]
     },
     {
       "id": "COL-ARC-02",
@@ -5451,8 +5478,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-DEC-02"
+      "status": "art-approved",
+      "collectionId": "COL-DEC-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-027-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-027-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Founder explicitly directed that this is an overlay only. The hero shows a different ivy-covered gabled timber cottage, not the existing round rose-roof ARC-001 with lavender paired-star door and round companion window. Do not model or replace that shell, bridge or landscape; extract decoration ideas and adapt mounts to accepted ARC-001 r02 blueprint/exterior and COL-026. Hero is heavily decorated; choose bounded local accents so route/door/window stay readable, no real scale inferred. Lit/unlit diagrams are illustrative, not matched runtime or measured clearance. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-028-overview",
@@ -5472,8 +5506,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-DEC-03"
+      "status": "art-approved",
+      "collectionId": "COL-DEC-03",
+      "planPaths": [
+        "concept-art/engine/plans/COL-028-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-028-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Founder clarified decor only; existing cottage, tree identities, pond, bridge and layout remain unchanged. The context shows a different gabled cottage and evergreen placement; not an ARC-001 redesign or mandate for a new tree, and the shown green landscape is not canonical winter. Lit/unlit example still looks warm and similar; distinguish actual emissive off vs ambient light at fixed time. Gifts/food are decorative/reused identities and not new reward systems. Mount/door/window fabric placement and duplicate 03 panel labels require production cleanup. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-028-overlay-comparison",
@@ -5497,8 +5538,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "note": "Season-only, cozy-only, festive-only, combined, lit/unlit; same camera."
+      "status": "art-approved",
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Explicit founder instruction: no cottage architecture redesign. Visual comparison is not fully isolated: B cozy-only still has wreath-like trim, C festive-only still shows glowing cozy candles/lanterns despite 'lights off'/'no candle clusters', D combined captions incorrectly say tree plain/overlay=0, E unlit also switches to daylight. Base includes some table dressing. Create genuinely matched state test with same camera/time/season and independent flags; verify base winter remains beautiful and no festive leakage. Approved art is mood/overlay target, not a tested toggle behavior or changed scene geometry. Concept art only; runtime/production validation remain open.",
+      "planPaths": [
+        "concept-art/engine/plans/COL-028-overlay-comparison-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-028-overlay-comparison-r01.png"
+      ]
     },
     {
       "id": "LGT-001-phase-comparison",
@@ -5511,7 +5558,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/LGT-001-phase-comparison-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/LGT-001-phase-comparison-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Lighting-only panels actually change holiday ornaments, gifts, ribbons/table linens and sometimes tree/plant arrangement between phases. Hold independent overlay/season/geometry fixed in production comparison and use accepted round cottage not pictured gabled shell. Moon-night-only label/track is illustrative, never overrides real astronomy (Moon can be visible in daylight). Window, lantern and exposure guidance provisional; test faces/paths on phones and across seasons, no actual contrast or timing proof. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "LGT-002-atmosphere",
@@ -5524,7 +5578,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/LGT-002-atmosphere-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/LGT-002-atmosphere-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Scenes change holiday dressing, ribbon/tree ornaments, sky crop and exposure despite 'same camera'/'atmosphere only'. Use approved cottage, freeze geometry, season and overlays when comparing fog. Reduced/minimal examples remain visibly fogged; provide genuine clear/off or static equivalent without route loss. Moon halo/constellation cues are illustrative; natural versus symbolic layers remain distinct and actual sky authoritative; no guaranteed 10% detail or measured contrast. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-029-overview",
@@ -5540,8 +5601,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-FX-01"
+      "status": "art-approved",
+      "collectionId": "COL-FX-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-029-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-029-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Visual scenes introduce holiday lights/gifts in snow/leaf panels, different blossoms/foliage, varying exposure/camera crop and dense petals beyond quiet guidance. Effects-only production tests must hold seasonal baseline and overlays fixed, with actual species-appropriate bare winter and exposed routes. Static/off must eliminate active falling motion without deleting stable wet/snow/litter art. No validated density ceiling or start/mid/end particle implementation; numbers illustrative. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "COL-030-overview",
@@ -5556,8 +5624,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-FX-02"
+      "status": "art-approved",
+      "collectionId": "COL-FX-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-030-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-030-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. B shows long tangled firefly trails and density strip includes a swarm contrary to no continuous long streaks/no swarm; select sparse gentle points consistent with accepted WLD studies, not constant animated wing trails. Ripple panel says no ripple without source while ambient ripples are also permitted; distinguish background water/wind from local discrete events. Smoke curls overly patterned in combined render; keep soft and low. Scenes vary festive dressing/crop/planting; static/off illustration still shows smoke, not actual no-motion proof. No generated wildlife availability or new creatures. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "FX-008-particle-study",
@@ -5570,7 +5645,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/FX-008-particle-study-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/FX-008-particle-study-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Thread panel depicts long continuous web-like lines and much denser trails than 'fine dotted thread/no geometric grid'; use restrained short accent arcs. Swarm example and combined busy sky are illustrative intensity boundaries, not default. Moon dust shot also adds ripple/holiday changes, not isolated particle test. Birth/hatch/chart moments cannot imply actual astrological effects or reveal before birth entry; keep optional and privacy safe. Footer typo 'LARTTICLE' is label artifact; actual particle counts, lifecycle and no-flash performance unverified. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "SKY-001-sky-comparison",
@@ -5583,7 +5665,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/SKY-001-sky-comparison-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/SKY-001-sky-comparison-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Moon-phase row has duplicate garbled captions and new-moon graphic resembles a bright crescent; waxing/waning and quarter shapes are not astronomical data. Render real lunar phase and sky positions from actual calculation, not illustration (Moon may appear by day). Aurora, comet and meteor are not explicitly illustrated; retain required implementation/visual validation rather than assume covered by these panes. Actual Little Universe/three crops not measured; generic constellations are symbolic placeholders unless verified real sky. Header misspells game name. Existing accepted cottage and season geometry govern. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "SKY-002-symbolic-gardens",
@@ -5596,7 +5685,14 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "art-approved",
+      "planPaths": [
+        "concept-art/engine/plans/SKY-002-symbolic-gardens-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/SKY-002-symbolic-gardens-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Unknown-time plain sky means unknown chart time, not stopping real day/night or hiding valid astronomy; text 'no sun/moon time tell' is symbolic layer only. Ring and ground inlay are enormous compared with subtle Wander goal, use restrained optional sky overlay and preserve canonical existing cottage/ground. Shared scene adds heart plaques which could imply romance; do not require hearts or romantic framing for all connections. Shows solo vs shared rather than two distinct synthetic derived pair profiles or expansive Little Universe framing; retain those production checks. No astrological inference, prediction or score from art, no raw birth data. Concept art only; runtime/production validation remain open."
     },
     {
       "id": "ARC-001-blueprint",

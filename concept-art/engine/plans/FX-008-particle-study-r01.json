@@ -1,0 +1,35 @@
+{
+  "code": "FX-008",
+  "revision": 1,
+  "category": "effect",
+  "title": "Celestial Particles Study",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    },
+    {
+      "path": "concept-art/environment/COL-026-overview-r01.png",
+      "commit": "293ae353732ea91e888f59155e18e2e8c3763cb8"
+    }
+  ],
+  "identity": "Subtle star motes, delicate thread arcs and moon dust, variation in readable soft shapes/size, local birth/hatch/chart moment spawn/bloom/fade, balanced ambient night.",
+  "materials": "Muted warm gold and cool silver soft-edged translucent motes, tiny four-point stars and fine dotted thread; no neon/glitter.",
+  "scale": "Illustrative faint/ambient/lively and 10–100% intensity, no device budget measured.",
+  "states": "Motes/thread/dust, shape-size/local origins, birth/hatch/chart moments, combined, density/trails, intensity and reduced/static/off.",
+  "clearances": "No heavy particles, obscured routes, intrusive global bloom, flashing, persistent reveal or mandatory watch. Chart effects symbolic only.",
+  "variation": "Quiet ambient/local effects, fade rather than burst, reduced/disabled equivalents.",
+  "sourceStatus": "art-approved"
+}
