@@ -47,7 +47,7 @@ They cover the companions. Residents and props need their own framing the first 
 
 Read this before making choices the sheet doesn't settle.
 
-- **Loved:** big low eyes, round cheeks and plump frills. Real wool standing off the surface, with loose threads at the edges. Brown stitched eyes with two soft highlights. Yarn trim and a seam down the middle that look sewn. A dozing face with curved lashless lids.
+- **Loved:** big low eyes, round cheeks and plump frills. Real wool standing off the surface, with loose threads at the edges. Brown stitched eyes with two soft highlights. Yarn trim and a seam down the middle that look sewn. A dozing face with curved lashless lids. A walk that belongs to that animal alone.
 - **Not this:** smooth clay or plastic shine. Hard facets. A wool pattern printed on, which read as freckles. Violet-black eyes. Bright white or yellow felt where the sheet is warm.
 - **Colours stay fresh.** Two people's colours can mix to brown. `fresh()` in `game/src/core/felt.js` gives the lost colour back.
 - **Night keeps its little ones readable.** They dim with the garden, a bit less than what's around them, and a lantern warms them.

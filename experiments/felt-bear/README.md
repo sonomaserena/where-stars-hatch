@@ -2,7 +2,7 @@
 
 The Bear Hatchling, third through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and part of step 04A in the [rollout](../../design/visual-rollout.md). Serena asked for him on December 22, 2026.
 
-**Where he stands: in the game, waiting for Serena's look there** ([D-095](../../design/decisions.md#d-095--the-felt-bear-joins-the-game)). She accepted this page on December 23, 2026: "he looks good in the test." Spending and buying aren't authorized.
+**Where he stands: in the game and accepted** ([D-095](../../design/decisions.md#d-095--the-felt-bear-joins-the-game)). She accepted this page on December 23, 2026: "he looks good in the test," and him in the game the same day: "He's adorable and looks great in game! I love his walk." Spending and buying aren't authorized.
 
 In the game he's drawn by `game/src/render/felt-bear.js` and dressed and moved by `game/src/core/felt-bear.js`. His poses there were copied from `pose.js`, except the walk, which is new and quicker. Change the game's files, not these, unless the model itself changes.
 
