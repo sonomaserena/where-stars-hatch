@@ -1,21 +1,24 @@
 # Making a resident's clips in Google Flow or the Gemini app
 
-**Status:** Working. Serena made Bramble's last two clips and all six of Mallow's here on December 23, 2026, on her Google AI Plus plan, and every one was kept. Founder direction, the same day: Flow takes over when Muse's video limit runs out, and later residents can be made here from the start.
+**Status:** Working. On December 23, 2026, on her Google AI Plus plan, Serena made Bramble's last two clips and all six of Mallow's in Flow, then all seven of Clover's in the Gemini app. Every one was kept. Founder direction, the same day: Flow takes over when Muse's video limit runs out, and later residents can be made here from the start.
 
 Flow can't see this repository, Drive or crosswalk. Serena uploads pictures of the resident, then sends one prompt for each clip.
 
 **What Claude prepares**, in the resident's folder inside [Google Flow kit](https://drive.google.com/drive/folders/1bjV9WukjwtZEqvaKINQVYb-xVjibLZM9): clean pictures with no lettering on them, and one page of prompts that can be pasted whole.
 
-**What we learned from Bramble and Mallow:**
+**What we learned from Bramble, Mallow and Clover:**
 
 - **Pictures only.** Serena found that Flow won't use video clips as material for a new video.
 - **Ask the agent.** With the length set to 15 seconds on the settings panel, one clip still came out at 5. Asking Flow's agent worked. So each prompt opens with the length, shape, quality and number of versions.
 - **When Flow runs low, it changes the video itself.** Serena's screen on Mallow's last clip shows the agent choosing "Veo 3.1 - Lite" at 8 seconds and 720p, under a low-credits notice, though the prompt asked for 15 seconds and 360p. Nothing in her settings was wrong. The plan gives 50 credits a day, plus 200 a month.
-- **Then move to the Gemini app.** Its video allowance is separate from Flow's. It refreshes every five hours, up to a weekly cap. On Plus it makes clips of [up to 10 seconds](https://support.google.com/gemini/answer/16126339?hl=en-IE), in the shape of the picture uploaded. So Clover's kit has 10-second clips and pictures already in the right shape. We haven't tried it yet, and we don't know how many clips the allowance covers.
+- **Then move to the Gemini app.** Its video allowance is separate from Flow's. It refreshes every five hours, up to a weekly cap. On Plus it makes clips of [up to 10 seconds](https://support.google.com/gemini/answer/16126339?hl=en-IE), in the shape of the picture uploaded. So the kits now have 10-second clips and pictures already in the right shape. All seven of Clover's came back the same day at the full 10 seconds and 720p. We don't know how close that came to the weekly cap.
 - **Put the best scenes first**, so that a clip lost to the limit is one we can do without.
-- **Name what focus isn't.** Both residents' concentrating faces came out sad. Ask for brows pulled down and together.
+- **Name what focus isn't.** Bramble's and Mallow's concentrating faces came out sad. Clover's matched the sheet once we asked for brows pulled down and together, "not sad and not angry".
 - **Save the resident as a character** from the front and back pictures. Serena did this for Bramble.
 - **Turn the head, not the eyes.** Asked that way, Bramble's eyes stayed solid, which Muse's side-eye didn't manage.
+- **Say which side things hang on, every time.** Clover's satchel changed hips from clip to clip, and once there were two.
+- **Spell out a turn.** Clover's went to one side and came back the same way. Name each edge of the picture they should face, in order.
+- **Ask for no whites and no lashes.** The close-ups kept solid dark eyes. The full-length clips didn't.
 - **Furniture tips when it's pushed.** Bramble's stool rocked instead of sliding. Keep the pushing small, or do without it.
 
 **Don't write click-by-click steps.** The first version of this page did, from Google's help pages, and they didn't match the real screen.

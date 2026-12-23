@@ -39,8 +39,8 @@ And from the Gardener's: when one feeling turns into another, say how many secon
 | Done | The Gardener (CH-17) | The Moon Garden is beside the cottage | Kneeling to a seedling and getting up again. Leaning to see two colours from a better angle. Watering goes in the loops. | [Clip notes](../design/animation-references/README.md) |
 | Done | Bramble (CH-21) | Already has [a listening clip](../design/animation-references/bramble-listens-readable-01.mp4) and [a list of moving parts](../assets/bramble/moving-parts.md) | The missing chisel. Sliding a stool over for company. Sanding goes in the loops. | [Clip notes](../design/animation-references/README.md) |
 | Done | Mallow (CH-22) | The bakery follows the orchard's apples | Offering the tray while looking away. Rubbing off flour and making it worse. Rolling dough is the loop, since the sheet has a picture of it. | [Clip notes](../design/animation-references/README.md) |
-| Next | Clover (CH-23) | About ten years old, so quicker than everyone else | Skidding to a stop to lean in with a question. Crouching to watch a beetle and leaving it be. Running is the loop. | A child's weight and speed. The satchel bouncing late. |
-| 9 | Peregrine (CH-24) | Comes and goes, sometimes for days | Tuning a peg, then playing. Stopping mid-step for a bird's tune. | Which hand is on the neck and which on the strings. The bell braid. |
+| Done | Clover (CH-23) | About ten years old, so quicker than everyone else | Skidding to a stop to lean in with a question. Bending to watch a beetle and leaving it be. Running is the loop. | [Clip notes](../design/animation-references/README.md) |
+| Next | Peregrine (CH-24) | Comes and goes, sometimes for days | Tuning a peg, then playing. Stopping mid-step for a bird's tune. | Which hand is on the neck and which on the strings. The bell braid. |
 | 10 | Fern (CH-25) | Mushroom Hollow | Kneeling to greet a mushroom. The dramatic recoil, then the solemn apology. | A person in a hat, not a mushroom. The wide cap clearing the ground. |
 | 11 | Nettle (CH-26) | Opens up slowly, and appears by choice | One earmuff nudged aside, foot tapping, caught. Leaving a parcel on the gatepost. | Guarded, never menacing. An adult in their sixties. |
 | 12 | The Cartographer (CH-18) | Three loose pieces swing at once, so they're easier once the others have taught us how | Folding the map and winning. Lowering a pointing hand to let someone else lead. | Scarf, braid and map tube. A blank map. |
@@ -63,4 +63,5 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | December 22, 2026 | The Gardener | `lbvj04` | Back, viewed and filed December 23. No retakes. |
 | December 23, 2026 | Bramble | `rln503` | Four of six from Muse, and the last two from Serena in Google Flow. All viewed and filed the same day. No retakes. |
 | December 23, 2026 | Mallow | None. [Six prompts for Flow](google-flow/CH-22-mallow.md) | Six back from Serena, viewed and filed the same day. The last came out short. No retakes. |
-| December 23, 2026 | Clover | None. [Seven prompts for the Gemini app](google-flow/CH-23-clover.md), since Flow is out of credits | Ready for Serena |
+| December 23, 2026 | Clover | None. [Seven prompts for the Gemini app](google-flow/CH-23-clover.md), since Flow is out of credits | Seven back from Serena, viewed and filed the same day. No retakes. |
+| December 23, 2026 | Peregrine | None. [Seven prompts for the Gemini app](google-flow/CH-24-peregrine.md) | Ready for Serena |

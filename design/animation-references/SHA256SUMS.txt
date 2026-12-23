@@ -67,3 +67,10 @@ ec6912086a508853cb1d9d3bcef521710eead93211b60b98a8843177e19835b6  CH-21-bramble-
 13a632fe64662d8949e607a6fcd00fb62d62d4c1c40a461f621bbf45a342e729  CH-22-mallow-motion-study-r01.mp4
 f778927119ab87eb1a0c92891f0dcbf828c4b6d5cda7fbb439115043f62b4ea6  CH-22-mallow-motion-study-turnaround-r01.mp4
 a91f73668b8a6573134ef45f0c0905fc8b4e4147f924576c1320272a122289f7  CH-22-mallow-quiet-offer-r01.mp4
+260c40d6df50e97b9a0ebfa1d3361690ef544cccce8a8dfe0f65b10e6b5ebed1  CH-23-clover-a-question-r01.mp4
+7e47625195e8e280cd25d2004df18c5f489c43a28993a6959af5e365519f2f2c  CH-23-clover-motion-study-face-2-r01.mp4
+39b6087af03815acb1ce8fa276df82873255101ce61a6514606989630879dac1  CH-23-clover-motion-study-face-r01.mp4
+8d6ffe1d7e9210334b30ec9852275790fa241eed8459e92e877a1c9454aabeab  CH-23-clover-motion-study-loop-r01.mp4
+efc0d790b496ef40646fc4253a6c658037dcef19d5581bd8720dc74cc6bcdce5  CH-23-clover-motion-study-r01.mp4
+061aa567c3586b72b94983c754b2b9df5ee1ff38277cbcd2990cb2eeda8f8672  CH-23-clover-motion-study-turnaround-r01.mp4
+1fe959de4274cbe3cf8a789a266d90a4bba1efb2339dda653bb576a63a337ca8  CH-23-clover-the-beetle-r01.mp4

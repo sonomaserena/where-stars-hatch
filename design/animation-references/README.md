@@ -623,6 +623,50 @@ Files: [moving about](CH-22-mallow-motion-study-r01.mp4) (15 s), [the turnaround
 
 No retake is needed. Mallow has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
+## CH-23 Clover — Seven takes, from the Gemini app
+Files: [a question](CH-23-clover-a-question-r01.mp4), [the beetle](CH-23-clover-the-beetle-r01.mp4), [running](CH-23-clover-motion-study-loop-r01.mp4), [walking and waving](CH-23-clover-motion-study-r01.mp4), [four faces](CH-23-clover-motion-study-face-r01.mp4), [three more faces](CH-23-clover-motion-study-face-2-r01.mp4) and [the turnaround](CH-23-clover-motion-study-turnaround-r01.mp4). Made by Serena in the Gemini app, December 23, 2026, from [these prompts](../../research/google-flow/CH-23-clover.md). Each is 10 seconds at 24 frames a second, 1280 × 720 or 720 × 1280, on a cream backdrop, with sound we don't use. Stored unchanged. Claude Code read all seven from stills twice a second, with the skid, the wave, the run, the beetle and the satchel closer still. No cuts found. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **The skid**, 2–3.5 seconds of the question. The arms fly straight out, the front boot lands on its heel, the mouth goes round, and they rock there for most of a second before folding forward. This is Clover in one movement.
+- **Hands on knees, leaning in**, 3.5–6 seconds of the question. The whole body tips toward the friend, face wide open.
+- **The hop**, about 6.5 seconds of the question. Both boots leave the floor, then they go straight back to hands on knees.
+- **Leaving the beetle be**, 1–10 seconds of that take. The hands never leave the knees. A held breath, then a small smile, then the eyes close.
+- **The satchel** in the run. It swings out behind and settles late with every stride.
+- **The wave**, 6.5–7.7 seconds of walking and waving. The right arm swings straight out to the side and up, and the whole body leans away from it.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Explorer neutral | Four faces, 0–3 s |
+| It moved! | Four faces, 3.5–4.7 s |
+| Wait. I'm counting. | Four faces, 6–7.2 s |
+| Wait, I know! | Four faces, 8.3–10 s |
+| I worked it out! | Three more faces, 0–3.3 s |
+| Can I look again? | Three more faces, 4–6 s |
+| Look how little | Three more faces, 6.5–10 s |
+
+**Don't copy:**
+
+- **The satchel changing hips.** It hangs on the left hip in the walk and on the right in the run, the question and the beetle. The turnaround take shows two satchels at once, at 3.3–3.8 seconds. The sheet's front, side and back views all put it on the left hip, so that's where it goes. The sheet's crouching poses draw it on the other side.
+- **The turn.** They face the right edge, jump round to the back at about 4 seconds, and come home by the same side, so we never see their left side. Use its front and back, which match the sheet, and the sheet for the rest.
+- **The whites of the eyes and the lashes** in the run, the walk and the turnaround. Keep solid dark ovals, as in the two face takes.
+- **The speed.** The run is closer to a jog, and they walk in before the skid. In the game Clover should be quicker than everyone else.
+- **The run's join.** The last frame is at a different point in the stride from the first. Cut the loop between two matching footfalls.
+- **The beetle walking home.** It goes a few steps toward the leaf's tip, then ends exactly where it began.
+
+They stand and bend to the beetle rather than crouching. That works, and it's easier to animate. The full crouch is on the sheet if we want it.
+
+**What their own model will need**, from these takes and the sheets:
+
+- Knees and hips that bend far enough for hands on knees, and arms long enough to reach them.
+- Arms that lift straight out from the shoulder without dragging the vest.
+- A satchel and strap of their own that swing late, and hair puffs that bounce a little.
+- Brows that pull down and together as well as lift, and eyelids that lower halfway.
+
+No retake is needed. Clover has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
