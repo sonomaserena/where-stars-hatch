@@ -49,3 +49,9 @@ bb28a79e5f576506fb706ca12ffdfb3bbb171fb216b30f1ecce78393a1dbaf30  CH-19-mothkeep
 48472263cbf2924cad081f2d93f8cefa47a75917b3d3bcc56aaf65a5103fcd72  CH-19-mothkeeper-motion-study-loop-r01.mp4
 a66f436c04b9c83ffc578496e0880fbdd090e5a7aac18e0941c9570c8621f234  CH-19-mothkeeper-motion-study-r01.mp4
 0f6bb1fe560c6c7d276e168af6c023dffaa7b1ca71f5f6f0ba0fbbc6856c8e99  CH-19-mothkeeper-motion-study-turnaround-r01.mp4
+1fb3157858a1e2a79beeb7d9a4242c60aa81855026db73555abccf71e17dc37c  CH-17-gardener-motion-study-face-r01.mp4
+97d77fb14819029ff3c78ab426a3ed702cc1ab77b29cc5abb12c0b710d22f20b  CH-17-gardener-motion-study-loop-r01.mp4
+0aa7c7dc324bc0df9aeaa234c2bb6d41fe9e25bb06a0563b355814c7b6148abe  CH-17-gardener-motion-study-r01.mp4
+86dd7135d53d6cdc1b94b31db74786ac07805757f1b1c31bd88d625af01c6c9a  CH-17-gardener-motion-study-turnaround-r01.mp4
+de3d853b045bd63c643f8dd5b520b2c644513ff1735f378a570bf3523dad5e38  CH-17-gardener-seedling-r01.mp4
+341187ec4522f4924ef504c2df39d654775a4b525cce57a02665663fb98574e4  CH-17-gardener-two-colours-r01.mp4

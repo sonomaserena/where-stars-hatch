@@ -465,6 +465,54 @@ Files: [the study](CH-19-mothkeeper-motion-study-r01.mp4) (30 s), [the turnaroun
 
 No retake is needed. She has no model in the game yet, so she isn't in [the looks ledger](../looks.json).
 
+## CH-17 The Gardener — Motion study, six takes
+Files: [the study](CH-17-gardener-motion-study-r01.mp4) (30 s), [the turnaround](CH-17-gardener-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-17-gardener-motion-study-face-r01.mp4) (15 s), [the loops](CH-17-gardener-motion-study-loop-r01.mp4) (20 s), [the seedling](CH-17-gardener-seedling-r01.mp4) (15 s) and [two colours](CH-17-gardener-two-colours-r01.mp4) (15 s). Made by Serena's Muse, December 22–23, 2026: the first four on one account and the last two on another. 720 × 960, 24 frames a second, cream backdrop. Stored unchanged. Muse reports that Serena approved every take, that two colours was remade once at her request, and that nothing was bought. Claude Code read all six from stills three times a second (the turnaround twice), with the cuff, walk, watering, kneeling and leaning closer still, and found no cuts except the three between the loops. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **Kneeling to a seedling**, 3.3–6.7 seconds of the seedling take. The left hand gathers the apron first, then the right knee goes down, then the left. The hand keeps hold of the cloth the whole time they're down there.
+- **Getting up again**, 11.3–13.3 seconds of the same take. Right foot flat, right hand on the raised knee, a push, and the apron drops back into place. It takes two seconds and shows their age kindly.
+- **A better angle**, 4.6–7.8 seconds of two colours. Hands go behind the back, the whole body tips toward the flowers, and the right foot lifts behind to balance. They hold it for two seconds. It matches the pose on the sheet.
+- **The change of mind**, 12–15 seconds of two colours. Arms fold, a long doubtful look, a blink, then one brow and one corner of the mouth go up.
+- **Turning a cuff**, 16.5–18 seconds of the study, and again at 25.7–27.5. The right hand works at the left cuff while they look down at it. The ochre that shows there is on the sheet too.
+- **Come and look**, 23–25.3 seconds of the study. The arms unfold and the right hand opens out to the side, palm up.
+- **The walk**, 5.6–11.6 seconds of the loops. Two steps take about a second and a quarter, and the same pose comes round each time, so it loops cleanly. The wrap's tails bob behind the neck.
+- **Watering**, 11.6–16.7 seconds of the loops. The can tips from the wrist and elbow, pours for three seconds, and comes down to hang by their side.
+- **A quiet rest**, 16.7–20 seconds of the loops. Eyes closed, hands in the lap, and only the head and breath moving.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Quiet neutral | Face, 0–1.7 s |
+| Pleased to see you | Face, 2–3.7 s |
+| That shouldn't work | Two colours, 1–3 s |
+| I rather like it | Face, 7.3–10 s |
+| A little embarrassed | Face, 10.5–11.7 s |
+| A good colour | None. Use the sheet. |
+| Come and look | Face, 13.4–15 s |
+
+**Don't copy:**
+
+- **The sad version of "that shouldn't work"**, 4.3–6.7 seconds of the face take. The forehead folds and the mouth turns right down, which reads as grief. The sheet shows mild doubt, and two colours has it.
+- **"A good colour" with the eyes shut**, 12–13 seconds of the face take. It repeats "pleased to see you". On the sheet they're looking down at the colour with the mouth a little open.
+- **The full spins in the study**, 10.3–15 and 27.7–29.2 seconds. We asked for a turn to the other side and got a whole circle twice.
+- **The apron flaring by itself**, 1–1.7 seconds of the loops, with nobody moving.
+- **The hand passing through the seedling**, 7.5–10 seconds of the seedling take. Fingers should reach the soil beside the stem.
+- **The last smile in the seedling take**, 13.7–15 seconds. The mouth opens, the cheeks crease and the eyes lose their highlight, so it looks like someone else. Use "come and look".
+- **The sparkles over the plants**, 13.5–16 seconds of the loops. Water is enough.
+
+**What their own model will need**, from these takes and the sheets:
+
+- An apron skirt with its own movement that a hand can gather at one side, and that rides over a raised knee without the leg coming through.
+- Knees that fold flat enough to kneel on both, and a hip that lets one leg lift behind in a lean.
+- Arms that fold across the chest, meet behind the back and reach the ground from a kneel.
+- Two short wrap tails at the nape that swing a little late. The top knot stays put.
+- Brows that move separately, and a mouth that can lift at one corner.
+- A right hand that holds a watering can, and the can as a separate thing with its own tilt.
+
+No retake is needed. They have no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
