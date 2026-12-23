@@ -593,7 +593,7 @@ It doesn't authorize spending beyond Muse's subscription.
 
 ## D-080 · The axolotl's faces and moves join the game
 
-**December 22, 2026.** Serena said "She's perfect!" of the [new faces and movement](../experiments/felt-axolotl/README.md#faces-and-movement) on their test page. That was taken as her yes to step 5 of the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md). **She hasn't seen them in the game yet.**
+**December 22, 2026.** Serena said "She's perfect!" of the [new faces and movement](../experiments/felt-axolotl/README.md#faces-and-movement) on their test page. That was taken as her yes to step 5 of the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md). **Accepted in the game, December 23, 2026:** "mark the axolotl as accepted, I already love her in game".
 
 - **Her face.** Drawn on soft patches, as the bunny's is, so she can make all fourteen faces from CH-07. Her brown eyes, small mouth and upward blinks are the ones Serena accepted.
 - **Her body.** Same shape and colours. Her front legs are separate pieces, so she can lift her paws.
