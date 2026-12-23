@@ -1,7 +1,7 @@
 """Quick clay sheet of a sculpt, and what is joined to what.
-blender -b --factory-startup -P experiments/resident-sculpts/clay.py -- model.glb out.jpg [head | bust]
+blender -b --factory-startup -P experiments/resident-sculpts/clay.py -- model.glb out.jpg [head | bust | prop]
 Prints the piece count, open edges and size. Views: front, three-quarter, side, back, and from below (gaps under hems and arms).
-With head: the head alone, from the angles the turnaround sheets use, so hair and hats can be compared with the art (bust: a sculpt that is only a head)."""
+With head: the head alone, from the angles the turnaround sheets use, so hair and hats can be compared with the art (bust: a sculpt that is only a head; prop: three views, a little from above)."""
 import bpy, sys, math, json, os, numpy as np
 from mathutils import Vector
 src, out, *head = sys.argv[sys.argv.index('--') + 1:]
@@ -26,7 +26,7 @@ c = Vector((lo + hi) / 2); H = max(hi[2] - lo[2], (hi[0] - lo[0]) * 1.25); cam =
 sun = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); s.collection.objects.link(sun); sun.data.energy = 3; sun.data.angle = .2
 if head == ['head']: c.z = hi[2] - (hi[2] - lo[2]) * .24; cam.data.ortho_scale = (hi[2] - lo[2]) * .56
 row = []
-for az, el in ((0, 0), (-35, 0), (-90, 0), (180, 0)) if head else ((0, 0), (40, 5), (90, 0), (180, 0), (20, -50)):
+for az, el in ((0, 12), (40, 30), (180, 12)) if head == ['prop'] else ((0, 0), (-35, 0), (-90, 0), (180, 0)) if head else ((0, 0), (40, 5), (90, 0), (180, 0), (20, -50)):
     az, el = math.radians(az), math.radians(el); d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam.location = c + d * 6; cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); l = Vector((math.sin(az - .8), -math.cos(az - .8), .9 if el >= 0 else -.6)); sun.rotation_euler = (-l).to_track_quat('-Z', 'Y').to_euler()
     f = f'{out}.{len(row)}.png'; s.render.filepath = f; bpy.ops.render.render(write_still=True); i = bpy.data.images.load(f); q = np.empty(560 * 700 * 4, np.float32); i.pixels.foreach_get(q); row.append(q.reshape(700, 560, 4)); os.remove(f)
