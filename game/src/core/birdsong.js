@@ -10,7 +10,7 @@ export const turned = (q, p) => { const u = [q[0], q[1], q[2]], c = v.mul(v.cros
 const between = (a, b, k) => { const s = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -1 : 1, q = a.map((x, i) => x * (1 - k) + s * b[i] * k), l = Math.hypot(...q); return q.map(x => x / l); };
 
 export const FILE = 'mrs-birdsong-r02';
-// where Button stands on each of her hats, from her head bone (a test compares them to the hat files), and on a bun without one
+// where Button stands on each of her hats, from her head bone (a test compares them to the hat files)
 export const PERCHES = { autumn: [-0.074, 0.914, 0.265], winter: [-0.13, 0.861, 0.333], spring: [-0.093, 0.959, 0.217], summer: [-0.1, 0.954, 0.225] };
 // she takes her time, and her boots cover ground at the speed they were animated to
 export const STROLL = { pace: 0.42, rate: 2.35 };

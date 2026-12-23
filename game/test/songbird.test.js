@@ -6,9 +6,8 @@ import { createGame } from '../src/core/game.js';
 import { newGarden } from '../src/core/save.js';
 import { v } from '../src/core/math.js';
 import { HILL, RADIUS, dist } from '../src/core/world.js';
-import { SIZE, PERCH, SPOTS, along, flightPose, perchFor } from '../src/core/songbird.js';
+import { SIZE, SPOTS, along, flightPose } from '../src/core/songbird.js';
 import { buttonParts, rig, still, cream } from '../src/core/felt-button.js';
-import { unpackHat } from '../src/render/felt-skin.js';
 import { BUTTON } from '../src/core/content.js';
 import { CHOICES } from '../src/core/tryout.js';
 
@@ -16,11 +15,6 @@ const read = p => new Uint8Array(readFileSync(new URL(p, import.meta.url)));
 const evening = (o = {}, g = newGarden()) => { g.hatched = { at: 'x', name: 'x', family: 'bunny', stage: 'hatchling' }; const game = createGame({ garden: g, seed: 5, ...o }); return game; };
 const run = (g, seconds, each) => { for (let i = 0; i < seconds * 20; i++) { g.update(1 / 20, { x: 0, y: 0 }); if (each?.(g) === true) return true; } return false; };
 
-test('he stands where her character file says he can', () => {
-  const her = JSON.parse(readFileSync(new URL('../../asset-foundry/felt-yarn-character/characters/mrs-birdsong.json', import.meta.url))).acting.hats;
-  assert.deepEqual(PERCH.autumn, her.autumn.perch[0]); assert.deepEqual(PERCH.winter, her.winter.perch[0]); assert.deepEqual(PERCH.bare, her.winter.perch[1]); assert.equal(perchFor('none'), PERCH.bare);
-  for (const s of ['spring', 'summer']) assert.deepEqual(PERCH[s], unpackHat(new Uint8Array(readFileSync(new URL(`../../assets/residents/mrs-birdsong-hat-${s}.bin`, import.meta.url)))).perch);
-});
 test('every pose he can be in is made of real numbers, for bones he has', () => {
   const P = buttonParts(read('../../assets/residents/button.glb')), names = new Set(P.bones.map(b => b.name));
   for (const hold of ['', ...CHOICES.button[1].map(([k]) => k)]) for (const season of ['autumn', 'winter', 'spring']) {

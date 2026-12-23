@@ -42,8 +42,7 @@ export const CHOICES = {
   moon: ['Moon', [['half', 'Half Moon'], ['crescent', 'Crescent'], ['full', 'Full Moon'], ['none', 'No Moon']]],
   evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
   angler: ['The Angler', [['', 'Whatever the moment brings'], ['fish', 'Watching the float'], ['lift', 'Lifting the rod tip'], ['room', 'Making room'], ['snag', 'Working the line off a button']]],
-  bird: ['Mrs. Birdsong', [['', 'Whatever the moment brings'], ['glad', 'Glad you came'], ['doubt', 'A doubtful alibi'], ['finish', 'Letting you finish'], ['laugh', 'Private laugh'], ['interrupt', 'About to interrupt, finger up'], ['letFinish', 'Finger up, then slowly down'], ['mend', 'Turning her cuff to see the mend'], ['listen', 'Listening over her glasses'], ['aloud', 'Reading aloud'], ['cuffOut', 'The mend worn facing out'], ['Hat', 'Straightening her hat (the new one)'], ['Greeting', 'A little wave (the new one)']]],
-  her: ['Which Mrs. Birdsong', [['', 'The one you have now'], ['new', 'The new one']]],
+  bird: ['Mrs. Birdsong', [['', 'Whatever the moment brings'], ['glad', 'Glad you came'], ['doubt', 'A doubtful alibi'], ['finish', 'Letting you finish'], ['laugh', 'Private laugh'], ['interrupt', 'About to interrupt, finger up'], ['letFinish', 'Finger up, then slowly down'], ['mend', 'Turning her cuff to see the mend'], ['listen', 'Listening over her glasses'], ['aloud', 'Reading aloud'], ['cuffOut', 'The mend worn facing out'], ['Hat', 'Straightening her hat'], ['Greeting', 'A little wave']]],
   button: ['Button', [['', 'Whatever the moment brings'], ['hat', 'Staying on her hat'], ['tucked', 'One foot tucked up'], ['asleep', 'Asleep'], ['pebble', 'With his pebble'], ['chair', 'On the empty chair'], ['found', 'Turning his pebble over'], ['again', 'Chasing his pebble'], ['room', 'Making room for you'], ['flying', 'Flying from place to place']]],
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
@@ -54,7 +53,7 @@ export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
   ['The garden', ['season', 'light', 'clock', 'moon']],
-  ['The evening', ['evening', 'angler', 'her', 'bird', 'button', 'arrive', 'pages', 'habit', 'place']],
+  ['The evening', ['evening', 'angler', 'bird', 'button', 'arrive', 'pages', 'habit', 'place']],
 ];
 export const LOOKS = GROUPS[1][1];
 

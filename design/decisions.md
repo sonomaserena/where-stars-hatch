@@ -868,11 +868,11 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 - The new one weighs no more than the Angler, about 336,000 triangles. The present one is about 430,000.
 - Her hair and hats are made for the new body. This takes in the later pass planned in D-093.
 
-**Built the same day, and waiting for Serena to see it.** Serena: "you can work through Mrs. Birdsong without stopping to ask." In the test room, under The evening, "Which Mrs. Birdsong" offers the new one. Everyone's own garden still has the first one.
+**Built and accepted the same day.** Serena: "you can work through Mrs. Birdsong without stopping to ask," and then, after pictures of both side by side: "Yes the new Birdsong can replace the one in game." She's in every garden now, and the test room no longer offers a choice. The first body's files stay in the repository and don't ship.
 
 - **Weight:** 301,957 triangles, and 333,029 with the summer hat, her heaviest. The Angler is 335,877 and the first Mrs. Birdsong 429,544.
 - **Movements of her own:** she sits down, knits with two needles, turns a page, puts her eye to the telescope with a hand on its brass knob, straightens her hat when she has nothing to do, and waves. She keeps all nine faces and six gestures.
-- **Changed around her:** her walk is slower (.42 a second, where the first has .75) so her boots don't slide, the seat of her chair starts further back, and the telescope has a brass knob on a soft cable. All three come only with the new one.
+- **Changed around her:** her walk is slower (.42 a second, where the first has .75) so her boots don't slide, the seat of her chair starts further back, and the telescope has a brass knob on a soft cable. The stand-in in the single-page build keeps the old walk and chair.
 - **Hair and hats:** her hair is her sculpt's own, and no strand moved in the felting. All four hats were made for it.
 - **Cost:** 40 Meshy credits. 165 are left.
 - **Not known:** speed and memory on a phone, and Safari. She's only been seen in a desktop browser drawing in software.

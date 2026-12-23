@@ -10,9 +10,6 @@ import { BUTTON } from './content.js';
 import { still, between, idle, nap, hop, perched, pebbling, PEBBLE, HOP, ASKED, SHOWN, edge, found, again, room } from './felt-button.js';
 
 export const SIZE = 0.30 / 3.5;                      // 0.30 m tall with his tuft, a little under half a bunny hatchling (D-086)
-// where he stands on her, from her head bone: the same spots as `perch` in her character file and her two hat files (a test compares them)
-export const PERCH = { autumn: [-0.090, 0.884, 0.180], winter: [-0.160, 0.809, 0.325], spring: [-0.093, 0.912, 0.254], summer: [-0.100, 0.907, 0.262], bare: [-0.400, 0.730, -0.180] };
-export const perchFor = season => PERCH[season] || PERCH.bare;
 export const STITCH = season => ({ autumn: 0.016, summer: 0.010 }[season] || 0.004);      // how deep his toes would sink in the knit
 const A = -0.62;                                     // how far behind the pebble he stands to look at it, in his own units
 const S = Math.sin, TAU = Math.PI * 2, ez = (a, b, x) => smooth((x - a) / (b - a)), bell = (a, b, c, x) => Math.min(ez(a, b, x), 1 - ez(b, c, x));

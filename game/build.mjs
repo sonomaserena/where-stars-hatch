@@ -33,11 +33,7 @@ const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, file
 // the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. Hosted build only, like
 // the recordings: the single page has no room for them and keeps the stand-in doll.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
-  'resident-birdsong': ['mrs-birdsong.glb', '7fff9fe04a9f5196a9705f8a2166ccb495430160983902177abd2496e36982d4'],
-  'resident-birdsong-skin': ['mrs-birdsong-skin.bin', '26834e71322bfd92a0f0a8e7230699f89d5904946b9adf7ce6a01497719a4184'],
-  'resident-birdsong-spring': ['mrs-birdsong-hat-spring.bin', '5e2e9682c66cfd8898668acb96a07fa31b529315e9db23992fcef1d57c600fdf'],
-  'resident-birdsong-summer': ['mrs-birdsong-hat-summer.bin', '17cfa7c5a1ac22a53d729354b0c7fc586fd3a5dd298a2c484ed3666b5c1abe6e'],
-  // her second body (D-103), in the test room beside the one above until Serena has seen both
+  // Mrs. Birdsong's second body (D-103). Her first one's files stay in the folder and no longer ship
   'mrs-birdsong-r02': ['mrs-birdsong-r02.glb', '26ab26c61f0d30a17891e4ace76775b7b73b29d115df06de58617c0520fb387a'],
   'mrs-birdsong-r02-skin': ['mrs-birdsong-r02-skin.bin', '0cc26e7a0a9beb11dfa709bdf6d65764d74bc18b599f18cda610f7a54570eeed'],
   'mrs-birdsong-r02-hat-autumn': ['mrs-birdsong-r02-hat-autumn.bin', '9e6c789051e5ee881d18afd86e16902769e78c4438c4635433d7f6c5a5d3b492'],

@@ -5,7 +5,7 @@ import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } fr
 import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
-import { SIZE, along, perchFor, STITCH } from '../core/songbird.js';
+import { SIZE, along, STITCH } from '../core/songbird.js';
 import * as HER from '../core/birdsong.js';
 import { buttonParts, rig, shiver, FACES as BIRD, idle as idleBird, between as betweenBird } from '../core/felt-button.js';
 import { screenRay, pick } from '../core/movement.js';
@@ -14,7 +14,7 @@ import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, lapKnittingMesh, lapBookMesh, LAP, bookMesh } from '../core/props.js';
+import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, BUTTON, BIRDSONG } from '../core/content.js';
@@ -46,7 +46,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // In the test room (testroom.js) the garden is a pretend one, kept in memory only: the store below has nowhere
 // to write, the account copy is never opened, and the founder's own garden is only read, for its settings.
 const TRY = openChoices(), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY ? ownStore.load().data : null;
-const NEW_HER = TRY?.her === 'new';   // Mrs. Birdsong's second body (D-103), beside the one she has now until Serena has seen both
 const store = TRY ? createStore(null) : ownStore;
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
 let loaded = TRY ? { data: pretend.garden, status: 'pretend' } : store.load();
@@ -97,7 +96,7 @@ document.addEventListener('pointerdown', () => {
 // the doll is unpacked in the background while the title shows
 const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
 // Mrs. Birdsong's own model comes down meanwhile too. The single-page build doesn't carry her, and keeps the stand-in
-const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all([NEW_HER ? HER.FILE : 'resident-birdsong', 'felt-grain', 'draco-js', 'draco-wasm', NEW_HER ? HER.FILE + '-skin' : 'resident-birdsong-skin'].map(k => window.__asset(k)))
+const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all([HER.FILE, 'felt-grain', 'draco-js', 'draco-wasm', HER.FILE + '-skin'].map(k => window.__asset(k)))
   .then(([model, grain, js, wasm, skin]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes, skin: skin.bytes })).catch(err => { console.error(err); return null; });
 // and the Angler's, with his rod. He's the one you meet first, but he's a walk away from the doorstep
 const anglerReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'].map(k => window.__asset(k)))
@@ -153,7 +152,7 @@ async function begin(g) {
   mark('engineStart');
   $('game').classList.add('on');
   R = createRenderer($('scene'));
-  const decor = buildDecor({ season: SEASON, seatFront: NEW_HER ? HER.SEAT_FRONT : 0 });
+  const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
   const terrain = buildPlanet(SEASON);
   R.addStatic(terrain, 'lit');
   cozyLayer = R.node(decor.cozy, 'glow');
@@ -201,17 +200,11 @@ async function begin(g) {
   const herself = Promise.all([birdReady, uphill]).then(async ([files]) => {
     if (!files) { parts.due.birdsong = false; return; }
     try {
-      const her = await R.loadResident({ ...files, hat: await hatReady }, NEW_HER ? { name: 'Mrs. Birdsong', poses: HER.POSES, once: ['Sit', 'Greeting', 'Hat'] }
-        : { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones, poses: LAP.poses });
-      if (NEW_HER) {
-        // what she holds is placed where her hands are each frame, and the brass knob hangs from the telescope beside her
-        const L = parts.lap = { piece: R.node(HER.pieceMesh(), 'prop'), L: R.node(HER.needleMesh(), 'prop'), R: R.node(HER.needleMesh(), 'prop'), book: R.node(HER.openBookMesh(), 'prop'), leaf: R.node(HER.leafMesh(), 'prop') }; for (const k in L) L[k].show(false);
-        parts.knitting.show(false); parts.book.show(false); parts.moves = HER.createMoves(her.durations); const spotN = HILL.at(...HILL.herSpot);
-        parts.knob = R.node(HER.knobMesh(), 'prop'); parts.knob.set(v.mul(spotN, RADIUS), basisQuat(spotN, tangent(v.mul(HILL.frame.f, -1), spotN)));
-      } else {
-        parts.knitting = R.node(lapKnittingMesh(), 'prop'); parts.book = R.node(lapBookMesh(), 'prop');
-        for (const n of [parts.knitting, parts.book]) { n.show(false); her.attach(LAP.at.bone, n, LAP.at.p, LAP.at.q); }
-      }
+      const her = await R.loadResident({ ...files, hat: await hatReady }, { name: 'Mrs. Birdsong', poses: HER.POSES, once: ['Sit', 'Greeting', 'Hat'] });
+      // what she holds is placed where her hands are each frame, and the brass knob hangs from the telescope beside her
+      const L = parts.lap = { piece: R.node(HER.pieceMesh(), 'prop'), L: R.node(HER.needleMesh(), 'prop'), R: R.node(HER.needleMesh(), 'prop'), book: R.node(HER.openBookMesh(), 'prop'), leaf: R.node(HER.leafMesh(), 'prop') }; for (const k in L) L[k].show(false);
+      parts.knitting.show(false); parts.book.show(false); parts.moves = HER.createMoves(her.durations); const spotN = HILL.at(...HILL.herSpot);
+      parts.knob = R.node(HER.knobMesh(), 'prop'); parts.knob.set(v.mul(spotN, RADIUS), basisQuat(spotN, tangent(v.mul(HILL.frame.f, -1), spotN)));
       her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady');
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
     parts.due.birdsong = false;
@@ -246,7 +239,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(NEW_HER ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -322,8 +315,8 @@ function endPreview() {
 const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
 const SEASON = (() => { try { const override = !TRY && localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
-// her felt or straw hat, if it's the season for one. The knitted ones are part of her
-const hatReady = HOST === 'web' && (NEW_HER || SEASON === 'spring' || SEASON === 'summer') ? window.__asset((NEW_HER ? HER.FILE + '-hat-' : 'resident-birdsong-') + SEASON).then(a => a.bytes).catch(err => { console.error(err); return null; }) : Promise.resolve(null);
+// her hat for the season
+const hatReady = HOST === 'web' ? window.__asset(HER.FILE + '-hat-' + SEASON).then(a => a.bytes).catch(err => { console.error(err); return null; }) : Promise.resolve(null);
 const nearFull = moonTonight(visitDate).lit >= 0.995;
 const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -430,7 +423,7 @@ function showNight(e) {
   const fam = parts.creatureFamily, next = fam && parts.creatureStage === 'hatchling' && modelFor(fam, 'budling').stage === 'budling'
     ? readyCreature(fam, 'budling').catch(err => { errors.push('budling: ' + (err.message || err)); return null; }) : null;
   setTimeout(async () => {
-    game = createGame({ garden, reducedMotion: reduced(), season: SEASON, morning: true, ...(NEW_HER ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime() + 864e5 } : {}) });
+    game = createGame({ garden, reducedMotion: reduced(), season: SEASON, morning: true, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime() + 864e5 } : {}) });
     heldLight = false;
     lastAction = ''; lastSky = ''; parts.birdSeen = false; parts.carry = 0;
     audio.mode('garden');
@@ -590,13 +583,6 @@ function draw(f, dt = 1 / 60) {
   const herSeen = Bd.show && !P.due.birdsong; P.bird.show(herSeen);
   // coming into view she is already in her pose; seen, she sits down or gets up as it happens
   if (P.moves) drawHer(Bd, dt, herSeen); else if (herSeen) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
-  if (P.bird.live && !P.moves) {
-    const lively = !reduced(), shown = TRY?.bird ? birdTry(performance.now() / 1000) : { act: Bd.act, cuffOut: Bd.cuffOut };
-    P.bird.live(dt, { lively, knitting: Bd.held === 'knit', act: birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut, atScope: Bd.atScope }) });
-    // her knitting or her book rests on her knees while both hands are at the cuff
-    const k = P.bird.now.fix || 0, m = i => LAP.at.p[i] + (LAP.down.p[i] - LAP.at.p[i]) * k, r = i => LAP.at.q[i] + (LAP.down.q[i] - LAP.at.q[i]) * k, l = Math.hypot(r(0), r(1), r(2), r(3));
-    for (const n of [P.knitting, P.book]) n.local([m(0), m(1), m(2)], [r(0) / l, r(1) / l, r(2) / l, r(3) / l]);
-  }
   P.birdSeen = herSeen;
   if (P.button) drawButton(f.button);
   if (!P.moves) { P.knitting.show(herSeen && Bd.held === 'knit'); P.book.show(herSeen && Bd.held === 'book'); }
@@ -767,7 +753,7 @@ function drawHer(Bd, dt, seen) {
   const lap = M.held ? HER.inHerLap(M.held, M.at, her.now.fix || 0) : {};
   for (const k in P.lap) { const t = lap[k]; P.lap[k].show(!!t); if (t) P.lap[k].set(v.add(Bd.pos, HER.turned(Bd.quat, t.pos)), quatMul(Bd.quat, t.quat)); }
 }
-const perch = () => (parts.moves ? HER.PERCHES[SEASON] : perchFor(SEASON));
+const perch = () => HER.PERCHES[SEASON];
 // the test room's choice for Mrs. Birdsong: a face held, or a gesture over and over with a rest between
 let birdHeld = null;   // local checks stop her at one moment: __wsh.tryBird('mend', 3)
 function birdTry(t) {

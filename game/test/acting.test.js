@@ -9,7 +9,7 @@ import { createGame } from '../src/core/game.js';
 
 test('every face and gesture her lines and the test room name is one she has', () => {
   for (const l of [...BIRDSONG.ordinary, ...Object.values(BIRDSONG.topics)]) { if (l.face) assert.ok(FACES[l.face], l.text || l.answer); if (l.gesture) assert.ok(GESTURES[l.gesture], l.text || l.answer); }
-  // two are movements only her second body has (D-103)
+  // two are movements of her own, in her model (D-103)
   const glb = readFileSync(new URL('../../assets/residents/mrs-birdsong-r02.glb', import.meta.url)), own = new Set(JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12))).animations.map(a => a.name));
   for (const [k] of CHOICES.bird[1]) assert.ok(!k || k === 'cuffOut' || FACES[k] || GESTURES[k] || own.has(k), k);
   for (const [k, g] of Object.entries(GESTURES)) for (let t = 0; t <= g.seconds; t += 0.1) assert.ok(FACES[g.face(t)], `${k} at ${t}`);

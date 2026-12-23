@@ -7,8 +7,7 @@ import * as H from '../src/core/birdsong.js';
 import { unpackHat, unpack } from '../src/render/felt-skin.js';
 import { SEASONS } from '../src/core/seasons.mjs';
 import { createGame } from '../src/core/game.js';
-import { tryoutGarden, CHOICES } from '../src/core/tryout.js';
-import { cleanChoices } from '../src/core/tryout.js';
+import { tryoutGarden } from '../src/core/tryout.js';
 
 const read = p => readFileSync(new URL(p, import.meta.url)), near = (a, b, e = 1e-3, m) => a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < e, `${m || ''} ${a} is not ${b}`));
 const glb = b => { const n = b.readUInt32LE(12); return JSON.parse(b.subarray(20, 20 + n)); };
@@ -41,8 +40,7 @@ test('her things never jump, in her hands or on the way down to her knees', () =
   for (const [held, long] of [['knit', lasts.Knit], ['book', lasts.Read]]) { let was = null;
     for (let i = 0; i <= long * 60; i++) { const now = H.inHerLap(held, i / 60, Math.min(1, i / 27)); for (const k in now) { assert.ok([...now[k].pos, ...now[k].quat].every(Number.isFinite)); assert.ok(now[k].pos[1] > 0.5, k); if (was) assert.ok(Math.hypot(...now[k].pos.map((x, j) => x - was[k].pos[j])) < 0.03, held + ' ' + k); } was = now; } }
 });
-test('the one in the garden is still the one everybody gets, and only the test room offers the other', () => {
-  assert.equal(cleanChoices(null).her, ''); assert.deepEqual(CHOICES.her[1].map(([k]) => k), ['', 'new']);
+test('in the hosted game she walks at her own pace; the stand-in keeps the old one', () => {
   const go = stroll => { const { garden } = tryoutGarden({ evening: 'pause' }), g = createGame({ garden, season: 'autumn', ...(stroll ? { stroll } : {}) }), seen = new Set(); for (let i = 0; i < 60 * 90; i++) { g.visit.hour = 18.6; g.update(1 / 60, {}); if (g.frame.birdsong.clip === 'Walk') seen.add(g.frame.birdsong.rate); } return [...seen]; };
   assert.deepEqual(go(), [2.4]); assert.deepEqual(go(H.STROLL), [H.STROLL.rate]);
 });

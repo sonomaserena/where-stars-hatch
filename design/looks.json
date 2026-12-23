@@ -86,18 +86,8 @@
       "sha256": "26ab26c61f0d30a17891e4ace76775b7b73b29d115df06de58617c0520fb387a",
       "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-02-mrs-birdsong-motion-study-r01.mp4",
-      "state": "unchecked",
-      "note": "Her second body (D-103), made from her sheet the way the Angler was. In the test room only, beside the one below. Serena hasn't seen it yet. Known differences from the sheet: her cuff turns back wider than drawn, and her knitting hands cover more of her needles than the first body's do."
-    },
-    {
-      "id": "mrs-birdsong",
-      "model": "assets/residents/mrs-birdsong.glb",
-      "sha256": "7fff9fe04a9f5196a9705f8a2166ccb495430160983902177abd2496e36982d4",
-      "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
-      "motion": "design/animation-references/CH-02-mrs-birdsong-motion-study-r01.mp4",
       "state": "matches",
-      "note": "Serena, on her test page, December 23, 2026, of her felt skin and sewn face: “Yes that is exactly what was missing.” They're in the game since D-091, with her spring and summer hats since D-092, and of her there, the same day: “She looks good.” Her hair and hats, the winter one most, still contrast too harshly with her skin, and get another pass at step 04R (D-093). Serena, on her phone in the game, December 22, 2026: “She comes out well and the expressions and movements are noticeable.” Earlier that evening, before her faces: “She’s pretty good actually!” Her body is D-082 and D-083, her faces, finger and cuff D-084. Her winter hat (D-085) and beret (D-086) came after, and are part of that pass. Button has a model of his own. The single-page build is too small to hold her and still shows the tinted doll.",
-      "newer": "design/animation-references/axolotl-felt-dress-rehearsal.mp4"
+      "note": "Serena, December 23, 2026, after pictures of her beside her first body: “Yes the new Birdsong can replace the one in game.” Her second body (D-103), made from her sheet the way the Angler was, and in every garden since that day. Serena hasn't said yet how she looks or runs on her phone. Known differences from the sheet: her cuff turns back wider than drawn, and her knitting hands cover more of her needles than the first body's do."
     },
     {
       "id": "button",

@@ -1,6 +1,6 @@
 ---
 name: make-a-resident
-description: "Make a Where Stars Hatch person from their approved sheet the way the Angler was made: a sculpt of their own, then bones, then their own movements, then felt and yarn, then the garden. Use when asked to make, sculpt, mesh, rebuild, rig or animate a resident (Mrs. Birdsong's rebuild, Clover, the Gardener, Bramble and the rest) or the playable character, to turn a character sheet into a Meshy model, to get someone's mesh ready before their clips when Serena asks for it, or to carry a finished sculpt on to bones and movement. The first half, the sculpt, stands alone. Not for hatchlings, Button or other animals, flowers, scenery, or drawing concept sheets."
+description: "Make a Where Stars Hatch person from their approved sheet the way the Angler was made: a sculpt of their own, then bones, then their own movements, then felt and yarn, then the garden. Use when asked to make, sculpt, mesh, rebuild, rig or animate a resident (Clover, the Gardener, Bramble and the rest) or the playable character, to turn a character sheet into a Meshy model, to get someone's mesh ready before their clips when Serena asks for it, or to carry a finished sculpt on to bones and movement. The first half, the sculpt, stands alone. Not for hatchlings, Button or other animals, flowers, scenery, or drawing concept sheets."
 license: Founder-owned; all rights reserved
 metadata:
   version: "0.1.0"
@@ -98,22 +98,22 @@ Look at them moving in felt, beside the sheet. Then show Serena the pictures and
 - **They look at you when you speak,** even in the middle of doing something. The Angler ignored anyone who spoke while he was lifting his rod, until a test caught it.
 - **They look at you when you come near,** and their name shows once (D-102). This part isn't built for anyone yet.
 - **A Look Closer page.** Quote the story volumes. Keep back anything they only tell you later.
-- **Everything they can do goes in the Test room** (D-073).
+- **Everything they can do goes in the Test room** (D-073). `scripts/picture_in_game.py` photographs Mrs. Birdsong there, and is easily pointed at someone else.
 - **What players read** says "they", except for the Birdsongs and Button (D-102).
 
 Then the ledger, the asset record, and Serena's play test on her phone. They're finished when she says so. Write down her words and the date.
 
 ## Weight
 
-Count everything they draw: sculpt, fuzz, short wool and loose fibres. The Angler is about 336,000 triangles, and that's the most anyone should be until a phone reading says otherwise. Triangle counts tell you what to suspect. Only Serena's phone tells you whether it lags.
+Count everything they draw: sculpt, fuzz, short wool and loose fibres (`scripts/weigh.py`). The Angler is about 336,000 triangles, and that's the most anyone should be until a phone reading says otherwise. Triangle counts tell you what to suspect. Only Serena's phone tells you whether it lags.
 
 ## Special cases
 
-- **Mrs. Birdsong's rebuild:** a new sculpt from her sheet, through every step here. Keep the skin and face Serena loves. Don't touch her present files or her locked character file; give the new one its own. She replaces the present one only after Serena has seen both side by side (D-103).
+- **Mrs. Birdsong** is done, and her second body is in the game (D-103). Her character file is `experiments/felt-birdsong-r02/mrs-birdsong-r02.json`. When someone replaces a body Serena already loves, build the new one beside the old, offer both in the Test room, and switch only on her word.
 - **Clover** has a child's proportions, so the doll's joints are a poor first guess. Measure them all from the sheet.
 - **Wisp** floats and has no legs. The first half works. The second half needs its own plan.
 - **The playable character** keeps the mesh they have and starts at step 5. Read [references/the-player.md](references/the-player.md) first.
 
 ## What's proven and what isn't
 
-The whole path has been walked once, by the Angler. The first half has also been done for Juniper, the Mothkeeper and the Gardener, and nobody has moved those three yet. Clothes that change, long aprons, kneeling and children are untried. When something here turns out wrong, fix it here, and say who taught you.
+The whole path has been walked twice, by the Angler and by Mrs. Birdsong's second body. The first half has also been done for Juniper, the Mothkeeper and the Gardener, and nobody has moved those three yet. Clothes that change, long aprons, kneeling and children are untried. When something here turns out wrong, fix it here, and say who taught you.
