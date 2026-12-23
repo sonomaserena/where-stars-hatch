@@ -18,6 +18,7 @@ import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
 import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, mixSky, MORNING, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
+import { TRIP, homeward } from './felt-frog.js';
 import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH } from './content.js';
 import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
 import { quirksOf } from './quirks.js';
@@ -54,7 +55,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', stroll }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', stroll }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -86,7 +87,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
   const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0 };
-  const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false };
+  const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
+  const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
   const cam = { heading: rotate(player.w.f, player.w.n, uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
   const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
@@ -272,8 +274,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function inspectFrog() {
     const lily = at(D.lily[0], D.lily[1]);
     turnToward(player.w, toward(player.w, lily), Math.PI);
+    frog.asked = frog.away >= 0; if (frog.asked) return;   // off its lily: it comes home first, then you lean in
     cam.heading = toward(player.w, lily); cam.view = 'look'; cam.override = 'frog';
-    frog.puff = 1; frog.ripples.push(0);
+    sing();
     emit('sound', { name: 'croak' });
     if (!garden.journal.pondFrog) {
       garden.journal.pondFrog = { foundAt: new Date(Date.now()).toISOString(), visit: garden.visits };
@@ -283,6 +286,18 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       emit('sound', { name: 'chime', delay: 1.4 });
       emit('save');
     } else caption(FROG.again);
+  }
+
+  // Off its lily and back, now and then, but only while nobody is looking closely: then it sits quite still (Serena's rule, D-107)
+  function hopAbout(dt) {
+    const wanted = cam.override === 'frog' || frog.asked || player.auto?.then === 'inspect', chatting = hatch.mode === 'quirk' && hatch.q?.kind === 'chatter';
+    if (frog.away >= 0) {
+      frog.away += dt; if (wanted || chatting) frog.away = homeward(frog.away);
+      if (frog.away < TRIP) return;
+      frog.away = -1; frog.hopIn = heldFrog === 'hop' ? 1.5 : 14 + hopRand() * 12;
+      if (frog.asked) { frog.asked = false; if (player.mode === 'free' && !player.auto && dist(player.w.n, at(D.lookSpot[0], D.lookSpot[1])) < 1.1) inspectFrog(); }
+    } else if (wanted || chatting) frog.hopIn = Math.max(frog.hopIn, 5);
+    else if (!reducedMotion && !['still', 'croak'].includes(heldFrog) && visit.time - frog.sangAt > 1.5 && (frog.hopIn -= dt) < 0) frog.away = 0;
   }
 
   // ---------- sitting ----------
@@ -732,11 +747,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
     // the frog sits on the lily from dusk, croaking now and then
     const wasVisible = frog.visible;
-    frog.visible = frogTime(visit.hour);
+    frog.visible = frogTime(visit.hour) || !!heldFrog;
     if (frog.visible) {
+      hopAbout(dt);
       frog.croakT += dt;
-      if (frog.croakT > frog.nextCroak) {
-        frog.croakT = 0; frog.nextCroak = 6 + rand() * 5; frog.puff = 1; frog.ripples.push(0);
+      if (frog.croakT > frog.nextCroak && frog.away < 0 && heldFrog !== 'still') {
+        frog.croakT = 0; frog.nextCroak = heldFrog === 'croak' ? 2.5 : 6 + rand() * 5; sing();
         const close = dist(player.w.n, PLACES.dock) < 6;
         if (dist(hatch.w.n, lilyN) < 5 && !(visit.time - hatch.croakAt < 45)) hatch.croakAt = visit.time;   // it jumps, once in a while
         emit('sound', { name: 'croak', gain: close ? 1 : 0.35 });
@@ -965,7 +981,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function quirkReady(kind, nearBench) {
     const h = hatch, follow = h.mode === 'follow', sp = QUIRK_SPOT[kind];
     if (kind === 'preen') return follow && h.petAt != null && visit.time - h.petAt > 1.6 && visit.time - h.petAt < 6;
-    if (kind === 'chatter') return follow && quirkIdle > 2 && frog.visible && dist(player.w.n, PLACES.dock) < 6 && dist(h.w.n, lilyN) < 5;
+    if (kind === 'chatter') return follow && quirkIdle > 2 && frog.visible && frog.away < 0 && dist(player.w.n, PLACES.dock) < 6 && dist(h.w.n, lilyN) < 5;
     if (kind === 'stillness') return h.mode === 'bench' && h.onBenchT > 3 && angler.activity !== 'snag';
     if (sp) return follow && quirkIdle > 2 && dist(player.w.n, sp.n) < sp.near && player.mode === 'free';   // when you pause there
     // anywhere you stop for a moment, out in the open
@@ -1047,7 +1063,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       turnToward(h.w, toward(h.w, lilyN), dt * 4);
       const period = R ? 1.5 : 3.2, c = t % period;
       frog.croakT = 0;
-      if ((!R || t < 1.6) && beat(period)) { frog.puff = 1; frog.ripples.push(0); emit('sound', { name: 'croak' }); q.reply = true; }
+      if ((!R || t < 1.6) && beat(period)) { sing(); emit('sound', { name: 'croak' }); q.reply = true; }
       if (q.reply && c > 0.65) { q.reply = false; h.squish = 0.8; h.earT = [0.01, 0.12]; emit('sound', { name: 'trill' }); }
       if (c > 0.65 && c < 1.05) { h.lift += Math.sin(Math.PI * (c - 0.65) / 0.4) * 0.14; pose(-0.3, 0, 0.6, 0.12); }   // a little hop, chin up: its answer
       else pose(0.12, 0, 0.45, 0);   // leaning in to listen
@@ -1391,6 +1407,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       line: { pos: floatP, quat: quatFromY(v.norm(v.sub(tip, floatP))), length: v.len(v.sub(tip, floatP)) } };
     const lily = at(D.lily[0], D.lily[1]);
     frame.frog = { visible: frog.visible, pos: surface(lily, 0.05), quat: basisQuat(lily, tangent(v.sub(D.at(D.lookSpot[0], D.lookSpot[1]), lily), lily)),
+      ahead: tangent(v.sub(D.at(D.lookSpot[0], D.lookSpot[1]), lily), lily), t: visit.time, away: frog.away, sang: visit.time - frog.sangAt,
       puff: 1 + Math.sin((1 - frog.puff) * Math.PI) * (frog.puff > 0 ? 0.9 : 0),
       ripples: frog.ripples.map(r => ({ pos: surface(lily, 0.045), quat: basisQuat(lily, fr.f), scale: 0.15 + r * 0.35, alpha: 1 - r / 2.2 })) };
     const fl = clamp((visit.hour - 18.2) / 0.5, 0, 1);

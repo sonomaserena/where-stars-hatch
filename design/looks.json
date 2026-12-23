@@ -97,6 +97,14 @@
       "motion": "design/animation-references/CH-03-button-motion-study-r01.mp4",
       "state": "matches",
       "note": "Serena, on his test page, December 22, 2026: “He’s adorable so far,” and then, once he could hop, perch, carry the letter and find his pebble, “He’s good to go.” In the game the same night: “He looks great.” Differs from the sheet: finer, more tousled wool, a tail that hangs lower from the side, and less of each wing's outer face from straight on. Made in experiments/felt-button (D-087), on the hill since D-088, with his questions and Look Closer page since D-090. Of those, on her phone, December 23, 2026: “Just tested button and he’s great!” The single-page build doesn't carry him."
+    },
+    {
+      "id": "pond-frog",
+      "model": "assets/residents/pond-frog.glb",
+      "sha256": "91045281f46572843709004ef3136c1fa119824a5839d8b2b2b8fdb7a10063e5",
+      "target": "concept-art/environment/WLD-005-anatomy-motion-r01.png",
+      "state": "matches",
+      "note": "Serena, on its test page, December 23, 2026: “I viewed in test and like it,” of the first one, and after Gemini's round of notes, “It moves smoothly put it in the game.” She hasn't seen it in the garden yet. Differs from the sheet: a belly a little higher and narrower, to keep clear air under it; thighs a little lower and wider from behind; finer wool; a green slightly less golden than the painting. Made in experiments/felt-frog (D-107). The single-page build doesn't carry it."
     }
   ]
 }

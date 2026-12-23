@@ -2,7 +2,9 @@
 
 The frog on the lily, made in felt from [WLD-005](../../concept-art/environment/WLD-005-anatomy-motion-r01.png). It comes through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and is sculpted in code. No Meshy, no Muse clip, nothing spent.
 
-**Where it stands, December 23, 2026: on its own private test page.** Serena on the first one: she likes it. She set this up as a test of Gemini leading and Claude following, so round two is Gemini's notes. Gemini has approved it from her iPhone screenshots. Still to come from Serena: whether it moves smoothly on her phone, and whether it goes into the game. The game still draws the placeholder (`frogParts()` in `game/src/core/props.js`), and the "Look at the frog" camera hasn't been touched. Its row in `design/looks.json` and its Test room entries come when it goes into the game.
+**Where it stands, December 23, 2026: in the game.** Serena on the first one: she likes it. She set this up as a test of Gemini leading and Claude following, so round two is Gemini's notes. Gemini has approved it from her iPhone screenshots. Serena, the same day: "It moves smoothly put it in the game." It's in the game now (D-107), and this page draws it with the game's own `felt-frog.js` files.
+
+![The old frog and the new one on the lily, seen through the game's own "Look at the frog" camera](in-the-garden.jpg)
 
 ![WLD-005's four views, the first frog from the same sides, its hop, and the pond at dusk and at night](look.jpg)
 
@@ -21,8 +23,8 @@ Gemini also asked about the wide dock view. In the walking-around camera, with y
 ## What's here
 
 - `frog.py`, `build_model.py`: its shape, colours, shading and 13 bones. They write `felt-frog.glb` (29,940 triangles, one mesh). `felt-frog-first.glb` is the first frog, kept for comparing. Needs numpy, scipy, scikit-image and fast-simplification.
-- `cloth.js`: its felt, spots, plush and bead eyes, for the game's own felt studio.
-- `motion.js`: how it breathes, croaks and hops, with no engine in it.
+- `game/src/render/felt-frog.js` (`cloth.js` here passes it on): its felt, spots, plush and bead eyes, for the game's own felt studio.
+- `game/src/core/felt-frog.js` (`motion.js` here passes it on): how it breathes, croaks and hops, with no engine in it.
 - `main.js`, `page.html`, `build.sh`, `publish.py`, `worker.js`: the test page and its private Cloudflare link. Never commit the key.
 - `check.mjs` checks the movement with numbers. `compare.sh` and `shots.cjs` take pictures. `phone.cjs` presses the buttons at phone size.
 
@@ -35,8 +37,8 @@ Gemini also asked about the wide dock view. In the walking-around camera, with y
 ## How it's made
 
 - **Each leg is separate rounded pieces,** like a jointed sewn toy, so it can fold flat or stretch right out without tearing. The feet are placed first and the legs worked out from them, so a planted foot stays where it is. That's what the two extra front-foot bones are for.
-- **The cream is a sum, not paint.** `lip()` is in both `frog.py` and `cloth.js`. Change both together.
-- **It sits 7 cm in front of the lily's middle** (`AHEAD` in `motion.js`), on the same pad. In the placeholder's exact spot its hind feet would go through the petals as it takes off.
+- **The cream is a sum, not paint.** `lip()` is in both `frog.py` and the game's `render/felt-frog.js`. Change both together.
+- **It sits 7 cm in front of the lily's middle** (`AHEAD` in the game's `core/felt-frog.js`), on the same pad. In the placeholder's exact spot its hind feet would go through the petals as it takes off.
 - **One small change in the shared studio** (`game/src/render/felt.js`): a character can bring its own cloth, and a cloth can leave out loose wool and yarn. The axolotl, bunny, bear, fox and Button were drawn before and after, and no pixel changed.
 
 ## Different from the sheet

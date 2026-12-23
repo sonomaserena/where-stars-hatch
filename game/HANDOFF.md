@@ -2,6 +2,8 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+> **Update, December 23, 2026: the felt pond frog is on its lily ([D-107](../design/decisions.md#d-107--the-felt-frog-takes-over-the-lily)).** Serena, on its test page: "It moves smoothly put it in the game." She hasn't seen it in the garden yet, and how the whole garden runs with it on her phone is still to hear. Movement: `src/core/felt-frog.js`. Drawing: `src/render/felt-frog.js` and `drawFrog` in `src/app/main.js`. When it hops: `hopAbout` in `src/core/game.js`. Tests: `test/pond-frog.test.js`. This doesn't change what comes next, below.
+>
 > **Update, December 23, 2026, newest: Mrs. Birdsong's second body is in every garden ([D-103](../design/decisions.md#d-103--mrs-birdsong-and-the-player-made-again-and-the-little-one-goes-in-too)). Start here.** Serena, after seeing both: "Yes the new Birdsong can replace the one in game." When she moves and what she holds: `src/core/birdsong.js` and `drawHer` in `src/app/main.js`. Tests: `test/birdsong.test.js`. To go back to the first body, revert the commit that made the switch; her files are still in `assets/residents`. Checked only in a desktop browser drawing in software, so ask how she runs on Serena's phone.
 >
 > **Next is Clover, and only when Serena says to start.** She's holding Clover for a fresh chat. Clover isn't sculpted, and nothing has been spent on them.

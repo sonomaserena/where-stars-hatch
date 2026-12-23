@@ -8,5 +8,6 @@ The people of the garden with bodies of their own. Only the hosted build carries
 - `angler.glb`: CH-01, the Angler (D-100). A copy of `experiments/felt-angler/angler-finished.glb`, which says how he was made. `angler-skin.bin` is his felt skin, written by the skill's `skin.py` from `experiments/felt-angler/angler.json`.
 - `angler-rod.glb`: his sculpted rod and cork, thinned for the phone by `experiments/resident-rigs/rod_for_game.py`.
 - `button.glb`: CH-03, Mrs. Birdsong's songbird (D-088). Made in [experiments/felt-button](../../experiments/felt-button/README.md) and drawn by the companions' felt studio, so he needs neither the grain nor Draco.
+- `pond-frog.glb`: WLD-005, the pond frog (D-107). A copy of `experiments/felt-frog/felt-frog.glb`, drawn by the companions' felt studio like Button.
 - `felt-grain.webp`: the close-up felt texture everyone shares.
 - `draco/`: Google's unpacker for these files, under the Apache 2.0 license beside it.

@@ -943,3 +943,14 @@ Dragging to turn, pinching closer and tapping already work, so this mostly takes
 The last four were Claude's suggestions. Serena, the same day: "Those suggestions are all approved for the plan."
 
 **Where it goes.** With [the camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone), step 04V.
+
+## D-107 · The felt frog takes over the lily
+
+**December 23, 2026. Founder direction. In the game.** Serena, after trying it on its test page: "It moves smoothly put it in the game." It was also her experiment in Gemini leading and Claude following: Gemini wrote the brief and gave the notes for the second round, Claude built it, and Serena decided.
+
+- **It replaces the simple frog** on the same lily, 7 cm forward so its hind feet clear the petals. The simple one stands in only if the new file can't be had, and in the single-page build. The "Look at the frog" camera is unchanged.
+- **It holds still while you look.** Close up it only breathes and croaks. From further off it sometimes hops off its lily and back. Asked for in the middle of that, it comes home first, and then you lean in. This was Serena's rule.
+- **Suggested by Claude:** it doesn't croak in mid-air, it doesn't wander off while the little one is chatting with it, and with reduced motion it stays put.
+- **The Test room** has "The pond frog": sitting still, croaking or hopping, in any light.
+
+Its movement is in `game/src/core/felt-frog.js`, its felt in `game/src/render/felt-frog.js`, and when it hops in `hopAbout` in `game/src/core/game.js`. How it was made, and how it differs from WLD-005: [experiments/felt-frog](../experiments/felt-frog/README.md).

@@ -8,6 +8,7 @@ import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
 import * as HER from '../core/birdsong.js';
 import { buttonParts, rig, shiver, FACES as BIRD, idle as idleBird, between as betweenBird } from '../core/felt-button.js';
+import * as POND from '../core/felt-frog.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose, modelFor, BUDLINGS, makeTrail } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
@@ -103,6 +104,8 @@ const anglerReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resid
   .then(([model, grain, js, wasm, skin, rod]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes, skin: skin.bytes, rod: rod.bytes })).catch(err => { console.error(err); return null; });
 // and Button, who is small enough to come along with her
 const buttonReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('resident-button').then(a => a.bytes).catch(err => { console.error(err); return null; });
+// and the pond frog, who comes out at dusk
+const frogReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('pond-frog').then(a => a.bytes).catch(err => { console.error(err); return null; });
 mark('titleShown');
 
 // the births come first: a new garden starts from them, and a garden from before the charts is asked
@@ -195,7 +198,7 @@ async function begin(g) {
   // opened"). The Angler is unpacked as soon as there's a picture, and she is when you set off uphill or stand still a moment.
   // Until someone's own model comes, their place is empty; the stand-in shows only if you've waited beside it a while.
   const starts = TRY && !['egg', 'waking'].includes(TRY.age) ? TRY.place : '';   // the test room can start beside either of them
-  parts.due = { angler: HOST === 'web', birdsong: HOST === 'web' }; parts.waited = { angler: 0, birdsong: 0 };
+  parts.due = { angler: HOST === 'web', birdsong: HOST === 'web', frog: HOST === 'web' }; parts.waited = { angler: 0, birdsong: 0 };
   const uphill = starts === 'hill' ? Promise.resolve() : new Promise(r => { parts.callHer = r; });
   const herself = Promise.all([birdReady, uphill]).then(async ([files]) => {
     if (!files) { parts.due.birdsong = false; return; }
@@ -227,6 +230,12 @@ async function begin(g) {
     try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); R.stage.include(parts.button); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
     catch (err) { console.error(err); errors.push('Button: ' + (err.message || err)); }
   });
+  // the pond frog (WLD-005), once the Angler is settled. The simple one stands in only if its file can't be had
+  himself.then(() => frogReady).then(async bytes => {
+    if (bytes) try { const P = POND.frogParts(bytes); parts.pond = await R.loadCreature(null, { felt: () => P, scale: POND.SIZE, floor: 0 }); parts.pondX = P.X; parts.pondWarm = 3; mark('frogReady'); }
+    catch (err) { console.error(err); errors.push('The pond frog: ' + (err.message || err)); }
+    parts.due.frog = false;
+  });
   if (starts === 'dock' || starts === 'hill') await Promise.race([starts === 'dock' ? himself : herself, new Promise(r => setTimeout(r, 6000))]);
   // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
@@ -239,7 +248,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -609,8 +618,9 @@ function draw(f, dt = 1 / 60) {
   P.earL.local([-P.H.earAt[0], P.H.earAt[1], P.H.earAt[2]], quatMul(quatAxis([0, 0, 1], 0.22 + H.ears[0] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[0] * 0.3)));
   P.earR.local(P.H.earAt, quatMul(quatAxis([0, 0, 1], -0.22 - H.ears[1] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[1] * 0.3)));
   // frog, ripples, rod and line
-  P.frog.show(f.frog.visible);
-  if (f.frog.visible) { P.frog.set(f.frog.pos, f.frog.quat); P.throat.local(P.F.throatAt, null, [f.frog.puff, f.frog.puff, f.frog.puff]); }
+  if (P.pond) drawFrog(f.frog, f.camera.pos);
+  const simple = f.frog.visible && !P.pond && !P.due.frog; P.frog.show(simple);
+  if (simple) { P.frog.set(f.frog.pos, f.frog.quat); P.throat.local(P.F.throatAt, null, [f.frog.puff, f.frog.puff, f.frog.puff]); }
   P.ripples.forEach((r, i) => { const x = f.frog.ripples[i]; r.show(!!x && f.frog.visible); if (x && f.frog.visible) { r.set(x.pos, x.quat, [x.scale, 1, x.scale]); r.brightness(x.alpha * 0.8); } });
   if (!P.angler.live) {
     for (const n of [P.rod, P.line, P.float]) n.show(!P.due.angler);
@@ -719,6 +729,15 @@ const SPOT = { at: [0, 40, 0] };
 const spot = { open: false, who: '', yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0 };
 // Button, on her hat, at one of his spots or in the air between them. Only the picture knows where her hat is just now:
 // he stands level on it whichever way she bows, and turns with her.
+// the pond frog on its lily, a little forward of the flower so its hind feet clear the petals
+function drawFrog(f, eye) {
+  // drawn once too small to see when it arrives, so dusk doesn't stutter; and not at all while the world is in the way
+  const P = parts, far = Math.max(eye ? v.len(eye) : 0, RADIUS), beyond = !eye || Math.acos(clamp(v.dot(eye, f.pos) / (far * v.len(f.pos)), -1, 1)) > Math.acos(RADIUS / far) + 0.28;
+  if (P.pondWarm > 0) { P.pondWarm--; P.pond.show(true); P.pond.set(f.pos, f.quat, [0.001, 0.001, 0.001]); return; }
+  P.pond.show(f.visible && !beyond); if (!f.visible || beyond) return;
+  const { p, z, turn } = POND.now({ t: f.t, away: f.away, sang: f.sang, calm: reduced() }), { turns, chest, more } = POND.rig(P.pondX, p);
+  P.pond.pose(turns, chest, more); P.pond.set(v.add(f.pos, v.mul(f.ahead, POND.AHEAD + z * POND.SIZE)), quatMul(f.quat, quatAxis([0, 1, 0], turn)));
+}
 function drawButton(b) {
   const P = parts; P.button.show(b.show); P.pebble.show(b.show); if (!b.show) return;
   P.pebble.set(b.pebble.pos, b.pebble.quat);
