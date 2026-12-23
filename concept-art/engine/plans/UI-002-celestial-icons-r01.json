@@ -1,0 +1,27 @@
+{
+  "code": "UI-002",
+  "revision": 1,
+  "category": "interface",
+  "title": "Book of Two Stars — Celestial Icons",
+  "references": [
+    {
+      "path": "design/book-of-two-stars.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    }
+  ],
+  "identity": "Colored-pencil preview of editable simple vector icon family: Sun, Moon, Rising, First/Second Star, Unknown, Chart Wheel, Edit, Help, Calendar, Clock, Place, Consent, Sample, Draft Saved, Error, Back/Continue arrows; icon plus live text equivalents.",
+  "materials": "Quiet amber, lavender, sage, mulberry and indigo on parchment/dark; clean flat vector masters, monochrome alternatives.",
+  "scale": "24 px construction grid, 2px primary and 1.5px secondary lines, 48/32/24/16px studies and mask/clear space; actual exports/readability unverified.",
+  "states": "Family lineup, grid/clear space, stroke weights/fill/line/dual, light/dark/mono, 4 size examples, semantic text labels, in-context chart card.",
+  "clearances": "No icon-only information, no arbitrary wheel placements used as data, distinguish Help and Unknown by accessible labels; live Back/Continue separate from vector assets.",
+  "variation": "Retain meaning and recognizable silhouette across size, monochrome, contrast and color modes; derive actual calculated chart values.",
+  "sourceStatus": "art-approved"
+}

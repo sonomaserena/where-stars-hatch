@@ -1,0 +1,31 @@
+{
+  "code": "UI-001",
+  "revision": 1,
+  "category": "interface",
+  "title": "Book of Two Stars — Button Guide",
+  "references": [
+    {
+      "path": "design/book-of-two-stars.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "concept-art/characters/CH-03-identity-turnaround-r01.png",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    }
+  ],
+  "identity": "CH-03 Button rendered as fine colored-pencil felt bird with russet/cream wool, lavender wing stitch, gold beak/feet, bead eyes, recognizable two-part tuft. Perch for First Star, carries a simple narrow ribbon on Another Star, beside completed charts, final-page perch; still equivalent.",
+  "materials": "Matte wool/felt in colored pencil; single narrow trailing ribbon; support perch/book only when appropriate.",
+  "scale": "Illustrative 96/64/32px readability, lower-margin anchor and tuft-height clear space; no actual exported transparent art.",
+  "states": "Four named illustrations, reduced-motion same pose, small-size reads, phone/tablet anchor, clear space, ribbon close-up and palette.",
+  "clearances": "Small, static, no field/button overlap, no unsolicited speech, no brows/lashes/handheld medallions or companion reveal. Canonical CH-03 art governs.",
+  "variation": "Keep silhouette, color/pose, location and size between motion/static; correct ribbon grip using guide intent, not birth-entry mockup.",
+  "sourceStatus": "art-approved"
+}

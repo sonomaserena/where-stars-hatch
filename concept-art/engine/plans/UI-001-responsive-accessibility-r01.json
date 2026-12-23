@@ -1,0 +1,27 @@
+{
+  "code": "UI-001",
+  "revision": 1,
+  "category": "interface",
+  "title": "Book of Two Stars — Responsive & Accessibility",
+  "references": [
+    {
+      "path": "design/book-of-two-stars.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    }
+  ],
+  "identity": "Mobile-first colored-pencil storybook UI with structural responsiveness, quiet background, live controls, practical native input states and accessible interaction. Retain title and three steps, first/return labels, sample, unknown time, timezone ambiguity and failure recovery.",
+  "materials": "Indigo and warm parchment, readable live text, restrained outlines/checked states and calm validation; decorative illustration never used to convey required information.",
+  "scale": "Phone 390 portrait/844×390 landscape; 834 tablet portrait/1194 landscape/1440 desktop nominal; 44pt targets/48pt primary, scaling 100/150/200% illustration only. Actual device metrics and contrast not measured.",
+  "states": "P1 four illustrated device panels with fifth desktop label, safe areas, keyboard/scroll, tap targets, text scaling; P2 names, birthplace/no results, first error focus, checkbox, DST gap/ambiguous time, sample, saved draft/retry, reduced motion, screen reader order/keyboard.",
+  "clearances": "Separate semantic controls; native keyboard, state preservation, focus order, no overlays hiding content, no inaccessible trap; real timezone and chart code authoritative.",
+  "variation": "Reflow without changing content or meaning; native local time/date behavior, sample accessible; reduced motion retains meaning and no delayed interaction.",
+  "sourceStatus": "art-approved"
+}

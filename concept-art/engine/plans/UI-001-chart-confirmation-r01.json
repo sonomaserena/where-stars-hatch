@@ -1,0 +1,27 @@
+{
+  "code": "UI-001",
+  "revision": 1,
+  "category": "interface",
+  "title": "Book of Two Stars — Chart Confirmation",
+  "references": [
+    {
+      "path": "design/book-of-two-stars.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    }
+  ],
+  "identity": "A Sky Shared by Two: paired, equal Sun/Moon/rising summaries, named star cards, decorative chart previews, review/edit, full chart access, later Our Chart, unknown placements labelled plainly; opt-in birth records off initially, distinct from garden save, consent both; optional save failure does not block garden.",
+  "materials": "Same quiet colored-pencil night header and parchment; amber, lavender and sage icon families with accessible text equivalents.",
+  "scale": "Illustrative stacked narrow and side-by-side wide cards; actual tap targets/contrast and device reflow unverified.",
+  "states": "P1 confirmation phone/tablet and state notes; P2 review/edit, full chart, later Our Chart, consent, uncertainty, error/retry and stable navigation.",
+  "clearances": "No chart interpretation claim, prediction, score, romantic implication or companion reveal. Existing local chart engine and privacy behavior authoritative; no real data.",
+  "variation": "Only actual computed values/unknowns; edit all birth inputs; full chart retains confirmation state and is available later; opt-in both records, off by default.",
+  "sourceStatus": "art-approved"
+}

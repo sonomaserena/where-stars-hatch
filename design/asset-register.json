@@ -2163,7 +2163,16 @@
       "kind": "interface",
       "identityStatus": "reserved",
       "specification": "design/book-of-two-stars.md",
-      "note": "Existing three-step calculator, live UI and decorative illustration."
+      "note": "Existing three-step calculator, live UI and decorative illustration. Founder accepted concept art 2026-12-23; exact PNGs linked. Actual native UI, vector assets, chart data, privacy and accessibility remain separate.",
+      "referencePaths": [
+        "concept-art/interface/UI-001-birth-entry-r01-page-1.png",
+        "concept-art/interface/UI-001-birth-entry-r01-page-2.png",
+        "concept-art/interface/UI-001-chart-confirmation-r01-page-1.png",
+        "concept-art/interface/UI-001-chart-confirmation-r01-page-2.png",
+        "concept-art/interface/UI-001-responsive-accessibility-r01-page-1.png",
+        "concept-art/interface/UI-001-responsive-accessibility-r01-page-2.png",
+        "concept-art/interface/UI-001-guide-illustration-r01.png"
+      ]
     },
     {
       "id": "UI-002",
@@ -2172,7 +2181,10 @@
       "kind": "family",
       "identityStatus": "reserved",
       "specification": "design/book-of-two-stars.md",
-      "note": "Sun/Moon/rising and related accessible chart symbols; editable vectors."
+      "note": "Sun/Moon/rising and related accessible chart symbols; editable vectors. Founder accepted concept art 2026-12-23; exact PNGs linked. Actual native UI, vector assets, chart data, privacy and accessibility remain separate.",
+      "referencePaths": [
+        "concept-art/interface/UI-002-celestial-icons-r01.png"
+      ]
     }
   ],
   "collections": [
@@ -7515,9 +7527,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/book-of-two-stars.md",
-      "note": "First/second star forms, fields, progress, help, search and consent."
+      "note": "Founder accepted 2026-12-23; Pilcrow original pages, reviewed by Momo; exact Drive hash verified. P2 shows two trailing ribbon shapes at the beak/possibly split ribbon and differs in hue from guide; use the accepted guide detail's one end held in beak, single strand trailing separate, never bow/rosette/medallion. P1/P2 say 'town, city or country is enough'; do not accept country alone as accurate birth coordinates/timezone—select actual location or preserve existing supported uncertainty flow. The hero lacks an obvious sample shortcut although D-034 requires one easy to find. P2 miniature form inconsistently says Your First Star; main Another Star is authoritative. Use native localized date/time, actual field and focus semantics rather than treating generated labels and swatches as literal tokens. Concept art only; no runtime or production validation.",
+      "planPaths": [
+        "concept-art/engine/plans/UI-001-birth-entry-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/interface/UI-001-birth-entry-r01-page-1.png",
+        "concept-art/interface/UI-001-birth-entry-r01-page-2.png"
+      ]
     },
     {
       "id": "UI-001-chart-confirmation",
@@ -7532,9 +7551,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/book-of-two-stars.md",
-      "note": "Paired chart portraits, actual data/unknowns, review, full chart and storage consent."
+      "note": "Founder accepted 2026-12-23; Pilcrow original pages, reviewed by Momo; exact Drive hash verified. P2 'Full Chart' repeats the summary rather than demonstrating complete chart output; retain actual full chart. Review mockup shows birth date/time but omits birthplace; all fields must be reviewable/editable. Milo's unknown time still displays a fully drawn chart wheel and a definite Moon; only display calculated time-dependent houses/angles or Moon sign if actually known, label uncertainty plainly. Sample names/dates and decorative wheel are synthetic, not astronomical claims. 'Nothing changes here' coexists with Edit links: clarify review versus edit. 'Couldn't load the chart—check your connection' implies online calculation; local computation must not require network, distinguish search/account errors from local errors. Ensure consent text is present before Begin, storage truly optional and both permissions explicit. Concept art only; no runtime or production validation.",
+      "planPaths": [
+        "concept-art/engine/plans/UI-001-chart-confirmation-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/interface/UI-001-chart-confirmation-r01-page-1.png",
+        "concept-art/interface/UI-001-chart-confirmation-r01-page-2.png"
+      ]
     },
     {
       "id": "UI-001-responsive-accessibility",
@@ -7548,9 +7574,16 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/book-of-two-stars.md",
-      "note": "Phone/tablet orientations, desktop, keyboard, errors, DST, samples, focus, controls."
+      "note": "Founder accepted 2026-12-23; Pilcrow original pages, reviewed by Momo; exact Drive hash verified. P1 shares one illustration under tablet-landscape and desktop headings; desktop needs independently tested layout. Duplicated Birth date/Birth time and name/unknown rows, some missing labels, and keyboard screenshot hides pinned actions despite note; these are generated placeholders, not UI structure. P2 header says 1 of 2 while subtitle says 2 of 2. Long-name example says wraps to two lines but rendered single line; actual wrapping/scroll with 200% zoom and keyboard must be tested. Screen-reader order omits birth-time input and its help and error status; include all live fields in logical order. Sample path calls second step 'Their Star' instead of Another Star and does not depict a discoverable entry button. DST gap example offers nearby times; never silently alter entered birth time, use actual location/zone-specific existing gap/ambiguity logic and explicit user choice. Claimed contrast numbers/target dimensions are illustrative, not measured. No generic network requirement for local draft/chart. Concept art only; no runtime or production validation.",
+      "planPaths": [
+        "concept-art/engine/plans/UI-001-responsive-accessibility-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/interface/UI-001-responsive-accessibility-r01-page-1.png",
+        "concept-art/interface/UI-001-responsive-accessibility-r01-page-2.png"
+      ]
     },
     {
       "id": "UI-001-guide-illustration",
@@ -7564,9 +7597,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/book-of-two-stars.md",
-      "note": "Existing Button, first-star perch, ribbon and final-page states, transparent art and static equivalent."
+      "note": "Founder accepted 2026-12-23; Pilcrow original pages, reviewed by Momo; exact Drive hash verified. Header says 1 of 2 although Pilcrow delivered one accepted page for this assignment; record actual count as one, not a missing required second page without evidence. Guide says narrow single strand yet ribbon close-up appears to have a short second end beside the long tail; use one end clasped, one untied trailing strip, no bow or short extra tail. Button is recognizable against accepted CH-03 turnaround, slightly more elongated in hero art; original identity and accepted species proportions govern production. No alpha assets, animated frames or actual small-size tests supplied. Concept art only; no runtime or production validation.",
+      "planPaths": [
+        "concept-art/engine/plans/UI-001-guide-illustration-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/interface/UI-001-guide-illustration-r01.png"
+      ]
     },
     {
       "id": "UI-002-celestial-icons",
@@ -7579,9 +7618,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/book-of-two-stars.md",
-      "note": "Editable icon shapes, Sun/Moon/rising, legibility, contrast, text equivalents."
+      "note": "Founder accepted 2026-12-23; Pilcrow original pages, reviewed by Momo; exact Drive hash verified. Header says 1 of 2 although one accepted page delivered; record one actual page. Count says 17 icons with Back/Continue grouped; derive separate arrow assets rather than baked Continue pill and validate count at export. Unknown and Help both use question marks: ring treatment and visible text must distinguish meaning, no color-only distinction. Rising and Unknown treatments differ in other UI mockups; use the accepted icon family and text rules. Chart wheel is symbolic, not computed data; no generated glyphs/positions will become real chart output. Small-size and strokes illustrative; actual accessible contrast, vector masters and rights remain verification work. Concept art only; no runtime or production validation.",
+      "planPaths": [
+        "concept-art/engine/plans/UI-002-celestial-icons-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/interface/UI-002-celestial-icons-r01.png"
+      ]
     }
   ],
   "legacyReferences": [

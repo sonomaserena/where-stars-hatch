@@ -1,0 +1,31 @@
+{
+  "code": "UI-001",
+  "revision": 1,
+  "category": "interface",
+  "title": "Book of Two Stars — Birth Entry",
+  "references": [
+    {
+      "path": "design/book-of-two-stars.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    },
+    {
+      "path": "concept-art/characters/CH-03-identity-turnaround-r01.png",
+      "commit": "49e9ab1edb2d933ea18361d712d92eef57f122e8"
+    }
+  ],
+  "identity": "Colored-pencil storybook, indigo night header, warm parchment, golden first star and equal lavender second star. First Star and Another Star live native forms with name/nickname, birth date, time, explicit unknown-time control, local birthplace search and visible help; permission reminder for the second person. Button quiet, small and low, carrying ribbon on step two only.",
+  "materials": "Fine colored pencil, warm parchment, restrained stitched/celestial header and botanicals; live controls in readable ink/indigo.",
+  "scale": "Illustrative phone portrait and tablet landscape, responsive clear separation of decorative art and controls; no actual device measurements.",
+  "states": "Page 1 first star phone/tablet, field states, reassurance, Button and palette; page 2 second star, second-star progress, permission line, unknown time, Button/ribbon placement.",
+  "clearances": "Native labels, date/time fields and controls; preserve existing sample path, place choice, errors, keyboard, draft and unknown-time functions. No real personal data or reveal.",
+  "variation": "Same hierarchy across both steps and responsive devices. Progress indicates active step without color alone; show clear non-romantic permission.",
+  "sourceStatus": "art-approved"
+}

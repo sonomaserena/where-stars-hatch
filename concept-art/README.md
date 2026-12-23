@@ -233,3 +233,7 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 ## Branding and title-screen concepts — December 23, 2026
 
 The founder accepted Pilcrow's six BRD assignments (ten original PNG pages). See [Where Wonder Sleeps](../design/title-screen.md) and active r02 plan records in the Asset Register. Original delivered artwork filenames and checksums remain intact in [manifest.tsv](manifest.tsv); r02 refers to the revised plan, not new artwork. Concept approval only; no game-ready assets or runtime tests claimed.
+
+## Book of Two Stars concepts — December 23, 2026
+
+Five founder-accepted onboarding/interface assignments from Pilcrow (eight original pages): [current onboarding specification](../design/book-of-two-stars.md), [Asset Register](../design/asset-register.json), [manifest](manifest.tsv). Retrospective first plans record art approval and page-specific production caveats. No actual UI or code change.

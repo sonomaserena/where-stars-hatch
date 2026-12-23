@@ -74,6 +74,22 @@ test('the six founder-approved title-screen concepts retain the revised plans an
   assert.ok(prod.holds.every((h) => h.verified));
 });
 
+test('the five accepted Book of Two Stars assignments link exactly eight original pages', () => {
+  const ui = states.filter(s => s.assignment.code.startsWith('UI-'));
+  const counts = {'UI-001-birth-entry': 2, 'UI-001-chart-confirmation': 2,
+    'UI-001-responsive-accessibility': 2, 'UI-001-guide-illustration': 1, 'UI-002-celestial-icons': 1};
+  assert.equal(ui.length, 5);
+  for (const s of ui) {
+    assert.equal(s.stage, 'art-approved', s.id);
+    assert.equal(s.review.founder, 'approved');
+    assert.equal(s.plan.status, 'retrospective');
+    assert.equal(s.output.length, counts[s.id]);
+    assert.deepEqual([...s.output].sort(), [...s.assignment.referencePaths].sort());
+    assert.equal(s.destination, '2d');
+  }
+  assert.equal(new Set(ui.flatMap(s => s.output)).size, 8);
+});
+
 test('recommendation explains itself and respects dependencies', () => {
   const rec = R.recommend(prod, ix, states);
   assert.ok(rec.pick && rec.reasons.length >= 2);

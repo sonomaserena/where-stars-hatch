@@ -144,6 +144,6 @@
     "referenceIndex": "D-034; design/book-of-two-stars.md; CH-03; existing game/src/app/births.js",
     "required": "UI-001 three-step birth-entry, confirmation, responsive/accessibility and Button guide illustration; UI-002 celestial icons; five assignments per register.",
     "panels": "Live UI states, phone/tablet portrait and landscape/desktop, field and error/focus/search states, historical DST, unknown time, sample, consent, long names, calculated chart summaries, independent transparent artwork, editable icon vectors and accessible static equivalents. Use synthetic data; no 3D fields required.",
-    "status": "approved direction; plans/art pending"
+    "status": "five of five assignments founder art-approved Dec 23; eight exact original PNG pages; retrospective first plans; native UI/production validation open"
   }
 }
