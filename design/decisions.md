@@ -909,3 +909,17 @@ Dragging to turn, pinching closer and tapping already work, so this mostly takes
 - **Their back is part of it.** Tap someone who's facing away and they look over their shoulder at you before they wave.
 - **A double tap comes in close, and another goes back,** for anyone holding the phone in one hand.
 - **The views stay for people who can't drag.** Arrow keys turn and zoom, and a screen reader still offers front, back and close up, with nothing drawn on the page.
+
+## D-105 · What the Nest looks like, and your yarn in its roof
+
+**December 23, 2026. Founder direction, for the plan. Not built, and the art isn't drawn yet.** Serena wanted Mrs. Birdsong's house "cute cozy and birds nest themed without being ridiculous". She was offered the design below, with the yarn strand as an extra, and answered: "Yes write the plan, and keep the yarn strand". The [concept plan](../concept-art/engine/plans/ARC-018-exterior-r01.md) has the details. The Nest is now ARC-018.
+
+**1. Nothing on the house is shaped like a bird.** It looks like something a bird could have built: sunk into the hill, woven willow round the bottom, cream felt walls with the faintest speckles, and a brown roof wound like one of her buns. The door is robin's-egg blue. One round window is on the left, and Button has a small hole and a peg under the eave.
+
+**2. Your yarn goes in her roof.** Whenever she finishes a scarf or a tiny hat for your little one, the leftover strand turns up in the thatch, in the same two colours as the yarn. Strands are never taken out. Nobody announces it.
+
+**3. You can tell from the path whether she's in.** Her brown boots stand on the step when she's home, beside the slippers, which never move. The kettle's smoke and the lit window go with the boots.
+
+**Added in writing the plan, to keep D-101's rules.** A heavy wool curtain hangs just inside the door, so the room can't be seen when it opens. While you're inside, the window glows with no shadow on it at all.
+
+**Still to settle in the build.** Where exactly it stands, how many strands the roof can hold, and D-101's open questions. The strands need choosing in the Test room (D-073).

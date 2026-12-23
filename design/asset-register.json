@@ -2213,6 +2213,15 @@
       ]
     },
     {
+      "id": "ARC-018",
+      "name": "The Nest",
+      "category": "architecture",
+      "kind": "landmark",
+      "identityStatus": "reserved",
+      "specification": "design/game-design.md",
+      "note": "Mrs. Birdsong's house on the stargazing hill (D-101, D-105). Exterior only; no room is ever shown."
+    },
+    {
       "id": "UI-001",
       "name": "The Book of Two Stars onboarding",
       "category": "interface",
@@ -7754,6 +7763,24 @@
       "referencePaths": [
         "concept-art/places/ARC-017-encounter-states-r01.png"
       ]
+    },
+    {
+      "id": "ARC-018-exterior",
+      "code": "ARC-018",
+      "purpose": "exterior",
+      "category": "architecture",
+      "subjects": [
+        "ARC-018"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-018-exterior-r01.md"
+      ],
+      "specification": "design/game-design.md",
+      "note": "First art for the Nest: the house from every side, its parts, the four seasons, when she's in and out, and the player's yarn strands in the roof. No room is ever shown."
     },
     {
       "id": "UI-001-birth-entry",

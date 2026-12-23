@@ -1,0 +1,63 @@
+{
+  "code": "ARC-018",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The Nest — exterior",
+  "references": [
+    {
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/places/LM-06-little-bakery.png",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/characters/CH-03-button.png",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "design/narrative/Volume-I-Founding-Residents.md",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "6298b45ebd461345b8f9b2d10be90053849f9f59"
+    }
+  ],
+  "identity": "The Nest, Mrs. Birdsong's small, low, round storybook house, sunk into a grassy bank that rises to the eave behind it. A thick, slightly untidy willow weave with an uneven rim holds cream felt walls with very faint honey-brown speckles. The roof is soft brown thatch wound into one loose, lopsided coil like a knitted bun, low over the walls, with a few stray ends of lavender, rose and sage yarn worked in. Facing the house: one deep round window on the left in a thick honey-wood ring with plain linen behind it; a round-topped robin's-egg blue plank door right of centre with a brass ring and no emblem; a tiny round hole with a honey-wood peg high under the eave at the right; a crooked tin stovepipe at the back right; a flat mossy doorstep with one pair of enormous felt slippers. It looks like something a bird could have built, and nothing on it is shaped like a bird. No room is ever visible. Celestial Folkcraft felt, willow and yarn, matte visible fibre, soft light. No text.",
+  "materials": "Split willow weave; cream felt with faint speckles; soft brown wound thatch; robin's-egg painted planks; honey wood; crooked tin stovepipe; mossy fieldstone step; lavender, rose and sage yarn, and two-coloured player strands. Matte, visible fibre.",
+  "scale": "Beside a 1.7 m doll: 3.6 m across, eave 1.9 m, roof 2.9 m, stovepipe 3.2 m, door 0.95 by 1.8 m, round window 0.9 m across. Starting proportions, not measurements.",
+  "states": "Four seasons; out at dusk; reading in the rain; asked in, door shut; door open on its curtain; roof with a few plain ends and with about a dozen two-coloured strands.",
+  "clearances": "Doorstep and path clear; door swings inward behind a curtain that always covers the opening; chairs, table, lamp and telescope clear in front; Button's hole and peg clear under the eave; loose yarn clear of the door.",
+  "variation": "Seasonal layers and the number and colours of player strands. The house's shape and openings never change.",
+  "sourceStatus": "First art for the Nest. Rules from D-101, D-103 and D-105. Plan approved under D-066 and the founder's direction of 2026-12-21. No artwork generated and no game change."
+}

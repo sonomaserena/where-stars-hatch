@@ -4,29 +4,29 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "e1ade26032fbc4a4e7e23cf35bd71ef2f03cf7be3519fb35bc072e883fadc864",
+   "sha256": "f4a3631fb6231fb76536191e3ed13b56d1cfbd0c7c494e244277f4d343c497da",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
   "coverage": {
    "path": "concept-art/engine/coverage.json",
-   "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
+   "sha256": "4fb21efae84b22adf93b9abf7086fbbf0b9366eff8df3344ffdece14468fc5d4"
   },
   "plans": {
-   "count": 115,
-   "sha256": "618833d6253311bb696eb6ef7ced82d04944ab0bd45eb72702c2ff3a7dc494fa"
+   "count": 226,
+   "sha256": "8e776ef9e600126476eef8c594ea5ecf9919ebbf67c944cf12f0d0c85a0a4148"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "acc4837cfbc46bbe591ffd0019ade5f9f3ec577a5bc910ffb02e5550086adb9f",
-   "files": 202
+   "sha256": "0256f8170dc3d41bc48c91b03dfc681c92259429081178428e5bb353fd8a8f88",
+   "files": 347
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
    "sha256": "8a73dce6c24061f5424d36f091149b3f591c629ff4406f87723ba6e682578c63"
   },
   "foundry": {
-   "records": 3
+   "records": 10
   }
  },
  "coverage": {
@@ -140,48 +140,59 @@
    "referenceIndex": "CF-03, CF-06B",
    "required": "planters, fairy lights, lantern strings, Christmas tree, ornaments, wreaths, ribbons, garland, windows, gifts, candles, table/path dressing; D-030 correspondence board and private/shared display study (design/starpost.md).",
    "panels": "Matched season-only, cozy-only, festive-only and combined views; mounts, lit/unlit, clearance and static alternative.",
-   "status": "reference indexed; production coverage open"
+   "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "lighting": {
    "category": "Lighting and atmosphere",
    "referenceIndex": "CF-03, CF-04, CF-05A",
    "required": "dawn, afternoon, dusk, night × seasons; fog, shadow, glow, Astral Horizon",
    "panels": "One fixed garden camera at each phase; neutral swatches, path and face values; Wander and Little Universe rim comparison.",
-   "status": "reference indexed; production coverage open"
+   "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "effect": {
    "category": "Ambient effects",
    "referenceIndex": "CF-06B, CF-05A",
    "required": "rain, snow, leaves, petals, fireflies, ripples, smoke, sky particles",
    "panels": "Start, middle, end over fixed ground; particle footprint, density ceiling, frozen equivalent and gameplay exclusion.",
-   "status": "reference indexed; production coverage open"
+   "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "cosmos": {
    "category": "Sky and symbolic cosmos",
    "referenceIndex": "CF-04",
    "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens",
    "panels": "Fixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.",
-   "status": "reference indexed; production coverage open"
+   "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
   "branding": {
    "category": "Brand identity and opening screen",
-   "referenceIndex": "D-031; design/title-screen.md; CH-02–07, CH-13, ARC-001, T01/T02 (verify actual artistic reference and approval scope before use)",
+   "referenceIndex": "D-031 revised by D-099; design/title-screen.md; accepted BRD pages; focused CH-02–07, CH-13, ARC-001, T01/T02 remain identity references.",
    "required": "BRD-001 wordmark/emblem/icons; BRD-002 Where Wonder Sleeps master illustration, modular components and atmosphere/transition; BRD-003 responsive menu. Six assignments per register; all required.",
    "panels": "Wordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.",
-   "status": "approved creative direction; plans and artwork pending"
+   "status": "all six assignments founder art-approved Dec 23; ten exact PNGs; r02 plan records supersede r01; production verification open"
   },
   "interface": {
    "category": "Illustrated game interfaces",
    "referenceIndex": "D-034; design/book-of-two-stars.md; CH-03; existing game/src/app/births.js",
    "required": "UI-001 three-step birth-entry, confirmation, responsive/accessibility and Button guide illustration; UI-002 celestial icons; five assignments per register.",
    "panels": "Live UI states, phone/tablet portrait and landscape/desktop, field and error/focus/search states, historical DST, unknown time, sample, consent, long names, calculated chart summaries, independent transparent artwork, editable icon vectors and accessible static equivalents. Use synthetic data; no 3D fields required.",
-   "status": "approved direction; plans/art pending"
+   "status": "five of five assignments founder art-approved Dec 23; eight exact original PNG pages; retrospective first plans; native UI/production validation open"
   }
  },
  "links": {
   "COL-001-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-001-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-001-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-001-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -523,24 +534,57 @@
    "layout": "collection-lineup@1"
   },
   "COL-005-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-005-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-005-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-005-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-006-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-006-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-006-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-006-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-007-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-007-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-007-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-007-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -571,16 +615,38 @@
    "layout": "surface-study@1"
   },
   "COL-009-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-009-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-009-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-009-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "surface-study@1"
   },
   "COL-010-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-010-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-010-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-010-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -613,13 +679,15 @@
     {
      "id": "COL-011-overview-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": "2026-12-11",
+     "status": "art-approved",
+     "statusDate": null,
      "path": "concept-art/engine/plans/COL-011-overview-r01.md",
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/environment/COL-011-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -630,13 +698,15 @@
     {
      "id": "COL-012-overview-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": "2026-12-11",
+     "status": "art-approved",
+     "statusDate": null,
      "path": "concept-art/engine/plans/COL-012-overview-r01.md",
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/environment/COL-012-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -689,13 +759,23 @@
     {
      "id": "COL-013-overview-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": "2026-12-11",
+     "status": "superseded",
+     "statusDate": "2026-12-22",
      "path": "concept-art/engine/plans/COL-013-overview-r01.md",
+     "review": null
+    },
+    {
+     "id": "COL-013-overview-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-013-overview-r02.md",
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/places/COL-013-overview-r02.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -815,32 +895,76 @@
    "layout": "collection-lineup@1"
   },
   "COL-017-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-017-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-017-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-017-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-018-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-018-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-018-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-018-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-019-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-019-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-019-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-019-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "PRP-008-light-and-mount": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "PRP-008-light-and-mount-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/PRP-008-light-and-mount-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/places/PRP-008-light-and-mount-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -855,80 +979,190 @@
    "layout": "object-turnaround@1"
   },
   "COL-020-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-020-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance 2026-12-22, Sentinel_509930f1444881919a551d62fab507fa",
+     "path": "concept-art/engine/plans/COL-020-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-020-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-021-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-021-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance 2026-12-22, Sentinel_509930f1444881919a551d62fab507fa",
+     "path": "concept-art/engine/plans/COL-021-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-021-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-022-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-022-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance 2026-12-22, Sentinel_509930f1444881919a551d62fab507fa",
+     "path": "concept-art/engine/plans/COL-022-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-022-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-023-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-023-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance 2026-12-22, Sentinel_3e03dc8fb23081918c0649aea6825df5",
+     "path": "concept-art/engine/plans/COL-023-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-023-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "WLD-001-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-001-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance 2026-12-22, Sentinel_dfc57c5dc06481918935053b3cb32378",
+     "path": "concept-art/engine/plans/WLD-001-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-001-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-002-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-002-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-002-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-002-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-003-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-003-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-003-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-003-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-004-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-004-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-004-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-004-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-005-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-005-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-005-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-005-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-006-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-006-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-006-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-006-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1147,152 +1381,361 @@
    "layout": "character-turnaround@1"
   },
   "CH-18-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-18-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-18-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-18-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-19-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-19-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-19-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-19-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-19-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-19-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-19-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-19-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-20-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-20-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-20-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-20-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-20-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-20-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-20-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-20-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-21-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-21-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-21-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-21-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-21-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-21-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-21-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-21-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-22-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-22-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-22-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-22-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-22-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-22-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-22-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-22-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-23-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-23-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-23-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-23-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-23-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-23-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-23-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-23-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-24-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-24-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-24-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-24-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-24-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-24-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-24-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-24-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-25-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-25-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-25-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-25-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-25-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-25-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-25-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-25-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-26-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-26-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-26-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-26-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-26-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-26-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-26-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-26-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-27-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-27-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-27-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-27-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-27-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-27-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-27-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-27-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1311,13 +1754,15 @@
     {
      "id": "CH-04-growth-lineup-r01",
      "revision": 1,
-     "status": "draft",
-     "statusDate": "deferred, not cleared to render",
+     "status": "art-approved",
+     "statusDate": "founder accepted corrected r01 on December 21, 2026 Pacific",
      "path": "concept-art/engine/plans/CH-04-growth-lineup-r01.md",
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-04-growth-lineup-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1397,9 +1842,19 @@
      "statusDate": "2026-12-11",
      "path": "concept-art/engine/plans/CH-34-expressions-r01.md",
      "review": null
+    },
+    {
+     "id": "CH-34-expressions-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-34-expressions-r02.md",
+     "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-34-expressions-r02.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1433,17 +1888,38 @@
      "statusDate": "2026-12-11",
      "path": "concept-art/engine/plans/CH-35-expressions-r01.md",
      "review": null
+    },
+    {
+     "id": "CH-35-expressions-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-35-expressions-r02.md",
+     "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-35-expressions-r02.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-05-growth-lineup": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-05-growth-lineup-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-05-growth-lineup-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-05-growth-lineup-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1507,8 +1983,19 @@
    "layout": "character-turnaround@1"
   },
   "CH-30-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-30-expressions-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-30-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-30-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1534,16 +2021,38 @@
    "layout": "character-turnaround@1"
   },
   "CH-31-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-31-expressions-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-31-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-31-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-06-growth-lineup": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-06-growth-lineup-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-06-growth-lineup-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-06-growth-lineup-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1607,8 +2116,19 @@
    "layout": "character-turnaround@1"
   },
   "CH-28-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-28-expressions-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-28-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-28-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1634,16 +2154,38 @@
    "layout": "character-turnaround@1"
   },
   "CH-29-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-29-expressions-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-29-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-29-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-07-growth-lineup": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-07-growth-lineup-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-07-growth-lineup-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-07-growth-lineup-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1707,8 +2249,19 @@
    "layout": "character-turnaround@1"
   },
   "CH-32-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-32-expressions-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-32-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-32-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1734,16 +2287,38 @@
    "layout": "character-turnaround@1"
   },
   "CH-33-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-33-expressions-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-33-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-33-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-13-hatching": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-13-hatching-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-13-hatching-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/companions/CH-13-hatching-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1769,136 +2344,353 @@
    "layout": "collection-lineup@1"
   },
   "CH-11-collection": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-11-collection-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-11-collection-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/wardrobe/CH-11-collection-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wardrobe-fitting@1"
   },
   "CH-14-collection": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-14-collection-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-14-collection-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/wardrobe/CH-14-collection-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wardrobe-fitting@1"
   },
   "CH-12-collection": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-12-collection-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-12-collection-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/wardrobe/CH-12-collection-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wardrobe-fitting@1"
   },
   "CH-15-collection": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-15-collection-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-15-collection-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/wardrobe/CH-15-collection-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wardrobe-fitting@1"
   },
   "CH-16-collection": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-16-collection-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/CH-16-collection-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/wardrobe/CH-16-collection-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wardrobe-fitting@1"
   },
   "COL-025-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-025-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance, 2026-12-22",
+     "path": "concept-art/engine/plans/COL-025-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/wardrobe/COL-025-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-026-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-026-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-026-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-026-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-027-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-027-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-027-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-027-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-028-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-028-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-028-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-028-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-028-overlay-comparison": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-028-overlay-comparison-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-028-overlay-comparison-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-028-overlay-comparison-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "overlay-comparison@1"
   },
   "LGT-001-phase-comparison": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "LGT-001-phase-comparison-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/LGT-001-phase-comparison-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/LGT-001-phase-comparison-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "atmosphere-phases@1"
   },
   "LGT-002-atmosphere": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "LGT-002-atmosphere-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/LGT-002-atmosphere-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/LGT-002-atmosphere-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "atmosphere-phases@1"
   },
   "COL-029-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-029-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-029-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-029-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "effect-sequence@1"
   },
   "COL-030-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-030-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-030-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-030-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "effect-sequence@1"
   },
   "FX-008-particle-study": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "FX-008-particle-study-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/FX-008-particle-study-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/FX-008-particle-study-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "effect-sequence@1"
   },
   "SKY-001-sky-comparison": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "SKY-001-sky-comparison-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/SKY-001-sky-comparison-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/SKY-001-sky-comparison-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "atmosphere-phases@1"
   },
   "SKY-002-symbolic-gardens": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "SKY-002-symbolic-gardens-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/SKY-002-symbolic-gardens-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/environment/SKY-002-symbolic-gardens-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -2357,32 +3149,76 @@
    "layout": "collection-lineup@1"
   },
   "COL-039-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-039-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-039-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-039-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-040-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-040-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": "founder acceptance 2026-12-22, Sentinel_08a95999c0548191be41ac8bcc15eec3",
+     "path": "concept-art/engine/plans/COL-040-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-040-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-041-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-041-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-041-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-041-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-042-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-042-overview-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-042-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-042-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -2983,88 +3819,209 @@
    "layout": "system-study@1"
   },
   "WLD-007-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-007-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-007-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-007-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-008-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-008-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-008-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-008-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-009-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-009-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-009-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-009-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-010-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-010-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-010-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-010-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-011-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-011-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-011-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-011-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-012-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-012-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-012-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-012-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-013-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-013-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-013-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-013-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-014-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-014-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-014-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-014-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-015-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-015-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-015-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-015-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "WLD-016-anatomy-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "WLD-016-anatomy-motion-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/WLD-016-anatomy-motion-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/WLD-016-anatomy-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "wildlife-study@1"
   },
   "COL-023-availability": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-023-availability-r01",
+     "revision": 1,
+     "status": "art-approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/COL-023-availability-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/environment/COL-023-availability-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3093,64 +4050,177 @@
    "layout": "system-study@1"
   },
   "PRP-023-mailbox-function": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "PRP-023-mailbox-function-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/PRP-023-mailbox-function-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/PRP-023-mailbox-function-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "object-turnaround@1"
   },
   "PRP-024-book-and-interface": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "PRP-024-book-and-interface-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/PRP-024-book-and-interface-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+    "concept-art/places/PRP-024-book-and-interface-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "object-turnaround@1"
   },
   "PRP-029-fold-and-flight": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "PRP-029-fold-and-flight-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/PRP-029-fold-and-flight-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/PRP-029-fold-and-flight-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "object-turnaround@1"
   },
   "PRP-030-bottle-function": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "PRP-030-bottle-function-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/PRP-030-bottle-function-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/PRP-030-bottle-function-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "object-turnaround@1"
   },
   "COL-043-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-043-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-043-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-043-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-044-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-044-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-044-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-044-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-045-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-045-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-045-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-045-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
   "COL-046-overview": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "COL-046-overview-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/COL-046-overview-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/COL-046-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3176,8 +4246,22 @@
    "layout": "collection-lineup@1"
   },
   "CH-03-delivery-motion": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-03-delivery-motion-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/CH-03-delivery-motion-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-03-delivery-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3207,13 +4291,26 @@
     {
      "id": "BRD-001-wordmark-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": "2026-12-10; founder expressly approved BRD-001-wordmark-r01 and initially paused image generation",
+     "status": "superseded",
+     "statusDate": "2026-12-23; founder-approved revised vision and artwork; see BRD-001-wordmark-r02.md",
      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
      "review": null
+    },
+    {
+     "id": "BRD-001-wordmark-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": "2026-12-23; founder accepted final Pilcrow artwork, and directly authorized Momo to file the changed direction",
+     "path": "concept-art/engine/plans/BRD-001-wordmark-r02.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/branding/BRD-001-wordmark-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3224,13 +4321,26 @@
     {
      "id": "BRD-001-emblem-icons-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+     "status": "superseded",
+     "statusDate": "2026-12-23; founder-approved revised vision and artwork; see BRD-001-emblem-icons-r02.md",
      "path": "concept-art/engine/plans/BRD-001-emblem-icons-r01.md",
      "review": null
+    },
+    {
+     "id": "BRD-001-emblem-icons-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": "2026-12-23; founder accepted final Pilcrow artwork, and directly authorized Momo to file the changed direction",
+     "path": "concept-art/engine/plans/BRD-001-emblem-icons-r02.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/branding/BRD-001-emblem-icons-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3241,13 +4351,26 @@
     {
      "id": "BRD-002-bedroom-composition-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+     "status": "superseded",
+     "statusDate": "2026-12-23; founder-approved revised vision and artwork; see BRD-002-bedroom-composition-r02.md",
      "path": "concept-art/engine/plans/BRD-002-bedroom-composition-r01.md",
      "review": null
+    },
+    {
+     "id": "BRD-002-bedroom-composition-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": "2026-12-23; founder accepted final Pilcrow artwork, and directly authorized Momo to file the changed direction",
+     "path": "concept-art/engine/plans/BRD-002-bedroom-composition-r02.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/branding/BRD-002-bedroom-composition-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3258,13 +4381,28 @@
     {
      "id": "BRD-002-modular-layers-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+     "status": "superseded",
+     "statusDate": "2026-12-23; founder-approved revised vision and artwork; see BRD-002-modular-layers-r02.md",
      "path": "concept-art/engine/plans/BRD-002-modular-layers-r01.md",
      "review": null
+    },
+    {
+     "id": "BRD-002-modular-layers-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": "2026-12-23; founder accepted final Pilcrow artwork, and directly authorized Momo to file the changed direction",
+     "path": "concept-art/engine/plans/BRD-002-modular-layers-r02.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/branding/BRD-002-modular-layers-r01-page-1.png",
+    "concept-art/branding/BRD-002-modular-layers-r01-page-2.png",
+    "concept-art/branding/BRD-002-modular-layers-r01-page-3.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3275,13 +4413,27 @@
     {
      "id": "BRD-003-responsive-menu-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+     "status": "superseded",
+     "statusDate": "2026-12-23; founder-approved revised vision and artwork; see BRD-003-responsive-menu-r02.md",
      "path": "concept-art/engine/plans/BRD-003-responsive-menu-r01.md",
      "review": null
+    },
+    {
+     "id": "BRD-003-responsive-menu-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": "2026-12-23; founder accepted final Pilcrow artwork, and directly authorized Momo to file the changed direction",
+     "path": "concept-art/engine/plans/BRD-003-responsive-menu-r02.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/branding/BRD-003-responsive-menu-r01-page-1.png",
+    "concept-art/branding/BRD-003-responsive-menu-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3292,9 +4444,172 @@
     {
      "id": "BRD-002-atmosphere-transition-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+     "status": "superseded",
+     "statusDate": "2026-12-23; founder-approved revised vision and artwork; see BRD-002-atmosphere-transition-r02.md",
      "path": "concept-art/engine/plans/BRD-002-atmosphere-transition-r01.md",
+     "review": null
+    },
+    {
+     "id": "BRD-002-atmosphere-transition-r02",
+     "revision": 2,
+     "status": "art-approved",
+     "statusDate": "2026-12-23; founder accepted final Pilcrow artwork, and directly authorized Momo to file the changed direction",
+     "path": "concept-art/engine/plans/BRD-002-atmosphere-transition-r02.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/branding/BRD-002-atmosphere-transition-r01-page-1.png",
+    "concept-art/branding/BRD-002-atmosphere-transition-r01-page-2.png"
+   ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "motion-storyboard@1"
+  },
+  "PRP-031-locomotive-turnaround": {
+   "plans": [
+    {
+     "id": "PRP-031-locomotive-turnaround-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/PRP-031-locomotive-turnaround-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/PRP-031-locomotive-turnaround-r01.png"
+   ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
+  },
+  "PRP-032-carriage-turnaround": {
+   "plans": [
+    {
+     "id": "PRP-032-carriage-turnaround-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/PRP-032-carriage-turnaround-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/PRP-032-carriage-turnaround-r01.png"
+   ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
+  },
+  "ARC-015-track-modules": {
+   "plans": [
+    {
+     "id": "ARC-015-track-modules-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/ARC-015-track-modules-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/ARC-015-track-modules-r01.png"
+   ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
+  },
+  "ARC-016-portal-construction": {
+   "plans": [
+    {
+     "id": "ARC-016-portal-construction-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/ARC-016-portal-construction-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/ARC-016-portal-construction-r01.png"
+   ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
+  },
+  "ARC-017-route-composition": {
+   "plans": [
+    {
+     "id": "ARC-017-route-composition-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/ARC-017-route-composition-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/ARC-017-route-composition-r01.png"
+   ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "system-study@1"
+  },
+  "ARC-017-encounter-states": {
+   "plans": [
+    {
+     "id": "ARC-017-encounter-states-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-accepted finished concept art, not generation authorization",
+     "path": "concept-art/engine/plans/ARC-017-encounter-states-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/places/ARC-017-encounter-states-r01.png"
+   ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "system-study@1"
+  },
+  "ARC-018-exterior": {
+   "plans": [
+    {
+     "id": "ARC-018-exterior-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/ARC-018-exterior-r01.md",
      "review": null
     }
    ],
@@ -3302,91 +4617,116 @@
    "projects": [],
    "hold": null,
    "dependsOn": [],
-   "layout": "motion-storyboard@1"
-  },
-  "PRP-031-locomotive-turnaround": {
-   "plans": [],
-   "output": [],
-   "projects": [],
-   "hold": null,
-   "dependsOn": [],
-   "layout": "object-turnaround@1"
-  },
-  "PRP-032-carriage-turnaround": {
-   "plans": [],
-   "output": [],
-   "projects": [],
-   "hold": null,
-   "dependsOn": [],
-   "layout": "object-turnaround@1"
-  },
-  "ARC-015-track-modules": {
-   "plans": [],
-   "output": [],
-   "projects": [],
-   "hold": null,
-   "dependsOn": [],
    "layout": "architecture-documentation@1"
-  },
-  "ARC-016-portal-construction": {
-   "plans": [],
-   "output": [],
-   "projects": [],
-   "hold": null,
-   "dependsOn": [],
-   "layout": "architecture-documentation@1"
-  },
-  "ARC-017-route-composition": {
-   "plans": [],
-   "output": [],
-   "projects": [],
-   "hold": null,
-   "dependsOn": [],
-   "layout": "system-study@1"
-  },
-  "ARC-017-encounter-states": {
-   "plans": [],
-   "output": [],
-   "projects": [],
-   "hold": null,
-   "dependsOn": [],
-   "layout": "system-study@1"
   },
   "UI-001-birth-entry": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "UI-001-birth-entry-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-approved finished artwork, not a generation authorization",
+     "path": "concept-art/engine/plans/UI-001-birth-entry-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/interface/UI-001-birth-entry-r01-page-1.png",
+    "concept-art/interface/UI-001-birth-entry-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "interface-states@1"
   },
   "UI-001-chart-confirmation": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "UI-001-chart-confirmation-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-approved finished artwork, not a generation authorization",
+     "path": "concept-art/engine/plans/UI-001-chart-confirmation-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/interface/UI-001-chart-confirmation-r01-page-1.png",
+    "concept-art/interface/UI-001-chart-confirmation-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "interface-states@1"
   },
   "UI-001-responsive-accessibility": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "UI-001-responsive-accessibility-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-approved finished artwork, not a generation authorization",
+     "path": "concept-art/engine/plans/UI-001-responsive-accessibility-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/interface/UI-001-responsive-accessibility-r01-page-1.png",
+    "concept-art/interface/UI-001-responsive-accessibility-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "interface-states@1"
   },
   "UI-001-guide-illustration": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "UI-001-guide-illustration-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-approved finished artwork, not a generation authorization",
+     "path": "concept-art/engine/plans/UI-001-guide-illustration-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/interface/UI-001-guide-illustration-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "layered-graphic@1"
   },
   "UI-002-celestial-icons": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "UI-002-celestial-icons-r01",
+     "revision": 1,
+     "status": "retrospective",
+     "statusDate": "2026-12-23; founder-approved finished artwork, not a generation authorization",
+     "path": "concept-art/engine/plans/UI-002-celestial-icons-r01.md",
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
+    }
+   ],
+   "output": [
+    "concept-art/interface/UI-002-celestial-icons-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3534,6 +4874,30 @@
    }
   },
   {
+   "path": "assets/angler/asset-record.json",
+   "assetId": "CH-01-angler",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pending"
+   }
+  },
+  {
+   "path": "assets/bramble/asset-record.json",
+   "assetId": "CH-21-bramble",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pending",
+    "articulation": "pending",
+    "runtime": "pending"
+   }
+  },
+  {
    "path": "assets/cosmos/record.json",
    "assetId": "BOT-018-cosmos-trial",
    "matched": false,
@@ -3542,6 +4906,42 @@
     "preflight": "pass",
     "geometry": "pass",
     "articulation": "pass",
+    "runtime": "pending"
+   }
+  },
+  {
+   "path": "assets/gardener/asset-record.json",
+   "assetId": "CH-17-gardener",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pending",
+    "articulation": "pending",
+    "runtime": "pending"
+   }
+  },
+  {
+   "path": "assets/juniper/asset-record.json",
+   "assetId": "CH-20-juniper",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pending",
+    "articulation": "pending",
+    "runtime": "pending"
+   }
+  },
+  {
+   "path": "assets/mallow/asset-record.json",
+   "assetId": "CH-22-mallow",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pending",
+    "articulation": "pending",
     "runtime": "pending"
    }
   },
@@ -3556,13 +4956,37 @@
     "articulation": "pass",
     "runtime": "pending"
    }
+  },
+  {
+   "path": "assets/mothkeeper/asset-record.json",
+   "assetId": "CH-19-mothkeeper",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pending",
+    "articulation": "pending",
+    "runtime": "pending"
+   }
+  },
+  {
+   "path": "assets/mrs-birdsong/asset-record.json",
+   "assetId": "CH-02-mrs-birdsong",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy multi-image draft from the open-armed reference, then Blender. Glasses, hats and props are separate pieces, never part of the draft.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pending",
+    "articulation": "pending",
+    "runtime": "pending"
+   }
   }
  ],
  "validation": {
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 28
+   "info": 34
   },
   "issues": [
    {
@@ -3659,6 +5083,20 @@
    {
     "level": "info",
     "code": "foundry",
+    "subject": "assets/angler/asset-record.json",
+    "text": "Foundry record CH-01-angler does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "assets/bramble/asset-record.json",
+    "text": "Foundry record CH-21-bramble does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
     "subject": "assets/cosmos/record.json",
     "text": "Foundry record BOT-018-cosmos-trial does not name a registered identity.",
     "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
@@ -3666,8 +5104,43 @@
    {
     "level": "info",
     "code": "foundry",
+    "subject": "assets/gardener/asset-record.json",
+    "text": "Foundry record CH-17-gardener does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "assets/juniper/asset-record.json",
+    "text": "Foundry record CH-20-juniper does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "assets/mallow/asset-record.json",
+    "text": "Foundry record CH-22-mallow does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
     "subject": "assets/moonbell/record.json",
     "text": "Foundry record BOT-020-moonbell-pilot does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "assets/mothkeeper/asset-record.json",
+    "text": "Foundry record CH-19-mothkeeper does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "assets/mrs-birdsong/asset-record.json",
+    "text": "Foundry record CH-02-mrs-birdsong does not name a registered identity.",
     "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
    },
    {
@@ -3680,86 +5153,51 @@
    {
     "level": "info",
     "code": "register-pointer",
-    "subject": "BRD-001-emblem-icons",
-    "text": "Plan BRD-001-emblem-icons-r01 (approved) exists but the register's planPaths does not list it.",
-    "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "BRD-001-emblem-icons",
-    "text": "Plan BRD-001-emblem-icons-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "subject": "ARC-018-exterior",
+    "text": "Plan ARC-018-exterior-r01 is approved; register status is still unverified (expected until artwork is registered).",
     "action": "No action unless artwork exists."
    },
    {
     "level": "info",
     "code": "register-pointer",
-    "subject": "BRD-001-wordmark",
-    "text": "Plan BRD-001-wordmark-r01 (approved) exists but the register's planPaths does not list it.",
+    "subject": "BRD-001-emblem-icons",
+    "text": "Plan BRD-001-emblem-icons-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",
     "code": "register-pointer",
     "subject": "BRD-001-wordmark",
-    "text": "Plan BRD-001-wordmark-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "BRD-002-atmosphere-transition",
-    "text": "Plan BRD-002-atmosphere-transition-r01 (approved) exists but the register's planPaths does not list it.",
+    "text": "Plan BRD-001-wordmark-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",
     "code": "register-pointer",
     "subject": "BRD-002-atmosphere-transition",
-    "text": "Plan BRD-002-atmosphere-transition-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "BRD-002-bedroom-composition",
-    "text": "Plan BRD-002-bedroom-composition-r01 (approved) exists but the register's planPaths does not list it.",
+    "text": "Plan BRD-002-atmosphere-transition-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",
     "code": "register-pointer",
     "subject": "BRD-002-bedroom-composition",
-    "text": "Plan BRD-002-bedroom-composition-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "BRD-002-modular-layers",
-    "text": "Plan BRD-002-modular-layers-r01 (approved) exists but the register's planPaths does not list it.",
+    "text": "Plan BRD-002-bedroom-composition-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",
     "code": "register-pointer",
     "subject": "BRD-002-modular-layers",
-    "text": "Plan BRD-002-modular-layers-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "BRD-003-responsive-menu",
-    "text": "Plan BRD-003-responsive-menu-r01 (approved) exists but the register's planPaths does not list it.",
+    "text": "Plan BRD-002-modular-layers-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",
     "code": "register-pointer",
     "subject": "BRD-003-responsive-menu",
-    "text": "Plan BRD-003-responsive-menu-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
+    "text": "Plan BRD-003-responsive-menu-r01 (superseded) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",
@@ -3785,30 +5223,51 @@
    {
     "level": "info",
     "code": "register-pointer",
-    "subject": "COL-011-overview",
-    "text": "Plan COL-011-overview-r01 (approved) exists but the register's planPaths does not list it.",
-    "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "COL-011-overview",
-    "text": "Plan COL-011-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "COL-012-overview",
-    "text": "Plan COL-012-overview-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
-    "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
     "subject": "COL-013-overview",
-    "text": "Plan COL-013-overview-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
+    "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/characters/CH-20-expressions-r01.png",
+    "text": "concept-art/characters/CH-20-expressions-r01.png and concept-art/characters/CH-21-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/characters/CH-20-expressions-r01.png",
+    "text": "concept-art/characters/CH-20-expressions-r01.png and concept-art/characters/CH-23-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/characters/CH-20-expressions-r01.png",
+    "text": "concept-art/characters/CH-20-expressions-r01.png and concept-art/characters/CH-24-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/characters/CH-21-expressions-r01.png",
+    "text": "concept-art/characters/CH-21-expressions-r01.png and concept-art/characters/CH-23-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/characters/CH-22-expressions-r01.png",
+    "text": "concept-art/characters/CH-22-expressions-r01.png and concept-art/characters/CH-24-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/characters/CH-23-expressions-r01.png",
+    "text": "concept-art/characters/CH-23-expressions-r01.png and concept-art/characters/CH-24-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
    },
    {
     "level": "info",
@@ -3836,6 +5295,13 @@
     "code": "similar-artwork",
     "subject": "concept-art/environment/T02-species-turnaround-r01-corrected.png",
     "text": "concept-art/environment/T02-species-turnaround-r01-corrected.png and concept-art/environment/T02-species-turnaround-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/wardrobe/CH-11-collection-r01.png",
+    "text": "concept-art/wardrobe/CH-11-collection-r01.png and concept-art/wardrobe/COL-025-overview-r01.png look nearly identical (difference hash).",
     "action": "Check whether one is a re-export of the other; nothing is merged automatically."
    },
    {

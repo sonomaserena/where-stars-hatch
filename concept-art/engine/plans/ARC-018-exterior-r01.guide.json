@@ -1,0 +1,620 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "ARC-018-exterior-r01",
+  "planSha256": "5ecdd649d33d79b77ad13ac8faa984e3182fd9e8c408b6611f98a6e28825fcee",
+  "family": "architecture-documentation@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "materials": 8,
+      "joins": 4,
+      "modules": 5,
+      "seasons": 4,
+      "states": 4,
+      "settings": 2
+    },
+    "hiddenSections": [
+      "furniture"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "The Nest, Mrs. Birdsong's small, low, round storybook house, sunk into a grassy bank that rises to the eave behind it. A thick, slightly untidy willow weave with an uneven rim holds cream felt walls with very faint honey-brown speckles. The roof is soft brown thatch wound into one loose, lopsided coil like a knitted bun, low over the walls, with a few stray ends of lavender, rose and sage yarn worked in. Facing the house: one deep round window on the left in a thick honey-wood ring with plain linen behind it; a round-topped robin's-egg blue plank door right of centre with a brass ring and no emblem; a tiny round hole with a honey-wood peg high under the eave at the right; a crooked tin stovepipe at the back right; a flat mossy doorstep with one pair of enormous felt slippers. It looks like something a bird could have built, and nothing on it is shaped like a bird. No room is ever visible. Celestial Folkcraft felt, willow and yarn, matte visible fibre, soft light. No text.",
+  "swatches": {
+    "elevations.materials.swatch-1": {
+      "name": "Willow weave",
+      "hex": "#A46B21",
+      "valueSource": "Sampled from the woven-wattle fence on LM-04; not final"
+    },
+    "elevations.materials.swatch-2": {
+      "name": "Speckled cream felt",
+      "hex": "#FAD9B4",
+      "valueSource": "Sampled from the felt swatch on LM-04; not final"
+    },
+    "elevations.materials.swatch-3": {
+      "name": "Nest-brown thatch",
+      "hex": "#A47244",
+      "valueSource": "Sampled from the shaded side of her bun on CH-02; not final"
+    },
+    "elevations.materials.swatch-4": {
+      "name": "Robin's-egg paint",
+      "hex": "#8FBDB6",
+      "valueSource": "Proposed: a lighter, bluer version of LM-04's muted teal (#768078 as sampled); not final"
+    },
+    "elevations.materials.swatch-5": {
+      "name": "Honey wood",
+      "hex": "#EDA343",
+      "valueSource": "Sampled from the honey wood swatch on LM-04; not final"
+    },
+    "elevations.materials.swatch-6": {
+      "name": "Lavender yarn",
+      "hex": "#A6778C",
+      "valueSource": "Sampled from the knit swatch on CH-02; not final"
+    },
+    "elevations.materials.swatch-7": {
+      "name": "Rose yarn",
+      "hex": "#D47B6F",
+      "valueSource": "Sampled from the ball of yarn on CH-02; not final"
+    },
+    "elevations.materials.swatch-8": {
+      "name": "Sage yarn",
+      "hex": "#8D7A4B",
+      "valueSource": "Sampled from her trousers on CH-02; not final"
+    }
+  },
+  "references": [
+    {
+      "id": "kit",
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "role": "Approved building kit: woven wattle, cream felt wall, round window, round-topped door, crooked stovepipe, doorstep stone and materials.",
+      "required": true
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Accepted Mrs. Birdsong: her wound buns are the roof's shape, and her yarn, boots and sweater set the colours. Keep her exactly.",
+      "required": true
+    },
+    {
+      "id": "bakery",
+      "path": "concept-art/places/LM-06-little-bakery.png",
+      "role": "Approved Little Bakery, for the shared handmade manner. Don't copy its golden thatch or awning.",
+      "required": false
+    },
+    {
+      "id": "cottage",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Accepted cottage, for relative size and the shared manner. Don't copy its shingles, starred door or window placement.",
+      "required": false
+    },
+    {
+      "id": "button",
+      "path": "concept-art/characters/CH-03-button.png",
+      "role": "Accepted Button, for his size at the peg.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player doll, for the open-door panel.",
+      "required": false
+    },
+    {
+      "id": "fox",
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "role": "Accepted fox hatchling, for the open-door panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "elevations.header.title": "ARC-018 — The Nest",
+    "elevations.header.kicker": "EXTERIOR · R01",
+    "elevations.footer.status": "ARC-018 exterior r01 · approved plan · sizes and placement provisional.",
+    "elevations.sidebar.identity-text": "Mrs. Birdsong's house on the stargazing hill, tucked low behind the chairs. Woven, wound and lined with something soft.",
+    "elevations.sidebar.basis-text": "Every size is a proposed proportion. Built from the approved kit's parts. Nothing here has been tried in the game.",
+    "elevations.sidebar.scale-text": "1.7 m doll. 3.6 m across, eave 1.9 m, roof 2.9 m, door 0.95 by 1.8 m, window 0.9 m across.",
+    "elevations.sidebar.sources-text": "ARC-018 exterior r01 · source 6298b45 · LM-04, LM-06, ARC-001, CH-02, CH-03 · D-101, D-103, D-105.",
+    "elevations.elevations.note": "Same house from every side · provisional",
+    "construction.modules.note": "Separate pieces from the same house",
+    "states.seasons.note": "Same view each season",
+    "states.states.note": "Out · rain · asked in · door open",
+    "states.production-notes.text": "Sizes and placement are provisional. No room is ever shown. One shadow at most in the window, and no light or smoke while she's out. Strands are separate pieces, added one at a time and never removed."
+  },
+  "groups": {},
+  "panels": {
+    "elevations.elevations.front": {
+      "mode": "supplied",
+      "label": "Front",
+      "required": true,
+      "subject": "Front outline on level ground: the lopsided coil, the low eave, the wall, the uneven rim of the weave, the round window left, the round-topped door right of centre, Button's hole high at the right with its peg, the stovepipe behind right, the doorstep stone, and the bank rising at both sides.",
+      "purpose": "Front",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "elevations.elevations.side": {
+      "mode": "supplied",
+      "label": "Side",
+      "required": true,
+      "subject": "The house's right side at the same scale: the bank climbing from the doorstep at the front to the eave at the back, the coil above it, and the stovepipe toward the rear.",
+      "purpose": "Side",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "elevations.elevations.rear": {
+      "mode": "supplied",
+      "label": "Rear",
+      "required": true,
+      "subject": "From behind at the same scale: one grassy bank up to the eave, with the coil and the stovepipe above it. No window or door.",
+      "purpose": "Rear",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "elevations.elevations.three-quarter": {
+      "mode": "generate",
+      "label": "The Nest",
+      "required": true,
+      "subject": "The whole house at a doll's eye height, seen from its front left in soft neutral daylight: a small, low, round house sunk into a grassy bank, its thick untidy willow weave holding faintly speckled cream felt walls, a brown thatch roof wound into one loose lopsided coil like a knitted bun, a few ends of lavender, rose and sage yarn worked into it, one deep round honey-wood window on the left with plain linen behind it, a round-topped robin's-egg blue plank door right of centre with a brass ring, a tiny round hole with a peg high under the eave at the right, a crooked tin stovepipe at the back, and a flat mossy doorstep with one pair of enormous felt slippers. Unlit, no smoke.",
+      "purpose": "The Nest",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong",
+        "bakery"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio."
+    },
+    "elevations.plan.floor-plan": {
+      "mode": "supplied",
+      "label": "Where it sits",
+      "required": true,
+      "subject": "Plan from above of the hilltop: the round house as one plain filled circle with nothing drawn inside, its bank, the doorstep, the path to the door, and in front of it the two chairs, the small table, the lamp and the telescope with an arrow showing it looks away from the house. Placement is provisional.",
+      "purpose": "Where it sits",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "elevations.section.section": {
+      "mode": "supplied",
+      "label": "How it's tucked in",
+      "required": true,
+      "subject": "Side profile of the outer shell and the slope only: doorstep, weave, wall, eave, coil and the bank against the back. The inside is one flat blank tone.",
+      "purpose": "How it's tucked in",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "elevations.section.cutaway": {
+      "mode": "generate",
+      "label": "What it's made of",
+      "required": true,
+      "subject": "A close piece of the front wall and eave with its layers peeled back one behind another like cloth: willow weave outside, then cream speckled felt, then a thick lining of pale wool, and the thatch coil resting on top. The wool fills the piece from edge to edge, with no opening and no room behind it.",
+      "purpose": "What it's made of",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.with-resident": {
+      "mode": "generate",
+      "label": "She's home",
+      "required": true,
+      "subject": "Mrs. Birdsong standing on the path in front of the blue door in her lavender sweater, her head just under the top of the door, Button on the peg beneath his little hole, the two chairs and the telescope on the grass in front of the house.",
+      "purpose": "She's home",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong",
+        "button"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.comparison": {
+      "mode": "supplied",
+      "label": "Beside the others",
+      "required": true,
+      "subject": "Three outlines on one ground line with a 1.7 m doll: the cottage, the Little Bakery and the Nest, the Nest clearly the smallest and lowest, each roof a different shape.",
+      "purpose": "Beside the others",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "cottage",
+        "bakery"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "construction.exploded.exploded": {
+      "mode": "supplied",
+      "label": "Parts",
+      "required": true,
+      "subject": "The house taken apart, bottom to top: grassy bank, doorstep stone, willow weave, felt wall with its openings, door and window ring, Button's peg, thatch coil, yarn ends, stovepipe. Each is a separate piece.",
+      "purpose": "Parts",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "construction.joins.join-1": {
+      "mode": "generate",
+      "label": "Weave and wall",
+      "required": true,
+      "subject": "Close view of the uneven rim of the willow weave, split ends sticking out, the speckled cream felt swelling up from inside it.",
+      "purpose": "Weave and wall",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-2": {
+      "mode": "generate",
+      "label": "Under the eave",
+      "required": true,
+      "subject": "Close view of the low thatch eave curving down over the felt wall, soft and thick, with Button's small round hole and its honey-wood peg tucked beneath.",
+      "purpose": "Under the eave",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong",
+        "button"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-3": {
+      "mode": "generate",
+      "label": "Your strand",
+      "required": true,
+      "subject": "Close view of the lowest turn of the brown thatch coil near the door, with one two-coloured strand, butter yellow and soft lavender twisted together, threaded in and out of the thatch and its frayed end left loose, beside an older plain rose end.",
+      "purpose": "Your strand",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-4": {
+      "mode": "generate",
+      "label": "Grass over the back",
+      "required": true,
+      "subject": "Close view of turf and small wildflowers growing up against the weave and reaching the eave.",
+      "purpose": "Grass over the back",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-1": {
+      "mode": "generate",
+      "label": "The blue door",
+      "required": true,
+      "subject": "The round-topped robin's-egg plank door closed in its honey-wood frame, worn at the edge, with a brass ring and no emblem.",
+      "purpose": "The blue door",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-2": {
+      "mode": "generate",
+      "label": "The round window",
+      "required": true,
+      "subject": "The deep round window in its thick honey-wood ring, plain linen drawn behind the glass, the weave dipping beneath it.",
+      "purpose": "The round window",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-3": {
+      "mode": "generate",
+      "label": "The wound roof",
+      "required": true,
+      "subject": "The brown thatch coil on its own from above and to one side, one loose spiral with its end tucked under at the crown, and a few lavender, rose and sage yarn ends.",
+      "purpose": "The wound roof",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-4": {
+      "mode": "generate",
+      "label": "The stovepipe",
+      "required": true,
+      "subject": "One crooked tin stovepipe with a small cap, standing in a short collar of thatch, a thin curl of pale smoke.",
+      "purpose": "The stovepipe",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-5": {
+      "mode": "generate",
+      "label": "The doorstep",
+      "required": true,
+      "subject": "The flat mossy stone with one pair of enormous soft felt slippers, and beside them one pair of small brown felt boots with cream stitching.",
+      "purpose": "The doorstep",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.openings.door-swing": {
+      "mode": "supplied",
+      "label": "Door and curtain",
+      "required": true,
+      "subject": "The door opening inward from the doorstep, with the wool curtain hung across just inside it so that the opening is always covered.",
+      "purpose": "Door and curtain",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "construction.openings.openings": {
+      "mode": "supplied",
+      "label": "Openings",
+      "required": true,
+      "subject": "The three openings to one scale, with their heights from §3: the door, the round window and Button's hole.",
+      "purpose": "Openings",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "construction.attachment.attachment": {
+      "mode": "supplied",
+      "label": "Where things attach",
+      "required": true,
+      "subject": "Places on the house where separate pieces go: seasonal petals, leaves and snow, the player's strands from the lowest turn near the door outward, the slippers, the boots, Button's perch.",
+      "purpose": "Where things attach",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "construction.attachment.moving": {
+      "mode": "supplied",
+      "label": "What moves",
+      "required": true,
+      "subject": "The door, the door curtain, the smoke, the glow and shadow behind the linen, loose yarn ends in the wind, and Button at his hole. A still version of each for reduced motion.",
+      "purpose": "What moves",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit"
+      ],
+      "exclude": "Shading, illustration inside the drawing, any drawing of the room inside. Labels come from Studio."
+    },
+    "states.seasons.season-1": {
+      "mode": "generate",
+      "label": "Spring",
+      "required": true,
+      "subject": "The same view of the house in spring: pale pink petals and a few fresh sprigs caught in the weave, new grass and small flowers on the bank.",
+      "purpose": "Spring",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.seasons.season-2": {
+      "mode": "generate",
+      "label": "Summer",
+      "required": true,
+      "subject": "The same view in high summer: long grass and clover leaning over the eave, the thatch sun-warmed.",
+      "purpose": "Summer",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.seasons.season-3": {
+      "mode": "generate",
+      "label": "Autumn",
+      "required": true,
+      "subject": "The same view in autumn: rust and gold leaves caught in the willow and on the turns of the coil, the grass going honey-coloured.",
+      "purpose": "Autumn",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.seasons.season-4": {
+      "mode": "generate",
+      "label": "Winter",
+      "required": true,
+      "subject": "The same view under snow: one round cap of snow on the coil like a pompom hat, yarn ends poking through, snow along the rim of the weave, the doorstep swept.",
+      "purpose": "Winter",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-1": {
+      "mode": "generate",
+      "label": "She's out",
+      "required": true,
+      "subject": "The same view on a clear dusk: window dark, no smoke, only the enormous slippers on the step, and Mrs. Birdsong away at the telescope in front.",
+      "purpose": "She's out",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-2": {
+      "mode": "generate",
+      "label": "Reading in the rain",
+      "required": true,
+      "subject": "The same view in steady rain: the round window glowing honey-gold with one soft shadow on the linen, two round buns bent over an open book, smoke from the stovepipe, the small brown boots beside the slippers.",
+      "purpose": "Reading in the rain",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-3": {
+      "mode": "generate",
+      "label": "You've been asked in",
+      "required": true,
+      "subject": "The same view on a blue evening: the door shut, the linen glowing warm and quite plain with no shadow on it, smoke curling up, the small brown boots beside the slippers, the chairs outside empty.",
+      "purpose": "You've been asked in",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-4": {
+      "mode": "generate",
+      "label": "The door open",
+      "required": true,
+      "subject": "The same evening a moment earlier: the blue door swung inward on a heavy lavender wool curtain that fills the whole doorway, warm light only along the curtain's edge, Mrs. Birdsong on the step holding the edge of it for a player doll and their fox hatchling.",
+      "purpose": "The door open",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "birdsong",
+        "player",
+        "fox"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.settings.setting-1": {
+      "mode": "generate",
+      "label": "A new friend's roof",
+      "required": true,
+      "subject": "The roof and door from the same front left, closer in: a brown thatch coil with only four or five short yarn ends of lavender, rose and sage.",
+      "purpose": "A new friend's roof",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.settings.setting-2": {
+      "mode": "generate",
+      "label": "A well-loved roof",
+      "required": true,
+      "subject": "Exactly the same view much later: the same brown coil, still plainly thatch, now with about a dozen two-coloured strands of peach, sage, butter and lavender threaded through its lower turns, thickest near the door.",
+      "purpose": "A well-loved roof",
+      "from": "ARC-018 exterior plan §4",
+      "references": [
+        "kit",
+        "birdsong"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, any bird-shaped ornament, beak, wing, egg, birdhouse gable or bird weathervane, golden or straw-yellow thatch, rose shingles, a star on the door, a second window, any view of a room or furniture inside, a second shadow, a second person's belongings beyond the one pair of large slippers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    }
+  },
+  "open": [
+    "exactly where the house stands on the hill, and its final size, wait for a try-out in the game with the chairs, lamp, telescope and paths in place.",
+    "how many strands the roof can hold before it stops looking like thatch, and what happens after that, is settled in the build.",
+    "her boots need to exist as a separate pair for the doorstep.",
+    "what someone sees if their first visit is late at night is still open from D-101, so no small-hours panel is drawn.",
+    "palette values are sampled or proposed from accepted art and are not final."
+  ]
+}

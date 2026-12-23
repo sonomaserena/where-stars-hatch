@@ -18,7 +18,7 @@ Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (
 
 ## Current scope
 
-250 identity/type/family/system records, 47 collection records, 223 distinct sheet assignments (214 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 21 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
+251 identity/type/family/system records, 47 collection records, 224 distinct sheet assignments (215 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 21 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
 
 ## Cottage production (D-027)
 
