@@ -17,6 +17,6 @@ She asked for the residents' skin to be as handmade as the felt axolotl's, with 
 
 `felt-birdsong-test` on Serena's Netlify account, team `hollisaine-sonoma`, site `24d74faa-f673-4d6f-a20b-980e7d702da9`, locked to her team login. Run `build.sh`, then publish `dist/` without `test.html`. It replaced the earlier viewer, whose files are in [felt-mrs-birdsong](../felt-mrs-birdsong/README.md).
 
-**December 23, 2026:** Netlify refused an update ("account credit usage exceeded"), so the live page is the first version, which fetches her model twice and loads slowly. Don't buy credits without Serena's OK. Until they renew, look for a free, private way to show her test pages.
+**Moved December 23, 2026.** That account ran out of credits, so Serena connected her other Netlify account. Her page is now `wsh-birdsong-test`, team `serena-sonoma`, site `e6f8fa7a-fb96-4a53-9bb2-1fe5aeb3ef96`, also locked to her team login. The old address still shows the first, slower version.
 
 `round.py` takes pictures. `phone.py` presses every button at phone size.
