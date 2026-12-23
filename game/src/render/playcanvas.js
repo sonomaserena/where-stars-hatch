@@ -339,6 +339,15 @@ export function createRenderer(canvas) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) acts.move(act, dt, lid, fresh || !lively); else who.blink(lid);
       };
+      // drawn as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't preparing all of them at
+      // once in the middle of your walk up to them
+      let warming = false; const show = doll.show; doll.show = on => show(on || warming);
+      doll.warm = () => {
+        const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), culled = left.filter(mi => mi.cull);
+        for (const mi of left) mi.visible = false; for (const mi of culled) mi.cull = false; warming = true; doll.show(true);
+        const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length) return; app.off('prerender', more); app.once('postrender', () => { for (const mi of culled) mi.cull = true; warming = false; }); };
+        app.on('prerender', more);
+      };
       // a spot measured from her head bone, and which way her face is turned: where Button stands
       const crownAt = new Vec3(); doll.crown = p => { const h = e.findByName('Head').getWorldTransform(), q = h.transformPoint(crownAt.set(p[0], p[1], p[2])), d = h.transformVector(new Vec3(0, 0, 1)); return { pos: [q.x, q.y, q.z], ahead: [d.x, d.y, d.z] }; };
       doll.bone = (name, p = [0, 0, 0]) => { const b = e.findByName(name), at = b.getWorldTransform().transformPoint(new Vec3(p[0], p[1], p[2])), r = b.getRotation(); return { pos: [at.x, at.y, at.z], quat: [r.x, r.y, r.z, r.w] }; };

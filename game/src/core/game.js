@@ -820,7 +820,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (angler.room >= ROOM.free) angler.shift = null;
     }
     if (angler.room != null) angler.room += dt;
-    angler.heed = Math.max(0, angler.heed - dt); angler.talk = Math.max(0, angler.talk - dt);
+    if (angler.room == null || angler.room >= ROOM.seconds) angler.heed = Math.max(0, angler.heed - dt);   // spoken to while he's shifting along, he looks round once he's settled
+    angler.talk = Math.max(0, angler.talk - dt);
     angler.bob += dt;
     angler.tip = angler.activity === 'snag' ? 0.2 + Math.sin(angler.bob * 2.3) * 0.05 : Math.sin(angler.bob * 0.7) * 0.04 + (Math.sin(angler.bob * 0.23) > 0.92 ? 0.12 : 0);
     if (angler.lift != null && (angler.lift += dt) >= LIFT) angler.lift = null;
@@ -1380,7 +1381,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     A.pos = surface(seat); A.quat = basisQuat(seat, facePond(seat));
     const now = held || anglerClip({ room: angler.room, lift: angler.lift, snagged: angler.activity === 'snag' }); A.clip = now.clip; A.at = now.at;
     // he looks round at you while he's talking to you
-    A.face = anglerFace(A.clip, A.at); A.talk = angler.talk; A.t = angler.bob; A.yaw = angler.heed > 0 && A.clip === 'Fish' ? glance(signedAngle(facePond(seat), toward({ n: seat }, player.w.n), seat)) : 0;
+    A.face = anglerFace(A.clip, A.at); A.talk = angler.talk; A.t = angler.bob; A.yaw = angler.heed > 0 && (A.clip === 'Fish' || A.clip === 'Lift') ? glance(signedAngle(facePond(seat), toward({ n: seat }, player.w.n), seat)) : 0;
     // the rod: held at the lap, reaching out over the water to the float
     const fr = D.frame, grip = surface(at(angler.seat[0] + 0.12, angler.seat[1] - 0.32), 0.42);
     const floatN = at(D.float[0], D.float[1]), floatP = surface(floatN, 0.03 + Math.sin(angler.bob * 1.7) * 0.008);

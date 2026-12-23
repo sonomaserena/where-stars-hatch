@@ -35,3 +35,12 @@ test('the rod keeps its length, .17 of it behind his hand, and lies across his k
   const p = quatMul(quatMul(q, [...ROD.up, 0]), [-q[0], -q[1], -q[2], q[3]]), along = v.norm(v.sub(r.tip, r.pos)); assert.ok(v.dot(p, along) > 0.999, 'along his grip');
   const down = rodAt(hand, seat, 1); assert.ok(down.tip[2] > 1.2 && down.tip[1] < 1.35, 'out over the water, below his brim');
 });
+test('spoken to while he shifts along, he looks round at you once he has settled', () => {
+  const g = createGame({ garden: newGarden(), start: 'dock' }), A = g.debug.angler, step = s => { for (let i = 0; i < s * 30; i++) g.update(1 / 30, { x: 0, y: 0 }); };
+  step(1.4); g.debug.teleport(DOCK.at(-1.0, 0.5)); step(0.5); g.tap('angler'); step(1); assert.equal(g.frame.angler.clip, 'MakeRoom'); assert.equal(g.frame.angler.yaw, 0);
+  step(4.5); assert.notEqual(g.frame.angler.yaw, 0); step(12); assert.equal(g.frame.angler.yaw, 0, 'and goes back to his float');
+});
+test('his page keeps what he has not told you to himself', async () => {
+  const { ANGLER } = await import('../src/core/content.js'), { hat, tune, now, ...open } = ANGLER.notes;
+  assert.doesNotMatch(Object.values(open).join(' '), /hum|tune|caught this hat/i); for (const c of ['Fish', 'Lift', 'MakeRoom', 'Button']) assert.ok(now[c], c); assert.ok(hat && tune);
+});

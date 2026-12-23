@@ -69,16 +69,16 @@
       "sha256": "9d37bb97df2bf8feb38391697006594e3ef67485dc992450434bbabb6ca10071",
       "target": "concept-art/characters/CH-01-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-01-angler-motion-study-r01.mp4",
-      "state": "unchecked",
-      "note": "Serena, of his pictures outside the game, December 23, 2026: “AMAZING probably the best one we've made yet.” In the game since D-100, and waiting for her play test there. Differs from the sheet: curls fewer and rounder, the rod doesn't bend, one hand on the rod and one in his lap, shoes yellower. The single-page build is too small to hold him and still shows the tinted doll."
+      "state": "matches",
+      "note": "Serena, after playing with him in the game, December 23, 2026: “He looks great”, “he's perfect, you did well.” Known differences from the sheet: curls fewer and rounder, shoes yellower."
     },
     {
       "id": "angler-rod",
       "model": "assets/residents/angler-rod.glb",
       "sha256": "35a3c106045503ce5d7598a4811b6939d76c92b71273fcc30b9947d17b6b9981",
       "target": "concept-art/characters/CH-01-identity-turnaround-r01.png",
-      "state": "unchecked",
-      "note": "The Angler's sculpted rod and cork, thinned for the phone (D-100). The sheet's rod bends and this one is straight. Waiting for Serena's play test."
+      "state": "matches",
+      "note": "Serena, after playing with him in the game, December 23, 2026: “He looks great”, “he's perfect, you did well.” His rod is straight where the sheet's bends."
     },
     {
       "id": "mrs-birdsong",

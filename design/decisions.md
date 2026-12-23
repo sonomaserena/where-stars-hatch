@@ -821,6 +821,12 @@ It doesn't authorize spending beyond Muse's subscription.
 - **What players read is unchanged.** Those lines already call the Angler "they". Serena wondered on December 23 about "they" for every resident. That's hers to decide.
 - **Weight:** about 336,000 triangles, against Mrs. Birdsong's 430,000. Checked only in a desktop browser drawing in software, so speed on her phone is unknown.
 
+**Accepted, December 23, 2026.** Serena played with him: "He looks great", "he's perfect, you did well", and he's "clear to put in the actual game when tweak you mentioned is done". The game took a little longer to load and lagged when it opened, then settled. The tweaks:
+
+- **The garden opens first.** It used to wait at the door for the Angler and Mrs. Birdsong, who can't be seen from there. Now he's unpacked once there's a picture on the screen, and she is when you head uphill or first stand still. Each is drawn two pieces a frame as they arrive. In the desktop test browser the first picture came in 2.7 seconds, down from 7.4, and the longest stall after it fell from about 2 seconds to 0.7. Her phone hasn't been measured. If someone is over six seconds late while you're near, the test doll stands in until they come.
+- **He looks at you when you speak to him,** including while he's lifting the rod tip, and once he's settled if you spoke while he was shifting along.
+- **His Look Closer page.** He stands up on the rug, and a tap gets a touch of the hat brim or a wave. The quoted lines are Volume I's. His hat story and his tune appear only once he's told you.
+
 ## D-101 · The Nest, and where the Angler goes
 
 **December 23, 2026. Founder direction.** Serena disliked that Mrs. Birdsong has no home, only chairs and a telescope on a bare hill, and suggested a house called the Nest. She also found the Angler fishing at every hour and all winter "off". She approved these three together: "Yes go ahead and write those three into the plans." Nothing here is built yet.

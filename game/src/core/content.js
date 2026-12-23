@@ -42,6 +42,17 @@ export const ANGLER = {
     tuneEnd: { ask: 'Can I hear the end?', answer: 'I hoped you’d ask. Keep looking over there a minute.', after: 'Their free hand taps twice, rests, then taps once more. They glance over.' },
   },
   notNow: 'Just sitting',
+  // the Look Closer page. The lines in quotation marks are canon (Volume I, "Look Closer, sample portrait copy"); the rest is
+  // new, from the approved sheet and portrait. `hat` and `tune` wait until you've been told those stories
+  notes: {
+    sub: 'A regular at the dock',
+    place: '“Fishing dock. Follow the lantern and you’ll see my hat.”',
+    look: 'A straw hat with a teal band, and brown curls all round the edge of it. The cardigan has good wooden buttons. The line has found every one.',
+    likes: 'The dry end of the bench. Company, best of all when everybody has something to do with their hands.',
+    hat: '“Caught this hat once. Still fits.”',
+    tune: '“That little bit I hum is mine.”',
+    now: { Fish: 'Watching the float.', Lift: 'Lifting the tip of the rod, just to see.', MakeRoom: 'Shifting along to make room.', Button: '“Working a loop out of my sleeve. You can see how well it’s going.”' },
+  },
   // volunteered once, on a later visit after the tune's ending (Volume I, D)
   breathe: 'Took two notes out. I can breathe now.',
 };

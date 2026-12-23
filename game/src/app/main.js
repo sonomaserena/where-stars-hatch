@@ -16,7 +16,7 @@ import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, lapKnittingMesh, lapBookMesh, LAP, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
-import { JOURNAL, BOND, GROWTH, BUTTON, BIRDSONG } from '../core/content.js';
+import { JOURNAL, BOND, GROWTH, ANGLER, BUTTON, BIRDSONG } from '../core/content.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
 import { gardenLayers, SEASONS } from '../core/seasons.mjs';
@@ -190,25 +190,33 @@ async function begin(g) {
   bird.attach('Hand.R', parts.book, [0, 0.08, 0.04], quatAxis([0, 0, 1], -1.4));
   // Mrs. Birdsong herself (CH-02), in felt and yarn (D-082). She waits a little for her model and otherwise walks on when it
   // comes. Her autumn and winter hats are knitted into her own model. Her spring and summer ones come by themselves.
-  const herself = birdReady.then(async files => {
-    if (!files) return;
+  // The garden opens without waiting for people you can't see yet (founder, December 23, 2026: it "lagged a little bit when it finally
+  // opened"). The Angler is unpacked as soon as there's a picture, and she is when you set off uphill or stand still a moment.
+  // Until someone's own model comes, their place is empty; the stand-in shows only if you've waited beside it a while.
+  const starts = TRY && !['egg', 'waking'].includes(TRY.age) ? TRY.place : '';   // the test room can start beside either of them
+  parts.due = { angler: HOST === 'web', birdsong: HOST === 'web' }; parts.waited = { angler: 0, birdsong: 0 };
+  const uphill = starts === 'hill' ? Promise.resolve() : new Promise(r => { parts.callHer = r; });
+  const herself = Promise.all([birdReady, uphill]).then(async ([files]) => {
+    if (!files) { parts.due.birdsong = false; return; }
     try {
       const her = await R.loadResident({ ...files, hat: await hatReady }, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones, poses: LAP.poses });
       parts.knitting = R.node(lapKnittingMesh(), 'prop'); parts.book = R.node(lapBookMesh(), 'prop');
       for (const n of [parts.knitting, parts.book]) { n.show(false); her.attach(LAP.at.bone, n, LAP.at.p, LAP.at.q); }
-      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
+      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady');
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
+    parts.due.birdsong = false;
   });
   // The Angler himself (CH-01), in his own felt and yarn. "looks" is his straw, curls and jersey, from his character file
   // (experiments/felt-angler/angler.json): the shared settings turned his dark curls dusty
-  const himself = anglerReady.then(async files => {
-    if (!files) return;
+  const himself = Promise.all([anglerReady, starts === 'dock' ? null : pictured]).then(async ([files]) => {
+    if (!files) { parts.due.angler = false; return; }
     try {
       const him = await R.loadResident(files, { name: 'The Angler', sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
         looks: { hair2: { glow: [0.07, 0.032, 0.013], hollow: [0.30, 0.18, 0.10] }, hair: { glow: [0.40, 0.33, 0.22], hollow: [0.42, 0.28, 0.15] }, knit: { glow: [0.22, 0.20, 0.13], hollow: [0.22, 0.19, 0.10] } } });
       const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
-      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; mark('anglerReady');
+      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady');
     } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
+    parts.due.angler = false;
   });
   // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
   herself.then(() => buttonReady).then(async bytes => {
@@ -216,7 +224,7 @@ async function begin(g) {
     try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); R.stage.include(parts.button); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
     catch (err) { console.error(err); errors.push('Button: ' + (err.message || err)); }
   });
-  await Promise.race([Promise.all([herself, himself]), new Promise(r => setTimeout(r, 6000))]);
+  if (starts === 'dock' || starts === 'hill') await Promise.race([starts === 'dock' ? himself : herself, new Promise(r => setTimeout(r, 6000))]);
   // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
@@ -524,12 +532,13 @@ function showMeet(e) {
 
 // ---------- each frame ----------
 const input = { x: 0, y: 0 }, keys = new Set();
+let seenFirst; const pictured = new Promise(r => { seenFirst = r; });   // the first picture is on the screen
 const frames = []; let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
 let test = null, lastTest = null, savePending = 0;
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
   clock += dt;
-  if (firstFrame) { firstFrame = false; mark('firstFrame'); }
+  if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
   else if (!document.hidden) frames.push(real);
   fpsAcc.push(real);
   if (clock - fpsShown > 0.5) { $('fps').textContent = Math.round(fpsAcc.length / fpsAcc.reduce((a, b) => a + b, 0)) + ' fps'; fpsAcc = []; fpsShown = clock; }
@@ -548,6 +557,14 @@ function step(dt) {
   if (savePending && clock > savePending) { savePending = 0; writeSave(); }
 }
 
+// who is still on their way: Mrs. Birdsong is sent for on the way uphill, or in the first still moment once the Angler is settled,
+// and never in the middle of the hatching. Anyone late by more than six seconds of your company sends the stand-in.
+let stillFor = 0, stoodAt = null;
+function expecting(f, dt) {
+  const P = parts; stillFor = stoodAt && v.len(v.sub(stoodAt, f.player.pos)) < 0.004 ? stillFor + dt : 0; stoodAt = f.player.pos;
+  if (P.callHer && !game.opening && (v.dot(v.norm(f.player.pos), PLACES.hill) > Math.cos(13.5 / RADIUS) || !P.due.angler && stillFor > 1.5)) { P.callHer(); P.callHer = null; }
+  for (const [who, near] of [['angler', f.angler.show], ['birdsong', f.birdsong.show]]) if (P.due[who] && near && (P.waited[who] += dt) > 6) P.due[who] = false;
+}
 function draw(f, dt = 1 / 60) {
   const P = parts;
   P.player.set(f.player.pos, f.player.quat);
@@ -556,12 +573,13 @@ function draw(f, dt = 1 / 60) {
   P.carry += ((f.player.holding === 'apple' ? 1 : 0) - P.carry) * Math.min(1, dt * 7);
   if (P.carry > 0.01) P.player.hold(CARRY.bones, P.carry * P.carry * (3 - 2 * P.carry));
   P.angler.set(f.angler.pos, f.angler.quat);
-  P.angler.show(f.angler.show);
+  expecting(f, dt);
+  P.angler.show(f.angler.show && !P.due.angler);
   if (P.angler.live) drawAngler(f, dt);
   const Bd = f.birdsong;
-  P.bird.show(Bd.show);
+  const herSeen = Bd.show && !P.due.birdsong; P.bird.show(herSeen);
   // coming into view she is already in her pose; seen, she sits down or gets up as it happens
-  if (Bd.show) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
+  if (herSeen) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
   if (P.bird.live) {
     const lively = !reduced(), shown = TRY?.bird ? birdTry(performance.now() / 1000) : { act: Bd.act, cuffOut: Bd.cuffOut };
     P.bird.live(dt, { lively, knitting: Bd.held === 'knit', act: birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut, atScope: Bd.atScope }) });
@@ -569,9 +587,9 @@ function draw(f, dt = 1 / 60) {
     const k = P.bird.now.fix || 0, m = i => LAP.at.p[i] + (LAP.down.p[i] - LAP.at.p[i]) * k, r = i => LAP.at.q[i] + (LAP.down.q[i] - LAP.at.q[i]) * k, l = Math.hypot(r(0), r(1), r(2), r(3));
     for (const n of [P.knitting, P.book]) n.local([m(0), m(1), m(2)], [r(0) / l, r(1) / l, r(2) / l, r(3) / l]);
   }
-  P.birdSeen = Bd.show;
+  P.birdSeen = herSeen;
   if (P.button) drawButton(f.button);
-  P.knitting.show(Bd.held === 'knit'); P.book.show(Bd.held === 'book');
+  P.knitting.show(herSeen && Bd.held === 'knit'); P.book.show(herSeen && Bd.held === 'book');
   P.telescope.set(f.telescope.pos, f.telescope.quat);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
   const H = f.hatchling, S = standIn(H.stage), hs = H.scale.map(x => x * S);   // a stand-in hatchling is drawn bigger for the stage it stands in for
@@ -599,6 +617,7 @@ function draw(f, dt = 1 / 60) {
   if (f.frog.visible) { P.frog.set(f.frog.pos, f.frog.quat); P.throat.local(P.F.throatAt, null, [f.frog.puff, f.frog.puff, f.frog.puff]); }
   P.ripples.forEach((r, i) => { const x = f.frog.ripples[i]; r.show(!!x && f.frog.visible); if (x && f.frog.visible) { r.set(x.pos, x.quat, [x.scale, 1, x.scale]); r.brightness(x.alpha * 0.8); } });
   if (!P.angler.live) {
+    for (const n of [P.rod, P.line, P.float]) n.show(!P.due.angler);
     P.rod.set(f.rod.grip, f.rod.quat, [1, f.rod.length, 1]);
     P.line.set(f.rod.line.pos, f.rod.line.quat, [1, f.rod.line.length, 1]);
     P.float.set(f.rod.float, f.rod.floatQuat);
@@ -742,8 +761,8 @@ function chosen(t) {
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser(who = '') {
   if (spot.open) return;
-  if (who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
-  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
+  if (who === 'angler' ? !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
+  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'angler' ? 'The Angler on a felt rug. Drag to turn them round.' : who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
   closerOffer?.remove(); closerOffer = null;
   const night = Math.min(1, Math.max(0, lastFrame?.sky?.stars ?? 0));
   const [c0, c1, c2] = [['#fff7e6', '#4c4a84'], ['#f3e7cf', '#2f2d5a'], ['#e3d2b6', '#201e42']].map(([d, n]) => mixHex(d, n, night));
@@ -760,7 +779,7 @@ function closeCloser() {
   if (!spot.open) return;
   spot.open = false; spot.pointers.clear();
   $('spotlight').hidden = true; $('game').classList.remove('spot');
-  R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (!spot.who) game.act('closer:close');
+  R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (spot.who === 'angler') { parts.angler.size(1); parts.rodDown = null; } if (!spot.who) game.act('closer:close');
   endPreview();
   stamp = 0;   // the evening picks up where it paused, without a jump
 }
@@ -777,6 +796,7 @@ function spotTick(dt) {
   spot.t += dt; spot.yaw += (spot.tYaw - spot.yaw) * k; spot.zoom += (spot.tZoom - spot.zoom) * k;
   if (spot.who === 'button') return buttonStage(dt);
   if (spot.who === 'birdsong') return birdsongStage(dt);
+  if (spot.who === 'angler') return anglerStage(dt);
   P.button?.show(false); P.pebble?.show(false);
   spot.wiggle = Math.max(0, spot.wiggle - dt * 1.6);
   // it blinks, and now and then flicks an ear
@@ -829,6 +849,21 @@ function birdsongStage(dt) {
   }
   spotCamera(1.72 - z * 0.8, 0.33 + z * 0.14, floor);
 }
+// The Angler on the same rug, up on his feet for once. Tap him and he touches his hat brim, or waves
+const NODS = ['Brim', 'Greeting'];
+function anglerStage(dt) {
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), z = spot.zoom, him = P.angler, a = spot.t - (spot.tapped ?? -9), nod = NODS[(spot.taps || 0) % NODS.length], busy = a < him.durations[nod];
+  P.creature?.show(false); P.button?.show(false); P.pebble?.show(false); him.show(true); him.size(SMALL);
+  if (busy && !still) him.play(nod, 1, a / him.durations[nod], 0.25); else him.play('Idle', still ? 0 : 1, null, 0.4);
+  him.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
+  him.live(dt, { lively: !still, act: birdPose({ face: busy ? 'glad' : 'neutral', t: spot.t }, { lively: !still }) });
+  spotCamera(1.72 - z * 0.8, 0.28 + z * 0.19, floor);
+}
+function anglerNotes() {
+  const N = ANGLER.notes, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
+  $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(ANGLER.name)}</h2><p class="sub">${esc(N.sub)}</p>
+    <dl>${row('Usual place', N.place)}${row('Right now', N.now[lastFrame?.angler?.clip] || N.now.Fish)}${row('To look at', N.look)}${row('Likes', N.likes)}${h.hat ? row('The hat', N.hat) : ''}${h.tune ? row('The tune', N.tune) : ''}</dl>`;
+}
 function birdsongNotes() {
   const N = BIRDSONG.notes, B = lastFrame?.birdsong || {}, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(BIRDSONG.name)}</h2><p class="sub">${esc(N.sub)}</p>
@@ -842,6 +877,7 @@ function buttonNotes() {
 function renderNotes(formOpen = false) {
   if (spot.who === 'button') return buttonNotes();
   if (spot.who === 'birdsong') return birdsongNotes();
+  if (spot.who === 'angler') return anglerNotes();
   if (spot.preview) {
     const name = esc(garden.hatched?.name || 'your little one'), Fam = spot.preview.family[0].toUpperCase() + spot.preview.family.slice(1);
     $('closer-body').innerHTML = `<p class="kicker">For the founder</p><h2 class="name" id="spot-name">The ${esc(Fam)} Budling</h2>
@@ -984,12 +1020,12 @@ function card(cls, html) {
 function showSpeech(e) {
   speech?.remove();
   const choices = e.choices.map(c => `<button data-choice="${esc(c.id)}"${c.id === 'look' ? ' class="primary"' : ''}>${esc(c.label)}</button>`).join('');
-  const closer = e.voice === BIRDSONG.voice && parts.bird?.live ? '<button class="see closer" data-closer>Look closer</button>' : '';
+  const page = e.voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : e.voice === 'angler' && parts.angler?.live ? 'angler' : '', closer = page ? '<button class="see closer" data-closer>Look closer</button>' : '';
   speech = card('speech', `<div class="who name">${esc(e.who)}${closer}</div><p>${esc(e.text)}</p>${choices ? `<div class="row">${choices}</div>` : ''}`);
   if (e.voice) audio.play(e.voice);
   const el = speech;
   el.onclick = ev => {
-    if (ev.target.closest('[data-closer]')) { openCloser('birdsong'); return; }   // the card stays, for when you come back
+    if (ev.target.closest('[data-closer]')) { openCloser(page); return; }   // the card stays, for when you come back
     const b = ev.target.closest('[data-choice]');
     if (b) game.act(b.dataset.choice);
     el.remove(); if (speech === el) speech = null;
@@ -1191,9 +1227,9 @@ function bindInput() {
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), live: false, tap: touches.size === 0 });
     for (const t of touches.values()) { t.sx = t.x; t.sy = t.y; t.live = false; if (touches.size > 1) t.tap = false; }
     pinch = null; canvas.setPointerCapture(e.pointerId);
-    // press and hold on the hatchling, Mrs. Birdsong or Button opens Look Closer (D-031); an ordinary tap keeps its meaning
+    // press and hold on the hatchling, the Angler, Mrs. Birdsong or Button opens Look Closer (D-031); an ordinary tap keeps its meaning
     clearTimeout(holdTimer);
-    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', button: 'button' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
+    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', angler: 'angler', button: 'button' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
   });
   canvas.addEventListener('pointermove', e => {
     const t = touches.get(e.pointerId); if (!t) return;
