@@ -879,3 +879,22 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 **3. The little one goes into the Nest with you.** You come out with marmalade on your sleeve, and they come out with it on their whole face. This settles one of the questions D-101 left open.
 
 **4. The order.** The resident skill, then Mrs. Birdsong's sculpt, then the Gardener, Bramble and the rest. Clover, Peregrine, Fern, Nettle, the Cartographer and Wisp wait for their clips before they're sculpted, as D-098 says. Anyone still without clips on December 27, the last safe day before Meshy ends, is sculpted from their sheet then. Serena says when someone's clips are ready, and that person moves up. (The first version of this entry said the six could be sculpted sooner. That was Claude's mistake, and Serena corrected it the same day.)
+
+## D-104 · Look Closer without the buttons
+
+**December 23, 2026. Founder direction, for the plan. Not built.** Serena, on the Face, Full and Back buttons: "it's too technical and a bit much when the real game is finally official. Those are meant for us as we build."
+
+**Decided**
+
+- The finished game has no view buttons in Look Closer. The private build keeps them while we work.
+- You turn someone yourself, as in The Sims' Create a Sim.
+- Tapping gets an answer. A resident waves or does something of their own. The little ones and Button keep what they do now.
+
+Dragging to turn, pinching closer and tapping already work, so this mostly takes something away.
+
+**Suggested by Claude, not decided.** Serena said the idea may need improving.
+
+- **Nobody has to be told it turns.** When the page opens, the person comes round the last little way to face you, and that shows it.
+- **Their back is part of it.** Tap someone who's facing away and they look over their shoulder at you before they wave.
+- **A double tap comes in close, and another goes back,** for anyone holding the phone in one hand.
+- **The views stay for people who can't drag.** Arrow keys turn and zoom, and a screen reader still offers front, back and close up, with nothing drawn on the page.
