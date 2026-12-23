@@ -6909,12 +6909,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/WLD-016-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-23 (Sentinel_a023ecca278c81918b952fcc86d2105a). Momo and independent Selvedge inspected exact final PNG and three accepted references; PASS. Rounded dusty lavender felt, diffuse warm cream face centre, two inset dark bead eyes, sparse golden thread stars, one continuous upward taper; no limbs or wings, mouth, nose, ears or separate tail. Four matched views, boot scale, connected fibre, limbless underside and hover gap, rest and clearing context, quiet static, five drift poses, three hovering transition panels, two macros and six swatches. Close shadows in turnaround/static nonblocking; explicit hovering negative space is clear; arrows denote sequence. Concept art only: no measured geometry, hover height, timing, glow, accessibility or gameplay validated.",
+      "referencePaths": [
+        "concept-art/environment/WLD-016-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "COL-023-availability",

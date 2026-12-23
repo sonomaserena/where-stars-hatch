@@ -1,6 +1,6 @@
 # WLD-016 — Night Sprite anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_49cd5634806c8191bc0ce74344187310); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-23, Sentinel_a023ecca278c81918b952fcc86d2105a).
 - Assignment: WLD-016-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-016-anatomy-motion-r01.png`.
 - Pinned source: `29e4d9294b899c86199290d144c6121f963af548`.
@@ -82,5 +82,12 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, clearance, rigging, motion timing, accessibility and gameplay require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-23 (Sentinel_a023ecca278c81918b952fcc86d2105a). Momo and independent Selvedge inspected exact final PNG and three accepted references; PASS. Rounded dusty lavender felt, diffuse warm cream face centre, two inset dark bead eyes, sparse golden thread stars, one continuous upward taper; no limbs or wings, mouth, nose, ears or separate tail. Four matched views, boot scale, connected fibre, limbless underside and hover gap, rest and clearing context, quiet static, five drift poses, three hovering transition panels, two macros and six swatches. Close shadows in turnaround/static nonblocking; explicit hovering negative space is clear; arrows denote sequence. Concept art only: no measured geometry, hover height, timing, glow, accessibility or gameplay validated.
+
+- Artwork: `concept-art/environment/WLD-016-anatomy-motion-r01.png`
+- SHA-256: `e90a3925ffd84e491a8c166920107d90abe5eba91f063d03053868e50ee7e648`
+- Bytes: 2691912
