@@ -1,6 +1,6 @@
 # WLD-014 — Bat anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_59c022df59808191b271d628726d2fec); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22, Sentinel_1e585062ce448191b9c200aa35937516).
 - Assignment: WLD-014-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-014-anatomy-motion-r01.png`.
 - Pinned source: `33b87461f53bc4a348c1b6e179d2f72f66e1198c`.
@@ -82,5 +82,12 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-22 (Sentinel_1e585062ce448191b9c200aa35937516). Momo and independent Selvedge opened exact final PNG and three approved references; PASS. Plum cocoa felt, rose inner ears, two mauve wing forelimbs, wing thumb and four-ray study, five-toed hind foot, inverted folded hang, corrected foot release showing an air gap and body-connected feet, five poses, canopy distance, quiet static, two macros and six swatches. Nonblocking front extended vs folded other views, some pose digits simplified, grasp/return schematic contact, tail membrane subtle. Technical diagrams and plan govern. Concept art only; no measured rig, clearance, motion, accessibility or gameplay validation.
+
+- Artwork: `concept-art/environment/WLD-014-anatomy-motion-r01.png`
+- SHA-256: `824ff9a4ebe4176f0eb8644905740fd0fd97da9dbd4099bcea726d754215b8b4`
+- Bytes: 2537492

@@ -6867,12 +6867,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/WLD-014-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-22 (Sentinel_1e585062ce448191b9c200aa35937516). Momo and independent Selvedge opened exact final PNG and three approved references; PASS. Plum cocoa felt, rose inner ears, two mauve wing forelimbs, wing thumb and four-ray study, five-toed hind foot, inverted folded hang, corrected foot release showing an air gap and body-connected feet, five poses, canopy distance, quiet static, two macros and six swatches. Nonblocking front extended vs folded other views, some pose digits simplified, grasp/return schematic contact, tail membrane subtle. Technical diagrams and plan govern. Concept art only; no measured rig, clearance, motion, accessibility or gameplay validation.",
+      "referencePaths": [
+        "concept-art/environment/WLD-014-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "WLD-015-anatomy-motion",
