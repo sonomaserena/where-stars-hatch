@@ -1,0 +1,23 @@
+Contacts, in the Angler's own units (they stand about 1.9 tall). angler_moves.py, December 23, 2026
+Idle      lowest shoe -0.002 to -0.002; coat under trousers +0.022 to +0.025 
+Walk      coat under trousers +0.010 to +0.030 
+Greeting  lowest shoe -0.002 to -0.002; coat under trousers +0.005 to +0.023 
+Sit       lowest shoe -0.018 to -0.002; coat under trousers +0.000 to +0.027 
+Jog       coat under trousers +0.000 to +0.005 
+Fish      rod to hand -0.007 to -0.007; lowest shoe +0.000 to +0.000; coat under trousers +0.017 to +0.030 ; reach short by 0.000
+Lift      rod to hand -0.007 to -0.007; lowest shoe +0.000 to +0.000; coat under trousers +0.027 to +0.055 ; reach short by 0.000
+MakeRoom  rod to hand -0.007 to -0.007; lowest shoe +0.000 to +0.000; coat under trousers +0.002 to +0.045; hand to bench +0.001 to +0.011 ; reach short by 0.011
+Brim      lowest shoe -0.002 to -0.002; coat under trousers +0.017 to +0.023 ; reach short by 0.000
+Button    lowest shoe +0.000 to +0.000; coat under trousers +0.000 to +0.000 ; reach short by 0.000
+
+Trousers coming through the coat, seen from 36 directions. angler_legs.py
+Idle      leg through the coat: 0.20% of points at most, 9 of 5981 visible at 0.42s
+Walk      leg through the coat: 0.17% of points at most, 4 of 5981 visible at 1.00s
+Greeting  leg through the coat: 0.00% of points at most, 0 of 5981 visible
+Sit       leg through the coat: 0.02% of points at most, 0 of 5981 visible
+Jog       leg through the coat: 0.22% of points at most, 5 of 5981 visible at 0.42s
+Fish      leg through the coat: 0.02% of points at most, 0 of 5981 visible
+Lift      leg through the coat: 0.03% of points at most, 0 of 5981 visible
+MakeRoom  leg through the coat: 4.00% of points at most, 5 of 5981 visible at 1.67s
+Brim      leg through the coat: 0.27% of points at most, 10 of 5981 visible at 0.58s
+Button    leg through the coat: 0.02% of points at most, 0 of 5981 visible

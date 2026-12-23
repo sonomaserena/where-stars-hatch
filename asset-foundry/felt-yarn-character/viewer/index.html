@@ -38,7 +38,7 @@ const picture = async url => { const a = await new Promise((ok, no) => app.asset
 const HERSELF = new URLSearchParams(location.search).has('full') ? WHO.full : WHO.model, near = f => new URL(f, location.href).href;
 fy.draco({ js: near('draco/draco_decoder_gltf.js'), wasm: near('draco/draco_decoder_gltf.wasm'), workers: 2 });
 const asset = await new Promise((ok, no) => app.assets.loadFromUrlAndFilename(near(HERSELF), HERSELF, 'container', (err, a) => err ? no(err) : ok(a))).catch(e => { say('That one couldn’t be fetched. Check your connection and reload the page.'); throw e; });
-const doll = fy.stand(asset.resource, { grain: await picture('felt-grain.webp') }), her = doll.entity, cloth = doll.cloth; app.root.addChild(her);
+const doll = fy.stand(asset.resource, { grain: await picture('felt-grain.webp'), looks: WHO.looks }), her = doll.entity, cloth = doll.cloth; app.root.addChild(her);
 her.addComponent('anim', { activate: true, speed: 1 }); for (const a of asset.resource.animations) if (['Idle', 'Walk', 'Greeting'].includes(a.resource.name)) her.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, a.resource.name !== 'Greeting');
 const bone = n => her.findByName(n), head = bone('Head'), armL = bone('UpperArm.L'), armR = bone('UpperArm.R'), glasses = bone('Glasses'), rest = glasses?.getLocalPosition().clone(), arms = WHO.armsIn ?? 0; if (!glasses) $('peek').hidden = true;
 

@@ -198,11 +198,11 @@ tint = np.where(rng.random(K) < .55, rng.uniform(.15, .75, K), 0)[:, None]; tint
 for i in range(seg + 1):
     q = i / seg; x = p + d * (ln * q)[:, None] + s_ * (bend * ln * q * q * .5 + ln * .05 * np.sin(q * 4 + roll * 3))[:, None] + n * (lift * ln * np.sin(q * 2.3) + .0012)[:, None]; w_ = (wd * (1 - .75 * q) * .5)[:, None]
     for sg in (-1, 1): P_.append(x + side * w_ * sg); N_.append(n); C_.append(cc)
-brow = []
+brow = []; BROW = CFG.get('face', {}).get('browThick', 1); EYE = CFG.get('face', {}).get('eyeSize', [1, 1]); LASHES = CFG.get('face', {}).get('lashes', True)          # 1, [1, 1] and True are Mrs. Birdsong's
 for q in X.get('brows', []):
-    q = np.array(q); M_ = 420; u_ = rng.uniform(.03, .90, M_); s0 = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; at0 = lambda v_: np.stack([np.interp(v_ * s0[-1], s0, q[:, k]) for k in range(3)], 1); t0 = at0(u_ + .05) - at0(u_); t0 /= np.linalg.norm(t0, axis=1)[:, None]; a_ = rng.uniform(-1.5, 1.5, M_); up_ = np.array([0, 0, 1.]) - t0 * t0[:, [2]]; up_ /= np.linalg.norm(up_, axis=1)[:, None]; sd_ = np.cross(t0, up_); no = up_ * np.cos(a_)[:, None] + sd_ * np.sin(a_)[:, None]; rad = .0128 * np.sin(np.pi * u_) ** .5; brow.append((at0(u_) + no * rad[:, None], no, t0 * rng.choice([-1, 1], M_)[:, None] + rng.normal(size=(M_, 3)) * .28))
+    q = np.array(q); M_ = 420; u_ = rng.uniform(.03, .90, M_); s0 = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; at0 = lambda v_: np.stack([np.interp(v_ * s0[-1], s0, q[:, k]) for k in range(3)], 1); t0 = at0(u_ + .05) - at0(u_); t0 /= np.linalg.norm(t0, axis=1)[:, None]; a_ = rng.uniform(-1.5, 1.5, M_); up_ = np.array([0, 0, 1.]) - t0 * t0[:, [2]]; up_ /= np.linalg.norm(up_, axis=1)[:, None]; sd_ = np.cross(t0, up_); no = up_ * np.cos(a_)[:, None] + sd_ * np.sin(a_)[:, None]; rad = .0128 * BROW * np.sin(np.pi * u_) ** .5; brow.append((at0(u_) + no * rad[:, None], no, t0 * rng.choice([-1, 1], M_)[:, None] + rng.normal(size=(M_, 3)) * .28))
 if brow:
-    bp, bn, bd = (np.concatenate([q[i] for q in brow]) for i in range(3)); bd /= np.linalg.norm(bd, axis=1)[:, None]; bs_ = np.cross(bn, bd); Bk = len(bp); bl = rng.uniform(.014, .034, Bk); bc = lin(np.array(CFG.get('browColour', [196, 182, 176])) / 255. * rng.uniform(.80, 1.12, Bk)[:, None]).clip(0, 1); bw = rng.uniform(.0010, .0017, Bk)
+    bp, bn, bd = (np.concatenate([q[i] for q in brow]) for i in range(3)); bd /= np.linalg.norm(bd, axis=1)[:, None]; bs_ = np.cross(bn, bd); Bk = len(bp); bl = rng.uniform(.014, .034, Bk) * BROW; bc = lin(np.array(CFG.get('browColour', [196, 182, 176])) / 255. * rng.uniform(.80, 1.12, Bk)[:, None]).clip(0, 1); bw = rng.uniform(.0010, .0017, Bk)
     for i in range(seg + 1):
         q = i / seg; x = bp + bd * (bl * q)[:, None] + bn * (bl * .16 * np.sin(q * 2.6) + .0006)[:, None]; w_ = (bw * (1 - .7 * q) * .5)[:, None]
         for k_, sg in enumerate((-1, 1)): j_ = 2 * i + k_; P_[j_] = np.r_[P_[j_], x + bs_ * w_ * sg]; N_[j_] = np.r_[N_[j_], bn]; C_[j_] = np.r_[C_[j_], bc]
@@ -228,7 +228,7 @@ def tube(pts, r, rgb, ply, shape=None, seg=10, Q=7, sk=True):
     v = c[:, None] + nn * (r * e)[:, None, None]; tw = .5 + .5 * np.sin((u[:, None] * ply + a[None] / np.pi) * 2 * np.pi); col = lin(np.array(rgb) / 255.)[None, None] * (.84 + .24 * tw)[:, :, None]; f = [[i * (Q + 1) + j + o for o in (0, 1, Q + 1, 1, Q + 2, Q + 1)] for i in range(seg) for j in range(Q)]; near = tree.query(c[seg // 2])[1]; k = (seg + 1) * (Q + 1)
     return v.reshape(-1, 3), nn.reshape(-1, 3), col.reshape(-1, 3), np.array(f).reshape(-1, 3), np.repeat(J[[near]], k, 0), np.repeat(W[[near]], k, 0)
 def join(parts): o = np.cumsum([0] + [len(q[0]) for q in parts[:-1]]); return [np.concatenate([q[i] for q in parts]) if i != 3 else np.concatenate([q[3][:, ::-1] + k for q, k in zip(parts, o)]) for i in range(6)]
-arch = lambda e: (lambda u: .02 + .98 * np.sin(np.pi * u).clip(0) ** e); th = ([tube(t['p'], .0058 if t['k'] == 'welt' else .0072, (250, 208, 136), 3) for t in X.get('threads', [])] + [tube(q, .013, [c_ * .965 for c_ in CFG['browColour']] if 'browColour' in CFG else (190, 175, 168), 7, arch(.5), 24) for q in X.get('brows', [])] + ([tube(X['smile'], .0040, (112, 56, 44), 12, arch(.5), 30)] if 'smile' in X else []))
+arch = lambda e: (lambda u: .02 + .98 * np.sin(np.pi * u).clip(0) ** e); th = ([tube(t['p'], .0058 if t['k'] == 'welt' else .0072, (250, 208, 136), 3) for t in X.get('threads', [])] + [tube(q, .013 * BROW, [c_ * .965 for c_ in CFG['browColour']] if 'browColour' in CFG else (190, 175, 168), 7, arch(.5), 24) for q in X.get('brows', [])] + ([tube(X['smile'], .0040, (112, 56, 44), 12, arch(.5), 30)] if 'smile' in X else []))
 if th: th = join(th); meshes.append({'name': 'Thread', 'primitives': [{'attributes': skinned(th[0], th[1], None, th[2], th[4], th[5]), 'indices': ind(th[3]), 'material': material('Thread', [1, 1, 1], doubleSided=True)}]})
 
 # eyes and glasses ride her head as their own pieces, so she can blink and the glasses can slide
@@ -250,7 +250,7 @@ if 'eye' in X:
         nodes.append({'name': name, 'mesh': len(meshes) - 1, 'translation': inH(o[None])[0].tolist()}); ride.append(len(nodes) - 1)
     eyeM = material('Eye felt', lin(np.array([.095, .082, .090]))); litM = material('Eye light', lin(np.array([1, .975, .94])), emissiveFactor=[.55, .52, .48]); ex, ey = eye['ex'], eye['ey']
     for sx, k in ((1, 'L'), (-1, 'R')):
-        o = [sx * ex, ey, float(Zg[6, 5, 2])]; v, n, f = disc(ex, ey, .0365, .068, .003, .010, sx); v2, n2, f2 = disc(ex - sx * .008, ey + .034, .0095, .0132, .0125, .002, sx, 4, 20)
+        o = [sx * ex, ey, float(Zg[6, 5, 2])]; v, n, f = disc(ex, ey, .0365 * EYE[0], .068 * EYE[1], .003, .010, sx); v2, n2, f2 = disc(ex - sx * .008 * EYE[0], ey + .034 * EYE[1], .0095 * EYE[0], .0132 * EYE[1], .0125, .002, sx, 4, 20)
         mid = np.array([sx * ex, ey, 0]); face_ = lambda q: map_coordinates(Zg[:, :, 2], [(q[:, 1] - Zg[0, 0, 1]) / (Zg[-1, 0, 1] - Zg[0, 0, 1]) * (E_['ny'] - 1), (np.abs(q[:, 0]) - Zg[0, 0, 0]) / (Zg[0, -1, 0] - Zg[0, 0, 0]) * (E_['nx'] - 1)], order=1, mode='nearest')
         def lid(q, back=0):                                            # shut along the curve of her face, standing a little proud so the middle of the blink never dips into it
             z = (q - mid) * [1.15, .10, 1] + mid; z[:, 2] += face_(z) - face_(q) + .008 - back; return z
@@ -265,6 +265,7 @@ if 'eye' in X:
     stitch = lambda sx, a, b_, up: wire(lambda u: [sx * (ex + a[0] + (b_[0] - a[0]) * u), ey + a[1] + (b_[1] - a[1]) * u, zz(a, up) + (zz(b_, up) - zz(a, up)) * u], .0024, seg=4, Q=6); lashM = material('Lash thread', lin(np.array([.25, .16, .13])), doubleSided=True)
     for sx, k in ((1, 'L'), (-1, 'R')):
         up_ = [stitch(sx, a, b_, .004) for a, b_ in (((.022, .056), (.034, .082)), ((.030, .046), (.050, .066)), ((.012, .064), (.016, .088)))]; dn_ = [stitch(sx, a, b_, .013) for a, b_ in (((.028, -.003), (.040, -.027)), ((.039, .000), (.058, -.016)), ((.014, -.005), (.019, -.032)))]
+        if not LASHES: up_, dn_ = ([(q[0] * 1e-3 + [sx * ex, ey, zz((0, 0), -.05)], *q[1:]) for q in s] for s in (up_, dn_))          # still there for the blink to find, but tucked away behind the eye
         o = np.cumsum([0] + [len(q[0]) for q in up_[:-1]]); piece('Lashes.' + k, *[np.concatenate([q[i] for q in up_]) for i in (0, 1)], np.concatenate([q[2] + b_ for q, b_ in zip(up_, o)]), lashM, [sx * ex, ey, 0.], shut=np.concatenate([q[0] for q in dn_]))
     if 'bridge' in X:
         Z = X['bridge'] - .006; gy = eye['gy']; w = []
