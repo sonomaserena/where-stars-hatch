@@ -41,7 +41,7 @@ void main(){vec3 n=normalize(vN),v=normalize(view_position-vW);mat3 M=mat3(m0,m1
  c=k<0.?mix(c,c*dk,clamp(-k*3.,0.,1.)*mix(1.,.80,under)):mix(c,li,clamp(k*2.4,0.,1.)*mix(.50,.72,under));
  float line=body*smoothstep(.042,.010,abs(vP.y-lip(vP.z)-.004+h2*.02))*smoothstep(.62,.95,vP.z);c=mix(c,c*vec3(.44,.38,.26),line*.80);
  vec3 no=(vec3(abs(vP.x),vP.yz)-vec3(${P.X.nose.map(f3).join(',')}))/vec3(.075,.055,.10);c=mix(c,vec3(.17,.16,.09),body*smoothstep(1.15,.55,length(no)));
- c*=1.-edge*.22;c*=mix(vec3(1.),vec3(1.045,.985,.90),(1.-under)*(1.-max(warm,toe)));                                                                        // the little shadow a sewn-on patch throws
+ c*=1.-edge*.22;c*=mix(vec3(1.),vec3(1.045,.985,.90),(1.-under)*(1.-max(warm,toe)));c=mix(c,c*vec3(1.13,1.0,.80),${f3(P.X.gold||0)}*(1.-under)*(1.-max(warm,toe)));                                                                        // the little shadow a sewn-on patch throws
  vec3 bump=g*mix(1.35,.35,max(under,max(warm,toe)))+g2*mix(.55,.85,max(under,max(warm,toe)));vec3 nn=normalize(n+bump-n*dot(bump,n));
  vec3 N=normalize(M*nn);vec3 o=lit(c,N,vC.a,v);
  o=mix(o,o*vec3(1.03,.99,.93),under*(1.-smoothstep(.35,1.,.5+.5*dot(N,uLight))*vC.a));          // cream wool goes warm in the shade, never grey

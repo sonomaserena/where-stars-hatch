@@ -12,7 +12,7 @@ export function frogParts(bytes) {
   const up = bones.map(() => -1); bones.forEach((b, i) => (b.children || []).forEach(k => { up[k] = i; }));
   const rest = []; bones.forEach((b, i) => { rest[i] = up[i] < 0 ? [...b.translation] : v.add(rest[up[i]], b.translation); });
   const X = { ...json.extras, at: Object.fromEntries(bones.map((b, i) => [b.name, rest[i]])) };
-  return { kind: 'frog', cloth: frogCloth, X, bones: bones.map((b, i) => ({ name: b.name, up: up[i], at: b.translation, rest: rest[i], scale: [1, 1, 1] })),
+  return { kind: X.gold ? 'frog' : 'frog-first', cloth: frogCloth, X, bones: bones.map((b, i) => ({ name: b.name, up: up[i], at: b.translation, rest: rest[i], scale: [1, 1, 1] })),
     coat: { pos: read(g, at.POSITION, 3), nor: read(g, at.NORMAL, 3), col: read(g, at.COLOR_0, 4), jnt: read(g, at.JOINTS_0, 4), wgt: read(g, at.WEIGHTS_0, 4), zone: read(g, at._ZONE, 1), cut: read(g, at._SPOT, 1), idx: read(g, prim.indices, 1) } };
 }
 
@@ -47,7 +47,7 @@ export function hop(u, far = 3.4, high = 1.7, small = 0) {
   // the hind feet: the heels peel up, the toes push off last, the legs trail straight out behind, then swing forward and fold
   const trail = ez(H.off - 0.02, H.off + 0.13, u) * (1 - ez(H.touch - 0.13, H.land + 0.10, u)) * (1 - small), home = ez(H.off, H.land + 0.02, u) * far, arch = bell(H.touch - 0.14, H.touch + 0.04, H.land + 0.14, u);
   p.hp = small ? bell(H.off - 0.05, H.off + 0.10, H.touch, u) * 0.22 : lerp(ez(H.down + 0.05, H.off + 0.04, u) * 0.85 * (1 - ez(H.touch, H.land + 0.10, u)), 2.45, trail); p.hs = trail;
-  p.hz = small ? 0 : lerp(home, p.bz - 5.62, trail); p.hy = small ? ez(H.off - 0.03, H.off + 0.05, u) * (1 - ez(H.touch - 0.05, H.touch + 0.01, u)) * Math.max(0, p.by) * 0.62 : Math.max(0, trail * (p.by - 0.20)) + arch * 0.50;
+  p.hz = small ? 0 : lerp(home, p.bz - 5.50, trail); p.hy = small ? ez(H.off - 0.03, H.off + 0.05, u) * (1 - ez(H.touch - 0.05, H.touch + 0.01, u)) * Math.max(0, p.by) * 0.62 : Math.max(0, trail * (p.by - 0.20)) + arch * 0.50;
   p.air = ez(H.off, H.off + 0.1, u) * (1 - ez(H.touch - 0.06, H.touch + 0.02, u)); p.puff = 0.05;
   return p;
 }

@@ -67,7 +67,7 @@ for nme,par,pos in BONES:
 nodes.append(dict(name='felt-frog',mesh=0,skin=0)); bl+=b'\0'*(-len(bl)%4)
 js=dict(asset=dict(version='2.0',generator='felt frog build_model.py'),scene=0,scenes=[dict(nodes=[0,len(BONES)])],nodes=nodes,meshes=[dict(name='felt-frog',primitives=[dict(attributes=at,indices=ii,material=0)])],
  materials=[dict(name='Felt coat',pbrMetallicRoughness=dict(baseColorFactor=[1,1,1,1],metallicFactor=0,roughnessFactor=.9))],skins=[dict(joints=list(range(len(BONES))),inverseBindMatrices=ibm,skeleton=0)],accessors=ac,bufferViews=bv,buffers=[dict(byteLength=len(bl))],
- extras=dict(sheet='WLD-005-anatomy-motion-r01',ball=R(F.BALL),nose=R(F.NOSE),bead=R(F.BEAD),pivot=R(PIVOT)))
+ extras=dict(sheet='WLD-005-anatomy-motion-r01',gold=.42,ball=R(F.BALL),nose=R(F.NOSE),bead=R(F.BEAD),pivot=R(PIVOT)))
 jb=json.dumps(js,separators=(',',':')).encode(); jb+=b' '*(-len(jb)%4)
 open('felt-frog.glb','wb').write(struct.pack('<4sII',b'glTF',2,28+len(jb)+len(bl))+struct.pack('<I4s',len(jb),b'JSON')+jb+struct.pack('<I4s',len(bl),b'BIN\0')+bl)
 print('verts',len(v),'tris',len(t),'bones',len(BONES),'bytes',28+len(jb)+len(bl),'bounds',v.min(0).round(2),v.max(0).round(2))

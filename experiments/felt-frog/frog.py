@@ -10,13 +10,13 @@ def rx(a): c,s=np.cos(a),np.sin(a); return np.array([[1,0,0],[0,c,-s],[0,s,c]])
 def lumps(p,k=1): return k*(.016*noise(p*3+3)+.012*noise(p*7+5))
 
 # ---------- body and head ----------
-BELLY=.31                                             # the gap the sheet's clearance panel asks for
+BELLY=.165                                            # the gap the sheet's clearance panel asks for
 TILT=rx(np.radians(-29))                              # his back climbs from rump to brow
 EYE,EYE_N=V(.92,2.72,1.16),nrm(V(.50,.12,.86))
 def body0(p):
     q=(p-V(0,1.40,-.62))@TILT
     d=ell(q,V(0,0,0),V(1.40,1.0,1.82))
-    d=smin(d,ell(p,V(0,1.06,.34),V(1.42,.86,1.0)),.45)       # chest
+    d=smin(d,ell(p,V(0,.98,.34),V(1.47,.88,1.02)),.45)       # chest
     d=smin(d,ell(p,V(0,1.72,.94),V(1.28,.80,1.10)),.50)      # throat
     d=smin(d,ell(p,V(0,2.22,1.10),V(1.46,.55,1.17)),.18)     # the broad flat head
     d=smax(d,BELLY-p[...,1],.34)
@@ -51,7 +51,7 @@ def rim(p):
     q=side(p)-(EYE+EYE_N*.445); h=q@EYE_N; r=np.linalg.norm(q-h[...,None]*EYE_N,axis=-1); return np.sqrt((r-.322)**2+(h*.85)**2)-.070+.006*noise(p*16)
 
 # ---------- hind leg: hip, knee, heel, and a long foot with five webbed toes ----------
-HIP,KNEE,HEEL=V(1.18,.84,-1.32),V(1.96,1.02,-.16),V(1.14,.27,-1.62)
+HIP,KNEE,HEEL=V(1.10,.92,-1.30),V(1.80,1.14,-.16),V(1.08,.27,-1.62)
 def thigh(p): return smin(cap(p,HIP,KNEE,.56,.58),ell((p-(HIP+KNEE)/2)@_along(HIP,KNEE),V(0,0,0),V(.60,.70,1.05)),.12)+lumps(p)
 def _along(a,b): f=nrm(b-a); r=nrm(np.cross(V(0,1,0),f)); return np.stack([r,np.cross(f,r),f],1)
 def shin(p): return cap(p,KNEE,HEEL,.42,.265)+lumps(p,.8)
