@@ -29,3 +29,13 @@ for v in ('front', 'side', 'back'):
         c, m = C, M
     a = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.4)[..., None]; f = f'{A}CH-02-r02-{v}.png'; cv2.imwrite(f, (c * a + CREAM * (1 - a)).clip(0, 255).astype(np.uint8)); done[v] = {'file': f, 'sha256': sha(f), 'from': [f'{A}CH-02-open-{v}.png'] + ([f'{T}{v}.png'] if v != 'side' else [])}
 json.dump({'edits': f'arms already open and glasses off; legs taken whole from the approved art and moved apart {OUT} px each of 1536; paper evened', 'views': done}, open(A + 'reference-r02.json', 'w'), indent=1)
+
+# her head and collar alone, larger, so the sculpt's detail goes into her hair. The shading between strands is made a little crisper, because Meshy reads yarn from its shadows. Nothing is redrawn.
+SIDE, COLLAR = 960, 712; heads = {}
+for v in ('front', 'side', 'back'):
+    c = cv2.imread(f'{A}CH-02-r02-{v}.png').astype(float); m = np.abs(c - CREAM).sum(2) > 40; m[COLLAR:] = False; xs = np.nonzero(m[600:680].any(0))[0]; l, r = np.nonzero(m[630:640].any(0))[0][[0, -1]]
+    neck = np.arange(len(c)); wide = np.zeros_like(m); wide[640:] = (neck < l - 14) | (neck > r + 14); m &= ~wide; a = cv2.GaussianBlur((m).astype(np.float32), (0, 0), 1.2)[..., None]; c = c * a + CREAM * (1 - a)
+    xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; x, y = (xs[0] + xs[-1]) // 2 - SIDE // 2, (ys[0] + ys[-1]) // 2 - SIDE // 2; p = 200; c = cv2.copyMakeBorder(c, p, p, p, p, cv2.BORDER_CONSTANT, value=CREAM.tolist())[y + p:y + p + SIDE, x + p:x + p + SIDE]
+    q = cv2.resize(c, (1536, 1536), interpolation=cv2.INTER_LANCZOS4); g = q.mean(2, keepdims=True); fine = g - cv2.GaussianBlur(g, (0, 0), 7)[..., None]; hair = cv2.GaussianBlur((np.abs(q - CREAM).sum(2) > 60).astype(np.float32), (0, 0), 3)[..., None]
+    f = f'{A}CH-02-head-{v}.png'; cv2.imwrite(f, (q + .55 * fine * hair).clip(0, 255).astype(np.uint8)); heads[v] = {'file': f, 'sha256': sha(f), 'from': f'{A}CH-02-r02-{v}.png'}
+json.dump({'edits': f'head and collar only, enlarged {1536 / SIDE:.2f} times, shading a little crisper', 'views': heads}, open(A + 'reference-head.json', 'w'), indent=1)

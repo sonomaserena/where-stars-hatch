@@ -1,0 +1,20 @@
+{
+ "edits": "head and collar only, enlarged 1.60 times, shading a little crisper",
+ "views": {
+  "front": {
+   "file": "assets/mrs-birdsong/reference/CH-02-head-front.png",
+   "sha256": "69280cc316d64b177ebc05b016da71fed719f91151b2716cfb2322eb7ef249e2",
+   "from": "assets/mrs-birdsong/reference/CH-02-r02-front.png"
+  },
+  "side": {
+   "file": "assets/mrs-birdsong/reference/CH-02-head-side.png",
+   "sha256": "ad9c1dfa225296a7185cb923a730c7a163fd900789873b0c0933de5e60734456",
+   "from": "assets/mrs-birdsong/reference/CH-02-r02-side.png"
+  },
+  "back": {
+   "file": "assets/mrs-birdsong/reference/CH-02-head-back.png",
+   "sha256": "ca8923d44feb76cf848b37e89c3862b5fccb66d35c44a056afaabf158c2fea9e",
+   "from": "assets/mrs-birdsong/reference/CH-02-r02-back.png"
+  }
+ }
+}
