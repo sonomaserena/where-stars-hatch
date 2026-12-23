@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-016-anatomy-motion-r01",
+  "planSha256": "7bebb8a1aaf3dc72951d7834bae8659575e2b8c486fa8ef282f25ed0dc3167bf",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-016 Night Sprite in COL-023 bottom-right cell: compact round fuzzy dusty lavender wool spirit with a soft warm cream glowing face centre, two inset black bead eyes, one continuous asymmetrical swept upward tapering rear wisp. Tiny sparse golden star stitches/light accents in wool, not a star-shaped body. No mouth, nose, limbs, ears, wings, antennae, separate tail or shell. Taper is a continuous extension of the same body.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Dusty Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Moon Pearl",
+      "hex": "#E8E4F5",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Warm Cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Honey Amber",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Mulberry Ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Twilight Indigo",
+      "hex": "#34365F",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "overview",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Exact Night Sprite identity",
+      "required": true
+    },
+    {
+      "id": "snail",
+      "path": "concept-art/environment/WLD-015-anatomy-motion-r01.png",
+      "role": "Field guide layout and textile glow restraint only; no snail anatomy",
+      "required": true
+    },
+    {
+      "id": "woodland",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Approved magical clearing/night lighting",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Round lavender face, two bead eyes and cream glow; taper behind.",
+      "purpose": "Front",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Exact fuzzy sphere and single swept connected wisp.",
+      "purpose": "Three-quarter",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "True side",
+      "required": true,
+      "subject": "Round body, one visible eye at leading edge, taper joins smoothly.",
+      "purpose": "True side",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Back of head and single continuous wisp, no eyes on rear.",
+      "purpose": "Rear",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny hovering creature beside resident felt boot, clear gap.",
+      "purpose": "Relative scale",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Body and wisp",
+      "required": true,
+      "subject": "No wings or fins; softly outlined continuous shape.",
+      "purpose": "Body and wisp",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "No limbs",
+      "required": true,
+      "subject": "Underside round wool body with no limbs or separate tail.",
+      "purpose": "No limbs",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Hover gap",
+      "required": true,
+      "subject": "Air gap above moss and clear rear taper.",
+      "purpose": "Hover gap",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Hover at rest",
+      "required": true,
+      "subject": "Quiet round body in moonlit magical clearing.",
+      "purpose": "Hover at rest",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Wander distance",
+      "required": true,
+      "subject": "Tiny lavender cream point in wider clearing.",
+      "purpose": "Wander distance",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still hover pose with steady gentle light.",
+      "purpose": "Quiet static",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Round body at rest, relaxed taper.",
+      "purpose": "Rest",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Ready",
+      "required": true,
+      "subject": "Slight inclination forward, taper relaxes.",
+      "purpose": "Ready",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Drift",
+      "required": true,
+      "subject": "Body glides gently and taper lengthens behind.",
+      "purpose": "Drift",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Ease",
+      "required": true,
+      "subject": "Taper softens as body slows.",
+      "purpose": "Ease",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Settle",
+      "required": true,
+      "subject": "Returns to neutral hovering posture.",
+      "purpose": "Settle",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "No contact",
+      "required": true,
+      "subject": "Unbroken gap below body, no feet or touching moss.",
+      "purpose": "No contact",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Start",
+      "required": true,
+      "subject": "Gentle forward rise from hovering rest.",
+      "purpose": "Start",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Stop",
+      "required": true,
+      "subject": "Settle in still hover; wisp relaxed.",
+      "purpose": "Stop",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Fibre and light",
+      "required": true,
+      "subject": "Cream light in lavender felt fibres, sparse gold flecks.",
+      "purpose": "Fibre and light",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Bead and wisp",
+      "required": true,
+      "subject": "Dark inset bead eye in felt and continuous wispy wool taper.",
+      "purpose": "Bead and wisp",
+      "from": "WLD-016-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, clearance, rigging, motion timing, accessibility and gameplay require production validation."
+  ]
+}

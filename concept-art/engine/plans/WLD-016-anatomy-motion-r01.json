@@ -1,0 +1,27 @@
+{
+  "code": "WLD-016",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Night Sprite anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "29e4d9294b899c86199290d144c6121f963af548"
+    },
+    {
+      "path": "concept-art/environment/WLD-015-anatomy-motion-r01.png",
+      "commit": "29e4d9294b899c86199290d144c6121f963af548"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "29e4d9294b899c86199290d144c6121f963af548"
+    }
+  ],
+  "identity": "Exact WLD-016 Night Sprite in COL-023 bottom-right cell: compact round fuzzy dusty lavender wool spirit with a soft warm cream glowing face centre, two inset black bead eyes, one continuous asymmetrical swept upward tapering rear wisp. Tiny sparse golden star stitches/light accents in wool, not a star-shaped body. No mouth, nose, limbs, ears, wings, antennae, separate tail or shell. Taper is a continuous extension of the same body.",
+  "materials": "Needle-felted lavender wool and wispy directional fibres, diffuse cream light through wool, sparse gold thread accents, dark bead eyes, muted twilight. Keep visible textile grain and restrained glow; not glass, neon, plastic, smoke or a saturated aura.",
+  "scale": "A tiny floating creature, visibly smaller than a resident boot, with ample negative space above ground. Wander small soft point in a magical clearing, Look Closer identifiable face and taper, Little Universe subtle; illustrative only.",
+  "states": "Special night conditions, suitable conditions, rare recurring encounter in magical clearings. Slow soft drift, subtle compression and extension of the same wisp, settle into hover; quiet still equivalent, no flashing, trails, forced motion/sound or guaranteed sighting.",
+  "clearances": "No wings, fins, legs or joints. Equally clear body and continuous wisp from four angles with front eyes only; no fake appendages. Unobstructed air gap at rest, start and stop; no ground contact. No measured geometry, radius, timing or runtime behavior.",
+  "variation": "One unchanged Night Sprite in suitable special night conditions.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
