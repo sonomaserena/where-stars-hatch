@@ -1,6 +1,6 @@
 # How the residents get their bodies
 
-**Status:** Proposed, December 23, 2026. Waiting for Serena's four decisions below. Nothing here has been built or bought. Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
+**Status:** Approved by Serena, December 23, 2026, and **on hold until she says go.** Other work is under way, and she asked that nothing here start before it's finished. Nothing has been built or bought. Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
 
 ## The plan in short
 
@@ -8,20 +8,35 @@ Everyone shares the doll's skeleton and nobody shares a body. Each resident is s
 
 That covers the eleven people still to make. Mrs. Birdsong and Button are done. Wisp floats and has no legs, so they need a plan of their own.
 
-## What only Serena can decide
+## What Serena decided
 
-| | Decision | Recommendation | If she says nothing |
-| --- | --- | --- | --- |
-| 1 | Take a speed reading on her phone | Yes, before anyone else is made. The steps are [below](#the-speed-reading). | The fitting tool can go ahead. No new resident goes into the game. |
-| 2 | Whether the Angler gets their own body at step 04S of the [rollout](../design/visual-rollout.md), which now only gives them new skin while the test doll still plays them | Yes. Otherwise the stand-in gets finished and then thrown away. | 04S stays as written |
-| 3 | Meshy credits | Approve 20 for the Angler's body when we reach it, and look at the rest after that | Nothing is spent |
-| 4 | Whether Mrs. Birdsong's fuzz and short wool may thin out when she's far away. This touches the look she locked. | Only if the speed reading is poor, and only after she has seen it side by side | Her look stays exactly as it is |
+December 23, 2026:
 
-**What the credits come to.** Serena has 785. A plain sculpt costs 20, so eleven bodies are about 220. Two or three heavy coats would add 40 to 60. Retakes aren't counted.
+1. **Speed reading on her phone:** yes. The steps are [below](#the-speed-reading).
+2. **The Angler gets their own body** at step 04S of the [rollout](../design/visual-rollout.md), instead of new skin on the test doll that plays them now: yes.
+3. **Meshy:** use it freely. Her subscription ends on December 28. "we need to go all out using Meshy to not waste the credits", and "no more Meshy restrictions". This replaces asking her before each Meshy generation. It covers the credits she already has (785 that day). It doesn't cover buying more or renewing.
+4. **Mrs. Birdsong's wool:** she causes "a very slight lag when I approach her in game so whatever you need to do is fine as long as she doesn't look messed up since we finally moved to a texture I like on her skin". Her numbers may change to fix the lag. How she looks may not, her skin least of all. Compare her side by side with the accepted version before it goes in.
+
+**When she says go,** record 2, 3 and 4 in [the decisions](../design/decisions.md) and update the rules that still say to ask before using Meshy. They were left alone for now because someone else is working.
+
+## Meshy before December 28
+
+This comes first once she says go, because it has a deadline and nothing else here does. Treat December 27 as the last day.
+
+- **Check the balance first.** Whatever is being worked on now may be spending from it too.
+- **Drawings before sculpts.** Every sculpt still needs a reference with the arms and legs open and nothing hidden, or the credits buy fused limbs. Preparing those is the slow part.
+- **Spend in this order,** at 20 credits for a plain sculpt:
+  1. Bodies for all eleven people, about 220.
+  2. Coats, cardigans, aprons and ponchos as their own pieces, about 160 for eight. Real sculpted stitches also settle the worry about knitting [below](#the-order).
+  3. The hand kit, Wisp, and new knitted hats for Mrs. Birdsong (step 04R), about 80.
+  4. Things they hold and carry: the satchel, map tube, instrument, basket, lantern and tray.
+  5. Second tries at anything that came out wrong. Keep about 150 back for these until the bodies are all good.
+- **Download every model and put it in the repository the day it's made,** with its task record. Don't count on being able to download after the subscription ends.
+- **A sculpt is raw material.** Making all of them now doesn't change the order they're finished in, and nobody goes into the game until Serena accepts them.
 
 ## The order
 
-1. **Speed reading.** Mrs. Birdsong first, then with Button and a hatchling beside her. Set a limit for how much one person may draw, wool included.
+1. **Speed reading, and Mrs. Birdsong's lag.** Read her alone, then with Button and a hatchling beside her. Find out which kind of lag it is before changing anything. One hitch as she comes into view points to the phone getting her ready, so prepare her earlier. Slowness the whole time she's close points to too much wool. Thinning her at a distance wouldn't cure either one by itself. Then set a limit for how much one person may draw, wool included.
 2. **The fitting tool.** The code that fitted Mrs. Birdsong's bones is written around her measurements (`experiments/felt-mrs-birdsong/build_model.py`). Turn it into a tool that takes any sculpt and a short list of joint positions. Prove it on her original sculpt and leave her finished model alone.
 3. **Hands and grips.** One mitten with a thumb bone and a fingers bone, which can open, curl and hold. Pointing stays a separate piece, as Mrs. Birdsong's is. Each hand has a marked spot where things are held. Nettle's are knitted mittens.
 4. **The Angler.** First full run, and the first open garment. They sit most of the day in an open cardigan, and an earlier Angler's went wrong in that pose, with pointed flaps at the hem and a broken-looking chest.
@@ -31,16 +46,16 @@ That covers the eleven people still to make. Mrs. Birdsong and Button are done. 
 
 | Resident | Made separately from the body | Where it likely comes from |
 | --- | --- | --- |
-| Mallow | Apron | Blender, from the Gardener's |
+| Mallow | Apron | The Gardener's, refitted, or Meshy |
 | Juniper | Nothing large. The overalls are fitted. | |
-| Clover | Satchel. They also need a child's proportions and their own run. | Blender |
-| The Cartographer | Scarf and map tube. The braid stays with the hair, on its own bones. | Blender |
-| Peregrine | Open patchwork coat and scarf | Blender first, Meshy if it looks flat |
-| Fern | Wide cap and cable-knit poncho | Cap in Blender. The poncho is undecided. |
-| The Mothkeeper | Long coat with wide sleeves | Probably Meshy |
-| Nettle | Heavy buttoned coat and earmuffs | Coat probably Meshy, earmuffs Blender |
+| Clover | Satchel. They also need a child's proportions and their own run. | Meshy |
+| The Cartographer | Scarf and map tube. The braid stays with the hair, on its own bones. | Meshy |
+| Peregrine | Open patchwork coat and scarf | Meshy |
+| Fern | Wide cap and cable-knit poncho | Meshy |
+| The Mothkeeper | Long coat with wide sleeves | Meshy |
+| Nettle | Heavy buttoned coat and earmuffs | Meshy |
 
-**A caution about knitting.** Gemini suggested making scarves and ponchos in Blender for nothing. That suits plain felt and canvas. The yarn finish needs stitches that are really modelled, or knitting comes out as brushed felt, so Fern's poncho and any knitted scarf need a small trial first.
+**About knitting.** The yarn finish needs stitches that are really modelled, or knitting comes out as brushed felt. So knitted pieces, Fern's poncho most of all, should come from Meshy while the credits last. Plain felt and canvas can be made in Blender at any time.
 
 ## Rules for every resident
 
@@ -81,6 +96,6 @@ That line includes the first moments of loading, so it will look a little worse 
 - **Counted from the files, not measured on a phone:** Mrs. Birdsong draws about 380,000 triangles up close, and 428,000 to 440,000 in a hat. Her sculpt is about 120,000 of that. Most of the rest is fuzz, short wool and loose fibres. Only the skin and hat fibres thin out with distance.
 - **Read in the files:** she has the doll's sixteen bones and resting angles, with the joints moved, and plays the doll's five clips. Her upper arms are nearly 40% longer than the doll's.
 - **From CharacterForge's records:** an earlier Angler passed all 23 poses and still missed the fishing rod by 14 to 17 cm. In the game today the rod is placed near the Angler's lap and isn't tied to a hand.
-- **Serena's own words:** she has played with Mrs. Birdsong on her phone and reported no slowness there. Nobody has timed it.
+- **Serena's own words:** there's a very slight lag when she walks up to Mrs. Birdsong. Nobody has timed it yet, and the cause isn't known.
 - **Judged by eye:** who needs which separate pieces, and where they should come from.
 - **Not tested:** the fitting tool on anyone else, separate garments with the felt and yarn finish, and the hand kit.
