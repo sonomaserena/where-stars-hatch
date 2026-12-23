@@ -2851,11 +2851,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "plan-approved",
       "collectionId": "COL-TREES-GROUND",
       "referencePaths": [
         "concept-art/environment/trees-and-ground-cover.png"
-      ]
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/COL-001-overview-r01.md"
+      ],
+      "note": "Founder continuation authorizes one refreshed overview; artistic acceptance pending. Original registered overview retained pending supersession."
     },
     {
       "id": "T01-species-turnaround",

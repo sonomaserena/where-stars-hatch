@@ -1,0 +1,457 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-001-overview-r01",
+  "planSha256": "efd572850736446cdd7fd394dd44c6f5caaeadde8e15dc952c37642f1dd9ca25",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 6,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "T01 Cloudblossom Tree: broad cloudlike pink and cream five-petal blossom crown, curved warm sculptural trunk and root flare; spring\nT02 Lantern Willow: pink/lavender pendant paired felt leaf strands, arched sweeping trunk and front gap, fuller summer foliage; no lanterns in base\nT03 Orchard Apple Tree: short sturdy brown trunk, low wide sage-olive umbrella crown, rosy apples scattered in canopy, autumn\nT04 Woodland Tree: tall upright central leader, stacked irregular dark forest-green tiers, visible trunk beneath low shelf\nT05 Whispering Tree: aged strongly diagonal curved trunk, wide uneven mossy roots, separated flattened sage/olive crowns, open arch\nT06 Moonleaf Tree: slender twisting warm trunk, open upper fork, broad silver-blue sage leaves with pearl undersides; no emitted glow\nG01 Meadow Grass: low rounded fresh green blades with occasional removable daisies; G02 Tall Wild Grass: long sweeping folded olive blades with a few seed tips and optional lavender accents\nG03 Golden Seedgrass: honey straw narrow blades and tapered seed plumes; G04 Pondside Reeds: upright teal/sage narrow blades, slim tobacco heads, mud and blue waterline\nG05 Clover Ground Cover: low cushion of rounded three-leaf fans and removable cream heads; G06 Moonlit Grass: cool blue-sage curved blades, pale silver tips, no emissive glow\nBark grain, layered matte felt foliage, blossom stitch texture and leaf face/underside; no artificial glossy surfaces.",
+  "swatches": {
+    "lineup.materials.material-1": {
+      "name": "Blossom Rose",
+      "hex": "#E9A0AF",
+      "valueSource": "Illustrative shared reference; individual approved palettes govern"
+    },
+    "lineup.materials.material-2": {
+      "name": "Willow Lilac",
+      "hex": "#AD79AC",
+      "valueSource": "Illustrative shared reference; individual approved palettes govern"
+    },
+    "lineup.materials.material-3": {
+      "name": "Bark Brown",
+      "hex": "#906351",
+      "valueSource": "Illustrative shared reference; individual approved palettes govern"
+    },
+    "lineup.materials.material-4": {
+      "name": "Leaf Sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative shared reference; individual approved palettes govern"
+    },
+    "lineup.materials.material-5": {
+      "name": "Seed Honey",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative shared reference; individual approved palettes govern"
+    },
+    "lineup.materials.material-6": {
+      "name": "Moonleaf Blue",
+      "hex": "#94ADAD",
+      "valueSource": "Illustrative shared reference; individual approved palettes govern"
+    }
+  },
+  "references": [
+    {
+      "id": "ref-0",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "role": "Original overview and composition",
+      "required": true
+    },
+    {
+      "id": "ref-1",
+      "path": "concept-art/environment/T01-species-turnaround-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-2",
+      "path": "concept-art/environment/T02-species-turnaround-r01-corrected.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-3",
+      "path": "concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-4",
+      "path": "concept-art/environment/T03-species-turnaround-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-5",
+      "path": "concept-art/environment/T04-species-turnaround-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-6",
+      "path": "concept-art/environment/T05-species-turnaround-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-7",
+      "path": "concept-art/environment/T06-species-turnaround-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-8",
+      "path": "concept-art/environment/G01-patch-study-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-9",
+      "path": "concept-art/environment/G02-patch-study-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-10",
+      "path": "concept-art/environment/G03-patch-study-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-11",
+      "path": "concept-art/environment/G04-patch-study-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-12",
+      "path": "concept-art/environment/G05-patch-study-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    },
+    {
+      "id": "ref-13",
+      "path": "concept-art/environment/G06-patch-study-r01.png",
+      "role": "Accepted individual study",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "T01 Cloudblossom Tree",
+      "required": true,
+      "subject": "T01 Cloudblossom Tree: broad cloudlike pink and cream five-petal blossom crown, curved warm sculptural trunk and root flare; spring",
+      "purpose": "T01 Cloudblossom Tree",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "T02 Lantern Willow",
+      "required": true,
+      "subject": "T02 Lantern Willow: pink/lavender pendant paired felt leaf strands, arched sweeping trunk and front gap, fuller summer foliage; no lanterns in base",
+      "purpose": "T02 Lantern Willow",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "T03 Orchard Apple Tree",
+      "required": true,
+      "subject": "T03 Orchard Apple Tree: short sturdy brown trunk, low wide sage-olive umbrella crown, rosy apples scattered in canopy, autumn",
+      "purpose": "T03 Orchard Apple Tree",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "T04 Woodland Tree",
+      "required": true,
+      "subject": "T04 Woodland Tree: tall upright central leader, stacked irregular dark forest-green tiers, visible trunk beneath low shelf",
+      "purpose": "T04 Woodland Tree",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "T05 Whispering Tree",
+      "required": true,
+      "subject": "T05 Whispering Tree: aged strongly diagonal curved trunk, wide uneven mossy roots, separated flattened sage/olive crowns, open arch",
+      "purpose": "T05 Whispering Tree",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "T06 Moonleaf Tree",
+      "required": true,
+      "subject": "T06 Moonleaf Tree: slender twisting warm trunk, open upper fork, broad silver-blue sage leaves with pearl undersides; no emitted glow",
+      "purpose": "T06 Moonleaf Tree",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "Six distinct silhouettes and readable species shapes, no numeric measurements.",
+      "purpose": "Relative silhouettes",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "Path context",
+      "required": true,
+      "subject": "Small garden path beneath trees with meadow grass and optional verge clumps leaving continuous clear route.",
+      "purpose": "Path context",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Resident context",
+      "required": true,
+      "subject": "Small neutral cloth doll beside mature trees, illustrative only; ground details magnified separately.",
+      "purpose": "Resident context",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Meadow and Wild Grass",
+      "required": true,
+      "subject": "G01 Meadow Grass: low rounded fresh green blades with occasional removable daisies; G02 Tall Wild Grass: long sweeping folded olive blades with a few seed tips and optional lavender accents",
+      "purpose": "Meadow and Wild Grass",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Seedgrass and Reeds",
+      "required": true,
+      "subject": "G03 Golden Seedgrass: honey straw narrow blades and tapered seed plumes; G04 Pondside Reeds: upright teal/sage narrow blades, slim tobacco heads, mud and blue waterline",
+      "purpose": "Seedgrass and Reeds",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Clover and Moonlit Grass",
+      "required": true,
+      "subject": "G05 Clover Ground Cover: low cushion of rounded three-leaf fans and removable cream heads; G06 Moonlit Grass: cool blue-sage curved blades, pale silver tips, no emissive glow",
+      "purpose": "Clover and Moonlit Grass",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Shared surface details",
+      "required": true,
+      "subject": "Bark grain, layered matte felt foliage, blossom stitch texture and leaf face/underside; no artificial glossy surfaces.",
+      "purpose": "Shared surface details",
+      "from": "COL-001-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual relative measurements, materials, geometry, patch tiling, clearance, seasons and runtime validation remain production work."
+  ]
+}

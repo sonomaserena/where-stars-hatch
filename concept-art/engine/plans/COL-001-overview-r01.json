@@ -1,0 +1,71 @@
+{
+  "code": "COL-001",
+  "revision": 1,
+  "category": "tree",
+  "title": "Trees & Ground Cover",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/T01-species-turnaround-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/T02-species-turnaround-r01-corrected.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/T03-species-turnaround-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/T04-species-turnaround-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/T05-species-turnaround-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/T06-species-turnaround-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/G01-patch-study-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/G02-patch-study-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/G03-patch-study-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/G04-patch-study-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/G05-patch-study-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    },
+    {
+      "path": "concept-art/environment/G06-patch-study-r01.png",
+      "commit": "f92d2aae2bcecfee5eb1c52e0e44f4279449bad1"
+    }
+  ],
+  "identity": "T01 Cloudblossom Tree: broad cloudlike pink and cream five-petal blossom crown, curved warm sculptural trunk and root flare; spring\nT02 Lantern Willow: pink/lavender pendant paired felt leaf strands, arched sweeping trunk and front gap, fuller summer foliage; no lanterns in base\nT03 Orchard Apple Tree: short sturdy brown trunk, low wide sage-olive umbrella crown, rosy apples scattered in canopy, autumn\nT04 Woodland Tree: tall upright central leader, stacked irregular dark forest-green tiers, visible trunk beneath low shelf\nT05 Whispering Tree: aged strongly diagonal curved trunk, wide uneven mossy roots, separated flattened sage/olive crowns, open arch\nT06 Moonleaf Tree: slender twisting warm trunk, open upper fork, broad silver-blue sage leaves with pearl undersides; no emitted glow\nG01 Meadow Grass: low rounded fresh green blades with occasional removable daisies; G02 Tall Wild Grass: long sweeping folded olive blades with a few seed tips and optional lavender accents\nG03 Golden Seedgrass: honey straw narrow blades and tapered seed plumes; G04 Pondside Reeds: upright teal/sage narrow blades, slim tobacco heads, mud and blue waterline\nG05 Clover Ground Cover: low cushion of rounded three-leaf fans and removable cream heads; G06 Moonlit Grass: cool blue-sage curved blades, pale silver tips, no emissive glow\nBark grain, layered matte felt foliage, blossom stitch texture and leaf face/underside; no artificial glossy surfaces.",
+  "materials": "Matte needle felt, layered and stitched leaf edges, warm carved bark. Individual approved materials and palettes govern.",
+  "scale": "Separately normalized tree and ground study groups, common visual baseline, illustrative resident reference, no measured scale.",
+  "states": "Distinct signature states for identity; individual seasonal studies govern. Detachable decoration and accents, no inherent glow.",
+  "clearances": "Visible crown gaps, attached roots, separate leaf clusters, open path and waterline; not measured clearance.",
+  "variation": "Exactly 6 trees and 6 ground-cover identities, no changes to individual studies.",
+  "sourceStatus": "Founder continuation authorizes rendering; final artistic acceptance pending."
+}
