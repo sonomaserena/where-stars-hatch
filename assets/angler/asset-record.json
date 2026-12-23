@@ -43,10 +43,12 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Legs part to about 24% of height; arms clear below the shoulder. The cardigan is one solid with the sweater. Meshy added a third button and lost the sleeves' flare. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it.",
+      "note": "Use 01a2a386 for the body and 01a2a392-9fca for the cardigan: hollow, open at the front and sleeves, two buttons, flared. It was sculpted arms-down, so it has to be posed to the body. The body's own cardigan still has to come off, leaving the sweater. Neither is done, so the fit is untested. Closed surfaces, sliced at twelve heights, not tested in motion.",
       "evidence": [
         "assets/angler/evidence/clay-01a2a386.jpg",
-        "assets/angler/meshy/01a2a386/gaps.txt"
+        "assets/angler/meshy/01a2a386/gaps.txt",
+        "assets/angler/evidence/clay-01a2a392-9fca.jpg",
+        "assets/angler/meshy/01a2a392-9fca/gaps.txt"
       ]
     },
     "articulation": {
@@ -74,13 +76,17 @@
     {
       "path": "assets/angler/meshy/01a2a386/model.glb",
       "sha256": "91e6d1d7b5c22ba1dcd75c71f7de7dec1daf762d91e7c0367dc98bbdac23a97e"
+    },
+    {
+      "path": "assets/angler/meshy/01a2a392-9fca/model.glb",
+      "sha256": "3d36db09a9eb718f0af0fc5edefe11de9f3b005c9ebf8d30f0f432aa942e9fee"
     }
   ],
   "failures": [
     "First sculpt (01a2a381, a-pose, legs not parted): trousers fused from the ankles, sleeves fused to the cardigan. Not for building."
   ],
   "measurements": {
-    "credits": 40,
+    "credits": 60,
     "elapsedMinutes": null,
     "repairAttempts": null
   },

@@ -43,10 +43,12 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Arms clear. Apron front and back are a separate layer from about 22% to 30%. The trouser legs are joined at about 14%. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it.",
+      "note": "Use 01a2a391-9126: legs part to about 22%, arms clear, apron panels separate from about 22% to 26%, side strings clear. Closed surfaces, sliced at twelve heights, not tested in motion.",
       "evidence": [
         "assets/mallow/evidence/clay-01a2a388-b0fd.jpg",
-        "assets/mallow/meshy/01a2a388-b0fd/gaps.txt"
+        "assets/mallow/meshy/01a2a388-b0fd/gaps.txt",
+        "assets/mallow/evidence/clay-01a2a391-9126.jpg",
+        "assets/mallow/meshy/01a2a391-9126/gaps.txt"
       ]
     },
     "articulation": {
@@ -74,11 +76,17 @@
     {
       "path": "assets/mallow/meshy/01a2a388-b0fd/model.glb",
       "sha256": "d7cff172a0274499b3755779336c5985ad1ffa70465d4d5a640d26dc2658f58b"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a391-9126/model.glb",
+      "sha256": "7fa82196167b86a35369851df1008c9bbb4310b73fe54b5748768629d5520612"
     }
   ],
-  "failures": [],
+  "failures": [
+    "First sculpt (01a2a388-b0fd): same fused legs, same cause."
+  ],
   "measurements": {
-    "credits": 20,
+    "credits": 40,
     "elapsedMinutes": null,
     "repairAttempts": null
   },

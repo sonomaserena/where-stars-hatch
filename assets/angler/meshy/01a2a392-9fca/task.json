@@ -1,0 +1,21 @@
+{
+ "id": "01a2a392-9fca-7374-a51a-021f32caa34a",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 100000,
+  "topology": "triangle",
+  "images": [
+   "assets/angler/reference/CH-01-cardigan-front.png",
+   "assets/angler/reference/CH-01-cardigan-back.png"
+  ]
+ },
+ "output": {
+  "file": "assets/angler/meshy/01a2a392-9fca/model.glb",
+  "sha256": "3d36db09a9eb718f0af0fc5edefe11de9f3b005c9ebf8d30f0f432aa942e9fee"
+ }
+}
