@@ -1,0 +1,71 @@
+{
+  "code": "COL-026",
+  "revision": 1,
+  "category": "decor",
+  "title": "Four-Season Garden Dressing",
+  "references": [
+    {
+      "path": "concept-art/scenes/CF-06B-the-four-seasons.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/COL-007-overview-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/COL-012-overview-r01-page-2.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/places/ARC-001-atmosphere-r01-page-2.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/COL-035-meadow-composition-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/COL-001-overview-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/T01-species-turnaround-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/T02-species-turnaround-r01-corrected.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/T03-species-turnaround-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/T04-species-turnaround-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/T05-species-turnaround-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    },
+    {
+      "path": "concept-art/environment/T06-species-turnaround-r01.png",
+      "commit": "7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9"
+    }
+  ],
+  "identity": "Spring: powder-green buds, T01 pink/cream blossom crown, T02 sparse soft pink/lilac upper growth, T03 green blush blossoms and no ripe apples; new grass, blush tulips and cream daisies in nearby ground cover; fixed planter empty, few petals, gentle sky.\nSummer: T01 fresh layered green, T02 full pink/lavender pendants, T03 thick green with small unripe fruit, lush ground, warm sun and same empty planter with lush yellow/white ground flowers nearby.\nAutumn: T01 amber/russet with thinning foliage, T02 honey/rose thinning strands, T03 honey-green/gold with rosy apples. NAT-007 amber oak-like stitched leaves on verge, no obstacles; same empty planter, harvest gold ground flowers nearby.\nWinter: T01 bare frosted branches, T02 bare arcing whips, T03 bare branched fruitless crown. Snow on same rose shingles and banks, lavender shadow, warm windows, chimney smoke rendered as still quiet cue; same empty planter with frost, dormant ground stems. Bare deciduous forms and distant existing evergreen silhouette, no festive decorations.\nSupporting T04 Woodland Tree (tall upright staggered tiers, pale spring, forest summer, ochre autumn and bare tiered winter); T05 Whispering Tree (old diagonal trunk, arched canopy, sage spring and summer, amber autumn, bare open winter); T06 Moonleaf Tree (slender twisting open fork, pearl buds, broad silver-blue leaf summer, cool straw autumn, bare frosted winter). T04/T05/T06 shown in separate small seasonal silhouette cue strips, not new geometry. Existing approved individual studies govern.",
+  "materials": "Matte felt leaf and blossom, warm carved bark, clay star planter, layered stitched leaf litter and feathered white snow.",
+  "scale": "Illustrative same camera/pivots, no measured scale.",
+  "states": "Spring: powder-green buds, T01 pink/cream blossom crown, T02 sparse soft pink/lilac upper growth, T03 green blush blossoms and no ripe apples; new grass, blush tulips and cream daisies in nearby ground cover; fixed planter empty, few petals, gentle sky.\nSummer: T01 fresh layered green, T02 full pink/lavender pendants, T03 thick green with small unripe fruit, lush ground, warm sun and same empty planter with lush yellow/white ground flowers nearby.\nAutumn: T01 amber/russet with thinning foliage, T02 honey/rose thinning strands, T03 honey-green/gold with rosy apples. NAT-007 amber oak-like stitched leaves on verge, no obstacles; same empty planter, harvest gold ground flowers nearby.\nWinter: T01 bare frosted branches, T02 bare arcing whips, T03 bare branched fruitless crown. Snow on same rose shingles and banks, lavender shadow, warm windows, chimney smoke rendered as still quiet cue; same empty planter with frost, dormant ground stems. Bare deciduous forms and distant existing evergreen silhouette, no festive decorations.",
+  "clearances": "Same open route, no moved structures, no clutter; core winter without festive dress.",
+  "variation": "Core seasonal variation independent of cozy and festive layers; optional planter insert, quiet still alternative.",
+  "sourceStatus": "Founder continuation authorizes rendering; final artistic acceptance pending."
+}

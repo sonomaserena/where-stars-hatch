@@ -5342,8 +5342,12 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-DEC-01"
+      "status": "plan-approved",
+      "collectionId": "COL-DEC-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-026-overview-r01.md"
+      ],
+      "note": "Founder continuation authorizes single four-season overview; artistic acceptance pending."
     },
     {
       "id": "COL-027-overview",

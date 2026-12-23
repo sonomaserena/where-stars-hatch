@@ -1,0 +1,385 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-026-overview-r01",
+  "planSha256": "409c07f8247dcd4ec27b2b61b44ecb56c5050ba8bd1d5b78c64aff913361a74d",
+  "family": "system-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "cases": 4,
+      "comparison": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "conditions"
+    ]
+  },
+  "consistency": "Spring: powder-green buds, T01 pink/cream blossom crown, T02 sparse soft pink/lilac upper growth, T03 green blush blossoms and no ripe apples; new grass, blush tulips and cream daisies in nearby ground cover; fixed planter empty, few petals, gentle sky.\nSummer: T01 fresh layered green, T02 full pink/lavender pendants, T03 thick green with small unripe fruit, lush ground, warm sun and same empty planter with lush yellow/white ground flowers nearby.\nAutumn: T01 amber/russet with thinning foliage, T02 honey/rose thinning strands, T03 honey-green/gold with rosy apples. NAT-007 amber oak-like stitched leaves on verge, no obstacles; same empty planter, harvest gold ground flowers nearby.\nWinter: T01 bare frosted branches, T02 bare arcing whips, T03 bare branched fruitless crown. Snow on same rose shingles and banks, lavender shadow, warm windows, chimney smoke rendered as still quiet cue; same empty planter with frost, dormant ground stems. Bare deciduous forms and distant existing evergreen silhouette, no festive decorations.\nSupporting T04 Woodland Tree (tall upright staggered tiers, pale spring, forest summer, ochre autumn and bare tiered winter); T05 Whispering Tree (old diagonal trunk, arched canopy, sage spring and summer, amber autumn, bare open winter); T06 Moonleaf Tree (slender twisting open fork, pearl buds, broad silver-blue leaf summer, cool straw autumn, bare frosted winter). T04/T05/T06 shown in separate small seasonal silhouette cue strips, not new geometry. Existing approved individual studies govern.",
+  "swatches": {
+    "system.materials.material-1": {
+      "name": "Spring Sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative; accepted focused palettes govern"
+    },
+    "system.materials.material-2": {
+      "name": "Blossom Rose",
+      "hex": "#F6C6CE",
+      "valueSource": "Illustrative; accepted focused palettes govern"
+    },
+    "system.materials.material-3": {
+      "name": "Summer Leaf",
+      "hex": "#607A47",
+      "valueSource": "Illustrative; accepted focused palettes govern"
+    },
+    "system.materials.material-4": {
+      "name": "Autumn Honey",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative; accepted focused palettes govern"
+    },
+    "system.materials.material-5": {
+      "name": "Russet",
+      "hex": "#B76646",
+      "valueSource": "Illustrative; accepted focused palettes govern"
+    },
+    "system.materials.material-6": {
+      "name": "Winter Pearl",
+      "hex": "#E8E4F5",
+      "valueSource": "Illustrative; accepted focused palettes govern"
+    }
+  },
+  "references": [
+    {
+      "id": "ref-0",
+      "path": "concept-art/scenes/CF-06B-the-four-seasons.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-1",
+      "path": "concept-art/environment/COL-007-overview-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-2",
+      "path": "concept-art/environment/COL-012-overview-r01-page-2.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-3",
+      "path": "concept-art/places/ARC-001-atmosphere-r01-page-2.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-4",
+      "path": "concept-art/environment/COL-035-meadow-composition-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-5",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-6",
+      "path": "concept-art/environment/COL-001-overview-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-7",
+      "path": "concept-art/environment/T01-species-turnaround-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-8",
+      "path": "concept-art/environment/T02-species-turnaround-r01-corrected.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-9",
+      "path": "concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-10",
+      "path": "concept-art/environment/T03-species-turnaround-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-11",
+      "path": "concept-art/environment/T04-species-turnaround-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-12",
+      "path": "concept-art/environment/T05-species-turnaround-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    },
+    {
+      "id": "ref-13",
+      "path": "concept-art/environment/T06-species-turnaround-r01.png",
+      "role": "Accepted or registered visual source",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "system.overview.overview": {
+      "mode": "generate",
+      "label": "Matched garden composition",
+      "required": true,
+      "subject": "Fixed path, cottage, tree pivots and planter; core seasonal changes only.",
+      "purpose": "Matched garden composition",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.diagram.diagram": {
+      "mode": "generate",
+      "label": "Layer key",
+      "required": true,
+      "subject": "Core season independent of cozy planter and festive overlay; quiet static option.",
+      "purpose": "Layer key",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.cases.case-1": {
+      "mode": "generate",
+      "label": "Spring",
+      "required": true,
+      "subject": "Spring: powder-green buds, T01 pink/cream blossom crown, T02 sparse soft pink/lilac upper growth, T03 green blush blossoms and no ripe apples; new grass, blush tulips and cream daisies in nearby ground cover; fixed planter empty, few petals, gentle sky.",
+      "purpose": "Spring",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.cases.case-2": {
+      "mode": "generate",
+      "label": "Summer",
+      "required": true,
+      "subject": "Summer: T01 fresh layered green, T02 full pink/lavender pendants, T03 thick green with small unripe fruit, lush ground, warm sun and same empty planter with lush yellow/white ground flowers nearby.",
+      "purpose": "Summer",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.cases.case-3": {
+      "mode": "generate",
+      "label": "Autumn",
+      "required": true,
+      "subject": "Autumn: T01 amber/russet with thinning foliage, T02 honey/rose thinning strands, T03 honey-green/gold with rosy apples. NAT-007 amber oak-like stitched leaves on verge, no obstacles; same empty planter, harvest gold ground flowers nearby.",
+      "purpose": "Autumn",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.cases.case-4": {
+      "mode": "generate",
+      "label": "Winter",
+      "required": true,
+      "subject": "Winter: T01 bare frosted branches, T02 bare arcing whips, T03 bare branched fruitless crown. Snow on same rose shingles and banks, lavender shadow, warm windows, chimney smoke rendered as still quiet cue; same empty planter with frost, dormant ground stems. Bare deciduous forms and distant existing evergreen silhouette, no festive decorations.",
+      "purpose": "Winter",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.comparison.compare-1": {
+      "mode": "generate",
+      "label": "Planter",
+      "required": true,
+      "subject": "Planter DEC-001: identical sculpted terracotta star pot, four seasonal inserts, stable footprint off path; no final size.",
+      "purpose": "Planter",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.comparison.compare-2": {
+      "mode": "generate",
+      "label": "Leaf litter",
+      "required": true,
+      "subject": "Leaf litter NAT-007: small stitched honey, rust and olive leaves on verge, sparse/dense transition with bare path exposed.",
+      "purpose": "Leaf litter",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.comparison.compare-3": {
+      "mode": "generate",
+      "label": "Snow edge",
+      "required": true,
+      "subject": "Snow edge TER-006: feathered white snow over turf and roof, taper to exposed pavers, open route.",
+      "purpose": "Snow edge",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    },
+    "system.comparison.compare-4": {
+      "mode": "generate",
+      "label": "Other tree identities",
+      "required": true,
+      "subject": "T04, T05, T06 seasonal canopy silhouette cues, summer and winter: distinct upright tiered, curved leaning arch and silver-leaf fork; bare winter retains each skeleton.",
+      "purpose": "Other tree identities",
+      "from": "COL-026-overview plan §4",
+      "references": [
+        "ref-0",
+        "ref-1",
+        "ref-2",
+        "ref-3",
+        "ref-4",
+        "ref-5",
+        "ref-6",
+        "ref-7",
+        "ref-8",
+        "ref-9",
+        "ref-10",
+        "ref-11",
+        "ref-12",
+        "ref-13"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Measured scale, seasonal transition, material, placement, device, accessibility and gameplay validation remain production work."
+  ]
+}
