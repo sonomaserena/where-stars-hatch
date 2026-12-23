@@ -1,0 +1,28 @@
+{
+ "edits": "arms already open and glasses off; legs taken whole from the approved art and moved apart 36 px each of 1536; paper evened",
+ "views": {
+  "front": {
+   "file": "assets/mrs-birdsong/reference/CH-02-r02-front.png",
+   "sha256": "47f3f08e398133cea97f544785b0f8989205f107de9759f5611724704ca58ec0",
+   "from": [
+    "assets/mrs-birdsong/reference/CH-02-open-front.png",
+    "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png"
+   ]
+  },
+  "side": {
+   "file": "assets/mrs-birdsong/reference/CH-02-r02-side.png",
+   "sha256": "83fac34c7196cba56cc6007bc345fe3ac9f13a61654e968f7a1f44b064ab65b5",
+   "from": [
+    "assets/mrs-birdsong/reference/CH-02-open-side.png"
+   ]
+  },
+  "back": {
+   "file": "assets/mrs-birdsong/reference/CH-02-r02-back.png",
+   "sha256": "773e304a1502a3765048a1eb849e64f6464263d8a77f7f00ed19eb387f489584",
+   "from": [
+    "assets/mrs-birdsong/reference/CH-02-open-back.png",
+    "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png"
+   ]
+  }
+ }
+}
