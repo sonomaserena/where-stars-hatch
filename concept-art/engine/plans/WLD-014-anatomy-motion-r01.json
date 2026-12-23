@@ -1,0 +1,27 @@
+{
+  "code": "WLD-014",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Bat anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "33b87461f53bc4a348c1b6e179d2f72f66e1198c"
+    },
+    {
+      "path": "concept-art/environment/WLD-007-anatomy-motion-r01.png",
+      "commit": "33b87461f53bc4a348c1b6e179d2f72f66e1198c"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "33b87461f53bc4a348c1b6e179d2f72f66e1198c"
+    }
+  ],
+  "identity": "Exact WLD-014 Bat from COL-023 bottom row second cell: tiny round plum-cocoa wool body, purple-brown head, two large upright oval ears with pink inner felt, two black bead eyes, small rounded muzzle and subtle mouth, paired muted mauve textile membrane wings spread from shoulders to wrists and finger ribs, tapered warm cocoa wing edging, two small hind feet. Preserve original silhouette and face, no fangs, claws exaggerated, glowing ornament, clothing or extra limbs.",
+  "materials": "Soft fuzzy needle-felt mulberry-cocoa body, dusty rose ear lining, matte bead eyes, thin mauve-purple woven membrane with fine warm cocoa-pink fabric ribs and stitched edge; no feathers, metallic shine or plastic.",
+  "scale": "Small woodland bat, smaller body than squirrel, wingspan larger than body; scale beside resident head/hand silhouette. Wander distant gentle wing silhouette above canopy, Look Closer felt detail, Little Universe a small unobtrusive shape. Illustrative scale only.",
+  "states": "Dusk/night; suitable warmer seasons; intermittent above trees, gentle flight. Hang from sheltered branch with folded wings, release, open wings, gentle glide/flap, return and hang with wings folded. Quiet static alternative, no guaranteed sighting, no obligatory audio or frightening swoop.",
+  "clearances": "Exactly two forelimbs are wings, each with one free small thumb at wrist and four elongated membrane-supporting fingers; membrane joins flank and hind leg, wings fold naturally without merging; paired hind feet each five small grasping toes, no separate forelegs or hand on head. Small subtle tail membrane between hind legs only, not an added wing. Contact, hind-foot grasp, release and return shown; not validated rig geometry.",
+  "variation": "One unchanged bat; dusk/night warmer seasons, intermittent flight or absence.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
