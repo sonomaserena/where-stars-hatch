@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-026-overview-r01",
-  "planSha256": "409c07f8247dcd4ec27b2b61b44ecb56c5050ba8bd1d5b78c64aff913361a74d",
+  "planSha256": "5a4cc8820862176ce676612a747ee0207046a88fa354816aa4f33e441b572d0c",
   "family": "system-study@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -379,7 +379,6 @@
     }
   },
   "open": [
-    "Founder artistic acceptance pending.",
     "Measured scale, seasonal transition, material, placement, device, accessibility and gameplay validation remain production work."
   ]
 }

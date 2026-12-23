@@ -1,7 +1,7 @@
 # COL-026 — Four-Season Garden Dressing | Overview r01
 
-- Status: `approved` for rendering, founder continuation 2026-12-23 (Sentinel_03e2e6af0c108191b8aeb5dd8c72110c).
-- Lantern Workshop LW-128 · required collection overview; final artistic acceptance pending.
+- Status: `art-approved` by founder (2026-12-23, Sentinel_a9055f7db6d08191872d619f49cd3674).
+- Lantern Workshop LW-128 · required collection overview; founder accepted.
 - Target: `concept-art/environment/COL-026-overview-r01.png`; source revision 7ad508b0d9e3b5e8eebd3ca3375974f6b95736e9.
 - Reuse all accepted tree, natural-object, terrain and cottage designs. This plate compares composition only, not a replacement for focused studies or the explicit overlay comparison COL-028.
 
@@ -74,5 +74,12 @@ Supporting T04 Woodland Tree (tall upright staggered tiers, pale spring, forest 
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Measured scale, seasonal transition, material, placement, device, accessibility and gameplay validation remain production work.
+
+## Acceptance
+
+Founder accepted 2026-12-23 (Sentinel_a9055f7db6d08191872d619f49cd3674). Momo and independent Selvedge inspected exact final and 14 source hashes; PASS. Four matched garden views, fixed cottage/path and three tree pivots, blossom-green fruit-ripe fruit-bare apple sequence, empty fixed foreground star pot with four optional inserts, NAT-007 leaf litter, TER-006 exposed snow edge, T04/T05/T06 summer/winter silhouettes, six illustrative swatches and independent layer key. Nonblocking existing small cottage-side pot, slightly full pale spring willow, illustrative palette labels differ from planned chips; focused references govern. Quiet still/sound-off stated in plan rather than image. No measured geometry, placement, season, collision, device or runtime validation.
+
+- Artwork: `concept-art/environment/COL-026-overview-r01.png`
+- SHA-256: `7e98016df6d8f6256b2d345a3e402d9e5b86751640e40ae9649bf5b0cbc9fbce`
+- Bytes: 3570998

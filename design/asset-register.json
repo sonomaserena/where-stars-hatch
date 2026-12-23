@@ -5342,12 +5342,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "collectionId": "COL-DEC-01",
       "planPaths": [
         "concept-art/engine/plans/COL-026-overview-r01.md"
       ],
-      "note": "Founder continuation authorizes single four-season overview; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-23 (Sentinel_a9055f7db6d08191872d619f49cd3674). Momo and independent Selvedge inspected exact final and 14 source hashes; PASS. Four matched garden views, fixed cottage/path and three tree pivots, blossom-green fruit-ripe fruit-bare apple sequence, empty fixed foreground star pot with four optional inserts, NAT-007 leaf litter, TER-006 exposed snow edge, T04/T05/T06 summer/winter silhouettes, six illustrative swatches and independent layer key. Nonblocking existing small cottage-side pot, slightly full pale spring willow, illustrative palette labels differ from planned chips; focused references govern. Quiet still/sound-off stated in plan rather than image. No measured geometry, placement, season, collision, device or runtime validation.",
+      "referencePaths": [
+        "concept-art/environment/COL-026-overview-r01.png"
+      ]
     },
     {
       "id": "COL-027-overview",
