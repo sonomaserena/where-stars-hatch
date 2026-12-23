@@ -134,10 +134,10 @@
   },
   "branding": {
     "category": "Brand identity and opening screen",
-    "referenceIndex": "D-031; design/title-screen.md; CH-02–07, CH-13, ARC-001, T01/T02 (verify actual artistic reference and approval scope before use)",
+    "referenceIndex": "D-031 revised by D-099; design/title-screen.md; accepted BRD pages; focused CH-02–07, CH-13, ARC-001, T01/T02 remain identity references.",
     "required": "BRD-001 wordmark/emblem/icons; BRD-002 Where Wonder Sleeps master illustration, modular components and atmosphere/transition; BRD-003 responsive menu. Six assignments per register; all required.",
     "panels": "Wordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.",
-    "status": "approved creative direction; plans and artwork pending"
+    "status": "all six assignments founder art-approved Dec 23; ten exact PNGs; r02 plan records supersede r01; production verification open"
   },
   "interface": {
     "category": "Illustrated game interfaces",

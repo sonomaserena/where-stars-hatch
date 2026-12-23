@@ -9,7 +9,7 @@
     "cottageDecision": "D-027 (2026-12-10)",
     "livingRhythmDecision": "D-029 (2026-12-10)",
     "starpostDecision": "D-030 (2026-12-10)",
-    "titleScreenDecision": "D-031 (2026-12-10)",
+    "titleScreenDecision": "D-031 (2026-12-10), revised by D-099 (2026-12-23)",
     "audioRailwayOnboardingDecisions": "D-032–D-034 (2026-12-10)",
     "dollSkinDecision": "D-042 (2026-12-11)"
   },
@@ -2075,7 +2075,11 @@
       "kind": "brand-identity",
       "identityStatus": "reserved",
       "specification": "design/title-screen.md",
-      "note": "One identity; stacked/horizontal/small/monochrome marks and app icon are variants; name clearance before final adoption."
+      "note": "One identity; stacked/horizontal/small/monochrome marks and app icon are variants; name clearance before final adoption. Founder accepted updated branding concept artwork 2026-12-23; canonical artwork pointers here. See D-099 and title-screen.md. Final production and clearance remain open.",
+      "referencePaths": [
+        "concept-art/branding/BRD-001-wordmark-r01.png",
+        "concept-art/branding/BRD-001-emblem-icons-r01.png"
+      ]
     },
     {
       "id": "BRD-002",
@@ -2084,7 +2088,15 @@
       "kind": "2d-composition",
       "identityStatus": "reserved",
       "specification": "design/title-screen.md",
-      "note": "Internal scene name only; modular illustrated bedroom title scene, reusable components derived from existing identities, no new playable room or meshes."
+      "note": "Internal scene name only; modular illustrated bedroom title scene, reusable components derived from existing identities, no new playable room or meshes. Founder accepted updated branding concept artwork 2026-12-23; canonical artwork pointers here. See D-099 and title-screen.md. Final production and clearance remain open.",
+      "referencePaths": [
+        "concept-art/branding/BRD-002-bedroom-composition-r01.png",
+        "concept-art/branding/BRD-002-modular-layers-r01-page-1.png",
+        "concept-art/branding/BRD-002-modular-layers-r01-page-2.png",
+        "concept-art/branding/BRD-002-modular-layers-r01-page-3.png",
+        "concept-art/branding/BRD-002-atmosphere-transition-r01-page-1.png",
+        "concept-art/branding/BRD-002-atmosphere-transition-r01-page-2.png"
+      ]
     },
     {
       "id": "BRD-003",
@@ -2093,7 +2105,11 @@
       "kind": "interface",
       "identityStatus": "reserved",
       "specification": "design/title-screen.md",
-      "note": "Responsive live controls, first/returning player states and safe transitions; not baked into scene art."
+      "note": "Responsive live controls, first/returning player states and safe transitions; not baked into scene art. Founder accepted updated branding concept artwork 2026-12-23; canonical artwork pointers here. See D-099 and title-screen.md. Final production and clearance remain open.",
+      "referencePaths": [
+        "concept-art/branding/BRD-003-responsive-menu-r01-page-1.png",
+        "concept-art/branding/BRD-003-responsive-menu-r01-page-2.png"
+      ]
     },
     {
       "id": "PRP-031",
@@ -7245,10 +7261,16 @@
       ],
       "approach": "focus",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified",
+      "revision": 2,
+      "status": "art-approved",
       "specification": "design/title-screen.md",
-      "note": "Bespoke storybook serif exploration and primary stacked mark; horizontal, simplified, light/dark and monochrome variations, legibility, spacing and independent editable vector masters."
+      "note": "Founder approved 2026-12-23; Pilcrow r01-labelled images, Momo verified exact Drive bytes and visual receipt; r02 retrospective record supersedes old plan. Palette label on wordmark reads #F5E8CC while emblem uses #F5E6CC; unify actual production tokens against approved visual targets. Light-on-parchment alternative lockups are very faint; use contrasting variant where needed. Clear-space diagram uses W-height, independent emblem uses star height; specify separate rules and measure on exported masters. Concept art only, technical gates open.",
+      "planPaths": [
+        "concept-art/engine/plans/BRD-001-wordmark-r02.md"
+      ],
+      "referencePaths": [
+        "concept-art/branding/BRD-001-wordmark-r01.png"
+      ]
     },
     {
       "id": "BRD-001-emblem-icons",
@@ -7260,10 +7282,16 @@
       ],
       "approach": "focus",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified",
+      "revision": 2,
+      "status": "art-approved",
       "specification": "design/title-screen.md",
-      "note": "Paired-star mark and curved thread/orbital gesture; app icon/favicon sizes, masks and contrast; same brand identity."
+      "note": "Founder approved 2026-12-23; Pilcrow r01-labelled images, Momo verified exact Drive bytes and visual receipt; r02 retrospective record supersedes old plan. The monochrome examples retain faint chart details; true one-color and favicon masters must be independently authored and tested at actual sizes. Construction guides are illustrative. Concept art only, technical gates open.",
+      "planPaths": [
+        "concept-art/engine/plans/BRD-001-emblem-icons-r02.md"
+      ],
+      "referencePaths": [
+        "concept-art/branding/BRD-001-emblem-icons-r01.png"
+      ]
     },
     {
       "id": "BRD-002-bedroom-composition",
@@ -7277,10 +7305,16 @@
       ],
       "approach": "focus",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified",
+      "revision": 2,
+      "status": "art-approved",
       "specification": "design/title-screen.md",
-      "note": "Master illustrated vignette, chest, window, toys, negative space, silhouette hierarchy, warm/cool lighting, no baked text or controls."
+      "note": "Founder approved 2026-12-23; Pilcrow r01-labelled images, Momo verified exact Drive bytes and visual receipt; r02 retrospective record supersedes old plan. Portrait reflow thumbnail is a small crop-like proof, not verified mobile layout. Shelf placement map and keepsakes are schematic; exact doll identities and sizes should follow the accepted focused character art. Concept art only, technical gates open.",
+      "planPaths": [
+        "concept-art/engine/plans/BRD-002-bedroom-composition-r02.md"
+      ],
+      "referencePaths": [
+        "concept-art/branding/BRD-002-bedroom-composition-r01.png"
+      ]
     },
     {
       "id": "BRD-002-modular-layers",
@@ -7307,10 +7341,18 @@
       ],
       "approach": "group",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified",
+      "revision": 2,
+      "status": "art-approved",
       "specification": "design/title-screen.md",
-      "note": "Layered bedroom, sky/tree forms, curtains, chest and textiles; four inanimate hatchling toys, Mrs. Birdsong and Button, miniature egg/cottage/letter/flower/book/lantern, clean edges, common scene perspective and reusable transparent assets. Existing subjects are visual references, not new meshes."
+      "note": "Founder approved 2026-12-23; Pilcrow r01-labelled images, Momo verified exact Drive bytes and visual receipt; r02 retrospective record supersedes old plan. Page 2 shared baseline shows an extra bear-like standing toy in Button’s slot and the scale caption appears reversed; the labeled Button panel and approved CH-03 govern. Page 1 panel numbering orders window before sky but exploded assembly correctly puts sky behind window. Page 3 letter has decorative script-like marks; do not use readable or personal correspondence. Panels are illustrations, not transparent layer files or exact registration. Concept art only, technical gates open.",
+      "planPaths": [
+        "concept-art/engine/plans/BRD-002-modular-layers-r02.md"
+      ],
+      "referencePaths": [
+        "concept-art/branding/BRD-002-modular-layers-r01-page-1.png",
+        "concept-art/branding/BRD-002-modular-layers-r01-page-2.png",
+        "concept-art/branding/BRD-002-modular-layers-r01-page-3.png"
+      ]
     },
     {
       "id": "BRD-003-responsive-menu",
@@ -7324,10 +7366,17 @@
       ],
       "approach": "system",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified",
+      "revision": 2,
+      "status": "art-approved",
       "specification": "design/title-screen.md",
-      "note": "Phone/tablet portrait and landscape, desktop; first and returning menu states, safe areas, accessible live controls, save protection, sample/intro and settings."
+      "note": "Founder approved 2026-12-23; Pilcrow r01-labelled images, Momo verified exact Drive bytes and visual receipt; r02 retrospective record supersedes old plan. Tablet portrait on delivered p1 still uses different script lettering despite handoff saying corrected. Use BRD-001 accepted stacked hero lettering at every size; thumb/credits art labels are placeholders. Some viewport diagrams overlap shelf or show inconsistent 44 pt/px guidance: verify actual safe area, platform targets, focus and contrast. Credits names illustrative only; use verified attribution, not invented studio credits. Birth-entry graphic is shorthand; canonical birth-entry and save/recovery requirements govern. Concept art only, technical gates open.",
+      "planPaths": [
+        "concept-art/engine/plans/BRD-003-responsive-menu-r02.md"
+      ],
+      "referencePaths": [
+        "concept-art/branding/BRD-003-responsive-menu-r01-page-1.png",
+        "concept-art/branding/BRD-003-responsive-menu-r01-page-2.png"
+      ]
     },
     {
       "id": "BRD-002-atmosphere-transition",
@@ -7341,10 +7390,17 @@
       ],
       "approach": "system",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified",
+      "revision": 2,
+      "status": "art-approved",
       "specification": "design/title-screen.md",
-      "note": "Static and subtle motion keyframes, paired-star reveal, window/curtain/light overlays and Play-to-intro transition, audio onset and reduced-motion equivalent."
+      "note": "Founder approved 2026-12-23; Pilcrow r01-labelled images, Momo verified exact Drive bytes and visual receipt; r02 retrospective record supersedes old plan. Page 2 pale parchment-on-parchment wordmark is low contrast, reduced-motion example contains garbled lettering, and Play/Return to garden appear together. Page 1 baseline uses a different outlined plaque and plain text controls; use BRD-001 hero lettering and BRD-003 menu states as authoritative. Use immediate complete wordmark when reduced motion is on (no delay), and correct copy/contrast. Timings, no autoplay, focus, skip and actual runtime untested. Concept art only, technical gates open.",
+      "planPaths": [
+        "concept-art/engine/plans/BRD-002-atmosphere-transition-r02.md"
+      ],
+      "referencePaths": [
+        "concept-art/branding/BRD-002-atmosphere-transition-r01-page-1.png",
+        "concept-art/branding/BRD-002-atmosphere-transition-r01-page-2.png"
+      ]
     },
     {
       "id": "PRP-031-locomotive-turnaround",

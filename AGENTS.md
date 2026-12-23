@@ -18,7 +18,7 @@ Use a temporary branch only for an actual platform constraint, concurrent writer
 
 Run the [read-only completion check](governance/branches.md) after fetching all remote heads. Chat environments using a connector perform equivalent head, ancestry and file checks. Refresh the reconciliation record when a branch is created, changes disposition or closes. Automation and subagents inherit this same contract.
 
-**Title-screen resume checkpoint (founder instruction, December 10, 2026; temporary hold released).** For Where Wonder Sleeps and BRD-001–003, read [the canonical resume checkpoint](design/title-screen.md#10-founder-resume-checkpoint--december-10-2026). All six r01 plans and briefs are approved; resume at 04B concept artwork, first BRD-001-wordmark-r01, then 04C visual prototype and 05 production/integration as dependencies and acceptance permit. No further hold release or duplicate plan approval is needed. Follow the existing approved plans and normal generation authorization, reference, review and final clearance gates.
+**Title-screen resume checkpoint (founder direction, December 23, 2026).** For Where Wonder Sleeps / BRD-001–003 read [the current checkpoint](design/title-screen.md#10-founder-resume-checkpoint--december-23-2026). All six concept assignments (ten original Pilcrow PNG pages) are founder-accepted; r02 plan records supersede the former r01 clean-serif/toy-chest plans. The art leads (D-075, D-099). Do not regenerate. Next 04C visual prototype then 05 production/integration only when separately assigned; preserve clearance and device gates.
 
 ## Working principles
 
@@ -60,7 +60,7 @@ Founder direction, December 4, 2026, in force until the founder changes it:
 - Record consequential decisions and their rationale in GitHub: design and product decisions in [design/decisions.md](design/decisions.md), research decisions with their research records.
 - Escalate only substantial irreversible changes, actual spending, security or privacy risks, public deployment, or fundamental changes to the game's identity. Every escalation carries a clear recommendation and a default course of action.
 
-The current game design lives in [design/](design/README.md). For visual and concept assignments, consult the [Celestial Folkcraft art direction and production integration](design/celestial-folkcraft.md) (D-050); preserve exact approved plans and artwork, with typography still undecided. For any player-facing text, follow [Celestial Storybook English](design/celestial-storybook-english.md) (D-064); `game/test/voice.test.js` checks its hard rules.
+The current game design lives in [design/](design/README.md). For visual and concept assignments, consult the [Celestial Folkcraft art direction and production integration](design/celestial-folkcraft.md) (D-050); preserve latest approved plans and artwork; BRD wordmark direction is selected, complementary UI typography and final editable master remain open. For any player-facing text, follow [Celestial Storybook English](design/celestial-storybook-english.md) (D-064); `game/test/voice.test.js` checks its hard rules.
 
 ## Shared agent operating model
 

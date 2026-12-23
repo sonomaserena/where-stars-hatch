@@ -1,0 +1,31 @@
+{
+  "code": "BRD-001",
+  "revision": 2,
+  "category": "branding",
+  "title": "Paired-star emblem and icons",
+  "references": [
+    {
+      "path": "concept-art/engine/plans/BRD-001-emblem-icons-r01.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    }
+  ],
+  "identity": "Two asymmetrical four-point parchment felt stars, curved amber thread and stitched chart arc/crescent on dark indigo; paired-star standalone and minimal favicon; related to accepted appliqué wordmark.",
+  "materials": "Same stitched felt and amber thread, understated indigo/mulberry/parchment variants.",
+  "scale": "1024 square safe-mask study, 16/32/48 and 192/512 nominal target examples, not actual exported sizes.",
+  "states": "Primary emblem, construction, light/dark/mono, small mark, relationship to wordmark, mask and size targets.",
+  "clearances": "Safe icon mask, uncluttered paired silhouette, keep thread secondary.",
+  "variation": "Simplify details at tiny sizes without changing recognizable paired-star identity.",
+  "sourceStatus": "art-approved"
+}

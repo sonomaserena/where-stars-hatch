@@ -1,6 +1,6 @@
 # BRD-003 — Responsive title screen and navigation | r01
 
-- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. The initial generation/prototype pause was released by the founder December 10, 2026.
+- Status: `superseded` (2026-12-23; founder-approved revised vision and artwork; see BRD-003-responsive-menu-r02.md). Historical original approval: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. The initial generation/prototype pause was released by the founder December 10, 2026.
 - Category: branding; assignment: BRD-003-responsive-menu; revision 01; no superseded revision.
 - Intended output: `BRD-003-responsive-menu-r01.png` (multiple pages use `BRD-003-responsive-menu-r01-p01.png` etc.; one logical assignment); register actual output/checksum later.
 - Structured brief: [BRD-003-responsive-menu-r01.json](BRD-003-responsive-menu-r01.json).

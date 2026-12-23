@@ -1,0 +1,31 @@
+{
+  "code": "BRD-002",
+  "revision": 2,
+  "category": "branding",
+  "title": "Where Wonder Sleeps — bookshelf modular layers",
+  "references": [
+    {
+      "path": "concept-art/engine/plans/BRD-002-modular-layers-r01.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    }
+  ],
+  "identity": "Layered colored-pencil room, window and curtains, nighttime sky, bookshelf frame and shelf boards, plant, books and knickknacks, lantern. Six inert soft felt doll studies and eight symbolic keepsakes; separate contact shadow/moonlight/lantern glow/motes. Match accepted bedroom corner.",
+  "materials": "Colored pencil, aged wood, cloth, matte felt, embroidery, brass lantern; subdued shadow and glow.",
+  "scale": "Illustrative common perspective and shared baseline. Actual registration, alpha, occlusion and relative doll scale to validate.",
+  "states": "Page 1 room/depth and exploded assembly; page 2 six dolls, detail and shelf thumbnail; page 3 eight keepsakes, four overlay studies, assembled and static versions.",
+  "clearances": "Separate clean transparent layers, no baked neighboring geometry or controls, clear wall, no toy movement.",
+  "variation": "Fixed scene geometry under atmosphere toggles; approved doll/prop masters govern actual identity.",
+  "sourceStatus": "art-approved"
+}

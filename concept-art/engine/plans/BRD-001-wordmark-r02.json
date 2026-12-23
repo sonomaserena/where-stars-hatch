@@ -1,0 +1,31 @@
+{
+  "code": "BRD-001",
+  "revision": 2,
+  "category": "branding",
+  "title": "Appliqué wordmark",
+  "references": [
+    {
+      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    }
+  ],
+  "identity": "Founder-selected stacked Where / Stars / Hatch, warm parchment appliqué with stitched edges, thin amber chart rings, paired stars and crescent on indigo felt, mulberry stitched border. Preserve the exact lettering of the hero as the lettering target; restrained alternate horizontal, two-line, dark/light and black/white marks.",
+  "materials": "Stitched parchment felt, indigo felt, amber thread, mulberry binding; retain tactile quality in hero and simpler flat monochrome derivative.",
+  "scale": "180/120/80 px illustrative size strip; optical clear space and actual small-size contrast remain to measure.",
+  "states": "Hero, W/S/H studies, alternate lockups, monochrome, clear space and swatches.",
+  "clearances": "Independent wordmark and emblem; no bake-in to bedroom, no clipping or lettering collisions.",
+  "variation": "Use approved hero for all lockups; adapt texture and contrast for legibility, not new lettering.",
+  "sourceStatus": "art-approved"
+}

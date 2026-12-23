@@ -229,3 +229,7 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - ARC-001 exterior r01: [Exterior and elevations](places/ARC-001-exterior-r01.png) · [Construction details](places/ARC-001-exterior-r01-page-2.png) · [Seasons and settings](places/ARC-001-exterior-r01-page-3.png). Approved concept art; game fit and implementation not tested.
 
 - ARC-001 interior r01: [Empty shell and sections](places/ARC-001-interior-r01.png) · [Construction and details](places/ARC-001-interior-r01-page-2.png). Approved concept art; game fit and implementation not tested.
+
+## Branding and title-screen concepts — December 23, 2026
+
+The founder accepted Pilcrow's six BRD assignments (ten original PNG pages). See [Where Wonder Sleeps](../design/title-screen.md) and active r02 plan records in the Asset Register. Original delivered artwork filenames and checksums remain intact in [manifest.tsv](manifest.tsv); r02 refers to the revised plan, not new artwork. Concept approval only; no game-ready assets or runtime tests claimed.

@@ -1,0 +1,31 @@
+{
+  "code": "BRD-002",
+  "revision": 2,
+  "category": "branding",
+  "title": "Where Wonder Sleeps — bedroom corner",
+  "references": [
+    {
+      "path": "concept-art/engine/plans/BRD-002-bedroom-composition-r01.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    }
+  ],
+  "identity": "Founder-selected fine colored-pencil bedroom: window with cream curtains left, honey wood floor and quiet cream wall in center, tall worn wooden bookshelf right, naturally limp felt fox/bear/bunny/axolotl/Mrs. Birdsong/Button dolls nestled among books, plant, warm lantern, small heirloom keepsakes. No toy chest or playable room.",
+  "materials": "Fine colored-pencil on warm parchment, wood grain, matte felt and yarn, soft window moonlight and amber shelf lighting.",
+  "scale": "Illustrative landscape master and portrait reflow; negative space for separate wordmark and live controls; no measured room geometry.",
+  "states": "Master, portrait reflow, shelf placement map, limp-doll material details, lighting/palette.",
+  "clearances": "Keep quiet wall clear; shelf and window re-anchor independently; toys stay inert.",
+  "variation": "Adapt composition for screen proportions while preserving composition, doll identities and atmosphere.",
+  "sourceStatus": "art-approved"
+}

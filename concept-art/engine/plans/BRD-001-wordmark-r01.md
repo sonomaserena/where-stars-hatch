@@ -1,6 +1,6 @@
 # BRD-001 — Where Stars Hatch | Wordmark concept r01
 
-- Status: `approved` (2026-12-10; founder expressly approved BRD-001-wordmark-r01 and initially paused image generation). Temporary hold released by the founder December 10, 2026. Immutable approval target: `d43bc46ab86651e69211592da42c5920340e0045`.
+- Status: `superseded` (2026-12-23; founder-approved revised vision and artwork; see BRD-001-wordmark-r02.md). Historical original approval: `approved` (2026-12-10; founder expressly approved BRD-001-wordmark-r01 and initially paused image generation). Temporary hold released by the founder December 10, 2026. Immutable approval target: `d43bc46ab86651e69211592da42c5920340e0045`.
 - Category: branding / wordmark. Asset and assignment: BRD-001 / BRD-001-wordmark. Revision: 01; first plan, no superseded revision.
 - Intended output: `BRD-001-wordmark-r01.png` (proposed destination `concept-art/branding/BRD-001-wordmark-r01.png`; actual file/checksum registered after delivery).
 - Structured brief: [BRD-001-wordmark-r01.json](BRD-001-wordmark-r01.json).

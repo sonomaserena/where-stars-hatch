@@ -1,0 +1,31 @@
+{
+  "code": "BRD-003",
+  "revision": 2,
+  "category": "branding",
+  "title": "Responsive title screen and navigation",
+  "references": [
+    {
+      "path": "concept-art/engine/plans/BRD-003-responsive-menu-r01.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    }
+  ],
+  "identity": "Quiet parchment pill buttons and separate live wordmark with bookshelf/curtain reflow: first visit Play/Settings/Credits; returning Return to garden/New game/Settings/Credits. New game confirmation protects saved garden. Indicate focus without color alone.",
+  "materials": "Parchment buttons, dark indigo/mulberry text, stitched edges and amber focus accents, colored-pencil bedroom.",
+  "scale": "Five nominal viewports, 44 pt/px target examples and safe-area hints are illustrative, not measured.",
+  "states": "Page 1 phone/tablet portrait/landscape and desktop, safe areas, touch and first/returning states; page 2 control states, settings, replacement modal, credits, onboarding/return pathways, responsive touch.",
+  "clearances": "Separate UI from art, avoid toy/window occlusion, readable text, keyboard and controller focus, cancel replacement, no silent overwrite.",
+  "variation": "Reflow with same actual wordmark; never switch marks by viewport or combine mutually exclusive startup menus.",
+  "sourceStatus": "art-approved"
+}

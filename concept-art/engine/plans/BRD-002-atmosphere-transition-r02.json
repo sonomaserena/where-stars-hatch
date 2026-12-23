@@ -1,0 +1,31 @@
+{
+  "code": "BRD-002",
+  "revision": 2,
+  "category": "branding",
+  "title": "Where Wonder Sleeps — atmosphere and transition",
+  "references": [
+    {
+      "path": "concept-art/engine/plans/BRD-002-atmosphere-transition-r01.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f4066720fb2d22d31c56001607766c34b38f98ec"
+    }
+  ],
+  "identity": "Accepted colored-pencil bookshelf corner remains fixed; slow curtain drift, sparse star twinkle, soft lantern variation, subtle shadow/dust; toys never move. Paired gold thread trace briefly introduces the appliqué mark. Menu live immediately; gentle fade into optional intro or direct birth entry as applicable; returning goes directly to garden.",
+  "materials": "Fine pencil paper illustration, separate quiet cool/warm overlays, felt wordmark; static equivalent.",
+  "scale": "Concept timing: curtain 8–12s, sparse stars, lantern 6–10s; 0–1.2s arrival trace, ~0.4s fade. Actual timing and performance unverified.",
+  "states": "Page 1 baseline/curtain extrema/twinkle/lantern low-high/shadow-dust/reduced-motion; page 2 arrival, trace, wordmark, Play pressed, fade, optional intro, separate paths, timing/audio/accessibility rules.",
+  "clearances": "Never delay live menu, never animate toys/camera, sound only after permitted interaction, motion disabled and intro skippable; no real birth data or hatch spoilers on title.",
+  "variation": "Full motion vs still, first and returning flow separated; no forced transition, flash or strobe.",
+  "sourceStatus": "art-approved"
+}
