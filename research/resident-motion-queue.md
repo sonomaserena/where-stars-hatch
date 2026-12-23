@@ -63,4 +63,4 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | December 22, 2026 | The Gardener | `lbvj04` | Back, viewed and filed December 23. No retakes. |
 | December 23, 2026 | Bramble | `rln503` | Four of six from Muse, and the last two from Serena in Google Flow. All viewed and filed the same day. No retakes. |
 | December 23, 2026 | Mallow | None. [Six prompts for Flow](google-flow/CH-22-mallow.md) | Six back from Serena, viewed and filed the same day. The last came out short. No retakes. |
-| December 23, 2026 | Clover | None. [Six prompts for Flow](google-flow/CH-23-clover.md) | Ready for Serena |
+| December 23, 2026 | Clover | None. [Seven prompts for the Gemini app](google-flow/CH-23-clover.md), since Flow is out of credits | Ready for Serena |
