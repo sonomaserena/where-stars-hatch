@@ -1,0 +1,27 @@
+{
+  "code": "WLD-013",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Moon-coloured Beetle anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "61438b50ae22c49876f23d8378315aabc30715e3"
+    },
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "61438b50ae22c49876f23d8378315aabc30715e3"
+    },
+    {
+      "path": "concept-art/environment/WLD-011-anatomy-motion-r01.png",
+      "commit": "61438b50ae22c49876f23d8378315aabc30715e3"
+    }
+  ],
+  "identity": "Exact Moon-coloured Beetle WLD-013 from accepted COL-023 bottom left and COL-040 lower right: small domed dusty lavender needle-felt paired elytra, fine honey embroidered rim, one crescent and tiny gold stars on each cover (match dorsal reference), dark cocoa-mulberry head and segmented abdomen, dark bead eyes, exactly two short cocoa knobbed antennae, six articulated thorax-rooted legs. Two sheer cream membrane hindwings beneath paired covers; no luminous abdomen, no ladybird spots.",
+  "materials": "Dusty lavender felt, mulberry wool, cocoa articulated felt, stitched honey crescents and stars, finely veined cream organza-like hindwings; matte handmade textile, no plastic, metal or self-emission.",
+  "scale": "Very small, slightly larger than firefly and ladybird in COL-040, tiny beside resident fingertip. Wander tiny lavender dot, Look Closer tactile, Little Universe subtle. Illustrative only.",
+  "states": "Selected nights; suitable conditions; uncommon moonlit woodland. Walk on mossy leaf, pause, open covers and unfold hindwings, lift off, flight, land and fold. Quiet static alternative; no forced encounter, sound or reward.",
+  "clearances": "Three thorax-rooted legs per side, two antennae only; separate cover hinges and two hindwing roots, wings free of legs and abdomen, no glowing segment. Closed covers fully hide membranes. Concept only, no rig or clearance validation.",
+  "variation": "One unchanged moon-coloured beetle; selected nights in moonlit woodland.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}

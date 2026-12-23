@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-013-anatomy-motion-r01",
+  "planSha256": "e4fdf92103160c0038eeb2fdfb0480caed2ae5a1c3731004fd9d90926365f7e2",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact Moon-coloured Beetle WLD-013 from accepted COL-023 bottom left and COL-040 lower right: small domed dusty lavender needle-felt paired elytra, fine honey embroidered rim, one crescent and tiny gold stars on each cover (match dorsal reference), dark cocoa-mulberry head and segmented abdomen, dark bead eyes, exactly two short cocoa knobbed antennae, six articulated thorax-rooted legs. Two sheer cream membrane hindwings beneath paired covers; no luminous abdomen, no ladybird spots.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Dusty Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Mulberry Ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Honey Amber",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cocoa",
+      "hex": "#583A29",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Parchment Cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Moonlit Moss",
+      "hex": "#77896F",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "overview",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Exact beetle identity",
+      "required": true
+    },
+    {
+      "id": "insects",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Dorsal embroidery, open wing articulation and relative scale",
+      "required": true
+    },
+    {
+      "id": "ladybird",
+      "path": "concept-art/environment/WLD-011-anatomy-motion-r01.png",
+      "role": "Layout and articulation only; never copy red shell or spots",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Two bead eyes and two antennae, closed lavender covers.",
+      "purpose": "Front",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same domed lavender crescent-star shell.",
+      "purpose": "Three-quarter",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Three near legs; one eye, far antenna may occlude.",
+      "purpose": "Side",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Paired closed covers with seam, no rear face.",
+      "purpose": "Rear",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny beetle alongside felt doll fingertip.",
+      "purpose": "Relative scale",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Elytra and hindwings",
+      "required": true,
+      "subject": "Two embroidered lavender covers and two cream membranes separate.",
+      "purpose": "Elytra and hindwings",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Six legs",
+      "required": true,
+      "subject": "Ventral exactly three legs per side, two antennae.",
+      "purpose": "Six legs",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Hinge separation",
+      "required": true,
+      "subject": "Separate thoracic cover hinges and hindwing roots.",
+      "purpose": "Hinge separation",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Closed covers, supported on mossy leaf.",
+      "purpose": "Rest",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Tiny lavender dot in moonlit woodland.",
+      "purpose": "Distance",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still on leaf, no glow.",
+      "purpose": "Quiet static",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Walk on leaf",
+      "required": true,
+      "subject": "Walk on leaf",
+      "purpose": "Walk on leaf",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Pause and open elytra",
+      "required": true,
+      "subject": "Pause and open elytra",
+      "purpose": "Pause and open elytra",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Takeoff, legs release",
+      "required": true,
+      "subject": "Takeoff, legs release",
+      "purpose": "Takeoff, legs release",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Flight with both elytra raised and both membranes open",
+      "required": true,
+      "subject": "Flight with both elytra raised and both membranes open",
+      "purpose": "Flight with both elytra raised and both membranes open",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Land and fold",
+      "required": true,
+      "subject": "Land and fold",
+      "purpose": "Land and fold",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Single foot touches leaf",
+      "purpose": "Contact",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Foot lifts from leaf",
+      "purpose": "Release",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Foot lands again",
+      "purpose": "Return",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Shell detail",
+      "required": true,
+      "subject": "Lavender felt, honey crescent, stars and stitching",
+      "purpose": "Shell detail",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing detail",
+      "required": true,
+      "subject": "Cream membrane gold fine veins",
+      "purpose": "Wing detail",
+      "from": "WLD-013-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "ladybird"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation."
+  ]
+}
