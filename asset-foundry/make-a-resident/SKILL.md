@@ -1,6 +1,6 @@
 ---
 name: make-a-resident
-description: "Make a Where Stars Hatch person from their approved sheet the way the Angler was made: a sculpt of their own, then bones, then their own movements, then felt and yarn, then the garden. Use when asked to make, sculpt, mesh, rebuild, rig or animate a resident (Mrs. Birdsong's rebuild, Clover, the Gardener, Bramble and the rest) or the playable character, to turn a character sheet into a Meshy model, to get someone's mesh ready while their clips are still being made, or to carry a finished sculpt on to bones and movement. The first half, the sculpt, stands alone. Not for hatchlings, Button or other animals, flowers, scenery, or drawing concept sheets."
+description: "Make a Where Stars Hatch person from their approved sheet the way the Angler was made: a sculpt of their own, then bones, then their own movements, then felt and yarn, then the garden. Use when asked to make, sculpt, mesh, rebuild, rig or animate a resident (Mrs. Birdsong's rebuild, Clover, the Gardener, Bramble and the rest) or the playable character, to turn a character sheet into a Meshy model, to get someone's mesh ready before their clips when Serena asks for it, or to carry a finished sculpt on to bones and movement. The first half, the sculpt, stands alone. Not for hatchlings, Button or other animals, flowers, scenery, or drawing concept sheets."
 license: Founder-owned; all rights reserved
 metadata:
   version: "0.1.0"
@@ -19,7 +19,7 @@ It fills in step 3 of the [Folkcraft Flow](../folkcraft-flow/SKILL.md) for peopl
 | **First half** | The approved sheet | Closed pieces that can move apart, in `assets/NAME/joined/` |
 | **Second half** | The first half, and their clips | A person in the garden |
 
-**No clips yet? Do the first half and stop.** The sculpt comes from the sheet, so it never has to wait. Don't guess at someone's movements to keep going. Serena says when clips are ready, so don't ask or keep checking.
+**No clips yet? Wait for Serena's word, even for the sculpt.** She wants people filmed before they're sculpted. Clover, Peregrine, Fern, Nettle, the Cartographer and Wisp wait for their clips until December 27, 2026, and only then is anyone still unfilmed sculpted from their sheet, because Meshy ends the next day (D-098). When someone is sculpted without clips, do the first half and stop. Don't guess at their movements. Serena says when clips are ready, so don't ask or keep checking.
 
 ## First half: the body
 
