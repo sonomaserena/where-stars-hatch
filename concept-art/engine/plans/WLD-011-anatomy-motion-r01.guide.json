@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-011-anatomy-motion-r01",
+  "planSha256": "5d01e6f44b3a597f780cd56e2dc9dc19f6dbe357f60a7bb9995614f0ee28e030",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-011 Ladybird from COL-023 third row third cell and COL-040 bottom-left: domed coral/apple-red felt paired elytra, black center seam, three round charcoal felt spots on each cover (six total, match group dorsal), small round deep cocoa head with dark bead eyes, exactly two short brown knob-tipped antennae from head, dark segmented abdomen, six short cocoa jointed legs rooted in thorax. Two translucent cream membrane hindwings beneath paired covers; no glow, wings on head, or extra legs.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Coral felt",
+      "hex": "#C96872",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Deep red",
+      "hex": "#B24D4F",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Charcoal",
+      "hex": "#3A2B2C",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cocoa",
+      "hex": "#583A29",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "overview",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Exact ladybird identity",
+      "required": true
+    },
+    {
+      "id": "insects",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Dorsal and open-wing ladybird identity, habitat and scale",
+      "required": true
+    },
+    {
+      "id": "firefly",
+      "path": "concept-art/environment/WLD-004-anatomy-motion-r01.png",
+      "role": "Template and beetle articulation only; never copy identity",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Head with exactly two antennae, closed red covers behind.",
+      "purpose": "Front",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same low domed red body and charcoal spots.",
+      "purpose": "Three-quarter",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "One eye, three near legs, one near antenna with far antenna naturally occluded.",
+      "purpose": "Side",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Two closed red covers with central seam, no rear face.",
+      "purpose": "Rear",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny ladybird on leaf beside felt doll fingertip.",
+      "purpose": "Relative scale",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Elytra and hindwings",
+      "required": true,
+      "subject": "Two red covers and two cream membrane hindwings shown open.",
+      "purpose": "Elytra and hindwings",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Six legs",
+      "required": true,
+      "subject": "Ventral view: exactly three legs on each thorax side, two antennae.",
+      "purpose": "Six legs",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Hinge separation",
+      "required": true,
+      "subject": "Technical separation of paired cover hinges and hindwing roots.",
+      "purpose": "Hinge separation",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Six feet supported on leaf, shell shut.",
+      "purpose": "Rest",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Tiny coral dot in broad sunlit foliage scene.",
+      "purpose": "Distance",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Closed covers, still on leaf.",
+      "purpose": "Quiet static",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Closed body, six grounded feet.",
+      "purpose": "Rest",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Open",
+      "required": true,
+      "subject": "Open elytra, unfold hindwings.",
+      "purpose": "Open",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Takeoff",
+      "required": true,
+      "subject": "Lift off leaf, legs release.",
+      "purpose": "Takeoff",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Flight",
+      "required": true,
+      "subject": "Two raised covers and two open membranes.",
+      "purpose": "Flight",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Landing",
+      "required": true,
+      "subject": "Leaf contact, covers close.",
+      "purpose": "Landing",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Foot contacts leaf.",
+      "purpose": "Contact",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Foot rises from leaf.",
+      "purpose": "Release",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Foot lands again.",
+      "purpose": "Return",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Shell detail",
+      "required": true,
+      "subject": "Coral felt, charcoal appliqué spots, seam.",
+      "purpose": "Shell detail",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing detail",
+      "required": true,
+      "subject": "Cream translucent fine gold veins.",
+      "purpose": "Wing detail",
+      "from": "WLD-011-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "firefly"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation."
+  ]
+}

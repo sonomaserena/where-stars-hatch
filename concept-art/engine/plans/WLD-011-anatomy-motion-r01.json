@@ -1,0 +1,27 @@
+{
+  "code": "WLD-011",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Ladybird anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "e43f021c6c1612001e61f47124cebcb06b0f5c8e"
+    },
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "e43f021c6c1612001e61f47124cebcb06b0f5c8e"
+    },
+    {
+      "path": "concept-art/environment/WLD-004-anatomy-motion-r01.png",
+      "commit": "e43f021c6c1612001e61f47124cebcb06b0f5c8e"
+    }
+  ],
+  "identity": "Exact WLD-011 Ladybird from COL-023 third row third cell and COL-040 bottom-left: domed coral/apple-red felt paired elytra, black center seam, three round charcoal felt spots on each cover (six total, match group dorsal), small round deep cocoa head with dark bead eyes, exactly two short brown knob-tipped antennae from head, dark segmented abdomen, six short cocoa jointed legs rooted in thorax. Two translucent cream membrane hindwings beneath paired covers; no glow, wings on head, or extra legs.",
+  "materials": "Matte needle-felt coral wool with black felt spot appliqués; darker wool head and articulated cocoa felt legs; cream organza-like membranous hindwings with honey-gold fine veins. Preserve tender, handmade texture and subtle warmth, no plastic or metallic shine.",
+  "scale": "Tiny ladybird smaller than bee and moth; tiny on a leaf beside felt resident fingertip. Wander tiny coral dot in foliage, Look Closer tactile, Little Universe subtle dot. Illustrative only.",
+  "states": "Day; spring–autumn; occasional foliage. Walk on leaf, pause, open elytra and unfold hindwings, gentle takeoff and flight, land and fold. Quiet still alternative; no obligatory sound, encounter or reward.",
+  "clearances": "Six thorax-rooted legs (three per side); head has only two antennae. Paired red elytra hinge separately from two cream membranous hindwings; clear gap from legs and abdomen. Folded hindwings hidden. Anatomical concept, not measured rig clearance.",
+  "variation": "One unchanged ladybird; spring–autumn daylight foliage.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
