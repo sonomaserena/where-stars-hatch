@@ -843,7 +843,7 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 
 **3. Nobody else gets a house.** Bramble's workshop and Mallow's bakery keep their open fronts and still can't be entered. Nettle's gate stays shut. This replaces "No resident has a house" with one exception.
 
-**Before building.** The Nest needs a concept sheet approved by Serena first (D-075), and gets its register number with that sheet. The Angler needs a winter look and a way of working the line in his lap. Still to settle in the build: exact hours, how often she invites you in, whether the hatchling goes in too, and what someone sees if their very first visit is late at night.
+**Before building.** The Nest needs a concept sheet approved by Serena first (D-075), and gets its register number with that sheet. The Angler needs a winter look and a way of working the line in his lap. Still to settle in the build: exact hours, how often she invites you in, and what someone sees if their very first visit is late at night.
 
 ## D-102 · They, games from your charts, and people who look back
 
@@ -856,3 +856,26 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 **3. People look back.** Serena saw that Button could be mistaken for wildlife "if no one thinks to tap him", and asked for a soft hint, "like an arrow but less noisy". Wildlife ignores you. A resident stops and looks at you, and the first time their name appears beneath them in gold running stitch and fades. Every resident also gets [a Look Closer page](game-design.md#the-spotlight-stage) like Button's.
 
 **Order.** The frog's wording changes now. Looking back comes with each resident's own body and page, with Button, the Angler and Mrs. Birdsong first. The rug comes after rollout step 04C. The rug and the looking back aren't built yet.
+
+## D-103 · Mrs. Birdsong and the player made again, and the little one goes in too
+
+**December 23, 2026. Founder direction.** Serena asked for Mrs. Birdsong to be rebuilt the way the Angler was, wondered whether the player should be too, and approved what was recommended: "everything we mentioned that you recommended is approved." This records the parts that weren't written down yet. None of it is built.
+
+**1. Mrs. Birdsong gets a new body.** Her surface was settled first and everything else was added to a body that hadn't been made for it. The Angler got his own body, then bones, then movements, and felt last. She's made again in that order with [the resident skill](../asset-foundry/make-a-resident/SKILL.md), as its first real test.
+
+- She keeps the skin and face Serena loves (D-089, D-091).
+- The one in the game stays until Serena has seen both side by side.
+- The new one weighs no more than the Angler, about 336,000 triangles. The present one is about 430,000.
+- Her hair and hats are made for the new body. This takes in the later pass planned in D-093.
+
+**2. The player keeps the test doll's shape and gets everything on top of it made again.** This comes after Mrs. Birdsong.
+
+- The residents' felt and yarn, in place of the old materials.
+- The residents' soft light. The player went nearly black at sunset beside the Angler.
+- Finger bones, so hands can close around things.
+- A limit on weight well under the Angler's, set before starting, because the player is always on screen. Today's doll is about 102,000 triangles.
+- First, a look under the clothes. If the body was trimmed away beneath the sweater, that part goes back before outfits can change.
+
+**3. The little one goes into the Nest with you.** You come out with marmalade on your sleeve, and they come out with it on their whole face. This settles one of the questions D-101 left open.
+
+**4. The order.** The resident skill, then sculpts of Mrs. Birdsong, Clover, Peregrine, Fern, Nettle, the Cartographer and Wisp before Meshy ends (December 27 is the last safe day). Then the Gardener, Bramble and the rest, with anyone whose clips arrive moving up. D-098 had the unfilmed people wait until the 27th to be sculpted; they can now go sooner. Bones and movements still wait for each person's clips.
