@@ -1,0 +1,4 @@
+# remade by build.sh and build_model.py
+dist/
+__pycache__/
+*.b64
