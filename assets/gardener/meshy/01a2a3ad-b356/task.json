@@ -1,0 +1,20 @@
+{
+ "id": "01a2a3ad-b356-7050-9c37-2c8fb00853d1",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 10,
+ "input": {
+  "ai_model": "meshy-smart-topology-latest",
+  "should_texture": false,
+  "target_polycount": 15000,
+  "topology": "triangle",
+  "images": [
+   "assets/gardener/reference/CH-17-trowel.png"
+  ],
+  "images_at_commit": "c16761f257332b9dfec62dbb49ee72988591842c"
+ },
+ "output": {
+  "file": "assets/gardener/meshy/01a2a3ad-b356/model.glb",
+  "sha256": "3bf738965203ed340d5ae35d7f3c9328f0eafc85b9680b51d958447d66f11f1b"
+ }
+}

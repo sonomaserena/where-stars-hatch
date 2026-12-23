@@ -4,7 +4,7 @@ Started December 23, 2026, for [the resident plan](../../research/resident-riggi
 
 ![Approved art on the left, the sculpts on the right](six-sculpts.jpg)
 
-**Where they stand:** Serena saw this first round and asked for the redos and separate pieces below. She hasn't said any of them is right yet. Twenty-three sculpts so far, 460 credits, 325 of 785 left.
+**Where they stand:** Serena saw this first round and asked for the redos and separate pieces below. She hasn't said any of them is right yet. Thirty-four sculpts so far, 580 credits, 205 of 785 left. That's kept for Clover, Peregrine, Fern, Nettle, the Cartographer and Wisp (120) and for their coats, poncho and satchel (about 80).
 
 | | What's right | What isn't |
 | --- | --- | --- |
@@ -37,6 +37,15 @@ Nothing has been joined, fitted or moved yet.
 - **Rod** (`01a2a3a0-b0a1`): made at a third of its length, because Meshy loses thin things. Stretch it by 3. The line still has to be made.
 
 None of it has been sized to a hand yet.
+
+## Smaller props
+
+![Art beside sculpts](small-props.jpg)
+
+- **At half price** (`meshy-smart-topology-latest`, 10 credits, 15,000 to 20,000 triangles) hard things come out crisp, often in separate parts: tackle box (`01a2a3ac-800e`), tool roll (`01a2a3ac-8fb2`), trowel (`01a2a3ad-b356`), seed tray (`01a2a3ad-c104`), chisel (`01a2a3ad-cdda`), hammer (`01a2a3ad-db84`), sheathed knife (`01a2a3ad-e7e2`) and recipe book (`01a2a3ae-0130`).
+- **Check the seams before baking.** Only the seed tray, chisel, hammer and full-price mitt are fully closed. The tool roll has the most open edges (1,344), then the recipe book (218), knife (136), tackle box (38) and trowel (37).
+- **It fails on soft and stitched things.** The first oven mitt came out torn, so use the full-price one (`01a2a3ae-0f3d`). The notebook (`01a2a3ad-f4b5`) is lumpy: make it by hand.
+- **Also by hand:** Juniper's apple (its picture is ready) and pencil, Mallow's rolling pin (picture ready), and the recipe book's ribbon loop and flower.
 
 ## How to make the next one
 

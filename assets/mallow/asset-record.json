@@ -43,13 +43,16 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Use 01a2a391-9126: legs part to about 22%, arms clear, apron panels separate from about 22% to 26%, side strings clear. Closed surfaces, sliced at twelve heights, not tested in motion. Tray: 01a2a3a0-8824, six pastries, joined to the tray.",
+      "note": "Use 01a2a391-9126: legs part to about 22%, arms clear, apron panels separate from about 22% to 26%, side strings clear. Closed surfaces, sliced at twelve heights, not tested in motion. Tray: 01a2a3a0-8824, six pastries, joined to the tray. Oven mitt 01a2a3ae-0f3d (mirror it for the other hand); 01a2a3ac-9d13 is torn and not for building. Recipe book 01a2a3ae-0130: plain cover, so the flower and stitching go on as thread; the ribbon loop is made by hand.",
       "evidence": [
         "assets/mallow/evidence/clay-01a2a388-b0fd.jpg",
         "assets/mallow/meshy/01a2a388-b0fd/gaps.txt",
         "assets/mallow/evidence/clay-01a2a391-9126.jpg",
         "assets/mallow/meshy/01a2a391-9126/gaps.txt",
-        "assets/mallow/evidence/clay-01a2a3a0-8824.jpg"
+        "assets/mallow/evidence/clay-01a2a3a0-8824.jpg",
+        "assets/mallow/evidence/clay-01a2a3ac-9d13.jpg",
+        "assets/mallow/evidence/clay-01a2a3ae-0130.jpg",
+        "assets/mallow/evidence/clay-01a2a3ae-0f3d.jpg"
       ]
     },
     "articulation": {
@@ -85,13 +88,25 @@
     {
       "path": "assets/mallow/meshy/01a2a3a0-8824/model.glb",
       "sha256": "75698a3f51582136b004fba92bc4ff0b2a6d1e0e23dbbbf97f02d03f1a6c587b"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a3ac-9d13/model.glb",
+      "sha256": "dd0c1c186b1bf0babf8e1dedf2a996508e5ac9217f32969118d3079adda0f974"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a3ae-0130/model.glb",
+      "sha256": "78a8e868831b8ff227c0dede1c58fcc55b673856427a7c41cd268c343255ece8"
+    },
+    {
+      "path": "assets/mallow/meshy/01a2a3ae-0f3d/model.glb",
+      "sha256": "bd3522faf5de9f17ef3d01b33ac220cbea021b8c65836a567415e7354bc70a52"
     }
   ],
   "failures": [
     "First sculpt (01a2a388-b0fd): same fused legs, same cause."
   ],
   "measurements": {
-    "credits": 60,
+    "credits": 100,
     "elapsedMinutes": null,
     "repairAttempts": null
   },

@@ -43,7 +43,7 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Use 01a2a391-6492 for the body: legs part to about 16% of height, arms clear. The apron skirt is still solid inside, so it needs hollowing, and the separate trousers (01a2a392-afb5, legs parted past half their height) go under it. The shape under the apron is a guess: nobody has drawn it. Closed surfaces, sliced at twelve heights, not tested in motion. Head: use 01a2a3a3-6f31, curls on the crown all round (Serena, December 23, 2026). The nape knot is missing and comes from 01a2a391-6492. 01a2a3a0-5285 (pebbly curls) and 01a2a3a3-59f7 (ragged curls) are not for building. Watering can: 01a2a3a0-7a9f.",
+      "note": "Use 01a2a391-6492 for the body: legs part to about 16% of height, arms clear. The apron skirt is still solid inside, so it needs hollowing, and the separate trousers (01a2a392-afb5, legs parted past half their height) go under it. The shape under the apron is a guess: nobody has drawn it. Closed surfaces, sliced at twelve heights, not tested in motion. Head: use 01a2a3a3-6f31, curls on the crown all round (Serena, December 23, 2026). The nape knot is missing and comes from 01a2a391-6492. 01a2a3a0-5285 (pebbly curls) and 01a2a3a3-59f7 (ragged curls) are not for building. Watering can: 01a2a3a0-7a9f. Trowel 01a2a3ad-b356, seed tray 01a2a3ad-c104.",
       "evidence": [
         "assets/gardener/evidence/clay-01a2a388-5bda.jpg",
         "assets/gardener/meshy/01a2a388-5bda/gaps.txt",
@@ -54,7 +54,9 @@
         "assets/gardener/evidence/clay-01a2a3a0-5285.jpg",
         "assets/gardener/evidence/clay-01a2a3a0-7a9f.jpg",
         "assets/gardener/evidence/clay-01a2a3a3-59f7.jpg",
-        "assets/gardener/evidence/clay-01a2a3a3-6f31.jpg"
+        "assets/gardener/evidence/clay-01a2a3a3-6f31.jpg",
+        "assets/gardener/evidence/clay-01a2a3ad-b356.jpg",
+        "assets/gardener/evidence/clay-01a2a3ad-c104.jpg"
       ]
     },
     "articulation": {
@@ -106,13 +108,21 @@
     {
       "path": "assets/gardener/meshy/01a2a3a3-6f31/model.glb",
       "sha256": "cd98db9cc2d7ef0b17034007fa03f1d667e544a7ed4e3eace7568d9296949163"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3ad-b356/model.glb",
+      "sha256": "3bf738965203ed340d5ae35d7f3c9328f0eafc85b9680b51d958447d66f11f1b"
+    },
+    {
+      "path": "assets/gardener/meshy/01a2a3ad-c104/model.glb",
+      "sha256": "a709bcab1422fc8e5ce92cbff85dcb92c362a70f658d42d9cc60a764e19f56f8"
     }
   ],
   "failures": [
     "First sculpt (01a2a388-5bda): trouser legs fused, because the gap in the picture started as a point at the hem."
   ],
   "measurements": {
-    "credits": 140,
+    "credits": 160,
     "elapsedMinutes": null,
     "repairAttempts": null
   },

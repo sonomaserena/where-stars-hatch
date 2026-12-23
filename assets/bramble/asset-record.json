@@ -56,10 +56,14 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Legs part to about 20%; arms clear. The apron front is a separate layer at about 18% and joins the body above. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it.",
+      "note": "Legs part to about 20%; arms clear. The apron front is a separate layer at about 18% and joins the body above. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Tool roll 01a2a3ac-8fb2, chisel 01a2a3ad-cdda, hammer 01a2a3ad-db84, knife in its sheath 01a2a3ad-e7e2.",
       "evidence": [
         "assets/bramble/evidence/clay-01a2a388-9d59.jpg",
-        "assets/bramble/meshy/01a2a388-9d59/gaps.txt"
+        "assets/bramble/meshy/01a2a388-9d59/gaps.txt",
+        "assets/bramble/evidence/clay-01a2a3ac-8fb2.jpg",
+        "assets/bramble/evidence/clay-01a2a3ad-cdda.jpg",
+        "assets/bramble/evidence/clay-01a2a3ad-db84.jpg",
+        "assets/bramble/evidence/clay-01a2a3ad-e7e2.jpg"
       ]
     },
     "articulation": {
@@ -87,11 +91,27 @@
     {
       "path": "assets/bramble/meshy/01a2a388-9d59/model.glb",
       "sha256": "63287f99d0c7f1ce18ee06773c23cf2d768fce290b7b0bb2f13407c5700965f9"
+    },
+    {
+      "path": "assets/bramble/meshy/01a2a3ac-8fb2/model.glb",
+      "sha256": "af42c11952240370e1d5a6240fcbea0c10fb12ac7b5b4d43f0a71350e082dbe0"
+    },
+    {
+      "path": "assets/bramble/meshy/01a2a3ad-cdda/model.glb",
+      "sha256": "a1f76621cb3ee6aee00d1c4378225bb3b762b9441de29a39f0804e5e7550a55b"
+    },
+    {
+      "path": "assets/bramble/meshy/01a2a3ad-db84/model.glb",
+      "sha256": "fdd65f7f33e1ac8e42c2b556373a0c30677b64dedb7d5c7f6801f4059b9f1dfd"
+    },
+    {
+      "path": "assets/bramble/meshy/01a2a3ad-e7e2/model.glb",
+      "sha256": "cd6d477b06b2a6eb94b7971ea4a41d2610d3734aa634a0b8ab06ee9eb485c357"
     }
   ],
   "failures": [],
   "measurements": {
-    "credits": 20,
+    "credits": 60,
     "elapsedMinutes": null,
     "repairAttempts": null
   },
