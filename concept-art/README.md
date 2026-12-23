@@ -249,3 +249,7 @@ Six founder-accepted original Pilcrow pages complete required railway concept co
 ## World dressing and atmosphere — December 23, 2026
 
 Ten founder-accepted Pilcrow pages close the existing 214 required assignments. See [Visual Specification](../design/visual-spec.md), [Asset Register](../design/asset-register.json) and [manifest](manifest.tsv). COL-027/COL-028 are decoration overlays only; existing ARC-001 cottage and garden stay unchanged. Retrospective plans document actual art, production caveats and boundaries. Additional Mrs. Birdsong sheets are planned by the founder; not counted in this existing register. Concept approval is not production completion.
+
+## The Nest — December 23, 2026
+
+- ARC-018 exterior r01: [The house from every side](places/ARC-018-exterior-r01.png) · [How it's made](places/ARC-018-exterior-r01-page-2.png) · [Seasons, and when she's in](places/ARC-018-exterior-r01-page-3.png) · [Plan and review](engine/plans/ARC-018-exterior-r01.md). Mrs. Birdsong's house, approved concept art. It hasn't been built or tried in the game.

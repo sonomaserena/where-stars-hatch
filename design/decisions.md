@@ -912,7 +912,7 @@ Dragging to turn, pinching closer and tapping already work, so this mostly takes
 
 ## D-105 · What the Nest looks like, and your yarn in its roof
 
-**December 23, 2026. Founder direction, for the plan. Not built, and the art isn't drawn yet.** Serena wanted Mrs. Birdsong's house "cute cozy and birds nest themed without being ridiculous". She was offered the design below, with the yarn strand as an extra, and answered: "Yes write the plan, and keep the yarn strand". The [concept plan](../concept-art/engine/plans/ARC-018-exterior-r01.md) has the details. The Nest is now ARC-018.
+**December 23, 2026. Founder direction. The art is approved, and the house isn't built yet.** Serena wanted Mrs. Birdsong's house "cute cozy and birds nest themed without being ridiculous". She was offered the design below, with the yarn strand as an extra, and answered: "Yes write the plan, and keep the yarn strand". The [concept plan](../concept-art/engine/plans/ARC-018-exterior-r01.md) has the details. The Nest is now ARC-018.
 
 **1. Nothing on the house is shaped like a bird.** It looks like something a bird could have built: sunk into the hill, woven willow round the bottom, cream felt walls with the faintest speckles, and a brown roof wound like one of her buns. The door is robin's-egg blue. One round window is on the left, and Button has a small hole and a peg under the eave.
 
@@ -923,3 +923,5 @@ Dragging to turn, pinching closer and tapping already work, so this mostly takes
 **Added in writing the plan, to keep D-101's rules.** A heavy wool curtain hangs just inside the door, so the room can't be seen when it opens. While you're inside, the window glows with no shadow on it at all.
 
 **Still to settle in the build.** Where exactly it stands, how many strands the roof can hold, and D-101's open questions. The strands need choosing in the Test room (D-073).
+
+**The art, approved the same day.** Serena on the [three pages](../concept-art/places/ARC-018-exterior-r01.png): "Those are freaking fantastic the face that you thought up to make the roof look like a nested version of Mrs. Birdsongs hair is WILD. Definitely approved push it to main". The roof wound like her hair is the heart of the house, so the model has to keep it. Where the art and the plan differ, the art leads, and the plan's review record lists where.

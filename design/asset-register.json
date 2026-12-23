@@ -7775,9 +7775,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/ARC-018-exterior-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-018-exterior-r01.png",
+        "concept-art/places/ARC-018-exterior-r01-page-2.png",
+        "concept-art/places/ARC-018-exterior-r01-page-3.png"
       ],
       "specification": "design/game-design.md",
       "note": "First art for the Nest: the house from every side, its parts, the four seasons, when she's in and out, and the player's yarn strands in the roof. No room is ever shown."

@@ -151,4 +151,24 @@ A small, low, round storybook house called the Nest, handmade in felt, willow, t
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. D-101's rules for the house, the accepted cottage, bakery, building kit and Mrs. Birdsong all stay as they are. No artwork has been generated, nothing has been spent, and the game hasn't changed.
+Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. D-101's rules for the house, the accepted cottage, bakery, building kit and Mrs. Birdsong all stay as they are. The artwork came later the same day and is recorded below. The game hasn't changed.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 23, 2026.** "Those are freaking fantastic the face that you thought up to make the roof look like a nested version of Mrs. Birdsongs hair is WILD. Definitely approved push it to main".
+- Claude Code painted 22 panels with ElevenLabs, on the founder's plan and at her direction, using this plan and her approved sheets for the building kit, the bakery, Mrs. Birdsong, Button, the player and the fox. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/ARC-018-exterior-r01.drawings.py), [Studio job](../../../studio-agent/jobs/ARC-018-exterior-r01.job.json)).
+- The editable sheet, with all 33 pictures at full size, is in the Studio's shared Projects as `ARC-018-exterior-agent-20261223-213016`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/ARC-018-exterior-r01.png` (elevations, plan and section): 4620535 bytes, SHA-256 `6339c4fc4334489aeb8925d7f90f5b2836c74db46afb1da5e45b7e94ebfc21a0`.
+- `concept-art/places/ARC-018-exterior-r01-page-2.png` (construction, modules and fit): 6271834 bytes, SHA-256 `92437d70f13359e8c2eca386175dd3649cddfa48d53f269a85435574ba80fe96`.
+- `concept-art/places/ARC-018-exterior-r01-page-3.png` (seasons and states): 10176746 bytes, SHA-256 `ccb12fea3f1190d305e90179e486f9a1e9b42ec8c463e85d8df08dc4407dfcfe`.
+
+**Where the approved art differs from the plan above, the art leads (D-075).** She was told about all three before she approved.
+
+- In winter the snow lies along every turn of the roof, not in one round cap.
+- Up close the roof reads as wound yarn more than straw. That's the look she praised, so build it that way.
+- On the well-loved roof, the strands are spread fairly evenly and show as short tufts.
+
+This is concept art. Its size, its place on the hill, its model and how it runs in the game are all still to be tested.

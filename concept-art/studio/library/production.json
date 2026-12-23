@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "f4a3631fb6231fb76536191e3ed13b56d1cfbd0c7c494e244277f4d343c497da",
+   "sha256": "d1f2418bfde156052dd7b5c7939e1439e165f5ce696d64a0fe99b9f17d2b06fe",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,12 +14,12 @@
   },
   "plans": {
    "count": 226,
-   "sha256": "8e776ef9e600126476eef8c594ea5ecf9919ebbf67c944cf12f0d0c85a0a4148"
+   "sha256": "68d8d03d9105ec63d6c2388aaf393f66d96169966b032c1b35e94c5e1c5efe95"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "0256f8170dc3d41bc48c91b03dfc681c92259429081178428e5bb353fd8a8f88",
-   "files": 347
+   "sha256": "d814ee13aeaf03a3763dc0f7d43d273528cd07d09986574063deb238ac17306c",
+   "files": 350
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
@@ -4610,10 +4610,15 @@
      "status": "approved",
      "statusDate": null,
      "path": "concept-art/engine/plans/ARC-018-exterior-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved, december 23, 2026",
+      "agent": null
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/places/ARC-018-exterior-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -4986,7 +4991,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 34
+   "info": 33
   },
   "issues": [
    {
@@ -5149,13 +5154,6 @@
     "subject": "ARC-001-blueprint",
     "text": "Plan ARC-001-blueprint-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "ARC-018-exterior",
-    "text": "Plan ARC-018-exterior-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

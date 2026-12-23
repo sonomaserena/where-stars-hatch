@@ -10208,6 +10208,90 @@
    "duplicates": [],
    "dhash": "c3b06971b8ad6161",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-018-exterior-r01.png",
+   "folder": "places",
+   "code": "ARC-018",
+   "title": "Exterior R01",
+   "bytes": 4620535,
+   "sha256": "6339c4fc4334489aeb8925d7f90f5b2836c74db46afb1da5e45b7e94ebfc21a0",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/6339c4fc4334489a.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-018-exterior-agent-20261223-213016-elevations@2x.png"
+   },
+   "plans": [
+    "ARC-018-exterior-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-018-exterior"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3357562b4e4edbdb",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-018-exterior-r01-page-2.png",
+   "folder": "places",
+   "code": "ARC-018",
+   "title": "Exterior R01 Page 2",
+   "bytes": 6271834,
+   "sha256": "92437d70f13359e8c2eca386175dd3649cddfa48d53f269a85435574ba80fe96",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/92437d70f13359e8.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-018-exterior-agent-20261223-213016-construction@2x.png"
+   },
+   "plans": [
+    "ARC-018-exterior-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-018-exterior"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "313da4a5c9999b99",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-018-exterior-r01-page-3.png",
+   "folder": "places",
+   "code": "ARC-018",
+   "title": "Exterior R01 Page 3",
+   "bytes": 10176746,
+   "sha256": "ccb12fea3f1190d305e90179e486f9a1e9b42ec8c463e85d8df08dc4407dfcfe",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/ccb12fea3f1190d3.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-018-exterior-agent-20261223-213016-states@2x.png"
+   },
+   "plans": [
+    "ARC-018-exterior-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-018-exterior"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "31aa4a30a0a2a20d",
+   "similar": []
   }
  ],
  "plans": [
@@ -14752,7 +14836,7 @@
    "assignment": "ARC-018-exterior",
    "sha256": {
     "json": "55f39c7f2e2c7a35f03db7fc31d57c8dc15b5c5212e2c518ccffbd5ec672c025",
-    "markdown": "5ecdd649d33d79b77ad13ac8faa984e3182fd9e8c408b6611f98a6e28825fcee"
+    "markdown": "52bf35d9e23f3103db7f91ac2148323fe2dfab1c58fa7f484dc4b1fb59a5fb7e"
    },
    "spec": {
     "identity": "The Nest, Mrs. Birdsong's small, low, round storybook house, sunk into a grassy bank that rises to the eave behind it. A thick, slightly untidy willow weave with an uneven rim holds cream felt walls with very faint honey-brown speckles. The roof is soft brown thatch wound into one loose, lopsided coil like a knitted bun, low over the walls, with a few stray ends of lavender, rose and sage yarn worked in. Facing the house: one deep round window on the left in a thick honey-wood ring with plain linen behind it; a round-topped robin's-egg blue plank door right of centre with a brass ring and no emblem; a tiny round hole with a honey-wood peg high under the eave at the right; a crooked tin stovepipe at the back right; a flat mossy doorstep with one pair of enormous felt slippers. It looks like something a bird could have built, and nothing on it is shaped like a bird. No room is ever visible. Celestial Folkcraft felt, willow and yarn, matte visible fibre, soft light. No text.",
@@ -88710,7 +88794,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "f4a3631fb6231fb76536191e3ed13b56d1cfbd0c7c494e244277f4d343c497da",
+  "sha256": "d1f2418bfde156052dd7b5c7939e1439e165f5ce696d64a0fe99b9f17d2b06fe",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -96488,9 +96572,14 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "planPaths": [
      "concept-art/engine/plans/ARC-018-exterior-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/places/ARC-018-exterior-r01.png",
+     "concept-art/places/ARC-018-exterior-r01-page-2.png",
+     "concept-art/places/ARC-018-exterior-r01-page-3.png"
     ],
     "specification": "design/game-design.md",
     "note": "First art for the Nest: the house from every side, its parts, the four seasons, when she's in and out, and the player's yarn strands in the roof. No room is ever shown."
