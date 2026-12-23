@@ -4,7 +4,7 @@ The whole head gets one even stretch, 5% narrower and 7% deeper once it's lined 
 No strand is reshaped. The face, which has no strands, loses the soft dent left where her glasses were painted out of the picture.
 Two closed pieces come out, `Head` and `Body`. The head carries a hidden neck that reaches down inside the collar."""
 import sys, os, json, hashlib, numpy as np, trimesh, manifold3d as M
-from scipy.spatial import cKDTree; from scipy import sparse; from scipy.sparse.linalg import spsolve; from scipy.ndimage import map_coordinates; import cv2
+from scipy.spatial import cKDTree; from scipy import sparse; from scipy.sparse.linalg import spsolve; from scipy.ndimage import map_coordinates, gaussian_filter; import cv2
 sys.path.insert(0, 'experiments/resident-rigs'); from angler_colours import spread, whole
 A = 'assets/mrs-birdsong/'; load = lambda i: trimesh.load(f'{A}meshy/{i}/model.glb', force='mesh', process=False)
 def man(v, f): m = M.Manifold(M.Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32))); assert m.status() == M.Error.NoError, m.status(); return m
@@ -36,6 +36,23 @@ def mend(v, f, skin):
     N[~has] = 0; z1 = v[k, 2] + map_coordinates(off, at, order=1) * edge; flat = map_coordinates(N, at, order=1); lay *= edge * (np.abs(flat - z1) < .03); out = v.copy(); out[k, 2] = z1 * (1 - lay) + flat * lay; return out          # brows and smile are laid flat outright; sewn ones go on top later
 
 skin = face(v, f) == 'skin'; v = mend(v, f, skin); H = big(man(v, f) - below(.199, .206, .18, -.22)); body = big(man(bv, bf) ^ below(.176, .188, .18, -.15))
+def one_thumb(m):
+    """The sculpt gave each hand a second thumb behind the first, because the front and the back drawing each show one. The back one is cut off and the heel of the hand rounded over."""
+    ball = lambda p, r: M.Manifold.sphere(1, 48).scale(r).translate([p[0], p[1] - .952, p[2]]); q = lambda *P: [[x, y - .952, z] for x, y, z in P]; zone = {}
+    for k in (1, -1):
+        side = lambda n: n if k == 1 else n.mirror([1, 0, 0])
+        knife = side(hull(q((.703, .80, -.026), (.703, .80, -.17), (.90, .80, -.026), (.90, .80, -.17), (.703, .902, -.040), (.703, .902, -.17), (.90, .886, -.034), (.90, .886, -.17)))); heel = side(M.Manifold.hull(ball((.690, .936, -.028), (.05, .056, .070)) + ball((.80, .943, -.030), (.06, .053, .076)))); m = (m - knife) + heel
+    m = big(m); near = M.Manifold.cube([.26, .26, .32]).translate([.68, .79 - .952, -.17]); far = m - near - near.mirror([1, 0, 0]); hands = [(m ^ (near if k == 1 else near.mirror([1, 0, 0]))).refine_to_length(.009) for k in (1, -1)]; m = big(far + hands[0] + hands[1]); g = m.to_mesh(); v, f = np.array(g.vert_properties[:, :3], float), np.array(g.tri_verts)
+    ease = lambda t, a, b: (lambda u: u * u * (3 - 2 * u))(np.clip((t - a) / (b - a), 0, 1)); n = .004; lo = np.array([.69, .82, -.15]); size = (62, 52, 72); G = np.stack(np.meshgrid(*[lo[i] + n * np.arange(size[i]) for i in range(3)], indexing='ij'), -1).reshape(-1, 3)
+    for k in (1, -1):          # settle the heel onto a softened copy of the hand
+        c = m ^ M.Manifold.cube([.5, .5, .5]).translate([.6 if k == 1 else -1.1, .7 - .952, -.25]); c = c.to_mesh(); t = trimesh.Trimesh(c.vert_properties[:, :3], c.tri_verts, process=False); d = trimesh.proximity.signed_distance(t, G * [k, 1, 1] - [0, .952, 0]).reshape(size); soft = gaussian_filter(d, .013 / n); gr = np.stack(np.gradient(soft, n), -1); mine = np.flatnonzero((v[:, 0] * k > .70) & (v[:, 1] + .952 < .99))
+        u = v[mine] * [k, 1, 1] + [0, .952, 0]; w = ease(u[:, 0], .712, .742) * ease(-u[:, 0], -.880, -.845) * ease(u[:, 2], .012, -.022) * ease(u[:, 1], .975, .935)          # only the bare hand, only behind the front thumb; the cuff isn't touched
+        A = sparse.coo_matrix((np.ones(3 * len(f)), np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]).T), (len(v),) * 2).tocsr(); A = (A + A.T)[mine][:, mine]; A = sparse.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+        for _ in range(40):
+            u = u + w[:, None] * .5 * (A @ u - u); at = ((u - lo) / n).T; h = map_coordinates(soft, at, order=1, mode='nearest') - .0022; q_ = np.stack([map_coordinates(gr[..., i], at, order=1, mode='nearest') for i in range(3)], 1); u = u - (w * -h)[:, None] * -q_ / np.maximum((q_ ** 2).sum(1), .2)[:, None]
+        v[mine] = (u - [0, .952, 0]) * [k, 1, 1]
+    return big(man(v, f))
+body = one_thumb(body)
 neck = M.Manifold.cylinder(.22, .12, .165, 72).rotate([-90, 0, 0]).translate([0, .02, -.01]); H = big(H + neck).translate([0, -.024, .012])          # settled down on the collar
 if __name__ == '__main__':
     out = A + 'joined/CH-02-mrs-birdsong-joined-r01.glb'; os.makedirs(A + 'joined', exist_ok=True); S = trimesh.Scene()

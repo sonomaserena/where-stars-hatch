@@ -82,7 +82,11 @@ Nobody has been moved yet. Serena has been sent the four joined models and hasn'
 
 ![Her art, the hair from the body sculpt, and her head alone](../../assets/mrs-birdsong/evidence/CH-02-head-beside-art.jpg)
 
-`01a2a464-head`, 20 credits, 165 left. The strands are narrower and cut deeper, and the buns read as wound yarn. They are still smoother than drawn. Its face has a soft dent where the glasses were painted out, and the head is flatter front to back than the art. Proposed: hair from this one, face and body from `01a2a45f`, with the depth put right as the whole head of hair is fitted. Waiting for her eye.
+`01a2a464-head`, 20 credits, 165 left. The strands are narrower and cut deeper, and the buns read as wound yarn. They are still smoother than drawn. Its face has a soft dent where the glasses were painted out, and the head is flatter front to back than the art. Serena said yes to hair from this one on the body from `01a2a45f`.
+
+![The joined body in clay, under her art](../../assets/mrs-birdsong/evidence/CH-02-joined-beside-art.jpg)
+
+`join_birdsong.py` joins them (r01): one even stretch matches the art front and side, and the dents left by the glasses, brows and smile are laid flat. The body sculpt had a **second thumb** hidden behind each front one, because the front and back drawings both show a thumb; it only shows from underneath, and it's gone. `experiments/resident-rigs/birdsong_prepare.py` makes the light, bendable copy (r02): 132,570 triangles, hair strands within 1% of the sculpt's width.
 
 ## How to make the next one
 

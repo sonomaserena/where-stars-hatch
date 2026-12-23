@@ -1,136 +1,136 @@
 {
-  "assetId": "CH-02-mrs-birdsong",
-  "sourceRevision": "concept-art/characters/CH-02-identity-turnaround-r01.png sha256 10ec82f63e239ca01a99ba1ca9f685d596c8f5817061e5f7b0e2e82da96958f2 (approved concept art)",
-  "route": "Hybrid: one untextured Meshy multi-image draft from the open-armed reference, then Blender. Glasses, hats and props are separate pieces, never part of the draft.",
-  "intent": {
-    "requiredGaps": [
-      "arms clear of sweater",
-      "legs separate from boots to crotch",
-      "thumb clear of mitten hand, sized to needle, cup handle and book",
-      "sweater hem clear of trousers",
-      "buns clear of each other, leaving a crown seat for hats",
-      "glasses clear of face, with room to slide down the nose"
-    ],
-    "allowedConnections": [
-      "buns and hairline to head",
-      "face curls at their roots",
-      "collar to neck",
-      "cuffs to wrists",
-      "trouser hems to boots",
-      "glasses at nose and temples"
-    ],
-    "movingParts": [
-      "16 shared doll bones: Root, Pelvis, Spine, Head, UpperArm/Forearm/Hand/Thigh/Shin/Foot L and R",
-      "Chest",
-      "Clavicle L/R",
-      "Thumb L/R",
-      "Index L/R (the raised finger)",
-      "Fingers L/R",
-      "Glasses",
-      "Cuff.L turns back",
-      "Grip L/R (non-deforming)",
-      "Hat seat (non-deforming)",
-      "face shapes: blink, look, brows, mouth"
-    ],
-    "rangeOfMotion": [
-      "both hands to the hat (beret take, 1.5-4 s)",
-      "both hands to the telescope mount",
-      "right hand to nose, one finger up",
-      "both hands meet at the chest to knit",
-      "sit with feet on the ground (loops)",
-      "head dips while eyes look up over the glasses (face take, 3.5-6.3 s)",
-      "small steps, one about every 0.75 s (study, 2-5 s)"
-    ],
-    "targetCamera": "Wander distance, and Look Closer",
-    "budgetBasis": "Phone budget not set. The draft is kept dense as a sculpt; the game copy is reduced later."
-  },
-  "gates": {
-    "preflight": {
-      "status": "pass",
-      "note": "December 22, 2026. The approved standing pose rests the arms on the sweater and closes the legs, so it was not sent. An open reference was cut from the approved single views: arms out 36 degrees, legs parted, glasses and ground wash removed. Gaps, attachments and moving parts come from the sheet and stills from all six motion takes. Serena approved about 20 credits in chat the same day.",
-      "evidence": [
-        "assets/mrs-birdsong/reference/open-reference.json",
-        "assets/mrs-birdsong/reference/CH-02-open-front.png",
-        "assets/mrs-birdsong/reference/CH-02-open-side.png",
-        "assets/mrs-birdsong/reference/CH-02-open-back.png",
-        "design/animation-references/README.md"
-      ]
-    },
-    "geometry": {
-      "status": "pending",
-      "note": "Draft: one closed piece, 200,000 triangles, no open or non-manifold edges. By eye, arms, legs, buns and curls are clear of what they should be clear of. No scripted clearance check yet, and the hands have no separate thumb or finger, so this gate stays open. December 23, 2026, second body (D-103): one closed piece, 200,000 triangles, 20 credits. Sliced: legs separate from the soles to the sweater hem, about twice as far apart as the first; arms straight out and clear; a thumb on each hand. Still one solid. Hair strands are broader and smoother than drawn, as they were on the first. The smile is only a dent, and her smile and eyes are made as pieces anyway. Not seen by Serena yet when this was written. No bones or handwork. Same day, her head alone, one closed piece, 300,000 triangles, 20 credits, for its hair: strands narrower and deeper cut than on the body sculpt, still smoother than drawn. Two faults: a soft dent across the face where the glasses were painted out, and shallower front to back than the art (about .68 of its width, against .85 drawn and .75 on the second body; rough measurements). Proposed, not decided: hair from this, face and body from 01a2a45f.",
-      "evidence": [
-        "assets/mrs-birdsong/evidence/draft-clay.jpg",
-        "assets/mrs-birdsong/evidence/CH-02-second-sculpt-beside-art.jpg",
-        "assets/mrs-birdsong/evidence/clay-01a2a45f.jpg",
-        "assets/mrs-birdsong/meshy/01a2a45f/gaps.txt",
-        "assets/mrs-birdsong/evidence/CH-02-head-beside-art.jpg",
-        "assets/mrs-birdsong/evidence/clay-01a2a464-head.jpg"
-      ]
-    },
-    "articulation": {
-      "status": "pending",
-      "note": "",
-      "evidence": []
-    },
-    "runtime": {
-      "status": "pending",
-      "note": "",
-      "evidence": []
-    }
-  },
-  "artifacts": {
-    "master": {
-      "path": "",
-      "sha256": ""
-    },
-    "runtime": {
-      "path": "",
-      "sha256": ""
-    }
-  },
-  "checkpoints": [
-    {
-      "path": "assets/mrs-birdsong/meshy/01a29e55/model.glb",
-      "sha256": "5aa6c6c6f9219dba24ae6be00c5afabe762650a5abf79f8534bfed160238a308"
-    },
-    {
-      "path": "experiments/felt-mrs-birdsong/felt-mrs-birdsong.glb",
-      "sha256": "e3460e68cf1c44bda628eb496b847239a0dc0ace795f803d9ad020442ee0d7f6"
-    },
-    {
-      "path": "assets/mrs-birdsong/meshy/01a2a45f/model.glb",
-      "sha256": "28ea7b9d9d900e97219e025994529dd78b3fec9ae1fa739a24f17a9f33325a10"
-    },
-    {
-      "path": "assets/mrs-birdsong/meshy/01a2a464-head/model.glb",
-      "sha256": "ea6384192d653a1943b3bf2ceeb7017d394af9bc049e53c73d7bf2412a3c2265"
-    }
+ "assetId": "CH-02-mrs-birdsong",
+ "sourceRevision": "concept-art/characters/CH-02-identity-turnaround-r01.png sha256 10ec82f63e239ca01a99ba1ca9f685d596c8f5817061e5f7b0e2e82da96958f2 (approved concept art)",
+ "route": "Hybrid: one untextured Meshy multi-image draft from the open-armed reference, then Blender. Glasses, hats and props are separate pieces, never part of the draft.",
+ "intent": {
+  "requiredGaps": [
+   "arms clear of sweater",
+   "legs separate from boots to crotch",
+   "thumb clear of mitten hand, sized to needle, cup handle and book",
+   "sweater hem clear of trousers",
+   "buns clear of each other, leaving a crown seat for hats",
+   "glasses clear of face, with room to slide down the nose"
   ],
-  "failures": [
-    "Round 1, colour only: read as smooth clay. Serena rejected the texture.",
-    "Round 2, first try: loose fibres too long, the knit disappeared. Shortened.",
-    "Round 2: the draft's knit was too shallow to shade. Deepened in build_model.py."
+  "allowedConnections": [
+   "buns and hairline to head",
+   "face curls at their roots",
+   "collar to neck",
+   "cuffs to wrists",
+   "trouser hems to boots",
+   "glasses at nose and temples"
   ],
-  "measurements": {
-    "credits": 20,
-    "elapsedMinutes": null,
-    "repairAttempts": null
+  "movingParts": [
+   "16 shared doll bones: Root, Pelvis, Spine, Head, UpperArm/Forearm/Hand/Thigh/Shin/Foot L and R",
+   "Chest",
+   "Clavicle L/R",
+   "Thumb L/R",
+   "Index L/R (the raised finger)",
+   "Fingers L/R",
+   "Glasses",
+   "Cuff.L turns back",
+   "Grip L/R (non-deforming)",
+   "Hat seat (non-deforming)",
+   "face shapes: blink, look, brows, mouth"
+  ],
+  "rangeOfMotion": [
+   "both hands to the hat (beret take, 1.5-4 s)",
+   "both hands to the telescope mount",
+   "right hand to nose, one finger up",
+   "both hands meet at the chest to knit",
+   "sit with feet on the ground (loops)",
+   "head dips while eyes look up over the glasses (face take, 3.5-6.3 s)",
+   "small steps, one about every 0.75 s (study, 2-5 s)"
+  ],
+  "targetCamera": "Wander distance, and Look Closer",
+  "budgetBasis": "Phone budget not set. The draft is kept dense as a sculpt; the game copy is reduced later."
+ },
+ "gates": {
+  "preflight": {
+   "status": "pass",
+   "note": "December 22, 2026. The approved standing pose rests the arms on the sweater and closes the legs, so it was not sent. An open reference was cut from the approved single views: arms out 36 degrees, legs parted, glasses and ground wash removed. Gaps, attachments and moving parts come from the sheet and stills from all six motion takes. Serena approved about 20 credits in chat the same day.",
+   "evidence": [
+    "assets/mrs-birdsong/reference/open-reference.json",
+    "assets/mrs-birdsong/reference/CH-02-open-front.png",
+    "assets/mrs-birdsong/reference/CH-02-open-side.png",
+    "assets/mrs-birdsong/reference/CH-02-open-back.png",
+    "design/animation-references/README.md"
+   ]
   },
-  "visual": {
-    "status": "pending",
-    "conceptRevision": "CH-02-identity-turnaround-r01; CH-02-expressions-r01",
-    "materialRecipes": [],
-    "textureMaps": [],
-    "uvScale": "",
-    "bakeSettings": {},
-    "seasonVariants": [],
-    "tintContract": "",
-    "lightingProfile": "",
-    "comparisonEvidence": [
-      "experiments/felt-mrs-birdsong/look.jpg",
-      "experiments/felt-mrs-birdsong/near.jpg"
-    ],
-    "deviceMeasurements": null
+  "geometry": {
+   "status": "pending",
+   "note": "Draft: one closed piece, 200,000 triangles, no open or non-manifold edges. By eye, arms, legs, buns and curls are clear of what they should be clear of. No scripted clearance check yet, and the hands have no separate thumb or finger, so this gate stays open. December 23, 2026, second body (D-103): one closed piece, 200,000 triangles, 20 credits. Sliced: legs separate from the soles to the sweater hem, about twice as far apart as the first; arms straight out and clear; a thumb on each hand. Still one solid. Hair strands are broader and smoother than drawn, as they were on the first. The smile is only a dent, and her smile and eyes are made as pieces anyway. Not seen by Serena yet when this was written. No bones or handwork. Same day, her head alone, one closed piece, 300,000 triangles, 20 credits, for its hair: strands narrower and deeper cut than on the body sculpt, still smoother than drawn. Two faults: a soft dent across the face where the glasses were painted out, and shallower front to back than the art (about .68 of its width, against .85 drawn and .75 on the second body; rough measurements). Proposed, not decided: hair from this, face and body from 01a2a45f. Later that day, hair and head from the second joined to the body from the first (CH-02-mrs-birdsong-joined-r01, two closed pieces), with a hidden second thumb removed from each hand, then lightened and split for bending (joined-r02, 132,570 triangles). Serena said to carry on through every step without stopping.",
+   "evidence": [
+    "assets/mrs-birdsong/evidence/draft-clay.jpg",
+    "assets/mrs-birdsong/evidence/CH-02-second-sculpt-beside-art.jpg",
+    "assets/mrs-birdsong/evidence/clay-01a2a45f.jpg",
+    "assets/mrs-birdsong/meshy/01a2a45f/gaps.txt",
+    "assets/mrs-birdsong/evidence/CH-02-head-beside-art.jpg",
+    "assets/mrs-birdsong/evidence/clay-01a2a464-head.jpg"
+   ]
+  },
+  "articulation": {
+   "status": "pending",
+   "note": "",
+   "evidence": []
+  },
+  "runtime": {
+   "status": "pending",
+   "note": "",
+   "evidence": []
   }
+ },
+ "artifacts": {
+  "master": {
+   "path": "",
+   "sha256": ""
+  },
+  "runtime": {
+   "path": "",
+   "sha256": ""
+  }
+ },
+ "checkpoints": [
+  {
+   "path": "assets/mrs-birdsong/meshy/01a29e55/model.glb",
+   "sha256": "5aa6c6c6f9219dba24ae6be00c5afabe762650a5abf79f8534bfed160238a308"
+  },
+  {
+   "path": "experiments/felt-mrs-birdsong/felt-mrs-birdsong.glb",
+   "sha256": "e3460e68cf1c44bda628eb496b847239a0dc0ace795f803d9ad020442ee0d7f6"
+  },
+  {
+   "path": "assets/mrs-birdsong/meshy/01a2a45f/model.glb",
+   "sha256": "28ea7b9d9d900e97219e025994529dd78b3fec9ae1fa739a24f17a9f33325a10"
+  },
+  {
+   "path": "assets/mrs-birdsong/meshy/01a2a464-head/model.glb",
+   "sha256": "ea6384192d653a1943b3bf2ceeb7017d394af9bc049e53c73d7bf2412a3c2265"
+  }
+ ],
+ "failures": [
+  "Round 1, colour only: read as smooth clay. Serena rejected the texture.",
+  "Round 2, first try: loose fibres too long, the knit disappeared. Shortened.",
+  "Round 2: the draft's knit was too shallow to shade. Deepened in build_model.py."
+ ],
+ "measurements": {
+  "credits": 20,
+  "elapsedMinutes": null,
+  "repairAttempts": null
+ },
+ "visual": {
+  "status": "pending",
+  "conceptRevision": "CH-02-identity-turnaround-r01; CH-02-expressions-r01",
+  "materialRecipes": [],
+  "textureMaps": [],
+  "uvScale": "",
+  "bakeSettings": {},
+  "seasonVariants": [],
+  "tintContract": "",
+  "lightingProfile": "",
+  "comparisonEvidence": [
+   "experiments/felt-mrs-birdsong/look.jpg",
+   "experiments/felt-mrs-birdsong/near.jpg"
+  ],
+  "deviceMeasurements": null
+ }
 }

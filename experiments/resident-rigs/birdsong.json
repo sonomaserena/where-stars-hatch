@@ -1,0 +1,15 @@
+{
+  "name": "Mrs. Birdsong",
+  "source": "assets/mrs-birdsong/joined/CH-02-mrs-birdsong-joined-r02.glb",
+  "out": "assets/mrs-birdsong/rigged/CH-02-mrs-birdsong-rigged-r01.glb",
+  "raise": 0.952,
+  "joints": {"Pelvis": [0, 0.5, 0.015], "Spine": [0, 0.64, 0.015], "Head": [0, 1.09, 0.0], "UpperArm": [0.235, 0.955, -0.005], "Forearm": [0.475, 0.943, -0.012], "Hand": [0.715, 0.937, -0.014], "Thigh": [0.2, 0.45, 0.025], "Shin": [0.222, 0.3, 0.028], "Foot": [0.218, 0.135, 0.02]},
+  "pieces": {"Head": {"bone": "Head"}, "Body": {"bends": {"neck": [1.2, 1.3], "shoulder": [-0.07, 0.09], "armThick": [0.14, 0.2], "wrist": [-0.012, 0.03], "hip": [0.41, 0.56], "waist": [0.5, 0.76], "knee": [0.235, 0.365], "ankle": [0.15, 0.2], "crotch": 0.012, "smooth": 10}}},
+  "extra": [
+    {"name": "Fingers", "on": "Hand", "both": true, "at": [0.815, 0.905, -0.01], "pieces": ["Body"], "ramps": [[[1, 0, 0], 0.795, 0.84], [[0, 1, 0.0], 0.878, 0.892]], "smooth": 3},
+    {"name": "Thumb", "on": "Hand", "both": true, "at": [0.745, 0.9, 0.045], "pieces": ["Body"], "near": [[0.76, 0.885, 0.045], [0.81, 0.865, 0.06], 0.036, 0.052], "smooth": 3},
+    {"name": "Grip", "on": "Hand", "both": true, "at": [0.79, 0.88, -0.005], "pieces": []},
+    {"name": "SeatLeg", "on": "Thigh", "both": true, "at": [0.2, 0.36, -0.1], "pieces": ["Body"], "ramps": [[[0, 0, 1], 0.08, -0.16]], "smooth": 4},
+    {"name": "SeatHip", "on": "Pelvis", "at": [0, 0.46, -0.1], "pieces": ["Body"], "ramps": [[[0, 1, 0], 0.56, 0.46], [[0, 0, 1], 0.14, -0.1]], "smooth": 4}
+  ]
+}
