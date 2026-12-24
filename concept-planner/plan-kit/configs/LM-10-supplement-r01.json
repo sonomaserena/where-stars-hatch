@@ -1,0 +1,197 @@
+{
+ "plan": "LM-10-supplement-r01",
+ "family": "architecture-documentation@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  },
+  "hiddenSections": [
+   "furniture"
+  ],
+  "hiddenPages": []
+ },
+ "from": "LM-10 supplement plan §4",
+ "consistency": "Three quiet places exactly as on the approved Quiet Places sheet. The Far Meadow: one broad low shade tree on open rolling long grass. The Moonmirror Clearing: a ring of eight flat pale moon-stones and one low mossy stone seat among silvery moonleaf shrubs, no water. Nettle's garden gate: round-topped sage boards with one carved leaf, always shut, wooden latch with an iron ring, two square flat-topped gateposts with a carved diamond, rounded hedge with white flowers, one glimpsed wall with a round-topped window, blue-sage shutters and a flower box. New: a small honey-wood chair with a carved leaf in its top rail and a seat woven in plum and cream wool cord. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Quiet, never lonely. No text.",
+ "references": [
+  {
+   "id": "places",
+   "path": "concept-art/places/LM-10-quiet-places.png",
+   "role": "Approved meadow, clearing and gate. Leads for all three places.",
+   "required": true
+  },
+  {
+   "id": "nettle",
+   "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+   "role": "Accepted Nettle. Keep short tousled taupe yarn hair, rose earmuffs round the neck, olive coat with plum branch hem, plum mittens and brown boots exactly.",
+   "required": false
+  },
+  {
+   "id": "nettle-faces",
+   "path": "concept-art/characters/CH-26-expressions-r01.png",
+   "role": "Accepted Nettle expressions: stern, caught out, deeply content.",
+   "required": false
+  },
+  {
+   "id": "bramble",
+   "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "role": "Accepted Bramble. Keep brown flat cap, white wool beard and hair, plum plaid shirt, ochre apron, olive trousers and brown boots exactly.",
+   "required": false
+  },
+  {
+   "id": "cartographer",
+   "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+   "role": "Accepted Cartographer. Keep dark braid, teal vest, ivory scarf with blue stars, indigo trousers and leather map tube exactly.",
+   "required": false
+  },
+  {
+   "id": "mallow",
+   "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "role": "Accepted Mallow. Keep pink daisy bandana, chestnut curls, honey knit, cream apron with a flower pocket and rose trousers exactly.",
+   "required": false
+  },
+  {
+   "id": "wisp",
+   "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+   "role": "Accepted Wisp. Keep lilac petal layers, curled tuft, cream face, fringe and soft amber glow exactly.",
+   "required": false
+  },
+  {
+   "id": "bear",
+   "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "role": "Accepted bear hatchling. Match it exactly. No wings.",
+   "required": false
+  },
+  {
+   "id": "mouse",
+   "path": "concept-art/environment/WLD-010-anatomy-motion-r01.png",
+   "role": "Approved field mouse.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "places"
+   ],
+   "exclude": "Words, letters, numbers, an open gate, a whole house, water in the clearing, extra people, wings on hatchlings, loneliness, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+   "match": "elevations.elevations.three-quarter"
+  },
+  "supplied": {
+   "references": [
+    "places"
+   ],
+   "exclude": "Shading, painted illustration. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "elevations.elevations.three-quarter": {
+   "references": [
+    "places",
+    "nettle",
+    "nettle-faces",
+    "bramble"
+   ]
+  },
+  "elevations.section.cutaway": {
+   "references": [
+    "places",
+    "mouse"
+   ]
+  },
+  "elevations.scale.with-resident": {
+   "references": [
+    "places",
+    "nettle",
+    "nettle-faces"
+   ]
+  },
+  "states.seasons.season-1": {
+   "references": [
+    "places",
+    "cartographer",
+    "mallow"
+   ]
+  },
+  "states.settings.setting-1": {
+   "references": [
+    "places",
+    "nettle",
+    "nettle-faces"
+   ]
+  },
+  "states.settings.setting-2": {
+   "references": [
+    "places",
+    "wisp",
+    "bear"
+   ]
+  }
+ },
+ "text": {
+  "elevations.header.title": "LM-10 — Quiet Places",
+  "elevations.header.kicker": "SUPPLEMENT · R01",
+  "elevations.footer.status": "LM-10 supplement r01 · approved plan · sizes provisional.",
+  "elevations.sidebar.identity-text": "There's room here, if you want it.",
+  "elevations.sidebar.basis-text": "The approved sheet leads. Its sizes are in player heights, turned into metres here for a 1.7 m doll. Not tried in the game.",
+  "elevations.sidebar.scale-text": "Gate 1.9 m. Posts 1.4 m. Chair 0.8 m. Hedge 2.2 m. Ring of stones 5 m across. Shade tree 6.8 m.",
+  "elevations.sidebar.sources-text": "LM-10 supplement r01 · source f129f43 · LM-10, CH-05, CH-18, CH-21, CH-22, CH-26, CH-27, WLD-010 · D-029, D-066, D-075, D-101.",
+  "elevations.elevations.note": "Nettle's garden gate",
+  "construction.modules.note": "Put there for nobody in particular",
+  "states.seasons.note": "The Far Meadow",
+  "states.states.note": "The Moonmirror Clearing: the moon goes round"
+ },
+ "groups": {
+  "visitors": {
+   "subject": "Upright pictures of Nettle twice and of Wisp with a sleeping hatchling, same handmade style, each in their own light.",
+   "purpose": "How people and hatchlings are quiet in these places."
+  },
+  "close": {
+   "subject": "Three close studies, same soft light and closeness.",
+   "purpose": "The peg, the latch and the moon-stone's edge."
+  },
+  "pieces": {
+   "subject": "Four separate pieces, each alone on plain parchment, same light and angle.",
+   "purpose": "The pieces a modeller builds. Leads for the chair in every other picture."
+  },
+  "night": {
+   "subject": "One tall view of the ring of stones at five times, camera, stones and shrubs unchanged.",
+   "purpose": "The moonlight moves from stone to stone."
+  }
+ },
+ "brief": {
+  "code": "LM-10",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Quiet Places — supplement",
+  "materials": "Long felt grass; pale matte moon-stone with fine silvery threads; silvery felt moonleaf; rounded felt hedge; painted sage boards; honey and brown wood; dull iron; plum, cream and mulberry wool. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: gate 1.9 m, gateposts 1.4 m, chair 0.8 m with its seat at 0.4 m, hedge 2.2 m, shade tree 6.8 m, ring of eight stones 5 m across, stone seat 0.45 m, blanket 1.8 m square. Starting proportions, not measurements.",
+  "states": "Chair down or on its peg; gate always shut; moonlight on one stone, on the whole ring at full moon, or on none; meadow grass pressed flat and lifting again; snow shapes in winter.",
+  "clearances": "A doll can sit in the path-side chair without blocking the path. Teapot within reach from both sides. Clear ground inside the ring. Room for a second person beside every seat. Wisp keeps at least a few steps from a sleeping hatchling.",
+  "variation": "Season, hour, cloud, where the blanket has got to, whether the chair is down, and whether Wisp comes. The gate, posts, ring, seat and tree never move.",
+  "sourceStatus": "Adds to the approved LM-10 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.",
+  "sourceCommit": "f129f43",
+  "references": [
+   "concept-art/places/LM-10-quiet-places.png",
+   "concept-art/characters/CH-26-identity-turnaround-r01.png",
+   "concept-art/characters/CH-26-expressions-r01.png",
+   "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "concept-art/characters/CH-18-identity-turnaround-r01.png",
+   "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "concept-art/characters/CH-27-identity-turnaround-r01.png",
+   "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "concept-art/environment/WLD-010-anatomy-motion-r01.png",
+   "design/game-design.md",
+   "design/narrative/Volume-II-Wider-Community.md",
+   "design/narrative/Volume-III-A-Living-Community.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/architecture-documentation.layout.json"
+  ]
+ }
+}

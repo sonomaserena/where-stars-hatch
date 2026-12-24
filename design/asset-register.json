@@ -3725,6 +3725,9 @@
       "status": "unverified",
       "referencePaths": [
         "concept-art/places/LM-10-quiet-places.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/LM-10-supplement-r01.md"
       ]
     },
     {

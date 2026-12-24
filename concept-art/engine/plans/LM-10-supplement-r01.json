@@ -1,0 +1,75 @@
+{
+  "code": "LM-10",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Quiet Places — supplement",
+  "references": [
+    {
+      "path": "concept-art/places/LM-10-quiet-places.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/characters/CH-26-expressions-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/environment/WLD-010-anatomy-motion-r01.png",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "design/narrative/Volume-III-A-Living-Community.md",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    }
+  ],
+  "identity": "Three quiet places exactly as on the approved Quiet Places sheet. The Far Meadow: one broad low shade tree on open rolling long grass. The Moonmirror Clearing: a ring of eight flat pale moon-stones and one low mossy stone seat among silvery moonleaf shrubs, no water. Nettle's garden gate: round-topped sage boards with one carved leaf, always shut, wooden latch with an iron ring, two square flat-topped gateposts with a carved diamond, rounded hedge with white flowers, one glimpsed wall with a round-topped window, blue-sage shutters and a flower box. New: a small honey-wood chair with a carved leaf in its top rail and a seat woven in plum and cream wool cord. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Quiet, never lonely. No text.",
+  "materials": "Long felt grass; pale matte moon-stone with fine silvery threads; silvery felt moonleaf; rounded felt hedge; painted sage boards; honey and brown wood; dull iron; plum, cream and mulberry wool. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: gate 1.9 m, gateposts 1.4 m, chair 0.8 m with its seat at 0.4 m, hedge 2.2 m, shade tree 6.8 m, ring of eight stones 5 m across, stone seat 0.45 m, blanket 1.8 m square. Starting proportions, not measurements.",
+  "states": "Chair down or on its peg; gate always shut; moonlight on one stone, on the whole ring at full moon, or on none; meadow grass pressed flat and lifting again; snow shapes in winter.",
+  "clearances": "A doll can sit in the path-side chair without blocking the path. Teapot within reach from both sides. Clear ground inside the ring. Room for a second person beside every seat. Wisp keeps at least a few steps from a sleeping hatchling.",
+  "variation": "Season, hour, cloud, where the blanket has got to, whether the chair is down, and whether Wisp comes. The gate, posts, ring, seat and tree never move.",
+  "sourceStatus": "Adds to the approved LM-10 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}

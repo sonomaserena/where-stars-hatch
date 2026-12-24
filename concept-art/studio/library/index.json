@@ -1101,7 +1101,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "E963C0B4-DC51-4AB8-8BAD-BD280A01598B.PNG"
    },
-   "plans": [],
+   "plans": [
+    "LM-10-supplement-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -79783,6 +79785,670 @@
    }
   },
   {
+   "id": "LM-10-supplement-r01",
+   "code": "LM-10",
+   "revision": 1,
+   "category": "architecture",
+   "title": "Quiet Places — supplement",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/LM-10-supplement-r01.md",
+   "json": "concept-art/engine/plans/LM-10-supplement-r01.json",
+   "references": [
+    {
+     "path": "concept-art/places/LM-10-quiet-places.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/characters/CH-26-expressions-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/environment/WLD-010-anatomy-motion-r01.png",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "design/narrative/Volume-II-Wider-Community.md",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "design/narrative/Volume-III-A-Living-Community.md",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    },
+    {
+     "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+     "commit": "f129f438283c3baec25e54dec4bc3cc44694a80a"
+    }
+   ],
+   "brief": "LM-10-r01 · Quiet Places — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-10-quiet-places.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/characters/CH-26-identity-turnaround-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/characters/CH-26-expressions-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/characters/CH-21-identity-turnaround-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/characters/CH-18-identity-turnaround-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/characters/CH-22-identity-turnaround-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/characters/CH-27-identity-turnaround-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/companions/CH-05-hatchling-turnaround-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/environment/WLD-010-anatomy-motion-r01.png@f129f438283c3baec25e54dec4bc3cc44694a80a\ndesign/game-design.md@f129f438283c3baec25e54dec4bc3cc44694a80a\ndesign/narrative/Volume-II-Wider-Community.md@f129f438283c3baec25e54dec4bc3cc44694a80a\ndesign/narrative/Volume-III-A-Living-Community.md@f129f438283c3baec25e54dec4bc3cc44694a80a\ndesign/decisions.md@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/engine/coverage.json@f129f438283c3baec25e54dec4bc3cc44694a80a\nconcept-art/studio/templates/architecture-documentation.layout.json@f129f438283c3baec25e54dec4bc3cc44694a80a\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Three quiet places exactly as on the approved Quiet Places sheet. The Far Meadow: one broad low shade tree on open rolling long grass. The Moonmirror Clearing: a ring of eight flat pale moon-stones and one low mossy stone seat among silvery moonleaf shrubs, no water. Nettle's garden gate: round-topped sage boards with one carved leaf, always shut, wooden latch with an iron ring, two square flat-topped gateposts with a carved diamond, rounded hedge with white flowers, one glimpsed wall with a round-topped window, blue-sage shutters and a flower box. New: a small honey-wood chair with a carved leaf in its top rail and a seat woven in plum and cream wool cord. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Quiet, never lonely. No text.\nmaterials: Long felt grass; pale matte moon-stone with fine silvery threads; silvery felt moonleaf; rounded felt hedge; painted sage boards; honey and brown wood; dull iron; plum, cream and mulberry wool. Matte, visible fibre.\nscale: For a 1.7 m doll: gate 1.9 m, gateposts 1.4 m, chair 0.8 m with its seat at 0.4 m, hedge 2.2 m, shade tree 6.8 m, ring of eight stones 5 m across, stone seat 0.45 m, blanket 1.8 m square. Starting proportions, not measurements.\nstates: Chair down or on its peg; gate always shut; moonlight on one stone, on the whole ring at full moon, or on none; meadow grass pressed flat and lifting again; snow shapes in winter.\nclearances: A doll can sit in the path-side chair without blocking the path. Teapot within reach from both sides. Clear ground inside the ring. Room for a second person beside every seat. Wisp keeps at least a few steps from a sleeping hatchling.\nvariation: Season, hour, cloud, where the blanket has got to, whether the chair is down, and whether Wisp comes. The gate, posts, ring, seat and tree never move.\nsourceStatus: Adds to the approved LM-10 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "supplement",
+   "assignment": "LM-10-supplement",
+   "sha256": {
+    "json": "4cfbb786f4a3c8215a77ac6d83cb86de2ab1ee145d719982daa4d4dd969fc936",
+    "markdown": "c050b4818f3d979f959f58515af3902e2f1d1cab250d775ebb5d72eef6aec862"
+   },
+   "spec": {
+    "identity": "Three quiet places exactly as on the approved Quiet Places sheet. The Far Meadow: one broad low shade tree on open rolling long grass. The Moonmirror Clearing: a ring of eight flat pale moon-stones and one low mossy stone seat among silvery moonleaf shrubs, no water. Nettle's garden gate: round-topped sage boards with one carved leaf, always shut, wooden latch with an iron ring, two square flat-topped gateposts with a carved diamond, rounded hedge with white flowers, one glimpsed wall with a round-topped window, blue-sage shutters and a flower box. New: a small honey-wood chair with a carved leaf in its top rail and a seat woven in plum and cream wool cord. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Quiet, never lonely. No text.",
+    "materials": "Long felt grass; pale matte moon-stone with fine silvery threads; silvery felt moonleaf; rounded felt hedge; painted sage boards; honey and brown wood; dull iron; plum, cream and mulberry wool. Matte, visible fibre.",
+    "scale": "For a 1.7 m doll: gate 1.9 m, gateposts 1.4 m, chair 0.8 m with its seat at 0.4 m, hedge 2.2 m, shade tree 6.8 m, ring of eight stones 5 m across, stone seat 0.45 m, blanket 1.8 m square. Starting proportions, not measurements.",
+    "states": "Chair down or on its peg; gate always shut; moonlight on one stone, on the whole ring at full moon, or on none; meadow grass pressed flat and lifting again; snow shapes in winter.",
+    "clearances": "A doll can sit in the path-side chair without blocking the path. Teapot within reach from both sides. Clear ground inside the ring. Room for a second person beside every seat. Wisp keeps at least a few steps from a sleeping hatchling.",
+    "variation": "Season, hour, cloud, where the blanket has got to, whether the chair is down, and whether Wisp comes. The gate, posts, ring, seat and tree never move.",
+    "sourceStatus": "Adds to the approved LM-10 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+   },
+   "palette": [
+    {
+     "name": "Meadow grass",
+     "hex": "#AE8D24",
+     "basis": "Sampled from the long felt grass swatch on LM-10; not final"
+    },
+    {
+     "name": "Moon-stone",
+     "hex": "#DCBCC7",
+     "basis": "Sampled from the moon-stone swatch on LM-10; not final"
+    },
+    {
+     "name": "Moonleaf",
+     "hex": "#CCB4BB",
+     "basis": "Sampled from the moonleaf swatch on LM-10; not final"
+    },
+    {
+     "name": "Hedge green",
+     "hex": "#917B27",
+     "basis": "Sampled from the hedge swatch on LM-10; not final"
+    },
+    {
+     "name": "Gate sage",
+     "hex": "#95885D",
+     "basis": "Sampled from the painted wood swatch on LM-10; not final"
+    },
+    {
+     "name": "Mulberry knit",
+     "hex": "#924F5F",
+     "basis": "Sampled from the stitched textile swatch on LM-10; not final"
+    },
+    {
+     "name": "Clearing night",
+     "hex": "#554A7C",
+     "basis": "Sampled from the palette on LM-10; not final"
+    },
+    {
+     "name": "Post brown",
+     "hex": "#8B4F2A",
+     "basis": "Sampled from the palette on LM-10; not final"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/LM-10-supplement-r01.guide.json",
+    "sha256": "a2018d116644338ce252747f7d1346930be17d5aac4c0f18d8d2f92e6731b5e5",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "LM-10-supplement-r01",
+     "planSha256": "c050b4818f3d979f959f58515af3902e2f1d1cab250d775ebb5d72eef6aec862",
+     "family": "architecture-documentation@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "materials": 8,
+       "joins": 3,
+       "modules": 4,
+       "seasons": 2,
+       "states": 5,
+       "settings": 2
+      },
+      "hiddenSections": [
+       "furniture"
+      ],
+      "hiddenPages": []
+     },
+     "consistency": "Three quiet places exactly as on the approved Quiet Places sheet. The Far Meadow: one broad low shade tree on open rolling long grass. The Moonmirror Clearing: a ring of eight flat pale moon-stones and one low mossy stone seat among silvery moonleaf shrubs, no water. Nettle's garden gate: round-topped sage boards with one carved leaf, always shut, wooden latch with an iron ring, two square flat-topped gateposts with a carved diamond, rounded hedge with white flowers, one glimpsed wall with a round-topped window, blue-sage shutters and a flower box. New: a small honey-wood chair with a carved leaf in its top rail and a seat woven in plum and cream wool cord. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Quiet, never lonely. No text.",
+     "swatches": {
+      "elevations.materials.swatch-1": {
+       "name": "Meadow grass",
+       "hex": "#AE8D24",
+       "valueSource": "Sampled from the long felt grass swatch on LM-10; not final"
+      },
+      "elevations.materials.swatch-2": {
+       "name": "Moon-stone",
+       "hex": "#DCBCC7",
+       "valueSource": "Sampled from the moon-stone swatch on LM-10; not final"
+      },
+      "elevations.materials.swatch-3": {
+       "name": "Moonleaf",
+       "hex": "#CCB4BB",
+       "valueSource": "Sampled from the moonleaf swatch on LM-10; not final"
+      },
+      "elevations.materials.swatch-4": {
+       "name": "Hedge green",
+       "hex": "#917B27",
+       "valueSource": "Sampled from the hedge swatch on LM-10; not final"
+      },
+      "elevations.materials.swatch-5": {
+       "name": "Gate sage",
+       "hex": "#95885D",
+       "valueSource": "Sampled from the painted wood swatch on LM-10; not final"
+      },
+      "elevations.materials.swatch-6": {
+       "name": "Mulberry knit",
+       "hex": "#924F5F",
+       "valueSource": "Sampled from the stitched textile swatch on LM-10; not final"
+      },
+      "elevations.materials.swatch-7": {
+       "name": "Clearing night",
+       "hex": "#554A7C",
+       "valueSource": "Sampled from the palette on LM-10; not final"
+      },
+      "elevations.materials.swatch-8": {
+       "name": "Post brown",
+       "hex": "#8B4F2A",
+       "valueSource": "Sampled from the palette on LM-10; not final"
+      }
+     },
+     "references": [
+      {
+       "id": "places",
+       "path": "concept-art/places/LM-10-quiet-places.png",
+       "role": "Approved meadow, clearing and gate. Leads for all three places.",
+       "required": true
+      },
+      {
+       "id": "nettle",
+       "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+       "role": "Accepted Nettle. Keep short tousled taupe yarn hair, rose earmuffs round the neck, olive coat with plum branch hem, plum mittens and brown boots exactly.",
+       "required": false
+      },
+      {
+       "id": "nettle-faces",
+       "path": "concept-art/characters/CH-26-expressions-r01.png",
+       "role": "Accepted Nettle expressions: stern, caught out, deeply content.",
+       "required": false
+      },
+      {
+       "id": "bramble",
+       "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+       "role": "Accepted Bramble. Keep brown flat cap, white wool beard and hair, plum plaid shirt, ochre apron, olive trousers and brown boots exactly.",
+       "required": false
+      },
+      {
+       "id": "cartographer",
+       "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+       "role": "Accepted Cartographer. Keep dark braid, teal vest, ivory scarf with blue stars, indigo trousers and leather map tube exactly.",
+       "required": false
+      },
+      {
+       "id": "mallow",
+       "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+       "role": "Accepted Mallow. Keep pink daisy bandana, chestnut curls, honey knit, cream apron with a flower pocket and rose trousers exactly.",
+       "required": false
+      },
+      {
+       "id": "wisp",
+       "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+       "role": "Accepted Wisp. Keep lilac petal layers, curled tuft, cream face, fringe and soft amber glow exactly.",
+       "required": false
+      },
+      {
+       "id": "bear",
+       "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+       "role": "Accepted bear hatchling. Match it exactly. No wings.",
+       "required": false
+      },
+      {
+       "id": "mouse",
+       "path": "concept-art/environment/WLD-010-anatomy-motion-r01.png",
+       "role": "Approved field mouse.",
+       "required": false
+      }
+     ],
+     "text": {
+      "elevations.header.title": "LM-10 — Quiet Places",
+      "elevations.header.kicker": "SUPPLEMENT · R01",
+      "elevations.footer.status": "LM-10 supplement r01 · approved plan · sizes provisional.",
+      "elevations.sidebar.identity-text": "There's room here, if you want it.",
+      "elevations.sidebar.basis-text": "The approved sheet leads. Its sizes are in player heights, turned into metres here for a 1.7 m doll. Not tried in the game.",
+      "elevations.sidebar.scale-text": "Gate 1.9 m. Posts 1.4 m. Chair 0.8 m. Hedge 2.2 m. Ring of stones 5 m across. Shade tree 6.8 m.",
+      "elevations.sidebar.sources-text": "LM-10 supplement r01 · source f129f43 · LM-10, CH-05, CH-18, CH-21, CH-22, CH-26, CH-27, WLD-010 · D-029, D-066, D-075, D-101.",
+      "elevations.elevations.note": "Nettle's garden gate",
+      "construction.modules.note": "Put there for nobody in particular",
+      "states.seasons.note": "The Far Meadow",
+      "states.states.note": "The Moonmirror Clearing: the moon goes round",
+      "states.production-notes.text": "The gate stays shut. When the chair is down there's room; when it's up, Nettle is having a quiet afternoon. Nobody is ever sent to these places or rewarded for staying. Wisp may not come."
+     },
+     "groups": {
+      "visitors": {
+       "subject": "Upright pictures of Nettle twice and of Wisp with a sleeping hatchling, same handmade style, each in their own light.",
+       "purpose": "How people and hatchlings are quiet in these places.",
+       "panels": [
+        "elevations.scale.with-resident",
+        "states.settings.setting-1",
+        "states.settings.setting-2"
+       ]
+      },
+      "close": {
+       "subject": "Three close studies, same soft light and closeness.",
+       "purpose": "The peg, the latch and the moon-stone's edge.",
+       "panels": [
+        "construction.joins.join-1",
+        "construction.joins.join-2",
+        "construction.joins.join-3"
+       ]
+      },
+      "pieces": {
+       "subject": "Four separate pieces, each alone on plain parchment, same light and angle.",
+       "purpose": "The pieces a modeller builds. Leads for the chair in every other picture.",
+       "panels": [
+        "construction.modules.module-1",
+        "construction.modules.module-2",
+        "construction.modules.module-3",
+        "construction.modules.module-4"
+       ]
+      },
+      "night": {
+       "subject": "One tall view of the ring of stones at five times, camera, stones and shrubs unchanged.",
+       "purpose": "The moonlight moves from stone to stone.",
+       "panels": [
+        "states.states.state-1",
+        "states.states.state-2",
+        "states.states.state-3",
+        "states.states.state-4",
+        "states.states.state-5"
+       ]
+      }
+     },
+     "panels": {
+      "elevations.elevations.front": {
+       "mode": "supplied",
+       "label": "Front",
+       "required": true,
+       "subject": "Outline from the path: hedge, gate between its two posts, the spare chair standing on the grass, the teapot on one post.",
+       "purpose": "Front",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.side": {
+       "mode": "supplied",
+       "label": "Side",
+       "required": true,
+       "subject": "The same from the end at the same scale: hedge and gatepost edge on, a chair on either side.",
+       "purpose": "Side",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.rear": {
+       "mode": "supplied",
+       "label": "Rear",
+       "required": true,
+       "subject": "The same from the garden at the same scale: plain back of the gate, Nettle's chair, the window wall.",
+       "purpose": "Rear",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.three-quarter": {
+       "mode": "generate",
+       "label": "Chair's there",
+       "required": true,
+       "subject": "Warm late afternoon, seen from a little above so that both sides of the gate show. The round-topped sage gate is shut between its flat-topped posts, the rounded flowering hedge running off either way. On the path side Bramble, exactly as approved, sits in a small wooden chair with their back to the hedge, holding a mug. On the garden side Nettle, exactly as approved, sits in a matching chair with their back to the hedge too, holding a mug. A small round teapot in a knitted cosy stands on top of the gatepost between them. They can't see each other. Both have their eyes nearly closed and the smallest possible smile.",
+       "purpose": "Chair's there",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places",
+        "nettle",
+        "nettle-faces",
+        "bramble"
+       ],
+       "exclude": "Words, letters, numbers, an open gate, a whole house, water in the clearing, extra people, wings on hatchlings, loneliness, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio."
+      },
+      "elevations.plan.floor-plan": {
+       "mode": "supplied",
+       "label": "Three places",
+       "required": true,
+       "subject": "Three plans side by side: the meadow tree with the blanket's patches curving round it, the ring of eight stones with the moon's path marked round it, and the gate with a chair on each side. Placement on the planet stays open.",
+       "purpose": "Three places",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.section": {
+       "mode": "supplied",
+       "label": "Through the gate",
+       "required": true,
+       "subject": "A cut across hedge and gatepost: chair, mug, post with teapot on top, chair; a doll standing beside it for height.",
+       "purpose": "Through the gate",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.cutaway": {
+       "mode": "generate",
+       "label": "The hedge is taken",
+       "required": true,
+       "subject": "A piece of the rounded felt hedge alone on plain parchment, cut open like a loaf: thick green leaves and white flowers outside, a hollow of brown twigs within, and a tiny field mouse curled asleep in a nest of dry grass and one scrap of plum wool.",
+       "purpose": "The hedge is taken",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places",
+        "mouse"
+       ],
+       "exclude": "Words, letters, numbers, an open gate, a whole house, water in the clearing, extra people, wings on hatchlings, loneliness, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.with-resident": {
+       "mode": "plate",
+       "label": "Had one spare",
+       "required": true,
+       "subject": "Nettle, exactly as approved, carrying the small wooden chair in front of them in both mittens, looking off to the side with a stern frown and very pink cheeks, as if they just happened to be moving a chair.",
+       "purpose": "Had one spare",
+       "from": "LM-10 supplement plan §4",
+       "group": "visitors",
+       "references": [
+        "places",
+        "nettle",
+        "nettle-faces"
+       ]
+      },
+      "elevations.scale.comparison": {
+       "mode": "supplied",
+       "label": "How big it is",
+       "required": true,
+       "subject": "One ground line: a 1.7 m doll, a hatchling, Wisp, chair, stone seat, gatepost, gate, hedge and shade tree.",
+       "purpose": "How big it is",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.exploded.exploded": {
+       "mode": "supplied",
+       "label": "Parts",
+       "required": true,
+       "subject": "The gate, the chair, one moon-stone in its bed and the lunch, each taken apart.",
+       "purpose": "Parts",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.joins.join-1": {
+       "mode": "plate",
+       "label": "On its peg",
+       "required": true,
+       "subject": "Close view of the chair's carved top rail hooked over a stout wooden peg in the side of the gatepost, a raindrop hanging from the rail.",
+       "purpose": "On its peg",
+       "from": "LM-10 supplement plan §4",
+       "group": "close"
+      },
+      "construction.joins.join-2": {
+       "mode": "plate",
+       "label": "Checked every morning",
+       "required": true,
+       "subject": "Close view of the carved wooden latch with its iron ring on the sage gate, the iron dull and dark all over but for one small spot rubbed bright.",
+       "purpose": "Checked every morning",
+       "from": "LM-10 supplement plan §4",
+       "group": "close"
+      },
+      "construction.joins.join-3": {
+       "mode": "plate",
+       "label": "In its bed",
+       "required": true,
+       "subject": "Close view of the edge of one pale moon-stone sunk in moss, fine silvery threads in the stone catching moonlight.",
+       "purpose": "In its bed",
+       "from": "LM-10 supplement plan §4",
+       "group": "close"
+      },
+      "construction.modules.module-1": {
+       "mode": "plate",
+       "label": "The spare chair",
+       "required": true,
+       "subject": "The small wooden chair alone: honey wood, a leaf carved in the top rail like the gate's, a seat woven in plum and cream wool cord.",
+       "purpose": "The spare chair",
+       "from": "LM-10 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-2": {
+       "mode": "plate",
+       "label": "Gatepost, with tea",
+       "required": true,
+       "subject": "One square flat-topped gatepost alone with a carved diamond, a peg low on one side, and on top a small round teapot in a plum knitted cosy and two cream mugs.",
+       "purpose": "Gatepost, with tea",
+       "from": "LM-10 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-3": {
+       "mode": "plate",
+       "label": "Stone seat",
+       "required": true,
+       "subject": "The low mossy stone seat alone, its top worn into a shallow dip.",
+       "purpose": "Stone seat",
+       "from": "LM-10 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-4": {
+       "mode": "plate",
+       "label": "Lunch",
+       "required": true,
+       "subject": "A folded cream and mulberry check blanket, a small round-lidded basket, half a loaf and two apples, alone.",
+       "purpose": "Lunch",
+       "from": "LM-10 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.openings.door-swing": {
+       "mode": "supplied",
+       "label": "What opens",
+       "required": true,
+       "subject": "Four small views: the chair down, the chair up on its peg, the window shutters folding back, and the gate, shut.",
+       "purpose": "What opens",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.openings.openings": {
+       "mode": "supplied",
+       "label": "Room for one more",
+       "required": true,
+       "subject": "Side views of sitting down in each place: a doll against the tree with a hatchling, a doll on the stone seat with a space beside, a doll in the spare chair.",
+       "purpose": "Room for one more",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.attachment": {
+       "mode": "supplied",
+       "label": "Where things attach",
+       "required": true,
+       "subject": "Places where separate pieces go: peg in the post, teapot on the post, leaf on the gate, flowers in the hedge, box under the window, stones in the moss.",
+       "purpose": "Where things attach",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.moving": {
+       "mode": "supplied",
+       "label": "What moves",
+       "required": true,
+       "subject": "The shade going round the tree, the light going round the ring, steam over the pot, grass lifting again, Wisp drifting. A still version of each for reduced motion.",
+       "purpose": "What moves",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "states.seasons.season-1": {
+       "mode": "generate",
+       "label": "Lunch moved again",
+       "required": true,
+       "subject": "Summer, late golden afternoon, wide, seen from a little above: the Cartographer and Mallow, exactly as approved, sit on a cream and mulberry check blanket in the long shade of the broad low meadow tree with bread, apples and a basket. Behind them, curving round the tree in the sunny grass, four neat square patches of flattened grass exactly the size of the blanket, each a little further back. Mallow is about to stand and pick up a corner of the blanket; the Cartographer is in no hurry whatever.",
+       "purpose": "Lunch moved again",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places",
+        "cartographer",
+        "mallow"
+       ],
+       "exclude": "Words, letters, numbers, an open gate, a whole house, water in the clearing, extra people, wings on hatchlings, loneliness, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.seasons.season-2": {
+       "mode": "generate",
+       "label": "Somebody was here",
+       "required": true,
+       "subject": "Winter, wide, seen from above: the open meadow under deep smooth snow and a pale rose sky, the bare shade tree far off. In the snow close to us, two shapes side by side where two friends lay down and swept their arms: one the size of a person, one very much smaller with two long bunny ears. Nobody there now. One short line of footprints, large and small together, going away.",
+       "purpose": "Somebody was here",
+       "from": "LM-10 supplement plan §4",
+       "references": [
+        "places"
+       ],
+       "exclude": "Words, letters, numbers, an open gate, a whole house, water in the clearing, extra people, wings on hatchlings, loneliness, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.states.state-1": {
+       "mode": "plate",
+       "label": "Moonrise",
+       "required": true,
+       "subject": "Tall view of the ring of eight flat pale stones among silvery moonleaf shrubs on a deep blue night, one beam of soft moonlight falling through a gap in the leaves onto the stone at the left, which shines; the others are dim.",
+       "purpose": "Moonrise",
+       "from": "LM-10 supplement plan §4",
+       "group": "night"
+      },
+      "states.states.state-2": {
+       "mode": "plate",
+       "label": "Midnight",
+       "required": true,
+       "subject": "The same view, the moonlight now on the stone at the far side of the ring, the others dim.",
+       "purpose": "Midnight",
+       "from": "LM-10 supplement plan §4",
+       "group": "night"
+      },
+      "states.states.state-3": {
+       "mode": "plate",
+       "label": "Very late",
+       "required": true,
+       "subject": "The same view, the moonlight now on the stone at the right, the others dim.",
+       "purpose": "Very late",
+       "from": "LM-10 supplement plan §4",
+       "group": "night"
+      },
+      "states.states.state-4": {
+       "mode": "plate",
+       "label": "Cloudy",
+       "required": true,
+       "subject": "The same view with no moonbeam, every stone the same soft grey, the air mild and still.",
+       "purpose": "Cloudy",
+       "from": "LM-10 supplement plan §4",
+       "group": "night"
+      },
+      "states.states.state-5": {
+       "mode": "plate",
+       "label": "Morning",
+       "required": true,
+       "subject": "The same view in early sun, plain pale stones with dew on the moss, a snail crossing one.",
+       "purpose": "Morning",
+       "from": "LM-10 supplement plan §4",
+       "group": "night"
+      },
+      "states.settings.setting-1": {
+       "mode": "plate",
+       "label": "Checking something",
+       "required": true,
+       "subject": "Tall picture: Nettle in their chair on the garden side of the hedge beneath the window box, a small storybook held close, on the very last page, eyes shining, one mitten pressed to their cheek.",
+       "purpose": "Checking something",
+       "from": "LM-10 supplement plan §4",
+       "group": "visitors",
+       "references": [
+        "places",
+        "nettle",
+        "nettle-faces"
+       ]
+      },
+      "states.settings.setting-2": {
+       "mode": "plate",
+       "label": "A little brighter",
+       "required": true,
+       "subject": "Tall picture: night; the bear hatchling, exactly as approved, asleep curled against the low mossy stone seat; Wisp, exactly as approved, hovering low a few steps away, turned toward it, a warm amber glow under their petals.",
+       "purpose": "A little brighter",
+       "from": "LM-10 supplement plan §4",
+       "group": "visitors",
+       "references": [
+        "places",
+        "wisp",
+        "bear"
+       ]
+      }
+     },
+     "open": [
+      "the two chairs, the peg, the travelling lunch, the snow shapes and the gap in the leaves are new here. If the founder approves the art, they become part of the places.",
+      "whether shade and moonlight can really move in the game is untested. The still versions carry the idea without it."
+     ]
+    }
+   }
+  },
+  {
    "id": "MAT-015-surface-study-r01",
    "code": "MAT-015",
    "revision": 1,
@@ -93132,7 +93798,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "b2a25e8e23a3bb7ac8344dfc852d354431f43bde4c031517879ea995e597d08e",
+  "sha256": "42b90e395e66c3b8a097d40ef269b1d1a12a088bf893b8753e4e0fe10d23e0d5",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -96860,6 +97526,9 @@
     "status": "unverified",
     "referencePaths": [
      "concept-art/places/LM-10-quiet-places.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/LM-10-supplement-r01.md"
     ]
    },
    {

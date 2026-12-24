@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "b2a25e8e23a3bb7ac8344dfc852d354431f43bde4c031517879ea995e597d08e",
+   "sha256": "42b90e395e66c3b8a097d40ef269b1d1a12a088bf893b8753e4e0fe10d23e0d5",
    "version": 6,
    "identities": 251,
    "collections": 47,
@@ -27,18 +27,18 @@
    }
   },
   "plans": {
-   "saved": 232,
-   "approved": 114,
-   "guides": 190,
-   "validGuides": 187,
-   "assignmentsWithPlan": 221
+   "saved": 233,
+   "approved": 115,
+   "guides": 191,
+   "validGuides": 188,
+   "assignmentsWithPlan": 222
   },
   "dispositions": {
    "active-writer": 6,
-   "deferred": 3,
+   "deferred": 2,
    "preserve-accepted": 215,
    "artwork-correction": 0,
-   "resume-plan": 0,
+   "resume-plan": 1,
    "add-guide": 0,
    "verify-reference": 0,
    "await-dependency": 0,
@@ -95,7 +95,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 33
+    "info": 34
    }
   }
  },
@@ -1055,17 +1055,20 @@
    "subjects": [
     "LM-10"
    ],
-   "disposition": "deferred",
+   "disposition": "resume-plan",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Awaiting artwork",
    "blockers": [],
-   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "next": "Generate artwork from approved plan LM-10-supplement-r01, then register it for review.",
    "priority": {
     "batch": 32,
     "order": 34
    },
-   "target": null,
-   "plan": null
+   "target": "LM-10-supplement-r01",
+   "plan": {
+    "id": "LM-10-supplement-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-014-overview",
