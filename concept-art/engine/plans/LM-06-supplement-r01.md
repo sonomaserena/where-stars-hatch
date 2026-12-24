@@ -134,4 +134,25 @@ A tiny storybook bakery handmade in felt, wool, wood, stone and cotton, exactly 
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. Claude Code paints it with ElevenLabs next. The approved bakery, Mallow, Juniper and Bramble sheets all stay as they are. No game change.
+Saved with its brief and guide, approved and pushed. The artwork came later the same day and is recorded below. The approved bakery, Mallow, Juniper and Bramble sheets all stay as they are. No game change.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Little Bakery as it stands, so I can file it and start on the grove and hollow?", she answered "Yes and start the grove and hollow".
+- Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the bakery, Mallow, Juniper and Bramble. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-06-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-06-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-06-supplement-agent-20261224-022401`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/LM-06-supplement-r01.png` (elevations, plan and section): 4715341 bytes, SHA-256 `efd30be9562ba2210dfbd269c51b306d2ce9a3341e950102c4f78d46fdf67661`.
+- `concept-art/places/LM-06-supplement-r01-page-2.png` (construction, modules and fit): 5957132 bytes, SHA-256 `71bf220f32d4b215f3ecd8a47a77f26ca2787d443c69b1177d4420e280ae5482`.
+- `concept-art/places/LM-06-supplement-r01-page-3.png` (seasons and states): 10422830 bytes, SHA-256 `3a9e58856ab03bf6f8fb767dc8691b9e887dba5f04aa53d5638a149b37f32b08`.
+
+**Read these with the pictures.**
+
+- Claude Code softened Mallow's flour smudge by hand in four paintings, because it had come out shaped like a flower. Follow Mallow's own sheet: it is an accidental dusting of flour.
+- The book on the bench is only in the line drawings. She was told before she approved.
+- In the pieces painting the boots tag hangs from a single loop, and on the shut door from a wider cord. Follow the single loop.
+- Mallow's clothes follow their own sheet. The older bakery sheet shows an earlier outfit.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.

@@ -10554,6 +10554,90 @@
    "duplicates": [],
    "dhash": "719a8bc3c9ca8937",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-06-supplement-r01.png",
+   "folder": "places",
+   "code": "LM-06",
+   "title": "Supplement R01",
+   "bytes": 4715341,
+   "sha256": "efd30be9562ba2210dfbd269c51b306d2ce9a3341e950102c4f78d46fdf67661",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/efd30be9562ba221.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-06-supplement-agent-20261224-022401-elevations@2x.png"
+   },
+   "plans": [
+    "LM-06-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-06-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "33565727274fdcdd",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-06-supplement-r01-page-2.png",
+   "folder": "places",
+   "code": "LM-06",
+   "title": "Supplement R01 Page 2",
+   "bytes": 5957132,
+   "sha256": "71bf220f32d4b215f3ecd8a47a77f26ca2787d443c69b1177d4420e280ae5482",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/71bf220f32d4b215.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-06-supplement-agent-20261224-022401-construction@2x.png"
+   },
+   "plans": [
+    "LM-06-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-06-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "31323251c11b8e93",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-06-supplement-r01-page-3.png",
+   "folder": "places",
+   "code": "LM-06",
+   "title": "Supplement R01 Page 3",
+   "bytes": 10422830,
+   "sha256": "3a9e58856ab03bf6f8fb767dc8691b9e887dba5f04aa53d5638a149b37f32b08",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/3a9e58856ab03bf6.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-06-supplement-agent-20261224-022401-states@2x.png"
+   },
+   "plans": [
+    "LM-06-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-06-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "335bec2c08282813",
+   "similar": []
   }
  ],
  "plans": [
@@ -77642,7 +77726,7 @@
    "assignment": "LM-06-supplement",
    "sha256": {
     "json": "238c8fdf21bb6fa2d655314a9ce7d467a89d9e2e5b1fc1af98fe4a6baf7aa41b",
-    "markdown": "1076b4d83ab262443fd5fc1dea897e84ff575e1521f267cf4e4911182317f028"
+    "markdown": "6fb5ca46fa56f1a82a3c9bdd63cf1cda2ed4cb831778c9fa434e6dbd9b8d5bfe"
    },
    "spec": {
     "identity": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: a neat one on the window sill, and an odd one Mallow hands over the door. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
@@ -77697,13 +77781,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-06-supplement-r01.guide.json",
-    "sha256": "ea288d3af2ea92ce494c6ff6637e66d55612624da8a8baf1545e0bdf485c44e1",
+    "sha256": "a3afc0064bb99745e9c96b2c1bfca6f6a15801687b3a7f7f17bcfd4632a43630",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-06-supplement-r01",
-     "planSha256": "1076b4d83ab262443fd5fc1dea897e84ff575e1521f267cf4e4911182317f028",
+     "planSha256": "6fb5ca46fa56f1a82a3c9bdd63cf1cda2ed4cb831778c9fa434e6dbd9b8d5bfe",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -91556,7 +91640,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "1746c1ed8a320fe985cb79d3dcf8ee7bb22d791f7e19774861ccdcfd440bb7bd",
+  "sha256": "21cd80ddae54f46f8bb16e25e2a2bedbb4dba567657185e947357c08f1dc60e0",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -95215,9 +95299,12 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "referencePaths": [
-     "concept-art/places/LM-06-little-bakery.png"
+     "concept-art/places/LM-06-little-bakery.png",
+     "concept-art/places/LM-06-supplement-r01.png",
+     "concept-art/places/LM-06-supplement-r01-page-2.png",
+     "concept-art/places/LM-06-supplement-r01-page-3.png"
     ],
     "planPaths": [
      "concept-art/engine/plans/LM-06-supplement-r01.md"
