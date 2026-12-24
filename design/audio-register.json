@@ -134,7 +134,9 @@
       "context": "Cottage",
       "source": "PRP-013",
       "requirement": "required",
-      "status": "pending-verification"
+      "status": "accepted",
+      "asset": "assets/audio/clock-src061-v2.m4a",
+      "note": "Edited field recording, SRC-061 (CC0). Plays under the goodnight card until the cottage interior exists. Accepted at the softer level December 24, 2026 (D-060)."
     },
     {
       "id": "AUD-014",

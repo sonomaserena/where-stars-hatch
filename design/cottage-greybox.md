@@ -1,6 +1,6 @@
 # ARC-001 cottage greybox: the first walkable blockout
 
-**Status:** built and published to the private test page on December 20, 2026 (D-061), at Serena's go-ahead ("start the greybox"). Every size and position here is provisional. The greybox exists to test them against the [cottage brief](cottage-spec.md) before any blueprint, concept sheet or furniture is drawn. Nothing here is accepted until Serena has walked it on her phone. Since D-062 the blueprint leads: this greybox was rebuilt to [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) on December 20, 2026.
+**Status:** built and published to the private test page on December 20, 2026 (D-061), at Serena's go-ahead ("start the greybox"). **Walked by Serena, and finished.** Her words, December 24, 2026: “already did this and came up with the cottage being bigger which is already in the plan”. Since D-062 the blueprint leads: this greybox was rebuilt to [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) on December 20, 2026.
 
 ## How to reach it
 
@@ -44,8 +44,6 @@ These are observations from the tests and one headless phone-browser pass (an em
 
 The companion doesn't come inside yet, and the tuck-in cushion stays outdoors (§7's migration is its own task). There is no furniture, and the exterior is unchanged. The roof hides with the wall pieces nearest the camera, which is the simplest form of the §8 cutaway. Landscape, muted and reduced-motion checks are still to do. Hearth and clock sounds play indoors as they did under the goodnight card.
 
-## Questions for Serena
+## Her walk-through
 
-1. Does the 7 m room feel roomy and still cozy, or would it be better a little smaller?
-2. Does the fire in its low stone nook, with the armchairs in the tall room, feel right?
-3. Is the gentler stair easy to use, by walking and by tapping it?
+Done. It made the cottage bigger ([D-062](decisions.md#d-062--the-cottage-is-sized-for-its-furniture-and-the-blueprint-leads)). The questions that stood here are closed. Smaller things, such as how the stair feels, get looked at in the real rooms.

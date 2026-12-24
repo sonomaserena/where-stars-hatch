@@ -411,17 +411,23 @@ A clock can't be crossfaded like a fire, because a blend across a tick doubles i
 
 Later the same day Serena said she couldn't hear a difference between the two versions and chose Version 2 without caring which. It stays, as the nearer to the T1 study. From now on, when two edits of a chosen recording differ only in tone, Claude picks one and Serena judges it in the game, without a second listening room. A second room is kept for differences she can plainly hear. On her phone the clock felt right but too loud (“could be softer and more ambient”), so its gain drops from 1.1 to 0.5, about 15 dB under the hearth.
 
+**Accepted, December 24, 2026,** at the softer level: “already listened and approved”.
+
 ## D-061 · The cottage greybox, a walkable blockout inside
 
 **December 20, 2026 · Founder go-ahead, Claude implementation.** Serena: “Version 2 and yes start the greybox after.” This is step 1 of the cottage's production sequence (D-027): a true-scale blockout to test sizes before any blueprint or concept sheet. It is reached from the goodnight card's new **Look around inside** button, and the evening waits outside while you're in. The room is a separate flat space on its own render layer, like Look Closer's stage, because a 6 m floor can't lie flat on a 7 m planet. That makes the inside larger than the stand-in shell, the stylized enlargement the brief allows.
 
 Choices, all provisional ([record](cottage-greybox.md)): a 6.0 m room, the top of the 5–6 m range, because 5.5 m couldn't hold every zone's furniture without overlap. The loft sits over the back third (9.4 m², 33%), and a 41° stair climbs the right wall from beside the door to a landing at the loft. A see-through overlay marks every zone, furniture envelope, a second person and the largest companion. The main open question is the loft's place: over the back it puts the fire in a low nook rather than the double-height space. The exterior, furniture, the companion's indoor bed and the full cutaway camera wait for Serena's walk-through.
 
+**Walked, recorded December 24, 2026.** Serena: “already did this and came up with the cottage being bigger which is already in the plan”. The bigger cottage is D-062.
+
 ## D-062 · The cottage is sized for its furniture, and the blueprint leads
 
 **December 20, 2026 · Founder direction, Claude proposal.** Serena: the cottage is to be drawn “by the blueprint not what's currently in game because that's temporary”, with “enough space to fit in all the cozy stuff without feeling too cramped”, and “we can change anything in the blueprint or spec or whatever based on your recommendations”.
 
 The blueprint is the house. No dimension is taken from the current game, whose exterior is a temporary stand-in; the greybox and the exterior model follow the blueprint, and how large the outside looks on the planet is the exterior sheet's decision (the stylized enlargement in cottage spec §1). A furniture budget for every zone in the specification needs about 18.9 m of wall: 6.0 m across inside leaves nothing spare, 7.0 m leaves about 3 m and a clear middle about 4.4 m across. So the provisional target is **7.0 m inside, about 38.5 m²**, replacing the 5–6 m starting range. The loft stays over the back third, which keeps the ground floor in view of the front camera. The fire sits in a low stone inglenook under its edge, with the living space in the double-height room in front, and the chimney breast rises through the loft between the two beds. The round front window opens onto the companion nook. All of it is provisional until the greybox, rebuilt to these numbers, is walked. [Blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md), approved by Serena the same day (“No just approve it I trust your updates”); it supersedes r01. The greybox was rebuilt to r02 the same day, at Serena's request ([record](cottage-greybox.md)).
+
+**Settled, December 24, 2026.** Serena confirmed that her walk-through is done and the bigger cottage came out of it. The exterior and the rooms are built to blueprint r02 with no second walk-through first.
 
 ## D-063 · Models are packed for the phone
 
@@ -954,6 +960,8 @@ The last four were Claude's suggestions. Serena, the same day: "Those suggestion
 - **The Test room** has "The pond frog": sitting still, croaking or hopping, in any light.
 
 Its movement is in `game/src/core/felt-frog.js`, its felt in `game/src/render/felt-frog.js`, and when it hops in `hopAbout` in `game/src/core/game.js`. How it was made, and how it differs from WLD-005: [experiments/felt-frog](../experiments/felt-frog/README.md).
+
+**Accepted in the garden, December 24, 2026:** “already seen in game and approved this”.
 
 ## D-108 · The small speech card
 

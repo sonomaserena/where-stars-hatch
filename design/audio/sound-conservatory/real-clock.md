@@ -14,8 +14,8 @@ The second sound brought into the game under [D-057](../../decisions.md#d-057--a
 | 2. Room 1: unedited clocks, sealed predictions | Claude, then Serena | Done December 19: Clock A, SRC-061, “I pick Clock A”; Bridge prediction matched |
 | 3. Download the chosen original | Serena | Done December 20: uploaded and verified, SHA-256 `cd70d80a…` |
 | 4. Edit through a recipe, at most two versions; room 2 | Claude, then Serena | Done December 20: Version 2, a little warmer, though she heard no difference |
-| 5. Game integration and phone test | Serena's yes, Claude, then Serena | In the game December 20 ([D-060](../../decisions.md#d-060--the-cottage-clock-the-second-recorded-sound)). First listen: right character, too loud. Stepped back 7 dB; waiting for her next listen |
-| 6. Records | Claude | At acceptance |
+| 5. Game integration and phone test | Serena's yes, Claude, then Serena | In the game December 20 ([D-060](../../decisions.md#d-060--the-cottage-clock-the-second-recorded-sound)). First listen: right character, too loud. Stepped back 7 dB. Accepted at that level, December 24: “already listened and approved” |
+| 6. Records | Claude | Done December 24 |
 
 **Room 1 result, December 19.** Serena chose Clock A, SRC-061, Yuval's small clock with a little room around it: “I pick Clock A.” Claude's sealed prediction had ranked it most likely. It is the real clock nearest the T1 study she accepted, one small, even tick a second. SRC-062 and SRC-063 stay on file as fallbacks.
 

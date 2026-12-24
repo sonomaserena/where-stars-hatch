@@ -17,10 +17,9 @@ Last checked against the game itself on December 24, 2026 ([D-109](decisions.md#
 
 ## Waiting for Serena
 
-- The felt pond frog on its lily, and whether the garden still runs smoothly with it (2.8).
-- A walk through the plain blockout of the cottage, from the goodnight card: **Look around inside** (3.1).
-- The clock by the fire, now that it's softer (3.9).
 - The five sculpts above.
+
+This is the only list of what's waiting. Dated notes elsewhere that say "awaiting" are history, so don't ask her from those. When she answers, take it off here and change its row in the same sitting.
 
 ## What the marks mean
 
@@ -73,7 +72,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 | 2.1 | All four Hatchlings in felt with [their own faces](game-design.md#expressions) (04A) | **Done,** December 23 |
 | 2.2 | [The first three](game-design.md#the-first-three): Button (04N), Mrs. Birdsong (04P, 04R) and the Angler (04S) in their own bodies, with pages of their own | **Done,** December 23 |
 | 2.7 | [The small speech card](game-design.md#talking-with-their-face-still-in-view) (04T) | **Done,** December 24. "I tested out and love it" |
-| 2.8 | The felt pond frog | **To try.** Its test page is accepted. Serena hasn't said how it looks in the garden |
+| 2.8 | The felt pond frog | **Done,** December 24. "Already seen in game and approved" |
 | 2.9 | [The Nest](decisions.md#d-105--what-the-nest-looks-like-and-your-yarn-in-its-roof), Mrs. Birdsong's house | **Next,** when Serena says go. The art is approved. The yarn in its roof waits for the sweaters, 3.6 |
 | 2.4 | [The camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone), and looking around from the bench (04V) | **Planned** |
 | 2.3 | The player in the residents' felt and light, with hands that close and a page of their own (04S) | **Planned.** Same shape as the test doll, everything on top made again (D-103) |
@@ -92,7 +91,7 @@ The cottage becomes a real place to live, inside and out. All of it is in the [c
 
 | Step | What | Where it stands |
 | --- | --- | --- |
-| 3.1 | The plain walk-through blockout | **To try.** Its sizes stay provisional until Serena has walked it |
+| 3.1 | The plain walk-through blockout | **Done.** Serena walked it, and that's where the bigger cottage came from: 7 metres across inside ([D-062](decisions.md#d-062--the-cottage-is-sized-for-its-furniture-and-the-blueprint-leads)). 3.2 and 3.3 are built to that blueprint |
 | 3.2 | [The cottage](game-design.md#the-cottage) outside: rose roof, painted shutters, vines and [the pair's emblem](game-design.md#the-pairs-emblem) on the door | **Planned.** A simple stand-in is in the garden |
 | 3.3 | Inside: kitchen, hearth, loft, two beds and the companion's corner, with the cutaway camera | **Planned** |
 | 3.4 | The charts in the furniture: twelve corners, two points of view, the Mercury letter | **Planned** |
@@ -100,7 +99,7 @@ The cottage becomes a real place to live, inside and out. All of it is in the [c
 | 3.6 | Squares become sweaters: yarn to untangle, and things Mrs. Birdsong knits from it | **Planned.** Then strands start turning up in the Nest's roof |
 | 3.7 | [The Dressing Nook](game-design.md#the-dressing-nook), the Dressing Table and [the player's look](game-design.md#the-players-look): skin, hair and clothes | **Planned.** After the player is remade, 2.3 |
 | 3.8 | [The Certificate of Hatching](game-design.md#the-certificate-of-hatching) by the door | **Planned** |
-| 3.9 | The fire and the clock, moved indoors | **Partly built.** The fire is accepted. The clock is **To try.** Both play on the goodnight card for now |
+| 3.9 | The fire and the clock, moved indoors | **Partly built.** The fire and the clock are both accepted. They play on the goodnight card until there's an indoors |
 | 3.10 | [The Garden Orrery](game-design.md#the-garden-orrery) | **Planned** |
 | 3.11 | Bedtime stories, made from one discovery and one chart contact | **Planned** |
 
