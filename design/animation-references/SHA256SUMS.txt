@@ -74,3 +74,10 @@ a91f73668b8a6573134ef45f0c0905fc8b4e4147f924576c1320272a122289f7  CH-22-mallow-q
 efc0d790b496ef40646fc4253a6c658037dcef19d5581bd8720dc74cc6bcdce5  CH-23-clover-motion-study-r01.mp4
 061aa567c3586b72b94983c754b2b9df5ee1ff38277cbcd2990cb2eeda8f8672  CH-23-clover-motion-study-turnaround-r01.mp4
 1fe959de4274cbe3cf8a789a266d90a4bba1efb2339dda653bb576a63a337ca8  CH-23-clover-the-beetle-r01.mp4
+4761b8165f5930627a0ecca1276493368fa5a23a843b5add91aae3e4467cde3f  CH-24-peregrine-birds-tune-r01.mp4
+0123a4b798912017bef8e319b6cc336f2736f6c1e018e35195fe0249772566f2  CH-24-peregrine-motion-study-face-2-r01.mp4
+07b9a228d82e903281dd76892d97425a15b4f92ba6de7b264655fce9400f87cb  CH-24-peregrine-motion-study-face-r01.mp4
+7c0f4d3b12abd2e7b872ae8fc66e1b0917dd998cfe6163571adcd9bc89857a2a  CH-24-peregrine-motion-study-loop-r01.mp4
+3fd30524673a3982b8b83c944e58edf05c8fc2784a9d2ecbf091fa782b591364  CH-24-peregrine-motion-study-r01.mp4
+5043123409bf3fdcccd1771b59f1d954d34192e2227107a9e388bb5d20a9a0a1  CH-24-peregrine-motion-study-turnaround-r01.mp4
+04c8822ab78c2abb2cac03183ddddc2e8ca822b412e4fed08d00e815508ceb4a  CH-24-peregrine-out-of-tune-r01.mp4

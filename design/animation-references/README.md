@@ -667,6 +667,48 @@ They stand and bend to the beetle rather than crouching. That works, and it's ea
 
 No retake is needed. Clover has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
+## CH-24 Peregrine — Seven takes, from Serena
+Files: [out of tune](CH-24-peregrine-out-of-tune-r01.mp4), [a bird's tune](CH-24-peregrine-birds-tune-r01.mp4), [playing](CH-24-peregrine-motion-study-loop-r01.mp4), [strolling and saying hello](CH-24-peregrine-motion-study-r01.mp4), [four faces](CH-24-peregrine-motion-study-face-r01.mp4), [three more faces](CH-24-peregrine-motion-study-face-2-r01.mp4) and [the turnaround](CH-24-peregrine-motion-study-turnaround-r01.mp4). Made by Serena, December 23, 2026, from [these prompts](../../research/google-flow/CH-24-peregrine.md). Each is 10 seconds at 24 frames a second on a cream backdrop, with sound we don't use. Out of tune, a bird's tune and the stroll are 640 × 360. The playing and the faces are 1280 × 720, and the turnaround is 720 × 1280. Stored unchanged. Claude Code read all seven from stills twice a second, with the tuning, the stop, the playing and the turn closer still. No cuts found, though the turn jumps. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **Stopping for a bird**, 1.8–3.5 seconds of a bird's tune. The left boot comes down on its heel and stays there, toe in the air, while the head lifts. Only then does the left hand float out and up to the ear.
+- **Listening**, 3.5–10 seconds of the same take. They hardly move. At 7 seconds the eyes close and the smile settles.
+- **Tuning**, 2.3–6.8 seconds of out of tune. One brow goes up, the mouth goes wry, and the left hand slides along the neck to the pegs and works there with the head tipped to listen.
+- **Playing**, 7.5–10 seconds of the same take. The left hand is back on the neck, the right hand strums, the eyes are closed and the body sways. Use this for the playing hands.
+- **The hello**, 7–8.3 seconds of the stroll. The right hand comes up no higher than the shoulder, with the head tipped and a big open smile.
+- **The stroll**, 2–6 seconds of the same take. Low, loose steps. The braid, the bells and the scarf's tail follow late.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Trail neutral | Four faces, 0–1.5 s |
+| Hold that note | Four faces, 2.5–3.5 s |
+| One more time | Four faces, 5–6 s |
+| There it is | Four faces, 7–10 s |
+| Stay awhile | Three more faces, 3–3.5 s |
+| That'll do | Three more faces, 4–6.5 s |
+| I know that tune | Three more faces, 7–10 s, with the eyes opened wider, as on the sheet |
+
+**Don't copy:**
+
+- **The playing take's pose.** They stand in front of the stone instead of sitting on it, and the left hand stays up on the pegs for the whole tune. For the seated loop, take the pose from the sheet's "finishing the phrase" and the hands from the end of out of tune. The sway and the strum are still useful.
+- **The turn.** As with Clover, they jump round to the back, at about 3.75 seconds, and come home by the same side. We never see their left side. The front, right side and back match the sheet.
+- **The clothes in the close-ups.** The sleeves are short, and three more faces adds a band across the jumper and a tassel to the bells. Dress them from the turnaround.
+
+The eyes stayed solid and dark in every take, full length included.
+
+**What their own model will need**, from these takes and the sheets:
+
+- A left hand that holds the neck, travels up to the pegs and also reaches the ear, and a right hand that crosses the body to the strings.
+- The lute as its own object, held still enough for both hands to meet it.
+- An open coat with panels that part when they sit, and stay clear of the lute.
+- A braid with three bells, and a scarf tail, that each swing late.
+- Brows that move separately, and eyelids that lower halfway.
+
+No retake is needed. Peregrine has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
