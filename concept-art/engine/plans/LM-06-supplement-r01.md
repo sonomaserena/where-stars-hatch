@@ -36,7 +36,7 @@ Sources, inspected by Claude Code on 2026-12-24:
 
 **Behind the half-door.** The alcove is about 1.2 m deep, one long step from the door to the back wall. A little domed oven of fieldstone and cream plaster sits at the right, under the chimney, with a round mouth and a small iron door. A wooden worktable runs along the back, with shelves of jars above it. On it are the flowered bowl, a rolling pin and the yellow recipe book. There is nothing deeper in. A player who leans over the door has seen all of it.
 
-**Two trays.** Mallow makes two versions of everything. "This one's the sensible one." So there are always two trays on the sill. On the first are six neat round pastries, all alike. On the second no two are the same: one speckled with pepper, one with a whole sprig standing up in it, one purple, one folded like a hat. The second tray is the one with gaps in it.
+**Two trays.** Mallow makes two versions of everything. "This one's the sensible one." So there are always two trays. The first holds neat round pastries, all alike, and sits out on the sill where anyone can see it. On the second no two are the same: one speckled with pepper, one with a whole sprig standing up in it, one purple, one folded like a hat. That one is never left out. Mallow hands it over the door in person, looking somewhere else. It is always the tray with gaps in it.
 
 **The boots tag.** Mallow likes to go out without knowing where. When they do, both halves of the door are shut and a small round wooden tag hangs from the upper one, carved with a pair of walking boots. It follows the rule from the trails: signs carry pictures, never words. It means "gone for a wander", and there is nothing to wait for.
 
@@ -54,7 +54,7 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 
 **Page 1 — Behind the half-door**
 
-- **Front** (supplied; `elevations.elevations.front`): Outline of the front with the upper door open: sign, half-door, oven mouth and shelves seen through it, window with two trays, awning, bench, basket, chimney.
+- **Front** (supplied; `elevations.elevations.front`): Outline of the front with the upper door open: sign, half-door, oven mouth and shelves seen through it, window with the sensible tray, awning, bench, basket, chimney.
 - **Side** (supplied; `elevations.elevations.side`): Outline of the chimney side at the same scale, with its small shuttered window, the awning in profile and the bench.
 - **Rear** (supplied; `elevations.elevations.rear`): Outline of the back at the same scale: plain wall, one shuttered window, chimney now on the left.
 - **First light** (generate; `elevations.elevations.three-quarter`): The whole bakery from its front left corner in the blue-lavender quiet before sunrise, dew on the grass, the upper half of the door standing open and deep gold oven light pouring out of the doorway across the stepping stones, a thin curl of smoke rising straight up from the chimney, the lace curtains lit from behind, one tray already on the sill. Nobody in sight.
@@ -62,7 +62,7 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 - **Through the middle** (supplied; `elevations.section.section`): A cut from front to back through the doorway: a doll outside at the half-door, Mallow inside, the oven, the thatch above, and the back wall one long step in.
 - **The whole of it** (generate; `elevations.section.cutaway`): The alcove on its own like a doll's house room with the front wall taken away, on plain parchment: at the right a small domed oven of fieldstone and cream plaster with a round glowing mouth, along the back a honey-wood worktable with the flowered bowl, rolling pin and yellow recipe book, two shelves of jars above, a string of dried apple rings, a cream apron on a peg, flour everywhere on the floor. Nobody there.
 - **One more pinch** (generate; `elevations.scale.with-resident`): Seen from outside over the closed lower half of the door: Mallow, exactly as approved, at the worktable, sprinkling a pinch of pepper into the flowered bowl with a private corner smile, lids lowered, the flour smudge on their cheek, oven light on one side of their face.
-- **How big it is** (supplied; `elevations.scale.comparison`): One ground line: a 1.7 m doll, the half-door with its lower half shut, the window sill with its trays, the bench, and a hatchling on tiptoe.
+- **How big it is** (supplied; `elevations.scale.comparison`): One ground line: a 1.7 m doll, the half-door with its lower half shut, the window sill with its tray, the bench, and a hatchling on tiptoe.
 - **Materials**: eight swatches, §5.
 
 **Page 2 — How it's put together**
@@ -76,22 +76,22 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 - **The worktable** (plate pieces; `construction.modules.module-3`): The honey-wood worktable alone with the flowered bowl, a rolling pin, the yellow recipe book open with little drawings in it, a pepper mill and a heap of flour.
 - **The boots tag** (plate pieces; `construction.modules.module-4`): A small round honey-wood tag on a loop of teal yarn over a wooden peg, carved with a pair of walking boots.
 - **How the door works** (supplied; `construction.openings.door-swing`): Three small front views: both halves shut; upper half open; both open for Mallow to go out.
-- **Looking in** (supplied; `construction.openings.openings`): From the side, a doll leaning on the half-door and a hatchling with its paws on the lower rail, with lines showing how much of the alcove each can see.
-- **Where things attach** (supplied; `construction.attachment.attachment`): Places where separate pieces go: sign on its bracket, tag on its peg, trays on the sill, awning on its rail, book and one sitter on the bench, snow on thatch, awning, sign and bench.
+- **Looking in** (supplied; `construction.openings.openings`): From the side, a doll leaning on the half-door, with lines showing that they can see the whole alcove. A hatchling is too short and needs lifting.
+- **Where things attach** (supplied; `construction.attachment.attachment`): Places where separate pieces go: sign on its bracket, tag on its peg, the sensible tray on the sill, awning on its rail, book and one sitter on the bench, snow on thatch, awning, sign and bench.
 - **What moves** (supplied; `construction.attachment.moving`): Smoke curling, the sign swinging, the awning's edge lifting, oven light breathing, steam over a tray. A still version of each for reduced motion.
 
 **Page 3 — A bakery day**
 
-- **Pastry weather** (generate; `states.seasons.season-1`): Autumn morning, wide: Juniper, exactly as approved, arriving from the left along the stepping stones with an overfull basket of apples, talking, one arm flung out, an apple already rolling away behind; at the right Mallow, exactly as approved, leaning over the half-door, holding out a tray with both hands and looking shyly aside; red and gold leaves on the thatch and grass, a curl of smoke.
+- **Pastry weather** (generate; `states.seasons.season-1`): Autumn morning, wide: Juniper, exactly as approved, arriving from the left along the stepping stones with an overfull basket of apples, talking, one arm flung out, an apple already rolling away behind; at the right Mallow, exactly as approved, leaning over the half-door, holding out a tray of little apple pastries with both hands and looking shyly aside; red and gold leaves on the thatch and grass, a curl of smoke.
 - **Wouldn't mind another** (generate; `states.seasons.season-2`): Winter dusk, wide: Bramble, exactly as approved, sitting on the bench under the snowy awning with an empty plate on their knee, looking hopefully toward the door; Mallow leaning out over the half-door at the left with a second pudding already held out on a small plate; golden light from door and window over the snow, thick snow on the thatch except a melted ring round the chimney.
-- **Before anyone's up** (plate day; `states.states.state-1`): The doorway in blue early dark, lower half shut, upper half open a hand's width, a bar of gold light through the gap.
+- **Before anyone's up** (plate day; `states.states.state-1`): The doorway in blue early dark, lower half shut, upper half open a crack, a bar of gold light down its edge.
 - **Open** (plate day; `states.states.state-2`): The same doorway in morning sun, the upper half open wide, shelves and oven glow inside, one tray cooling on the door's ledge.
 - **Raining** (plate day; `states.states.state-3`): The same doorway in rain, upper half open, drops running from the edge of the thatch, puddle on the step, everything gold inside.
 - **Gone for a wander** (plate day; `states.states.state-4`): The same doorway in soft afternoon light, both halves shut, the round tag carved with boots hanging on the upper one.
 - **Put to bed** (plate day; `states.states.state-5`): The same doorway at night under stars, both halves shut, no tag, a thin line of ember light under the door.
-- **There's a little pepper in it** (generate; `states.settings.setting-1`): Tall picture: Juniper in front of the window with an odd pastry in one hand and one large bite gone, eyes wide, cheeks full, thrilled; behind them Mallow peeking out between the lace curtains just above the trays to see how it went.
+- **There's a little pepper in it** (generate; `states.settings.setting-1`): Tall picture: Juniper in front of the window with an odd pastry in one hand and one large bite gone, eyes wide, cheeks full, thrilled; behind them Mallow peeking out between the lace curtains just above the tray to see how it went.
 - **Rather hoping to** (generate; `states.settings.setting-2`): Tall picture: Mallow out on a stepping-stone path in soft steady rain, bandana and curls soaked, no umbrella, face lifted, eyes closed, smiling; the little bakery small on the curve of the planet behind, door shut, no smoke.
-- **Production notes** (`states.production-notes.text`): Nobody goes in. The alcove is as deep as one long step. Two trays, always. Boots on the door mean Mallow is out walking. Nothing here is for sale.
+- **Production notes** (`states.production-notes.text`): Nobody goes in. The alcove is as deep as one long step. Two trays, always: one on the sill, one handed over the door. Boots on the door mean Mallow is out walking. Nothing here is for sale.
 
 ### 5. Palette
 
@@ -130,7 +130,7 @@ The art's warm light pulls every sampled colour toward honey. Read each by its n
 
 ## Image-generation brief
 
-A tiny storybook bakery handmade in felt, wool, wood, stone and cotton, exactly matching the approved Little Bakery sheet: low rounded cream felt walls on fieldstone, deep golden knitted thatch with a cream laced ridge, one capped stone chimney at the right, an arched doorway with a honey-wood half-door at the left, one deep window with lace curtains, two trays and a pink and cream scalloped awning at the right, a hanging sign carved with a croissant, a basket of red apples, a small bench, a blue pot, white climbing flowers. New here: the shallow alcove behind the half-door with a small domed oven, a worktable and shelves; a sensible tray and an odd one; a round tag carved with walking boots that hangs on the shut door when the baker is out; a floury handprint. Show the bakery at first light; the alcove opened like a doll's house; the baker Mallow adding one more pinch of pepper; Juniper arriving with apples in autumn; Bramble on the bench in snow hoping for a second pudding; the doorway through one day; Juniper surprised by a pastry while Mallow peeks through the curtains; and Mallow walking happily in the rain. Steady soft light, matte visible fibre, parchment ground for studies. No text.
+A tiny storybook bakery handmade in felt, wool, wood, stone and cotton, exactly matching the approved Little Bakery sheet: low rounded cream felt walls on fieldstone, deep golden knitted thatch with a cream laced ridge, one capped stone chimney at the right, an arched doorway with a honey-wood half-door at the left, one deep window with lace curtains, a tray of neat pastries and a pink and cream scalloped awning at the right, a hanging sign carved with a croissant, a basket of red apples, a small bench, a blue pot, white climbing flowers. New here: the shallow alcove behind the half-door with a small domed oven, a worktable and shelves; a sensible tray and an odd one; a round tag carved with walking boots that hangs on the shut door when the baker is out; a floury handprint. Show the bakery at first light; the alcove opened like a doll's house; the baker Mallow adding one more pinch of pepper; Juniper arriving with apples in autumn; Bramble on the bench in snow hoping for a second pudding; the doorway through one day; Juniper surprised by a pastry while Mallow peeks through the curtains; and Mallow walking happily in the rain. Steady soft light, matte visible fibre, parchment ground for studies. No text.
 
 ## Handoff
 

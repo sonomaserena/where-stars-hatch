@@ -1,0 +1,431 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Little Bakery, supplement sheet: first full draft",
+ "plan": "LM-06-supplement-r01",
+ "assignment": "LM-06-supplement",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "first-light",
+   "file": "first-light.png",
+   "name": "first-light",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "alcove",
+   "file": "alcove.png",
+   "name": "alcove",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "people",
+   "file": "people.png",
+   "name": "people",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Flour smudges softened by hand."
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "joins",
+   "file": "joins.png",
+   "name": "joins",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "oven",
+   "file": "oven.png",
+   "name": "oven",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Trimmed from the pieces plate; plain parchment carried out at the sides."
+  },
+  {
+   "id": "trays",
+   "file": "trays.png",
+   "name": "trays",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Trimmed from the pieces plate; plain parchment carried out at the sides."
+  },
+  {
+   "id": "pieces",
+   "file": "pieces.png",
+   "name": "pieces",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-swing",
+   "file": "d-swing.png",
+   "name": "d-swing",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-look",
+   "file": "d-look.png",
+   "name": "d-look",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "pastry-weather",
+   "file": "pastry-weather.png",
+   "name": "pastry-weather",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Flour smudge softened by hand."
+  },
+  {
+   "id": "second-pudding",
+   "file": "second-pudding.png",
+   "name": "second-pudding",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Flour smudge softened by hand."
+  },
+  {
+   "id": "day",
+   "file": "day.png",
+   "name": "day",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Outline of the front with the upper door open: sign, half-door, oven mouth and shelves seen through it, window with two trays, awning, bench, basket, chimney.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "Outline of the chimney side at the same scale, with its small shuttered window, the awning in profile and the bench.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "Outline of the back at the same scale: plain wall, one shuttered window, chimney now on the left.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "first-light",
+   "expect": "The whole bakery from its front left corner in the blue-lavender quiet before sunrise, dew on the grass, the upper half of the door standing open and deep gold oven light pouring out of the doorway across the stepping stones, a thin curl of smoke rising straight up from the chimney, the lace curtains lit from behind, one tray already on the sill. Nobody in sight.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Plan with the roof off: the thick wall, the shallow alcove with oven, worktable and Mallow's standing place, the door swinging outward against the wall, window sill, bench, basket, sign, and the stepping stones up to the door.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "A cut from front to back through the doorway: a doll outside at the half-door, Mallow inside, the oven, the thatch above, and the back wall one long step in.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "alcove",
+   "expect": "The alcove on its own like a doll's house room with the front wall taken away, on plain parchment: at the right a small domed oven of fieldstone and cream plaster with a round glowing mouth, along the back a honey-wood worktable with the flowered bowl, rolling pin and yellow recipe book, two shelves of jars above, a string of dried apple rings, a cream apron on a peg, flour everywhere on the floor. Nobody there.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "people",
+   "expect": "Seen from outside over the closed lower half of the door: Mallow, exactly as approved, at the worktable, sprinkling a pinch of pepper into the flowered bowl with a private corner smile, lids lowered, the flour smudge on their cheek, oven light on one side of their face.",
+   "crop": {
+    "x": 24,
+    "y": 69,
+    "w": 920,
+    "h": 822
+   },
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "One ground line: a 1.7 m doll, the half-door with its lower half shut, the window sill with its trays, the bench, and a hatchling on tiptoe.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "The front of the bakery taken apart: thatch, chimney, the two halves of the door, window with sill, awning on its rail, sign and bracket, oven, worktable, two trays, the boots tag.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "joins",
+   "expect": "Close view of the top edge of the lower half-door, honey wood worn pale, one brass bolt, and one small floury handprint beside a smear where somebody tried to wipe it.",
+   "crop": {
+    "x": 14,
+    "y": 112,
+    "w": 930,
+    "h": 816
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "joins",
+   "expect": "Close view of the pink and cream scalloped awning looped over a round wooden rail and held with big cream stitches, light coming through the cloth.",
+   "crop": {
+    "x": 976,
+    "y": 20,
+    "w": 926,
+    "h": 812
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "joins",
+   "expect": "Close view of the carved croissant sign hanging from its walnut bracket by two short brass chains.",
+   "crop": {
+    "x": 1936,
+    "y": 63,
+    "w": 928,
+    "h": 814
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "oven",
+   "expect": "The small domed oven alone, fieldstone below and cream plaster dome above, round mouth glowing, its little iron door standing open, one split log beside it.",
+   "crop": {
+    "x": 0,
+    "y": 91,
+    "w": 828,
+    "h": 753
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "trays",
+   "expect": "Two pewter trays side by side: on the left six neat round golden pastries all alike; on the right four odd ones and two empty places, one speckled with peppercorns, one with a green sprig standing up in it, one purple, one folded like a pointed hat.",
+   "crop": {
+    "x": 0,
+    "y": 71,
+    "w": 828,
+    "h": 753
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "pieces",
+   "expect": "The honey-wood worktable alone with the flowered bowl, a rolling pin, the yellow recipe book open with little drawings in it, a pepper mill and a heap of flour.",
+   "crop": {
+    "x": 1452,
+    "y": 194,
+    "w": 696,
+    "h": 633
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "pieces",
+   "expect": "A small round honey-wood tag on a loop of teal yarn over a wooden peg, carved with a pair of walking boots.",
+   "crop": {
+    "x": 2172,
+    "y": 145,
+    "w": 694,
+    "h": 631
+   },
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-swing",
+   "expect": "Three small front views: both halves shut; upper half open; both open for Mallow to go out.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-look",
+   "expect": "From the side, a doll leaning on the half-door and a hatchling with its paws on the lower rail, with lines showing how much of the alcove each can see.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places where separate pieces go: sign on its bracket, tag on its peg, trays on the sill, awning on its rail, book and one sitter on the bench, snow on thatch, awning, sign and bench.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "Smoke curling, the sign swinging, the awning's edge lifting, oven light breathing, steam over a tray. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "pastry-weather",
+   "expect": "Autumn morning, wide: Juniper, exactly as approved, arriving from the left along the stepping stones with an overfull basket of apples, talking, one arm flung out, an apple already rolling away behind; at the right Mallow, exactly as approved, leaning over the half-door, holding out a tray with both hands and looking shyly aside; red and gold leaves on the thatch and grass, a curl of smoke.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "second-pudding",
+   "expect": "Winter dusk, wide: Bramble, exactly as approved, sitting on the bench under the snowy awning with an empty plate on their knee, looking hopefully toward the door; Mallow leaning out over the half-door at the left with a second pudding already held out on a small plate; golden light from door and window over the snow, thick snow on the thatch except a melted ring round the chimney.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "day",
+   "expect": "The doorway in blue early dark, lower half shut, upper half open a hand's width, a bar of gold light through the gap.",
+   "crop": {
+    "x": 8,
+    "y": 71,
+    "w": 562,
+    "h": 817
+   },
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "day",
+   "expect": "The same doorway in morning sun, the upper half open wide, shelves and oven glow inside, one tray cooling on the door's ledge.",
+   "crop": {
+    "x": 586,
+    "y": 74,
+    "w": 559,
+    "h": 813
+   },
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "day",
+   "expect": "The same doorway in rain, upper half open, drops running from the edge of the thatch, puddle on the step, everything gold inside.",
+   "crop": {
+    "x": 1162,
+    "y": 76,
+    "w": 555,
+    "h": 807
+   },
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "day",
+   "expect": "The same doorway in soft afternoon light, both halves shut, the round tag carved with boots hanging on the upper one.",
+   "crop": {
+    "x": 1733,
+    "y": 74,
+    "w": 559,
+    "h": 813
+   },
+   "fit": "cover"
+  },
+  "states.states.state-5": {
+   "art": "day",
+   "expect": "The same doorway at night under stars, both halves shut, no tag, a thin line of ember light under the door.",
+   "crop": {
+    "x": 2308,
+    "y": 73,
+    "w": 560,
+    "h": 814
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "people",
+   "expect": "Tall picture: Juniper in front of the window with an odd pastry in one hand and one large bite gone, eyes wide, cheeks full, thrilled; behind them Mallow peeking out between the lace curtains just above the trays to see how it went.",
+   "crop": {
+    "x": 1093,
+    "y": 26,
+    "w": 637,
+    "h": 908
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-2": {
+   "art": "people",
+   "expect": "Tall picture: Mallow out on a stepping-stone path in soft steady rain, bandana and curls soaked, no umbrella, face lifted, eyes closed, smiling; the little bakery small on the curve of the planet behind, door shut, no smoke.",
+   "crop": {
+    "x": 2123,
+    "y": 26,
+    "w": 637,
+    "h": 908
+   },
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/LM-06"
+}

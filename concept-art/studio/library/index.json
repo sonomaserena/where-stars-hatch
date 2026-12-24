@@ -77636,16 +77636,16 @@
      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
     }
    ],
-   "brief": "LM-06-r01 · Little Bakery — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-06-little-bakery.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-22-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-22-expressions-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-20-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-21-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/game-design.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/narrative/Volume-II-Wider-Community.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/narrative/Volume-III-A-Living-Community.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/decisions.md@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/engine/coverage.json@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/studio/templates/architecture-documentation.layout.json@34b9884a12f7a465f702c3e2742709db0081b29a\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.\nmaterials: Cream plaster felt; golden knitted thatch; honey wood; rounded fieldstone; glazed blue pot; pink and cream stitched cotton; brass fittings; oven with stone foot and plaster dome; pewter trays. Matte, visible fibre.\nscale: For a 1.7 m doll: roof ridge 4.1 m, doorway 2.5 m, lower half-door 1.2 m, sill 1.2 m, front 5.1 m wide, body about 3 m deep, alcove 1.2 m deep, bench seat 0.45 m. Starting proportions, not measurements.\nstates: First light; autumn apples arriving; winter pudding on the bench; the doorway before dawn, open, in rain, shut with the boots tag, and shut for the night; Juniper surprised; Mallow walking in the rain.\nclearances: The upper half of the door opens outward and lies against the wall, clear of the sign and the basket. Path to the door clear. Nobody enters. Bench clear of the door.\nvariation: Hour, season, weather, whether the door is open, whether the tag is out, and what is on the second tray. The building never changes.\nsourceStatus: Adds to the approved LM-06 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "brief": "LM-06-r01 · Little Bakery — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-06-little-bakery.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-22-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-22-expressions-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-20-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-21-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/game-design.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/narrative/Volume-II-Wider-Community.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/narrative/Volume-III-A-Living-Community.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/decisions.md@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/engine/coverage.json@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/studio/templates/architecture-documentation.layout.json@34b9884a12f7a465f702c3e2742709db0081b29a\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: a neat one on the window sill, and an odd one Mallow hands over the door. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.\nmaterials: Cream plaster felt; golden knitted thatch; honey wood; rounded fieldstone; glazed blue pot; pink and cream stitched cotton; brass fittings; oven with stone foot and plaster dome; pewter trays. Matte, visible fibre.\nscale: For a 1.7 m doll: roof ridge 4.1 m, doorway 2.5 m, lower half-door 1.2 m, sill 1.2 m, front 5.1 m wide, body about 3 m deep, alcove 1.2 m deep, bench seat 0.45 m. Starting proportions, not measurements.\nstates: First light; autumn apples arriving; winter pudding on the bench; the doorway before dawn, open, in rain, shut with the boots tag, and shut for the night; Juniper surprised; Mallow walking in the rain.\nclearances: The upper half of the door opens outward and lies against the wall, clear of the sign and the basket. Path to the door clear. Nobody enters. Bench clear of the door.\nvariation: Hour, season, weather, whether the door is open, whether the tag is out, and what is on the second tray. The building never changes.\nsourceStatus: Adds to the approved LM-06 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
    "briefError": null,
    "purpose": "supplement",
    "assignment": "LM-06-supplement",
    "sha256": {
-    "json": "1dd957e46c3ac319c29b29b9099478a63543994ee0f16e1853f2c095e7189334",
-    "markdown": "7c889a681d4ee1e4d78f560f6d07400a07cfd2a4e77b11491d1b2525001f6b99"
+    "json": "238c8fdf21bb6fa2d655314a9ce7d467a89d9e2e5b1fc1af98fe4a6baf7aa41b",
+    "markdown": "1076b4d83ab262443fd5fc1dea897e84ff575e1521f267cf4e4911182317f028"
    },
    "spec": {
-    "identity": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
+    "identity": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: a neat one on the window sill, and an odd one Mallow hands over the door. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
     "materials": "Cream plaster felt; golden knitted thatch; honey wood; rounded fieldstone; glazed blue pot; pink and cream stitched cotton; brass fittings; oven with stone foot and plaster dome; pewter trays. Matte, visible fibre.",
     "scale": "For a 1.7 m doll: roof ridge 4.1 m, doorway 2.5 m, lower half-door 1.2 m, sill 1.2 m, front 5.1 m wide, body about 3 m deep, alcove 1.2 m deep, bench seat 0.45 m. Starting proportions, not measurements.",
     "states": "First light; autumn apples arriving; winter pudding on the bench; the doorway before dawn, open, in rain, shut with the boots tag, and shut for the night; Juniper surprised; Mallow walking in the rain.",
@@ -77697,13 +77697,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-06-supplement-r01.guide.json",
-    "sha256": "f237c37b79d9000fc7a14f33256755cd2028b69ca6af97c156961ddf4f5468da",
+    "sha256": "ea288d3af2ea92ce494c6ff6637e66d55612624da8a8baf1545e0bdf485c44e1",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-06-supplement-r01",
-     "planSha256": "7c889a681d4ee1e4d78f560f6d07400a07cfd2a4e77b11491d1b2525001f6b99",
+     "planSha256": "1076b4d83ab262443fd5fc1dea897e84ff575e1521f267cf4e4911182317f028",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -77720,7 +77720,7 @@
       ],
       "hiddenPages": []
      },
-     "consistency": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
+     "consistency": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: a neat one on the window sill, and an odd one Mallow hands over the door. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
      "swatches": {
       "elevations.materials.swatch-1": {
        "name": "Thatch gold",
@@ -77807,7 +77807,7 @@
       "construction.modules.note": "There are always two trays",
       "states.seasons.note": "Apples in autumn, pudding in winter",
       "states.states.note": "One doorway, one day",
-      "states.production-notes.text": "Nobody goes in. The alcove is as deep as one long step. Two trays, always. Boots on the door mean Mallow is out walking. Nothing here is for sale."
+      "states.production-notes.text": "Nobody goes in. The alcove is as deep as one long step. Two trays, always: one on the sill, one handed over the door. Boots on the door mean Mallow is out walking. Nothing here is for sale."
      },
      "groups": {
       "joins": {
@@ -77846,7 +77846,7 @@
        "mode": "supplied",
        "label": "Front",
        "required": true,
-       "subject": "Outline of the front with the upper door open: sign, half-door, oven mouth and shelves seen through it, window with two trays, awning, bench, basket, chimney.",
+       "subject": "Outline of the front with the upper door open: sign, half-door, oven mouth and shelves seen through it, window with the sensible tray, awning, bench, basket, chimney.",
        "purpose": "Front",
        "from": "LM-06 supplement plan §4",
        "references": [
@@ -77951,7 +77951,7 @@
        "mode": "supplied",
        "label": "How big it is",
        "required": true,
-       "subject": "One ground line: a 1.7 m doll, the half-door with its lower half shut, the window sill with its trays, the bench, and a hatchling on tiptoe.",
+       "subject": "One ground line: a 1.7 m doll, the half-door with its lower half shut, the window sill with its tray, the bench, and a hatchling on tiptoe.",
        "purpose": "How big it is",
        "from": "LM-06 supplement plan §4",
        "references": [
@@ -78050,7 +78050,7 @@
        "mode": "supplied",
        "label": "Looking in",
        "required": true,
-       "subject": "From the side, a doll leaning on the half-door and a hatchling with its paws on the lower rail, with lines showing how much of the alcove each can see.",
+       "subject": "From the side, a doll leaning on the half-door, with lines showing that they can see the whole alcove. A hatchling is too short and needs lifting.",
        "purpose": "Looking in",
        "from": "LM-06 supplement plan §4",
        "references": [
@@ -78062,7 +78062,7 @@
        "mode": "supplied",
        "label": "Where things attach",
        "required": true,
-       "subject": "Places where separate pieces go: sign on its bracket, tag on its peg, trays on the sill, awning on its rail, book and one sitter on the bench, snow on thatch, awning, sign and bench.",
+       "subject": "Places where separate pieces go: sign on its bracket, tag on its peg, the sensible tray on the sill, awning on its rail, book and one sitter on the bench, snow on thatch, awning, sign and bench.",
        "purpose": "Where things attach",
        "from": "LM-06 supplement plan §4",
        "references": [
@@ -78086,7 +78086,7 @@
        "mode": "generate",
        "label": "Pastry weather",
        "required": true,
-       "subject": "Autumn morning, wide: Juniper, exactly as approved, arriving from the left along the stepping stones with an overfull basket of apples, talking, one arm flung out, an apple already rolling away behind; at the right Mallow, exactly as approved, leaning over the half-door, holding out a tray with both hands and looking shyly aside; red and gold leaves on the thatch and grass, a curl of smoke.",
+       "subject": "Autumn morning, wide: Juniper, exactly as approved, arriving from the left along the stepping stones with an overfull basket of apples, talking, one arm flung out, an apple already rolling away behind; at the right Mallow, exactly as approved, leaning over the half-door, holding out a tray of little apple pastries with both hands and looking shyly aside; red and gold leaves on the thatch and grass, a curl of smoke.",
        "purpose": "Pastry weather",
        "from": "LM-06 supplement plan §4",
        "references": [
@@ -78120,7 +78120,7 @@
        "mode": "plate",
        "label": "Before anyone's up",
        "required": true,
-       "subject": "The doorway in blue early dark, lower half shut, upper half open a hand's width, a bar of gold light through the gap.",
+       "subject": "The doorway in blue early dark, lower half shut, upper half open a crack, a bar of gold light down its edge.",
        "purpose": "Before anyone's up",
        "from": "LM-06 supplement plan §4",
        "group": "day"
@@ -78165,7 +78165,7 @@
        "mode": "generate",
        "label": "There's a little pepper in it",
        "required": true,
-       "subject": "Tall picture: Juniper in front of the window with an odd pastry in one hand and one large bite gone, eyes wide, cheeks full, thrilled; behind them Mallow peeking out between the lace curtains just above the trays to see how it went.",
+       "subject": "Tall picture: Juniper in front of the window with an odd pastry in one hand and one large bite gone, eyes wide, cheeks full, thrilled; behind them Mallow peeking out between the lace curtains just above the tray to see how it went.",
        "purpose": "There's a little pepper in it",
        "from": "LM-06 supplement plan §4",
        "references": [
