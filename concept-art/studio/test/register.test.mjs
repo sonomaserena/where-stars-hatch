@@ -187,3 +187,12 @@ test('2D destinations never get a mesh record', () => {
   assert.equal(R.destinationOf('interface'), '2d');
   assert.equal(R.destinationOf('prop'), '3d');
 });
+
+test('T07 accepted evergreen links exactly the one original Pilcrow page', () => {
+  const spruce = st('T07-species-turnaround');
+  assert.equal(spruce.stage, 'art-approved');
+  assert.equal(spruce.review.founder, 'approved');
+  assert.deepEqual(spruce.output, ['concept-art/environment/T07-species-turnaround-r01.png']);
+  assert.deepEqual(spruce.assignment.referencePaths, spruce.output);
+  for (const id of ['COL-001-overview', 'COL-026-overview']) assert.ok(!st(id).assignment.subjects.includes('T07'));
+});

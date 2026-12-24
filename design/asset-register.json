@@ -95,7 +95,10 @@
       "kind": "asset",
       "identityStatus": "reserved",
       "specification": "design/visual-spec.md",
-      "note": "The garden's one evergreen (D-115). Working name. Not part of the accepted six-tree sheets COL-001 and COL-026."
+      "note": "The garden's one evergreen (D-115). Working name. Not part of the accepted six-tree sheets COL-001 and COL-026.",
+      "referencePaths": [
+        "concept-art/environment/T07-species-turnaround-r01.png"
+      ]
     },
     {
       "id": "G01",
@@ -3120,12 +3123,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/T07-species-turnaround-r01.md"
       ],
       "specification": "design/visual-spec.md",
-      "note": "First art for the evergreen: every side, four seasons, lantern and holiday layers, parts and size."
+      "note": "Founder accepted Pilcrow's single-page T07 Mitten Spruce r01 (December 24, 2026) as concept art. Original file retained byte-for-byte; the plan and review record distinguishes omitted detail and illustrative geometry from the accepted appearance. Evergreen only, deep pine with subtle russet tips in autumn. COL-001 and COL-026 remain unchanged. No modeling or runtime acceptance.",
+      "referencePaths": [
+        "concept-art/environment/T07-species-turnaround-r01.png"
+      ]
     },
     {
       "id": "G01-patch-study",

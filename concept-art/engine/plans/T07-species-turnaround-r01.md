@@ -1,8 +1,8 @@
 # T07 — Mitten Spruce | Species turnaround r01
 
-- Status: `approved` under [D-066](../../../design/decisions.md#d-066--cottage-concept-plans-are-pre-approved) and the founder's direction of 2026-12-21 that concept plans are pre-approved. Drafted by Claude Code on 2026-12-24 at the founder's request ("Yes write the concept plan for the evergreen"). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
+- Status: `art-approved` (December 24, 2026). Original approved two-page plan preserved below; the exact founder-accepted single-page Pilcrow artwork and receipt review are recorded at the end. This does not authorize generation, modeling, deployment or spending.
 - Assignment: `T07-species-turnaround`, required; category tree; Studio family `environment-tree@1`, nothing hidden.
-- Intended output: one two-page Studio concept; proposed destination `concept-art/environment/T07-species-turnaround-r01.png` and `-page-2.png`.
+- Intended output (original plan): two-page Studio concept. Actual delivered and accepted output: one original PNG, registered below; no page 2 delivered.
 - Previous revision: none. This is the first art for this tree, and T07 is its new register number. "Mitten Spruce" is a working name.
 - Structured brief: [T07-species-turnaround-r01.json](T07-species-turnaround-r01.json). Panel guide: [T07-species-turnaround-r01.guide.json](T07-species-turnaround-r01.guide.json).
 - Source revision: `ff4e161`. Decisions D-115, D-114, D-022, D-066, D-075.
@@ -145,4 +145,23 @@ A plump, handmade evergreen tree in the Celestial Folkcraft style, on plain warm
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. Attach the seven reference images named in §1. The six accepted trees, their bare winters, the Holiday Kit and the lantern stay exactly as they are. No artwork has been generated, nothing has been spent and nothing in the game changes. After Serena accepts the sheet, the tree is made for the look-dev room first, the way the others were.
+Original two-page plan, brief and guide remain planning evidence. Founder subsequently accepted the single-page artwork described below. No game changes in this filing.
+
+## Generation and review record
+
+- Founder artistic verdict: approved.
+- Source: Pilcrow (Muse), Crosswalk handoff ysllc8, December 24, 2026; founder-accepted single original PNG `T07-mitten-spruce-r01.png` from the Animation Workshop Drive folder.
+- **Agent review (receipt only):** `reviewed` — Momo opened the actual sheet and verified the exact file size and SHA-256 against Drive. No generation, edit or reapproval.
+- Approved output: `concept-art/environment/T07-species-turnaround-r01.png`
+- Original PNG: 4496525 bytes; 1920 × 1280; SHA-256 `4d721869826f763865693c1c8d4990104fa5b72f9e7dda8ee46471f1cdf14a45`.
+
+## Production checks and caveats
+
+The original two-page plan above describes the intended panels, not a second delivered page. The accepted single page shows five turnaround views, four seasons, structure/front/left/top pivot, felt mitten front/underside/stitch and fibre details, root flare, seven material samples, simplified geometry/maps, removable snow, ornament-hook and unlit/lit lantern studies, scale/clearance silhouettes, Wander, Look Closer and Little Universe. The art leads for the appearance (D-075). Maintain the full green crown with restrained russet at tips in autumn; never treat the tree as deciduous. Spring's bright new tips and winter wool caps are seasonal overlays. T07 is the only evergreen; COL-001/COL-026 and the six bare-winter species stay as accepted.
+
+- The crown in the accepted turnarounds is nearly symmetric rather than the proposed conspicuously flopped nightcap; no clear front-only dry hollow or extended right lantern bough is drawn. The skeleton is asymmetrical in some views but does not establish matching five whorls, hollow or bough geometry. Do not infer a working companion shelter or actual mount from it. Use approved art for the shape, resolve any missing planned feature before claiming it exists.
+- The small light shown is a rectangular metal lantern rather than the established PRP-008 brass star lantern, and the Little Universe panel places it beside the trunk. Treat these as illustrative attachment/light references; PRP-008 remains canonical. Separate independent cozy/holiday-off/on overlays are not demonstrated by matched images. Snow off/on is present, but no complete holiday-on ornament comparison. Preserve the existing D-022 layer rules and avoid mandatory lights.
+- The scale panel labels roughly 4.2 m tree / 3.2 m width / 1.7 m doll; these and the nominal ≥3.6 m overhead / ≥3.0 m canopy spread diagram are illustrative and do not verify walkable clearance, especially under low boughs. Plan ratios are starting points, not measured game geometry. The UV and branch-map thumbnails are illustrative, not authored UVs or topology.
+- The seven swatches and fibre details are appearance references, not PBR maps or final material measurements. The labelled wool-wrapped bark swatch visually includes cones. The original planned nine swatches remain documented above as design intent.
+
+This filing accepts the finished artwork only. Modeling, fit, seasonal behavior, overlay attachment, look-dev/device acceptance and game integration are separate. No additional page was generated or presumed approved.
