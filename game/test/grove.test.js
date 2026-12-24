@@ -1,10 +1,10 @@
-// The trees and bushes from their approved sheets (D-115, D-116): the packed files, and where each one stands.
+// The trees and bushes from their approved sheets (D-115 to D-117): the packed files, and where each one stands.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { openGrove, SIZES, KIND } from '../src/core/grove.js';
-import { buildDecor, TREES, BUSHES, ORCHARD, pathDistance } from '../src/core/world.js';
+import { RADIUS, buildDecor, TREES, BUSHES, ORCHARD, pathDistance } from '../src/core/world.js';
 
 const SEASONS = ['spring', 'summer', 'autumn', 'winter'], DIR = new URL('../../assets/trees/garden/', import.meta.url), file = s => readFileSync(new URL('grove-' + s + '.bin', DIR));
 const packs = Object.fromEntries(SEASONS.map(s => [s, openGrove(file(s))])), kindOf = a => Math.floor(a / 32), TREE = Object.keys(SIZES).filter(k => SIZES[k].reach);
@@ -25,6 +25,16 @@ test('the crown and spread the camera steps aside for are the ones the trees rea
     const d = packs.summer.grow(id, 2), ys = [], out = []; for (let i = 0; i < d.positions.length / 3; i++) if (kindOf(d.colors[i * 4 + 3]) === KIND.felt) { ys.push(d.positions[i * 3 + 1]); out.push(Math.hypot(d.positions[i * 3], d.positions[i * 3 + 2])); }
     out.sort((a, b) => a - b); const wide = out[Math.floor(out.length * 0.95)], mid = ys.reduce((a, b) => a + b, 0) / ys.length;
     assert.ok(Math.abs(wide - SIZES[id].reach) < 0.13, id + ' spreads ' + wide.toFixed(2)); assert.ok(Math.abs(mid - SIZES[id].crown) < 0.12, id + ' crown at ' + mid.toFixed(2));
+  }
+});
+
+test('a tree\'s foot follows the planet, with no saucer of moss standing out over the curve (D-117)', () => {
+  const size = id => (SIZES[id].least + SIZES[id].tall) / 2 / RADIUS;
+  for (const s of ['spring', 'winter']) for (const id of TREE) for (const level of [0, 1, 2, 3]) {
+    const d = packs[s].grow(id, level), rim = []; let most = 0;
+    for (let i = 0; i < d.positions.length / 3; i++) { const [x, y, z] = d.positions.slice(i * 3, i * 3 + 3), r = Math.hypot(x, z); if (kindOf(d.colors[i * 4 + 3]) === KIND.wood && y < 0.04 && r > 0.1) { rim.push([r, y + r * r * size(id) / 2]); most = Math.max(most, r); } }
+    const outer = rim.filter(([r]) => r > most * 0.85).map(q => q[1]).sort((a, b) => a - b), mid = outer[outer.length >> 1];
+    assert.ok(mid < 0.02, `${s} ${id} ${level}: the end of its roots stands ${mid.toFixed(3)} above the ground`);
   }
 });
 

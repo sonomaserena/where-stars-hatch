@@ -19,6 +19,7 @@ import { MeshoptDecoder } from 'meshoptimizer/decoder';
 meshoptInitialize({ decoder: MeshoptDecoder });
 
 export const FOV = 50;
+const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is all the sun gone
 
 export function createRenderer(canvas) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
@@ -124,6 +125,13 @@ export function createRenderer(canvas) {
   // warm key light and a soft fill. The world stays where it is, unseen, while the stage is up.
   const stageLayer = new Layer({ name: 'Stage' });
   app.scene.layers.push(stageLayer);
+  // The land (the ground, what grows on it, and the scenery) has a layer and a sun of its own, the same as the other sun but with the
+  // trees' shade in it. People and little ones keep the light they were approved in, wherever they stand.
+  const land = new Layer({ name: 'Land' }), shade = new Layer({ name: 'tree shade' }), landSun = new Entity('land sun'); app.scene.layers.insert(land, 0); app.scene.layers.push(shade); camera.camera.layers = [land.id, ...camera.camera.layers];
+  landSun.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 1.1, castShadows: true, shadowResolution: 2048, shadowDistance: 14, shadowIntensity: SHADE, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [land.id, shade.id] }); app.root.addChild(landSun);
+  // whatever throws a shadow in another layer throws it on the land too: a layer nobody draws, that lends the land's sun the other's list
+  const alsoShades = other => { const echo = new Layer({ name: other.name + ', on the land' }); Object.defineProperty(echo, 'shadowCasters', { get: () => other.shadowCasters }); app.scene.layers.push(echo); landSun.light.layers = [...landSun.light.layers, echo.id]; };
+  alsoShades(app.scene.layers.getLayerByName('World'));
   const worldLayers = camera.camera.layers.slice();
   // key and fill are bright enough that a coat shows its own colours: any dimmer and peach felt reads as
   // terracotta (founder, December 22, 2026). Night is a little lower and cooler.
@@ -156,7 +164,7 @@ export function createRenderer(canvas) {
 
   const felt = feltStudio(app, camera, FOV);
   const growing = { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
-  const meadow = meadowStudio(app, camera, growing), grove = groveStudio(app, camera, growing);
+  const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
@@ -238,7 +246,7 @@ export function createRenderer(canvas) {
     name: 'PlayCanvas', version, fov: FOV,
     addStatic(d, kind) {
       const mat = material(kind), e = new Entity(kind);
-      e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow' });
+      e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow', ...(kind === 'lit' && { layers: [land.id] }) });
       app.root.addChild(e);
     },
     // the ground and what grows on it (meadow.js). mossOn: its bumps, a picture that can come after the garden has opened
@@ -255,10 +263,10 @@ export function createRenderer(canvas) {
       const mat = material('lit');
       mat.opacityDither = DITHER_BAYER8; mat.update();
       // each tree hangs from a pivot at the foot of its trunk, so a shaken tree can sway (D-023)
-      const mis = [], pivots = [], q = new Quat(), bushes = hedge && new Entity('bushes'); if (bushes) { bushes.addComponent('render', { meshInstances: [new MeshInstance(meshOf(hedge), material('lit'))], castShadows: false, receiveShadows: true }); app.root.addChild(bushes); }
+      const mis = [], pivots = [], q = new Quat(), bushes = hedge && new Entity('bushes'); if (bushes) { bushes.addComponent('render', { meshInstances: [new MeshInstance(meshOf(hedge), material('lit'))], castShadows: false, receiveShadows: true, layers: [land.id] }); app.root.addChild(bushes); }
       list.forEach((d, i) => {
         const p = at[i] || [0, 0, 0], pivot = new Entity('tree'), e = new Entity('treeMesh'), mi = new MeshInstance(meshOf(d), mat);
-        e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: true });
+        e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: true, layers: [land.id] });
         pivot.setPosition(p[0], p[1], p[2]); e.setLocalPosition(-p[0], -p[1], -p[2]);
         pivot.addChild(e); app.root.addChild(pivot); mis.push(mi); pivots.push(pivot);
       });
@@ -331,7 +339,7 @@ export function createRenderer(canvas) {
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
       const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [] });
       app.on('prerender', () => { if (!holder.enabled) return; skin.light(felt.at(e.getPosition())); skin.step(); });
-      const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] });
+      const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;
       const doll = puppet(holder, e, durations), acts = actor(e, { Quat, Vec3 });
@@ -410,14 +418,14 @@ export function createRenderer(canvas) {
     // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
     setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow, lamps }) {
       felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps }); grove.light({ ...meadow.light({ color }), glow, bounce: [0, 1, 2].map(k => color[k] * intensity * 0.14 + ambient[k] * ambientIntensity * 0.5) });
-      sun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
-      sun.light.intensity = intensity;
+      sun.light.color = landSun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
+      sun.light.intensity = landSun.light.intensity = intensity;
       lightResidents(dir, intensity, glow);
       app.scene.ambientLight = new Color(ambient[0] ** (1 / 2.2) * ambientIntensity, ambient[1] ** (1 / 2.2) * ambientIntensity, ambient[2] ** (1 / 2.2) * ambientIntensity);
       const up = [-dir[0], -dir[1], -dir[2]], side = Math.abs(up[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
       const f = norm(cross(side, up)), r = cross(up, f);
       sun.setRotation(quatFromBasis(r, up, f));
-      sun.setPosition(focus[0], focus[1], focus[2]);
+      sun.setPosition(focus[0], focus[1], focus[2]); landSun.setRotation(sun.getRotation()); landSun.setPosition(sun.getPosition());
       for (const m of glowMats) if (Math.abs(m.emissiveIntensity - glow) > 0.01) { m.emissiveIntensity = glow; m.update(); }
     },
     // stage mode: draw only the stage layer, lit by its own lights and a soft ambient
@@ -427,7 +435,7 @@ export function createRenderer(canvas) {
       show(on, light = 'day') {
         felt.stage(on, light); staged = on;
         camera.camera.layers = on ? [stageLayer.id] : base;
-        stageKey.enabled = stageFill.enabled = on; sun.enabled = !on && base === worldLayers;
+        stageKey.enabled = stageFill.enabled = on; sun.enabled = landSun.enabled = !on && base === worldLayers;
         roomKey.enabled = roomFill.enabled = roomFire.enabled = !on && base !== worldLayers;
         if (!on) return;
         const L = STAGE_LIGHT[light];
@@ -443,7 +451,7 @@ export function createRenderer(canvas) {
       show(on, hearth = [0, 0, 0], ambient = [0.5, 0.47, 0.46]) {
         base = on ? [roomLayer.id] : worldLayers;
         camera.camera.layers = base;
-        roomKey.enabled = roomFill.enabled = roomFire.enabled = on; sun.enabled = !on;
+        roomKey.enabled = roomFill.enabled = roomFire.enabled = on; sun.enabled = landSun.enabled = !on;
         roomFire.setPosition(hearth[0], hearth[1], hearth[2]);
         if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
       },

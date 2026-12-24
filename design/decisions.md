@@ -1050,12 +1050,23 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 
 ## D-116 · The trees and bushes go in the garden
 
-**December 24, 2026. Founder direction.** "Yes put the trees and bushes in the garden." She hasn't seen them there yet.
+**December 24, 2026. Founder direction.** "Yes put the trees and bushes in the garden." She has now: see D-117.
 
 - **What went in:** the six trees and three bushes accepted in D-115, in all four seasons, grown by the look-dev room's own recipe, so the garden can't drift from what she saw. They took the places of the 37 plain trees and 46 plain bushes. Nothing else moved.
 - **Who stands where:** four Orchard Apples in the orchard, the Lantern Willow at the pond, Cloudblossoms where the pink trees were, Woodland and Whispering trees where the round green ones were, Moonleaf and Woodland where the pointed ones were.
 - **Size:** each is as tall as its spot allows, from 2.35 to 4.4 metres. The ones by the path are young and the old ones are deep in the wood. That's a little under the sheets' proportions in places, because this world is small and a crown over the path would keep stepping aside.
 - **Lanterns** hang in the willow and a few trees near the path, never two close together, and follow the garden's "Lantern strings" switch (D-022). They glow but don't light the ground, as they did in the room, to spare the phone.
 - **Lighter copies:** each kind is made at four weights, from beside you to the whole planet seen from above. The leaf edges are a little plainer than the room's, even close by.
-- **No tree shadows on the ground,** as before. The room has them.
+- **No tree shadows on the ground,** as before. The room has them. (They came in with D-117.)
 - **Not in yet:** the evergreen (T07), which has no sheet.
+
+## D-117 · The garden's trees accepted, with shade under them
+
+**December 24, 2026. Founder direction,** after playing on her phone. "The game actually loaded super fast, probably faster than it has in awhile. And the trees are good, one tree looks off so I took a pic." And: "I'd bring in the shadows."
+
+- **The odd tree** was a Whispering Tree. It had two faults. Its lighter copy had melted its roots together, and it stood on its own flat saucer of moss, which stuck out over the curve of the planet. Every trunk now keeps more of its shape at a distance, and every tree's foot is bent to the ground it stands on. The moss saucer is underground, and the garden's grass grows between the roots.
+- **Snow and leaves a few steps off** had gone square, for the same reason. They're rounder.
+- **Trees and bushes shade the ground,** the grass, each other and the scenery, in every season, by day and by moonlight.
+- **The shade doesn't fall on people or little ones.** Their light was approved as it is, and leaf shade over a face and hair came out nearly black. So the land has a sun of its own, the same as theirs but with the trees' shade in it.
+- **All shade on the ground is softer than before,** the dolls' own included: about three fifths as dark. Full strength turned the wood gloomy.
+- **Not measured:** speed on her phone. She spoke of loading, not of walking.

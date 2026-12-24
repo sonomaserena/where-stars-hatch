@@ -5,7 +5,7 @@ import { TREES, BUSHES, RADIUS, frameAt } from '../core/world.js';
 import { v } from '../core/math.js';
 import { LOOK, NOISE, WRAPPED, finish } from './meadow.js';
 
-const f = x => x.toFixed(4), EVEN = 0.80, NEAR = { tree: [5.6, 8, 11], bush: [3.0, 5.5, 9] }, CLOSEST = 2;     // metres; and how many trees at once get their closest version
+const f = x => x.toFixed(4), EVEN = 0.80, NEAR = { tree: [5.6, 8, 11], bush: [3.2, 6.5, 10] }, CLOSEST = 2;     // metres; and how many trees at once get their closest version
 const DECLARE = `
 uniform float uFuzzTake, uSnow, uMoon, uDusk, uGlow; uniform vec3 uFuzzTint, uBounce;
 float dSnow = 0.0, dFuzz = 1.0;
@@ -32,7 +32,8 @@ void getEmission() {
   if (kind > 4.5 && kind < 5.5) dEmission = own * vec3(1.0, 0.80, 0.50) * uGlow;
 }`;
 
-export function groveStudio(app, camera, pc) {
+// land: the layer it's all drawn in. shade: one the camera doesn't draw but the sun does. Every tree has its lightest shape there, to throw a shadow with
+export function groveStudio(app, camera, pc, land, shade) {
   const { StandardMaterial, Entity, Mesh, MeshInstance, ShaderChunks, SHADERLANGUAGE_GLSL, CULLFACE_NONE, PRIMITIVE_TRIANGLES, DITHER_BAYER8, Color, Quat } = pc, device = app.graphicsDevice, stock = ShaderChunks.get(device, SHADERLANGUAGE_GLSL).get('combinePS');
   const cloth = dither => {
     const m = new StandardMaterial(), own = m.getShaderChunks(SHADERLANGUAGE_GLSL); m.name = dither ? 'grove, stepping aside' : 'grove'; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = true; m.useMetalness = true; m.metalness = 0; m.gloss = 0.06; m.cull = CULLFACE_NONE; if (dither) m.opacityDither = DITHER_BAYER8;
@@ -44,7 +45,7 @@ export function groveStudio(app, camera, pc) {
   let pack = null, plants = [], shapes = {}, wanted = [], halo = null, cozy = true, glow = 0.2, frames = 0, last = null; const q = new Quat();
   // a kind's close shape is put together the first time you come near one, one a frame, and the light one is drawn until then
   const shape = (id, far, lights) => { const key = id + far + (lights ? 'L' : ''); if (!(key in shapes)) { const d = lights ? pack.lights(id) : pack.grow(id, far); shapes[key] = d && meshOf(d); if (d) shapes[key].count = d.indices.length / 3; } return shapes[key]; };
-  const piece = (mesh, parent, mat = solid) => { const e = new Entity(), mi = new MeshInstance(mesh, mat); e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: true }); parent.addChild(e); return mi; };
+  const piece = (mesh, parent, mat = solid, layer = null) => { const e = new Entity(), mi = new MeshInstance(mesh, mat); e.addComponent('render', { meshInstances: [mi], castShadows: !!layer, receiveShadows: !layer, layers: [(layer || land).id] }); parent.addChild(e); return mi; };
   function basis(fr) { const [r, u, w] = [fr.r, fr.u, fr.f], t = r[0] + u[1] + w[2]; if (t > 0) { const s = 0.5 / Math.sqrt(t + 1); return new Quat((u[2] - w[1]) * s, (w[0] - r[2]) * s, (r[1] - u[0]) * s, 0.25 / s); } const k = r[0] > u[1] && r[0] > w[2] ? 0 : u[1] > w[2] ? 1 : 2, M = [r, u, w], i = k, j = (k + 1) % 3, l = (k + 2) % 3, s = 2 * Math.sqrt(1 + M[i][i] - M[j][j] - M[l][l]), o = [0, 0, 0]; o[i] = 0.25 * s; o[j] = (M[i][j] + M[j][i]) / s; o[l] = (M[i][l] + M[l][i]) / s; return new Quat(o[0], o[1], o[2], (M[j][l] - M[l][j]) / s); }
   // how far over the horizon a thing this tall can stand and still show its top
   const rim = (eye, tall) => Math.cos(Math.min(Math.PI, Math.acos(Math.min(1, RADIUS / Math.max(RADIUS + 0.01, eye))) + Math.acos(RADIUS / (RADIUS + tall)) + 0.04));
@@ -69,7 +70,7 @@ export function groveStudio(app, camera, pc) {
       pack = opened; for (const m of both) m.setParameter('uSnow', pack.season === 'winter' ? 0.95 : 0);
       for (const [list, isTree] of [[TREES, true], [BUSHES, false]]) for (const t of list) {
         const fr = frameAt(t.n, t.turn), pivot = new Entity(t.kind), body = new Entity('body'); pivot.setPosition(...fr.o); body.setLocalRotation(basis(fr)); body.setLocalScale(t.high, t.high, t.high); pivot.addChild(body); app.root.addChild(pivot);
-        const p = { kind: t.kind, tree: isTree, n: t.n, at: fr.o, high: t.high, pivot, body, k: 1, level: 2, lods: [null, null, piece(shape(t.kind, 2), body), null] }; plants.push(p);
+        const p = { kind: t.kind, tree: isTree, n: t.n, at: fr.o, high: t.high, pivot, body, k: 1, level: 2, lods: [null, null, piece(shape(t.kind, 2), body), null], cast: piece(shape(t.kind, 3), body, solid, shade) }; plants.push(p);
         if (t.lit && pack.lamps(t.kind).length) { p.lamps = new Entity('lamps'); body.addChild(p.lamps); p.lit = piece(shape(t.kind, 0, true), p.lamps); halo ||= haloOf(); p.halos = pack.lamps(t.kind).map(([x, y, z, s]) => { const h = new Entity('halo'); h.addComponent('render', { meshInstances: [new MeshInstance(halo.mesh, halo.material)], castShadows: false, receiveShadows: false }); h.setLocalPosition(x, y, z); h.setLocalScale(s * 1.7, 1, s * 1.7); p.lamps.addChild(h); return h; }); }
       }
       this.light({ glow }); look(true);

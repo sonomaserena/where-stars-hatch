@@ -50,7 +50,7 @@ vec3 folkFinish(vec3 color) {
 }
 vec3 combineColor`;
 
-export function meadowStudio(app, camera, pc) {
+export function meadowStudio(app, camera, pc, layer) {
   const { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES } = pc;
   const device = app.graphicsDevice, stock = ShaderChunks.get(device, SHADERLANGUAGE_GLSL).get('combinePS'), made = [];
   if (!stock.includes('vec3 combineColor')) throw new Error('PlayCanvas changed how it mixes a colour');
@@ -65,7 +65,7 @@ export function meadowStudio(app, camera, pc) {
   }
   let none; const blank = () => none ??= (() => { const t = new pc.Texture(device, { name: 'no moss yet', width: 1, height: 1, mipmaps: false }); t.lock().set([128, 128, 255, 255]); t.unlock(); return t; })();
   const meshOf = d => { const m = new Mesh(device); m.setPositions(d.positions); m.setNormals(d.normals); m.setColors(d.colors, 4); m.setIndices(d.indices); m.update(PRIMITIVE_TRIANGLES); return m; };
-  function put(name, instances) { const e = new Entity(name); e.addComponent('render', { meshInstances: instances, castShadows: false, receiveShadows: true }); app.root.addChild(e); return e; }
+  function put(name, instances) { const e = new Entity(name); e.addComponent('render', { meshInstances: instances, castShadows: false, receiveShadows: true, layers: [layer.id] }); app.root.addChild(e); return e; }
 
   let straw = false, land = null, kinds = [], seen = new Uint8Array(PATCHES), was = new Uint8Array(PATCHES).fill(9), last = null, drawn = 0;
   // is a ball of this size, here, inside the picture? Worked out from where the camera is now, not where it was last frame
