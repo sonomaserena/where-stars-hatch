@@ -69,3 +69,11 @@ test('the Mitten Spruces keep their mittens on all winter, and the old one has i
   for (const m of [0.35, 0.5, 0.7, 1.0]) assert.ok(near(spot(SPRUCE.out(m), 0.28)) > 0.14, m + ' m out is clear: ' + near(spot(SPRUCE.out(m), 0.28)));
   for (const side of [-0.42, 0.42]) assert.ok(near(spot(SPRUCE.out(0.46, side), 0.28)) < 0.2, 'bark at its side');
 });
+
+test('a pinecone hangs from its cord at every distance (Serena’s pictures, December 24, 2026)', () => {
+  for (const [id, [x, y, z]] of [['nightcap', [-0.550, 0.200, 0.089]], ['mitten', [-0.556, 0.200, 0.021]]]) for (const season of ['summer', 'winter']) for (let k = 0; k < 4; k++) {
+    const { positions: P, indices: I } = packs[season].grow(id, k), held = new Set();
+    for (let i = 0; i < I.length; i += 3) { const at = [0, 1, 2].map(j => I[i + j] * 3); if (!at.every(a => Math.hypot(P[a] - x, P[a + 2] - z) < 0.036)) continue; const h = at.map(a => P[a + 1] - y); for (let b = -7; b < 4; b++) if (Math.min(...h) < (b + 1) / 100 && Math.max(...h) > b / 100) held.add(b); }
+    assert.equal(held.size, 11, `${season} ${id} ${k}: no gap from the mitten to the tip`);
+  }
+});

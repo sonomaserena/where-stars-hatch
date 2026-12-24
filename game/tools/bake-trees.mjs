@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { MeshoptSimplifier as S } from 'meshoptimizer/simplifier';
-import { PLANTS as ALL, burst, growPlant, readTrunk } from '../../experiments/lookdev-room/trees.js';
+import { PLANTS as ALL, CONES, burst, pinecone, growPlant, readTrunk } from '../../experiments/lookdev-room/trees.js';
 import { KIND, SIZES } from '../src/core/grove.js';
 import { RADIUS } from '../src/core/world.js';
 await S.ready;
@@ -34,7 +34,7 @@ const FOOT = { whispering: { stone: [[-0.365, 0.175, 0.115, 12]], mushrooms: [[0
 // how many triangles each part keeps: beside you, a few steps off, across the garden, from above
 // The roots go flat into one another long before the bark looks plain, so a trunk keeps more than it seems to need
 const KEEP = { trunk: [7000, 4200, 2600, 700], wood: [5200, 2800, 1400, 420], whips: [4200, 2200, 1100, 340], snow: [7000, 4200, 2200, 600], shrubWood: [900, 400, 160, 60], crown: [6500, 4200, 2600, 1300], drifts: [12500, 7500, 3800, 1000] };
-const shapeKeep = (n, name, shrub) => name === 'pat' ? [40, 28, 18, 6] : name === 'drop' ? [12, 8, 6, 4] : name === 'stitch' ? [10, 6, 2, 1] : name === 'cone' ? [150, 70, 30, 8] : ['apple', 'green', 'red', 'white'].includes(name) ? (name === 'apple' ? [70, 48, 16, 8] : [44, 20, 8, 4]) : n > 100 ? [100, 58, 30, 8] : n > 50 ? [36, 24, 14, 6] : n > 40 ? [26, 16, 9, 4] : [12, 8, 6, 3];
+const shapeKeep = (n, name, shrub) => name === 'pat' ? [40, 28, 18, 6] : name === 'drop' ? [12, 8, 6, 4] : name === 'stitch' ? [10, 6, 2, 1] : ['apple', 'green', 'red', 'white'].includes(name) ? (name === 'apple' ? [70, 48, 16, 8] : [44, 20, 8, 4]) : n > 100 ? [100, 58, 30, 8] : n > 50 ? [36, 24, 14, 6] : n > 40 ? [26, 16, 9, 4] : [12, 8, 6, 3];
 
 function quatOf(m, i, size) {      // columns of a turned and scaled square, as four numbers
   const e = (r, c) => m[i + c * 4 + r] / size, t = e(0, 0) + e(1, 1) + e(2, 2); let x, y, z, w;
@@ -49,22 +49,28 @@ const spin = (deg, s, p) => { const a = deg * Math.PI / 180, c = Math.cos(a) * s
 // The room's floor is flat and the planet isn't: a tree with wide roots stood on its own saucer of moss, out over the curve. So its
 // foot is bent to the ground it'll have, and the moss between the roots goes under, where the garden's own grass is
 const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, SINK = { whispering: 0.022 };
+// A Mitten Spruce's boughs come down nearly to its roots. They're cloth and stay where they are, so the needles, stitches, snow and cones on
+// them must too, or they slide off: only what's below the lowest mitten follows the ground
+const sewn = (id, y) => y > 0.165 && PLANTS[id]?.pads === 'mittens';
 const curve = id => (SIZES[id].least + SIZES[id].tall) / 2 / RADIUS, drop = (id, x, y, z, sink = SINK[id] || 0) => { const r = Math.hypot(x, z); return (r * r * curve(id) / 2 + sink * ease(0.22, 0.45, r)) * (1 - ease(0.12, 0.34, y)); };
-function settle(id, m) {
+function settle(id, m, loose) {
   const pos = Array.from(m.pos), nor = Array.from(m.nor), k = curve(id);
   for (let i = 0; i < pos.length / 3; i++) {
+    if (loose && sewn(id, pos[i * 3 + 1])) continue;
     const [x, y, z] = pos.slice(i * 3, i * 3 + 3), [a, b, c] = nor.slice(i * 3, i * 3 + 3), low = 1 - ease(0.12, 0.34, y), [r, g] = [m.col[i * 4], m.col[i * 4 + 1]];
     const moss = SINK[id] ? ease(0.95, 1.05, g / (r + 1e-6)) * ease(0.45, 0.8, b) * ease(0.18, 0.32, Math.hypot(x, z)) * (1 - ease(0.05, 0.12, y)) : 0;
     pos[i * 3 + 1] = y - drop(id, x, y, z) - 0.05 * moss; const n = [a + b * x * k * low, b, c + b * z * k * low], l = Math.hypot(...n) || 1; for (let j = 0; j < 3; j++) nor[i * 3 + j] = n[j] / l;
   }
   return { ...m, pos, nor };
 }
-const settled = (id, list, sink) => { const out = Array.from(list); for (let i = 0; i < out.length; i += 16) out[i + 13] -= drop(id, out[i + 12], out[i + 13], out[i + 14], sink); return out; };
+const settled = (id, list, sink) => { const out = Array.from(list); for (let i = 0; i < out.length; i += 16) if (!sewn(id, out[i + 13])) out[i + 13] -= drop(id, out[i + 12], out[i + 13], out[i + 14], sink); return out; };
 
 // The Mitten Spruce (D-121) is fur all over, thousands of tufts of it. Farther off a tuft has fewer blades, each one wider, so it stays as thick
 const PLANTS = ALL, NEEDLES = ['dark', 'main', 'light', 'rust'], BLADES = [[8, 1.8], [5, 2.5], [2, 4.6], [1, 6.5]];
 // the same for its new growth in spring: fewer soft fingers, each one fatter
 const SOFT = [[0, 0.045], [0.72, 0.074], [1, 0.026]], BURSTS = [[27, 3, 1.15, SOFT], [17, 3, 1.35, SOFT], [9, 3, 1.9, SOFT], [4, 3, 2.7, SOFT]];
+// and its cones keep every row of scales between the cord and the tip, or they'd hang from nothing
+const SCALES = [[7, 7], [6, 5], [5, 4], [3, 3]];
 const tuft = (m, [n, wide]) => { const out = { pos: [], nor: [], col: [], idx: [] }, all = m.idx.length / 3; for (let b = 0; b < n; b++) { const k = Math.floor((b + 0.5) * all / n) * 3, p = [0, 1, 2].map(j => m.pos.slice((k + j) * 3, (k + j) * 3 + 3)), mid = [0, 1, 2].map(j => (p[0][j] + p[1][j]) / 2); for (let j = 0; j < 3; j++) { out.pos.push(...(j < 2 ? p[j].map((x, i) => mid[i] + (x - mid[i]) * wide) : p[j])); out.nor.push(...m.nor.slice((k + j) * 3, (k + j) * 3 + 3)); out.col.push(...m.col.slice((k + j) * 4, (k + j) * 4 + 4)); } out.idx.push(b * 3, b * 3 + 1, b * 3 + 2); } return out; };
 const files = {};
 for (const season of ['spring', 'summer', 'autumn', 'winter']) {
@@ -75,9 +81,9 @@ for (const season of ['spring', 'summer', 'autumn', 'winter']) {
   const spots = list => { const n = list.length / 16, out = new Int16Array(n * 8); for (let i = 0; i < n; i++) { const m = i * 16, s = Math.hypot(list[m], list[m + 1], list[m + 2]), q = quatOf(list, m, s); out.set([...[0, 1, 2].map(k => Math.round(list[m + 12 + k] * 16000)), ...q.map(x => Math.round(x * 32767)), Math.round(s * 32000)], i * 8); } return [push(out), n]; };
   for (const [id, P] of Object.entries(PLANTS)) {
     const g = growPlant(id, season, P.shrub ? null : readTrunk(bytesOf(P.sheet.slice(0, 3) + '-trunk.bin'))), one = head.plants[id] = { high: P.high, still: [], lots: [], lights: [], lamps: [] };
-    if (!P.shrub) { for (const part of ['trunk', 'snow']) if (g[part]) g[part] = settle(id, g[part]); for (const k in g.lots) g.lots[k] = settled(id, g.lots[k]); }
+    if (!P.shrub) { for (const part of ['trunk', 'snow']) if (g[part]) g[part] = settle(id, g[part], part === 'snow'); for (const k in g.lots) g.lots[k] = settled(id, g.lots[k]); }
     for (const [part, kind] of [['trunk', 'wood'], ['wood', 'wood'], ['whips', 'wood'], ['crown', 'felt'], ['snow', 'snow']]) if (g[part]) one.still.push(each(g[part], KEEP[P.shrub && part === 'wood' ? 'shrubWood' : part === 'snow' && P.pads === 'mittens' ? 'drifts' : part], kind, ...(part === 'trunk' ? [0.06, 0.12] : part === 'snow' ? [0.08, 0.05] : [])));
-    for (const [k, l] of Object.entries(g.lots)) if (l.length) { const m = g.shapes[k]; const own = P.pads !== 'mittens' ? null : NEEDLES.includes(k) ? BLADES.map(b => tuft(m, b)) : k === 'fresh' ? BURSTS.map(b => burst(...b)) : null; if (own) { one.lots.push([...own.map(o => { const w = weld(o); return shape({ P: [...w.P], At: [...w.At], idx: [...w.idx] }, 'felt'); }), ...spots(l)]); continue; } one.lots.push([...each(m, shapeKeep(m.idx.length / 3, k, P.shrub), k === 'pat' ? 'snow' : k === 'drop' ? 'ice' : 'felt', 0.03, 0.08), ...spots(l)]); }
+    for (const [k, l] of Object.entries(g.lots)) if (l.length) { const m = g.shapes[k]; const own = P.pads !== 'mittens' ? null : NEEDLES.includes(k) ? BLADES.map(b => tuft(m, b)) : k === 'fresh' ? BURSTS.map(b => burst(...b)) : k === 'cone' ? SCALES.map(b => pinecone(season === 'summer' ? CONES.green : CONES.ripe, ...b)) : null; if (own) { one.lots.push([...own.map(o => { const w = weld(o); return shape({ P: [...w.P], At: [...w.At], idx: [...w.idx] }, 'felt'); }), ...spots(l)]); continue; } one.lots.push([...each(m, shapeKeep(m.idx.length / 3, k, P.shrub), k === 'pat' ? 'snow' : k === 'drop' ? 'ice' : 'felt', 0.03, 0.08), ...spots(l)]); }
     for (const [name, list] of Object.entries(FOOT[id] || {})) if (name === 'stone' || season !== 'winter') for (const p of props[name]) one.lots.push([...each(p.mesh, name === 'stone' ? [700, 300, 120, 40] : [1000, 400, 160, 40], 'stone'), ...spots(settled(id, list.flatMap(([x, z, s, t]) => spin(t, s, [x, -0.008, z])), 0))]);
     if (g.hung) { const { kind, size, lamps, cords, lots, shapes } = g.hung, whole = spin(0, 1, [0, 0, 0]); one.lights.push([...each(cords, [260], 'wood'), ...spots(whole)]); for (const k in shapes) one.lights.push([...each(shapes[k], k === 'glass' ? [220] : [110], k === 'glass' ? 'glass' : 'brass'), ...spots(lots[k])]);
       if (kind === 'star') for (const p of props.lantern) one.lights.push([...each(p.mesh, p.glass ? [90] : [1500], p.glass ? 'glass' : 'brass'), ...spots(lamps.flatMap(l => spin(l.turn, size / 1.87, l.p)))]); one.lamps = lamps.map(({ p }) => [p[0], p[1] - size * 0.62, p[2], size].map(x => +x.toFixed(4))); }
