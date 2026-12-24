@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { MeshoptSimplifier as S } from 'meshoptimizer/simplifier';
-import { PLANTS, growPlant, readTrunk } from '../../experiments/lookdev-room/trees.js';
+import { PLANTS as ALL, growPlant, readTrunk } from '../../experiments/lookdev-room/trees.js';
 import { KIND, SIZES } from '../src/core/grove.js';
 import { RADIUS } from '../src/core/world.js';
 await S.ready;
@@ -61,6 +61,8 @@ function settle(id, m) {
 }
 const settled = (id, list, sink) => { const out = Array.from(list); for (let i = 0; i < out.length; i += 16) out[i + 13] -= drop(id, out[i + 12], out[i + 13], out[i + 14], sink); return out; };
 
+// the Mitten Spruce stays in the look-dev room until Serena has seen it there (D-119)
+const { mitten, ...PLANTS } = ALL;
 const files = {};
 for (const season of ['spring', 'summer', 'autumn', 'winter']) {
   const head = { season, shapes: [], plants: {} }, blobs = []; let at = 0;

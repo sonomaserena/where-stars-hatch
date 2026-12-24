@@ -1080,3 +1080,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **The level:** in a desktop browser, the part of the garden music a small speaker can carry is about nine decibels louder, and now level with the lullaby. The notes are the same, with a soft octave added above the long chords.
 - **Not confirmed on her phone.**
 - **The apple stand in winter** looks "a little off" to her beside bare trees. She wants to come back to it, so it's an idea in the build plan (4.14), and nothing has changed.
+
+## D-119 · The Mitten Spruce, made for the look-dev room
+
+**December 24, 2026.** Serena: "Mitten tree is drawn and in Art Studio now as well." D-115 says the next step is the look-dev room, so it's there, in all four seasons. **She hasn't seen it yet.** It isn't in the garden, and won't be until she has.
+
+- **The drawing leads, not the plan.** The [accepted sheet](../concept-art/environment/T07-species-turnaround-r01.png) has a rounded top, a full skirt all round and no lantern. So the plan's flopped nightcap, hollow and lantern bough aren't made.
+- **From the sheet:** four rings of eight stuffed pads, needle fur, cream stitching, lime tips in spring, russet tips in autumn, and pearl snow on every pad and on the roots in winter.
+- **Left off:** the little thumbs. The pad close-ups have them and the whole-tree views don't.
+- **A few cones** hang on cord hooks in summer, autumn and winter, from the sheet's hook drawing.
+- **The trunk** is a Meshy sculpt, 20 credits. Only its foot shows on the sheet, so the rest is drawn up out of sight.
+- **Evidence:** [the sheet above, the room below](../assets/trees/evidence/mitten-spruce-r01.jpg).

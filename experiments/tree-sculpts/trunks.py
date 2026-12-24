@@ -5,7 +5,7 @@ The file: a line of JSON with the middle line and the counts, then positions, no
 import numpy as np, trimesh, json, sys, fast_simplification as fs
 from shapely.ops import polylabel; from scipy.spatial import cKDTree; from scipy import sparse
 # sheet: task folder, which way it faces, its size in a tree one unit tall, where its foot stands, how mossy
-T = dict(T01=('01a2a8a0-7644', 0, .38, .02, .12), T02=('01a2a8a0-88b0', 180, .37, -.10, .15), T03=('01a2a89e-550f', 0, .40, 0, .06), T04=('01a2a8a0-97dc', 180, .27, 0, .04), T05=('01a2a89e-45af', 0, .62, -.13, .13), T06=('01a2a8a0-a7fb', 180, .295, 0, .04))
+T = dict(T01=('01a2a8a0-7644', 0, .38, .02, .12), T02=('01a2a8a0-88b0', 180, .37, -.10, .15), T03=('01a2a89e-550f', 0, .40, 0, .06), T04=('01a2a8a0-97dc', 180, .27, 0, .04), T05=('01a2a89e-45af', 0, .62, -.13, .13), T06=('01a2a8a0-a7fb', 180, .295, 0, .04), T07=('01a2a903-f3d0', 0, .303, 0, 0))
 KEEP = 15000; ease = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); lin = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]) ** 2.2
 def noise(p, seed=0):
     i = np.floor(p).astype(int); u = p - i; u = u * u * (3 - 2 * u); h = lambda *d: np.modf(np.abs(np.sin((i + d) @ [127.1, 311.7, 74.7] + seed) * 43758.5453))[0]; m = lambda a, b, t: a + (b - a) * t
@@ -18,7 +18,9 @@ def heart(m, at, n):      # the middle of the thickest part of a slice, and how 
     near = (np.linalg.inv(M) @ [*at, 1])[:2]; q = max(ps, key=lambda q: q.area); c = polylabel(q, .002); r = q.exterior.distance(c); return (M @ [c.x, c.y, 0, 1])[:3], r
 def fit(code):
     task, turn, size, foot, mossy = T[code]; m = trimesh.load(f'assets/trees/meshy/{task}/model.glb', force='mesh'); m.merge_vertices(merge_norm=True, merge_tex=True)
-    a = np.radians(turn); P = m.vertices @ np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]]) * size; P[:, 1] -= P[:, 1].min(); m.vertices = P; top = P[:, 1].max()
+    a = np.radians(turn); P = m.vertices @ np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]]) * size; P[:, 1] -= P[:, 1].min()
+    if code == 'T07': k = ease(.045, .148, P[:, 1]); P[:, [0, 2]] *= (1 - .10 * k)[:, None]; P[:, 1] += .115 * k      # only its foot shows on the sheet: draw it up so it ends out of sight among the pads
+    m.vertices = P; top = P[:, 1].max()
     # the middle line: flat slices first, then slices square to the line they made
     ys = np.linspace(.18 * top, (.80 if code == 'T05' else .93) * top, 13); L = [heart(m, [0, y, 0], [0, 1, 0]) for y in ys]; C = np.array([c for c, r in L]); R = np.array([r for c, r in L])
     for _ in range(2):
@@ -31,7 +33,7 @@ def fit(code):
     base = C[0].copy(); move = np.array([foot - base[0], 0, -base[2]]); P = P + move; C = C + move
     line = np.vstack([[C[0, 0], -.03, C[0, 2]], C]); rad = np.r_[R[0] * 1.25, R]; seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]; S = np.linspace(0, seg[-1], 240); F = np.stack([np.interp(S, seg, line[:, k]) for k in range(3)], 1); FR = np.interp(S, seg, rad)
     k = cKDTree(F).query(P)[1]; c = F[k]; t = S[k] / S[-1]; v = P - c; d = np.linalg.norm(v, axis=1) + 1e-9
-    trunk = ease(.24, .42, P[:, 1] / top); lim = FR[k] * 1.18; over = np.maximum(0, d - lim); d2 = d - trunk * (over - .22 * lim * np.tanh(over / lim)); tuck = ease(.72, .99, t); d2 = np.where(tuck > 0, d2 * (1 - tuck) + np.minimum(d2, FR[k] * .72) * tuck, d2)
+    trunk = ease(*((.86, 1) if code == 'T07' else (.24, .42)), P[:, 1] / top); lim = FR[k] * 1.18; over = np.maximum(0, d - lim); d2 = d - trunk * (over - .22 * lim * np.tanh(over / lim)); tuck = 0 * t if code == 'T07' else ease(.72, .99, t); d2 = np.where(tuck > 0, d2 * (1 - tuck) + np.minimum(d2, FR[k] * .72) * tuck, d2)
     # past the end of the line: flatten the sawn top
     P = c + v * (d2 / d)[:, None]; m.vertices = P; W = sparse.csr_matrix((np.ones(len(m.edges_unique) * 2), np.r_[m.edges_unique.T, m.edges_unique.T[::-1]].astype(int).reshape(2, 2, -1).transpose(1, 0, 2).reshape(2, -1)), shape=(len(P),) * 2); W = sparse.diags(1 / np.asarray(W.sum(1)).ravel()) @ W
     def soft(x, n):

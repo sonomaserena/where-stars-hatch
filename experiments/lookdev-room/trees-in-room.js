@@ -22,7 +22,7 @@ export function grove({ pc, app, make, mesh, put, hill, load }) {
       if (i === 0 || i === lamps.length - 1 && lamps.length > 2) { const l = new pc.Entity('flame'); l.addComponent('light', { type: 'omni', color: new pc.Color(1, 0.66, 0.32), intensity: 1, range: 2.4, falloffMode: pc.LIGHTFALLOFF_LINEAR, castShadows: false }); l.setLocalPosition(p[0], p[1] - size * 0.62, p[2] + 0.02); box.addChild(l); } });
   }
   function stand(id, season, [x, z], turn) {
-    const S = PLANTS[id], g = growPlant(id, season, trunks[id]), e = new pc.Entity(id), c = cloths(); put('wood', mesh(g.wood), c.wood, e); if (g.trunk) put('trunk', mesh(g.trunk), c.wood, e); if (g.whips) put('whips', mesh(g.whips), c.wood, e); if (g.snow) put('snow', mesh(g.snow), c.snow, e);
+    const S = PLANTS[id], g = growPlant(id, season, trunks[id]), e = new pc.Entity(id), c = cloths(); put('wood', mesh(g.wood), c.wood, e); if (g.trunk) put('trunk', mesh(g.trunk), c.wood, e); if (g.whips) put('whips', mesh(g.whips), c.wood, e); if (g.crown) put('crown', mesh(g.crown), c.felt, e); if (g.snow) put('snow', mesh(g.snow), c.snow, e);
     for (const k in g.lots) if (g.lots[k].length) put(k, mesh(g.shapes[k]), k === 'pat' ? c.snow : k === 'drop' ? c.ice : c.felt, e, { many: g.lots[k] }); if (g.hung) lights(g, e);
     for (const [name, list] of Object.entries(FOOT[id] || {})) if (name === 'stone' || season !== 'winter') for (const [px, pz, s, t] of list) { e.addChild(prop(name, s, [px, (hill(x + px * S.high, z + pz * S.high) - hill(x, z)) / S.high - 0.008, pz], t, 1.1)); }
     e.setLocalScale(g.high, g.high, g.high); e.setLocalEulerAngles(0, turn, 0); e.setLocalPosition(x, hill(x, z), z); return [e, triangles(g)];

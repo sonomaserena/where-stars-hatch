@@ -23,14 +23,15 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 
 `trees.js` grows them in code and `trees-in-room.js` draws them, one at a time, under **Trees and bushes**. Built December 24, 2026. **Serena loves the first round:** "You really outdid yourself with the trees and bushes they are lovely" ([D-114](../../design/decisions.md#d-114--trees-and-bushes-loved-and-winter-gets-dressed)). So the leaves and blossoms are point for point what she saw. The carved trunks, lights, stone, mushrooms and snow came after, and she loves those too, in every season ([D-115](../../design/decisions.md#d-115--the-dressed-trees-accepted-and-one-evergreen-planned)). They're in the garden too, from this same recipe ([D-116](../../design/decisions.md#d-116--the-trees-and-bushes-go-in-the-garden)): after changing `trees.js`, run `node tools/bake-trees.mjs` in `game/` and put the new checksums in `build.mjs`.
 
-- **Trees:** the turnaround sheets T01 to T06 in `concept-art/environment/`. **Bushes:** BOT-029 moonleaf shrub, BOT-030 berry bush, and the shrub on COL-002.
+- **The Mitten Spruce (T07)** is the newest, and the one evergreen ([D-119](../../design/decisions.md#d-119--the-mitten-spruce-made-for-the-look-dev-room)). **Serena hasn't seen it yet, and it isn't in the garden:** `game/tools/bake-trees.mjs` leaves it out until she has. It has no boughs to speak of. `spruce` in `trees.js` builds it from 32 stuffed pads, their fur, a running stitch down the middle and round the edge, and snow caps drawn from the same pads. Its trunk is the seventh Meshy sculpt. Short of its sheet: the snow is smoother than the pearl felt, the spring tufts are plumper, and the thumbs on the "Pad" close-ups are left off, because none of the whole-tree views have them.
+- **Trees:** the turnaround sheets T01 to T07 in `concept-art/environment/`. **Bushes:** BOT-029 moonleaf shrub, BOT-030 berry bush, and the shrub on COL-002.
 - Each has a trunk and a list of cushions placed where its sheet has them. Boughs find their own way from one to the other, so the winter tree is the same wood without its leaves.
-- **Trunks:** six Meshy sculpts cut from the sheets, fitted by `experiments/tree-sculpts/trunks.py` into `assets/trees/T0n-trunk.bin`. The coded boughs grow out of the top of each.
+- **Trunks:** seven Meshy sculpts cut from the sheets, fitted by `experiments/tree-sculpts/trunks.py` into `assets/trees/T0n-trunk.bin`. The coded boughs grow out of the top of each.
 - **Lights, where the sheets hang them:** brass star lanterns (PRP-008) on T01 and T04, glass drops on T02, a globe on T05, tip lights on T06. The **Lanterns** button turns them off, because cozy light is a layer of its own, whatever the season (D-022).
 - **At T05's roots:** a mossy stone (NAT-001), and mushrooms (BOT-025) except in winter. `experiments/tree-sculpts/props.py` readies them and the lantern.
-- **Winter:** wool snow along every bough and twig, icicles, falling snow, lavender haze and straw-pale grass. Trees stay bare. Bushes keep some leaves and carry snow, and the berry bush keeps its red berries.
+- **Winter:** wool snow along every bough and twig, icicles, falling snow, lavender haze and straw-pale grass. Trees stay bare, except the spruce. Bushes keep some leaves and carry snow, and the berry bush keeps its red berries.
 - **Still short of the sheets:** leaf edges are a little angular close up. The moonleaf shrub is flatter and paler than BOT-029, with softer veins. Close up you can find the place where the carved trunk hands over to the plainer boughs. The festive dressings aren't made.
-- A tree in leaf is 80,000 to 165,000 triangles. That's for looking at one. The garden has 34, so it needs lighter copies for the ones farther off.
+- A tree in leaf is 80,000 to 200,000 triangles. That's for looking at one. The garden has 34, so it needs lighter copies for the ones farther off.
 
 ## Where it departs from the task, and why
 
