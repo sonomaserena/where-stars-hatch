@@ -55,3 +55,7 @@ for (const [name, file, scale] of [['tackle-box', 'assets/angler/props/CH-01-tac
   const d = await io.read(root + file); for (const n of d.getRoot().listNodes()) if (n.getMesh()) { for (const p of n.getMesh().listPrimitives()) { boxed(d, p, scale); p.setMaterial(d.createMaterial(n.getName())); } }
   await save(d, name);
 }
+// what stands under the trees and hangs in them, with their own painted colours
+for (const [name, file] of [['lantern', 'assets/lantern/PRP-008-lantern-r01.glb'], ['stone', 'assets/stone/NAT-001-stone-r01.glb'], ['mushrooms', 'assets/mushrooms/BOT-025-mushrooms-r01.glb']]) {
+  const d = await io.read(root + file); for (const n of d.getRoot().listNodes()) if (n.getMesh()) for (const p of n.getMesh().listPrimitives()) boxed(d, p, 0.3); await save(d, name);
+}

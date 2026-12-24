@@ -1,0 +1,23 @@
+{
+ "id": "01a2a89e-64c7-75d4-8cea-495bfd75b917",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 30,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": true,
+  "should_remesh": true,
+  "target_polycount": 15000,
+  "topology": "triangle",
+  "images": [
+   "assets/lantern/reference/PRP-008-front.jpg",
+   "assets/lantern/reference/PRP-008-quarter.jpg",
+   "assets/lantern/reference/PRP-008-side.jpg",
+   "assets/lantern/reference/PRP-008-back.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/lantern/meshy/01a2a89e-64c7/model.glb",
+  "sha256": "4b7cc5c386fc14860fcb488a6f11fc1f635b18b0abee2f2b5851f20bee99a78b"
+ }
+}

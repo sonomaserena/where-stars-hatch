@@ -1,0 +1,21 @@
+{
+ "id": "01a2a89e-45af-7149-a99f-edd5bac91d44",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 60000,
+  "topology": "triangle",
+  "images": [
+   "assets/trees/reference/T05-front.jpg",
+   "assets/trees/reference/T05-side.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/trees/meshy/01a2a89e-45af/model.glb",
+  "sha256": "a8be46de6b3f4a6d4e9a26b94f9aaab4612c42ec80e4ed71f476001d49d2bcb2"
+ }
+}

@@ -21,11 +21,15 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 
 ## Trees and bushes
 
-`trees.js` grows them in code and `trees-in-room.js` draws them, one at a time, under **Trees and bushes**. Built December 24, 2026, after Serena said "yes I'd say trees and bushes next." **She hasn't seen them yet**, and nothing goes in the garden until she loves them.
+`trees.js` grows them in code and `trees-in-room.js` draws them, one at a time, under **Trees and bushes**. Built December 24, 2026. **Serena loves the first round:** "You really outdid yourself with the trees and bushes they are lovely" ([D-114](../../design/decisions.md#d-114--trees-and-bushes-loved-and-winter-gets-dressed)). So the leaves and blossoms are point for point what she saw. The carved trunks, lights, stone, mushrooms and snow came after, and she hasn't seen those yet. Nothing is in the garden.
 
 - **Trees:** the turnaround sheets T01 to T06 in `concept-art/environment/`. **Bushes:** BOT-029 moonleaf shrub, BOT-030 berry bush, and the shrub on COL-002.
 - Each has a trunk and a list of cushions placed where its sheet has them. Boughs find their own way from one to the other, so the winter tree is the same wood without its leaves.
-- **Still short of the sheets:** leaf edges are a little angular close up. The moonleaf shrub is flatter and paler than BOT-029, with softer veins. COL-002's winter shrub carries snow, and this one is bare. T05's stones, mushrooms and grass, and the hanging lights and festive dressings, aren't made.
+- **Trunks:** six Meshy sculpts cut from the sheets, fitted by `experiments/tree-sculpts/trunks.py` into `assets/trees/T0n-trunk.bin`. The coded boughs grow out of the top of each.
+- **Lights, where the sheets hang them:** brass star lanterns (PRP-008) on T01 and T04, glass drops on T02, a globe on T05, tip lights on T06. The **Lanterns** button turns them off, because cozy light is a layer of its own, whatever the season (D-022).
+- **At T05's roots:** a mossy stone (NAT-001), and mushrooms (BOT-025) except in winter. `experiments/tree-sculpts/props.py` readies them and the lantern.
+- **Winter:** wool snow along every bough and twig, icicles, falling snow, lavender haze and straw-pale grass. Trees stay bare. Bushes keep some leaves and carry snow, and the berry bush keeps its red berries.
+- **Still short of the sheets:** leaf edges are a little angular close up. The moonleaf shrub is flatter and paler than BOT-029, with softer veins. Close up you can find the place where the carved trunk hands over to the plainer boughs. The festive dressings aren't made.
 - A tree in leaf is 80,000 to 165,000 triangles. That's for looking at one. The garden has 34, so it needs lighter copies for the ones farther off.
 
 ## Where it departs from the task, and why
@@ -56,7 +60,7 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 
 ## Running it
 
-`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths` and `birdsong` press the buttons at iPhone size.
+`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong` and `trees` press the buttons at iPhone size.
 
 **December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. Later that day Serena confirmed that the whole body shows, and that the knit is good. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
 

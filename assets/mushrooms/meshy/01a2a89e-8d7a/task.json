@@ -1,0 +1,23 @@
+{
+ "id": "01a2a89e-8d7a-747d-a6c8-e3b21585796b",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 30,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": true,
+  "should_remesh": true,
+  "target_polycount": 20000,
+  "topology": "triangle",
+  "images": [
+   "assets/mushrooms/reference/BOT-025-front.jpg",
+   "assets/mushrooms/reference/BOT-025-quarter.jpg",
+   "assets/mushrooms/reference/BOT-025-side.jpg",
+   "assets/mushrooms/reference/BOT-025-back.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/mushrooms/meshy/01a2a89e-8d7a/model.glb",
+  "sha256": "585754b391efb53807b4737ee826c253d2b073ba0d42f3360de0c2a54d2c1fb7"
+ }
+}

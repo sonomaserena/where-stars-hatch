@@ -2,6 +2,7 @@
 // cream haze in the distance. `mood` moves between a clear day and a rainy, cozy evening.
 export const RIG = {
   sun: '#FFF0D6', intensity: 1.15, sky: '#DCE4F5', ground: '#C9B29B', fill: 0.5, fog: '#F4E6D0', exposure: 1.05,
+  winter: ['#E2DBEA', '#8E86AE'],
   evening: { sun: '#FFC58A', intensity: 1.0, sky: '#C3BFDC', ground: '#D9A884', fill: 0.62, fog: '#B79C9C' },
 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c.map(x => x ** 2.2), mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
@@ -17,8 +18,9 @@ export function storybookRig(pc, app, camera) {
   sun.addComponent('light', { type: 'directional', castShadows: true, shadowType: pc.SHADOW_PCF5_32F, shadowResolution: 2048, shadowDistance: 11, numCascades: 1, shadowBias: 0.15, normalOffsetBias: 0.04, shadowIntensity: 0.78 });
   sun.setEulerAngles(48, -38, 0); app.root.addChild(sun);
   const fog = app.scene.fog; fog.type = pc.FOG_LINEAR; fog.start = 9; fog.end = 30;
-  function mood(k) {
-    const e = RIG.evening, at = (a, b) => mix(rgb(a), rgb(b), k), fill = RIG.fill + (e.fill - RIG.fill) * k, haze = at(RIG.fog, e.fog);
+  // k: from a clear day to a cozy evening. cold: winter's far-off haze is lavender (CF-06B); the light on faces stays as it is
+  function mood(k, cold = false) {
+    const e = RIG.evening, at = (a, b) => mix(rgb(a), rgb(b), k), fill = RIG.fill + (e.fill - RIG.fill) * k, haze = cold ? mix(rgb(RIG.winter[0]), rgb(RIG.winter[1]), k) : at(RIG.fog, e.fog);
     sun.light.color = new pc.Color(...at(RIG.sun, e.sun)); sun.light.intensity = RIG.intensity + (e.intensity - RIG.intensity) * k;
     scope('uSkyLight').setValue(lin(at(RIG.sky, e.sky)).map(x => x * fill)); scope('uGroundLight').setValue(lin(at(RIG.ground, e.ground)).map(x => x * fill));
     fog.color = new pc.Color(...haze); camera.camera.clearColor = new pc.Color(...haze);

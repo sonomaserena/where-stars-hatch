@@ -43,7 +43,7 @@ export function nature({ pc, app, make, hill }) {
     const pad = (cx, cz, dir, long, wide, high, y, c) => { const f = o.pos.length / 3, R = 10; o.pos.push(cx, y + high, cz); o.nor.push(0, 1, 0); o.uv.push(cx, cz); o.col.push(...c, 1); for (let i = 0; i < R; i++) { const a = i / R * TAU, u = Math.cos(a) * long, v = Math.sin(a) * wide, px = Math.sin(dir) * u + Math.cos(dir) * v, pz = Math.cos(dir) * u - Math.sin(dir) * v, l = Math.hypot(px, 0.02, pz); o.pos.push(cx + px, y, cz + pz); o.nor.push(px / l * 0.6, 0.8, pz / l * 0.6); o.uv.push(cx + px, cz + pz); o.col.push(...c.map(x => x * 0.86), 1); o.idx.push(f, f + 1 + i, f + 1 + (i + 1) % R); } };
     for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; pad(Math.sin(a) * 0.026, Math.cos(a) * 0.026, a, 0.019, 0.0135, 0.006, top + (i % 2) * 0.0015, white); } pad(0, 0, 0, 0.0125, 0.0125, 0.009, top + 0.005, gold); return mesh(o);
   }
-  const leaves = [], leafy = (color, o = {}) => { const m = make('MAT_MOSS_TERRAIN', { color, tile: 6, vertexColor: true, fuzz: 0.35, snow: 0.55, ...o }); m.cull = pc.CULLFACE_NONE; m.update(); leaves.push(m); return m; };      // both faces keep the blade's own upward light. Turning it over for the back made half the grass black
+  const field = [], leaves = [], leafy = (color, o = {}) => { const m = make('MAT_MOSS_TERRAIN', { color, tile: 6, vertexColor: true, fuzz: 0.35, snow: 0.55, ...o }); m.cull = pc.CULLFACE_NONE; m.update(); leaves.push(m); return m; };      // both faces keep the blade's own upward light. Turning it over for the back made half the grass black
 
   // ---------- the stump ----------
   const mossy = (a, y) => { const x = Math.cos(a), z = Math.sin(a), low = 1 - y / 0.30; return ease(0.52, 0.64, 0.55 * noise(x * 1.7 + 5, z * 1.7 + 9) + 0.30 * noise(x * 6 + y * 9, z * 6 + 3 - y * 7) + 0.15 * noise(x * 17 + y * 26, z * 17 - y * 19) + 0.30 * low - 0.16); };
@@ -85,9 +85,9 @@ export function nature({ pc, app, make, hill }) {
       const lean = new pc.Vec3((r() - 0.5) * 0.2, 1, (r() - 0.5) * 0.2).normalize(), kind = here > 0.57 ? 0 : here > 0.51 ? 1 : 2; place(lots[kind], [x, hill(x, z) - 0.006, z], lean, r() * 360, 0.8 + 0.5 * r()); made++;
       if (here > 0.5 && r() < 0.028 && !keep.some(([kx, kz, kr]) => Math.hypot(x + 0.05 - kx, z + 0.06 - kz) < kr + 0.12)) place(flowers, [x + 0.05, hill(x, z) - 0.005, z + 0.06], new pc.Vec3((r() - 0.5) * 0.4, 1, 0.25).normalize(), r() * 360, 0.85 + 0.4 * r());
     }
-    const green = leafy('#92a24a'); lots.forEach((many, i) => many.length && put('grass', kinds[i], green, parent, { many, shade: false })); put('daisies', daisy(), leafy('#fdfdfd', { snow: 0.3 }), parent, { many: flowers, shade: false }); return { tufts: made, daisies: flowers.length / 16, grassTriangles:
+    const green = leafy('#92a24a'); const keepIt = e => { const mi = e.render.meshInstances[0]; field.push({ e, mi, n: mi.instancingCount }); }; lots.forEach((many, i) => many.length && keepIt(put('grass', kinds[i], green, parent, { many, shade: false }))); keepIt(put('daisies', daisy(), leafy('#fdfdfd', { snow: 0.3 }), parent, { many: flowers, shade: false })); return { tufts: made, daisies: flowers.length / 16, grassTriangles:
       lots.reduce((n, l, i) => n + l.length / 16 * kinds[i].primitive[0].count / 3, 0) };
   }
-  // G01's winter grass has dried to straw, where the ground's own tint only cools it
-  return { mesh, put, stump, moss, meadow, season(name, tint) { for (const m of leaves) m.setParameter('uSeasonTint', name === 'winter' ? [1.75, 1.12, 1.15] : tint); } };
+  // G01's winter grass has dried to straw, where the ground's own tint only cools it. Most of it is under the snow, and so are the daisies
+  return { mesh, put, stump, moss, meadow, season(name, tint) { const cold = name === 'winter'; for (const m of leaves) { m.setParameter('uSeasonTint', cold ? [2.05, 1.10, 1.45] : tint); m.setParameter('uSnowTake', cold ? 0.95 : 0.55); } for (const { e, mi, n } of field) { if (e.name === 'daisies') e.enabled = !cold; else mi.instancingCount = cold ? Math.round(n * 0.38) : n; } } };
 }

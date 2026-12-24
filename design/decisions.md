@@ -1027,3 +1027,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Meshy may be used without asking,** for the trees or anything else, from the credits the plan gives. Tell her what was spent. Buying extra credits or changing the plan still needs her OK.
 - **Nobody is sculpted early any more.** D-098 and D-103 had people without clips sculpted on December 27 only because Meshy was ending. People are filmed first, and she says when someone's turn comes.
 - Of the 2,935, a coding session can spend 2,165. The other 770 are agent credits, which only work in Meshy's own Agent. The plan, prices and what it can do are in [Meshy](../research/meshy.md).
+
+## D-114 · Trees and bushes loved, and winter gets dressed
+
+**December 24, 2026. Founder direction, with a recommendation waiting for her.** Serena, on the first trees and bushes in the look-dev room: "You really outdid yourself with the trees and bushes they are lovely." She asked for the improvements offered with them: hanging lanterns, the Whispering Tree's stone and mushrooms, and more carved trunks.
+
+- **Kept as she saw them:** every leaf and blossom. Only wood, lights and winter changed.
+- **Meshy:** nine models, 210 credits (six trunks at 20, three props at 30). 1,955 were left. Records are beside each model in `assets/trees`, `assets/lantern`, `assets/stone` and `assets/mushrooms`.
+- **Her worry about winter:** with every tree bare, "I worry if it'll make winter in the game 'ugly'."
+- **Recommended:** keep the six trees bare, as their sheets have them, and dress them in wool snow, icicles and lantern light. Bushes keep some leaves and red berries. That much is built in the room. Then add **one** evergreen, not several winter trees. The [visual spec](visual-spec.md) already asks for evergreens in winter, and COL-026 paints dark spruces behind the cottage. It needs its own approved sheet first.
+- **Not decided:** the evergreen, and when any of this goes in the garden.

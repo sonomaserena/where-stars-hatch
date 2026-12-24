@@ -1,0 +1,23 @@
+{
+ "id": "01a2a89e-7a7f-7347-a364-a6bd03a844da",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 30,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": true,
+  "should_remesh": true,
+  "target_polycount": 12000,
+  "topology": "triangle",
+  "images": [
+   "assets/stone/reference/NAT-001-front.jpg",
+   "assets/stone/reference/NAT-001-quarter.jpg",
+   "assets/stone/reference/NAT-001-side.jpg",
+   "assets/stone/reference/NAT-001-rear.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/stone/meshy/01a2a89e-7a7f/model.glb",
+  "sha256": "dae20cc6726d295fde4db7612a0dde95da5cf4ba95e3606acbc8505ff657603f"
+ }
+}
