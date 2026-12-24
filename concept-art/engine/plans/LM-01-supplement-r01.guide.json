@@ -1,0 +1,460 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "LM-01-supplement-r01",
+  "planSha256": "c73d55d39dd81feaec79c71ffb5a002ae5ce0638cf93ae100f91f6366cb06d46",
+  "family": "architecture-documentation@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "materials": 8,
+      "joins": 3,
+      "modules": 4,
+      "seasons": 1,
+      "states": 5,
+      "settings": 1
+    },
+    "hiddenSections": [
+      "furniture"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "The Moon Garden exactly as on the approved LM-01 sheet: one small round raised flower bed of twelve wedge-shaped plots of dark brown felt soil around one round pale stone, divided by twelve soft green cords like spokes; a low honey-coloured wooden rim with small round pegs; a ring of rounded fieldstones outside it, some bare and some mossy; large five- and six-petalled felt flowers with yellow centres in pink, coral, butter, lavender, blue and cream. One small grey-green painted bench with a rounded back stands across the rim, front legs on the wood and back legs on two flat stones outside, facing the middle; one yellow star-flower on the front of its back, plain boards behind. Celestial Folkcraft felt, painted wood and stone, matte visible fibre, soft light. No zodiac signs. No text.",
+  "swatches": {
+    "elevations.materials.swatch-1": {
+      "name": "Fieldstone",
+      "hex": "#90705E",
+      "valueSource": "Sampled from the moss stone swatch on LM-01; not final"
+    },
+    "elevations.materials.swatch-2": {
+      "name": "Moss",
+      "hex": "#906F11",
+      "valueSource": "Sampled from the moss stone swatch on LM-01; not final"
+    },
+    "elevations.materials.swatch-3": {
+      "name": "Honey wood rim",
+      "hex": "#997558",
+      "valueSource": "Sampled from the rim in LM-01's top-down plan; not final"
+    },
+    "elevations.materials.swatch-4": {
+      "name": "Green cord",
+      "hex": "#A29864",
+      "valueSource": "Sampled from a cord in LM-01's top-down plan; not final"
+    },
+    "elevations.materials.swatch-5": {
+      "name": "Bench paint",
+      "hex": "#8F825E",
+      "valueSource": "Sampled from the painted wood swatch on LM-01; not final"
+    },
+    "elevations.materials.swatch-6": {
+      "name": "Star-flower yellow",
+      "hex": "#F3980E",
+      "valueSource": "Sampled from the bench's star-flower on LM-01; not final"
+    },
+    "elevations.materials.swatch-7": {
+      "name": "Garden soil",
+      "hex": "#7D4A2F",
+      "valueSource": "Sampled from the soil swatch on LM-01; not final"
+    },
+    "elevations.materials.swatch-8": {
+      "name": "Middle stone",
+      "hex": "#F0BCA1",
+      "valueSource": "Sampled from the sunlit middle stone on LM-01; not final"
+    }
+  },
+  "references": [
+    {
+      "id": "garden",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Approved Moon Garden: the bed, stones, rim, cords, middle stone, bench and flowers. Match it exactly.",
+      "required": true
+    },
+    {
+      "id": "gardener",
+      "path": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+      "role": "Accepted Gardener, for the seated panel. Keep face, wrap, apron and shoes exactly.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Accepted player, for the moonlight panel.",
+      "required": false
+    },
+    {
+      "id": "fox",
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "role": "Accepted fox hatchling, for the moonlight panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "elevations.header.title": "LM-01 — Moon Garden",
+    "elevations.header.kicker": "SUPPLEMENT · R01",
+    "elevations.footer.status": "LM-01 supplement r01 · approved plan · sizes and placement provisional.",
+    "elevations.sidebar.identity-text": "The round flower bed beside the cottage, from the sides its first sheet never showed.",
+    "elevations.sidebar.basis-text": "The approved Moon Garden sheet leads. Every size is a proposed proportion. Nothing here has been tried in the game.",
+    "elevations.sidebar.scale-text": "1.7 m doll. Bed 3.6 m across the rim, 4.3 m across the stones. Rim 0.4 m high. Bench 1.3 m wide, seat 0.6 m.",
+    "elevations.sidebar.sources-text": "LM-01 supplement r01 · source 18cb53d · LM-01, CH-17, CH-10, CH-04 · D-066, D-075.",
+    "elevations.elevations.note": "Same garden from every side · provisional",
+    "construction.modules.note": "Separate pieces of the same garden",
+    "states.seasons.note": "Winter adds snow and takes nothing",
+    "states.states.note": "One planting, day by day",
+    "states.production-notes.text": "Sizes and placement are provisional. No sign, glyph or number marks any plot. A flower keeps the colour it opened with. Nothing here wilts, and winter only adds snow."
+  },
+  "groups": {
+    "joins": {
+      "subject": "Three close studies of how the Moon Garden's pieces meet, same soft light and closeness.",
+      "purpose": "How the rim, cords and bench join.",
+      "panels": [
+        "construction.joins.join-1",
+        "construction.joins.join-2",
+        "construction.joins.join-3"
+      ]
+    },
+    "pieces": {
+      "subject": "Four separate pieces of the Moon Garden, each alone on plain parchment, same light and angle.",
+      "purpose": "The pieces a modeller builds.",
+      "panels": [
+        "construction.modules.module-1",
+        "construction.modules.module-2",
+        "construction.modules.module-3",
+        "construction.modules.module-4"
+      ]
+    },
+    "growth": {
+      "subject": "One spot in one plot of the Moon Garden at five moments, camera, soil and light unchanged.",
+      "purpose": "A planting from bare soil to a double bloom.",
+      "panels": [
+        "states.states.state-1",
+        "states.states.state-2",
+        "states.states.state-3",
+        "states.states.state-4",
+        "states.states.state-5"
+      ]
+    }
+  },
+  "panels": {
+    "elevations.elevations.front": {
+      "mode": "supplied",
+      "label": "Front",
+      "required": true,
+      "subject": "Outline from the grass: the ring of stones, the wooden rim above it, a few flowers over the rim, and the bench on the far side facing us with its star-flower.",
+      "purpose": "Front",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "elevations.elevations.side": {
+      "mode": "supplied",
+      "label": "Side",
+      "required": true,
+      "subject": "Outline from the side at the same scale: the bench at the right in profile, standing across the rim with its front legs on the wood and its back legs on the flat stones.",
+      "purpose": "Side",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "elevations.elevations.rear": {
+      "mode": "supplied",
+      "label": "Rear",
+      "required": true,
+      "subject": "Outline from behind the bench at the same scale: the plain boarded back, its crosspiece and its two back legs on the flat stones, with the ring of stones either side.",
+      "purpose": "Rear",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "elevations.elevations.three-quarter": {
+      "mode": "generate",
+      "label": "From behind the bench",
+      "required": true,
+      "subject": "The whole round garden seen from behind and to one side of its bench, a little above a doll's eye height, in soft morning light: in the near right the plain back of the small grey-green painted bench standing across the wooden rim, three upright boards rounded at the top with one crosspiece and worn paint, its back legs on two flat stones in the grass; beyond it the full circle of twelve flower plots divided by soft green cords around one round pale stone, the honey-coloured wooden rim, the ring of bare and mossy fieldstones; past the garden, open meadow, round trees and low violet hills. Nobody there.",
+      "purpose": "From behind the bench",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs or astrological glyphs, plant labels or markers, wilted or dead flowers, a second bench, a bench standing inside the flower plots, fountains, statues, added lanterns, plastic gloss, photorealism. Labels come from Studio."
+    },
+    "elevations.plan.floor-plan": {
+      "mode": "supplied",
+      "label": "Where it sits",
+      "required": true,
+      "subject": "Plan from above: the round bed with its twelve plots, the bench across the rim, a clear ring of grass all the way round, the stepping-stone path passing on the bench side, and the edge of the round cottage with its door. Placement is provisional.",
+      "purpose": "Where it sits",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "elevations.section.section": {
+      "mode": "supplied",
+      "label": "Through the middle",
+      "required": true,
+      "subject": "A cut straight through: grass, fieldstone, wooden rim, soil, cord, middle stone, and on the right the bench across the rim with a seated doll whose feet hang clear of the flowers.",
+      "purpose": "Through the middle",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "elevations.section.cutaway": {
+      "mode": "generate",
+      "label": "A slice of garden",
+      "required": true,
+      "subject": "One plot lifted out whole on plain parchment, like a slice of cake, showing its layers from the side: felt flowers on top, crumbly dark brown felt soil, a layer of small round pebbles under it, and a scrap of coarse linen at the bottom; the wooden rim and two fieldstones at its wide end, a wedge of the pale middle stone at its narrow end, a green cord along each cut side.",
+      "purpose": "A slice of garden",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs or astrological glyphs, plant labels or markers, wilted or dead flowers, a second bench, a bench standing inside the flower plots, fountains, statues, added lanterns, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.with-resident": {
+      "mode": "generate",
+      "label": "The Gardener's seat",
+      "required": true,
+      "subject": "The Gardener, exactly as approved, sitting on the little bench in the late afternoon, facing the middle of the bed, leaning forward with elbows on knees and a broad pleased smile at two flowers that have come up together; short legs hanging clear above the blooms, the star-flower on the bench back beside a shoulder.",
+      "purpose": "The Gardener's seat",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden",
+        "gardener"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs or astrological glyphs, plant labels or markers, wilted or dead flowers, a second bench, a bench standing inside the flower plots, fountains, statues, added lanterns, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.comparison": {
+      "mode": "supplied",
+      "label": "How big it is",
+      "required": true,
+      "subject": "One ground line: a 1.7 m doll standing, the bed and bench, a hatchling, and a kneeling doll reaching over the rim.",
+      "purpose": "How big it is",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "construction.exploded.exploded": {
+      "mode": "supplied",
+      "label": "Parts",
+      "required": true,
+      "subject": "The garden taken apart, bottom to top: ring of stones, wooden rim in twelve curved pieces, bed of soil, twelve cords, middle stone, flowers, bench. Each is a separate piece.",
+      "purpose": "Parts",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "construction.joins.join-1": {
+      "mode": "plate",
+      "label": "Rim and stones",
+      "required": true,
+      "subject": "Close view of two curved pieces of honey-coloured wooden rim meeting end to end with one round peg each side of the join, the tops of one bare and one mossy fieldstone tucked snugly against the outside.",
+      "purpose": "Rim and stones",
+      "from": "LM-01 supplement plan §4",
+      "group": "joins"
+    },
+    "construction.joins.join-2": {
+      "mode": "plate",
+      "label": "Cord and stone",
+      "required": true,
+      "subject": "Close view of three soft green cords running in from the plots and tucking under the edge of the round pale middle stone, dark felt soil between them.",
+      "purpose": "Cord and stone",
+      "from": "LM-01 supplement plan §4",
+      "group": "joins"
+    },
+    "construction.joins.join-3": {
+      "mode": "plate",
+      "label": "Bench on the rim",
+      "required": true,
+      "subject": "Close view of one short front leg of the grey-green bench standing on the flat top of the wooden rim, held by a round peg, a pink felt flower leaning beside it.",
+      "purpose": "Bench on the rim",
+      "from": "LM-01 supplement plan §4",
+      "group": "joins"
+    },
+    "construction.modules.module-1": {
+      "mode": "plate",
+      "label": "One plot",
+      "required": true,
+      "subject": "One wedge-shaped plot from above and in front, dark felt soil between two green cords, one lavender flower and one pink one with their leaves.",
+      "purpose": "One plot",
+      "from": "LM-01 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.modules.module-2": {
+      "mode": "plate",
+      "label": "One piece of the edge",
+      "required": true,
+      "subject": "One curved piece of wooden rim with its two pegs and the two fieldstones that belong to it, one bare and one mossy.",
+      "purpose": "One piece of the edge",
+      "from": "LM-01 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.modules.module-3": {
+      "mode": "plate",
+      "label": "The middle stone",
+      "required": true,
+      "subject": "The round pale stone alone, low and flat-topped with soft edges, worn slightly hollow in the centre.",
+      "purpose": "The middle stone",
+      "from": "LM-01 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.modules.module-4": {
+      "mode": "plate",
+      "label": "The bench",
+      "required": true,
+      "subject": "The small grey-green bench alone from the front, two-board seat, rounded back with one yellow star-flower, two short front legs and two longer back legs, no arms, paint worn at the edges.",
+      "purpose": "The bench",
+      "from": "LM-01 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.openings.door-swing": {
+      "mode": "supplied",
+      "label": "Planting",
+      "required": true,
+      "subject": "Side outline of a doll kneeling on the grass and leaning over the rim, an arc showing the reach, and the planting place in the outer half of the plot.",
+      "purpose": "Planting",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "construction.openings.openings": {
+      "mode": "supplied",
+      "label": "Room to walk",
+      "required": true,
+      "subject": "From above, the bed with a clear path all round wide enough for two dolls, and an open side to the bench at each end.",
+      "purpose": "Room to walk",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "construction.attachment.attachment": {
+      "mode": "supplied",
+      "label": "Where things attach",
+      "required": true,
+      "subject": "Places where separate pieces go: each plot's planting places, the bench on its rim piece, snow on the stones, rim, middle stone and bench, the hatchling's seat on the middle stone, a doll's seat on the bench.",
+      "purpose": "Where things attach",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "construction.attachment.moving": {
+      "mode": "supplied",
+      "label": "What moves",
+      "required": true,
+      "subject": "Flowers swaying from the foot of the stem, a bud opening, soil settling after planting, a sitting doll's feet swinging, the hatchling's tiptoe along a cord. A still version of each for reduced motion.",
+      "purpose": "What moves",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Shading, painted illustration, zodiac signs. Labels come from Studio."
+    },
+    "states.seasons.season-1": {
+      "mode": "generate",
+      "label": "Under snow",
+      "required": true,
+      "subject": "The same garden close up on a still winter morning from the front, soft snow lying in one plump cushion on the middle stone, along the wooden rim, on the bench seat and on the caps of the fieldstones, a light dusting on the soil, and all the felt flowers still open and bright above it.",
+      "purpose": "Under snow",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs or astrological glyphs, plant labels or markers, wilted or dead flowers, a second bench, a bench standing inside the flower plots, fountains, statues, added lanterns, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-1": {
+      "mode": "plate",
+      "label": "Just planted",
+      "required": true,
+      "subject": "One plot close up at soil level: a small, freshly patted round mound of dark felt soil with two little fingertip dents in it, nothing showing yet.",
+      "purpose": "Just planted",
+      "from": "LM-01 supplement plan §4",
+      "group": "growth"
+    },
+    "states.states.state-2": {
+      "mode": "plate",
+      "label": "Two leaves",
+      "required": true,
+      "subject": "The same place, a short pale green stem with two small round leaves.",
+      "purpose": "Two leaves",
+      "from": "LM-01 supplement plan §4",
+      "group": "growth"
+    },
+    "states.states.state-3": {
+      "mode": "plate",
+      "label": "A thread of colour",
+      "required": true,
+      "subject": "The same place, a taller stem with four leaves and one closed green bud, a thin line of lavender showing at its tip.",
+      "purpose": "A thread of colour",
+      "from": "LM-01 supplement plan §4",
+      "group": "growth"
+    },
+    "states.states.state-4": {
+      "mode": "plate",
+      "label": "In bloom",
+      "required": true,
+      "subject": "The same place, one open lavender flower with a yellow centre on that stem.",
+      "purpose": "In bloom",
+      "from": "LM-01 supplement plan §4",
+      "group": "growth"
+    },
+    "states.states.state-5": {
+      "mode": "plate",
+      "label": "Two on one stem",
+      "required": true,
+      "subject": "The same place, the stem forked near the top with two open lavender flowers side by side, one a little higher.",
+      "purpose": "Two on one stem",
+      "from": "LM-01 supplement plan §4",
+      "group": "growth"
+    },
+    "states.settings.setting-1": {
+      "mode": "generate",
+      "label": "Planting by moonlight",
+      "required": true,
+      "subject": "Night at the garden under a big soft Moon: the player, exactly as approved, kneeling on the grass at the rim and patting a small mound of soil with one hand, while the little orange fox hatchling sits on the round middle stone among the flowers, looking up at the Moon. The cottage's warm window gives the only other light.",
+      "purpose": "Planting by moonlight",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden",
+        "player",
+        "fox"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs or astrological glyphs, plant labels or markers, wilted or dead flowers, a second bench, a bench standing inside the flower plots, fountains, statues, added lanterns, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    }
+  },
+  "open": [
+    "which colour belongs to each of the twelve signs isn't written down anywhere, so this sheet doesn't show a colour key. It's settled when the planting is built.",
+    "how long each stage of a planting lasts is settled in the build.",
+    "the garden's real size and its place by the cottage wait for a try-out in the game.",
+    "palette values are sampled from accepted art and are not final."
+  ]
+}

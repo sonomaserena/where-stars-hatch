@@ -3593,6 +3593,9 @@
       "status": "unverified",
       "referencePaths": [
         "concept-art/places/LM-01-moon-garden.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/LM-01-supplement-r01.md"
       ]
     },
     {

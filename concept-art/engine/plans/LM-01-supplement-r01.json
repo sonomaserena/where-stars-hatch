@@ -1,0 +1,51 @@
+{
+  "code": "LM-01",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Moon Garden — supplement",
+  "references": [
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "18cb53dbfb15937f4fb854d8f070648d36c0486a"
+    }
+  ],
+  "identity": "The Moon Garden exactly as on the approved LM-01 sheet: one small round raised flower bed of twelve wedge-shaped plots of dark brown felt soil around one round pale stone, divided by twelve soft green cords like spokes; a low honey-coloured wooden rim with small round pegs; a ring of rounded fieldstones outside it, some bare and some mossy; large five- and six-petalled felt flowers with yellow centres in pink, coral, butter, lavender, blue and cream. One small grey-green painted bench with a rounded back stands across the rim, front legs on the wood and back legs on two flat stones outside, facing the middle; one yellow star-flower on the front of its back, plain boards behind. Celestial Folkcraft felt, painted wood and stone, matte visible fibre, soft light. No zodiac signs. No text.",
+  "materials": "Rounded fieldstone, bare and mossy; honey-coloured wood with round pegs; soft green felt cord; grey-green painted wood, worn at the edges; dark crumbled felt soil over pebbles and coarse linen; pale round stone; thick felt flowers and leaves. Matte, visible fibre.",
+  "scale": "Beside a 1.7 m doll: bed 3.6 m across the rim and 4.3 m across the stones, rim 0.4 m high, middle stone 0.9 m across, bench 1.3 m wide with a 0.6 m seat, flowers 0.3 to 0.5 m. Starting proportions, not measurements.",
+  "states": "Winter snow with flowers open; just planted, two leaves, closed bud with a thread of colour, one bloom, double bloom on one stem; planting at night.",
+  "clearances": "A clear ring of grass all round, two dolls wide; bench open at both ends; seated feet clear of the flowers; planting places in the outer half of each plot, within a kneeling doll's reach.",
+  "variation": "Which plots are planted, and each flower's colour. The bed, bench and stones never change.",
+  "sourceStatus": "Adds to the approved LM-01 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}
