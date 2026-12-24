@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "aeb54b00fce76cb2777932a31aaf375cda1bb003efbb2f42103416b47510c421",
+   "sha256": "98872bf3da833abc589337e6393241281338da392acb27c768fc15b762e09709",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "4fb21efae84b22adf93b9abf7086fbbf0b9366eff8df3344ffdece14468fc5d4"
   },
   "plans": {
-   "count": 233,
-   "sha256": "090d500a721cb9f7175e63bbade1f6a5e6026afac0fba78c426bcb0ab616cd2a"
+   "count": 234,
+   "sha256": "2a41e7c44b29f241dff75a249ed45f7c655d5865de2906b8449156f9a2af832f"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -1069,7 +1069,16 @@
    "layout": "object-turnaround@1"
   },
   "PRP-009-light-and-mount": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "PRP-009-light-and-mount-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/PRP-009-light-and-mount-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -5089,7 +5098,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 33
+   "info": 34
   },
   "issues": [
    {
@@ -5322,6 +5331,13 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "PRP-009-light-and-mount",
+    "text": "Plan PRP-009-light-and-mount-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

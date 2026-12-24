@@ -1,0 +1,398 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "PRP-009-light-and-mount-r01",
+  "planSha256": "82c3abae18679d2151437b894c102ae809aeefecdc8fcb9f5920efe9c84a8e3b",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 4,
+      "materials": 6,
+      "variations": 6
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Two approved household lights. The nightlight: a plump pearl-glazed ceramic crescent with fine crackle, opening to the right seen from the front, a painted spray of sage leaves, rose flowers and gold buds up its left side, one small round pearl resting in its lap, a round honey-wood foot. The lamp: turned honey-wood stem on a stepped round foot, deep butter-cream pleated shade with a scalloped rose-corded hem and small stitched leaves, brass bead chain with a round end. Celestial Folkcraft felt, wool, cloth, turned wood and glazed ceramic, warm small steady light, no glare. No text.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Pearl cream",
+      "hex": "#F3E3C8",
+      "valueSource": "Cream on COL-019; not final"
+    },
+    "object.materials.swatch-2": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "COL-019; not final"
+    },
+    "object.materials.swatch-3": {
+      "name": "Rose cord",
+      "hex": "#D49A9C",
+      "valueSource": "Dusty rose on COL-019; not final"
+    },
+    "object.materials.swatch-4": {
+      "name": "Vine sage",
+      "hex": "#918A59",
+      "valueSource": "Moss sage on COL-019; not final"
+    },
+    "object.materials.swatch-5": {
+      "name": "Bead brass",
+      "hex": "#C98D36",
+      "valueSource": "Muted brass on COL-019; not final"
+    },
+    "object.materials.swatch-6": {
+      "name": "Window night",
+      "hex": "#34365F",
+      "valueSource": "Twilight indigo on WLD-002; not final"
+    }
+  },
+  "references": [
+    {
+      "id": "lights",
+      "path": "concept-art/places/COL-019-overview-r01.png",
+      "role": "Approved lamp and nightlight, off and on. Leads for both lights.",
+      "required": true
+    },
+    {
+      "id": "furnishings",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Approved lamp and nightlight in larger views, the rose armchair and the player doll.",
+      "required": true
+    },
+    {
+      "id": "loft",
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "role": "Approved beds, dormer sill and nightlight on it, and the player doll.",
+      "required": false
+    },
+    {
+      "id": "cottage",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Approved cottage outside. Two dormers in the back of the roof.",
+      "required": false
+    },
+    {
+      "id": "bear",
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "role": "Accepted bear hatchling. Match it exactly. No wings.",
+      "required": false
+    },
+    {
+      "id": "moth",
+      "path": "concept-art/environment/WLD-002-anatomy-motion-r01.png",
+      "role": "Approved moth. Match it exactly.",
+      "required": false
+    }
+  ],
+  "text": {
+    "object.header.title": "PRP-009 — Nightlight and Lamp",
+    "object.header.kicker": "LIGHT AND MOUNT · R01",
+    "object.footer.status": "PRP-009 light and mount r01 · approved plan · sizes provisional.",
+    "object.sidebar.identity-text": "Enough to see by. A nightlight above each bed, and a lamp by the reading chair.",
+    "object.sidebar.use-text": "Touch the pearl and it wakes slowly. By morning it has gone out by itself.",
+    "object.sidebar.family-text": "PRP-019 nightlight, PRP-020 lamp. See COL-019 and COL-033.",
+    "object.sidebar.sources-text": "PRP-009 r01 · source f820937 · COL-019, COL-033, FUR-001, ARC-001, CH-05, WLD-002 · D-066, D-075.",
+    "object.turnaround.note": "The nightlight, unlit",
+    "object.states.note": "One night on the sill",
+    "object.contact.note": "Its place",
+    "variations.variations.note": "The lamp by the reading chair, and one look back at the house",
+    "variations.production-notes.text": "Both lights change slowly, however often the chain is pulled. With reduced motion they change once and hold. The two nightlights are alike, and either can be on without the other. The mounts need no models of their own."
+  },
+  "groups": {
+    "turn": {
+      "subject": "Five views of one small crescent nightlight, unlit, same scale, light and parchment.",
+      "purpose": "The shape a modeller builds.",
+      "panels": [
+        "object.turnaround.front",
+        "object.turnaround.three-quarter",
+        "object.turnaround.side",
+        "object.turnaround.back",
+        "object.turnaround.top"
+      ]
+    },
+    "night": {
+      "subject": "Tall pictures of the nightlight on its dormer sill through a day and a night, one camera, and one of the player doll in bed beneath it.",
+      "purpose": "How the light behaves and what it is for.",
+      "panels": [
+        "object.states.state-1",
+        "object.states.state-2",
+        "object.states.state-3",
+        "object.states.state-4",
+        "object.scale.with-resident"
+      ]
+    },
+    "close": {
+      "subject": "Four close studies in the same handmade style.",
+      "purpose": "Glaze, the hollow in the sill, the hidden flower, and the moth.",
+      "panels": [
+        "object.details.detail-1",
+        "object.details.detail-2",
+        "object.details.detail-3",
+        "object.details.detail-4"
+      ]
+    },
+    "lamp": {
+      "subject": "Six tall pictures: the lamp alone twice, then four evenings around it.",
+      "purpose": "How people and hatchlings use the lamp.",
+      "panels": [
+        "variations.variations.variant-1",
+        "variations.variations.variant-2",
+        "variations.variations.variant-3",
+        "variations.variations.variant-4",
+        "variations.variations.variant-5",
+        "variations.variations.variant-6"
+      ]
+    }
+  },
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "plate",
+      "label": "Front",
+      "required": true,
+      "subject": "The crescent nightlight, unlit, straight on: pearl-glazed crescent open to the right, painted spray up its left side, the small round pearl in its lap, round honey-wood foot.",
+      "purpose": "Front",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "turn"
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "plate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same turned a little, showing how plump the crescent is and how the pearl sits in a shallow dip.",
+      "purpose": "Three-quarter",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "turn"
+    },
+    "object.turnaround.side": {
+      "mode": "plate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same from its closed side: the rounded back of the crescent like a smooth egg shape on its foot, the painted spray curving round it.",
+      "purpose": "Side",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "turn"
+    },
+    "object.turnaround.back": {
+      "mode": "plate",
+      "label": "Round the back",
+      "required": true,
+      "subject": "The same from behind, so the crescent opens to the left: the spray comes round the edge and ends in one single rose flower on an otherwise plain back.",
+      "purpose": "Round the back",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "turn"
+    },
+    "object.turnaround.top": {
+      "mode": "plate",
+      "label": "Top",
+      "required": true,
+      "subject": "The same from straight above: a slim curved almond of pearl glaze, the round pearl resting in its lap, the edge of the round foot showing beneath.",
+      "purpose": "Top",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "turn"
+    },
+    "object.states.state-1": {
+      "mode": "plate",
+      "label": "All day",
+      "required": true,
+      "subject": "Tall view of the nightlight unlit on its honey-wood dormer sill, soft morning light and green treetops outside, the arched lavender headboard and cream pillow below.",
+      "purpose": "All day",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "night",
+      "references": [
+        "lights",
+        "loft"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "plate",
+      "label": "Goodnight",
+      "required": true,
+      "subject": "The same view at dusk, one of the doll's fingers just touching the pearl, which is beginning to glow.",
+      "purpose": "Goodnight",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "night",
+      "references": [
+        "lights",
+        "loft"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "plate",
+      "label": "All night",
+      "required": true,
+      "subject": "The same view in deep night with stars outside, the pearl a low warm ember, somebody's dark hair bun showing above the quilt.",
+      "purpose": "All night",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "night",
+      "references": [
+        "lights",
+        "loft"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "plate",
+      "label": "Morning",
+      "required": true,
+      "subject": "The same view at sunrise, the pearl out, the quilt thrown back, a dent in the pillow.",
+      "purpose": "Morning",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "night",
+      "references": [
+        "lights",
+        "loft"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "Underneath",
+      "required": true,
+      "subject": "The foot from below with its felt pad and two tiny stars, and under it a cut through foot, hollow and sill.",
+      "purpose": "Underneath",
+      "from": "PRP-009 light and mount plan §4",
+      "references": [
+        "lights"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "Reaching it",
+      "required": true,
+      "subject": "Section at the head of the bed: mattress, pillow, headboard, sill, nightlight, window and roof slope, a doll sitting up with an arm out.",
+      "purpose": "Reaching it",
+      "from": "PRP-009 light and mount plan §4",
+      "references": [
+        "lights"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "plate",
+      "label": "Last thing",
+      "required": true,
+      "subject": "The accepted player doll sitting up in bed under the lavender quilt, warm in the nightlight's glow, looking up at it on the sill beside them.",
+      "purpose": "Last thing",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "night",
+      "references": [
+        "lights",
+        "loft"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "plate",
+      "label": "In its lap",
+      "required": true,
+      "subject": "Very close view of the glowing pearl in the curve of the crescent, light spreading through crackled pearl glaze.",
+      "purpose": "In its lap",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "close"
+    },
+    "object.details.detail-2": {
+      "mode": "plate",
+      "label": "Its own place",
+      "required": true,
+      "subject": "Close view of the honey-wood sill in daylight with the shallow round hollow worn into it and the nightlight set down just beside it.",
+      "purpose": "Its own place",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "close"
+    },
+    "object.details.detail-3": {
+      "mode": "plate",
+      "label": "One more flower",
+      "required": true,
+      "subject": "Close view of the crescent's plain back with one small painted rose flower and two leaves.",
+      "purpose": "One more flower",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "close"
+    },
+    "object.details.detail-4": {
+      "mode": "plate",
+      "label": "Somebody's looking in",
+      "required": true,
+      "subject": "Night, seen from inside: the lit nightlight on the sill, and on the outside of the window glass the approved moth, clinging, looking in.",
+      "purpose": "Somebody's looking in",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "close",
+      "references": [
+        "lights",
+        "loft",
+        "moth"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "plate",
+      "label": "Off",
+      "required": true,
+      "subject": "Tall view of the pleated lamp unlit by day, alone on plain parchment.",
+      "purpose": "Off",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "lamp"
+    },
+    "variations.variations.variant-2": {
+      "mode": "plate",
+      "label": "On",
+      "required": true,
+      "subject": "The same lamp in the same place, lit, a soft round pool of warm light at its foot.",
+      "purpose": "On",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "lamp"
+    },
+    "variations.variations.variant-3": {
+      "mode": "plate",
+      "label": "On. Off. On.",
+      "required": true,
+      "subject": "Evening in the reading corner: the bear hatchling, exactly as approved, stretched up on tiptoe under the lamp with one paw round the end of the brass bead chain, face full of joy.",
+      "purpose": "On. Off. On.",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "lamp",
+      "references": [
+        "lights",
+        "furnishings",
+        "bear"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "plate",
+      "label": "Best from the floor",
+      "required": true,
+      "subject": "Seen from low on the rug looking up: the bear hatchling lies on its back beside the lamp's foot, and above it the wide open underside of the lit shade shows a gold lining covered in tiny stitched stars, two larger than the rest.",
+      "purpose": "Best from the floor",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "lamp",
+      "references": [
+        "lights",
+        "furnishings",
+        "bear"
+      ]
+    },
+    "variations.variations.variant-5": {
+      "mode": "plate",
+      "label": "Without getting up",
+      "required": true,
+      "subject": "The accepted player doll sunk deep in the rose armchair, book open in their lap, leaning over the arm at full stretch, fingertips just touching the end of the lamp's chain.",
+      "purpose": "Without getting up",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "lamp"
+    },
+    "variations.variations.variant-6": {
+      "mode": "plate",
+      "label": "After dark",
+      "required": true,
+      "subject": "Night, from the garden behind the approved cottage: the dark rose-shingled roof with its two round-topped dormers side by side under a sky of stars, one tiny warm crescent light in each window.",
+      "purpose": "After dark",
+      "from": "PRP-009 light and mount plan §4",
+      "group": "lamp",
+      "references": [
+        "cottage",
+        "lights"
+      ]
+    }
+  },
+  "open": [
+    "the hollow in the sill, the flower on the back, the stars under the foot and the stars inside the shade are new here. If the founder approves the art, they become part of the lights.",
+    "how the light behaves in the game, and whether the chain can be reached, are untested."
+  ]
+}

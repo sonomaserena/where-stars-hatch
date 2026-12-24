@@ -1,0 +1,186 @@
+{
+ "plan": "PRP-009-light-and-mount-r01",
+ "family": "object-turnaround@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "states": 4,
+   "details": 4,
+   "materials": 6,
+   "variations": 6
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "from": "PRP-009 light and mount plan §4",
+ "consistency": "Two approved household lights. The nightlight: a plump pearl-glazed ceramic crescent with fine crackle, opening to the right seen from the front, a painted spray of sage leaves, rose flowers and gold buds up its left side, one small round pearl resting in its lap, a round honey-wood foot. The lamp: turned honey-wood stem on a stepped round foot, deep butter-cream pleated shade with a scalloped rose-corded hem and small stitched leaves, brass bead chain with a round end. Celestial Folkcraft felt, wool, cloth, turned wood and glazed ceramic, warm small steady light, no glare. No text.",
+ "references": [
+  {
+   "id": "lights",
+   "path": "concept-art/places/COL-019-overview-r01.png",
+   "role": "Approved lamp and nightlight, off and on. Leads for both lights.",
+   "required": true
+  },
+  {
+   "id": "furnishings",
+   "path": "concept-art/places/COL-033-overview-r01.png",
+   "role": "Approved lamp and nightlight in larger views, the rose armchair and the player doll.",
+   "required": true
+  },
+  {
+   "id": "loft",
+   "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+   "role": "Approved beds, dormer sill and nightlight on it, and the player doll.",
+   "required": false
+  },
+  {
+   "id": "cottage",
+   "path": "concept-art/places/ARC-001-exterior-r01.png",
+   "role": "Approved cottage outside. Two dormers in the back of the roof.",
+   "required": false
+  },
+  {
+   "id": "bear",
+   "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "role": "Accepted bear hatchling. Match it exactly. No wings.",
+   "required": false
+  },
+  {
+   "id": "moth",
+   "path": "concept-art/environment/WLD-002-anatomy-motion-r01.png",
+   "role": "Approved moth. Match it exactly.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "lights",
+    "furnishings"
+   ],
+   "exclude": "Words, letters, numbers, faces on the lights, extra pearls, flames, bulbs, wires, wings on hatchlings, glare, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+   "match": "object.turnaround.front"
+  },
+  "supplied": {
+   "references": [
+    "lights"
+   ],
+   "exclude": "Shading, painted illustration. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "object.states.state-1": {
+   "references": [
+    "lights",
+    "loft"
+   ]
+  },
+  "object.states.state-2": {
+   "references": [
+    "lights",
+    "loft"
+   ]
+  },
+  "object.states.state-3": {
+   "references": [
+    "lights",
+    "loft"
+   ]
+  },
+  "object.states.state-4": {
+   "references": [
+    "lights",
+    "loft"
+   ]
+  },
+  "object.scale.with-resident": {
+   "references": [
+    "lights",
+    "loft"
+   ]
+  },
+  "object.details.detail-4": {
+   "references": [
+    "lights",
+    "loft",
+    "moth"
+   ]
+  },
+  "variations.variations.variant-3": {
+   "references": [
+    "lights",
+    "furnishings",
+    "bear"
+   ]
+  },
+  "variations.variations.variant-4": {
+   "references": [
+    "lights",
+    "furnishings",
+    "bear"
+   ]
+  },
+  "variations.variations.variant-6": {
+   "references": [
+    "cottage",
+    "lights"
+   ]
+  }
+ },
+ "text": {
+  "object.header.title": "PRP-009 — Nightlight and Lamp",
+  "object.header.kicker": "LIGHT AND MOUNT · R01",
+  "object.footer.status": "PRP-009 light and mount r01 · approved plan · sizes provisional.",
+  "object.sidebar.identity-text": "Enough to see by. A nightlight above each bed, and a lamp by the reading chair.",
+  "object.sidebar.use-text": "Touch the pearl and it wakes slowly. By morning it has gone out by itself.",
+  "object.sidebar.family-text": "PRP-019 nightlight, PRP-020 lamp. See COL-019 and COL-033.",
+  "object.sidebar.sources-text": "PRP-009 r01 · source f820937 · COL-019, COL-033, FUR-001, ARC-001, CH-05, WLD-002 · D-066, D-075.",
+  "object.turnaround.note": "The nightlight, unlit",
+  "object.states.note": "One night on the sill",
+  "object.contact.note": "Its place",
+  "variations.variations.note": "The lamp by the reading chair, and one look back at the house"
+ },
+ "groups": {
+  "turn": {
+   "subject": "Five views of one small crescent nightlight, unlit, same scale, light and parchment.",
+   "purpose": "The shape a modeller builds."
+  },
+  "night": {
+   "subject": "Tall pictures of the nightlight on its dormer sill through a day and a night, one camera, and one of the player doll in bed beneath it.",
+   "purpose": "How the light behaves and what it is for."
+  },
+  "close": {
+   "subject": "Four close studies in the same handmade style.",
+   "purpose": "Glaze, the hollow in the sill, the hidden flower, and the moth."
+  },
+  "lamp": {
+   "subject": "Six tall pictures: the lamp alone twice, then four evenings around it.",
+   "purpose": "How people and hatchlings use the lamp."
+  }
+ },
+ "brief": {
+  "code": "PRP-009",
+  "revision": 1,
+  "category": "prop",
+  "title": "Nightlight and Lamp — light and mount",
+  "materials": "Pearl-glazed ceramic with fine crackle and hand-painted flowers; turned honey wood; butter-cream pleated cloth with rose cord and stitched leaves; gold lining with stitched stars; aged brass beads; felt pad.",
+  "scale": "For a 1.7 m doll: nightlight 0.15 m on a sill at 0.85 m; lamp 1.45 m with a shade 0.45 m across, hem at 1.1 m and chain end at 0.9 m. Starting proportions, not measurements.",
+  "states": "Nightlight unlit, waking, low ember, out by morning; lamp off and on. Slow changes, one still change with reduced motion.",
+  "clearances": "The nightlight's foot sits in a shallow hollow in the sill, clear of the glass and the pillow. The lamp stands clear of the armchair and the rug, its chain within reach of a seated doll and a stretching hatchling.",
+  "variation": "Two identical nightlights, one lamp. Nothing about them varies by player.",
+  "sourceStatus": "Adds to approved COL-019 and COL-033. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.",
+  "sourceCommit": "f820937",
+  "references": [
+   "concept-art/places/COL-019-overview-r01.png",
+   "concept-art/places/COL-033-overview-r01.png",
+   "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+   "concept-art/places/ARC-001-exterior-r01.png",
+   "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "concept-art/environment/WLD-002-anatomy-motion-r01.png",
+   "design/cottage-spec.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/object-turnaround.layout.json"
+  ]
+ }
+}

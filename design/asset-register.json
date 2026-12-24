@@ -3907,6 +3907,9 @@
       "requirement": "conditional",
       "revision": 1,
       "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-009-light-and-mount-r01.md"
+      ],
       "note": "Allocate distinct model IDs when designs and mounts are defined."
     },
     {

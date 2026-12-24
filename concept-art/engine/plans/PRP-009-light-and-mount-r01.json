@@ -1,0 +1,55 @@
+{
+  "code": "PRP-009",
+  "revision": 1,
+  "category": "prop",
+  "title": "Nightlight and Lamp — light and mount",
+  "references": [
+    {
+      "path": "concept-art/places/COL-019-overview-r01.png",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "concept-art/environment/WLD-002-anatomy-motion-r01.png",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "f820937737d80477a2dd3735c11d472ddccba5f8"
+    }
+  ],
+  "identity": "Two approved household lights. The nightlight: a plump pearl-glazed ceramic crescent with fine crackle, opening to the right seen from the front, a painted spray of sage leaves, rose flowers and gold buds up its left side, one small round pearl resting in its lap, a round honey-wood foot. The lamp: turned honey-wood stem on a stepped round foot, deep butter-cream pleated shade with a scalloped rose-corded hem and small stitched leaves, brass bead chain with a round end. Celestial Folkcraft felt, wool, cloth, turned wood and glazed ceramic, warm small steady light, no glare. No text.",
+  "materials": "Pearl-glazed ceramic with fine crackle and hand-painted flowers; turned honey wood; butter-cream pleated cloth with rose cord and stitched leaves; gold lining with stitched stars; aged brass beads; felt pad.",
+  "scale": "For a 1.7 m doll: nightlight 0.15 m on a sill at 0.85 m; lamp 1.45 m with a shade 0.45 m across, hem at 1.1 m and chain end at 0.9 m. Starting proportions, not measurements.",
+  "states": "Nightlight unlit, waking, low ember, out by morning; lamp off and on. Slow changes, one still change with reduced motion.",
+  "clearances": "The nightlight's foot sits in a shallow hollow in the sill, clear of the glass and the pillow. The lamp stands clear of the armchair and the rug, its chain within reach of a seated doll and a stretching hatchling.",
+  "variation": "Two identical nightlights, one lamp. Nothing about them varies by player.",
+  "sourceStatus": "Adds to approved COL-019 and COL-033. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}
