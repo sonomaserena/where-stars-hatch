@@ -95,7 +95,7 @@ export function createFelt(pc, app) {
     if (t.aoFlip) own.set('aoPS', flipped(t.aoFlip));
     if (paint?.dyeFrom) { own.set('diffusePS', DYE); m.setParameter('uDyeFrom', lin(paint.dyeFrom)); }
     if (!plain) m.shaderChunksVersion = '2.24';
-    const set = { uGrainTile: (tile || t.tile) * unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0 };
+    const set = { uGrainTile: tiles / unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0 };
     set.uFuzzTake *= fuzz; for (const k in set) m.setParameter(k, set[k]);
     m.folk = t; m.stock = plain; m.stockOver = plain && paint?.over; made.add(m); applyTint(m, color); return m;
   }

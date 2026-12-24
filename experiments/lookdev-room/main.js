@@ -52,7 +52,7 @@ function turned(points, { around = 48, wob = () => 0 } = {}) {
 }
 const hill = (x, z) => 0.05 * Math.sin(x * 1.1 + 0.6) * Math.cos(z * 0.9) * Math.min(1, Math.hypot(x, z) / 2) - 0.012 * Math.max(0, Math.hypot(x, z) - 2) ** 2;
 { const S = 72, R = 9, pos = [], uv = [], idx = []; for (let j = 0; j <= S; j++) for (let i = 0; i <= S; i++) { const x = (i / S - 0.5) * 2 * R, z = (j / S - 0.5) * 2 * R; pos.push(x, hill(x, z), z); uv.push(x * 0.12, -z * 0.12); } for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const a = j * (S + 1) + i, b = a + S + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-  const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.setNormals(pc.calculateNormals(pos, idx)); m.setUvs(0, uv); m.setUvs(1, uv); m.setIndices(idx); m.update(); solid('ground', m, make('MAT_MOSS_TERRAIN', { color: '#8f9a63', unit: 1 / 0.12 })).render.castShadows = false; }
+  const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.setNormals(pc.calculateNormals(pos, idx)); m.setUvs(0, uv); m.setUvs(1, uv); m.setIndices(idx); m.update(); solid('ground', m, make('MAT_MOSS_TERRAIN', { unit: 1 / 0.12, color: '#8f9a63', unit: 1 / 0.12 })).render.castShadows = false; }
 const set = new pc.Entity('set'); app.root.addChild(set);
 const bark = (a, y) => 0.035 * Math.sin(a * 5 + 1) + 0.02 * Math.sin(a * 11) + (y < 0.12 ? (0.12 - y) * 0.9 * (0.6 + 0.4 * Math.sin(a * 5)) : 0), stump = [-1.28, hill(-1.28, -0.35) - 0.03, -0.35];
 solid('stump', turned([[0.47, 0], [0.45, 0.06], [0.43, 0.14], [0.42, 0.3], [0.42, 0.46], [0.41, 0.5]], { around: 80, wob: bark }), make('MAT_WOOD_PAINTED', { color: '#8a6446' }), stump, [0, 0, 0], set);
