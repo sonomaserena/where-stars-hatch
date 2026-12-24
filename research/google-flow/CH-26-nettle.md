@@ -23,6 +23,8 @@ All three come to about 40 credits.
 > 4. They hold it for a second, very dignified. Then, arms still folded, the same toe starts tapping again, very gently, and one corner of the mouth lifts.
 > 5. The arms come down. They turn and walk toward the left of the picture, four short, sturdy steps, well inside the picture. The coat swings, and settles a moment after they stop. They turn to face us and give one short nod of the head. No wave.
 >
+> The movement is smooth, fluid and continuous, like a polished 3D animated film, with a new position in every frame. This is not stop-motion: no jerky, stepped or held frames. Only the materials look handmade.
+>
 > Plain warm cream background and floor, soft even light. The camera doesn't move or zoom. One continuous shot with no cuts or fades. Nettle's whole body stays in the picture, hair and boots included. No speech, no music, no text, no other characters.
 
 ## 2. Had one spare
@@ -41,6 +43,8 @@ All three come to about 40 credits.
 > 3. They glance back over their shoulder to be sure nobody saw.
 > 4. They turn away from the post, put both mittens in their coat pockets, and stand there as if nothing had happened. After a second, a very small smile creeps in.
 >
+> The movement is smooth, fluid and continuous, like a polished 3D animated film, with a new position in every frame. This is not stop-motion: no jerky, stepped or held frames. Only the materials look handmade.
+>
 > Plain warm cream background and floor, soft even light. The camera doesn't move or zoom. One continuous shot with no cuts or fades. Nettle's whole body stays in the picture, hair and boots included. There is only ever one parcel, and it stays on the post once it is there. No speech, no music, no text, no other characters.
 
 ## 3. You can stay a little longer
@@ -58,6 +62,8 @@ All three come to about 40 credits.
 > 2. They open their eyes and notice a friend standing just past the camera. They look down at the cup, thinking it over, for a full second.
 > 3. Still sitting, they shuffle a little toward the left of the picture, to make room on the stone.
 > 4. They hold the cup in one mitten and pat the empty stone beside them twice with the other. Then they look up at the friend with a small, shy, closed smile, and wait.
+>
+> The movement is smooth, fluid and continuous, like a polished 3D animated film, with a new position in every frame. This is not stop-motion: no jerky, stepped or held frames. Only the materials look handmade.
 >
 > Plain warm cream background and floor, soft even light. The camera doesn't move or zoom. One continuous shot with no cuts or fades. Nettle's whole body stays in the picture, hair and boots included. There is only one cup. No speech, no music, no text, no other characters.
 
