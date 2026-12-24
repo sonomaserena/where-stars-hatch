@@ -23,4 +23,9 @@ test('music asked for before a touch starts with the first one, in the Test room
   const asked = made.asked; touch(); assert.equal(made.asked, asked, 'and it is left alone while it plays');
   audio.close();
 });
+test('the iPhone is told it is music, so the ring switch leaves it alone, and only while Music is on', () => {
+  const session = { type: 'auto' }, was = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); Object.defineProperty(globalThis, 'navigator', { value: { audioSession: session }, configurable: true });
+  const audio = createAudio(); audio.start(); assert.equal(session.type, 'playback'); audio.set('music', false); assert.equal(session.type, 'ambient'); audio.set('sounds', false); audio.set('music', true); assert.equal(session.type, 'playback'); audio.close();
+  const quiet = createAudio(); quiet.set('music', false); quiet.start(); assert.equal(session.type, 'ambient'); quiet.close(); if (was) Object.defineProperty(globalThis, 'navigator', was); else delete globalThis.navigator;
+});
 test('it stays quiet until something asks for sound', () => { made = null; const audio = createAudio(); touch(); assert.equal(made, null); audio.close(); });

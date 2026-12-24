@@ -1070,3 +1070,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **The shade doesn't fall on people or little ones.** Their light was approved as it is, and leaf shade over a face and hair came out nearly black. So the land has a sun of its own, the same as theirs but with the trees' shade in it.
 - **All shade on the ground is softer than before,** the dolls' own included: about three fifths as dark. Full strength turned the wood gloomy.
 - **Not measured:** speed on her phone. She spoke of loading, not of walking.
+
+## D-118 · The garden music tells the iPhone it's music
+
+**December 24, 2026.** Serena played with D-117's trees and shade: "it looks good". A small lag, "nothing bothersome". But: "Music still hasn't returned back in game and idk if it's my phone or a game issue to fix."
+
+- **What was found:** the game was playing. An iPhone mutes a page's own sound whenever its ring switch is on silent, and most of the garden music was pitched too low and too soft for a phone's speaker. Which of the two she met isn't known yet.
+- **The switch:** while Music is on in the Garden menu, the game now says it's playing music, and the ring switch leaves it alone. It will also pause whatever song or podcast the phone was playing. With Music off, both go back to how they were.
+- **The level:** in a desktop browser, the part of the garden music a small speaker can carry is about nine decibels louder, and now level with the lullaby. The notes are the same, with a soft octave added above the long chords.
+- **Not confirmed on her phone.**
+- **The apple stand in winter** looks "a little off" to her beside bare trees. She wants to come back to it, so it's an idea in the build plan (4.14), and nothing has changed.

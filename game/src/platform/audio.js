@@ -21,6 +21,7 @@ const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
 // Its file is 58 of the clock's own beats plus the 0.4 s overlap, cut in the quiet between ticks, so `length`
 // fixes the loop to exactly that and the beat stays even across the seam whatever padding the decoder adds.
 const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 0.5, fadeIn: 3, fadeOut: 2.5, length: 58.3976 } };
+const LOUD = 1.3;      // the music's own level. At 0.9 most of the garden's sat under what a phone's speaker can carry (December 24, 2026)
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
 
 export function createAudio() {
@@ -29,11 +30,15 @@ export function createAudio() {
   const on = { music: true, sounds: true, voices: true };
   let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0, wanted = false, seen = [-1, 0];
 
+  // An iPhone counts a page's own sound as background noise and mutes it with the ring switch, however much is playing. While the
+  // music is wanted the page says it's playing music, which the switch leaves alone. With Music off it's background again: the
+  // switch works, and it can sit under someone's own songs. Only Safari knows about this; elsewhere nothing happens
+  function announce() { try { const s = navigator.audioSession, type = on.music ? 'playback' : 'ambient'; if (s && s.type !== type) s.type = type; } catch {} }
   function init() {
     if (ctx) return true;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
-    ctx = new AC();
+    announce(); ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(master);
     musicBus = ctx.createGain(); sfxBus = ctx.createGain(); voiceBus = ctx.createGain(); ambBus = ctx.createGain();
@@ -149,11 +154,13 @@ export function createAudio() {
         g.gain.setValueAtTime(0.022, now + len - 1); g.gain.exponentialRampToValueAtTime(0.0001, now + len + 3);
         o.connect(f); f.connect(g); g.connect(musicBus); o.start(now); o.stop(now + len + 3.2);
       }
+      // the same chord's upper notes, an octave up and very soft: the part a small speaker can carry
+      for (const m of c.slice(1)) voice(hz(m + 12), { type: 'sine', attack: 3.5, hold: len - 4.5, release: 4, gain: 0.014 - night * 0.003, bus: musicBus, cutoff: 1800 });
       nextChord = now + len;
     }
     if (now >= nextPluck) {
       const root = CHORDS[(chord + 3) % CHORDS.length][0] + 12, step = PENT[(Math.random() * PENT.length) | 0];
-      voice(hz(root + step + (Math.random() < 0.3 ? 12 : 0)), { type: 'sine', attack: 0.008, release: 2.4, gain: 0.05, bus: musicBus, cutoff: 2600 - night * 900, toDelay: 0.6 });
+      voice(hz(root + step + (Math.random() < 0.3 ? 12 : 0)), { type: 'sine', attack: 0.008, release: 2.4, gain: 0.07, bus: musicBus, cutoff: 2600 - night * 900, toDelay: 0.6 });
       nextPluck = now + 1.8 + Math.random() * (3 + night * 3);
     }
   }
@@ -206,14 +213,15 @@ export function createAudio() {
       if (!init()) return false;
       rouse();
       if (!started) { started = true; timer = setInterval(tick, 250); for (const n of Object.keys(amb)) wake(n); }
-      musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music ? 0.9 : 0, t0(), 2.5);
+      musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music ? LOUD : 0, t0(), 2.5);
       return true;
     },
     set(kind, value) {
       on[kind] = value;
       if (!ctx) return;
+      if (kind === 'music') announce();
       if (kind === 'sounds') for (const n of Object.keys(amb)) applyAmb(n);
-      if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? 0.9 : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
+      if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? LOUD : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
     night(k) { night = Math.max(0, Math.min(1, k)); },
     // 'lullaby' (title, births, egg) or 'garden' (the evening's pads and plucks)
