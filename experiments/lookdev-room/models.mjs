@@ -37,7 +37,7 @@ function boxed(doc, prim, scale) {
   const add = (s, type, arr) => prim.setAttribute(s, doc.createAccessor().setType(type).setArray(new Float32Array(arr)).setBuffer(buffer));
   if (!N) add('NORMAL', 'VEC3', nor);
   if (!prim.getAttribute('TEXCOORD_0')) add('TEXCOORD_0', 'VEC2', uv); add('TEXCOORD_1', 'VEC2', uv);
-  prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(index)).setBuffer(buffer)); return index.length / 3;
+  prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(new (from.length < 65535 ? Uint16Array : Uint32Array)(index)).setBuffer(buffer)); return index.length / 3;
 }
 async function save(doc, name) {
   const r = doc.getRoot(); for (const e of r.listExtensionsUsed()) if (e.extensionName === 'EXT_meshopt_compression') e.dispose();

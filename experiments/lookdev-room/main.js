@@ -26,10 +26,17 @@ felt.snowMaps(maps[TEX_SNOW_OVERLAY.normal], maps[TEX_SNOW_OVERLAY.roughness]);
 const make = (id, o) => felt.make(id, { maps, ...o });
 
 // ---------- the doll ----------
-const doll = dollFile.instantiateRenderEntity({ castShadows: true, receiveShadows: true }), dollScale = 0.000113378592; let skin; app.root.addChild(doll);
-const cloth = { 'Deep skin': m => skin = make('MAT_FELT_BODY', { scale: dollScale, paint: { ...m, dyeFrom: '#633b2f' } }), 'Coiled hair': () => make('MAT_YARN_BRAID', { scale: dollScale, vertexColor: true, snow: 0 }), 'Knit sweater': m => make('MAT_KNIT_CHUNK', { scale: dollScale, paint: m }), 'Corduroy trousers': m => make('MAT_FABRIC_WOVEN', { scale: dollScale, paint: m }) }, worn = new Map();
-for (const r of doll.findComponents('render')) for (const mi of r.meshInstances) { const old = mi.material, kind = Object.keys(cloth).find(k => old.name.includes(k)); if (!kind) throw new Error('No cloth for ' + old.name); if (!worn.has(old)) worn.set(old, cloth[kind]({ map: old.diffuseMap, tiling: old.diffuseMapTiling, offset: old.diffuseMapOffset })); mi.material = worn.get(old); }
-doll.addComponent('anim', { activate: true, speed: still ? 0 : 1 }); doll.anim.assignAnimation('Idle', dollFile.animations[0].resource, undefined, 1, true);
+// Three ways to draw them, best first. After each the page looks to see whether they're really there (dollShows, below):
+// 0 our own copy, with even cloth;  1 the game's own file, which is known to draw on Serena's iPhone, with Meshy's uneven
+// layout;  2 that file with PlayCanvas's plain shader.
+let doll, skin, way = +new URLSearchParams(location.search).get('way') || 0;
+async function dress() {
+  const file = way ? await load('game-doll.glb', 'container') : dollFile, o = { stock: way > 1, uv: way ? 0 : 1 }, worn = new Map(); doll?.destroy(); doll = file.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); app.root.addChild(doll);
+  const cloth = { 'Deep skin': m => skin = make('MAT_FELT_BODY', { ...o, paint: { ...m, [way > 1 ? 'over' : 'dyeFrom']: '#633b2f' } }), 'Coiled hair': () => make('MAT_YARN_BRAID', { uv: way ? 0 : 1, stock: way > 0, vertexColor: true, snow: 0 }), 'Knit sweater': m => make('MAT_KNIT_CHUNK', { ...o, paint: m }), 'Corduroy trousers': m => make('MAT_FABRIC_WOVEN', { ...o, paint: m }) };
+  for (const r of doll.findComponents('render')) for (const mi of r.meshInstances) { const old = mi.material, kind = Object.keys(cloth).find(k => old.name.includes(k)); if (!kind) throw new Error('No cloth for ' + old.name); if (!worn.has(old)) worn.set(old, cloth[kind]({ map: old.diffuseMap, tiling: old.diffuseMapTiling, offset: old.diffuseMapOffset })); mi.material = worn.get(old); if (kind === 'Coiled hair') mi.node.isHair = true; }
+  doll.addComponent('anim', { activate: true, speed: still ? 0 : 1 }); doll.anim.assignAnimation('Idle', file.animations.find(a => a.resource.name === 'Idle').resource, undefined, 1, true);
+}
+await dress();
 /** Dye the doll's skin. Her painted eyes, brows, smile and blush stay. */
 export const setDollSkinTone = hex => felt.applyTint(skin, hex); window.setDollSkinTone = setDollSkinTone;
 
@@ -45,7 +52,7 @@ function turned(points, { around = 48, wob = () => 0 } = {}) {
 }
 const hill = (x, z) => 0.05 * Math.sin(x * 1.1 + 0.6) * Math.cos(z * 0.9) * Math.min(1, Math.hypot(x, z) / 2) - 0.012 * Math.max(0, Math.hypot(x, z) - 2) ** 2;
 { const S = 72, R = 9, pos = [], uv = [], idx = []; for (let j = 0; j <= S; j++) for (let i = 0; i <= S; i++) { const x = (i / S - 0.5) * 2 * R, z = (j / S - 0.5) * 2 * R; pos.push(x, hill(x, z), z); uv.push(x * 0.12, -z * 0.12); } for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const a = j * (S + 1) + i, b = a + S + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-  const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.setNormals(pc.calculateNormals(pos, idx)); m.setUvs(0, uv); m.setUvs(1, uv); m.setIndices(idx); m.update(); solid('ground', m, make('MAT_MOSS_TERRAIN', { color: '#8f9a63' })).render.castShadows = false; }
+  const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.setNormals(pc.calculateNormals(pos, idx)); m.setUvs(0, uv); m.setUvs(1, uv); m.setIndices(idx); m.update(); solid('ground', m, make('MAT_MOSS_TERRAIN', { color: '#8f9a63', unit: 1 / 0.12 })).render.castShadows = false; }
 const set = new pc.Entity('set'); app.root.addChild(set);
 const bark = (a, y) => 0.035 * Math.sin(a * 5 + 1) + 0.02 * Math.sin(a * 11) + (y < 0.12 ? (0.12 - y) * 0.9 * (0.6 + 0.4 * Math.sin(a * 5)) : 0), stump = [-1.28, hill(-1.28, -0.35) - 0.03, -0.35];
 solid('stump', turned([[0.47, 0], [0.45, 0.06], [0.43, 0.14], [0.42, 0.3], [0.42, 0.46], [0.41, 0.5]], { around: 80, wob: bark }), make('MAT_WOOD_PAINTED', { color: '#8a6446' }), stump, [0, 0, 0], set);
@@ -55,10 +62,10 @@ const wicker = make('MAT_WICKER_REED', { color: '#c2935c' }); wicker.cull = pc.C
 const basket = [0.98, hill(0.98, -0.62) - 0.01, -0.62]; solid('basket', turned([[0.0, 0.01], [0.26, 0.0], [0.29, 0.04], [0.34, 0.2], [0.37, 0.38], [0.355, 0.385], [0.32, 0.2], [0.26, 0.08], [0, 0.07]]), wicker, basket, [0, 0, 0], set);
 const rope = make('MAT_YARN_BRAID', { color: '#e3cfa6' }); { const ring = []; for (let i = 0; i <= 12; i++) { const a = i / 12 * 2 * Math.PI; ring.push([0.365 + Math.cos(a) * 0.032, 0.385 + Math.sin(a) * 0.032]); } solid('basket rim', turned(ring), rope, basket, [0, 0, 0], set); }
 for (const [x, y, z, r, c] of [[-0.12, 0.33, 0.05, 0.15, '#c98a9c'], [0.13, 0.32, 0.08, 0.14, '#8fa3b8'], [0.02, 0.34, -0.14, 0.15, '#e0b567']]) { const p = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI; p.push([Math.sin(a) * r, -Math.cos(a) * r]); } solid('ball of yarn', turned(p, { around: 32 }), make('MAT_YARN_BRAID', { color: c, tile: 4.5 }), [basket[0] + x, basket[1] + y, basket[2] + z], [x * 300, 0, 60 + z * 200], set); }
-function meshy(file, scale, dress, at, turn) { const e = file.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); for (const r of e.findComponents('render')) for (const mi of r.meshInstances) mi.material = dress(mi.material.name, scale); e.setLocalScale(scale, scale, scale); e.setLocalPosition(...at); e.setLocalEulerAngles(...turn); set.addChild(e); return e; }
+function meshy(file, scale, dress, at, turn) { const e = file.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); for (const r of e.findComponents('render')) for (const mi of r.meshInstances) mi.material = dress(mi.material.name); e.setLocalScale(scale, scale, scale); e.setLocalPosition(...at); e.setLocalEulerAngles(...turn); set.addChild(e); return e; }
 const dyed = {}, once = (k, f) => dyed[k] || (dyed[k] = f());
-meshy(boxFile, 0.62, (n, scale) => once(n, () => n === 'Part-3' ? make('MAT_METAL_MUTED', { color: '#c9a35c', scale }) : make('MAT_WOOD_PAINTED', { color: n === 'Part-1' ? '#7f9a8c' : '#a9bfae', scale })), [0.98, hill(0.98, 0.42) + 0.15, 0.42], [0, -24, 0]);
-meshy(bookFile, 0.5, (n, scale) => once(n, () => n === 'Book-2' || n === 'Ribbon' ? make('MAT_LEATHER_MATTE', { color: n === 'Ribbon' ? '#a5536a' : '#8d5a3c', scale }) : n.startsWith('Thread') ? make('MAT_YARN_BRAID', { color: { 'Thread-pink': '#d68ba0', 'Thread-green': '#8ba36b', 'Thread-cream': '#f0e0bd' }[n], scale }) : make('MAT_FABRIC_WOVEN', { color: '#f1e4c8', scale })), [stump[0] + 0.12, stump[1] + 0.585, stump[2] + 0.12], [-90, 24, 0]);
+meshy(boxFile, 0.62, n => once(n, () => n === 'Part-3' ? make('MAT_METAL_MUTED', { color: '#c9a35c' }) : make('MAT_WOOD_PAINTED', { color: n === 'Part-1' ? '#7f9a8c' : '#a9bfae' })), [0.98, hill(0.98, 0.42) + 0.15, 0.42], [0, -24, 0]);
+meshy(bookFile, 0.5, n => once(n, () => n === 'Book-2' || n === 'Ribbon' ? make('MAT_LEATHER_MATTE', { color: n === 'Ribbon' ? '#a5536a' : '#8d5a3c' }) : n.startsWith('Thread') ? make('MAT_YARN_BRAID', { color: { 'Thread-pink': '#d68ba0', 'Thread-green': '#8ba36b', 'Thread-cream': '#f0e0bd' }[n] }) : make('MAT_FABRIC_WOVEN', { color: '#f1e4c8' })), [stump[0] + 0.12, stump[1] + 0.585, stump[2] + 0.12], [-90, 24, 0]);
 
 // ---------- nine pincushions, one for each cloth ----------
 const cushions = new pc.Entity('pincushions'), HUE = { MAT_FELT_BODY: '#e2a367', MAT_KNIT_CHUNK: '#b99cc0', MAT_YARN_BRAID: '#b98d5c', MAT_FABRIC_WOVEN: '#7d8fb0', MAT_LEATHER_MATTE: '#8d5a3c', MAT_WOOD_PAINTED: '#8fae9f', MAT_WICKER_REED: '#c2935c', MAT_MOSS_TERRAIN: '#8f9a63', MAT_METAL_MUTED: '#c9a35c' }; cushions.setPosition(0, 0, -40); app.root.addChild(cushions);
@@ -94,7 +101,16 @@ function frame() {
   camera.setPosition(eye.x + Math.sin(a) * Math.cos(p) * d, y + Math.sin(p) * d, eye.z + Math.cos(a) * Math.cos(p) * d); camera.lookAt(eye.x, y, eye.z);
 }
 function step(dt, snap) { if (rain.enabled && !still) { for (const e of rain.children) { const q = e.getLocalPosition(); let y = q.y - dt * 5.5; if (y < -5) y += 10; e.setLocalPosition(0, y, 0); } } if (bird?.e.enabled) { bird.acts.move(birdPose(undefined, { lively: !snap }), dt, 0, snap); bird.wool.step(); } }
-look(); Object.assign(eye, to); apply(); $('say').hidden = true;
+look(); Object.assign(eye, to); apply();
+// Is the doll really on the screen? Two small pictures, with the body and without, and count what changed
+async function dollShows() {
+  const pad = document.createElement('canvas'), W = pad.width = 90, H = pad.height = 160, c = pad.getContext('2d', { willReadFrequently: true }), body = doll.findComponents('render').filter(r => r.meshInstances.some(m => !m.node.isHair));
+  const snap = async on => { for (const r of body) r.enabled = on; let out; for (let i = 0; i < 2; i++) { app.renderNextFrame = true; await new Promise(r => { app.once('update', frame); app.once('frameend', () => { c.drawImage(canvas, 0, 0, W, H); out = c.getImageData(0, 0, W, H).data; r(); }); }); } return out; };
+  const was = { ...eye }; Object.assign(eye, VIEWS.doll); const a = await snap(true), b = await snap(false); for (const r of body) r.enabled = true; Object.assign(eye, was);
+  let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 40) n++; return n / (W * H) > 0.05;
+}
+while (!(await dollShows()) && way < 2) { way++; await dress(); apply(); }
+$('way').textContent = way ? `This phone needed drawing method ${way + 1} for the doll.` : ''; $('way').hidden = !way; $('say').hidden = true;
 
 if (TEST) window.ROOM = { state, async shot(o = {}) {
   const { yaw, pitch, zoom, y, x, ...rest } = o; Object.assign(state, rest); if (state.view === 'birdsong') await invite(); look(); Object.assign(to, JSON.parse(JSON.stringify({ yaw, pitch, zoom, y, x }))); Object.assign(eye, to); apply(); doll.anim.speed = 0;
@@ -114,4 +130,4 @@ else {
   for (const k of ['fuzz', 'grain']) { $(k).value = LOOK[k]; $(k + 'V').textContent = LOOK[k].toFixed(2); $(k).addEventListener('input', () => { state[k] = +$(k).value; $(k + 'V').textContent = state[k].toFixed(2); felt.set({ [k]: state[k] }); }); }
   mark(); app.on('update', dt => { dt = Math.min(dt, 0.05); const k = 1 - Math.exp(-dt * 10); for (const n in eye) eye[n] += (to[n] - eye[n]) * k; step(dt, false); frame(); });
 }
-addEventListener('resize', () => app.resizeCanvas()); window.READY = true;
+addEventListener('resize', () => app.resizeCanvas()); window.WAY = way; window.READY = true;

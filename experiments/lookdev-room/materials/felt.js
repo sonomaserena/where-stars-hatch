@@ -10,11 +10,10 @@ import { TEXTILES, filesOf } from './textileRegistry.js';
 export const LOOK = { fuzz: 0.65, fuzzPower: 2.6, fuzzTint: '#FFF4E0', wrap: 0.25, shadowTint: '#6B4433', shadowBlend: 0.18, grain: 0.10, sheenGloss: 0.2, even: 0.66, wetDark: 0.15, wetGloss: 0.18 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = h => rgb(h).map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4), f = x => x.toFixed(4);
 
-// where a point sits on the resting model. Skin and grain follow the cloth as it bends, instead of swimming through it
-const VS_DECLARE = 'varying highp vec3 vFolk;\nuniform float uFolkScale;', VS_END = 'vFolk = vertex_position.xyz * uFolkScale;';
+// Nothing here touches the step that bends a body. The first build did, and on Serena's iPhone everything with bones vanished
+// (December 24, 2026). The grain finds its place from the cloth's own coordinates instead, so it still bends with it.
 const PS_DECLARE = `
-varying highp vec3 vFolk;
-uniform float uFuzzStrength, uFuzzPower, uFuzzTake, uMicroGrainStrength, uGrainTake;
+uniform float uFuzzStrength, uFuzzPower, uFuzzTake, uMicroGrainStrength, uGrainTake, uGrainTile;
 uniform vec3 uFuzzTint, uShadowTint, uSeasonTint;
 uniform float uSnowAmount, uSnowTake, uSeasonTake, uRainWetness, uWetTake;
 uniform sampler2D uSnowNormal, uSnowRoughness;
@@ -37,7 +36,7 @@ void getEmission() {
   float facing = dot(litArgs_worldNormal, dViewDirW);                              // a deep weave at the edge can lean clean away from the eye, and sheen turns that into white sparks
   if (facing < 0.12) litArgs_worldNormal = normalize(litArgs_worldNormal + dViewDirW * (0.12 - facing));
   if (uMicroGrainStrength * uGrainTake > 0.0) {                                   // short fibres lying two ways, gone before they would shimmer
-    highp vec3 q = vFolk * 95.0; float far = clamp(1.6 - length(fwidth(q)) * 1.1, 0.0, 1.0);
+    highp vec3 q = vec3({STD_NORMAL_TEXTURE_UV} / uGrainTile, 0.37) * 95.0; float far = clamp(1.6 - length(fwidth(q)) * 1.1, 0.0, 1.0);
     float n = folkNoise(vec3(q.x + q.y * 0.6, (q.y - q.x) * 0.22, q.z)) + folkNoise(vec3((q.x + q.z) * 0.22, q.y + q.z * 0.5, q.z - q.x) * 1.7) - 1.0;
     n *= uMicroGrainStrength * uGrainTake * far; litArgs_albedo *= 1.0 + n * 1.6; litArgs_gloss = clamp(litArgs_gloss - n * 0.25, 0.01, 1.0);
   }
@@ -75,15 +74,16 @@ export function createFelt(pc, app) {
   const device = app.graphicsDevice, stock = pc.ShaderChunks.get(device, pc.SHADERLANGUAGE_GLSL), made = new Set();
   const world = (name, value) => device.scope.resolve(name).setValue(value);
   const pieces = {
-    litUserDeclarationVS: VS_DECLARE, litUserMainEndVS: VS_END, litUserDeclarationPS: PS_DECLARE, emissivePS: SURFACE, lightDiffuseLambertPS: WRAPPED,
+    litUserDeclarationPS: PS_DECLARE, emissivePS: SURFACE, lightDiffuseLambertPS: WRAPPED,
     combinePS: swap(stock.get('combinePS'), 'vec3 combineColor', FINISH + '\nvec3 combineColor').replace(/return ret;/, 'return folkFinish(ret);'),
     glossPS: swap(stock.get('glossPS'), 'dGlossiness = 1.0 - dGlossiness;', 'dGlossiness = clamp(1.0 - dGlossiness, 0.01, 1.0);'),
   };
   // Raised strands back to full light, and the grooves as much darker as they had been lighter
   const flipped = from => swap(stock.get('aoPS'), 'dAo *= aoBase;', `dAo *= clamp(1.0 - (aoBase - ${f(from)}), 0.0, 1.0);`);
 
-  function make(id, { maps, color = '#ffffff', uv = 1, tile, scale = 1, paint = null, vertexColor = false, fuzz = 1, grain = 1, snow = 1 } = {}) {
-    const t = TEXTILES[id], m = new pc.StandardMaterial(), [normal, rough, ao] = filesOf(t).map(n => maps[n]), tiling = () => new pc.Vec2(tile || t.tile, tile || t.tile);
+  // stock: PlayCanvas's own shader with only the maps, for a phone that can't draw ours
+  function make(id, { maps, color = '#ffffff', uv = 1, unit = 1, tile, stock: plain = false, paint = null, vertexColor = false, fuzz = 1, grain = 1, snow = 1 } = {}) {
+    const t = TEXTILES[id], m = new pc.StandardMaterial(), [normal, rough, ao] = filesOf(t).map(n => maps[n]), tiles = (tile || t.tile) * (uv === 0 && paint?.tiling ? paint.tiling.x : 1), tiling = () => new pc.Vec2(tiles, tiles);
     m.name = id; m.useMetalness = true; m.metalness = t.metalness || 0;
     m.normalMap = normal; m.normalMapUv = uv; m.normalMapTiling = tiling(); m.bumpiness = t.bump;
     m.glossMap = rough; m.glossMapUv = uv; m.glossMapTiling = tiling(); m.glossMapChannel = 'r'; m.glossInvert = true; m.gloss = t.roughness / t.mean;
@@ -91,19 +91,20 @@ export function createFelt(pc, app) {
     if (t.sheen) { m.useSheen = true; m.sheenGloss = LOOK.sheenGloss; }
     if (paint) { m.diffuseMap = paint.map; m.diffuseMapUv = 0; if (paint.tiling) m.diffuseMapTiling = paint.tiling; if (paint.offset) m.diffuseMapOffset = paint.offset; }
     if (vertexColor) { m.diffuseVertexColor = true; m.vertexColorGamma = false; }
-    const own = m.getShaderChunks(pc.SHADERLANGUAGE_GLSL); for (const k in pieces) own.set(k, pieces[k]);
+    const own = plain ? new Map() : m.getShaderChunks(pc.SHADERLANGUAGE_GLSL); for (const k in pieces) own.set(k, pieces[k]);
     if (t.aoFlip) own.set('aoPS', flipped(t.aoFlip));
     if (paint?.dyeFrom) { own.set('diffusePS', DYE); m.setParameter('uDyeFrom', lin(paint.dyeFrom)); }
-    m.shaderChunksVersion = '2.24';
-    const set = { uFolkScale: scale, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0 };
+    if (!plain) m.shaderChunksVersion = '2.24';
+    const set = { uGrainTile: (tile || t.tile) * unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0 };
     set.uFuzzTake *= fuzz; for (const k in set) m.setParameter(k, set[k]);
-    m.folk = t; made.add(m); applyTint(m, color); return m;
+    m.folk = t; m.stock = plain; m.stockOver = plain && paint?.over; made.add(m); applyTint(m, color); return m;
   }
   // Dye a cloth. Its fuzz follows, 15% lighter and a little warmer than the cloth itself, never plain cream. That's what
   // keeps deep tones rich instead of chalky. Undyed cloth gets the cream.
   function applyTint(m, hex) {
     const c = rgb(hex), white = Math.min(...c) > 0.985, up = c.map((x, i) => Math.min(1, x + (1 - x) * 0.15 + [0.03, 0.01, -0.02][i])), l = lin('#' + (white ? rgb(LOOK.fuzzTint) : up).map(x => Math.round(Math.max(0, x) * 255).toString(16).padStart(2, '0')).join(''));
-    m.diffuse = new pc.Color(...c); m.setParameter('uFuzzTint', l);
+    const under = m.stockOver ? rgb(m.stockOver) : [1, 1, 1], even = m.stock ? LOOK.even ** (1 / 2.2) : 1;       // the plain shader multiplies by the paint underneath, so that's divided out first
+    m.diffuse = new pc.Color(...c.map((x, i) => x / under[i] * even)); m.setParameter('uFuzzTint', l);
     if (m.useSheen) m.sheen = new pc.Color(...(white ? rgb(LOOK.fuzzTint) : up).map(x => x * (m.folk.sheen ** (1 / 2.2)) * 0.6));
     m.update();
   }
