@@ -30,6 +30,7 @@ import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
 import { accountBackend } from '../platform/account.js';
 import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
+import { createSpeech } from './speech.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
 import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
@@ -248,7 +249,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog, talk: TRY.talk } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -411,6 +412,7 @@ function takePortrait(stage) {
   if (lastFrame) draw(lastFrame, 0);   // everything back where it was before this frame is shown
 }
 function showTucked(e) {
+  if (speech.wait(() => showTucked(e))) return;
   if (game.visit.ended || game.frame.hatchling.mode !== 'tucked') return;
   const el = card('tucked', `<div class="who name">Sleep tight, ${esc(e.name)}</div><p>${esc(GROWTH.bedtime)}</p><div class="row"><button class="primary" data-m>Sleep until morning</button><button data-s>Let it sleep</button></div>`);
   el.onclick = ev => {
@@ -422,7 +424,7 @@ function showTucked(e) {
 }
 // bedtime to morning: the night falls, the garden is saved, and the next day's visit starts in the morning
 function showNight(e) {
-  speech?.remove(); speech = null; dropOffer();
+  speech.forget(); speech.close(); dropOffer();
   for (const c of document.querySelectorAll('#cards .card')) c.remove();
   const veil = $('night'), quick = reduced();
   $('night-text').textContent = 'Goodnight, ' + e.name;
@@ -526,6 +528,7 @@ function constellation(name) {
   return `<svg viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><g class="ls">${ls}</g><g class="dots">${dots}</g></svg>`;
 }
 function showMeet(e) {
+  if (speech.wait(() => showMeet(e))) return;
   const sky = $('named'); sky.innerHTML = constellation(e.name); sky.hidden = false;
   requestAnimationFrame(() => sky.classList.add('on'));
   audio.play('chime', { delay: 0.6 });
@@ -543,7 +546,7 @@ function showMeet(e) {
 }
 
 // ---------- each frame ----------
-const input = { x: 0, y: 0 }, keys = new Set();
+const input = { x: 0, y: 0 }, keys = new Set(); let dropStick = () => {};
 let seenFirst; const pictured = new Promise(r => { seenFirst = r; });   // the first picture is on the screen
 const frames = []; let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
 let test = null, lastTest = null, savePending = 0;
@@ -651,7 +654,7 @@ function draw(f, dt = 1 / 60) {
   }
   drawCosmos(s.stars, game.camera.view === 'planet', visitDate.getTime(), nearFull);
   audio.night((s.hour - 18.4) / 2);
-  actionButton(f.action);
+  actionButton(f.action); placeRemark();
 }
 let lastSky = '';
 function skyCss(s) {
@@ -669,13 +672,15 @@ function actionButton(a) {
 }
 
 // ---------- events from the game: cards, captions, sounds, saves ----------
-let speech = null, hintCard = null, captionTimer = 0;
+let hintCard = null, captionTimer = 0;
 function handleEvents() {
-  const evs = game.events.splice(0);
+  // someone speaking comes first, so that whatever else happened just then waits for them to finish
+  const evs = game.events.splice(0).sort((a, b) => (b.type === 'say') - (a.type === 'say'));
   for (const e of evs) {
     if (e.type === 'save') { savePending = clock + 0.3; pocketState(); }
     else if (e.type === 'sound') audio.play(e.name, { gain: e.gain, delay: e.delay });
-    else if (e.type === 'say') showSpeech(e);
+    else if (e.type === 'say') speech.show(e);
+    else if (e.type === 'remark') setTimeout(() => showRemark(e), (e.delay || 0) * 1000);
     else if (e.type === 'caption') { if (game.button?.st.ask && e.from !== 'button') continue;   // one voice at a time
       if (e.delay) setTimeout(() => showCaption(e.text), e.delay * 1000); else showCaption(e.text); }
     else if (e.type === 'hint') setTimeout(() => showHint(e.text), (e.delay || 0) * 1000);
@@ -705,7 +710,7 @@ let closerOffer = null, closerOfferedAt = -1e9, lastFrame = null;
 // Tapping the little one brings up a small card of things to do with it (founder, December 9, 2026):
 // Look closer and Admire for now. A tap anywhere else puts it away, and so does walking off or waiting.
 function offerCloser() {
-  if (!garden.charts?.a || !garden.birth || spot.open || closerOffer || performance.now() - closerOfferedAt < 1200) return;
+  if (speech.open || !garden.charts?.a || !garden.birth || spot.open || closerOffer || performance.now() - closerOfferedAt < 1200) return;
   closerOfferedAt = performance.now();
   const name = garden.hatched?.name || 'your hatchling';
   const el = closerOffer = card('closer-offer', `<p>${esc(name)} sits still for you a moment.</p><div class="row"><button class="primary" data-look>Look closer</button><button data-admire>Admire</button></div>`);
@@ -714,7 +719,7 @@ function offerCloser() {
 }
 // Tapping Button: at most one small question for him, and a closer look. He keeps his own hours, so it goes when he does
 function offerButton(e) {
-  if (spot.open || closerOffer) return;
+  if (speech.open || spot.open || closerOffer) return;
   const q = BUTTON.questions[e.kind];
   const el = closerOffer = card('ask', `<div class="row">${q ? `<button class="primary" data-ask="${esc(e.kind)}">${esc(q)}</button>` : ''}<button data-look>Look closer</button></div>`);
   el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; dropOffer(); if (b.dataset.ask) game.act('button:' + b.dataset.ask); else openCloser('button'); };
@@ -985,6 +990,7 @@ function openBond() {
   $('bond').hidden = false;
 }
 function showBondCard(e) {
+  if (speech.wait(() => showBondCard(e))) return;
   const x = bondPages().find(x => x.q.kind === e.kind); if (!x) return;
   const el = card('discovery', `<div class="who name">${esc(BOND.found)}</div><p><b>${esc(x.page.title)}</b>. ${esc(x.page.does)}</p><div class="row"><button class="primary" data-b>Open the Bond Book</button><button>Lovely</button></div>`);
   el.onclick = ev => { if (ev.target.closest('[data-b]')) openBond(); el.remove(); };
@@ -1045,43 +1051,58 @@ function card(cls, html) {
   $('cards').append(el);
   return el;
 }
-function showSpeech(e) {
-  speech?.remove();
-  const choices = e.choices.map(c => `<button data-choice="${esc(c.id)}"${c.id === 'look' ? ' class="primary"' : ''}>${esc(c.label)}</button>`).join('');
-  const page = e.voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : e.voice === 'angler' && parts.angler?.live ? 'angler' : '', closer = page ? '<button class="see closer" data-closer>Look closer</button>' : '';
-  speech = card('speech', `<div class="who name">${esc(e.who)}${closer}</div><p>${esc(e.text)}</p>${choices ? `<div class="row">${choices}</div>` : ''}`);
-  if (e.voice) audio.play(e.voice);
-  const el = speech;
-  el.onclick = ev => {
-    if (ev.target.closest('[data-closer]')) { openCloser(page); return; }   // the card stays, for when you come back
-    const b = ev.target.closest('[data-choice]');
-    if (b) game.act(b.dataset.choice);
-    el.remove(); if (speech === el) speech = null;
-  };
-  if (!choices) setTimeout(() => { if (speech === el) { el.remove(); speech = null; } }, 4200 + e.text.length * 45);
-}
+// The speech card (D-089): src/app/speech.js. While it's up the walking controls and the bottom menu are away
+const putAway = on => { $('game').classList.toggle('talking', on); if (!on) return; dropStick(); dropOffer(); hintCard?.remove(); hideRemark(); for (const b of document.querySelectorAll('[data-view]')) b.classList.remove('on'); if (performance.now() - captionAt < 1600) { const t = $('caption').textContent; speech.wait(() => showCaption(t)); } $('caption').classList.remove('on'); };
+const speech = createSpeech({ size: TRY?.words || '', game: () => game, play: voice => voice && audio.play(voice), closer: who => openCloser(who),
+  closerFor: voice => voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : voice === 'angler' && parts.angler?.live ? 'angler' : '',
+  settle: () => handleEvents(), shown: () => putAway(true), gone: () => putAway(false) });
+// narration, one line at a time. Lines held back by the speech card follow each other once it has gone
+let captionAt = -1e9, captionEnds = 0;
 function showCaption(text) {
-  if (!text) return;
-  const c = $('caption'); c.textContent = text; c.classList.add('on');
-  clearTimeout(captionTimer); captionTimer = setTimeout(() => c.classList.remove('on'), 3200 + text.length * 40);
+  if (!text || speech.wait(() => { const w = Math.max(0, captionEnds - performance.now()); captionEnds = performance.now() + w + 3200 + text.length * 40; w ? setTimeout(() => showCaption(text), w) : showCaption(text); })) return;
+  const c = $('caption'), long = 3200 + text.length * 40; c.textContent = text; c.classList.add('on'); captionAt = performance.now(); captionEnds = Math.max(captionEnds, captionAt + long);
+  clearTimeout(captionTimer); captionTimer = setTimeout(() => c.classList.remove('on'), long);
+}
+// A passing remark, said while you walk by: a small stitched label beside the speaker, which follows them and fades
+let remark = null, remarkTimer = 0;
+function showRemark(e) {
+  if (speech.open || indoors) return;
+  if (!remarkAt(e.who)) { showCaption('“' + e.text + '”'); return; }   // out of the picture: read it instead
+  $('caption').classList.remove('on');
+  remark = e.who; $('remark').textContent = e.text; placeRemark(); $('remark').classList.add('on'); audio.play(e.who);
+  clearTimeout(remarkTimer); remarkTimer = setTimeout(hideRemark, 3000 + e.text.length * 45);
+}
+function hideRemark() { remark = null; $('remark')?.classList.remove('on'); }
+function remarkAt(who) {
+  const f = lastFrame, p = who === 'angler' ? f?.angler : f?.birdsong; if (!p?.show) return null;
+  const n = v.norm(p.pos), q = project(f.camera, R.fov, R.aspect, v.add(p.pos, v.mul(n, who === 'angler' || p.clip === 'Sit' ? 1.05 : 1.4)));
+  return q && q[0] > -0.05 && q[0] < 1.05 && q[1] > 0 && q[1] < 0.75 ? q : null;
+}
+function placeRemark() {
+  if (!remark) return; const q = remarkAt(remark); if (!q) { hideRemark(); return; }
+  const el = $('remark'), g = $('game'), W = g.clientWidth, H = g.clientHeight, w = el.offsetWidth, h = el.offsetHeight, x = q[0] * W, gap = H * 0.05, right = x + gap + w < W - 8 || x < W / 2;
+  el.style.transform = `translate(${Math.round(Math.max(8, Math.min(W - w - 8, right ? x + gap : x - gap - w)))}px, ${Math.round(Math.max(64, q[1] * H - h - 6))}px)`;
 }
 function showHint(text) {
+  if (speech.wait(() => showHint(text))) return;
   hintCard?.remove();
   const el = hintCard = card('hint', `<p>${esc(text)}</p>`);
   el.onclick = () => el.remove();
   setTimeout(() => el.remove(), 9000);
 }
 function showDiary(text) {
+  if (speech.wait(() => showDiary(text))) return;
   const el = card('diary', `<div class="who name">Left on your doorstep</div><p>“${esc(text)}”</p><div class="row"><button class="primary">Smile</button></div>`);
   el.onclick = () => el.remove();
 }
 function showDiscovery(e) {
+  if (speech.wait(() => showDiscovery(e))) return;
   const el = card('discovery', `<div class="who name">New in your field journal</div><p><b>${esc(e.entry.title)}</b>. ${esc(e.entry.note)}</p><div class="row"><button class="primary" data-j>Open the journal</button><button>Lovely</button></div>`);
   el.onclick = ev => { if (ev.target.closest('[data-j]')) openJournal(); el.remove(); };
 }
 function showEnd(e) {
+  speech.forget(); speech.close();
   $('fade').classList.add('on');
-  speech?.remove();
   audio.ambience('hearth', true);   // inside by the fire: the first recorded sound in the game (D-058)
   audio.ambience('clock', true);    // and Saturn's clock ticking beside it (AUD-013), until the cottage has a mantel
   const el = card('end', `<div class="who name">${esc(e.title)}</div>${e.lines.map(l => `<p>${esc(l)}</p>`).join('')}<div class="row"><button class="primary" data-title>Back to the title</button><button data-in>Look around inside</button><button data-stay>Stay out a little longer</button></div>`);
@@ -1113,7 +1134,7 @@ function enterCottage() {
   $('game').classList.add('indoors'); $('fade').classList.remove('on');
   $('room-labels').hidden = false; $('zones-btn').hidden = false;
   $('home-btn').querySelector('span').textContent = 'Go outside';
-  speech?.remove(); hintCard?.remove();
+  speech.forget(); speech.close(); hintCard?.remove();
   audio.ambience('hearth', true); audio.ambience('clock', true);
   showCaption('The cottage greybox: plain shapes at true size. The coloured shapes show where each room’s things will go. Tap the stairs to climb.');
   drawRoom(cottage.frame());
@@ -1169,7 +1190,7 @@ function eyepieceSvg(t) {
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(t.label)}"><defs><clipPath id="ep"><circle cx="100" cy="100" r="96"/></clipPath><radialGradient id="eg"><stop offset=".7" stop-color="#0d0e22" stop-opacity="0"/><stop offset="1" stop-color="#0d0e22"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="#14152e"/><g clip-path="url(#ep)">${body}<circle cx="100" cy="100" r="97" fill="url(#eg)"/></g><circle cx="100" cy="100" r="97" fill="none" stroke="#c9a45c" stroke-width="4"/></svg>`;
 }
 function showEyepiece(e) {
-  speech?.remove();
+  speech.close();
   const label = e.target.kind === 'moon' ? 'Tonight’s Moon through the telescope, ' + Math.round(e.target.moon.lit * 100) + '% lit' : e.title + ' through the telescope';
   const el = card('eyepiece', `<div class="who name">${esc(e.title)}</div>${eyepieceSvg({ ...e.target, label })}<p><span class="name">${esc(e.who)}:</span> “${esc(e.line)}”</p><div class="row"><button class="primary">Lovely</button></div>`);
   if (e.voice) setTimeout(() => audio.play(e.voice), 700);
@@ -1234,7 +1255,7 @@ async function exportGarden() {
 // ---------- input ----------
 function bindInput() {
   const stick = $('stick'), knob = $('knob'), canvas = $('scene');
-  let stickId = null;
+  let stickId = null; dropStick = () => { stickId = null; input.x = input.y = 0; knob.style.transform = ''; keys.clear(); };
   const stickMove = e => {
     const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, max = r.width / 2;
     let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy);
@@ -1352,7 +1373,7 @@ function pickAt(x, y) {
   const ray = screenRay(pose, R.fov, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height);
   return pick(ray, indoors ? cottage.targets() : game.targets());
 }
-function tapAt(x, y) { const hit = pickAt(x, y); if (!hit) return; if (indoors) roomAct(hit.id); else game.tap(hit.id); }
+function tapAt(x, y) { if (speech.open) { speech.turn(); return; } const hit = pickAt(x, y); if (!hit) return; if (indoors) roomAct(hit.id); else game.tap(hit.id); }
 function openMenu() {
   writeSave();
   $('save-status').textContent = lastSaveNote + ' ' + summary(garden).text + '.';

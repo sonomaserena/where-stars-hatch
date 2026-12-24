@@ -11,6 +11,7 @@ import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, r
 import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, dist, onWalkway } from './world.js';
 import { createBirdsong } from './hill.js';
 import { createButton } from './songbird.js';
+import { talkSide, talkPose } from './speech.js';
 import { anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
@@ -55,7 +56,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', stroll }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', talk: heldTalk = '', stroll }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -86,7 +87,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
-  const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0 };
+  const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0, toldUntil: -1 };
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
   const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
@@ -150,7 +151,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   if (garden.hatched?.growth?.sleepy && !garden.hatched.growth.tucked && stageOf(garden.hatched) === 'hatchling') visit.sleepyAt = 12;
   // Mrs. Birdsong's evening on the hill (hill.js); the game's clock is tonight's real date for her telescope
-  const birdsong = createBirdsong({ garden, visit, emit, rand, stroll, now: () => now + visit.time * 1000 });
+  const birdsong = createBirdsong({ garden, visit, emit, rand, stroll, hold: heldTalk, now: () => now + visit.time * 1000 });
   // Button, who rides on her hat and does as he pleases (songbird.js)
   const button = createButton({ garden, visit, emit, rand, season, birdsong, reducedMotion, hold: heldButton });
   // the orchard on the path home, in the real season (D-023)
@@ -187,11 +188,24 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const anglerHead = () => surface(seatPoint(angler.seat), 1.05);
   const benchFront = () => at(D.seats.player[0] + 0.1, D.seats.player[1] - 0.28);
   const near = (p, r) => dist(player.w.n, p) < r;
+  // the two you can talk to, as the camera needs them: where they are, which way they face, how high their eyes are
+  const speaker = who => (who === 'angler' ? { n: seatPoint(angler.seat), f: facePond(seatPoint(angler.seat)), eye: 0.98, turns: 1 } : { n: birdsong.bird.n, f: birdsong.bird.f, eye: birdsong.bird.clip === 'Sit' ? 1.0 : 1.3, turns: 0.6 });
 
   function say(who, text, opts = {}) {
-    if (opts.voice === 'angler') { angler.talk = Math.min(3.5, text.length * 0.045); angler.heed = 2.5 + text.length * 0.06; }
+    if (opts.voice === 'angler') { angler.talk = Math.min(3.5, text.length * 0.045); angler.heed = 2.5 + text.length * 0.06; angler.toldUntil = visit.time + (opts.choices?.length ? 25 : 4.2 + text.length * 0.045); angler.beats = opts.beats; }
     emit('say', { who, text, choices: opts.choices || [], voice: opts.voice }); }
   function caption(text) { emit('caption', { text }); }
+  // The speech card (D-089): the app says who is on it, as each page turns, and when it has gone. Until then nobody walks,
+  // the camera holds on to whoever is talking, and they look at you.
+  let onCard = null;
+  function speak({ who, page = 0, beat = 0, letters = 0, asking = false }) {
+    if (!onCard) { cam.view = 'wander'; player.auto = null; }
+    onCard = who;
+    if (who === 'birdsong') birdsong.turnPage({ page, beat, letters, asking });
+    else if (who === 'angler') { angler.away = !asking && angler.beats?.[beat] === 'away'; if (page && !asking) angler.talk = Math.min(3.5, letters * 0.045); }
+  }
+  function spoken() { onCard = null; birdsong.hush(); angler.toldUntil = -1; }
+  const teller = () => onCard || (birdsong.talking() ? 'birdsong' : visit.time < angler.toldUntil ? 'angler' : null);
   // a hatchling line in the words for this one's body: an axolotl has frills, not ears (D-024)
   const ownEars = text => EARS[garden.hatched?.family] === 'frills' ? text.replace(/\bears\b/g, 'frills').replace(/\bear\b/g, 'frill') : text;
 
@@ -261,7 +275,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (!T || visit.personalDone || !visit.offers?.includes(t)) return;
     visit.personalDone = true; visit.asked.push(t);
     garden.angler.heard[t] = garden.visits;
-    say(ANGLER.name, T.answer, { voice: 'angler' });
+    say(ANGLER.name, T.answer, { voice: 'angler', beats: T.beats });
     if (T.after) emit('caption', { text: T.after, delay: 2.2 });
     emit('save');
   }
@@ -764,7 +778,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     frog.ripples = frog.ripples.map(r => r + dt).filter(r => r < 2.2);
 
     // ---- player movement ----
-    let ix = input.x || 0, iy = input.y || 0;
+    let ix = onCard ? 0 : input.x || 0, iy = onCard ? 0 : input.y || 0;
     let mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
     if (mag > 0.15 && (player.auto || player.mode === 'sitting')) { player.auto = null; if (player.mode === 'sitting') standUp(); }
     if (player.mode === 'sitting' || player.mode === 'standing') {
@@ -801,15 +815,15 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         if (a.tries > 6 || a.stall > 2.5) player.auto = null; // truly blocked: stop rather than push forever
         mag = d > 2.5 ? 1 : 0.7;
       }
-    } else if (input.dir) { dir = tangent(input.dir, player.w.n); mag = 1;
+    } else if (input.dir && !onCard) { dir = tangent(input.dir, player.w.n); mag = 1;
     } else if (mag > 0.15) {
       const h = tangent(cam.heading, player.w.n), right = v.cross(h, player.w.n);
       dir = v.norm(v.add(v.mul(h, iy), v.mul(right, ix)));
     }
     if (dir) {
       if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
-      if (['frog', 'shake', 'admire', 'cushion', 'measure', 'birdsong', 'button'].includes(cam.override)) cam.override = null;
-      birdsong.hush(); greetT = 0;
+      if (['frog', 'shake', 'admire', 'cushion', 'measure', 'talk', 'button'].includes(cam.override)) cam.override = null;
+      birdsong.hush(); angler.toldUntil = -1; greetT = 0;
       player.tucking = false;
       turnToward(player.w, dir, dt * 7);
       if (player.gait === 'Walk' && mag >= JOG_ON) player.gait = 'Jog'; else if (player.gait === 'Jog' && mag < JOG_OFF) player.gait = 'Walk';
@@ -836,7 +850,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (angler.room >= ROOM.free) angler.shift = null;
     }
     if (angler.room != null) angler.room += dt;
-    if (angler.room == null || angler.room >= ROOM.seconds) angler.heed = Math.max(0, angler.heed - dt);   // spoken to while he's shifting along, he looks round once he's settled
+    if (angler.room == null || angler.room >= ROOM.seconds) angler.heed = onCard === 'angler' ? (angler.away ? 0 : Math.max(1, angler.heed)) : Math.max(0, angler.heed - dt);   // spoken to while he's shifting along, he looks round once he's settled
     angler.talk = Math.max(0, angler.talk - dt);
     angler.bob += dt;
     angler.tip = angler.activity === 'snag' ? 0.2 + Math.sin(angler.bob * 2.3) * 0.05 : Math.sin(angler.bob * 0.7) * 0.04 + (Math.sin(angler.bob * 0.23) > 0.92 ? 0.12 : 0);
@@ -854,7 +868,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (nearBench) {
       if (visit.nearDockSince < 0) visit.nearDockSince = visit.time;
       if (!visit.metAngler && visit.time - visit.nearDockSince > 5) hint('tap');
-      if (!visit.ambientShown && visit.time - visit.nearDockSince > 9 && !visit.metAngler) { visit.ambientShown = true; caption(ANGLER.ambient[garden.visits % ANGLER.ambient.length]); }
+      if (!visit.ambientShown && visit.time - visit.nearDockSince > 9 && !visit.metAngler) { visit.ambientShown = true; const i = garden.visits % ANGLER.ambient.length; if (i === 0) emit('remark', { who: 'angler', text: ANGLER.ambient[0] }); else caption(ANGLER.ambient[i]); }
       if (garden.journal.pondFrog && !visit.satTogether && player.mode === 'free') hint('sit');
     } else visit.nearDockSince = -1;
     if (visit.sitTime > 25 || (visit.hour > 19.7 && visit.metAngler)) hint('home');
@@ -889,26 +903,30 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       cam.heading = rotate(h, player.w.n, turn * Math.min(1, dt * 2.2));
     }
     if (cam.override === 'shake' && visit.time > shakeView.until) cam.override = null;
-    // Mrs. Birdsong talking: look past you at her, with her hands above the speech card
+    // someone talking: round to one side of them, their face above the speech card and you off to the other side (D-089)
     if (greetT > 0) greetT -= dt;
     const greeting = greetT > 0 && player.mode === 'free' && !player.auto && cam.view === 'wander' && !button.flying;
-    if (greeting && (!cam.override || cam.override === 'birdsong')) cam.override = 'button'; else if (!greeting && cam.override === 'button') cam.override = null;
-    const telling = birdsong.talking() && player.mode === 'free' && !player.auto && cam.view === 'wander' && dist(player.w.n, birdsong.bird.n) < 4;
-    if (telling && !cam.override) { cam.override = 'birdsong'; talkSide = null; } else if (!telling && cam.override === 'birdsong') cam.override = null;
+    if (greeting && !teller() && !cam.override) cam.override = 'button'; else if (!greeting && cam.override === 'button') cam.override = null;
+    const told = teller(), telling = told && ['free', 'sitting'].includes(player.mode) && !player.auto && cam.view === 'wander' && dist(player.w.n, speaker(told).n) < 4;
+    if (telling && (cam.override !== 'talk' || talk0.who !== told)) { if (cam.blend > 0.3) glide = { from: cam.lastPose, t: 0 }; cam.override = 'talk'; talk0 = { who: told, side: null, far: player.mode === 'sitting' ? 4.5 : undefined }; }
+    else if (!telling && cam.override === 'talk') { cam.override = player.mode === 'sitting' ? 'bench' : null; if (cam.override) glide = { from: cam.lastPose, t: 0 }; }
     cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
     const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'birdsong' ? birdsongPose() : cam.held === 'button' ? buttonPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
+    // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once
+    if (glide) { const t = smooth(Math.min(1, glide.t += dt / (reducedMotion ? 0.15 : 0.9))); if (t >= 1) glide = null; else pose = { pos: v.lerp(glide.from.pos, pose.pos, t), target: v.lerp(glide.from.target, pose.target, t), up: v.norm(v.lerp(glide.from.up, pose.up, t)) }; }
     cam.lastPose = pose;
 
     // trees step aside: anything you walk into, or that hides you or the little one, fades (D-017)
     const seen = cam.view === 'planet' ? [] : [surface(player.w.n, player.lift + 1.0)];
     if (seen.length && dist(hatch.w.n, player.w.n) < 6) seen.push(surface(hatch.w.n, 0.3));
     const shaken = cam.held === 'shake' && cam.blend > 0.15 ? TREES.findIndex(t => t.n === ORCHARD.treeInfo?.[shakeView.i]?.n) : -1;
+    if (telling) seen.push(surface(speaker(told).n, speaker(told).eye));   // and whoever is talking
     if (shaken >= 0 && seen.length) seen.push(surface(TREES[shaken].n, TREES[shaken].crown));   // and whatever hides the tree itself
     const hidden = treesInTheWay(player.w.n, pose.pos, seen);
     hidden.delete(shaken);
@@ -919,9 +937,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
 
   // the three of them on the bench, seen from behind, with the pond and the lily beyond
-  // from her front, with you on the side away from her mended cuff and her raised finger. Further round and the telescope's
-  // legs cross her; standing at it, she's seen from the open side. Aimed at her feet, so she sits in the top third, over the card
-  let talkSide = null;
+  // whoever is talking, from their front and to one side (core/speech.js). The side is settled as they begin and kept
+  let talk0 = { who: '', side: null }, glide = null;
+  function speechPose() {
+    const w = speaker(talk0.who), posts = talk0.who === 'birdsong' ? [HILL.at(...HILL.telescope)] : [at(D.lantern[0], D.lantern[1])];
+    if (talk0.side == null) talk0.side = talkSide(w, player.w.n, { far: talk0.far, clear: n => Math.min(...posts.map(p => dist(n, p))) });
+    return talkPose(w, talk0.side, player.w.n, talk0.far);
+  }
   // saying hello to Button: round to one side of you, low and near, so your own head isn't in the way
   let greetT = 0, greetSide = 1;
   function buttonPose() {
@@ -931,12 +953,6 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function greetWay(s) { const n = button.n, to = tangent(v.sub(player.w.n, n), n); return v.norm(v.add(v.mul(to, 0.70), v.mul(v.cross(n, to), 0.72 * s))); }
   // which side has the clearer view of him: away from the little one, and not through Mrs. Birdsong
   function room(s) { const n = button.n, w = greetWay(s), clear = q => Math.min(...[0.5, 1, 1.6].map(d => dist(v.norm(v.add(n, v.mul(w, d / RADIUS))), q))); return Math.min(clear(hatch.w.n), button.st.at === 'hat' ? 9 : clear(birdsong.bird.n)); }
-  function birdsongPose() {
-    const n = birdsong.bird.n, f = birdsong.bird.f;
-    if (talkSide == null) { const a = signedAngle(f, tangent(v.sub(player.w.n, n), n), n); talkSide = birdsong.bird.clip === 'Sit' ? clamp(a + 0.5, -0.2, 0.5) : -0.75; }
-    const eye = v.norm(rotate(n, v.cross(n, rotate(f, n, talkSide)), 4.4 / RADIUS));   // far enough back for Button on her hat
-    return { pos: surface(eye, 1.75), target: surface(n, 0.04), up: n };
-  }
   function benchPose() {
     const fr = D.frame, up = at(-0.6, 0.6);
     return { pos: place(fr, -0.72, 3.1, 5.3), target: place(fr, -0.75, 0.2, -0.6), up };
@@ -1447,7 +1463,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     get camera() { return cam; },
     setView(name) { if (player.mode !== 'sitting') cam.view = cam.view === name ? 'wander' : name; return cam.view; },
     turnCamera(dx, dy) {
-      if (player.mode === 'sitting') return;
+      if (player.mode === 'sitting' || onCard) return;
       cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, dx);
       VIEWS[cam.view].pitch = clamp(VIEWS[cam.view].pitch + dy, 0.02, cam.view === 'planet' ? 1.5 : 1.25);
     },
@@ -1461,8 +1477,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (visit.testLeg === 'shore' && dist(player.w.n, shore) < 0.6) visit.testLeg = 'hill';
       return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
     },
-    birdsong, orchard, button,
+    birdsong, orchard, button, speak, spoken,
     get stage() { return stageOf(garden.hatched); },
-    debug: { OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, orchard, offers: () => personalChoices(), quirk: kind => { visit.pagesFound = 0; startQuirk(kind); }, respond: () => { if (hatch.q) hatch.q.t = Math.max(hatch.q.t, 1); respondQuirk(); }, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
+    debug: { talkFrom: (side, far) => { talk0.side = side; talk0.far = far; }, get talkSide() { return talk0.side; }, OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, orchard, offers: () => personalChoices(), quirk: kind => { visit.pagesFound = 0; startQuirk(kind); }, respond: () => { if (hatch.q) hatch.q.t = Math.max(hatch.q.t, 1); respondQuirk(); }, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
   };
 }

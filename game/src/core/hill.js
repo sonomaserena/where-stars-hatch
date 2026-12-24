@@ -29,7 +29,8 @@ export function chartOrder(C) {
 }
 
 // stroll: how fast she walks, and how fast her walking clip runs to match
-export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace: 0.75, rate: 2.4 } }) {
+// hold: the Test room asking for her longest story, or a line with every question she can be asked
+export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace: 0.75, rate: 2.4 }, hold = '' }) {
   const B = BIRDSONG, mem = garden.birdsong;
   const occ = garden.visits % 2 === 1 ? 'knit' : 'read';          // what's in her lap tonight
   const bird = {
@@ -37,7 +38,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
     move: null, adjustT: 0, nearT: 0, lastTalk: -99, tilt: 0, sway: rand() * 6,
   };
   const night = { metBirdsong: false, looked: false, invited: false, ambient: {}, sawCuff: false, sawDog: false, sawInterrupt: false,
-    offers: null, personalDone: false, asked: [], talkCount: 0, mysteryRoll: rand() < 0.35, hatchlingLooked: false };
+    offers: null, personalDone: false, asked: [], talkCount: 0, mysteryRoll: rand() < 0.35 || hold === 'three', hatchlingLooked: false };
   visit.birdsong = night;
 
   // one face or gesture at a time (acting.js); when it's over she goes back to her quiet self, or listens if she asked something
@@ -45,8 +46,22 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   function perform({ face = null, gesture = null, seconds = 0, talk = 0, then = null } = {}) { act = { face: face || 'neutral', gesture, t: 0, talk, ends: Math.max(seconds, gesture ? GESTURES[gesture].seconds : 0), then }; }
   // the repair, facing out for one evening after she's told you why (Volume I: "wear the repair facing out once")
   const cuffOut = () => occ === 'knit' && !!mem.heard.cuff && mem.heard.cuff < garden.visits && (!mem.heard.cuffLater || mem.heard.cuffLater === garden.visits);
-  let talkUntil = -1;   // while her words are up, the camera makes room for her above them (game.js)
-  const say = (text, choices, how = {}) => { talkUntil = visit.time + (choices?.length ? 25 : 4.2 + text.length * 0.045); perform({ ...how, seconds: faceTime(text), talk: Math.min(3.5, text.length * 0.045), then: choices?.length ? 'listen' : null }); emit('say', { who: B.name, text, choices: choices || [], voice: B.voice }); };
+  // while her words are up, the camera keeps her face in view above them (game.js). The speech card says when a page turns
+  // and when it has gone; without a card, as in the tests, her words last about as long as they take to read
+  let talkUntil = -1, telling = null;
+  const asBeat = b => (GESTURES[b] ? { gesture: b } : { face: b });
+  const say = (text, choices, how = {}) => {
+    telling = how; talkUntil = visit.time + (choices?.length ? 25 : 4.2 + text.length * 0.045);
+    perform({ ...(how.beats ? asBeat(how.beats[0]) : how), seconds: faceTime(text), talk: Math.min(3.5, text.length * 0.045), then: choices?.length ? 'listen' : null });
+    emit('say', { who: B.name, text, choices: choices || [], voice: B.voice });
+  };
+  // each page has its own face or gesture, so a story has beats. When the questions come up she looks over her glasses at you
+  function turnPage({ page, beat, letters, asking }) {
+    talkUntil = Infinity;
+    if (asking) { perform({ gesture: 'listen' }); return; }
+    const how = telling?.beats ? asBeat(telling.beats[Math.min(beat, telling.beats.length - 1)]) : page ? { face: page % 2 ? 'glad' : 'neutral' } : telling || {};
+    perform({ ...how, seconds: 3 + letters * 0.05, talk: Math.min(3.5, letters * 0.045) });
+  }
   const caption = (text, delay) => emit('caption', { text, delay });
   function walkTo(spot, then) {
     const to = at(spot);
@@ -56,6 +71,8 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   function sitDown() { bird.state = 'quiet'; bird.clip = 'Sit'; bird.f = viewDir(bird.n); }
   function toScope() { bird.state = 'rising'; walkTo(H.herSpot, () => { bird.state = 'scope'; bird.clip = 'Idle'; bird.f = viewDir(bird.n); bird.nearT = 0; }); }
   function toChair() { if (bird.state === 'returning' || bird.state === 'quiet') return; bird.state = 'returning'; walkTo(H.chair, () => { sitDown(); caption(B.sitsDown); perform({ face: 'glad', seconds: 3 }); night.ambient.quiet = false; }); }
+
+  const talking = () => visit.time < talkUntil && !bird.move;
 
   // ---------- talk ----------
   function personalChoices() {
@@ -69,6 +86,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
         if (night.sawInterrupt && h.dog && !h.finish) list.push('finish');
       }
       if (night.mysteryRoll) list.push('mystery');
+      if (hold === 'three' && list.length < 2) list.unshift(occ === 'knit' ? 'cuff' : 'dog');
       night.offers = list.slice(0, 2);                   // a quiet tea break: two at most
     }
     if (!night.offers.length) return undefined;
@@ -76,6 +94,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   }
   function ordinary() {
     const pool = B.ordinary;
+    if (hold === 'long') return pool.reduce((a, b) => (b.text.length > a.text.length ? b : a));
     for (let k = 0; k < pool.length; k++) {
       let i = (mem.lineCursor + k) % pool.length;
       if (i === mem.lastLine) continue;
@@ -121,7 +140,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
       mem.met = true;
       if (familiar && occ === 'read') caption(B.welcomeFamiliar.readAside, 1.5);
       // the first evening she sees it grown, she says so instead (design 5)
-      if (familiar && stageOf(garden.hatched) === 'budling' && !mem.heard.budling) { mem.heard.budling = garden.visits; say(B.budling, withChart(personalChoices()), { face: 'glad' }); }
+      if (familiar && stageOf(garden.hatched) === 'budling' && !mem.heard.budling) { mem.heard.budling = garden.visits; say(B.budling, withChart(personalChoices()), { beats: ['glad', 'doubt', 'mend'] }); }
       else say(familiar ? B.welcomeFamiliar[occ] : B.welcomeFirst[occ], withChart(personalChoices()), { face: 'glad' });
     } else if (occ === 'knit' && mem.heard.cuff && mem.heard.cuff < garden.visits && !mem.heard.cuffLater) {
       mem.heard.cuffLater = garden.visits;
@@ -185,7 +204,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
     if (act) { act.t += dt; act.talk -= dt; if (act.t >= act.ends) { if (act.then) perform({ gesture: act.then }); else act = null; } }
     if (bird.move && act?.gesture) act = null;   // she doesn't wave a finger while she walks
     // dusk: she gets up and sets the telescope (unless she's mid-conversation, or has shown it tonight)
-    if (bird.state === 'quiet' && visit.hour >= EVENING.frog && !night.looked && !night.invited && visit.time - bird.lastTalk > 6) toScope();
+    if (bird.state === 'quiet' && visit.hour >= EVENING.frog && !night.looked && !night.invited && !talking() && visit.time - bird.lastTalk > 6) toScope();
     if (bird.move) {
       const m = bird.move; m.t = Math.min(1, m.t + dt / m.dur);
       const prev = bird.n; bird.n = v.norm(v.lerp(m.from, m.to, smooth(m.t)));
@@ -197,7 +216,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
     const goal = bird.state === 'scope' ? Math.sin(bird.sway * 0.6) * 0.04 : 0;
     bird.tilt += (goal - bird.tilt) * Math.min(1, dt * 1.5);
     if (bird.state === 'scope') {
-      if (bird.adjustT > 0) { bird.adjustT -= dt; if (bird.adjustT <= 0) { bird.state = 'ready'; invite(); } }
+      if (bird.adjustT > 0) { bird.adjustT -= dt; if (bird.adjustT <= 0) { bird.state = 'ready'; if (playerIdle || talking()) invite(); else caption(B.scopeDone); } }   // walk off, and she doesn't call you back
       else if (close) { bird.nearT += dt; if (bird.nearT > 14) { bird.state = 'ready'; caption(B.scopeDone); perform({ face: 'glad', seconds: 4 }); } }
     }
     // one ambient line or gesture when you come near, for each thing she's doing
@@ -205,7 +224,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
       if (bird.state === 'scope' && !night.ambient.scope) { night.ambient.scope = true; caption(B.scopeSeen); perform({ face: 'finish', seconds: 5 }); }
       else if (bird.state === 'quiet' && !night.ambient.quiet) {
         night.ambient.quiet = true;
-        if (occ === 'knit') { const a = B.ambient.knit; night.sawCuff = true; caption(a.aside + ' “' + a.text + '” ' + a.after); perform(cuffOut() ? { face: 'mend', seconds: 5 } : { gesture: 'mend' }); }
+        if (occ === 'knit') { const a = B.ambient.knit; night.sawCuff = true; caption(a.aside); emit('remark', { who: 'birdsong', text: a.text, delay: 2.6 }); perform(cuffOut() ? { face: 'mend', seconds: 5 } : { gesture: 'mend' }); }
         else if (mem.heard.finish) { caption(B.ambient.letFinish.aside); perform({ gesture: 'letFinish' }); }
         else if (mem.heard.dog) { night.sawInterrupt = true; caption(B.ambient.interrupt.aside); perform({ gesture: 'interrupt' }); }
         else { night.sawDog = true; caption(B.ambient.read.aside); perform({ gesture: 'aloud' }); }
@@ -247,5 +266,5 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   const lookSpot = () => at(H.eyepiece);
   const telescopeTap = () => bird.state === 'scope' ? 'talk' : canLook() ? 'look' : 'capped';
 
-  return { bird, night, occ, perform, talking: () => visit.time < talkUntil && !bird.move, hush() { talkUntil = -1; }, talk, answer, eyepiece, update, frame, action, targets, talkSpot, lookSpot, telescopeTap, toChair, canLook };
+  return { bird, night, occ, perform, talking, turnPage, hush() { talkUntil = -1; if (act?.gesture === 'listen') act = null; }, talk, answer, eyepiece, update, frame, action, targets, talkSpot, lookSpot, telescopeTap, toChair, canLook };
 }

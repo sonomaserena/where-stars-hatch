@@ -954,3 +954,18 @@ The last four were Claude's suggestions. Serena, the same day: "Those suggestion
 - **The Test room** has "The pond frog": sitting still, croaking or hopping, in any light.
 
 Its movement is in `game/src/core/felt-frog.js`, its felt in `game/src/render/felt-frog.js`, and when it hops in `hopAbout` in `game/src/core/game.js`. How it was made, and how it differs from WLD-005: [experiments/felt-frog](../experiments/felt-frog/README.md).
+
+## D-108 · The small speech card
+
+**December 24, 2026. In the game, awaiting Serena on her phone.** She asked for it before the Nest: "Let's do the speech card first". It's the card planned in D-089, built to [Talking, with their face still in view](game-design.md#talking-with-their-face-still-in-view).
+
+- **Two lines at a time,** split at the end of a sentence where possible. A tap anywhere turns the page. The questions come after, in the same place, with a small "Just visiting" by the name.
+- **It stays until you tap.** The old card left by itself after a few seconds. With the walking controls away, it has to be you who ends it.
+- **The camera looks over your shoulder at whoever is talking,** from wherever you stand, and settles once. This replaces Mrs. Birdsong's own view from D-084. The Angler has it too, on the bench as well.
+- **Faces turn with the pages.** `beats` in `game/src/core/content.js` gives each sentence its own. The Angler looks away for "For the rest I have to look at my shoes."
+- **Everything else waits:** narration, hints, doorstep notes, dusk at the telescope, and Mrs. Birdsong calling you over once you've walked off.
+- **Two passing remarks are stitched labels** beside the speaker: her "Oh, that came out nicely." and the Angler's "Other sleeve now." Out of the picture, they're read as narration.
+- **Text size** follows the phone's own setting, up to 1.6 times. Bigger words make more pages. If the questions don't fit, "Ask something else" brings the rest.
+- **The Test room** has "What Mrs. Birdsong says" and "Size of the words when someone talks".
+
+Button keeps his one small question, without a card, because he doesn't speak. The telescope's own card is unchanged. Checked at 320, 375 and 390 wide and on a phone's side, in a desktop browser drawing in software. Not yet on an iPhone.

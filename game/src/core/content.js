@@ -2,6 +2,9 @@
 // The Angler's lines are canon from the Resident Character Bible, Volume I (D-002);
 // the journal and diary lines are new and follow the Bible's voice rules.
 
+// the speech card's own few words (D-089). `more` only shows when large text leaves no room for every question at once
+export const TALKING = { next: 'Go on', done: 'Back to the garden', more: 'Ask something else', closer: 'Look closer' };
+
 export const ANGLER = {
   name: 'The Angler',
   // first ordinary welcome, then the familiar one on later visits (Volume I, B)
@@ -38,8 +41,9 @@ export const ANGLER = {
   topics: {
     hat: { ask: 'What’s the strangest thing you’ve caught?', answer: 'My hat. Put it straight back on, too. Wet ears all the way home.' },
     sameHat: { ask: 'Is that the same hat?', answer: 'Same hat. Second band.' },
-    tune: { ask: 'What were you humming?', answer: 'One of mine. I can do the first bit looking straight at you. For the rest I have to look at my shoes.', after: 'They look down and go back to fishing.' },
-    tuneEnd: { ask: 'Can I hear the end?', answer: 'I hoped you’d ask. Keep looking over there a minute.', after: 'Their free hand taps twice, rests, then taps once more. They glance over.' },
+    tune: { ask: 'What were you humming?', answer: 'One of mine. I can do the first bit looking straight at you. For the rest I have to look at my shoes.', after: 'They look down and go back to fishing.', beats: ['', '', 'away'] },
+    // 'away': they look off while they say that sentence
+    tuneEnd: { ask: 'Can I hear the end?', answer: 'I hoped you’d ask. Keep looking over there a minute.', beats: ['', 'away'], after: 'Their free hand taps twice, rests, then taps once more. They glance over.' },
   },
   notNow: 'Just sitting',
   // the Look Closer page. The lines in quotation marks are canon (Volume I, "Look Closer, sample portrait copy"); the rest is
@@ -401,20 +405,20 @@ export const BIRDSONG = {
   notNow: 'Not now',
   lookAction: 'Look through the telescope',
   sitsDown: 'She settles back into her chair and picks up where she left off.',
-  // face and gesture name how she says it (core/acting.js).
+  // face and gesture name how she says it (core/acting.js); beats do the same for each sentence in turn, as the pages go by.
   // ordinary lines, in turn and never the same one twice running; `with` limits a line to what she's
   // holding. Seven everyday, two guidance (new, true sky tips); the telescope invitation is the third.
   ordinary: [
     { text: 'Would you look at the back of that seam? Quite pleased with it.', with: 'knit', gesture: 'mend' },
-    { text: 'This cup cools quicker if I’ve a story to tell. I timed it twice. Both times I forgot to drink it.', face: 'laugh' },
+    { text: 'This cup cools quicker if I’ve a story to tell. I timed it twice. Both times I forgot to drink it.', beats: ['glad', 'doubt', 'laugh'] },
     { text: 'The first star out is very often a planet. It’s the one that doesn’t twinkle.', guide: true, gesture: 'thought' },
-    { text: 'I tried knitting a pocket big enough for a book. It pulled my cardigan down on one side. Excellent bookmark, though.', face: 'laugh' },
-    { text: 'My granddaughter’s girlfriend asked for my bad baking recipe. Said it was the only cake that travelled in the post. Sensible girl.', face: 'glad' },
+    { text: 'I tried knitting a pocket big enough for a book. It pulled my cardigan down on one side. Excellent bookmark, though.', beats: ['neutral', 'doubt', 'laugh'] },
+    { text: 'My granddaughter’s girlfriend asked for my bad baking recipe. Said it was the only cake that travelled in the post. Sensible girl.', beats: ['neutral', 'laugh', 'glad'] },
     { text: 'I saw the fish come up. What it made of the evening is its own business.', face: 'doubt' },
     { text: 'For the faint ones, look a little to one side. They come out when you stop staring.', guide: true, gesture: 'thought' },
     { text: 'I like this light for mending. I can see which bit of the hole is my fault.', with: 'knit', face: 'mend' },
-    { text: 'My grandson chose his own name. Took him most of a summer and two library cards. He got it exactly right.', face: 'glad' }, // new
-    { text: 'I had a theory the left sleeve wears out first, being the one under the book. Switched arms for an afternoon. It was the chair all along. I owe the book an apology. I have very little to say to the chair.', face: 'finish' }, // new setup, canon ending
+    { text: 'My grandson chose his own name. Took him most of a summer and two library cards. He got it exactly right.', beats: ['neutral', 'finish', 'glad'] }, // new
+    { text: 'I had a theory the left sleeve wears out first, being the one under the book. Switched arms for an afternoon. It was the chair all along. I owe the book an apology. I have very little to say to the chair.', beats: ['thought', 'neutral', 'doubt', 'glad', 'finish'] }, // new setup, canon ending
   ],
   // what she's doing when you come near, by what she has in her lap (E: ambient; D: the day goes on)
   ambient: {
@@ -426,10 +430,10 @@ export const BIRDSONG = {
   hatchling: { look: 'She tilts her knitting so the little one can see.', done: 'When it loses interest, she quietly turns it back.' },
   // Conversational Curiosity (E): one opening per visit, two only in a quiet tea break, none at the telescope
   topics: {
-    cuff: { ask: 'Why turn the cuff inside out?', answer: 'That’s where all the work is. The outside looks very fine for something that contributed so little.', gesture: 'mend' },
-    dog: { ask: 'Why are you doing that voice?', answer: 'It’s the dog’s evidence. Perfectly good evidence. You’ll have to excuse the growl.', face: 'doubt' },
-    dogFirst: { ask: 'Who did the voice first?', answer: 'My granddaughter. Had us all growling by supper. Pass the butter sounded quite menacing.', face: 'laugh' },
-    finish: { ask: 'Do you ever let anybody finish a story?', answer: 'My granddaughter got through a whole chapter once. I had a row of buttonholes to count.', face: 'laugh' },
+    cuff: { ask: 'Why turn the cuff inside out?', answer: 'That’s where all the work is. The outside looks very fine for something that contributed so little.', beats: ['mend', 'laugh'] },
+    dog: { ask: 'Why are you doing that voice?', answer: 'It’s the dog’s evidence. Perfectly good evidence. You’ll have to excuse the growl.', beats: ['doubt', 'finish', 'laugh'] },
+    dogFirst: { ask: 'Who did the voice first?', answer: 'My granddaughter. Had us all growling by supper. Pass the butter sounded quite menacing.', beats: ['glad', 'laugh', 'doubt'] },
+    finish: { ask: 'Do you ever let anybody finish a story?', answer: 'My granddaughter got through a whole chapter once. I had a row of buttonholes to count.', beats: ['glad', 'laugh'] },
     mystery: { ask: 'Where is Mr. Birdsong?' },
   },
   // volunteered once on a later visit after the cuff answer, with the cuff in view (E)

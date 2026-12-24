@@ -22,7 +22,8 @@ test('before dusk she is knitting: the cuff, a first welcome and the cuff questi
   assert.equal(g.birdsong.occ, 'knit');
   toHill(g);
   const near = run(g, 3);
-  assert.ok(texts(near).some(t => /turns the cuff over/.test(t) && /came out nicely/.test(t)), 'the ambient cuff');
+  assert.ok(texts(near).some(t => /turns the cuff over/.test(t)), 'the ambient cuff');
+  assert.ok(near.some(e => e.type === 'remark' && e.who === 'birdsong' && /came out nicely/.test(e.text)), 'and what she says of it, on a label beside her');
   g.tap('birdsong');
   const hello = says(run(g, 1))[0];
   assert.match(hello.text, /face above the knitting/);

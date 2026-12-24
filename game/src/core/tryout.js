@@ -45,6 +45,8 @@ export const CHOICES = {
   bird: ['Mrs. Birdsong', [['', 'Whatever the moment brings'], ['glad', 'Glad you came'], ['doubt', 'A doubtful alibi'], ['finish', 'Letting you finish'], ['laugh', 'Private laugh'], ['interrupt', 'About to interrupt, finger up'], ['letFinish', 'Finger up, then slowly down'], ['mend', 'Turning her cuff to see the mend'], ['listen', 'Listening over her glasses'], ['aloud', 'Reading aloud'], ['cuffOut', 'The mend worn facing out'], ['Hat', 'Straightening her hat'], ['Greeting', 'A little wave']]],
   button: ['Button', [['', 'Whatever the moment brings'], ['hat', 'Staying on her hat'], ['tucked', 'One foot tucked up'], ['asleep', 'Asleep'], ['pebble', 'With his pebble'], ['chair', 'On the empty chair'], ['found', 'Turning his pebble over'], ['again', 'Chasing his pebble'], ['room', 'Making room for you'], ['flying', 'Flying from place to place']]],
   frog: ['The pond frog', [['', 'Whatever the moment brings'], ['still', 'Sitting still'], ['croak', 'Croaking'], ['hop', 'Hopping off its lily and back']]],
+  talk: ['What Mrs. Birdsong says', [['', 'Whatever the moment brings'], ['long', 'Her longest story'], ['three', 'Three questions to choose from']]],
+  words: ['Size of the words when someone talks', [['', 'The same as your phone'], ['large', 'Large'], ['largest', 'Largest']]],
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
   habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
@@ -54,7 +56,7 @@ export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
   ['The garden', ['season', 'light', 'clock', 'moon']],
-  ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'arrive', 'pages', 'habit', 'place']],
+  ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
 ];
 export const LOOKS = GROUPS[1][1];
 
