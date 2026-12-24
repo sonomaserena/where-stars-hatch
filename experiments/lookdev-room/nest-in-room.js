@@ -1,5 +1,6 @@
 // Draws the Nest from nest.js in the look-dev room: its bank and grass, its cloths, its light, and what each season and each
-// moment changes. It's all made in code but the boulders, which are the Whispering Tree's stone. Nothing indoors is ever
+// moment changes. It's all made in code but the boulders, which are the Whispering
+// Tree's stone, and the slippers, boots, chairs and telescope, which nest_props.py readies. Nothing indoors is ever
 // drawn: behind the curtain there is only a warm glow, and behind the linen, at most one shadow (D-101).
 import * as N from './nest.js';
 import { nature } from './nature.js';
@@ -44,7 +45,7 @@ export function nest({ pc, app, make, load }) {
       yarn: (() => { const m = make('MAT_YARN_BRAID', { color: '#bd8a60', vertexColor: true, tile: 1.55, snow: 0.45, paint: { map: picture(1024, wool, true), tiling: new pc.Vec2(1.55, 1.55) } }); m.bumpiness = 1.25; m.update(); return m; })(), fibre: both(make('MAT_FELT_BODY', { color: '#cf9f6c', vertexColor: true, fleck: 0, snow: 0, fuzz: 0.8 })), strand: make('MAT_YARN_BRAID', { ...V, tile: 9, snow: 0 }),
       wall: make('MAT_FELT_BODY', { color: '#ffe5b8', vertexColor: true, tile: 2.4, fleck: 0.40, snow: 0, paint: { map: picture(1024, specks, true), tiling: new pc.Vec2(1, 1) } }), willow: make('MAT_WOOD_PAINTED', { ...V, tile: 2.4, capped: true, snow: 0.35, ...paint(wooden, 2.2) }), wicker: both(make('MAT_WICKER_REED', { color: '#8d5f36', vertexColor: true, snow: 0 })),
       wood: make('MAT_WOOD_PAINTED', { ...V, tile: 1.8, capped: true, snow: 0.5, ...paint(wooden, 1.3) }), door: make('MAT_WOOD_PAINTED', { ...V, tile: 2, capped: true, snow: 0 }), brass: make('MAT_METAL_MUTED', { ...V, tile: 2, snow: 0 }), tin: make('MAT_METAL_MUTED', { ...V, tile: 1.6, snow: 0.4 }),
-      stone: make('MAT_PLASTER_CLAY', { ...V, tile: 1.4, capped: true, snow: 0.30, ...paint(picture(512, grit, true), 1.1) }), moss: make('MAT_MOSS_TERRAIN', { ...V, tile: 6, fuzz: 0.4, snow: 0.5 }), felt: both(make('MAT_FELT_BODY', { ...V, tile: 4, fuzz: 0.22, fleck: 0.3, capped: true, snow: 0.5 })), slipper: both(make('MAT_FELT_BODY', { ...V, tile: 4, fleck: 0.9, capped: true, snow: 0.62 })), boot: both(make('MAT_LEATHER_MATTE', { ...V, tile: 4, snow: 0 })),
+      stone: make('MAT_PLASTER_CLAY', { ...V, tile: 1.4, capped: true, snow: 0.30, ...paint(picture(512, grit, true), 1.1) }), moss: make('MAT_MOSS_TERRAIN', { ...V, tile: 6, fuzz: 0.4, snow: 0.5 }), felt: both(make('MAT_FELT_BODY', { ...V, tile: 4, fuzz: 0.22, fleck: 0.3, capped: true, snow: 0.5 })), slipper: make('MAT_FELT_BODY', { ...V, tile: 4, fleck: 0.9, capped: true, snow: 0.62 }), boot: make('MAT_FELT_BODY', { ...V, tile: 6, fleck: 0.6, snow: 0 }),
       linen: both(make('MAT_FABRIC_WOVEN', { color: '#f6dcb8', vertexColor: true, tile: 5, snow: 0, ...paint(picture(512, gauze, true), 2.6) })), curtain: both(make('MAT_KNIT_CHUNK', { color: '#a985b4', vertexColor: true, tile: 3.4, snow: 0 })), snow: both(make('MAT_FELT_BODY', { ...V, tile: 9, fuzz: 0.30, fleck: 0, snow: 0 })),
     });
     // ---- the ground ----
@@ -62,10 +63,11 @@ export function nest({ pc, app, make, load }) {
     C.inside = E('behind the door', way); C.drape = E('curtain', C.inside, [S.door[0] / 2, 0, -0.17]); add('curtain', N.curtain(), C.curtain, C.drape, { at: [-S.door[0] / 2, 0, 0] }); { const w = S.door[0] / 2 + 0.04, h = S.door[1] + 0.08, o = { pos: [-w, 0, 0, w, 0, 0, w, h, 0, -w, h, 0], nor: [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], uv: [0, 1, 1, 1, 1, 0, 0, 0], col: Array(16).fill(1), idx: [0, 1, 2, 0, 2, 3] }; put('warm light', mesh(o), lamp(picture(64, (g, n) => { const q = g.createLinearGradient(0, 0, 0, n); q.addColorStop(0, '#f0a746'); q.addColorStop(0.5, '#ffd98a'); q.addColorStop(1, '#e8963c'); g.fillStyle = q; g.fillRect(0, 0, n, n); }), 1.3), C.inside, { at: [0, 0, -0.32], shade: false }); }
     add("Button's door", N.buttonsDoor(), C.wood, front(S.holeAt, 2.135, S.holeUp)); add('stovepipe', N.pipe(), C.tin);
     { const s = N.doorstep(), r = seeded(9), many = []; add('doorstep', s.stone, C.stone, root); for (const [x, y, z, a, side] of s.spots) N.stand(many, [x, y - 0.012, z], [Math.cos(a) * (side ? 0.8 : 0.2), 1, Math.sin(a) * (side ? 0.8 : 0.2)], r() * 6.3, 0.060 + 0.055 * r()); C.edge = add('moss on the step', N.mossKnob(), C.moss, root, { many, shade: false }); }
-    const pair = (name, o, m, list) => { const g = count(o), e = E(name, root); for (const [x, y, z, t] of list) put(name, g, m, E(name, e, [x, y, z], t)); return e; };
-    pair('slippers', N.slipper(), C.slipper, [[-1.46, UP, 2.62, -20], [-0.80, UP, 2.64, 16]]); C.boots = pair('boots', N.boot(), C.boot, [[-0.37, UP, 2.62, 6], [-0.17, UP, 2.60, -10]]);
-    C.chairs = pair('chairs', N.chair(), C.wood, [[-2.15, site(-2.15, 4.3), 4.3, 52], [2.35, site(2.35, 4.3), 4.3, -52]]);
-    { const t = N.telescope(), e = C.scope = E('telescope', root, [SCOPE.x, site(SCOPE.x, SCOPE.z), SCOPE.z], SCOPE.turn); add('tripod', t.wood, C.wood, e); add('tube', t.brass, C.brass, e); }
+    // a sculpt, clothed part by part, and stood in each place it's wanted: [x, y, z, turn]
+    const pair = (name, cloths, list) => { const e = E(name, root), worn = {}; for (const [x, y, z, t] of list) { const one = props[name].instantiateRenderEntity({ castShadows: true, receiveShadows: true }); for (const r of one.findComponents('render')) for (const mi of r.meshInstances) { const part = mi.material.name, c = cloths[part]; mi.material = worn[part] ||= typeof c === 'function' ? c(mi.material.diffuseMap) : c; tris += mi.mesh.primitive[0].count / 3; if (part === 'Wool') mi.castShadow = false; } one.setLocalPosition(x, y, z); one.setLocalEulerAngles(0, t, 0); e.addChild(one); } return e; };
+    pair('slipper', { Felt: C.slipper, Stitches: C.strand, Wool: C.felt }, [[-1.40, UP, 2.62, -7], [-0.80, UP, 2.64, 6]]); C.boots = pair('boot', { Felt: C.boot, Stitches: C.strand, Wool: C.felt }, [[-0.38, UP, 2.66, -5], [-0.14, UP, 2.65, 7]]);
+    C.chairs = pair('chair', { Wood: C.wood }, [[-1.95, site(-1.95, 4.85), 4.85, 132], [1.95, site(1.95, 4.75), 4.75, -132]]);      // their backs to you, facing the house, as the sheet has them
+    C.scope = pair('telescope', { Wood: map => make('MAT_WOOD_PAINTED', { color: '#fdfdfd', tile: 1.8, capped: true, snow: 0.5, paint: { map } }), Brass: map => make('MAT_METAL_MUTED', { color: '#fdfdfd', tile: 2, snow: 0, paint: { map } }) }, [[SCOPE.x, site(SCOPE.x, SCOPE.z), SCOPE.z, SCOPE.turn]]);
     // ---- winter's own ----
     const w = C.winter = E('winter'); add('snow on the roof', N.roofSnow(), C.snow, w); add('snow on the weave', N.rimSnow(), C.snow, w); add('snow on the pipe', N.pipeSnow(), C.snow, w);
     // ---- light and smoke ----
@@ -82,9 +84,10 @@ export function nest({ pc, app, make, load }) {
   function dress(season) { for (const k in seasons) seasons[k].enabled = k === season; if (seasons[season]) return; const e = seasons[season] = E(season, root), d = N.dressing(season); for (const k in d.lots) if (d.lots[k].length) put(k, count(d.shapes[k], d.lots[k]), C.felt, e, { many: d.lots[k], shade: k.startsWith('ivy') }); }
   // Strands go in one at a time, in the order they're given, and nothing here takes one out: a roof with fewer is only an earlier day
   function wear(n) { for (let i = 0; i < N.STRANDS.length; i++) { if (i < n && !strands[i]) strands[i] = put('strand ' + (i + 1), count(N.strand(i)), C.strand, house); if (strands[i]) strands[i].enabled = i < n; } }
+  let shelf = null; const props = {}, sculpts = () => shelf ||= Promise.all(['slipper', 'boot', 'chair', 'telescope'].map(async n => { props[n] = await load(`nest-${n}.glb`, 'container'); })).catch(e => { shelf = null; throw e; });
   let stones = null; const boulders = () => stones ||= load('stone.glb', 'container').then(f => { let cloth; for (const [x, z, s, t] of BOULDERS) { const e = f.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); for (const r of e.findComponents('render')) for (const mi of r.meshInstances) mi.material = cloth ||= make('MAT_FELT_BODY', { color: '#dcf4e4', fleck: 0, fuzz: 0.4, capped: true, snow: 1, paint: { map: mi.material.diffuseMap } }); e.setLocalScale(s, s, s); e.setLocalPosition(x, site(x, z) - 0.03 * s, z); e.setLocalEulerAngles(0, t, 0); root.addChild(e); } }).catch(e => { stones = null; throw e; });
   return {
-    states: N.STATES, most: N.STRANDS.length, ready: boulders, get tris() { return Math.round(tris); },
+    states: N.STATES, most: N.STRANDS.length, ready: () => Promise.all([boulders(), sculpts()]), get tris() { return Math.round(tris); },
     mood: (moment, season) => MOODS[N.STATES[moment].mood === 'day' && season === 'winter' ? 'frost' : N.STATES[moment].mood],
     /** moment: one of STATES. strands: how many have been given. guests: she's outside, so her boots are on her feet */
     show(on, { moment = 'house', season = 'summer', tint = [1, 1, 1], strands: n = 1, guests = false } = {}) {

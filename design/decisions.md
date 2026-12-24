@@ -1136,3 +1136,11 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Unchanged:** no timetable, no return dates, no friendship score, and nothing that matters waits on a call.
 - **Where it goes:** 6.8 in the [build plan](build-plan.md). It doesn't need the post, so it can come before the letters in 7.1.
 - **Art:** the approved book has no calling, finding or empty portraits, and its four animals are placeholders. Those parts need drawing.
+
+## D-124 · The Nest accepted, and its props sculpted
+
+**December 24, 2026. Founder decision.** Serena, on the outside of the Nest in the look-dev room: "It's freaking fantastic it literally looks damn near like the concept sheet itself!" The roof "has the exact feel it's supposed to and looks like her hair and everything else is brilliant!" She called it a success.
+
+- **Accepted:** the house, its seasons, its moments and its roof, in the look-dev room. It isn't in the garden yet, and its speed hasn't been measured on a phone.
+- **She asked for:** smaller slippers ("a bit large"), and Meshy for them and the other stand-ins.
+- **Done the same day:** the slippers, boots, armchairs and telescope, sculpted from her own paintings for 100 credits. How they were made is in [the room's notes](../experiments/lookdev-room/README.md#the-nest). They wait for her eye.

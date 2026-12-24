@@ -1,0 +1,22 @@
+{
+ "id": "01a2a9c7-17f4-74ca-83e0-6063ac66df31",
+ "type": "image-to-3d",
+ "prop": "boot",
+ "status": "SUCCEEDED",
+ "credits": 30,
+ "date": "2026-12-24",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "texture_model": "meshy-7",
+  "enable_pbr": false,
+  "target_polycount": 6000,
+  "topology": "triangle",
+  "images": [
+   "assets/nest/reference/boot.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/nest/meshy/01a2a9c7-17f4/model.glb",
+  "sha256": "f1d686db7f0e397a1607c6c4d86f2aad0afa08ef0631496851624b91a30db0b5"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "01a2a9c7-0583-734f-a0fa-59827854c7cb",
+ "type": "image-to-3d",
+ "prop": "slipper",
+ "status": "SUCCEEDED",
+ "credits": 30,
+ "date": "2026-12-24",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "texture_model": "meshy-7",
+  "enable_pbr": false,
+  "target_polycount": 10000,
+  "topology": "triangle",
+  "images": [
+   "assets/nest/reference/slipper.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/nest/meshy/01a2a9c7-0583/model.glb",
+  "sha256": "8cb2ac1475fd5087ba83a87ce37c209e66bb69fea7340c6ccaa735d7eec27373"
+ }
+}

@@ -37,16 +37,17 @@ In the room: the test doll, Mallow's recipe book, a stump with moss, a wicker ba
 
 ## The Nest
 
-The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf3s35. Built December 24, 2026. Serena hasn't judged it yet. It follows `concept-art/places/ARC-018-exterior-r01.png` and its two other pages. `nest.js` holds the shapes, `nest-in-room.js` the cloths, light, seasons and moments. It's all made in code but the boulders, which are the Whispering Tree's stone.
+The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf3s35. Built December 24, 2026. **Serena accepted it the same day** ([D-124](../../design/decisions.md#d-124--the-nest-accepted-and-its-props-sculpted)): "it literally looks damn near like the concept sheet itself!" The sculpted props below came after that and wait for her eye. It follows `concept-art/places/ARC-018-exterior-r01.png` and its two other pages. `nest.js` holds the shapes, `nest-in-room.js` the cloths, light, seasons and moments. It's all made in code but the boulders, which are the Whispering Tree's stone, and the props.
 
 - **Moments:** the house, She's out, Reading in the rain, You've been asked in, The door open. `STATES` in `nest.js` says what each one gives away, and `check.mjs` holds it to that: no light, smoke or boots while she's out, one shadow and only when she's reading, none once you've been asked in. The door opens on a curtain with a warm glow behind it. There is no room.
 - **The roof:** her own five ends of yarn are always there. Yours go in one at a time, in the order in `STRANDS`, up to 13. The game must never take one out. Going back to **A new friend's roof** only shows an earlier day.
 - **Beside the door** stands the doll and Mrs. Birdsong on the step, to judge the sizes by.
 - **Sizes:** the door is the sheet's 0.95 by 1.8 m. Beside that door the painted house is bigger than the 3.6 m written on the sheet, so the painting won: 4.6 m across the wall, 5.3 m across the roof and about 4 m to the top of the bun.
-- **Where the sheet overruled the task:** the doorstep is one flat, mossy stone, not cobbles. The chimney is a bent tin stovepipe, not a clay pot. So neither new texture is on the house as itself, though the step borrows the clay's fine grit.
-- **Props that are stand-ins:** the chairs and the telescope are plain shapes made in code, and would gain most from Meshy. The slippers are made in code too, and closer to their painting, but they're solid felt with no loose wool. The boots are small and plain.
+- **Where the sheet overruled the task:** the doorstep is one flat, mossy stone, not cobbles. The chimney is a bent tin stovepipe, not a clay pot. So neither new texture is on the house as itself, though the step borrows the clay's fine grit. The slippers are smaller than the sheet has them, at Serena's word.
+- **The slippers, boots, chairs and telescope** are Meshy sculpts, cut from her own paintings by `cut_props.py`: the shoes from the doorstep panel, the chairs from You've been asked in, the telescope from `CH-02-mrs-birdsong.png`. They cost 100 credits, and the sculpts and their records are in `assets/nest/meshy/`. `nest_props.py` readies them. Meshy printed a weave over everything, so its shapes are kept and the room's own cloths go on top. It also mends a half-made plank in the chair's seat, sews real yarn stitches along the line of the painted ones, and adds loose wool to the shoes. Run it again after changing it; it only reads the sculpts.
+- **The sheet has two kinds of chair.** She's home shows a kitchen chair with a rose gingham cushion. These are the armchairs from You've been asked in.
 - **Short of the sheet:** no painted clouds, no fox at the open door, and Mrs. Birdsong waves you in without holding the curtain, because she has no clip for that. The ivy's leaves are plainer than the crinkled ones painted, and there's moss on the step but less of it.
-- **Weight:** about 680,000 triangles in summer, counting its grass. That's more than twice a tree in its meadow. It hasn't been timed on a real phone.
+- **Weight:** about 780,000 triangles in summer, counting its grass and every prop, though the chairs, boots and telescope are never all out at once. That's more than twice a tree in its meadow. It hasn't been timed on a real phone.
 
 ## Where it departs from the task, and why
 
