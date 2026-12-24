@@ -841,6 +841,46 @@ Files: [checking the fold](CH-18-cartographer-checking-the-fold-r01.mp4) (15 sec
 
 No retake is needed. The Cartographer has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
+## CH-27 Wisp — Three takes, from Serena
+Files: [behind the tree](CH-27-wisp-behind-the-tree-r01.mp4) (15 seconds), [a moth nearby](CH-27-wisp-moth-nearby-r01.mp4) and [a little while together](CH-27-wisp-little-while-together-r01.mp4) (10 seconds each). Made by Serena in Flow, December 24, 2026, from [these prompts](../../research/google-flow/CH-27-wisp.md). All three are 640 × 360 at 24 frames a second. The moth is on dusk blue and the other two are on cream. Stored unchanged. Claude Code read all three from stills twice a second, with the dimming, the hiding and the nightcap closer still. No cuts and no held frames found. Times are approximate. Left and right are the picture's.
+
+**Borrow:**
+
+- **The float.** Always a slow bob, never quite still. The body tips the way it's going, the fringe streams out behind, and both come level after it stops. This is Wisp's walk.
+- **The peep**, 0–3.5 seconds of behind the tree. The whole body tilts to look, curl and all, before any of it moves out.
+- **Seen**, 5–8.5 seconds. A slow blink, a tiny round mouth, and the amber goes down over about two seconds until only a trace is left. The warm patch on the floor goes with it. They hang there, and it creeps back after the next blink.
+- **Lighting up**, 5–6.5 seconds of a moth nearby. The light starts in the fringe and the lowest layers, climbs to the face, and spreads on the floor underneath. The eyes close once it reaches them.
+- **Following the moth**, 1–3 seconds of the same take. The body turns first, and the flaps and the fringe swing round after.
+- **The nightcap**, 3.5–5.5 seconds of a little while together. The curl leans, folds over the forehead, and flops down one side. The eyelids close as it lands.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| At rest | Behind the tree, 4–5 s |
+| Shy wonder | A moth nearby, 2–5 s |
+| Startled and dimmed | Behind the tree, 6.5–8 s. The sheet's felt goes greyer |
+| Little gladness | A moth nearby, 6–10 s |
+| Uncertain tilt | Behind the tree, 2.5–3 s and 9.5–10.5 s |
+| Quiet attention | The sheet |
+| Sleepy tuft | A little while together, 5.5–10 s, for the timing. Take the shape from the sheet, where the hood comes down over the brow |
+
+**Don't copy:**
+
+- **Going behind the tree and coming back out on the same side**, 13–15 seconds. The prompt asked for the other side. The game can send them all the way round.
+- **The glow getting brighter on the floor as they fall asleep**, from 5 seconds of a little while together. It should sink to an ember.
+- **The curl's end crossing from one side to the other** as it falls, about 4.5–5 seconds. Pick one side.
+- **The rabbit.** They stand in for a sleeping hatchling, as on the sheet.
+
+**What their own model will need**, from these takes and the sheets:
+
+- No skeleton like the residents'. One body that floats and tilts, with a short chain of bones in the curl, enough to stand up and to fold right over.
+- Layers of felt that lag a little, two flaps that swing, and a fringe that streams. The hatchlings' shared follow-through is worth trying here first.
+- An amber light inside the lower layers that can go from almost out to filling the face, with a matching glow on the ground. Brightness only, never a new colour.
+- Eyelids that close to a line and to a happy curve, and a mouth that can go from a dot to a small round O.
+
+No retake is needed. Wisp has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
