@@ -3681,6 +3681,9 @@
       "status": "unverified",
       "referencePaths": [
         "concept-art/places/LM-07-grove-and-hollow.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/LM-07-supplement-r01.md"
       ]
     },
     {

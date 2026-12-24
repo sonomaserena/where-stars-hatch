@@ -1,0 +1,180 @@
+{
+ "plan": "LM-07-supplement-r01",
+ "family": "architecture-documentation@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  },
+  "hiddenSections": [
+   "furniture"
+  ],
+  "hiddenPages": []
+ },
+ "from": "LM-07 supplement plan §4",
+ "consistency": "One small woodland place on two levels. Upstairs on a low mossy bank stands the approved Whispering Tree: long curved trunk leaning far out over the hollow toward the light, broad fan of mossy roots, separate flat pads of leaves with sky between, clear arch, no face and no knotholes; leaves green on top and moon-pearl pale underneath. Three of its roots make worn steps down. Downstairs in a shallow dip: one broad old stump with stitched rings, one mossy fallen log with amber shelf fungi, ferns, violet-grey stones, and a broken ring of small mushrooms round a bare patch. A pale open path goes round by a gentle slope. Damp, friendly, never eerie. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. No text.",
+ "references": [
+  {
+   "id": "place",
+   "path": "concept-art/places/LM-07-grove-and-hollow.png",
+   "role": "Approved Grove and Hollow: both places, pale leaves, log, stump and mood.",
+   "required": true
+  },
+  {
+   "id": "tree",
+   "path": "concept-art/environment/T05-species-turnaround-r01.png",
+   "role": "Approved Whispering Tree. Leads for the tree's shape, lean, roots, arch and size.",
+   "required": true
+  },
+  {
+   "id": "ring",
+   "path": "concept-art/environment/BOT-037-habitat-composition-r01.png",
+   "role": "Approved fairy ring: broken arcs, bare patch and open path.",
+   "required": false
+  },
+  {
+   "id": "fungi",
+   "path": "concept-art/environment/COL-036-overview-r01.png",
+   "role": "Approved six mushrooms. No others are drawn here.",
+   "required": false
+  },
+  {
+   "id": "fern",
+   "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+   "role": "Accepted Fern. Keep hat, curls, mustard scalloped knit, olive trousers and green boots exactly.",
+   "required": false
+  },
+  {
+   "id": "clover",
+   "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "role": "Accepted Clover. Keep two yarn puffs with twigs and leaf, vest, striped sleeves, satchel, shorts and pink boots exactly.",
+   "required": false
+  },
+  {
+   "id": "axolotl",
+   "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "role": "Accepted axolotl hatchling. Match it exactly.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "place",
+    "tree"
+   ],
+   "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+   "match": "elevations.elevations.three-quarter"
+  },
+  "supplied": {
+   "references": [
+    "place",
+    "tree"
+   ],
+   "exclude": "Shading, painted illustration. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "elevations.elevations.three-quarter": {
+   "references": [
+    "place",
+    "tree",
+    "ring"
+   ]
+  },
+  "elevations.scale.with-resident": {
+   "references": [
+    "place",
+    "fern"
+   ]
+  },
+  "states.seasons.season-1": {
+   "references": [
+    "place",
+    "fern",
+    "clover"
+   ]
+  },
+  "states.seasons.season-2": {
+   "references": [
+    "place",
+    "tree",
+    "fern"
+   ]
+  },
+  "states.settings.setting-1": {
+   "references": [
+    "tree",
+    "axolotl"
+   ]
+  },
+  "states.settings.setting-2": {
+   "references": [
+    "tree",
+    "axolotl",
+    "clover"
+   ]
+  }
+ },
+ "text": {
+  "elevations.header.title": "LM-07 — Grove and Hollow",
+  "elevations.header.kicker": "SUPPLEMENT · R01",
+  "elevations.footer.status": "LM-07 supplement r01 · approved plan · sizes provisional.",
+  "elevations.sidebar.identity-text": "Upstairs you look up. Downstairs you look down.",
+  "elevations.sidebar.basis-text": "The approved sheets lead. The tree's own sheet sets its size, turned into metres here for a 1.7 m doll. Not tried in the game.",
+  "elevations.sidebar.scale-text": "Tree 4.9 m tall, 2.1 m clear underneath. Hollow 0.9 m down. Stump 2 m across. Top stair 0.4 m, the others 0.25 m.",
+  "elevations.sidebar.sources-text": "LM-07 supplement r01 · source d34aeaa · LM-07, T05, BOT-037, COL-036, CH-25, CH-23, CH-07 · D-029, D-066, D-075.",
+  "elevations.elevations.note": "One place, with a stair in it",
+  "construction.modules.note": "The stump and the log were one tree",
+  "states.seasons.note": "Mushrooms in autumn, pebbles in winter",
+  "states.states.note": "What a whisper looks like"
+ },
+ "groups": {
+  "joins": {
+   "subject": "Three close studies in the grove and hollow, same soft light and closeness.",
+   "purpose": "The worn stair, the two sides of a leaf, and the place where Fern always kneels."
+  },
+  "pieces": {
+   "subject": "Four separate pieces of the place, each alone on plain parchment, same light and angle.",
+   "purpose": "The pieces a modeller builds."
+  },
+  "day": {
+   "subject": "One tall view from the hollow up to the tree at five moments, camera and planting unchanged, only wind, weather and light changing.",
+   "purpose": "The whisper seen without sound, and the place at other hours."
+  }
+ },
+ "brief": {
+  "code": "LM-07",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Grove and Hollow — supplement",
+  "materials": "Carved old wood; flat felt leaf pads, green above and pearl below; felted moss; brown cloth earth; stitched stump rings; wool mushrooms; violet-grey felt stones; pale path. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: tree 4.9 m tall and 5.8 m across, arch 2.1 m clear, hollow 0.9 m below the bank, steps 0.25, 0.25 and 0.4 m, stump 2 m across and 0.6 m high, log 0.7 m thick. Starting proportions, not measurements.",
+  "states": "Still air; a breeze turning leaves pale; rain; last light; night with one Mooncap; autumn with mushrooms; winter with pebbles and no mushrooms; hatchling sitting; hatchling stuck on a stair.",
+  "clearances": "2.1 m under the arch. Path round by the slope always open. Steps never the only way. Ring clear of the path. Leaves over the stump don't hide it from the camera.",
+  "variation": "Wind, hour, weather, season, whether Fern is there, and whether one Mooncap is lit. The tree, stump, log and steps never move.",
+  "sourceStatus": "Adds to the approved LM-07 sheet; T05 leads for the tree and BOT-037 for the ring. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.",
+  "sourceCommit": "d34aeaa",
+  "references": [
+   "concept-art/places/LM-07-grove-and-hollow.png",
+   "concept-art/environment/T05-species-turnaround-r01.png",
+   "concept-art/environment/BOT-037-habitat-composition-r01.png",
+   "concept-art/environment/COL-036-overview-r01.png",
+   "concept-art/characters/CH-25-identity-turnaround-r01.png",
+   "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "design/game-design.md",
+   "design/living-rhythm.md",
+   "design/narrative/Volume-II-Wider-Community.md",
+   "design/narrative/Volume-III-A-Living-Community.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/architecture-documentation.layout.json"
+  ]
+ }
+}

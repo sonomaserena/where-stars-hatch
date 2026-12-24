@@ -1,0 +1,71 @@
+{
+  "code": "LM-07",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Grove and Hollow — supplement",
+  "references": [
+    {
+      "path": "concept-art/places/LM-07-grove-and-hollow.png",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/environment/T05-species-turnaround-r01.png",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/environment/BOT-037-habitat-composition-r01.png",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "design/living-rhythm.md",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "design/narrative/Volume-III-A-Living-Community.md",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "d34aeaa573bb0bdbe9c4deb6f71938defe0b1d7b"
+    }
+  ],
+  "identity": "One small woodland place on two levels. Upstairs on a low mossy bank stands the approved Whispering Tree: long curved trunk leaning far out over the hollow toward the light, broad fan of mossy roots, separate flat pads of leaves with sky between, clear arch, no face and no knotholes; leaves green on top and moon-pearl pale underneath. Three of its roots make worn steps down. Downstairs in a shallow dip: one broad old stump with stitched rings, one mossy fallen log with amber shelf fungi, ferns, violet-grey stones, and a broken ring of small mushrooms round a bare patch. A pale open path goes round by a gentle slope. Damp, friendly, never eerie. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. No text.",
+  "materials": "Carved old wood; flat felt leaf pads, green above and pearl below; felted moss; brown cloth earth; stitched stump rings; wool mushrooms; violet-grey felt stones; pale path. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: tree 4.9 m tall and 5.8 m across, arch 2.1 m clear, hollow 0.9 m below the bank, steps 0.25, 0.25 and 0.4 m, stump 2 m across and 0.6 m high, log 0.7 m thick. Starting proportions, not measurements.",
+  "states": "Still air; a breeze turning leaves pale; rain; last light; night with one Mooncap; autumn with mushrooms; winter with pebbles and no mushrooms; hatchling sitting; hatchling stuck on a stair.",
+  "clearances": "2.1 m under the arch. Path round by the slope always open. Steps never the only way. Ring clear of the path. Leaves over the stump don't hide it from the camera.",
+  "variation": "Wind, hour, weather, season, whether Fern is there, and whether one Mooncap is lit. The tree, stump, log and steps never move.",
+  "sourceStatus": "Adds to the approved LM-07 sheet; T05 leads for the tree and BOT-037 for the ring. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}

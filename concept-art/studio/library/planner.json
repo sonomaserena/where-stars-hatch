@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "21cd80ddae54f46f8bb16e25e2a2bedbb4dba567657185e947357c08f1dc60e0",
+   "sha256": "6ffd7cee81d7e4b98f129dafe30a0338911114dd7372e8863aea71f68fec372e",
    "version": 6,
    "identities": 251,
    "collections": 47,
@@ -27,18 +27,18 @@
    }
   },
   "plans": {
-   "saved": 230,
-   "approved": 112,
-   "guides": 188,
-   "validGuides": 185,
-   "assignmentsWithPlan": 219
+   "saved": 231,
+   "approved": 113,
+   "guides": 189,
+   "validGuides": 186,
+   "assignmentsWithPlan": 220
   },
   "dispositions": {
    "active-writer": 6,
-   "deferred": 5,
+   "deferred": 4,
    "preserve-accepted": 213,
    "artwork-correction": 0,
-   "resume-plan": 0,
+   "resume-plan": 1,
    "add-guide": 0,
    "verify-reference": 0,
    "await-dependency": 0,
@@ -95,7 +95,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 33
+    "info": 34
    }
   }
  },
@@ -1003,17 +1003,20 @@
    "subjects": [
     "LM-07"
    ],
-   "disposition": "deferred",
+   "disposition": "resume-plan",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Awaiting artwork",
    "blockers": [],
-   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "next": "Generate artwork from approved plan LM-07-supplement-r01, then register it for review.",
    "priority": {
     "batch": 32,
     "order": 32
    },
-   "target": null,
-   "plan": null
+   "target": "LM-07-supplement-r01",
+   "plan": {
+    "id": "LM-07-supplement-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "LM-08-supplement",

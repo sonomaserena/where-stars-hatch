@@ -1,0 +1,530 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "LM-07-supplement-r01",
+  "planSha256": "f54948e1da1ebadd28ff812a4a91d2299ceda4ddb7cf029c0a05f31a09141fb9",
+  "family": "architecture-documentation@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "materials": 8,
+      "joins": 3,
+      "modules": 4,
+      "seasons": 2,
+      "states": 5,
+      "settings": 2
+    },
+    "hiddenSections": [
+      "furniture"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "One small woodland place on two levels. Upstairs on a low mossy bank stands the approved Whispering Tree: long curved trunk leaning far out over the hollow toward the light, broad fan of mossy roots, separate flat pads of leaves with sky between, clear arch, no face and no knotholes; leaves green on top and moon-pearl pale underneath. Three of its roots make worn steps down. Downstairs in a shallow dip: one broad old stump with stitched rings, one mossy fallen log with amber shelf fungi, ferns, violet-grey stones, and a broken ring of small mushrooms round a bare patch. A pale open path goes round by a gentle slope. Damp, friendly, never eerie. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. No text.",
+  "swatches": {
+    "elevations.materials.swatch-1": {
+      "name": "Dry olive",
+      "hex": "#78834F",
+      "valueSource": "The whispering tree's approved sheet; not final"
+    },
+    "elevations.materials.swatch-2": {
+      "name": "Old wood",
+      "hex": "#77513A",
+      "valueSource": "The whispering tree's approved sheet; not final"
+    },
+    "elevations.materials.swatch-3": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "House colour, used on the tree's sheet"
+    },
+    "elevations.materials.swatch-4": {
+      "name": "Moon pearl",
+      "hex": "#E8E4F5",
+      "valueSource": "House colour, for the undersides of the leaves"
+    },
+    "elevations.materials.swatch-5": {
+      "name": "Toadstool red",
+      "hex": "#BF5832",
+      "valueSource": "Sampled from the toadstool swatch on LM-07; not final"
+    },
+    "elevations.materials.swatch-6": {
+      "name": "Stump cream",
+      "hex": "#F8C18B",
+      "valueSource": "Sampled from the stump's rings on LM-07; not final"
+    },
+    "elevations.materials.swatch-7": {
+      "name": "Honey light",
+      "hex": "#E8BD77",
+      "valueSource": "House colour, used on the tree's sheet"
+    },
+    "elevations.materials.swatch-8": {
+      "name": "Woodland dusk",
+      "hex": "#584E70",
+      "valueSource": "Sampled from the woodland palette on LM-07; not final"
+    }
+  },
+  "references": [
+    {
+      "id": "place",
+      "path": "concept-art/places/LM-07-grove-and-hollow.png",
+      "role": "Approved Grove and Hollow: both places, pale leaves, log, stump and mood.",
+      "required": true
+    },
+    {
+      "id": "tree",
+      "path": "concept-art/environment/T05-species-turnaround-r01.png",
+      "role": "Approved Whispering Tree. Leads for the tree's shape, lean, roots, arch and size.",
+      "required": true
+    },
+    {
+      "id": "ring",
+      "path": "concept-art/environment/BOT-037-habitat-composition-r01.png",
+      "role": "Approved fairy ring: broken arcs, bare patch and open path.",
+      "required": false
+    },
+    {
+      "id": "fungi",
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "role": "Approved six mushrooms. No others are drawn here.",
+      "required": false
+    },
+    {
+      "id": "fern",
+      "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+      "role": "Accepted Fern. Keep hat, curls, mustard scalloped knit, olive trousers and green boots exactly.",
+      "required": false
+    },
+    {
+      "id": "clover",
+      "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "role": "Accepted Clover. Keep two yarn puffs with twigs and leaf, vest, striped sleeves, satchel, shorts and pink boots exactly.",
+      "required": false
+    },
+    {
+      "id": "axolotl",
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "role": "Accepted axolotl hatchling. Match it exactly.",
+      "required": false
+    }
+  ],
+  "text": {
+    "elevations.header.title": "LM-07 — Grove and Hollow",
+    "elevations.header.kicker": "SUPPLEMENT · R01",
+    "elevations.footer.status": "LM-07 supplement r01 · approved plan · sizes provisional.",
+    "elevations.sidebar.identity-text": "Upstairs you look up. Downstairs you look down.",
+    "elevations.sidebar.basis-text": "The approved sheets lead. The tree's own sheet sets its size, turned into metres here for a 1.7 m doll. Not tried in the game.",
+    "elevations.sidebar.scale-text": "Tree 4.9 m tall, 2.1 m clear underneath. Hollow 0.9 m down. Stump 2 m across. Top stair 0.4 m, the others 0.25 m.",
+    "elevations.sidebar.sources-text": "LM-07 supplement r01 · source d34aeaa · LM-07, T05, BOT-037, COL-036, CH-25, CH-23, CH-07 · D-029, D-066, D-075.",
+    "elevations.elevations.note": "One place, with a stair in it",
+    "construction.modules.note": "The stump and the log were one tree",
+    "states.seasons.note": "Mushrooms in autumn, pebbles in winter",
+    "states.states.note": "What a whisper looks like",
+    "states.production-notes.text": "One place, up and down. The tree has no face. Its whisper can be seen as well as heard. No mushrooms in winter, only pebbles. Nobody has to use the stairs. Nobody picks anything."
+  },
+  "groups": {
+    "joins": {
+      "subject": "Three close studies in the grove and hollow, same soft light and closeness.",
+      "purpose": "The worn stair, the two sides of a leaf, and the place where Fern always kneels.",
+      "panels": [
+        "construction.joins.join-1",
+        "construction.joins.join-2",
+        "construction.joins.join-3"
+      ]
+    },
+    "pieces": {
+      "subject": "Four separate pieces of the place, each alone on plain parchment, same light and angle.",
+      "purpose": "The pieces a modeller builds.",
+      "panels": [
+        "construction.modules.module-1",
+        "construction.modules.module-2",
+        "construction.modules.module-3",
+        "construction.modules.module-4"
+      ]
+    },
+    "day": {
+      "subject": "One tall view from the hollow up to the tree at five moments, camera and planting unchanged, only wind, weather and light changing.",
+      "purpose": "The whisper seen without sound, and the place at other hours.",
+      "panels": [
+        "states.states.state-1",
+        "states.states.state-2",
+        "states.states.state-3",
+        "states.states.state-4",
+        "states.states.state-5"
+      ]
+    }
+  },
+  "panels": {
+    "elevations.elevations.front": {
+      "mode": "supplied",
+      "label": "Front",
+      "required": true,
+      "subject": "Outline of the whole place: the tree on its bank at the left, leaning right over the dip; three root steps; the ring, stump and log below at the right.",
+      "purpose": "Front",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "elevations.elevations.side": {
+      "mode": "supplied",
+      "label": "Side",
+      "required": true,
+      "subject": "Outline from the hollow end at the same scale: stump in front, steps behind it, the tree foreshortened above.",
+      "purpose": "Side",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "elevations.elevations.rear": {
+      "mode": "supplied",
+      "label": "Rear",
+      "required": true,
+      "subject": "Outline from behind at the same scale: the bank on the right, the tree leaning left.",
+      "purpose": "Rear",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "elevations.elevations.three-quarter": {
+      "mode": "generate",
+      "label": "Upstairs and downstairs",
+      "required": true,
+      "subject": "The whole place on a breezy late afternoon. At upper left, on a low mossy bank, the whispering tree leans far out to the right over the hollow, some pads of leaves green and others turned over and pale. Three big smooth roots make steps down the bank. Below at the right, in a shallow dip, the broad old stump, the mossy fallen log, ferns, and a broken ring of small mushrooms round a bare patch. A shaft of gold light comes through the gap above the stump. A pale path runs round by a gentle slope. Nobody in sight.",
+      "purpose": "Upstairs and downstairs",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree",
+        "ring"
+      ],
+      "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio."
+    },
+    "elevations.plan.floor-plan": {
+      "mode": "supplied",
+      "label": "From above",
+      "required": true,
+      "subject": "Plan: the bank edge, tree and roots, root steps, slope path, ring, stump, log, Fern's knees, the two worn places, and the dotted edge of the leaves reaching over the stump.",
+      "purpose": "From above",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "elevations.section.section": {
+      "mode": "supplied",
+      "label": "Through the bank",
+      "required": true,
+      "subject": "A cut through bank and hollow: the tree at the left, steps, the dip, the stump, the gap in the leaves with light coming down, and one long root underground.",
+      "purpose": "Through the bank",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "elevations.section.cutaway": {
+      "mode": "generate",
+      "label": "Under the moss",
+      "required": true,
+      "subject": "The bank cut open like a slice of cake, on plain parchment: layers of felted moss, brown cloth earth and stones; the foot of the whispering tree at the left above; the old stump at the right; underneath, one long root from the tree running down and coming to rest against the old stump's root; fine cream threads from the mushrooms between them; one field mouse asleep in a round leaf-lined pocket.",
+      "purpose": "Under the moss",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.with-resident": {
+      "mode": "generate",
+      "label": "Good afternoon",
+      "required": true,
+      "subject": "Fern, exactly as approved, kneeling in the moss beside the old stump, leaning forward to be introduced to one small red-capped toadstool, one hand politely on their chest, delighted.",
+      "purpose": "Good afternoon",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "fern"
+      ],
+      "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.comparison": {
+      "mode": "supplied",
+      "label": "How big it is",
+      "required": true,
+      "subject": "One ground line: a 1.7 m doll, the tree, the stump, the log, a toadstool and a hatchling.",
+      "purpose": "How big it is",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "construction.exploded.exploded": {
+      "mode": "supplied",
+      "label": "Parts",
+      "required": true,
+      "subject": "The place taken apart: trunk and roots, leaf pad, bank, root steps, stump, log with shelf fungus, ring in three short arcs, fern, stones, pebbles.",
+      "purpose": "Parts",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "construction.joins.join-1": {
+      "mode": "plate",
+      "label": "The top stair",
+      "required": true,
+      "subject": "Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small pink felt paw print in the dust.",
+      "purpose": "The top stair",
+      "from": "LM-07 supplement plan §4",
+      "group": "joins"
+    },
+    "construction.joins.join-2": {
+      "mode": "plate",
+      "label": "Both sides of a leaf",
+      "required": true,
+      "subject": "Close view of a twig with four felt leaves, two showing green tops, two turned over showing pale pearl undersides with stitched veins.",
+      "purpose": "Both sides of a leaf",
+      "from": "LM-07 supplement plan §4",
+      "group": "joins"
+    },
+    "construction.joins.join-3": {
+      "mode": "plate",
+      "label": "Fern's knees",
+      "required": true,
+      "subject": "Close view of two round dents side by side in deep moss at the foot of the stump, a small brass magnifying glass left lying between them.",
+      "purpose": "Fern's knees",
+      "from": "LM-07 supplement plan §4",
+      "group": "joins"
+    },
+    "construction.modules.module-1": {
+      "mode": "plate",
+      "label": "The stump",
+      "required": true,
+      "subject": "The broad old stump alone, stitched growth rings on top, moss round its foot.",
+      "purpose": "The stump",
+      "from": "LM-07 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.modules.module-2": {
+      "mode": "plate",
+      "label": "The log",
+      "required": true,
+      "subject": "The hollow mossy fallen log alone with two amber shelf fungi on its side.",
+      "purpose": "The log",
+      "from": "LM-07 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.modules.module-3": {
+      "mode": "plate",
+      "label": "Two worn places",
+      "required": true,
+      "subject": "One great curved root alone with two smooth dips in it, a wide one and a small one beside it.",
+      "purpose": "Two worn places",
+      "from": "LM-07 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.modules.module-4": {
+      "mode": "plate",
+      "label": "A piece of the ring",
+      "required": true,
+      "subject": "One short curved row of mushrooms alone in moss: a red-capped toadstool, two cream buttons, a cluster of tiny brown ones, one golden chanterelle, one lilac Mooncap, unlit.",
+      "purpose": "A piece of the ring",
+      "from": "LM-07 supplement plan §4",
+      "group": "pieces"
+    },
+    "construction.openings.door-swing": {
+      "mode": "supplied",
+      "label": "How a leaf whispers",
+      "required": true,
+      "subject": "Three small views: hanging still, lifting, turned over pale.",
+      "purpose": "How a leaf whispers",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "construction.openings.openings": {
+      "mode": "supplied",
+      "label": "The way round",
+      "required": true,
+      "subject": "Side view of the two ways down: three root steps with sizes and a gentle slope, a hatchling at the bottom of the tall step.",
+      "purpose": "The way round",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "construction.attachment.attachment": {
+      "mode": "supplied",
+      "label": "Where things attach",
+      "required": true,
+      "subject": "Places where separate pieces go: leaf pads on twigs, moss on roots, shelf fungus on the log, three arcs of ring, pebbles in winter, snow on limb, stump and log.",
+      "purpose": "Where things attach",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "construction.attachment.moving": {
+      "mode": "supplied",
+      "label": "What moves",
+      "required": true,
+      "subject": "The pale patch crossing the crown, light shifting on the stump, fern fronds nodding, a leaf coming down, the Mooncap's rim breathing. A still version of each for reduced motion.",
+      "purpose": "What moves",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree"
+      ],
+      "exclude": "Shading, painted illustration. Labels come from Studio."
+    },
+    "states.seasons.season-1": {
+      "mode": "generate",
+      "label": "Look at this side",
+      "required": true,
+      "subject": "Autumn in the hollow, wide: Clover, exactly as approved, flat on their stomach in the leaves with their cheek almost on the ground, pointing up underneath a big golden chanterelle; Fern, exactly as approved, on hands and knees on the other side of it, twisting round to look, mouth open in a delighted \"oh\"; stump and mossy log behind, mushrooms everywhere, red and gold leaves, warm low light.",
+      "purpose": "Look at this side",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "fern",
+        "clover"
+      ],
+      "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.seasons.season-2": {
+      "mode": "generate",
+      "label": "Not up yet",
+      "required": true,
+      "subject": "Winter, wide: snow in the hollow, the bare whispering tree leaning across the top of the picture with frost along its limb, the stump capped with snow; the ring drawn on the snow in smooth round pebbles; Fern crouching, setting down the last pebble with great care, breath showing.",
+      "purpose": "Not up yet",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "place",
+        "tree",
+        "fern"
+      ],
+      "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-1": {
+      "mode": "plate",
+      "label": "Still",
+      "required": true,
+      "subject": "Tall view up from the hollow to the leaning tree: stump and ring below, tree above, morning, no wind, every leaf green.",
+      "purpose": "Still",
+      "from": "LM-07 supplement plan §4",
+      "group": "day"
+    },
+    "states.states.state-2": {
+      "mode": "plate",
+      "label": "A breeze",
+      "required": true,
+      "subject": "The same view, a wide band of leaves turned over and pale across the middle of the crown.",
+      "purpose": "A breeze",
+      "from": "LM-07 supplement plan §4",
+      "group": "day"
+    },
+    "states.states.state-3": {
+      "mode": "plate",
+      "label": "Rain",
+      "required": true,
+      "subject": "The same view in soft rain, beads on the leaves and caps, a small snail on the stump.",
+      "purpose": "Rain",
+      "from": "LM-07 supplement plan §4",
+      "group": "day"
+    },
+    "states.states.state-4": {
+      "mode": "plate",
+      "label": "Last light",
+      "required": true,
+      "subject": "The same view at sunset, one long shaft of gold falling through the gap onto the stump.",
+      "purpose": "Last light",
+      "from": "LM-07 supplement plan §4",
+      "group": "day"
+    },
+    "states.states.state-5": {
+      "mode": "plate",
+      "label": "Night",
+      "required": true,
+      "subject": "The same view in deep blue moonlight, one Mooncap with a soft lilac rim, one moth.",
+      "purpose": "Night",
+      "from": "LM-07 supplement plan §4",
+      "group": "day"
+    },
+    "states.settings.setting-1": {
+      "mode": "generate",
+      "label": "Saving you a place",
+      "required": true,
+      "subject": "Tall picture: the axolotl hatchling, exactly as approved, sitting in the small worn place on the great root, looking up at pale leaves turning over; the larger worn place beside it empty.",
+      "purpose": "Saving you a place",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "tree",
+        "axolotl"
+      ],
+      "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.settings.setting-2": {
+      "mode": "generate",
+      "label": "The stair that's too tall",
+      "required": true,
+      "subject": "Tall picture: the same axolotl hatchling halfway up the top root step, tummy on the edge, back feet paddling in the air, frowning with effort; Clover crouched behind with both hands ready under its bottom, not quite pushing yet.",
+      "purpose": "The stair that's too tall",
+      "from": "LM-07 supplement plan §4",
+      "references": [
+        "tree",
+        "axolotl",
+        "clover"
+      ],
+      "exclude": "Words, letters, numbers, a face or knotholes on the tree, straight trunk, extra stumps or logs, picked mushrooms, eating, extra people, insects other than those named, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    }
+  },
+  "open": [
+    "the fallen neighbour, the stairs, the two worn places, Fern's knees and the winter pebbles are new here. If the founder approves the art, they become part of the place.",
+    "whether anyone ever mentions the old tree waits for the writing. It shouldn't be explained on a first visit.",
+    "the two leaf colours are a proposal to bring LM-07 and T05 together. The tree in the game would need pale undersides.",
+    "the spiral and frilled mushrooms on the first sheet stay as they are and aren't redrawn here.",
+    "where the place sits on the planet, and how the dip works on a round world, wait for route tests.",
+    "sizes come from approved sheets that measure in player heights, and have not been tried in the game.",
+    "palette values are not final."
+  ]
+}
