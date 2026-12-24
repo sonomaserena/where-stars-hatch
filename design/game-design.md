@@ -548,7 +548,7 @@ Our Chart, the door, the bond book and the map are always one tap away and never
 
 ### The map
 
-An illustrated folio map of the planet with live markers: discovered destinations named, undiscovered ones as silhouettes, positions taken from where things really are, so the map follows the world as it changes. It stays separate from the Little Universe camera.
+An illustrated folio map of the planet with live markers: discovered destinations named, undiscovered ones as silhouettes, positions taken from where things really are, so the map follows the world as it changes. It stays separate from the Little Universe camera. **You can tap it** (Serena, December 24, 2026). What a tap on a place does is still to be decided. It isn't built yet, and she's happy for it to come later.
 
 ## 13 · Playing together
 

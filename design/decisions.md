@@ -957,7 +957,7 @@ Its movement is in `game/src/core/felt-frog.js`, its felt in `game/src/render/fe
 
 ## D-108 · The small speech card
 
-**December 24, 2026. In the game, awaiting Serena on her phone.** She asked for it before the Nest: "Let's do the speech card first". It's the card planned in D-089, built to [Talking, with their face still in view](game-design.md#talking-with-their-face-still-in-view).
+**December 24, 2026. Accepted by Serena the same day,** after trying it: "I tested out and love it. Feels like a relief to organize it so it's no longer cluttered." She asked for it before the Nest: "Let's do the speech card first". It's the card planned in D-089, built to [Talking, with their face still in view](game-design.md#talking-with-their-face-still-in-view).
 
 - **Two lines at a time,** split at the end of a sentence where possible. A tap anywhere turns the page. The questions come after, in the same place, with a small "Just visiting" by the name.
 - **It stays until you tap.** The old card left by itself after a few seconds. With the walking controls away, it has to be you who ends it.
@@ -968,4 +968,4 @@ Its movement is in `game/src/core/felt-frog.js`, its felt in `game/src/render/fe
 - **Text size** follows the phone's own setting, up to 1.6 times. Bigger words make more pages. If the questions don't fit, "Ask something else" brings the rest.
 - **The Test room** has "What Mrs. Birdsong says" and "Size of the words when someone talks".
 
-Button keeps his one small question, without a card, because he doesn't speak. The telescope's own card is unchanged. Checked at 320, 375 and 390 wide and on a phone's side, in a desktop browser drawing in software. Not yet on an iPhone.
+Button keeps his one small question, without a card, because he doesn't speak. The telescope's own card is unchanged. Checked at 320, 375 and 390 wide and on a phone's side, in a desktop browser drawing in software, then tried by Serena.
