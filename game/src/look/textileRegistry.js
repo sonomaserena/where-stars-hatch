@@ -1,4 +1,5 @@
-// The textile library: which maps each cloth uses, and its numbers. The maps are in assets/textures/pbr/, untouched,
+// The textile library: which maps each cloth uses, and its numbers. The game and the look-dev room both read this one file,
+// so a cloth has one set of numbers wherever it's drawn. The maps are in assets/textures/pbr/, untouched,
 // with their sources and licences in manifest.json. Every normal map is OpenGL.
 //
 //   roughness   the average the cloth should have. A map's own average (`mean`, measured) is divided out first, so 0.92
@@ -31,6 +32,8 @@ export const TEXTILES = {
 };
 export const TEX_SNOW_OVERLAY = { normal: 'tex_snow_overlay_normal.jpg', roughness: 'tex_snow_overlay_roughness.jpg' };
 export const filesOf = t => [t.map + '_normal.jpg', t.map + '_roughness.jpg', ...(t.ao ? [t.map + '_ao.jpg'] : [])];
+// what the hosted game calls a map (build.mjs ships them all, and the phone only fetches the ones a cloth asks for)
+export const assetOf = file => 'cloth-' + file.replace(/\.\w+$/, '');
 export const HAIR = Object.keys(TEXTILES).filter(id => TEXTILES[id].hair), HAIR_FILES = HAIR.flatMap(id => filesOf(TEXTILES[id]));
 export const ALL_FILES = [...Object.values(TEXTILES).flatMap(filesOf), ...Object.values(TEX_SNOW_OVERLAY)];
 

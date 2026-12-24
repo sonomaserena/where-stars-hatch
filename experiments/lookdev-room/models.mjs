@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
 const root = new URL('../../', import.meta.url).pathname, need = createRequire(root + 'game/package.json'), get = async n => import(need.resolve(n));
 const { NodeIO, Document } = await get('@gltf-transform/core'), { ALL_EXTENSIONS } = await get('@gltf-transform/extensions'), { MeshoptDecoder } = await get('meshoptimizer/decoder');
-await MeshoptDecoder.ready;
+const { MeshoptSimplifier: Simple } = await get('meshoptimizer/simplifier'); await Promise.all([MeshoptDecoder.ready, Simple.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }), out = process.argv[2];
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
 
@@ -55,7 +55,13 @@ for (const [name, file, scale] of [['recipe-book', 'assets/mallow/props/CH-22-re
   const d = await io.read(root + file); for (const n of d.getRoot().listNodes()) if (n.getMesh()) { for (const p of n.getMesh().listPrimitives()) { boxed(d, p, scale); p.setMaterial(d.createMaterial(n.getName())); } }
   await save(d, name);
 }
+// the same shape with fewer points: only where the outline, the shading and the painted colours stay put without them
+function lighten(doc, prim, triangles) {
+  const get = s => prim.getAttribute(s).getArray(), P = Float32Array.from(get('POSITION')), n = P.length / 3, N = get('NORMAL'), U = get('TEXCOORD_0'), At = new Float32Array(n * 5); for (let i = 0; i < n; i++) At.set([N[i * 3], N[i * 3 + 1], N[i * 3 + 2], U[i * 2], U[i * 2 + 1]], i * 5);
+  const [idx] = Simple.simplifyWithAttributes(Uint32Array.from(prim.getIndices().getArray()), P, 3, At, 5, [0.05, 0.05, 0.05, 0.5, 0.5], null, triangles * 3, 1, ['Permissive']), to = new Map(); for (const i of idx) if (!to.has(i)) to.set(i, to.size);
+  for (const s of prim.listSemantics()) { const a = prim.getAttribute(s), src = a.getArray(), w = a.getElementSize(), arr = new src.constructor(to.size * w); for (const [i, v] of to) for (let k = 0; k < w; k++) arr[v * w + k] = src[i * w + k]; a.setArray(arr); } prim.getIndices().setArray(Uint16Array.from(idx, i => to.get(i)));
+}
 // what stands under the trees and hangs in them, with their own painted colours
-for (const [name, file] of [['lantern', 'assets/lantern/PRP-008-lantern-r01.glb'], ['stone', 'assets/stone/NAT-001-stone-r01.glb'], ['mushrooms', 'assets/mushrooms/BOT-025-mushrooms-r01.glb']]) {
-  const d = await io.read(root + file); for (const n of d.getRoot().listNodes()) if (n.getMesh()) for (const p of n.getMesh().listPrimitives()) boxed(d, p, 0.3); await save(d, name);
+for (const [name, file, light] of [['lantern', 'assets/lantern/PRP-008-lantern-r01.glb'], ['stone', 'assets/stone/NAT-001-stone-r01.glb'], ['mushrooms', 'assets/mushrooms/BOT-025-mushrooms-r01.glb'], ['boulder', 'assets/stone/NAT-001-stone-r01.glb', 1500]]) {
+  const d = await io.read(root + file); for (const n of d.getRoot().listNodes()) if (n.getMesh()) for (const p of n.getMesh().listPrimitives()) { boxed(d, p, 0.3); if (light) lighten(d, p, light); } await save(d, name);
 }

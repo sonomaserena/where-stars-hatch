@@ -28,22 +28,22 @@ export function nature({ pc, app, make, hill }) {
 
   // One blade: a rounded strip that leans out and droops, dark at the root and bright at the tip. Its two edges face a little
   // apart so it catches light like a rolled strip of felt, and all of it faces mostly up so a tuft shades as one soft thing
-  function blade(o, [x, z], turn, tall, reach, wide, steps, root, tip) {
+  function blade(o, [x, z], turn, tall, reach, wide, steps, root, tip, point = false) {      // point: ends in one point instead of a small blunt edge
     const s = Math.sin(turn), c = Math.cos(turn), first = o.pos.length / 3;
     for (let i = 0; i <= steps; i++) { const t = i / steps, out = reach * t * t, y = tall * (t - 0.28 * (reach / tall) * t ** 3), w = wide * (i === steps ? 0.28 : 0.72 + 0.6 * t - 0.75 * t * t), k = blend(root, tip, t ** 0.8);
-      for (const e of [-1, 1]) { o.pos.push(x + s * out + c * e * w, y, z + c * out - s * e * w); const n = [c * e * 0.55 + s * 0.25, 0.8, -s * e * 0.55 + c * 0.25], l = Math.hypot(...n); o.nor.push(...n.map(v => v / l)); o.uv.push(e * w, t * tall); o.col.push(...k, 1); }
-      if (i) { const a = first + i * 2; o.idx.push(a - 2, a - 1, a, a - 1, a + 1, a); } }
+      for (const e of point && i === steps ? [0] : [-1, 1]) { o.pos.push(x + s * out + c * e * w, y, z + c * out - s * e * w); const n = [c * e * 0.55 + s * 0.25, 0.8, -s * e * 0.55 + c * 0.25], l = Math.hypot(...n); o.nor.push(...n.map(v => v / l)); o.uv.push(e * w, t * tall); o.col.push(...k, 1); }
+      if (i) { const a = first + i * 2; o.idx.push(a - 2, a - 1, a); if (!point || i < steps) o.idx.push(a - 1, a + 1, a); } }
   }
   const fresh = () => ({ pos: [], nor: [], uv: [], col: [], idx: [] });
-  function tuft(seed, n, tall, steps = 3) { const r = seeded(seed), o = fresh(); for (let i = 0; i < n; i++) { const a = i / n * TAU + r() * 0.9, d = 0.035 * r(), h = tall * (0.55 + 0.45 * r()) * (i % 3 ? 1 : 0.7); blade(o, [Math.sin(a) * d, Math.cos(a) * d], a, h, h * (0.25 + 0.75 * r()), 0.0105 + 0.004 * r(), steps, [0.36, 0.42, 0.26], blend([0.72, 0.88, 0.55], [1, 1, 0.80], r())); } return mesh(o); }
-  function sprig() { const r = seeded(77), o = fresh(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + r(); blade(o, [Math.sin(a) * 0.003, Math.cos(a) * 0.003], a, 0.010 + 0.006 * r(), 0.007 + 0.005 * r(), 0.0040, 2, [0.50, 0.54, 0.36], [1, 1, 0.8]); } return mesh(o); }
+  function tuft(seed, n, tall, steps = 3, wide = 1, point = false) { const r = seeded(seed), o = fresh(); for (let i = 0; i < n; i++) { const a = i / n * TAU + r() * 0.9, d = 0.035 * r(), h = tall * (0.55 + 0.45 * r()) * (i % 3 ? 1 : 0.7); blade(o, [Math.sin(a) * d, Math.cos(a) * d], a, h, h * (0.25 + 0.75 * r()), (0.0105 + 0.004 * r()) * wide, steps, [0.36, 0.42, 0.26], blend([0.72, 0.88, 0.55], [1, 1, 0.80], r()), point); } return mesh(o); }
+  function sprig(n = 8, steps = 2) { const r = seeded(77), o = fresh(); for (let i = 0; i < n; i++) { const a = i / n * TAU + r(); blade(o, [Math.sin(a) * 0.003, Math.cos(a) * 0.003], a, 0.010 + 0.006 * r(), 0.007 + 0.005 * r(), 0.0040 * 8 / n, steps, [0.50, 0.54, 0.36], [1, 1, 0.8]); } return mesh(o); }
   function daisy() {
     const o = fresh(), top = 0.13, stem = [0.16, 0.27, 0.07], white = [0.93, 0.90, 0.82], gold = [0.85, 0.42, 0.04];
     for (const a of [0, TAU / 3, 2 * TAU / 3]) blade(o, [Math.sin(a) * 0.002, Math.cos(a) * 0.002], a, top, 0.0005, 0.0038, 2, stem, stem); for (const a of [0.6, 3.6]) blade(o, [0, 0], a, 0.04, 0.05, 0.012, 4, stem, [0.24, 0.38, 0.11]);
     const pad = (cx, cz, dir, long, wide, high, y, c) => { const f = o.pos.length / 3, R = 10; o.pos.push(cx, y + high, cz); o.nor.push(0, 1, 0); o.uv.push(cx, cz); o.col.push(...c, 1); for (let i = 0; i < R; i++) { const a = i / R * TAU, u = Math.cos(a) * long, v = Math.sin(a) * wide, px = Math.sin(dir) * u + Math.cos(dir) * v, pz = Math.cos(dir) * u - Math.sin(dir) * v, l = Math.hypot(px, 0.02, pz); o.pos.push(cx + px, y, cz + pz); o.nor.push(px / l * 0.6, 0.8, pz / l * 0.6); o.uv.push(cx + px, cz + pz); o.col.push(...c.map(x => x * 0.86), 1); o.idx.push(f, f + 1 + i, f + 1 + (i + 1) % R); } };
     for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; pad(Math.sin(a) * 0.026, Math.cos(a) * 0.026, a, 0.019, 0.0135, 0.006, top + (i % 2) * 0.0015, white); } pad(0, 0, 0, 0.0125, 0.0125, 0.009, top + 0.005, gold); return mesh(o);
   }
-  const field = [], leaves = [], leafy = (color, o = {}) => { const m = make('MAT_MOSS_TERRAIN', { color, tile: 6, vertexColor: true, fuzz: 0.35, snow: 0.55, ...o }); m.cull = pc.CULLFACE_NONE; m.update(); leaves.push(m); return m; };      // both faces keep the blade's own upward light. Turning it over for the back made half the grass black
+  const near = [], field = [], leaves = [], leafy = (color, o = {}) => { const m = make('MAT_MOSS_TERRAIN', { color, tile: 6, vertexColor: true, fuzz: 0.35, snow: 0.55, ...o }); m.cull = pc.CULLFACE_NONE; m.update(); leaves.push(m); return m; };      // both faces keep the blade's own upward light. Turning it over for the back made half the grass black
 
   // ---------- the stump ----------
   const mossy = (a, y) => { const x = Math.cos(a), z = Math.sin(a), low = 1 - y / 0.30; return ease(0.52, 0.64, 0.55 * noise(x * 1.7 + 5, z * 1.7 + 9) + 0.30 * noise(x * 6 + y * 9, z * 6 + 3 - y * 7) + 0.15 * noise(x * 17 + y * 26, z * 17 - y * 19) + 0.30 * low - 0.16); };
@@ -69,25 +69,26 @@ export function nature({ pc, app, make, hill }) {
   }
 
   // ---------- cushions of moss: a heap of soft knobs with short sprigs standing all over it ----------
-  function moss(parent, [cx, cz], wide, high, seed) {
-    const r = seeded(seed), knobs = [...Array(9)].map((_, i) => { const a = i * 2.4 + r(), d = i ? Math.sqrt(i / 9) * 0.72 : 0; return [Math.cos(a) * d, Math.sin(a) * d, 0.30 + 0.16 * r(), 0.65 + 0.35 * r()]; }), N = 44, o = { pos: [], uv: [], col: [], idx: [] }, many = [], deep = [0.42, 0.46, 0.30], bright = [1, 1, 0.82];
+  // light: the same cushion and the same lawn with fewer points in each blade, for the Nest, which has plenty else to draw
+  function moss(parent, [cx, cz], wide, high, seed, light = false) {
+    const r = seeded(seed), knobs = [...Array(9)].map((_, i) => { const a = i * 2.4 + r(), d = i ? Math.sqrt(i / 9) * 0.72 : 0; return [Math.cos(a) * d, Math.sin(a) * d, 0.30 + 0.16 * r(), 0.65 + 0.35 * r()]; }), N = light ? 26 : 44, o = { pos: [], uv: [], col: [], idx: [] }, many = [], deep = [0.42, 0.46, 0.30], bright = [1, 1, 0.82];
     const rise = (x, z) => { let h = 0; for (const [kx, kz, w, t] of knobs) h = Math.max(h, t * Math.sqrt(Math.max(0, 1 - ((x - kx) ** 2 + (z - kz) ** 2) / (w * w * 1.5)))); return h * (1 - 0.35 * Math.hypot(x, z)); };
     for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const x = (i / N * 2 - 1) * 1.15, z = (j / N * 2 - 1) * 1.15, h = rise(x, z), wx = cx + x * wide, wz = cz + z * wide, y = hill(wx, wz) + (h > 0 ? h * high : -0.02); o.pos.push(wx, y, wz); o.uv.push(wx, -wz); o.col.push(...blend(deep, bright, ease(0.1, 0.9, h)), 1); if (j < N && i < N) { const a = j * (N + 1) + i, b = a + N + 1; o.idx.push(a, b, a + 1, a + 1, b, b + 1); } }
-    o.nor = pc.calculateNormals(o.pos, o.idx); const n = Math.round(wide * wide * 15000); for (let i = 0; i < n; i++) { const k = Math.floor(r() * (N + 1) ** 2) * 3; if (o.pos[k + 1] < hill(o.pos[k], o.pos[k + 2]) + 0.004) continue; place(many, [o.pos[k] + (r() - 0.5) * 0.012, o.pos[k + 1] - 0.003, o.pos[k + 2] + (r() - 0.5) * 0.012], new pc.Vec3(o.nor[k], o.nor[k + 1], o.nor[k + 2]), r() * 360, 0.7 + 0.8 * r()); }
-    put('moss', mesh(o), leafy('#787f35', { tile: 5 }), parent); put('moss sprigs', sprig(), leafy('#8b9140'), parent, { many, shade: false });
+    o.nor = pc.calculateNormals(o.pos, o.idx); const n = Math.round(wide * wide * (light ? 9000 : 15000)); for (let i = 0; i < n; i++) { const k = Math.floor(r() * (N + 1) ** 2) * 3; if (o.pos[k + 1] < hill(o.pos[k], o.pos[k + 2]) + 0.004) continue; place(many, [o.pos[k] + (r() - 0.5) * 0.012, o.pos[k + 1] - 0.003, o.pos[k + 2] + (r() - 0.5) * 0.012], new pc.Vec3(o.nor[k], o.nor[k + 1], o.nor[k + 2]), r() * 360, 0.7 + 0.8 * r()); }
+    put('moss', mesh(o), leafy('#787f35', { tile: 5 }), parent, { shade: !light }); { const e = put('moss sprigs', light ? sprig(5) : sprig(), leafy('#8b9140'), parent, { many, shade: false }); if (light) near.push(far => { e.enabled = far < 2; }); }
   }
 
   // ---------- the meadow: clumps with bare ground between. keep: circles of [x, z, radius] where nothing grows; lush: thicker here ----------
-  function meadow(parent, keep, { wide = 6.8, most = 1500, lush = () => 0 } = {}) {
-    const r = seeded(5), kinds = [tuft(3, 15, 0.165), tuft(8, 13, 0.13), tuft(21, 10, 0.09, 2)], lots = [[], [], []], flowers = []; let made = 0;
+  function meadow(parent, keep, { wide = 6.8, most = 1500, lush = () => 0, light = false } = {}) {
+    const r = seeded(5), kinds = light ? [tuft(3, 15, 0.165, 2), tuft(8, 13, 0.13, 2), tuft(21, 10, 0.09, 1)] : [tuft(3, 15, 0.165), tuft(8, 13, 0.13), tuft(21, 10, 0.09, 2)], lots = [[], [], []], flowers = []; let made = 0;
     for (let i = 0; i < most * 8 && made < most; i++) {
       const d = wide * r() ** 0.85, a = r() * TAU, x = Math.cos(a) * d, z = Math.sin(a) * d - 0.4, here = noise(x * 0.95 + 20, z * 0.95 + 4) * 0.65 + noise(x * 2.6 + 3, z * 2.6) * 0.35 + lush(x, z); if (keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr) || here < 0.44 + 0.08 * r()) continue;
       const lean = new pc.Vec3((r() - 0.5) * 0.2, 1, (r() - 0.5) * 0.2).normalize(), kind = here > 0.57 ? 0 : here > 0.51 ? 1 : 2; place(lots[kind], [x, hill(x, z) - 0.006, z], lean, r() * 360, 0.8 + 0.5 * r()); made++;
       if (here > 0.5 && r() < 0.028 && !keep.some(([kx, kz, kr]) => Math.hypot(x + 0.05 - kx, z + 0.06 - kz) < kr + 0.12)) place(flowers, [x + 0.05, hill(x, z) - 0.005, z + 0.06], new pc.Vec3((r() - 0.5) * 0.4, 1, 0.25).normalize(), r() * 360, 0.85 + 0.4 * r());
     }
-    const green = leafy('#92a24a'); const keepIt = e => { const mi = e.render.meshInstances[0]; field.push({ e, mi, n: mi.instancingCount }); }; lots.forEach((many, i) => many.length && keepIt(put('grass', kinds[i], green, parent, { many, shade: false }))); keepIt(put('daisies', daisy(), leafy('#fdfdfd', { snow: 0.3 }), parent, { many: flowers, shade: false })); return { tufts: made, daisies: flowers.length / 16, grassTriangles:
+    const green = leafy('#92a24a'), thin = light && [[tuft(3, 15, 0.165, 2, 1, true), tuft(8, 13, 0.13, 2, 1, true), tuft(21, 10, 0.09, 1, 1, true)], [tuft(3, 11, 0.165, 1, 1.35), tuft(8, 9, 0.13, 1, 1.4), tuft(21, 7, 0.09, 1, 1.4)]]; const keepIt = e => { const mi = e.render.meshInstances[0]; field.push({ e, mi, n: mi.instancingCount }); }; lots.forEach((many, i) => { if (!many.length) return; const e = put('grass', kinds[i], green, parent, { many, shade: false }); keepIt(e); if (thin) near.push(far => { e.render.meshInstances[0].mesh = far ? thin[far > 1 ? 1 : 0][i] : kinds[i]; }); }); keepIt(put('daisies', daisy(), leafy('#fdfdfd', { snow: 0.3 }), parent, { many: flowers, shade: false })); return { tufts: made, daisies: flowers.length / 16, grassTriangles:
       lots.reduce((n, l, i) => n + l.length / 16 * kinds[i].primitive[0].count / 3, 0) };
   }
   // G01's winter grass has dried to straw, where the ground's own tint only cools it. Most of it is under the snow, and so are the daisies
-  return { mesh, put, stump, moss, meadow, season(name, tint) { const cold = name === 'winter'; for (const m of leaves) { m.setParameter('uSeasonTint', cold ? [2.05, 1.10, 1.45] : tint); m.setParameter('uSnowTake', cold ? 0.95 : 0.55); } for (const { e, mi, n } of field) { if (e.name === 'daisies') e.enabled = !cold; else mi.instancingCount = cold ? Math.round(n * 0.38) : n; } } };
+  return { mesh, put, stump, moss, meadow, weigh(far) { for (const f of near) f(far); }, season(name, tint) { const cold = name === 'winter'; for (const m of leaves) { m.setParameter('uSeasonTint', cold ? [2.05, 1.10, 1.45] : tint); m.setParameter('uSnowTake', cold ? 0.95 : 0.55); } for (const { e, mi, n } of field) { if (e.name === 'daisies') e.enabled = !cold; else mi.instancingCount = cold ? Math.round(n * 0.38) : n; } } };
 }

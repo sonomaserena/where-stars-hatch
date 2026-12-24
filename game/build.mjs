@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ALL_FILES, assetOf } from './src/look/textileRegistry.js';
 
 // The packed doll (D-063): h-doll-slim-half-light.glb with the Walk clip's forward travel baked out, packed by
 // tools/pack-model.mjs. Its geometry is already compressed, so it skips the byte-plane shuffle.
@@ -48,8 +49,50 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],
   'draco-js': ['draco/draco_decoder_gltf.js', '9927d2886d34906aec5258d091a162f3d9f59ab7e84fd6a81961987bca3c363f'],
   'draco-wasm': ['draco/draco_decoder_gltf.wasm', '39b78cec9398af525d76f7eecf336ccf829891cec9524905e55fe686499834bf'] } };
-// the bumps in the planet's ground (D-112): ambientCG's Moss002, CC0, as recorded in the folder's manifest.json. Hosted build only too
-const GROUND = { dir: new URL('../assets/textures/pbr/', import.meta.url).pathname, files: { 'moss-ground': ['mat_moss_terrain_normal.jpg', '258be705dbb6720c047851099a8f03e65a9589d08069f8205486dd2b6911da82'] } };
+const MAPS = {
+  'mat_fabric_woven_normal.jpg': 'd162cbb36e6fcf5b98b7a05c531cdd0f632b4e0438962d1159eacb995a9acdb9',
+  'mat_fabric_woven_roughness.jpg': 'b096c1ca167a67ac80fa0e83a30e1159bcfa1a28bd2de182bf4d9efc3916d812',
+  'mat_felt_body_normal.jpg': '50f2ea08a47cd14b6bef91c58eb75f9b02c39b79ac928449d5a0e324868b9bcd',
+  'mat_felt_body_roughness.jpg': '0a8212a9fefa07d76f4fb0c65b9b30466f438bc5418bedacfb37518891d1750c',
+  'mat_hair_braids_ao.jpg': 'a7a648d01ec4357395767178ad0c05addb3a898ede2a0225c8b3215d324c6f8e',
+  'mat_hair_braids_normal.jpg': '9948f600ed153f4ee4d8cd5767403042134cba3fd2f00911cd6454aa77d25ed2',
+  'mat_hair_braids_roughness.jpg': '23f2b3fc89891817ea4c831b3130928656005b0d5b738c4fe3279faf0f3db624',
+  'mat_hair_coils_tight_ao.jpg': 'd06700df0428bd1568108412e83e6f7fd9a92fb5b752d67445a958d3a2bb873f',
+  'mat_hair_coils_tight_normal.jpg': 'c1cc039f2281e69b7a61cc5db92560a3bff525d506dcfce7a6737fb9d948178b',
+  'mat_hair_coils_tight_roughness.jpg': '5abd151b853a5cc21e2ee2c8e4039f0d74037404cbc54b84d6e8e9370ae4dfa2',
+  'mat_hair_curls_defined_ao.jpg': '91f4a2c754f1f7d5548f37cd3c02ffae68d9f12933c4f3c7db4f70d4e43e8c31',
+  'mat_hair_curls_defined_normal.jpg': 'd9d8c6ab6f424972424868b655082d693d0a5d3b3aad6692614f585104894127',
+  'mat_hair_curls_defined_roughness.jpg': '4608afc8e606ad190d03bbe66ca8161963d54a6f5010ff53b238f6d617642515',
+  'mat_hair_locs_twists_ao.jpg': 'c2bff7556a82969db1d9add3952a45a2e474cad9aa81d7f3d970b2defd6e0931',
+  'mat_hair_locs_twists_normal.jpg': '94cebb2fe62f9ee23ed3239e90d52ad0d5f82ff91f9b6af3e857b328555ce171',
+  'mat_hair_locs_twists_roughness.jpg': 'b12b581adcdff03206c10fb7e03424dd8c1319f607f6ba4980f12b88f12a6e95',
+  'mat_knit_chunk_ao.jpg': 'b64c527d4a265407543f3e0bf582908fdd930f6d6d4b56779af6d96d7bcbfb7b',
+  'mat_knit_chunk_normal.jpg': '5345bcd20e4e29ede2b4cd82b6e7680b6dfad699a3d54b190477453b9c570d23',
+  'mat_knit_chunk_roughness.jpg': 'fe2cd076f5eef296db6fb820086aae598f17bf180a24f3ace8142c8679c6fa84',
+  'mat_leather_matte_normal.jpg': 'f526fd92efc8d7f30071c02ea72ec656b486466c8bbc05fca5b1ecf499b04147',
+  'mat_leather_matte_roughness.jpg': '7f976ab948bf9d1684dfa8fbd93209c325bcf844ed92f1be699159d3ce559538',
+  'mat_metal_muted_normal.jpg': '32e6c487ee11b64a0168f27464e76da341daab6b3da47a19d5dc58eb8998566e',
+  'mat_metal_muted_roughness.jpg': '83220efe6ae987a6c5645970c8827fc8acdcce4233ef022026aa4bb15917d8b6',
+  'mat_moss_terrain_normal.jpg': '258be705dbb6720c047851099a8f03e65a9589d08069f8205486dd2b6911da82',
+  'mat_moss_terrain_roughness.jpg': '0e70f34017c8a9d0c2ace219a416cd51cda1c4e69ab0c4f83e454818e2564ac6',
+  'mat_plaster_clay_normal.jpg': '3b61bd85b7fc52597373dfee7ee10f64dbe03cdc9abf2a35db866b6b8eb84fc6',
+  'mat_plaster_clay_roughness.jpg': 'c473eb89c1e9e9b71124153389024feda722f80462e329ecbdc8896764f9914c',
+  'mat_stone_cobble_ao.jpg': '44bad0a8aaae92f3d3c5d6b627bdc8435e3c346e042a768771e9c01ac0fb96fd',
+  'mat_stone_cobble_normal.jpg': '522107760489611ac339328471593e140a8bee2abf73fbe443d1444d78e2d54e',
+  'mat_stone_cobble_roughness.jpg': '507d6d56f532539a18667a90dca13f6faa41c8fc1dbfe0236599891e57edfc12',
+  'mat_wicker_reed_ao.jpg': '4f7957f25246e77c30f84972742b9acf00af81e5e8c190b06ab93974cd278f8e',
+  'mat_wicker_reed_normal.jpg': 'aa7b84c62b537b7c7109e688e87fac78627fdc229310ba138afb54a40a53d311',
+  'mat_wicker_reed_roughness.jpg': '6c108b49efd2ced377262f836a76694b15b4989642d9d8a48fd7a75eca52e149',
+  'mat_wood_painted_normal.jpg': '849c26f780a7df3415a529053dabb6c8e999ecf2518203888642ba6c5ffb66cb',
+  'mat_wood_painted_roughness.jpg': 'e60c926b2c04925358aa9efe901e00ce9eea1136c87498b96d4ccb9bb89cf735',
+  'mat_yarn_braid_ao.jpg': '8aa311d7da17d431e983a707b64ec5bd66500526197894b87682965c1f6ecd79',
+  'mat_yarn_braid_normal.jpg': 'd982c1751cc1020201c6e4558077fab0963fa50681170df2756e2aa756684609',
+  'mat_yarn_braid_roughness.jpg': '5de6078933d27d143bcb35aedf08b953c7c15b7c528de0659adb7387e76cb7a2',
+  'tex_snow_overlay_normal.jpg': 'd9a64899de7b75741f30ef8aae92e90d3713700a79408cc2ecbc8ac5ac76a407',
+  'tex_snow_overlay_roughness.jpg': '5934482323c16b44a04d91f6512d37f8fa5fb4cc2a8105316883fad3a806b2f4' };
+// every map in the textile library (D-111), by the names in src/look/textileRegistry.js, which the look-dev room reads too. A visit
+// fetches only the ones a cloth asks for: so far, the bumps in the planet's ground (D-112). Hosted build only too
+const CLOTH = { dir: new URL('../assets/textures/pbr/', import.meta.url).pathname, files: Object.fromEntries(ALL_FILES.map(f => [assetOf(f), [f, MAPS[f]]])) };
 // the trees and bushes, one file a season, and a visit asks for one (D-115). Baked by tools/bake-trees.mjs. Hosted build only too
 const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathname, files: { 'grove-spring': ['grove-spring.bin', '5cdf67ee59738a1cfba75b6276004e9f232bd75dd8c1845feb8dd12751064ec4'],
   'grove-summer': ['grove-summer.bin', 'cbfee9ebcdc5a5eeaf19a4ac5311a6c3daee634ef769fc7225202fff89d42be1'],
@@ -127,7 +170,7 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, GROUND, GROVE].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

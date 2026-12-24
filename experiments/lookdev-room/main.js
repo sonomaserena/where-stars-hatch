@@ -2,9 +2,9 @@
 // light. A standalone page. The game doesn't import it, and it only borrows Mrs. Birdsong's own files to stand her beside it.
 import * as pc from 'playcanvas';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
-import { TEXTILES, TEX_SNOW_OVERLAY, ALL_FILES, HAIR, HAIR_FILES, HAIR_DYES, SKIN_TONES } from './materials/textileRegistry.js';
-import { createFelt, LOOK } from './materials/felt.js';
-import { storybookRig } from './lighting/storybookRig.js';
+import { TEXTILES, TEX_SNOW_OVERLAY, ALL_FILES, HAIR, HAIR_FILES, HAIR_DYES, SKIN_TONES } from '../../game/src/look/textileRegistry.js';
+import { createFelt, LOOK } from '../../game/src/look/felt.js';
+import { storybookRig } from '../../game/src/look/storybookRig.js';
 import { nature } from './nature.js';
 import { grove } from './trees-in-room.js';
 import { PLANTS, TREES } from './trees.js';
@@ -86,7 +86,7 @@ meshy(bookFile, 0.5, n => once(n, () => n.startsWith('Thread') ? make('MAT_YARN_
 // ---------- the trees and bushes, one at a time, in the middle of the meadow ----------
 const trees = grove({ pc, app, make, mesh: grow.mesh, put: grow.put, hill, load }), GROVE = [...TREES.map(id => [id, PLANTS[id].name]), ['bushes', 'Bushes']];
 // ---------- the Nest, on a bank of its own ----------
-const home = nest({ pc, app, make, load });
+const home = nest({ pc, app, make, load, sun: rig.sun });
 
 // ---------- pincushions, one for each cloth in the registry, three to a row. Add a cloth there and its ball appears here ----------
 const cushions = new pc.Entity('pincushions'), HUE = { MAT_FELT_BODY: '#e2a367', MAT_KNIT_CHUNK: '#b99cc0', MAT_YARN_BRAID: '#b98d5c', MAT_FABRIC_WOVEN: '#7d8fb0', MAT_LEATHER_MATTE: '#8d5a3c', MAT_WOOD_PAINTED: '#8fae9f', MAT_WICKER_REED: '#c2935c', MAT_MOSS_TERRAIN: '#8f9a63', MAT_METAL_MUTED: '#c9a35c' }; cushions.setPosition(0, 0, -40); app.root.addChild(cushions); let pin;

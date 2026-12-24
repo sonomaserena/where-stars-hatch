@@ -40,6 +40,6 @@ test('the path keeps its own colour, and the ground says where it is', () => {
   assert.ok(alpha.includes(0) && alpha.includes(1));
 });
 test('the ground picture is the approved one, hosted, and the garden can open without it', () => {
-  assert.match(readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'), /'moss-ground': \['mat_moss_terrain_normal\.jpg', '258be705/);
+  assert.match(readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'), /'mat_moss_terrain_normal\.jpg': '258be705/);
   assert.match(readFileSync(new URL('../src/app/main.js', import.meta.url), 'utf8'), /mossReady\.then/);
 });

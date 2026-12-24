@@ -8,11 +8,15 @@ name: Deploy to Cloudflare
 
 on:
   push:
+    # the look-dev room shares its cloth and light with the game (game/src/look), so trying something there touches game/ too.
+    # Her game only hears of it once it's on main
+    branches-ignore: [lookdev-pbr]
     paths:
       - 'game/**'
       - 'assets/doll/**'
       - 'assets/places/**'
       - 'assets/trees/garden/**'
+      - 'assets/textures/pbr/**'
       - 'assets/hatchlings/*.glb'
       - 'assets/budlings/*.glb'
       - 'assets/residents/**'

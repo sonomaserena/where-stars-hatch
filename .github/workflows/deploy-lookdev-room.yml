@@ -8,6 +8,9 @@ on:
     branches: [lookdev-pbr]
     paths:
       - 'experiments/lookdev-room/**'
+      - 'game/src/look/**'
+      - 'assets/nest/**'
+      - 'assets/textures/pbr/**'
       - '.github/workflows/deploy-lookdev-room.yml'
 
 concurrency:

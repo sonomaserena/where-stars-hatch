@@ -2,11 +2,13 @@
 
 A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a phone, before any of it goes near the game. Built December 24, 2026, for crosswalk task t3u2rr. **Serena approved the textures and the meadow on December 24, 2026** ([D-111](../../design/decisions.md#d-111--the-look-dev-rooms-textures-are-approved)). The ground, grass and moss are now in the garden ([D-112](../../design/decisions.md#d-112--the-ground-grass-and-moss-go-in-the-garden)), as the game's own code.
 
-- `materials/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
+The cloth and the light are the game's own files now, in `game/src/look/`, and the room reads them from there ([D-125](../../design/decisions.md#d-125--one-cloth-one-light-and-a-lighter-nest)). A change made here for the room is a change for the garden, once it's on `main`.
+
+- `game/src/look/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
 - Stone and clay, from crosswalk task qwfaqc (December 24, 2026), for the Nest and the paths. Serena hasn't judged them yet.
-- `materials/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added.
-- `lighting/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening.
+- `game/src/look/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added. `round: true` is for the planet, where up is away from its middle.
+- `game/src/look/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening. The garden keeps its own sun and hands it over (`sun`).
 - `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
 - `nature.js`: the stump, moss, grass and daisies, made in code, from crosswalk task yq2nib.
 - `main.js`, `page.html`: the room and its drawer. `setDollSkinTone(hex)` is new and lives here. The game has no such function.
@@ -37,7 +39,7 @@ In the room: the test doll, Mallow's recipe book, a stump with moss, a wicker ba
 
 ## The Nest
 
-The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf3s35. Built December 24, 2026. **Serena accepted it the same day** ([D-124](../../design/decisions.md#d-124--the-nest-accepted-and-its-props-sculpted)): "it literally looks damn near like the concept sheet itself!" The sculpted props below came after that and wait for her eye. It follows `concept-art/places/ARC-018-exterior-r01.png` and its two other pages. `nest.js` holds the shapes, `nest-in-room.js` the cloths, light, seasons and moments. It's all made in code but the boulders, which are the Whispering Tree's stone, and the props.
+The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf3s35. Built December 24, 2026. **Serena accepted it the same day** ([D-124](../../design/decisions.md#d-124--the-nest-accepted-and-its-props-sculpted)): "it literally looks damn near like the concept sheet itself!" The sculpted props below came after that, and crosswalk task qjztfp records that she looked them over on her iPhone and gave the go-ahead. It follows `concept-art/places/ARC-018-exterior-r01.png` and its two other pages. `nest.js` holds the shapes, `nest-in-room.js` the cloths, light, seasons and moments. It's all made in code but the boulders, which are the Whispering Tree's stone, and the props.
 
 - **Moments:** the house, She's out, Reading in the rain, You've been asked in, The door open. `STATES` in `nest.js` says what each one gives away, and `check.mjs` holds it to that: no light, smoke or boots while she's out, one shadow and only when she's reading, none once you've been asked in. The door opens on a curtain with a warm glow behind it. There is no room.
 - **The roof:** her own five ends of yarn are always there. Yours go in one at a time, in the order in `STRANDS`, up to 13. The game must never take one out. Going back to **A new friend's roof** only shows an earlier day.
@@ -47,7 +49,20 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 - **The slippers, boots, chairs and telescope** are Meshy sculpts, cut from her own paintings by `cut_props.py`: the shoes from the doorstep panel, the chairs from You've been asked in, the telescope from `CH-02-mrs-birdsong.png`. They cost 100 credits, and the sculpts and their records are in `assets/nest/meshy/`. `nest_props.py` readies them. Meshy printed a weave over everything, so its shapes are kept and the room's own cloths go on top. It also mends a half-made plank in the chair's seat, sews real yarn stitches along the line of the painted ones, and adds loose wool to the shoes. Run it again after changing it; it only reads the sculpts.
 - **The sheet has two kinds of chair.** She's home shows a kitchen chair with a rose gingham cushion. These are the armchairs from You've been asked in.
 - **Short of the sheet:** no painted clouds, no fox at the open door, and Mrs. Birdsong waves you in without holding the curtain, because she has no clip for that. The ivy's leaves are plainer than the crinkled ones painted, and there's moss on the step but less of it.
-- **Weight:** about 780,000 triangles in summer, counting its grass and every prop, though the chairs, boots and telescope are never all out at once. That's more than twice a tree in its meadow. It hasn't been timed on a real phone.
+- **It's drawn from one packed file,** `assets/nest/garden/nest.bin`, the same one the garden will open (`game/src/look/nestPack.js`). After changing `nest.js`, `trees.js` or a prop, run `node tools/bake-nest.mjs` in `game/`. A test fails if you forget. It holds the house four times over: close by, with the whole house in view, across the garden and far off. Points are only taken out where a surface would move by less than a few millimetres. Pieces that share a cloth are joined, and one plain shape throws the whole house's shadow.
+- **Weight,** in triangles and separate drawings for one picture, shadow included, summer unless it says so:
+
+| What you're looking at | As she approved it | Now |
+| --- | --- | --- |
+| The house | 1,177,000 in 79 | 385,000 in 36 |
+| The house in winter | 795,000 in 74 | 206,000 in 35 |
+| You've been asked in | 1,290,000 in 108 | 416,000 in 59 |
+| She's out, with Mrs. Birdsong at the telescope | 1,646,000 in 121 | 827,000 in 78 |
+| Across the garden | 1,213,000 in 82 | 209,000 in 31 |
+| Far off | 1,213,000 in 82 | 161,000 in 30 |
+
+  Most of what's left when she's out is Mrs. Birdsong herself. The room's own grass is in these numbers, and the garden has its own. `node weigh.cjs '[{"view":"nest","moment":"house","season":"summer"}]'` measures any view, and `EACH=12` lists the heaviest things in it. These are counts. It hasn't been timed on a real phone.
+- **What changed to the eye:** set beside the approved pictures at a phone's sharpness, nothing we could find from the front in each season, or close up by the slippers. Far off, each lavender, clover and seed head becomes a few fat beads, and the roof keeps a quarter of its loose fibres, each thicker.
 
 ## Where it departs from the task, and why
 

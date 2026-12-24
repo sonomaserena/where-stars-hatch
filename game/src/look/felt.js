@@ -1,17 +1,25 @@
 // Felt for the whole textile library: PlayCanvas's own StandardMaterial and sheen, with a few of its shader pieces swapped,
-// so shadows, fog, lightmaps and skinning all still come from the engine. Look-dev only. The game's approved cloth is in
-// game/src/render/felt-yarn.js and felt-skin.js, and nothing here touches it.
+// so shadows, fog, lightmaps and skinning all still come from the engine. The one copy: the look-dev room draws with it, and the
+// garden's lawn and trees (render/meadow.js, render/grove.js) take their numbers from it. The people's approved cloth is
+// in render/felt-yarn.js and felt-skin.js, and nothing here touches it.
 //
-//   const felt = createFelt(pc, app);  felt.snowMaps(normal, roughness);
+//   const felt = createFelt(pc, app);          round: true on the planet, where up is away from its middle
+//    felt.snowMaps(normal, roughness);
 //   const m = felt.make('MAT_KNIT_CHUNK', { maps, color: '#b79ac0' });
 //   felt.applyTint(m, '#895537');  felt.set({ fuzz: 0.65, grain: 0.1, snow: 1, season: '#e8b27a', wet: 0 });
 import { TEXTILES, filesOf } from './textileRegistry.js';
+import { hemisphere } from './storybookRig.js';
 
-// how big Mrs. Birdsong's fibres are: 0.64 / 0.42 of her tile to a scene unit, from game/src/render/felt-skin.js
+// how big Mrs. Birdsong's fibres are: 0.64 / 0.42 of her tile to a scene unit, from render/felt-skin.js
 const WOOL = 1.524;
 export const LOOK = { fuzz: 0.65, fuzzPower: 2.6, fuzzTint: '#FFF4E0', wrap: 0.25, shadowTint: '#6B4433', shadowBlend: 0.18, grain: 0.10, sheenGloss: 0.2, even: 0.66, wetDark: 0.15, wetGloss: 0.18 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = h => rgb(h).map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4), f = x => x.toFixed(4);
 
+export const NOISE = `float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float folkNoise(highp vec3 p) { highp vec3 i = floor(p), u = fract(p); u = u * u * (3.0 - 2.0 * u);
+  return mix(mix(mix(folkHash(i), folkHash(i + vec3(1,0,0)), u.x), mix(folkHash(i + vec3(0,1,0)), folkHash(i + vec3(1,1,0)), u.x), u.y),
+             mix(mix(folkHash(i + vec3(0,0,1)), folkHash(i + vec3(1,0,1)), u.x), mix(folkHash(i + vec3(0,1,1)), folkHash(i + vec3(1,1,1)), u.x), u.y), u.z); }
+`;
 // Nothing here touches the step that bends a body. The first build did, and on Serena's iPhone everything with bones vanished
 // (December 24, 2026). The grain finds its place from the cloth's own coordinates instead, so it still bends with it.
 const PS_DECLARE = `
@@ -20,11 +28,7 @@ uniform vec3 uFuzzTint, uShadowTint, uSeasonTint;
 uniform float uSnowAmount, uSnowTake, uSeasonTake, uRainWetness, uWetTake, uCrevice, uMottle, uFleck;
 uniform vec3 uPale; uniform sampler2D uSnowNormal, uSnowRoughness, uWool;
 float dSnow = 0.0, dSheer = 1.0, dSewn = 0.0;
-float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
-float folkNoise(highp vec3 p) { highp vec3 i = floor(p), u = fract(p); u = u * u * (3.0 - 2.0 * u);
-  return mix(mix(mix(folkHash(i), folkHash(i + vec3(1,0,0)), u.x), mix(folkHash(i + vec3(0,1,0)), folkHash(i + vec3(1,1,0)), u.x), u.y),
-             mix(mix(folkHash(i + vec3(0,0,1)), folkHash(i + vec3(1,0,1)), u.x), mix(folkHash(i + vec3(0,1,1)), folkHash(i + vec3(1,1,1)), u.x), u.y), u.z); }
-`;
+${NOISE}`;
 // the last thing the front end works out, so colour, normal and gloss are all in hand
 const SURFACE = `
 void getEmission() {
@@ -65,7 +69,7 @@ void getEmission() {
     litArgs_gloss = mix(litArgs_gloss, 1.0 - clamp(texture2D(uSnowRoughness, at).r * 1.15, 0.0, 1.0), dSnow);
   }
 }`;
-const WRAPPED = `
+export const WRAPPED = `
 float getLightDiffuse(vec3 worldNormal, vec3 viewDir, vec3 lightDirNorm) { return max((dot(worldNormal, -lightDirNorm) + ${f(LOOK.wrap)}) / ${f(1 + LOOK.wrap)}, 0.0); }`;
 // shade leans warm without getting darker, then the loose fibres at the edge catch whatever light there is
 const FINISH = `
@@ -85,13 +89,19 @@ void getAlbedo() {
   vec3 thread = mix(mix(${glsl(THREAD[0])}, ${glsl(THREAD[1])}, min(sewn.b / 0.8, 1.0)) * uThreadDeep, ${glsl(THREAD[2])}, smoothstep(0.82, 0.93, sewn.b));
   dSewn = smoothstep(0.08, 0.92, sewn.g); dAlbedo = mix(material_diffuse * mix(vec3(1.0), vec3(1.03, 0.52, 0.50), sewn.r), thread, dSewn);
 }`;
+// On the planet up is away from its middle. The room is flat, and there every piece stays exactly as Serena approved it
+const ROUND = [
+  ['up = dVertexNormalW.y * 0.7 + litArgs_worldNormal.y * 0.3;', 'up = dot(dVertexNormalW * 0.7 + litArgs_worldNormal * 0.3, normalize(vPositionW));'],
+  ['vec2 at = vPositionW.xz * 1.3;', 'vec3 sky = normalize(vPositionW), east = normalize(cross(vec3(0.31, 0.17, 0.94), sky)), south = cross(east, sky); vec2 at = vec2(dot(vPositionW, vec3(0.8, 0.6, 0.0)), dot(vPositionW, vec3(0.0, 0.6, 0.8))) * 1.3;'],
+  ['vec3(bump.x, 0.0, -bump.y) * 0.7', '(east * bump.x - south * bump.y) * 0.7'],
+];
 const swap = (text, a, b) => { if (!text.includes(a)) throw new Error('PlayCanvas changed a shader piece: ' + a); return text.replace(a, b); };
 
-export function createFelt(pc, app) {
+export function createFelt(pc, app, { round = false } = {}) {
   const device = app.graphicsDevice, stock = pc.ShaderChunks.get(device, pc.SHADERLANGUAGE_GLSL), made = new Set();
   const world = (name, value) => device.scope.resolve(name).setValue(value);
   const pieces = {
-    litUserDeclarationPS: PS_DECLARE, emissivePS: SURFACE, lightDiffuseLambertPS: WRAPPED,
+    litUserDeclarationPS: PS_DECLARE, emissivePS: round ? ROUND.reduce((t, [a, b]) => swap(t, a, b), SURFACE) : SURFACE, ...(round ? { ambientPS: hemisphere(true) } : {}), lightDiffuseLambertPS: WRAPPED,
     combinePS: swap(stock.get('combinePS'), 'vec3 combineColor', FINISH + '\nvec3 combineColor').replace(/return ret;/, 'return folkFinish(ret);'),
     glossPS: swap(stock.get('glossPS'), 'dGlossiness = 1.0 - dGlossiness;', 'dGlossiness = clamp(1.0 - dGlossiness, 0.01, 1.0);'),
   };

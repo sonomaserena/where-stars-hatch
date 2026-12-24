@@ -1,19 +1,16 @@
 // Draws the ground, grass, moss and daisies (D-112) in the felt Serena approved in the look-dev room (D-111). The numbers for the
-// look are that room's (experiments/lookdev-room/materials/felt.js and textileRegistry.js, MAT_MOSS_TERRAIN), set for the
-// garden's own light. The planet is round, so "up" is away from its middle, and the ground's bumps are laid from three sides.
+// look are the room's own, read from the same files (look/felt.js, and MAT_MOSS_TERRAIN in look/textileRegistry.js). Only what's set
+// here is the garden's, for its own light. The planet is round, so "up" is away from its middle, and the ground's bumps are laid from three sides.
 import { inSight, PATCHES } from '../core/meadow.js';
+import { LOOK as FELT, NOISE, WRAPPED } from '../look/felt.js';
+import { TEXTILES } from '../look/textileRegistry.js';
 
 const f = x => x.toFixed(4), lin = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
-export const LOOK = { fuzz: 0.65, fuzzPower: 2.6, fuzzTint: '#d9dcae', wrap: 0.25, shadowTint: '#6B4433', shadowBlend: 0.18, mottle: 0.5, bump: 0.95, tile: 1.2, even: 0.74 };
+const MOSS = TEXTILES.MAT_MOSS_TERRAIN;
+export const LOOK = { ...FELT, mottle: MOSS.mottle, bump: MOSS.bump, fuzzTint: '#d9dcae', tile: 1.2, even: 0.74 };
 // from the room, each multiplied into the summer colour. In winter the grass has dried to straw, as on G01
 export const YEAR = { spring: { ground: [1.02, 1.16, 0.82] }, summer: { ground: [1, 1, 1] }, autumn: { ground: [1.55, 0.92, 0.50] }, winter: { ground: [0.90, 0.96, 1.0], leaf: [1.75, 1.12, 1.15], snow: 0.85 } };
 
-// also what the trees are drawn with (grove.js)
-export const NOISE = `float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
-float folkNoise(highp vec3 p) { highp vec3 i = floor(p), u = fract(p); u = u * u * (3.0 - 2.0 * u);
-  return mix(mix(mix(folkHash(i), folkHash(i + vec3(1,0,0)), u.x), mix(folkHash(i + vec3(0,1,0)), folkHash(i + vec3(1,1,0)), u.x), u.y),
-             mix(mix(folkHash(i + vec3(0,0,1)), folkHash(i + vec3(1,0,1)), u.x), mix(folkHash(i + vec3(0,1,1)), folkHash(i + vec3(1,1,1)), u.x), u.y), u.z); }
-`;
 const DECLARE = `
 uniform float uFuzzTake, uSnow, uSnowTake, uSeasonTake, uGround, uReady, uMoon, uDusk; uniform vec3 uSeason, uFuzzTint; uniform sampler2D uMoss;
 float dSnow = 0.0;
@@ -38,8 +35,6 @@ void getEmission() {
     dSnow = smoothstep(line, line + 0.22, flat_ + (edge - 0.5) * 0.55); litArgs_albedo = mix(litArgs_albedo, vec3(0.80, 0.83, 0.90) * ${f(LOOK.even)}, dSnow);
   }
 }`;
-export const WRAPPED = `
-float getLightDiffuse(vec3 worldNormal, vec3 viewDir, vec3 lightDirNorm) { return max((dot(worldNormal, -lightDirNorm) + ${f(LOOK.wrap)}) / ${f(1 + LOOK.wrap)}, 0.0); }`;
 // shade leans warm without getting darker, then the loose fibres at the edge catch whatever light there is
 export const finish = (take = '1.0') => `
 vec3 folkFinish(vec3 color) {

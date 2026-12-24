@@ -3,7 +3,8 @@
 // What a surface is made of comes in the colour's fourth number, so bark, felt, wool snow, brass and glass share one cloth.
 import { TREES, BUSHES, RADIUS, frameAt } from '../core/world.js';
 import { v } from '../core/math.js';
-import { LOOK, NOISE, WRAPPED, finish } from './meadow.js';
+import { NOISE, WRAPPED } from '../look/felt.js';
+import { LOOK, finish } from './meadow.js';
 
 const f = x => x.toFixed(4), EVEN = 0.80, NEAR = { old: [8, 11, 14], tree: [5.6, 8, 11], bush: [3.2, 6.5, 10] }, CLOSEST = 2;     // metres; and how many trees at once get their closest version
 const DECLARE = `

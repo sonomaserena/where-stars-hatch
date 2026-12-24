@@ -1144,3 +1144,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Accepted:** the house, its seasons, its moments and its roof, in the look-dev room. It isn't in the garden yet, and its speed hasn't been measured on a phone.
 - **She asked for:** smaller slippers ("a bit large"), and Meshy for them and the other stand-ins.
 - **Done the same day:** the slippers, boots, armchairs and telescope, sculpted from her own paintings for 100 credits. How they were made is in [the room's notes](../experiments/lookdev-room/README.md#the-nest). They wait for her eye.
+
+## D-125 · One cloth, one light, and a lighter Nest
+
+**December 24, 2026. Crosswalk task qjztfp, step 1 of 2.** The task records that Serena looked over the finished look-dev build, sculpted props included, on her iPhone and gave the green light. So the Nest and its props are approved to go into the game.
+
+- **One copy.** The cloths, their shader, the storybook light and the packed Nest live in `game/src/look/`, and the look-dev room reads them from there. The lawn and the trees take their numbers from the same files and keep only what's theirs, such as the lawn's paler fuzz. `game/test/look.test.js` fails if a second copy turns up.
+- **The garden looks the same.** Every piece of shader the lawn, the trees and the room hand to the engine was compared before and after, and all of it was identical.
+- **The maps.** All 40 ship with the game from `assets/textures/pbr/`, each checked against its recorded checksum. A phone fetches only the ones a cloth asks for. So far that's one, for the ground.
+- **The Nest is about a third of its old weight,** and a seventh of it far off. The numbers are in [the room's notes](../experiments/lookdev-room/README.md#the-nest). They're counts, not timings: nobody has measured its speed on a real phone.
+- **Publishing.** The room now touches `game/`, so `deploy.yml` skips the `lookdev-pbr` branch. The private game changes only when something reaches `main`.
+- **Next, step 2 (task m1b0qb):** the house, the doll and the light go into the garden for Serena to try. The planet is round and 7 m to its middle, and the house is 4.6 m across, so its foot has to be bent to the ground, as the trees' feet are ([D-117](#d-117--the-gardens-trees-accepted-with-shade-under-them)).

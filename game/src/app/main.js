@@ -36,6 +36,7 @@ import { createSpeech } from './speech.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
 import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
+import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
 
 window.__wshRunning = true;
 const $ = id => document.getElementById(id);
@@ -110,7 +111,7 @@ const later = (after, keys) => HOST !== 'web' ? Promise.resolve(null) : after.th
 const HERS = [HER.FILE, 'felt-grain', 'draco-js', 'draco-wasm', HER.FILE + '-skin'], HIS = ['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'];
 const named = l => l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'skin', 'rod'].map((k, i) => [k, l[i]])), hillFirst = TRY?.place === 'hill';
 // the bumps in the ground (D-112), then the Angler, who you meet first, and his frog; then Mrs. Birdsong, and Button, who comes along with her
-const mossReady = later(first, ['moss-ground']).then(l => l?.[0]);
+const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])]).then(l => l?.[0]);
 const nearest = later(first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
 const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
 const frogReady = later(anglerReady, ['pond-frog']).then(l => l?.[0]), buttonReady = later(birdReady, ['resident-button']).then(l => l?.[0]);
