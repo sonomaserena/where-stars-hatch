@@ -1,0 +1,306 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Resident lineup: first full draft",
+ "plan": "COL-024-overview-r01",
+ "assignment": "COL-024-overview",
+ "family": "collection-lineup@1",
+ "layout": {
+  "counts": {
+   "lineup": 8,
+   "details": 4,
+   "materials": 8,
+   "members": 6
+  }
+ },
+ "artwork": [
+  {
+   "id": "member-1-founders",
+   "file": "member-1-founders.png",
+   "name": "member-1-founders",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "member-2-night-garden",
+   "file": "member-2-night-garden.png",
+   "name": "member-2-night-garden",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "member-3-orchard",
+   "file": "member-3-orchard.png",
+   "name": "member-3-orchard",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "member-4-path",
+   "file": "member-4-path.png",
+   "name": "member-4-path",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "member-5-music",
+   "file": "member-5-music.png",
+   "name": "member-5-music",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "member-6-old-things",
+   "file": "member-6-old-things.png",
+   "name": "member-6-old-things",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "member-7-wisp",
+   "file": "member-7-wisp.png",
+   "name": "member-7-wisp",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "member-8-you",
+   "file": "member-8-you.png",
+   "name": "member-8-you",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-silhouettes",
+   "file": "d-silhouettes.png",
+   "name": "d-silhouettes",
+   "origin": "Set by Claude Code from the approved character sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "portrait",
+   "file": "portrait.png",
+   "name": "portrait",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "bench",
+   "file": "bench.png",
+   "name": "bench",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "things",
+   "file": "things.png",
+   "name": "things",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "tea",
+   "file": "tea.png",
+   "name": "tea",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "sour",
+   "file": "sour.png",
+   "name": "sour",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "night",
+   "file": "night.png",
+   "name": "night",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "gills",
+   "file": "gills.png",
+   "name": "gills",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "reasons",
+   "file": "reasons.png",
+   "name": "reasons",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "dusk",
+   "file": "dusk.png",
+   "name": "dusk",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "lineup.lineup.member-1": {
+   "art": "member-1-founders",
+   "expect": "Mrs. Birdsong behind, the Angler in front of her, and Button on the crown of the straw hat.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-2": {
+   "art": "member-2-night-garden",
+   "expect": "The Mothkeeper behind, the Gardener in front.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-3": {
+   "art": "member-3-orchard",
+   "expect": "Juniper behind, Mallow in front.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-4": {
+   "art": "member-4-path",
+   "expect": "The Cartographer behind, Clover in front.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-5": {
+   "art": "member-5-music",
+   "expect": "Peregrine behind, Nettle in front and a little apart.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-6": {
+   "art": "member-6-old-things",
+   "expect": "Bramble behind, Fern in front.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-7": {
+   "art": "member-7-wisp",
+   "expect": "Wisp alone, floating, with a shadow on the ground beneath.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-8": {
+   "art": "member-8-you",
+   "expect": "The player doll standing left of centre, the right side of the frame left empty.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.silhouettes.silhouettes": {
+   "art": "d-silhouettes",
+   "expect": "All fifteen in value only at one scale on two ground lines, a dashed line at the player's height, the player in plum.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "lineup.distance.distance": {
+   "art": "portrait",
+   "expect": "Everybody on a grassy hill in late gold light as if for a group photograph, small as on a phone, the player still running in from the left, Button flying close to the lens, the Mothkeeper yawning, Clover crouched over a beetle, Wisp hovering well apart, Nettle at the far right edge half turned to go.",
+   "crop": {
+    "x": 62,
+    "y": 0,
+    "w": 1915,
+    "h": 1360
+   },
+   "fit": "cover"
+  },
+  "lineup.scale.with-resident": {
+   "art": "bench",
+   "expect": "The Angler on the low wooden bench on the pond's small plank dock, slid along to one end with a hand on the empty space beside them, looking up at the player doll, who has just arrived; Mrs. Birdsong knitting on a stool behind them, Button on the straw hat.",
+   "crop": {
+    "x": 40,
+    "y": 0,
+    "w": 1442,
+    "h": 1024
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-1": {
+   "art": "things",
+   "expect": "Three pairs of boots on a wooden step: one sage and one honey boot, a small pair of muddy pink ones, and a big brown pair.",
+   "crop": {
+    "x": 18,
+    "y": 118,
+    "w": 696,
+    "h": 820
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-2": {
+   "art": "things",
+   "expect": "Mallow's floury hand in its honey knit cuff holding out a small apple pastry with one very crisp golden corner, and the Angler's hand in olive felt reaching for it.",
+   "crop": {
+    "x": 736,
+    "y": 60,
+    "w": 693,
+    "h": 819
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-3": {
+   "art": "things",
+   "expect": "Close view of Nettle looking away, one plum earmuff pushed slightly back off the ear.",
+   "crop": {
+    "x": 1452,
+    "y": 50,
+    "w": 696,
+    "h": 823
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-4": {
+   "art": "things",
+   "expect": "Button asleep in a round ball on the brim of the Angler's straw hat, against the teal ribbon.",
+   "crop": {
+    "x": 2170,
+    "y": 100,
+    "w": 692,
+    "h": 818
+   },
+   "fit": "cover"
+  },
+  "members.members.close-1": {
+   "art": "tea",
+   "expect": "Bramble and Nettle side by side on two wooden chairs outside a small shut garden gate in an ivy wall, each holding a cup of tea, looking straight ahead, content.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-2": {
+   "art": "sour",
+   "expect": "Juniper, one bite into a small pastry, whole face screwed up at how sour it is, while Mallow holds the tray and watches with calm interest.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-3": {
+   "art": "night",
+   "expect": "Dusk: the Gardener, sleepy, with a trowel, and the Mothkeeper, just up, both bending to look at one glowing Moonbell, exactly as on its own sheet, between them.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-4": {
+   "art": "gills",
+   "expect": "Clover flat on their stomach in the moss peering at the underside of a small mushroom, and Fern on their knees beside them doing the same, delighted.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-5": {
+   "art": "reasons",
+   "expect": "A winding path: the Cartographer in front with an open map, looking back over a shoulder, and Peregrine some way behind, stopped, head tilted, listening to a bird in a tree.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-6": {
+   "art": "dusk",
+   "expect": "Evening on a grassy hill: the player doll sitting on the grass, smiling at the view, the bear hatchling climbing on their back to see it too; Wisp floats some way behind them both, unnoticed.",
+   "crop": "full",
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/COL-024"
+}

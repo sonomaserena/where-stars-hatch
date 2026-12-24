@@ -14,7 +14,7 @@
   },
   "plans": {
    "count": 235,
-   "sha256": "df3e4edd61bb70bf6d512c87aaa84402ad4dd465786b5d746952bbf4cb6bed81"
+   "sha256": "d38564ff6b246b64d4b7474addde12b543356e599b7e1ddb4a820239f07154d0"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -1861,7 +1861,10 @@
      "status": "approved",
      "statusDate": null,
      "path": "concept-art/engine/plans/COL-024-overview-r01.md",
-     "review": null
+     "review": {
+      "founder": "waiting",
+      "agent": null
+     }
     }
    ],
    "output": [],

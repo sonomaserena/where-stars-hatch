@@ -116,6 +116,12 @@
    "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
    "role": "Accepted bear hatchling. Match it exactly. No wings.",
    "required": false
+  },
+  {
+   "id": "moonbell",
+   "path": "concept-art/environment/BOT-020-species-study-r01.png",
+   "role": "Approved Moonbell. Match it exactly.",
+   "required": false
   }
  ],
  "defaults": {
@@ -267,7 +273,8 @@
   "members.members.close-3": {
    "references": [
     "ch17",
-    "ch19"
+    "ch19",
+    "moonbell"
    ]
   },
   "members.members.close-4": {
@@ -296,7 +303,7 @@
   "lineup.footer.status": "COL-024 overview r01 · approved plan · sizes provisional.",
   "lineup.sidebar.collection-text": "Fourteen neighbours and you, all in one place for the first time.",
   "lineup.sidebar.shared-text": "Felt, yarn and dark oval eyes. Everyone here is drawn to one scale.",
-  "lineup.sidebar.differences-text": "Bramble and Peregrine are the tall ones. Fern, Nettle and Clover are the small ones. Wisp doesn't touch the ground.",
+  "lineup.sidebar.differences-text": "Bramble is tallest. Fern's hat comes up to your eyes. Wisp floats.",
   "lineup.sidebar.sources-text": "COL-024 r01 · source 5e24a90 · CH-10, CH-01 to 03, CH-17 to 27, CH-05 · Character Bible I to III · D-066, D-075.",
   "lineup.lineup.note": "Each beside a neighbour they'd choose"
  },
@@ -306,7 +313,7 @@
    "purpose": "The small things you'd know somebody by."
   },
   "day": {
-   "subject": "Three tall scenes with two neighbours in each: tea, a sour pastry, a night flower.",
+   "subject": "Three tall scenes with two neighbours in each: tea, a sour pastry, a Moonbell.",
    "purpose": "How these pairs are together."
   },
   "path": {
@@ -344,6 +351,7 @@
    "concept-art/characters/CH-27-identity-turnaround-r01.png",
    "concept-art/characters/CH-01-the-angler.png",
    "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "concept-art/environment/BOT-020-species-study-r01.png",
    "design/narrative/Volume-III-A-Living-Community.md",
    "design/game-design.md",
    "design/decisions.md",

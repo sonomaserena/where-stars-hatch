@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-024-overview-r01",
-  "planSha256": "c2a8c3b7ecb7eafe322d43012063ee0354337b83e09a0979426a2b71e7741a7c",
+  "planSha256": "32a914b199bff68b3edbaebae5ec48b5cfb61e7039ba7051ef8738123a74a5de",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {
@@ -18,42 +18,42 @@
   "consistency": "Fourteen approved residents and the player doll, each exactly as on their own sheet: felt faces with plain dark oval eyes and soft blush, spun-yarn hair, stitched felt and knitted clothes. One relative scale. Celestial Folkcraft felt, wool, yarn and wood in warm soft light. Gentle, quietly funny. No text.",
   "swatches": {
     "lineup.materials.swatch-1": {
-      "name": "Angler olive",
+      "name": "Olive",
       "hex": "#6D5626",
       "valueSource": "Cardigan on CH-01; not final"
     },
     "lineup.materials.swatch-2": {
-      "name": "Birdsong plum",
+      "name": "Plum",
       "hex": "#A57080",
       "valueSource": "Cable knit on CH-02; not final"
     },
     "lineup.materials.swatch-3": {
-      "name": "Gardener ochre",
+      "name": "Ochre",
       "hex": "#DE8D29",
       "valueSource": "Apron on CH-17; not final"
     },
     "lineup.materials.swatch-4": {
-      "name": "Cartographer teal",
-      "hex": "#66665C",
+      "name": "Teal",
+      "hex": "#4C6163",
       "valueSource": "Vest on CH-18; not final"
     },
     "lineup.materials.swatch-5": {
-      "name": "Mothkeeper indigo",
+      "name": "Indigo",
       "hex": "#4F475B",
       "valueSource": "Coat on CH-19; not final"
     },
     "lineup.materials.swatch-6": {
-      "name": "Juniper russet",
+      "name": "Russet",
       "hex": "#D1703F",
       "valueSource": "Dungarees on CH-20; not final"
     },
     "lineup.materials.swatch-7": {
-      "name": "Mallow cream",
+      "name": "Cream",
       "hex": "#F4D4B4",
       "valueSource": "Apron on CH-22; not final"
     },
     "lineup.materials.swatch-8": {
-      "name": "Wisp petal",
+      "name": "Petal",
       "hex": "#C2B7D2",
       "valueSource": "Hood on CH-27; not final"
     }
@@ -160,6 +160,12 @@
       "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
       "role": "Accepted bear hatchling. Match it exactly. No wings.",
       "required": false
+    },
+    {
+      "id": "moonbell",
+      "path": "concept-art/environment/BOT-020-species-study-r01.png",
+      "role": "Approved Moonbell. Match it exactly.",
+      "required": false
     }
   ],
   "text": {
@@ -168,7 +174,7 @@
     "lineup.footer.status": "COL-024 overview r01 · approved plan · sizes provisional.",
     "lineup.sidebar.collection-text": "Fourteen neighbours and you, all in one place for the first time.",
     "lineup.sidebar.shared-text": "Felt, yarn and dark oval eyes. Everyone here is drawn to one scale.",
-    "lineup.sidebar.differences-text": "Bramble and Peregrine are the tall ones. Fern, Nettle and Clover are the small ones. Wisp doesn't touch the ground.",
+    "lineup.sidebar.differences-text": "Bramble is tallest. Fern's hat comes up to your eyes. Wisp floats.",
     "lineup.sidebar.sources-text": "COL-024 r01 · source 5e24a90 · CH-10, CH-01 to 03, CH-17 to 27, CH-05 · Character Bible I to III · D-066, D-075.",
     "lineup.lineup.note": "Each beside a neighbour they'd choose",
     "members.production-notes.text": "One scale for everybody. If two neighbours can't be told apart by outline alone at phone size, change the model, not the outline. These are pictures of people, not a list of scenes to build."
@@ -185,7 +191,7 @@
       ]
     },
     "day": {
-      "subject": "Three tall scenes with two neighbours in each: tea, a sour pastry, a night flower.",
+      "subject": "Three tall scenes with two neighbours in each: tea, a sour pastry, a Moonbell.",
       "purpose": "How these pairs are together.",
       "panels": [
         "members.members.close-1",
@@ -206,10 +212,10 @@
   "panels": {
     "lineup.lineup.member-1": {
       "mode": "supplied",
-      "label": "Mrs. Birdsong, the Angler, Button",
+      "label": "The first three",
       "required": true,
       "subject": "Mrs. Birdsong behind, the Angler in front of her, and Button on the crown of the straw hat.",
-      "purpose": "Mrs. Birdsong, the Angler, Button",
+      "purpose": "The first three",
       "from": "COL-024 overview plan §4",
       "references": [
         "ch02",
@@ -220,10 +226,10 @@
     },
     "lineup.lineup.member-2": {
       "mode": "supplied",
-      "label": "The Mothkeeper, the Gardener",
+      "label": "Night and day",
       "required": true,
       "subject": "The Mothkeeper behind, the Gardener in front.",
-      "purpose": "The Mothkeeper, the Gardener",
+      "purpose": "Night and day",
       "from": "COL-024 overview plan §4",
       "references": [
         "ch19",
@@ -233,10 +239,10 @@
     },
     "lineup.lineup.member-3": {
       "mode": "supplied",
-      "label": "Juniper, Mallow",
+      "label": "Apples and pastry",
       "required": true,
       "subject": "Juniper behind, Mallow in front.",
-      "purpose": "Juniper, Mallow",
+      "purpose": "Apples and pastry",
       "from": "COL-024 overview plan §4",
       "references": [
         "ch20",
@@ -246,10 +252,10 @@
     },
     "lineup.lineup.member-4": {
       "mode": "supplied",
-      "label": "The Cartographer, Clover",
+      "label": "One more question",
       "required": true,
       "subject": "The Cartographer behind, Clover in front.",
-      "purpose": "The Cartographer, Clover",
+      "purpose": "One more question",
       "from": "COL-024 overview plan §4",
       "references": [
         "ch18",
@@ -259,10 +265,10 @@
     },
     "lineup.lineup.member-5": {
       "mode": "supplied",
-      "label": "Peregrine, Nettle",
+      "label": "Within earshot",
       "required": true,
       "subject": "Peregrine behind, Nettle in front and a little apart.",
-      "purpose": "Peregrine, Nettle",
+      "purpose": "Within earshot",
       "from": "COL-024 overview plan §4",
       "references": [
         "ch24",
@@ -272,10 +278,10 @@
     },
     "lineup.lineup.member-6": {
       "mode": "supplied",
-      "label": "Bramble, Fern",
+      "label": "Overlooked things",
       "required": true,
       "subject": "Bramble behind, Fern in front.",
-      "purpose": "Bramble, Fern",
+      "purpose": "Overlooked things",
       "from": "COL-024 overview plan §4",
       "references": [
         "ch21",
@@ -297,10 +303,10 @@
     },
     "lineup.lineup.member-8": {
       "mode": "supplied",
-      "label": "You, and room for one more",
+      "label": "You, and a space",
       "required": true,
       "subject": "The player doll standing left of centre, the right side of the frame left empty.",
-      "purpose": "You, and room for one more",
+      "purpose": "You, and a space",
       "from": "COL-024 overview plan §4",
       "references": [
         "ch10"
@@ -460,13 +466,14 @@
       "mode": "plate",
       "label": "Good morning. Goodnight.",
       "required": true,
-      "subject": "Dusk: the Gardener, sleepy, with a trowel, and the Mothkeeper, just up, both bending to look at one tall pale night flower between them.",
+      "subject": "Dusk: the Gardener, sleepy, with a trowel, and the Mothkeeper, just up, both bending to look at one glowing Moonbell, exactly as on its own sheet, between them.",
       "purpose": "Good morning. Goodnight.",
       "from": "COL-024 overview plan §4",
       "group": "day",
       "references": [
         "ch17",
-        "ch19"
+        "ch19",
+        "moonbell"
       ]
     },
     "members.members.close-4": {
@@ -499,7 +506,7 @@
       "mode": "plate",
       "label": "Behind you",
       "required": true,
-      "subject": "Evening on a grassy hill: the player doll sitting with the bear hatchling in their lap, smiling at the view; the hatchling is turned round, staring in wonder at Wisp, who floats a little way behind the player's shoulder.",
+      "subject": "Evening on a grassy hill: the player doll sitting on the grass, smiling at the view, the bear hatchling climbing on their back to see it too; Wisp floats some way behind them both, unnoticed.",
       "purpose": "Behind you",
       "from": "COL-024 overview plan §4",
       "group": "path",

@@ -22,6 +22,7 @@ Sources, inspected by Claude Code on 2026-12-24. All are the approved `-identity
 - CH-23 Clover (`5750e6b3…e15fee19`), CH-24 Peregrine (`d2967660…ed3e4651`), CH-25 Fern (`f95e21dd…a832915b`), CH-26 Nettle (`8bdc1c15…a6530585`), CH-27 Wisp (`92090e12…c3a334ca`).
 - `concept-art/characters/CH-01-the-angler.png` (`ff1902de…f87f4075`): the Angler sliding along the bench to make room.
 - `concept-art/companions/CH-05-hatchling-turnaround-r01.png` (`8d779baf…a23bfb55`): the bear hatchling.
+- `concept-art/environment/BOT-020-species-study-r01.png` (`0d6d261c…65cd4ec5`): the Moonbell.
 - Written: the Resident Character Bible, above all [Volume III](../../../design/narrative/Volume-III-A-Living-Community.md), which says who enjoys whose company, and [Photographs and little films](../../../design/game-design.md#photographs-and-little-films).
 
 ### 2. What stays exactly as accepted
@@ -45,10 +46,10 @@ Sources, inspected by Claude Code on 2026-12-24. All are the approved `-identity
 
 - *Very nice.* Bramble and Nettle have tea outside the shut gate and don't say anything.
 - *A little sharper.* Juniper has tasted Mallow's new pastry. Mallow would like to know.
-- *Good morning. Goodnight.* The Gardener is on the way home as the Mothkeeper comes out, and they both stop for the same flower.
+- *Good morning. Goodnight.* The Gardener is on the way home as the Mothkeeper comes out, and they both stop for the same Moonbell.
 - *Look at this side.* Clover is flat on their stomach. Fern has got down there too, hat and all.
 - *Four very good reasons.* The Cartographer has a map and a plan. Peregrine has stopped again.
-- *Behind you.* You're sitting on the hill with your hatchling. It has seen Wisp. You haven't.
+- *Behind you.* You're sitting on the hill with your hatchling on your back, looking at the view. Wisp has come to look at it too. Neither of you has noticed.
 
 **The sizes.** Heights beside the player, read off each sheet's own scale picture, hats and hair included. The player is 1.
 
@@ -66,14 +67,14 @@ Two pages, lineup and members, with counts `lineup` 8, `details` 4, `materials` 
 
 **Page 1 — Everybody, more or less**
 
-- **Mrs. Birdsong, the Angler, Button** (supplied; `lineup.lineup.member-1`): Mrs. Birdsong behind, the Angler in front of her, and Button on the crown of the straw hat.
-- **The Mothkeeper, the Gardener** (supplied; `lineup.lineup.member-2`): The Mothkeeper behind, the Gardener in front.
-- **Juniper, Mallow** (supplied; `lineup.lineup.member-3`): Juniper behind, Mallow in front.
-- **The Cartographer, Clover** (supplied; `lineup.lineup.member-4`): The Cartographer behind, Clover in front.
-- **Peregrine, Nettle** (supplied; `lineup.lineup.member-5`): Peregrine behind, Nettle in front and a little apart.
-- **Bramble, Fern** (supplied; `lineup.lineup.member-6`): Bramble behind, Fern in front.
+- **The first three** (supplied; `lineup.lineup.member-1`): Mrs. Birdsong behind, the Angler in front of her, and Button on the crown of the straw hat.
+- **Night and day** (supplied; `lineup.lineup.member-2`): The Mothkeeper behind, the Gardener in front.
+- **Apples and pastry** (supplied; `lineup.lineup.member-3`): Juniper behind, Mallow in front.
+- **One more question** (supplied; `lineup.lineup.member-4`): The Cartographer behind, Clover in front.
+- **Within earshot** (supplied; `lineup.lineup.member-5`): Peregrine behind, Nettle in front and a little apart.
+- **Overlooked things** (supplied; `lineup.lineup.member-6`): Bramble behind, Fern in front.
 - **Wisp** (supplied; `lineup.lineup.member-7`): Wisp alone, floating, with a shadow on the ground beneath.
-- **You, and room for one more** (supplied; `lineup.lineup.member-8`): The player doll standing left of centre, the right side of the frame left empty.
+- **You, and a space** (supplied; `lineup.lineup.member-8`): The player doll standing left of centre, the right side of the frame left empty.
 - **By their shapes** (supplied; `lineup.silhouettes.silhouettes`): All fifteen in value only at one scale on two ground lines, a dashed line at the player's height, the player in plum.
 - **Three, two** (generate; `lineup.distance.distance`): Everybody on a grassy hill in late gold light as if for a group photograph, small as on a phone, the player still running in from the left, Button flying close to the lens, the Mothkeeper yawning, Clover crouched over a beetle, Wisp hovering well apart, Nettle at the far right edge half turned to go.
 - **A little room** (generate; `lineup.scale.with-resident`): The Angler on the low wooden bench on the pond's small plank dock, slid along to one end with a hand on the empty space beside them, looking up at the player doll, who has just arrived; Mrs. Birdsong knitting on a stool behind them, Button on the straw hat.
@@ -87,24 +88,24 @@ Two pages, lineup and members, with counts `lineup` 8, `details` 4, `materials` 
 
 - **Very nice** (plate day; `members.members.close-1`): Bramble and Nettle side by side on two wooden chairs outside a small shut garden gate in an ivy wall, each holding a cup of tea, looking straight ahead, content.
 - **A little sharper** (plate day; `members.members.close-2`): Juniper, one bite into a small pastry, whole face screwed up at how sour it is, while Mallow holds the tray and watches with calm interest.
-- **Good morning. Goodnight.** (plate day; `members.members.close-3`): Dusk: the Gardener, sleepy, with a trowel, and the Mothkeeper, just up, both bending to look at one tall pale night flower between them.
+- **Good morning. Goodnight.** (plate day; `members.members.close-3`): Dusk: the Gardener, sleepy, with a trowel, and the Mothkeeper, just up, both bending to look at one glowing Moonbell, exactly as on its own sheet, between them.
 - **Look at this side** (plate path; `members.members.close-4`): Clover flat on their stomach in the moss peering at the underside of a small mushroom, and Fern on their knees beside them doing the same, delighted.
 - **Four very good reasons** (plate path; `members.members.close-5`): A winding path: the Cartographer in front with an open map, looking back over a shoulder, and Peregrine some way behind, stopped, head tilted, listening to a bird in a tree.
-- **Behind you** (plate path; `members.members.close-6`): Evening on a grassy hill: the player doll sitting with the bear hatchling in their lap, smiling at the view; the hatchling is turned round, staring in wonder at Wisp, who floats a little way behind the player's shoulder.
+- **Behind you** (plate path; `members.members.close-6`): Evening on a grassy hill: the player doll sitting on the grass, smiling at the view, the bear hatchling climbing on their back to see it too; Wisp floats some way behind them both, unnoticed.
 - **Production notes** (`members.production-notes.text`): One scale for everybody. If two neighbours can't be told apart by outline alone at phone size, change the model, not the outline. These are pictures of people, not a list of scenes to build.
 
 ### 5. Palette
 
 | Swatch | Value | Source |
 | --- | --- | --- |
-| Angler olive | `#6D5626` | Cardigan on CH-01; not final |
-| Birdsong plum | `#A57080` | Cable knit on CH-02; not final |
-| Gardener ochre | `#DE8D29` | Apron on CH-17; not final |
-| Cartographer teal | `#66665C` | Vest on CH-18; not final |
-| Mothkeeper indigo | `#4F475B` | Coat on CH-19; not final |
-| Juniper russet | `#D1703F` | Dungarees on CH-20; not final |
-| Mallow cream | `#F4D4B4` | Apron on CH-22; not final |
-| Wisp petal | `#C2B7D2` | Hood on CH-27; not final |
+| Olive | `#6D5626` | Cardigan on CH-01; not final |
+| Plum | `#A57080` | Cable knit on CH-02; not final |
+| Ochre | `#DE8D29` | Apron on CH-17; not final |
+| Teal | `#4C6163` | Vest on CH-18; not final |
+| Indigo | `#4F475B` | Coat on CH-19; not final |
+| Russet | `#D1703F` | Dungarees on CH-20; not final |
+| Cream | `#F4D4B4` | Apron on CH-22; not final |
+| Petal | `#C2B7D2` | Hood on CH-27; not final |
 
 ### 6. Review gate
 
@@ -121,12 +122,20 @@ Two pages, lineup and members, with counts `lineup` 8, `details` 4, `materials` 
 - Non-blocking: the group photograph is a portrait for this sheet. The bible keeps most scenes to two people, and nothing here promises a gathering in the game.
 - Non-blocking: none of the six moments is new canon. Each comes from a friendship already in Volume III.
 
-The artwork is still to come. Claude Code paints it with ElevenLabs next.
+The artwork came later the same day and is recorded below.
 
 ## Image-generation brief
 
-Fourteen felt and yarn neighbours and the player doll from the approved character sheets, matched exactly in face, hair, clothes, colour and relative height. Paint one group photograph on a grassy hill at golden hour that has gone slightly wrong in ten small ways. Paint the Angler making room on a bench by a pond. Paint four close studies: three pairs of boots on a step, a floury hand offering a pastry, one earmuff pushed back, and a small bird asleep on a straw brim. Paint six tall scenes with two neighbours in each: tea without talking, a very sour pastry, a night flower at dusk, two people flat on the moss looking under a mushroom, a walk that keeps stopping, and something small floating behind you that only your hatchling has noticed. Warm handmade felt, wool and yarn in Celestial Folkcraft light, gentle and quietly funny. No text or letters.
+Fourteen felt and yarn neighbours and the player doll from the approved character sheets, matched exactly in face, hair, clothes, colour and relative height. Paint one group photograph on a grassy hill at golden hour that has gone slightly wrong in ten small ways. Paint the Angler making room on a bench by a pond. Paint four close studies: three pairs of boots on a step, a floury hand offering a pastry, one earmuff pushed back, and a small bird asleep on a straw brim. Paint six tall scenes with two neighbours in each: tea without talking, a very sour pastry, a Moonbell at dusk, two people flat on the moss looking under a mushroom, a walk that keeps stopping, and something small floating behind you that neither of you has noticed. Warm handmade felt, wool and yarn in Celestial Folkcraft light, gentle and quietly funny. No text or letters.
 
 ## Handoff
 
 Paint in ElevenLabs from the approved sheets, compose in the Studio family above, show the founder the finished pages, and file only on their approval.
+
+## Generation and review record
+
+- **Founder artistic verdict: waiting.** Nothing here is accepted until she says so.
+- Claude Code painted 12 panels with ElevenLabs, at her direction, from this plan and her approved sheets. The other 9 are her own approved figures, cut out and set side by side at one scale ([lineup script](../../../studio-agent/jobs/COL-024-overview-r01.lineup.py), [Studio job](../../../studio-agent/jobs/COL-024-overview-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- Two of the evening and night scenes were painted twice: the first night flower wasn't one of hers, and in the first "Behind you" the picture didn't read.
+- Claude Code finished some things by hand. Both repainted scenes have extra sky above, borrowed from their first versions, with two stray leaf tips painted out ([script](../../../studio-agent/jobs/COL-024-overview-r01.sky.py)). The first is also narrowed by about 4%, and the second by about 3%. "Very nice", "A little sharper" and "Look at this side" are narrowed by about 4% to fit their frames.
+- Small differences from the character sheets: Bramble's boots on the step are taller than the pair they wear, and Mrs. Birdsong's jumper is a little more purple on the dock. The character sheets are right.
