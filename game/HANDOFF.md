@@ -1,6 +1,6 @@
 # Game handoff
 
-**Start here.** The [build plan](../design/build-plan.md) says what's done, what's next, and what's waiting for Serena. We're in Phase 2, and next in it is the Nest, when she says go. Clover and the other sculpts have a deadline of their own, December 27. The updates below are a dated log, newest first, for how each thing works in the code. **Don't ask Serena anything because an old update says "awaiting" or "ask her".** Most of those were answered long ago. What's really waiting for her is the short list in the build plan. Further down is the original handoff for the hill and Mrs. Birdsong, long since built.
+**Start here.** The [build plan](../design/build-plan.md) says what's done, what's next, and what's waiting for Serena. We're in Phase 2, and next in it is the Nest, when she says go. The sculpts have no deadline any more, because Meshy carries on (D-113). The updates below are a dated log, newest first, for how each thing works in the code. **Don't ask Serena anything because an old update says "awaiting" or "ask her".** Most of those were answered long ago. What's really waiting for her is the short list in the build plan. Further down is the original handoff for the hill and Mrs. Birdsong, long since built.
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
@@ -19,8 +19,8 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 > **Clover, only when Serena says to start.** She's holding Clover for a fresh chat. Clover isn't sculpted, and nothing has been spent on them.
 > - Sheet: `concept-art/characters/CH-23-clover.png`. Seven clips: `design/animation-references/CH-23-clover-*.mp4`.
 > - Begin at step 1 of [the resident skill](../asset-foundry/make-a-resident/SKILL.md), and read [what Mrs. Birdsong taught](../asset-foundry/make-a-resident/references/bones-and-movements.md#what-mrs-birdsong-taught) before the bones. Clover has a child's proportions, a satchel and their own run, so measure every joint from the sheet.
-> - Meshy has 165 credits and ends December 28 (D-098). Mrs. Birdsong took 40.
-> - Peregrine, Fern, Nettle, the Cartographer and Wisp still wait for their clips. Anyone without clips on December 27 is sculpted from their sheet.
+> - Meshy carries on (D-113): 2,165 credits to spend from a session on December 24. See [Meshy](../research/meshy.md).
+> - Peregrine, Fern, Nettle, the Cartographer and Wisp have their clips now (the build plan, December 24) and aren't sculpted. Serena says when.
 >
 > **Update, December 23, 2026, earlier: the Angler is accepted ([D-100](../design/decisions.md#d-100--the-angler-joins-the-game)).** Serena played with him: “he's perfect, you did well.” The garden no longer waits for residents before it opens (`expecting` in `src/app/main.js`, `warm` in `src/render/playcanvas.js`), and he has a Look Closer page. Ask how the opening feels on her phone. Next, in her order: sculpt Mrs. Birdsong again with [the resident skill](../asset-foundry/make-a-resident/SKILL.md) and rebuild her, keeping her skin and face; the six residents without clips aren't sculpted until their clips arrive or it's December 27; then the player (D-103). The plans in D-101 to D-103 aren't built, apart from the frog being “it”. When he moves and why: `src/core/angler.js`.
 >

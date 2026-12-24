@@ -19,7 +19,7 @@ It fills in step 3 of the [Folkcraft Flow](../folkcraft-flow/SKILL.md) for peopl
 | **First half** | The approved sheet | Closed pieces that can move apart, in `assets/NAME/joined/` |
 | **Second half** | The first half, and their clips | A person in the garden |
 
-**No clips yet? Wait for Serena's word, even for the sculpt.** She wants people filmed before they're sculpted. Clover, Peregrine, Fern, Nettle, the Cartographer and Wisp wait for their clips until December 27, 2026, and only then is anyone still unfilmed sculpted from their sheet, because Meshy ends the next day (D-098). When someone is sculpted without clips, do the first half and stop. Don't guess at their movements. Serena says when clips are ready, so don't ask or keep checking.
+**No clips yet? Wait for Serena's word, even for the sculpt.** She wants people filmed before they're sculpted. Clover, Peregrine, Fern, Nettle, the Cartographer and Wisp come up when she says so. The old December 27 cutoff is gone, because Meshy carries on (D-113). When someone is sculpted without clips, do the first half and stop. Don't guess at their movements. Serena says when clips are ready, so don't ask or keep checking.
 
 ## First half: the body
 

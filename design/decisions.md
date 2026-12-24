@@ -808,7 +808,7 @@ It doesn't authorize spending beyond Muse's subscription.
 
 **December 23, 2026. Founder direction.** (D-097 is the felt fox's colours, on its own branch when this was written.) The plan is [How the residents get their bodies](../research/resident-rigging-plan.md).
 
-- **Meshy may be used freely** until the subscription ends on December 28: "no more Meshy restrictions". This covers the credits she already has. Buying more, or renewing, still needs her OK.
+- **Meshy may be used freely** until the subscription ends on December 28 (it no longer does: [D-113](#d-113--meshy-carries-on-with-premium)): "no more Meshy restrictions". This covers the credits she already has. Buying more, or renewing, still needs her OK.
 - **The Angler gets their own body** at step 04S, not new skin on the test doll that plays them now.
 - **Mrs. Birdsong's wool may be changed to cure her lag,** as long as she doesn't look different. Serena felt "a very slight lag" walking up to her. Compare her side by side with the accepted version first.
 - **The Gardener has curls on the crown,** above the wrap, as the side view shows. The turnaround's back view shows cloth there and is wrong on this point.
@@ -1018,3 +1018,12 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Evening light:** the approved olive went rust under a red sun and mud under a blue moon, so it leans green at dusk and at night. By day it's the room's colour.
 - **Not in:** the trees, bushes, ball flowers, dock, hill and orchard furniture are still the old smooth shapes. The approved stump isn't placed.
 - **On the phone:** only the patches in view are drawn, thinner further off. Standing and turning that came to 50,000 to 88,000 triangles. Speed on her phone hasn't been measured. She noticed a longer wait at the opening, and didn't mention any stutter while walking. If walking stutters, lower `tufts` in `plantMeadow` first.
+
+## D-113 · Meshy carries on with Premium
+
+**December 24, 2026. Founder direction.** Serena upgraded to Meshy Premium: "we now have roughly 2,935 credits and I think don't have to worry about the 28th anymore so if you wanted meshes to use on those trees you just made or anything you can."
+
+- **The December 28 deadline in D-098 is gone,** and so is December 27 as the last safe day.
+- **Meshy may be used without asking,** for the trees or anything else, from the credits the plan gives. Tell her what was spent. Buying extra credits or changing the plan still needs her OK.
+- **Nobody is sculpted early any more.** D-098 and D-103 had people without clips sculpted on December 27 only because Meshy was ending. People are filmed first, and she says when someone's turn comes.
+- Of the 2,935, a coding session can spend 2,165. The other 770 are agent credits, which only work in Meshy's own Agent. The plan, prices and what it can do are in [Meshy](../research/meshy.md).

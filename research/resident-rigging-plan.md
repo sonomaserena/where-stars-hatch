@@ -1,6 +1,6 @@
 # How the residents get their bodies
 
-**Status:** Approved by Serena, December 23, 2026, and under way since that afternoon. **Six people have a first sculpt** ([side by side with the art](../experiments/resident-sculpts/six-sculpts.jpg)), waiting for Serena's eye. **The Angler is in the private game and accepted** ([D-100](../design/decisions.md#d-100--the-angler-joins-the-game)): “he's perfect, you did well.” How he was made is now [a skill](../asset-foundry/make-a-resident/SKILL.md), and everyone else follows it. Next is Mrs. Birdsong's new sculpt. The six people without clips wait for them until December 27 ([D-103](../design/decisions.md#d-103--mrs-birdsong-and-the-player-made-again-and-the-little-one-goes-in-too)). Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
+**Status:** Approved by Serena, December 23, 2026, and under way since that afternoon. **Six people have a first sculpt** ([side by side with the art](../experiments/resident-sculpts/six-sculpts.jpg)), waiting for Serena's eye. **The Angler is in the private game and accepted** ([D-100](../design/decisions.md#d-100--the-angler-joins-the-game)): “he's perfect, you did well.” How he was made is now [a skill](../asset-foundry/make-a-resident/SKILL.md), and everyone else follows it. Next is Mrs. Birdsong's new sculpt. The people not sculpted yet come up when Serena says so ([D-103](../design/decisions.md#d-103--mrs-birdsong-and-the-player-made-again-and-the-little-one-goes-in-too)). Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
 
 ## The plan in short
 
@@ -17,11 +17,11 @@ December 23, 2026:
 3. **Meshy:** use it freely. Her subscription ends on December 28. "we need to go all out using Meshy to not waste the credits", and "no more Meshy restrictions". This replaces asking her before each Meshy generation. It covers the credits she already has (785 that day). It doesn't cover buying more or renewing.
 4. **Mrs. Birdsong's wool:** she causes "a very slight lag when I approach her in game so whatever you need to do is fine as long as she doesn't look messed up since we finally moved to a texture I like on her skin". Her numbers may change to fix the lag. How she looks may not, her skin least of all. Compare her side by side with the accepted version before it goes in.
 
-Recorded as [D-098](../design/decisions.md#d-098--the-residents-own-bodies-and-meshy-while-it-lasts). She then set the order: the people she has filmed first. The other six wait for her clips until December 27, and anyone still unfilmed is then sculpted from their sheet.
+Recorded as [D-098](../design/decisions.md#d-098--the-residents-own-bodies-and-meshy-while-it-lasts). She then set the order: the people she has filmed first. The other six wait for her clips until December 27, and anyone still unfilmed is then sculpted from their sheet. (D-113 has since dropped both dates, in this paragraph and in point 3.)
 
-## Meshy before December 28
+## What to make with Meshy
 
-This comes first, because it has a deadline and nothing else here does. Treat December 27 as the last day.
+**No deadline any more.** Serena moved to Premium on December 24 ([D-113](../design/decisions.md#d-113--meshy-carries-on-with-premium)). Credits and prices are in [Meshy](meshy.md).
 
 - **Check the balance first.** Whatever is being worked on now may be spending from it too.
 - **Pictures before sculpts.** Part the legs in the picture, with a wider gap than looks necessary. Meshy's t-pose setting opens the arms by itself; its a-pose setting doesn't open them enough. Then slice every sculpt, because fused legs look separate from the front. [How it's done](../experiments/resident-sculpts/README.md).
@@ -31,7 +31,7 @@ This comes first, because it has a deadline and nothing else here does. Treat De
   3. The hand kit, Wisp, and new knitted hats for Mrs. Birdsong (step 04R), about 80.
   4. Things they hold and carry: the satchel, map tube, instrument, basket, lantern and tray.
   5. Second tries at anything that came out wrong. Keep about 150 back for these until the bodies are all good.
-- **Download every model and put it in the repository the day it's made,** with its task record. Don't count on being able to download after the subscription ends.
+- **Download every model and put it in the repository the day it's made,** with its task record.
 - **A sculpt is raw material.** Making all of them now doesn't change the order they're finished in, and nobody goes into the game until Serena accepts them.
 
 ## The order
@@ -55,7 +55,7 @@ This comes first, because it has a deadline and nothing else here does. Treat De
 | The Mothkeeper | Long coat with wide sleeves | Meshy |
 | Nettle | Heavy buttoned coat and earmuffs | Meshy |
 
-**About knitting.** The yarn finish needs stitches that are really modelled, or knitting comes out as brushed felt. So knitted pieces, Fern's poncho most of all, should come from Meshy while the credits last. Plain felt and canvas can be made in Blender at any time.
+**About knitting.** The yarn finish needs stitches that are really modelled, or knitting comes out as brushed felt. So knitted pieces, Fern's poncho most of all, should come from Meshy. Plain felt and canvas can be made in Blender at any time.
 
 ## Rules for every resident
 

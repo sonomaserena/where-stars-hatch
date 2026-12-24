@@ -4,9 +4,9 @@ The tools are in [experiments/resident-sculpts](../../../experiments/resident-sc
 
 ## Before spending anything
 
-Check that it's this person's turn. Someone without clips waits for them, or for December 27 (D-098).
+Check that it's this person's turn. Someone without clips waits for them (D-113).
 
-Check the Meshy balance, and look in `assets/NAME/meshy/` in case it's already been made. Serena's subscription ends December 28, 2026, with December 27 as the last safe day. Until then her existing credits can be spent without asking (D-098), and she's told what was spent. Buying more or renewing always needs her OK.
+Check the Meshy balance, and look in `assets/NAME/meshy/` in case it's already been made. Serena's monthly credits can be spent without asking (D-113), and she's told what was spent. Buying extra credits or changing the plan always needs her OK. Plan, prices and limits: [Meshy](../../../research/meshy.md).
 
 ## The pictures
 
