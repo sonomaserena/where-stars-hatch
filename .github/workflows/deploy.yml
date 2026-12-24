@@ -12,6 +12,7 @@ on:
       - 'game/**'
       - 'assets/doll/**'
       - 'assets/places/**'
+      - 'assets/trees/garden/**'
       - 'assets/hatchlings/*.glb'
       - 'assets/budlings/*.glb'
       - 'assets/residents/**'

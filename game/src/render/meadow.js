@@ -8,14 +8,16 @@ export const LOOK = { fuzz: 0.65, fuzzPower: 2.6, fuzzTint: '#d9dcae', wrap: 0.2
 // from the room, each multiplied into the summer colour. In winter the grass has dried to straw, as on G01
 export const YEAR = { spring: { ground: [1.02, 1.16, 0.82] }, summer: { ground: [1, 1, 1] }, autumn: { ground: [1.55, 0.92, 0.50] }, winter: { ground: [0.90, 0.96, 1.0], leaf: [1.75, 1.12, 1.15], snow: 0.85 } };
 
-const DECLARE = `
-uniform float uFuzzTake, uSnow, uSnowTake, uSeasonTake, uGround, uReady, uMoon, uDusk; uniform vec3 uSeason, uFuzzTint; uniform sampler2D uMoss;
-float dSnow = 0.0;
-float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+// also what the trees are drawn with (grove.js)
+export const NOISE = `float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float folkNoise(highp vec3 p) { highp vec3 i = floor(p), u = fract(p); u = u * u * (3.0 - 2.0 * u);
   return mix(mix(mix(folkHash(i), folkHash(i + vec3(1,0,0)), u.x), mix(folkHash(i + vec3(0,1,0)), folkHash(i + vec3(1,1,0)), u.x), u.y),
              mix(mix(folkHash(i + vec3(0,0,1)), folkHash(i + vec3(1,0,1)), u.x), mix(folkHash(i + vec3(0,1,1)), folkHash(i + vec3(1,1,1)), u.x), u.y), u.z); }
 `;
+const DECLARE = `
+uniform float uFuzzTake, uSnow, uSnowTake, uSeasonTake, uGround, uReady, uMoon, uDusk; uniform vec3 uSeason, uFuzzTint; uniform sampler2D uMoss;
+float dSnow = 0.0;
+${NOISE}`;
 // the last thing the engine works out before the light, so colour and surface are both in hand. The path is kept in the ground's vertex alpha: 1 is path
 const SURFACE = `
 void getEmission() {
@@ -36,15 +38,15 @@ void getEmission() {
     dSnow = smoothstep(line, line + 0.22, flat_ + (edge - 0.5) * 0.55); litArgs_albedo = mix(litArgs_albedo, vec3(0.80, 0.83, 0.90) * ${f(LOOK.even)}, dSnow);
   }
 }`;
-const WRAPPED = `
+export const WRAPPED = `
 float getLightDiffuse(vec3 worldNormal, vec3 viewDir, vec3 lightDirNorm) { return max((dot(worldNormal, -lightDirNorm) + ${f(LOOK.wrap)}) / ${f(1 + LOOK.wrap)}, 0.0); }`;
 // shade leans warm without getting darker, then the loose fibres at the edge catch whatever light there is
-const FINISH = `
+export const finish = (take = '1.0') => `
 vec3 folkFinish(vec3 color) {
   const vec3 L = vec3(0.2126, 0.7152, 0.0722), T = vec3(${lin(LOOK.shadowTint).map(f)}); float light = dot(dDiffuseLight, L), shade = smoothstep(0.02, 0.15, light) * (1.0 - smoothstep(0.15, 1.1, light));
   color = mix(color, T / dot(T, L) * dot(color, L), ${f(LOOK.shadowBlend)} * shade * (1.0 - dSnow) * (1.0 - max(uMoon, uDusk)));
   float rim = pow(1.0 - clamp(dot(litArgs_worldNormal, dViewDirW), 0.0, 1.0), ${f(LOOK.fuzzPower)});
-  return color + uFuzzTint * dDiffuseLight * rim * uFuzzTake * (1.0 - dSnow) * 0.35;
+  return color + uFuzzTint * dDiffuseLight * rim * uFuzzTake * ${take} * (1.0 - dSnow) * 0.35;
 }
 vec3 combineColor`;
 
@@ -56,7 +58,7 @@ export function meadowStudio(app, camera, pc) {
     const m = new StandardMaterial(), own = m.getShaderChunks(SHADERLANGUAGE_GLSL);
     m.name = name; m.diffuse = new Color(...[1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) / 255)); m.diffuseVertexColor = true; m.vertexColorGamma = false; m.useMetalness = true; m.metalness = 0; m.gloss = 0.05;
     if (!ground) m.cull = CULLFACE_NONE;                       // both faces keep the blade's own upward light: turning it over for the back made half the grass black
-    for (const [k, code] of Object.entries({ litUserDeclarationPS: DECLARE, emissivePS: SURFACE, lightDiffuseLambertPS: WRAPPED, combinePS: stock.replace('vec3 combineColor', FINISH).replace('return ret;', 'return folkFinish(ret);') })) own.set(k, code);
+    for (const [k, code] of Object.entries({ litUserDeclarationPS: DECLARE, emissivePS: SURFACE, lightDiffuseLambertPS: WRAPPED, combinePS: stock.replace('vec3 combineColor', finish()).replace('return ret;', 'return folkFinish(ret);') })) own.set(k, code);
     m.shaderChunksVersion = '2.24';
     for (const [k, x] of Object.entries({ uFuzzTake: LOOK.fuzz * fuzz, uSnowTake: snow, uSeasonTake: season, uGround: ground, uReady: 0, uMoon: 0, uDusk: 0, uSnow: 0, uSeason: [1, 1, 1], uFuzzTint: lin(LOOK.fuzzTint) })) m.setParameter(k, x);
     m.setParameter('uMoss', blank()); m.update(); made.push(m); return m;
@@ -88,7 +90,7 @@ export function meadowStudio(app, camera, pc) {
     },
     season(name) { const s = YEAR[name] || YEAR.summer; straw = !!s.leaf; for (const m of made) { m.setParameter('uSeason', m === land ? s.ground : s.leaf || s.ground); m.setParameter('uSnow', s.snow || 0); } },
     // how blue the light is, 1 under the moon, and how red, 1 with the sun almost down. Both are 0 in the afternoon
-    light({ color: [r, g, b] }) { const to = x => Math.min(1, Math.max(0, x)), moon = to((1 - r / Math.max(1e-4, b)) / 0.4), dusk = to((1 - g / Math.max(1e-4, r) - 0.18) / 0.2); for (const m of made) { const k = straw && m !== land ? 0.2 : 1; m.setParameter('uMoon', moon * k); m.setParameter('uDusk', dusk * k); } },
+    light({ color: [r, g, b] }) { const to = x => Math.min(1, Math.max(0, x)), moon = to((1 - r / Math.max(1e-4, b)) / 0.4), dusk = to((1 - g / Math.max(1e-4, r) - 0.18) / 0.2); for (const m of made) { const k = straw && m !== land ? 0.2 : 1; m.setParameter('uMoon', moon * k); m.setParameter('uDusk', dusk * k); } return { moon, dusk }; },
     // once a frame, after the camera has moved. Hands the phone only the patches it can see, and only when those change
     look() {
       if (!kinds.length) return;

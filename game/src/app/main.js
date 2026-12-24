@@ -3,6 +3,7 @@
 import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
 import { plantMeadow } from '../core/meadow.js';
+import { openGrove } from '../core/grove.js';
 import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
@@ -145,7 +146,7 @@ let R, game, trees, parts = {}, cozyLayer, festiveLayer, ambientPatch, drawCosmo
 const visitDate = TRY ? dateFor(TRY) : new Date();
 function applyGardenDecor() {
   const layers = gardenLayers(SEASON, garden.settings, visitDate.getMonth()+1);
-  cozyLayer.show(layers.cozy);
+  cozyLayer.show(layers.cozy); trees?.lanterns?.(layers.cozy);
   festiveLayer.show(layers.festive);
 }
 async function begin(g) {
@@ -174,7 +175,11 @@ async function begin(g) {
   R.addStatic(decor.lit, 'lit');
   R.addStatic(decor.water, 'water');
   R.addStatic(decor.glow, 'glow');
-  trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)));
+  // the real trees (D-115) are asked for with the title, so they're nearly always here by now. On a slow line plain ones stand in, and
+  // the real ones take their places when they come
+  const planted = await Promise.race([groveReady, new Promise(r => setTimeout(r, 5000, 'late'))]), plantTrees = b => { const plain = trees; trees = R.plantGrove(openGrove(b), haloMesh()); plain?.remove(); applyGardenDecor(); game?.frame.trees.forEach((k, i) => trees.fade(i, k)); mark('treesPlanted'); }, sorry = err => { console.error(err); errors.push('The trees: ' + (err.message || err)); };
+  if (planted && planted !== 'late') try { plantTrees(planted); } catch (err) { trees = null; sorry(err); }
+  if (!trees) { trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)), decor.bushes); if (planted === 'late') groveReady.then(b => b && plantTrees(b)).catch(sorry); }
   mark('worldReady');
   say('Waking everyone up…', 80);
   const [player, angler, standInBird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
@@ -333,6 +338,8 @@ function endPreview() {
 const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
 const SEASON = (() => { try { const override = !TRY && localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
+// the season's trees and bushes, beside the doll: they're in the first picture
+const groveReady = later(Promise.resolve(), ['grove-' + SEASON]).then(l => l?.[0]);
 // her hat for the season
 const hatReady = later(first, [HER.FILE + '-hat-' + SEASON]).then(l => l?.[0]);
 const nearFull = moonTonight(visitDate).lit >= 0.995;
@@ -1490,7 +1497,7 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { grass: () => R.meadow.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };

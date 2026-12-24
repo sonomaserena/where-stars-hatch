@@ -1047,3 +1047,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Working name:** Mitten Spruce, chosen by Claude. She can change it. The number stays.
 - **COL-001 and COL-026 stay as accepted,** with six trees. T07 isn't added to them.
 - **Next:** its sheet is drawn from the plan and shown to her. Nothing is modelled, spent or put in the game by this.
+
+## D-116 · The trees and bushes go in the garden
+
+**December 24, 2026. Founder direction.** "Yes put the trees and bushes in the garden." She hasn't seen them there yet.
+
+- **What went in:** the six trees and three bushes accepted in D-115, in all four seasons, grown by the look-dev room's own recipe, so the garden can't drift from what she saw. They took the places of the 37 plain trees and 46 plain bushes. Nothing else moved.
+- **Who stands where:** four Orchard Apples in the orchard, the Lantern Willow at the pond, Cloudblossoms where the pink trees were, Woodland and Whispering trees where the round green ones were, Moonleaf and Woodland where the pointed ones were.
+- **Size:** each is as tall as its spot allows, from 2.35 to 4.4 metres. The ones by the path are young and the old ones are deep in the wood. That's a little under the sheets' proportions in places, because this world is small and a crown over the path would keep stepping aside.
+- **Lanterns** hang in the willow and a few trees near the path, never two close together, and follow the garden's "Lantern strings" switch (D-022). They glow but don't light the ground, as they did in the room, to spare the phone.
+- **Lighter copies:** each kind is made at four weights, from beside you to the whole planet seen from above. The leaf edges are a little plainer than the room's, even close by.
+- **No tree shadows on the ground,** as before. The room has them.
+- **Not in yet:** the evergreen (T07), which has no sheet.

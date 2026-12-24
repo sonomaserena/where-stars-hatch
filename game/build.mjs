@@ -50,6 +50,11 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'draco-wasm': ['draco/draco_decoder_gltf.wasm', '39b78cec9398af525d76f7eecf336ccf829891cec9524905e55fe686499834bf'] } };
 // the bumps in the planet's ground (D-112): ambientCG's Moss002, CC0, as recorded in the folder's manifest.json. Hosted build only too
 const GROUND = { dir: new URL('../assets/textures/pbr/', import.meta.url).pathname, files: { 'moss-ground': ['mat_moss_terrain_normal.jpg', '258be705dbb6720c047851099a8f03e65a9589d08069f8205486dd2b6911da82'] } };
+// the trees and bushes, one file a season, and a visit asks for one (D-115). Baked by tools/bake-trees.mjs. Hosted build only too
+const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathname, files: { 'grove-spring': ['grove-spring.bin', '29e671d49508afc16be04bcce5936091e192af5bbd1c2983f707c5e733de1e6d'],
+  'grove-summer': ['grove-summer.bin', '5cc86f1564074b0e748bab27b2b80290461c18731cfc0f3693b2483f16ce36dd'],
+  'grove-autumn': ['grove-autumn.bin', 'd37ed7ba7542fd3c28f92668e2310d1d2f64f85748255bcb524ab4d10153cc0d'],
+  'grove-winter': ['grove-winter.bin', '5ec27fcda978e63a2b410aca4a7a332c923db80c297accd928c615fa975c2f3d'] } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
@@ -122,7 +127,7 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, GROUND].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, GROUND, GROVE].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

@@ -12,6 +12,7 @@ import { feltSkin } from './felt-skin.js';
 import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
 import { actor } from './acting.js';
 import { meadowStudio } from './meadow.js';
+import { groveStudio } from './grove.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -154,7 +155,8 @@ export function createRenderer(canvas) {
   let base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
   const felt = feltStudio(app, camera, FOV);
-  const meadow = meadowStudio(app, camera, { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES });
+  const growing = { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
+  const meadow = meadowStudio(app, camera, growing), grove = groveStudio(app, camera, growing);
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
@@ -246,12 +248,14 @@ export function createRenderer(canvas) {
       await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); }); URL.revokeObjectURL(url);
       const t = asset.resource; t.addressU = t.addressV = ADDRESS_REPEAT; t.anisotropy = 4; meadow.bumps(t);
     },
-    // trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
-    addTrees(list, at = []) {
+    // the trees and bushes from their approved sheets (grove.js), once their file is here. halo: the soft round glow round a lantern
+    plantGrove(pack, halo) { grove.plant(pack, () => ({ mesh: meshOf(halo), material: material('halo') })); return grove; },
+    // plain stand-in trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
+    addTrees(list, at = [], hedge = null) {
       const mat = material('lit');
       mat.opacityDither = DITHER_BAYER8; mat.update();
       // each tree hangs from a pivot at the foot of its trunk, so a shaken tree can sway (D-023)
-      const mis = [], pivots = [], q = new Quat();
+      const mis = [], pivots = [], q = new Quat(), bushes = hedge && new Entity('bushes'); if (bushes) { bushes.addComponent('render', { meshInstances: [new MeshInstance(meshOf(hedge), material('lit'))], castShadows: false, receiveShadows: true }); app.root.addChild(bushes); }
       list.forEach((d, i) => {
         const p = at[i] || [0, 0, 0], pivot = new Entity('tree'), e = new Entity('treeMesh'), mi = new MeshInstance(meshOf(d), mat);
         e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: true });
@@ -261,6 +265,7 @@ export function createRenderer(canvas) {
       return {
         fade(i, k) { mis[i].setParameter('material_opacity', k); },
         turn(i, r) { pivots[i]?.setRotation(q.set(r[0], r[1], r[2], r[3])); },
+        remove() { for (const p of pivots) p.destroy(); bushes?.destroy(); },
       };
     },
     // a movable mesh (or an empty group when d is null), optionally inside a parent node
@@ -401,10 +406,10 @@ export function createRenderer(canvas) {
         entity: holder,
       };
     },
-    setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); meadow.look(); },
+    setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); meadow.look(); grove.look(); },
     // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
     setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow, lamps }) {
-      felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps }); meadow.light({ color });
+      felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps }); grove.light({ ...meadow.light({ color }), glow, bounce: [0, 1, 2].map(k => color[k] * intensity * 0.14 + ambient[k] * ambientIntensity * 0.5) });
       sun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
       sun.light.intensity = intensity;
       lightResidents(dir, intensity, glow);

@@ -6,6 +6,7 @@ import { v, rotate, tangent, rng, mix, hex, fromLatLon } from './math.js';
 import { MeshBuilder, place, dirOf, subFrame, lathe, ball, ellipsoid, box, disc, tube } from './mesh.js';
 
 import { SEASONS } from './seasons.mjs';
+import { SIZES } from './grove.js';
 
 export const RADIUS = 7;            // metres; the doll is 1.7 m tall
 // Gaits, as accepted in P3-04B: the walk runs ahead of its short stride; the jog plants its feet at 2 m/s.
@@ -162,7 +163,8 @@ export const COTTAGE_FRAME = frameAt(PLACES.cottage, 0);
 export const OBSTACLES = [];  // [unit point, radius in metres, camera height limit, is water, passable]
 // Trees: each has its own mesh so it can fade away when it would hide the player (D-017). You walk
 // through them; they still keep bushes and flowers from growing under them.
-export const TREES = [];      // { n: unit point, crown: height of the crown's centre, reach: crown radius }
+export const TREES = [];      // { n: unit point, crown: height of the crown's centre, reach: crown radius, kind, turn, high, lit }
+export const BUSHES = [];     // { n, kind, turn, high }
 // The jetty is a walkway over the water: on it, the pond does not push the walker back to shore.
 export function onWalkway(n) {
   const fr = DOCK.frame, d = v.sub(v.mul(n, RADIUS), fr.o), x = v.dot(d, fr.r), z = v.dot(d, fr.f), J = DOCK.jetty;
@@ -176,7 +178,9 @@ export const DECOR_COUNTS = {};
 export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   const mb = new MeshBuilder(), glow = new MeshBuilder(), water = new MeshBuilder(), rand = rng(42);
   OBSTACLES.length = 0; TREES.length = 0;
-  const treeMeshes = [];
+  BUSHES.length = 0;
+  // a tree of one kind (core/grove.js), `high` metres tall. lit: it carries its lanterns when cozy decor is on
+  const tree = (kind, n, turn, high, lit = false) => { const t = { n, crown: SIZES[kind].crown * high, reach: SIZES[kind].reach * high, kind, turn, high, lit }; TREES.push(t); return t; };
   const cozy = new MeshBuilder(), festive = new MeshBuilder(), motes = new MeshBuilder();
 
   // cottage at the north pole: stone plinth, round cream walls, a curved rose roof, plum door,
@@ -300,17 +304,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
       }
     }
     // a lantern willow leaning over the far bank
-    {
-      const g = gf(-2.3, -4.2, 0.4);
-      lathe(mb, g, [[0.2, -0.1], [0.15, 1.3], [0.1, 1.9]], P.trunk, 10);
-      ball(mb, g, 0, 2.2, 0, 0.95, hex('#a493c8'), 18);
-      // drooping fronds hang round the crown like a curtain
-      for (let k = 0; k < 14; k++) {
-        const a = k / 14 * Math.PI * 2 + rand() * 0.2, r = 0.82 + rand() * 0.1, len = 0.42 + rand() * 0.18;
-        ellipsoid(mb, g, [Math.cos(a) * r, 1.75 - len * 0.6, Math.sin(a) * r], [0.13, len, 0.1], mix(hex('#b4a3d6'), hex('#9d8cc4'), rand()), 10, [[0, 1, 0], -a]);
-      }
-      OBSTACLES.push([v.norm(g.o), 0.35]);
-    }
+    { const g = gf(-2.3, -4.2); OBSTACLES.push([v.norm(g.o), 0.35]); tree('willow', v.norm(g.o), 0.4, 3.2, true); for (let k = 0; k < 56; k++) rand(); }   // what the first willow drew
     OBSTACLES.push([D.pond.centre, 2.25, 0, true]); // water: the jetty walkway crosses it
     for (const x of [-0.55, 0.55]) OBSTACLES.push([D.at(B.x + x, B.z + 0.12), 0.36]);
     OBSTACLES.push([D.at(lx, lz), 0.1]);
@@ -379,39 +373,6 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
     }
   }
 
-  const plant = (n, crown, reach, base, build) => {
-    const tb = new MeshBuilder();
-    build(tb);
-    TREES.push({ n, crown, reach });
-    treeMeshes.push(tb.finish());
-    OBSTACLES.push([n, base, 0, false, true]);
-  };
-  const roundTree = (mb, fr, s, color, fruit) => {
-    lathe(mb, fr, [[0.2 * s, -0.1], [0.14 * s, 1.2 * s], [0.1 * s, 1.8 * s]], P.trunk, 10);
-    if (season === 'winter') {
-      for (let i=0;i<5;i++) {
-        const a = i*Math.PI*2/5;
-        const x = Math.cos(a)*s, z = Math.sin(a)*s;
-        tube(mb,fr,[[0,1.22*s,0],[0.52*x,1.78*s,0.52*z],[0.88*x,2.34*s,0.88*z]],0.065*s,P.trunk,6);
-        tube(mb,fr,[[0.52*x,1.78*s,0.52*z],[0.65*x-0.18*z,2.13*s,0.65*z+0.18*x]],0.032*s,P.trunk,5);
-      }
-      return;
-    }
-    color = mix(color,hex(SEASONS[season].canopy),season === 'autumn' ? 0.78 : 0.22);
-    ball(mb, fr, 0, 2.15 * s, 0, 1.0 * s, color, 18);
-    ball(mb, fr, 0.62 * s, 1.85 * s, 0.2 * s, 0.68 * s, mix(color, P.cream, 0.06), 14);
-    ball(mb, fr, -0.5 * s, 1.95 * s, -0.35 * s, 0.72 * s, mix(color, P.moss, 0.12), 14);
-    if (fruit) for (let k = 0; k < 9; k++) {
-      const a = rand() * 6.28, y = 1.6 + rand() * 1.0;
-      ball(mb, fr, Math.cos(a) * 0.98 * s, y * s, Math.sin(a) * 0.98 * s, 0.09, P.apple, 8);
-    }
-  };
-  const spire = (mb, fr, s, color) => {
-    lathe(mb, fr, [[0.15 * s, -0.1], [0.11 * s, 0.8 * s]], P.trunk, 10);
-    const prof = Array.from({ length: 15 }, (_, i) => { const t = i / 14; return [Math.max(0.001, 0.9 * s * (1 - t ** 1.7) ** 0.75 * Math.min(1, t / 0.12) ** 0.5), 0.55 * s + t * 3.1 * s]; });
-    lathe(mb, fr, prof, color, 20);
-  };
-
   // the orchard (ORCHARD), dressed for the real season: blossom in spring, small green fruit in summer,
   // crimson and gold apples in autumn, frosted bare branches in winter. The basket is under a little roof
   // and always holds stored apples, so there's an apple in every season.
@@ -424,7 +385,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   OBSTACLES.push(...held);
   {
     const O = ORCHARD, fr = O.frame, g = (x, z, h = 0) => groundFrame(fr, x, z, h);
-    const rand = rng(235), plant = (n, crown, reach, base, build) => { const tb = new MeshBuilder(); build(tb); TREES.push({ n, crown, reach }); treeMeshes.push(tb.finish()); late.push([n, base, 0, false, true]); };
+    const rand = rng(235);
     const apple = (tb, tf, x, y, z, r, col) => {
       ball(tb, tf, x, y, z, r, col, 9);
       lathe(tb, tf, [[0.012, 0], [0.008, 0.07]], P.trunk, 4, [x, y + r * 0.85, z]);
@@ -432,38 +393,8 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
     };
     O.treeInfo = [];
     O.trees.forEach(([x, z], i) => {
-      const n = v.norm(place(fr, x, 0, z)), tf = frameAt(n, rand() * 6.28), s = 0.9;
-      const crown = 1.72 * s, reach = 1.3 * s;
-      O.treeInfo.push({ n, crown, reach });
-      plant(n, crown, reach, 0.3, tb => {
-        // a short, sturdy trunk that forks low, as pruned fruit trees do
-        lathe(tb, tf, [[0.19 * s, -0.1], [0.15 * s, 0.75 * s], [0.12 * s, 1.0 * s]], P.trunk, 10);
-        for (let k = 0; k < 5; k++) {
-          const a = k / 5 * 6.28 + rand() * 0.6, out = 0.85 + rand() * 0.25;
-          tube(tb, tf, [[0, 0.9 * s, 0], [Math.cos(a) * 0.45 * s, 1.35 * s, Math.sin(a) * 0.45 * s], [Math.cos(a) * out * s, 1.75 * s + rand() * 0.2, Math.sin(a) * out * s]], 0.05 * s, P.trunk, 5);
-          if (season === 'winter') {
-            // bare: thin twigs, and frost along the tips
-            const tip = [Math.cos(a) * out * s, 1.75 * s, Math.sin(a) * out * s];
-            for (let j = 0; j < 3; j++) { const b = a + (j - 1) * 0.6, e = [tip[0] + Math.cos(b) * 0.3, tip[1] + 0.2 + rand() * 0.15, tip[2] + Math.sin(b) * 0.3]; tube(tb, tf, [tip, e], 0.018, P.trunk, 4); ball(tb, tf, e[0], e[1], e[2], 0.035, P.frost, 6); }
-            ball(tb, tf, tip[0], tip[1] + 0.02, tip[2], 0.05, P.frost, 6);
-          }
-        }
-        if (season !== 'winter') {
-          // a wide, low crown in three soft lobes
-          const leaf = season === 'spring' ? mix(mix(P.blossom, P.cream, 0.3), P.leaf2, 0.12) : season === 'autumn' ? mix(P.leaf2, P.gold, 0.35) : P.leaf2;
-          ellipsoid(tb, tf, [0, crown, 0], [1.2 * s, 0.72 * s, 1.2 * s], leaf, 18);
-          ellipsoid(tb, tf, [0.55 * s, crown - 0.15, 0.25 * s], [0.7 * s, 0.5 * s, 0.7 * s], mix(leaf, P.cream, 0.08), 14);
-          ellipsoid(tb, tf, [-0.5 * s, crown - 0.1, -0.35 * s], [0.75 * s, 0.5 * s, 0.75 * s], mix(leaf, P.moss, 0.15), 14);
-          const count = season === 'spring' ? 22 : season === 'summer' ? 10 : 14;
-          for (let k = 0; k < count; k++) {
-            const a = rand() * 6.28, y = crown - 0.35 + rand() * 0.55, rr = 1.1 * s * Math.sqrt(1 - ((y - crown) / (0.72 * s)) ** 2) + 0.02;
-            const x0 = Math.cos(a) * rr, z0 = Math.sin(a) * rr;
-            if (season === 'spring') ball(tb, tf, x0, y, z0, 0.06, k % 3 ? P.cream : mix(P.blossom, P.apple, 0.25), 6);
-            else if (season === 'summer') apple(tb, tf, x0, y - 0.05, z0, 0.065, P.appleGreen);
-            else apple(tb, tf, x0, y - 0.08, z0, 0.11, k % 3 ? P.apple : P.gold);
-          }
-        }
-      });
+      const n = v.norm(place(fr, x, 0, z));
+      O.treeInfo.push(tree('apple', n, i * 1.9 + 0.4, 2.35 + 0.05 * i)); late.push([n, 0.3, 0, false, true]);
       // windfalls under the autumn trees
       if (season === 'autumn') for (let k = 0; k < 2; k++) { const gf = g(x + (rand() - 0.5) * 1.2, z + (rand() - 0.5) * 1.2); apple(mb, gf, 0, 0.1, 0, 0.1, k ? P.apple : P.gold); }
     });
@@ -506,25 +437,29 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   // woodland groves, kept off the paths and away from the places
   const randomPoint = () => { const z = rand() * 2 - 1, a = rand() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [r * Math.cos(a), z, r * Math.sin(a)]; };
   const grove = p => Math.sin(p[0] * 2.3 + 1.1) * Math.cos(p[1] * 2.1 - p[2] * 1.7);
-  const trees = [], bushSpots = [];
+  const trees = [], spots = [], bushSpots = [];
   let guard = 0;
   while (trees.length < 34 && guard++ < 20000) {
     const p = randomPoint();
     if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
     if (trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
-    const fr = frameAt(p, rand() * 6.28), kind = rand(), s = 0.85 + rand() * 0.35;
-    if (kind < 0.45) { const c = mix(P.leaf, P.leaf2, rand()); plant(p, 2.1 * s, 1.35 * s, 0.35 * s, tb => roundTree(tb, fr, s, c, false)); }
-    else if (kind < 0.7) { const c = mix(P.blossom, P.cream, rand() * 0.3); plant(p, 1.9 * s, 1.2 * s, 0.35 * s, tb => roundTree(tb, fr, s * 0.9, c, false)); }
-    else { const c = rand() < 0.5 ? P.lavender : P.fir; plant(p, 1.9 * s, 1.2 * s, 0.35 * s, tb => spire(tb, fr, s, c)); }
+    const turn = rand() * 6.28, kind = rand(), s = 0.85 + rand() * 0.35, other = rand();
+    spots.push({ p, turn, kind, other }); OBSTACLES.push([p, 0.35 * s, 0, false, true]);
     trees.push(p);
+  }
+  // Which tree stands where, and how tall: as tall as there's room for, up to its sheet's own proportions beside a doll. So the ones
+  // by the path are young, and the old ones are deep in the wood. Lanterns hang in a few you walk past, never two side by side
+  for (const { p, turn, kind, other } of spots) {
+    const next = Math.min(...[...trees, ...ORCHARD.treeInfo.map(t => t.n), TREES[0].n].filter(q => q !== p).map(q => dist(p, q))), way = pathDistance(p), room = Math.min(next * 0.62, way - 0.45);
+    const name = kind < 0.45 ? (room > 1.5 ? 'whispering' : 'woodland') : kind < 0.7 ? 'cloudblossom' : other < 0.5 ? 'moonleaf' : 'woodland', K = SIZES[name];
+    tree(name, p, turn, Math.min(K.tall, Math.max(K.least, room / K.reach)), way < 3.4 && !TREES.some(t => t.lit && dist(t.n, p) < 5));
   }
   guard = 0;
   while (bushSpots.length < 46 && guard++ < 20000) {
     const p = randomPoint();
     if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
-    const fr = frameAt(p, rand() * 6.28), c = mix(P.moss, P.leaf2, rand());
-    ball(mb, fr, 0, 0.3, 0, 0.36, c, 14);
-    ball(mb, fr, 0.33, 0.22, 0.1, 0.26, mix(c, P.grass2, 0.3), 12);
+    const turn = rand() * 6.28, pick = rand(), kind = ['moonshrub', 'berry', 'garden'][Math.floor(pick * 3)];
+    BUSHES.push({ n: p, kind, turn, high: SIZES[kind].least + (SIZES[kind].tall - SIZES[kind].least) * (pick * 3 % 1) });
     bushSpots.push(p);
   }
   let patches = 0; guard = 0;
@@ -541,8 +476,18 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   }
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
+  // plain round stand-ins, for a page that has no trees of its own or hasn't got them yet
+  const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2 };
+  const roundTree = t => {
+    const mb = new MeshBuilder(), fr = frameAt(t.n, t.turn), s = t.high / 3.15; lathe(mb, fr, [[0.2 * s, -0.1], [0.14 * s, 1.2 * s], [0.1 * s, 1.8 * s]], P.trunk, 10);
+    if (season === 'winter') for (let i = 0; i < 5; i++) { const x = Math.cos(i * Math.PI * 0.4) * s, z = Math.sin(i * Math.PI * 0.4) * s; tube(mb, fr, [[0, 1.22 * s, 0], [0.52 * x, 1.78 * s, 0.52 * z], [0.88 * x, 2.34 * s, 0.88 * z]], 0.065 * s, P.trunk, 6); }
+    else { const c = mix(plain[t.kind], hex(SEASONS[season].canopy), season === 'autumn' ? 0.78 : 0.22); ball(mb, fr, 0, 2.15 * s, 0, 1.0 * s, c, 18); ball(mb, fr, 0.62 * s, 1.85 * s, 0.2 * s, 0.68 * s, mix(c, P.cream, 0.06), 14); ball(mb, fr, -0.5 * s, 1.95 * s, -0.35 * s, 0.72 * s, mix(c, P.moss, 0.12), 14); }
+    return mb.finish();
+  };
+  const treeMeshes = TREES.map(roundTree), hedge = new MeshBuilder();
+  for (const b of BUSHES) { const fr = frameAt(b.n, b.turn), c = b.kind === 'moonshrub' ? P.moss : P.leaf2; ball(hedge, fr, 0, 0.3, 0, 0.36, c, 14); ball(hedge, fr, 0.33, 0.22, 0.1, 0.26, mix(c, P.grass2, 0.3), 12); }
   DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
-  return { lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes, cozy: cozy.finish(), festive: festive.finish(), motes: motes.finish() };
+  return { lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes, bushes: hedge.finish(), cozy: cozy.finish(), festive: festive.finish(), motes: motes.finish() };
 }
 
 export { place, dirOf, subFrame, disc };
