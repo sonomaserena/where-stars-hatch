@@ -1,0 +1,116 @@
+// Felt for the whole textile library: PlayCanvas's own StandardMaterial and sheen, with a few of its shader pieces swapped,
+// so shadows, fog, lightmaps and skinning all still come from the engine. Look-dev only. The game's approved cloth is in
+// game/src/render/felt-yarn.js and felt-skin.js, and nothing here touches it.
+//
+//   const felt = createFelt(pc, app);  felt.snowMaps(normal, roughness);
+//   const m = felt.make('MAT_KNIT_CHUNK', { maps, color: '#b79ac0' });
+//   felt.applyTint(m, '#895537');  felt.set({ fuzz: 0.65, grain: 0.1, snow: 1, season: '#e8b27a', wet: 0 });
+import { TEXTILES, filesOf } from './textileRegistry.js';
+
+export const LOOK = { fuzz: 0.65, fuzzPower: 2.6, fuzzTint: '#FFF4E0', wrap: 0.25, shadowTint: '#6B4433', shadowBlend: 0.18, grain: 0.10, sheenGloss: 0.2, even: 0.66, wetDark: 0.15, wetGloss: 0.18 };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = h => rgb(h).map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4), f = x => x.toFixed(4);
+
+// where a point sits on the resting model. Skin and grain follow the cloth as it bends, instead of swimming through it
+const VS_DECLARE = 'varying highp vec3 vFolk;\nuniform float uFolkScale;', VS_END = 'vFolk = vertex_position.xyz * uFolkScale;';
+const PS_DECLARE = `
+varying highp vec3 vFolk;
+uniform float uFuzzStrength, uFuzzPower, uFuzzTake, uMicroGrainStrength, uGrainTake;
+uniform vec3 uFuzzTint, uShadowTint, uSeasonTint;
+uniform float uSnowAmount, uSnowTake, uSeasonTake, uRainWetness, uWetTake;
+uniform sampler2D uSnowNormal, uSnowRoughness;
+float dSnow = 0.0, dSheer = 1.0;
+float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float folkNoise(highp vec3 p) { highp vec3 i = floor(p), u = fract(p); u = u * u * (3.0 - 2.0 * u);
+  return mix(mix(mix(folkHash(i), folkHash(i + vec3(1,0,0)), u.x), mix(folkHash(i + vec3(0,1,0)), folkHash(i + vec3(1,1,0)), u.x), u.y),
+             mix(mix(folkHash(i + vec3(0,0,1)), folkHash(i + vec3(1,0,1)), u.x), mix(folkHash(i + vec3(0,1,1)), folkHash(i + vec3(1,1,1)), u.x), u.y), u.z); }
+`;
+// the last thing the front end works out, so colour, normal and gloss are all in hand
+const SURFACE = `
+void getEmission() {
+  dEmission = vec3(0.0);
+  // even: under this sun a cloth would come out much brighter than its dye. This brings it back, so in full light a swatch
+  // looks like itself. And fuzz fades out on very dark cloth, or black hair turns grey
+  dSheer = clamp(dot(litArgs_albedo, vec3(0.2126, 0.7152, 0.0722)) / 0.11, 0.12, 1.0); litArgs_albedo *= ${f(LOOK.even)};
+  #ifdef LIT_SHEEN
+    litArgs_sheen_specularity *= dSheer * ${f(LOOK.even)};
+  #endif
+  float facing = dot(litArgs_worldNormal, dViewDirW);                              // a deep weave at the edge can lean clean away from the eye, and sheen turns that into white sparks
+  if (facing < 0.12) litArgs_worldNormal = normalize(litArgs_worldNormal + dViewDirW * (0.12 - facing));
+  if (uMicroGrainStrength * uGrainTake > 0.0) {                                   // short fibres lying two ways, gone before they would shimmer
+    highp vec3 q = vFolk * 95.0; float far = clamp(1.6 - length(fwidth(q)) * 1.1, 0.0, 1.0);
+    float n = folkNoise(vec3(q.x + q.y * 0.6, (q.y - q.x) * 0.22, q.z)) + folkNoise(vec3((q.x + q.z) * 0.22, q.y + q.z * 0.5, q.z - q.x) * 1.7) - 1.0;
+    n *= uMicroGrainStrength * uGrainTake * far; litArgs_albedo *= 1.0 + n * 1.6; litArgs_gloss = clamp(litArgs_gloss - n * 0.25, 0.01, 1.0);
+  }
+  litArgs_albedo = mix(litArgs_albedo, litArgs_albedo * uSeasonTint, uSeasonTake);
+  float wet = uRainWetness * uWetTake; litArgs_albedo *= 1.0 - ${f(LOOK.wetDark)} * wet; litArgs_gloss = min(litArgs_gloss + ${f(LOOK.wetGloss)} * wet, 0.95);
+  if (uSnowAmount * uSnowTake > 0.0) {                                            // settles on what faces up, with a wandering edge
+    float edge = folkNoise(vPositionW * 5.0) * 0.6 + folkNoise(vPositionW * 17.0) * 0.4, up = dVertexNormalW.y * 0.7 + litArgs_worldNormal.y * 0.3;
+    float line = mix(1.35, 0.42, uSnowAmount * uSnowTake); dSnow = smoothstep(line, line + 0.22, up + (edge - 0.5) * 0.55);
+    vec2 at = vPositionW.xz * 1.3; vec3 bump = texture2D(uSnowNormal, at).xyz * 2.0 - 1.0;
+    litArgs_albedo = mix(litArgs_albedo, vec3(0.80, 0.83, 0.90), dSnow);
+    litArgs_worldNormal = normalize(mix(litArgs_worldNormal, normalize(dVertexNormalW + vec3(bump.x, 0.0, -bump.y) * 0.7), dSnow));
+    litArgs_gloss = mix(litArgs_gloss, 1.0 - clamp(texture2D(uSnowRoughness, at).r * 1.15, 0.0, 1.0), dSnow);
+  }
+}`;
+const WRAPPED = `
+float getLightDiffuse(vec3 worldNormal, vec3 viewDir, vec3 lightDirNorm) { return max((dot(worldNormal, -lightDirNorm) + ${f(LOOK.wrap)}) / ${f(1 + LOOK.wrap)}, 0.0); }`;
+// shade leans warm without getting darker, then the loose fibres at the edge catch whatever light there is
+const FINISH = `
+vec3 folkFinish(vec3 color) {
+  const vec3 L = vec3(0.2126, 0.7152, 0.0722); float light = dot(dDiffuseLight, L), shade = 1.0 - smoothstep(0.15, 1.1, light);
+  color = mix(color, uShadowTint / dot(uShadowTint, L) * dot(color, L), ${f(LOOK.shadowBlend)} * shade * (1.0 - dSnow));
+  float rim = pow(1.0 - clamp(dot(litArgs_worldNormal, dViewDirW), 0.0, 1.0), uFuzzPower);
+  return color + uFuzzTint * dDiffuseLight * rim * uFuzzStrength * uFuzzTake * dSheer * (1.0 - dSnow) * 0.35;
+}`;
+// the painted face stays: only what is close to the doll's own brown is dyed. Eyes, brows, smile and glints keep their paint
+const DYE = `
+uniform vec3 material_diffuse; uniform vec3 uDyeFrom;
+void getAlbedo() {
+  vec3 paint = {STD_DIFFUSE_TEXTURE_DECODE}(texture2DBias({STD_DIFFUSE_TEXTURE_NAME}, {STD_DIFFUSE_TEXTURE_UV}, {STD_TEXTURE_BIAS})).rgb, part = paint / uDyeFrom;
+  float l = dot(part, vec3(0.3333)); dAlbedo = mix(paint, min(material_diffuse * part, vec3(1.0)), smoothstep(0.22, 0.62, l) * (1.0 - smoothstep(2.6, 4.5, l)));
+}`;
+const swap = (text, a, b) => { if (!text.includes(a)) throw new Error('PlayCanvas changed a shader piece: ' + a); return text.replace(a, b); };
+
+export function createFelt(pc, app) {
+  const device = app.graphicsDevice, stock = pc.ShaderChunks.get(device, pc.SHADERLANGUAGE_GLSL), made = new Set();
+  const world = (name, value) => device.scope.resolve(name).setValue(value);
+  const pieces = {
+    litUserDeclarationVS: VS_DECLARE, litUserMainEndVS: VS_END, litUserDeclarationPS: PS_DECLARE, emissivePS: SURFACE, lightDiffuseLambertPS: WRAPPED,
+    combinePS: swap(stock.get('combinePS'), 'vec3 combineColor', FINISH + '\nvec3 combineColor').replace(/return ret;/, 'return folkFinish(ret);'),
+    glossPS: swap(stock.get('glossPS'), 'dGlossiness = 1.0 - dGlossiness;', 'dGlossiness = clamp(1.0 - dGlossiness, 0.01, 1.0);'),
+  };
+  // Raised strands back to full light, and the grooves as much darker as they had been lighter
+  const flipped = from => swap(stock.get('aoPS'), 'dAo *= aoBase;', `dAo *= clamp(1.0 - (aoBase - ${f(from)}), 0.0, 1.0);`);
+
+  function make(id, { maps, color = '#ffffff', uv = 1, tile, scale = 1, paint = null, vertexColor = false, fuzz = 1, grain = 1, snow = 1 } = {}) {
+    const t = TEXTILES[id], m = new pc.StandardMaterial(), [normal, rough, ao] = filesOf(t).map(n => maps[n]), tiling = () => new pc.Vec2(tile || t.tile, tile || t.tile);
+    m.name = id; m.useMetalness = true; m.metalness = t.metalness || 0;
+    m.normalMap = normal; m.normalMapUv = uv; m.normalMapTiling = tiling(); m.bumpiness = t.bump;
+    m.glossMap = rough; m.glossMapUv = uv; m.glossMapTiling = tiling(); m.glossMapChannel = 'r'; m.glossInvert = true; m.gloss = t.roughness / t.mean;
+    if (ao) { m.aoMap = ao; m.aoMapUv = uv; m.aoMapTiling = tiling(); m.aoMapChannel = 'r'; m.aoIntensity = t.ao; }
+    if (t.sheen) { m.useSheen = true; m.sheenGloss = LOOK.sheenGloss; }
+    if (paint) { m.diffuseMap = paint.map; m.diffuseMapUv = 0; if (paint.tiling) m.diffuseMapTiling = paint.tiling; if (paint.offset) m.diffuseMapOffset = paint.offset; }
+    if (vertexColor) { m.diffuseVertexColor = true; m.vertexColorGamma = false; }
+    const own = m.getShaderChunks(pc.SHADERLANGUAGE_GLSL); for (const k in pieces) own.set(k, pieces[k]);
+    if (t.aoFlip) own.set('aoPS', flipped(t.aoFlip));
+    if (paint?.dyeFrom) { own.set('diffusePS', DYE); m.setParameter('uDyeFrom', lin(paint.dyeFrom)); }
+    m.shaderChunksVersion = '2.24';
+    const set = { uFolkScale: scale, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0 };
+    set.uFuzzTake *= fuzz; for (const k in set) m.setParameter(k, set[k]);
+    m.folk = t; made.add(m); applyTint(m, color); return m;
+  }
+  // Dye a cloth. Its fuzz follows, 15% lighter and a little warmer than the cloth itself, never plain cream. That's what
+  // keeps deep tones rich instead of chalky. Undyed cloth gets the cream.
+  function applyTint(m, hex) {
+    const c = rgb(hex), white = Math.min(...c) > 0.985, up = c.map((x, i) => Math.min(1, x + (1 - x) * 0.15 + [0.03, 0.01, -0.02][i])), l = lin('#' + (white ? rgb(LOOK.fuzzTint) : up).map(x => Math.round(Math.max(0, x) * 255).toString(16).padStart(2, '0')).join(''));
+    m.diffuse = new pc.Color(...c); m.setParameter('uFuzzTint', l);
+    if (m.useSheen) m.sheen = new pc.Color(...(white ? rgb(LOOK.fuzzTint) : up).map(x => x * (m.folk.sheen ** (1 / 2.2)) * 0.6));
+    m.update();
+  }
+  function set(o) {
+    if ('fuzz' in o) world('uFuzzStrength', o.fuzz); if ('grain' in o) world('uMicroGrainStrength', o.grain);
+    if ('snow' in o) world('uSnowAmount', o.snow); if ('wet' in o) world('uRainWetness', o.wet); if ('season' in o) world('uSeasonTint', o.season);
+  }
+  world('uShadowTint', lin(LOOK.shadowTint)); set({ fuzz: LOOK.fuzz, grain: LOOK.grain, snow: 0, wet: 0, season: [1, 1, 1] });
+  return { make, applyTint, set, made, snowMaps(n, r) { world('uSnowNormal', n); world('uSnowRoughness', r); } };
+}

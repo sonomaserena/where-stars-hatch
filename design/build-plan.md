@@ -108,7 +108,7 @@ The world stops being a stage set. Weather, seasons, animals and plants carry on
 
 | Step | What | Where it stands |
 | --- | --- | --- |
-| 4.1 | The scenery in [Celestial Folkcraft](game-design.md#celestial-folkcraft): ground, trees, dock, hill and orchard, with real materials | **Planned.** Starts by finding the look you'd know from one screenshot |
+| 4.1 | The scenery in [Celestial Folkcraft](game-design.md#celestial-folkcraft): ground, trees, dock, hill and orchard, with real materials | **Planned.** Starts by finding the look you'd know from one screenshot. A [look-dev room](../experiments/lookdev-room/README.md) for trying nine real cloths and surfaces is built, outside the game, and waits for Serena's eye |
 | 4.2 | Flowers, fungi and woodland plants | **Partly built.** The Moonbell and Cosmos models are approved as art. Neither is in the garden |
 | 4.3 | Four seasons, and a night of its own for each | **Partly built.** Colours, simple decorations and summer fireflies change with the date. The real pieces and the special nights don't exist |
 | 4.4 | [Light and sky](game-design.md#light-sky-and-sound): the pair's own stars, meteors, the dawn rim | **Partly built.** Dusk, night, the real Moon and a first starry sky are in. The Little Universe view needs its finish: [three ways to look](game-design.md#three-ways-to-look) |

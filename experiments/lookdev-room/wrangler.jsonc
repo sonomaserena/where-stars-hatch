@@ -1,0 +1,10 @@
+// The look-dev room's private page. Publish only with Serena's OK: bash publish.sh
+{
+  "name": "wsh-lookdev-room",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "none" }
+}
