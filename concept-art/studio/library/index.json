@@ -10726,6 +10726,90 @@
    "duplicates": [],
    "dhash": "73a0a5a5e8e93007",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-08-supplement-r01.png",
+   "folder": "places",
+   "code": "LM-08",
+   "title": "Supplement R01",
+   "bytes": 5060895,
+   "sha256": "76e192c8b65feb26470655c3eb3733eeb5f268f6295921f8039bfafb1951f797",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/76e192c8b65feb26.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-08-supplement-agent-20261224-025439-elevations@2x.png"
+   },
+   "plans": [
+    "LM-08-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-08-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "33565626462fd9d9",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-08-supplement-r01-page-2.png",
+   "folder": "places",
+   "code": "LM-08",
+   "title": "Supplement R01 Page 2",
+   "bytes": 5977380,
+   "sha256": "4ec430b6eace26adada377ca12d4a6fb69194cec3ec0f53fa8b73bba884e245a",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/4ec430b6eace26ad.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-08-supplement-agent-20261224-025439-construction@2x.png"
+   },
+   "plans": [
+    "LM-08-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-08-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "2133323b2219999c",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-08-supplement-r01-page-3.png",
+   "folder": "places",
+   "code": "LM-08",
+   "title": "Supplement R01 Page 3",
+   "bytes": 10316767,
+   "sha256": "e14ed7c79e8c955d8dacd286c4078a99e205222332503c5a271da00210b8c0e4",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/e14ed7c79e8c955d.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-08-supplement-agent-20261224-025439-states@2x.png"
+   },
+   "plans": [
+    "LM-08-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-08-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "339bb523cbc88933",
+   "similar": []
   }
  ],
  "plans": [
@@ -79119,7 +79203,7 @@
    "assignment": "LM-08-supplement",
    "sha256": {
     "json": "790883d324a564796d533344c081bc723f589c264c9264a7d02080c3d002b677",
-    "markdown": "8f0a0b80ca6b7b82facbc4095124b285b00dd20ea007b931dbc68838763c1a55"
+    "markdown": "e5a29113e91e0459e30da041e660dad6e969e82f536485a2e5650f726203ba7d"
    },
    "spec": {
     "identity": "Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with four gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.",
@@ -79174,13 +79258,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-08-supplement-r01.guide.json",
-    "sha256": "36786fab1b5837cfcd3e04e38ec901ea6f99cf24574eeffc101e4b977bd53970",
+    "sha256": "95b29094d957a6d7e7168299ca4e5b5da78bdcabb5393076784ebbab83f566b4",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-08-supplement-r01",
-     "planSha256": "8f0a0b80ca6b7b82facbc4095124b285b00dd20ea007b931dbc68838763c1a55",
+     "planSha256": "e5a29113e91e0459e30da041e660dad6e969e82f536485a2e5650f726203ba7d",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -93048,7 +93132,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "0731a17285080aae497a5c55cea677a67a3765e7fc1c66910c5c990ae3ed0fbb",
+  "sha256": "b2a25e8e23a3bb7ac8344dfc852d354431f43bde4c031517879ea995e597d08e",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -96751,9 +96835,12 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "referencePaths": [
-     "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+     "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+     "concept-art/places/LM-08-supplement-r01.png",
+     "concept-art/places/LM-08-supplement-r01-page-2.png",
+     "concept-art/places/LM-08-supplement-r01-page-3.png"
     ],
     "planPaths": [
      "concept-art/engine/plans/LM-08-supplement-r01.md"

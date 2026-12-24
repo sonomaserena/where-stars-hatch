@@ -3700,9 +3700,12 @@
       "approach": "focus",
       "requirement": "conditional",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+        "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+        "concept-art/places/LM-08-supplement-r01.png",
+        "concept-art/places/LM-08-supplement-r01-page-2.png",
+        "concept-art/places/LM-08-supplement-r01-page-3.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/LM-08-supplement-r01.md"

@@ -144,4 +144,25 @@ Small things beside a woodland path, handmade in felt, wool, cloth and wood, mat
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. Claude Code paints it with ElevenLabs next. The approved wayside, Bramble, Clover, fox and bunny sheets all stay as they are. No game change.
+Saved with its brief and guide, approved and pushed. The artwork came later the same day and is recorded below. The approved wayside, Bramble, Clover, fox and bunny sheets all stay as they are. No game change.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Wayside Objects as they stand, so I can file them and start on the quiet places?", she answered "Yes".
+- Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the wayside objects, Bramble, Clover, the fox hatchling and the bunny hatchling. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-08-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-08-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-08-supplement-agent-20261224-025439`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/LM-08-supplement-r01.png` (elevations, plan and section): 5060895 bytes, SHA-256 `76e192c8b65feb26470655c3eb3733eeb5f268f6295921f8039bfafb1951f797`.
+- `concept-art/places/LM-08-supplement-r01-page-2.png` (construction, modules and fit): 5977380 bytes, SHA-256 `4ec430b6eace26adada377ca12d4a6fb69194cec3ec0f53fa8b73bba884e245a`.
+- `concept-art/places/LM-08-supplement-r01-page-3.png` (seasons and states): 10316767 bytes, SHA-256 `e14ed7c79e8c955d8dacd286c4078a99e205222332503c5a271da00210b8c0e4`.
+
+**Read these with the pictures.**
+
+- The first wayside sheet shows a fox with wings. This one follows the later fox sheet, which has none.
+- The painted bunny looks up at plain stars. They were never meant to repeat the pattern on the stone.
+- In the pictures of Clover and of the door, the spoon looks bigger than its written size. Follow the size: about 0.12 m, beside a 0.5 m door.
+- The line drawings simplify the moss, the birdhouse and the leaves. Follow the paintings for how they look.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.
