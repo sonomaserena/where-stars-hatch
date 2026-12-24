@@ -32,7 +32,7 @@ Not drawn again here: the message bottle, the feather and the beetle under a sto
 - The wayside mailbox: teal-sage boards, a plum rim, brass studs, yellow leaf painting, a walnut post, a door that drops forward.
 - The music box: sage with cream apple blossom, honey-wood rims, a brass drum and a small brass handle.
 - The tiny tree door: arched plum boards, a brass knob, a mossy frame, one flat stone step. It never glows, and nothing suggests that anyone lives there.
-- The constellation stone, with five gold stars joined by a cord. The enormous footprint. The low round table with two leaf mugs, one slice of berry cake and a stitched napkin, a stump either side.
+- The constellation stone, with four gold stars joined by a cord. The enormous footprint. The low round table with two leaf mugs, one slice of berry cake and a stitched napkin, a stump either side.
 - None of the mysteries is explained, or connected to any other.
 
 ### 3. What is new
@@ -47,7 +47,7 @@ Not drawn again here: the message bottle, the feather and the beetle under a sto
 
 **Moss across the crack.** The moss on the door's frame has grown over the gap and onto the door in one unbroken piece. Anyone who looks closely can see that it hasn't been opened in a very long time.
 
-**Every toe is taken.** After rain the enormous footprint fills up, and each toe is its own small pool. A dove has one and a frog has one. A fox hatchling is sitting in another, in up to the tummy. The heel is the big pool.
+**One toe left.** After rain the enormous footprint fills up, and each toe is its own small pool. A dove has one and a frog has one. A fox hatchling is sitting in another, in up to the tummy. The fourth is free. The heel is the big pool.
 
 **The table in the snow.** The clearing is white and nobody has walked across it, not even a bird. The table is laid. The tea is hot.
 
@@ -55,7 +55,7 @@ Not drawn again here: the message bottle, the feather and the beetle under a sto
 
 **Where they go.** The things that answer stand by the path, where a hand can reach them. The ones that don't are a few steps off it, each alone, and you never see two from the same spot.
 
-**The sizes.** The first sheet measures in player heights. For a 1.7 m doll the tree door is 0.5 m high, the table 0.85 m with the mugs on it and 0.6 m without, and the footprint 2.5 m long. New here: the birdhouse is 0.4 m high and hangs with its hole at 1.5 m, the chime is 0.6 m long, the mailbox stands 1.2 m, the music box is 0.3 m across, the stone is 1.4 m across and 0.9 m high, and the spoon is as long as a doll's finger. These are starting proportions, not measurements.
+**The sizes.** The first sheet measures in player heights. For a 1.7 m doll the tree door is 0.5 m high, the table 0.85 m with the mugs on it and 0.6 m without, and the footprint 2.5 m long. New here: the birdhouse is 0.4 m high and hangs with its hole at 1.5 m, the chime is 0.6 m long, the mailbox stands 1.2 m, the music box is 0.3 m across, the stone is 1.4 m across and 0.9 m high, and the spoon is about 0.12 m long, a doll's-house spoon beside that door. These are starting proportions, not measurements.
 
 ### 4. Exact Studio arrangement — architecture-documentation@1
 
@@ -91,7 +91,7 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 
 **Page 3 — The ones that don't**
 
-- **Every toe is taken** (generate; `states.seasons.season-1`): Spring, just after rain, wide, seen from a little above: one enormous paw-shaped footprint pressed deep in warm brown earth, four big round toes along the top and one great heel, all full of clear rainwater with the sky in it, pink and white star-flowers round the edge. In one toe a mourning dove bathes with wings half open; in the next a small green frog floats with its eyes above the water; in the third the fox hatchling, exactly as approved, sits up to its tummy, blissful, ears out sideways; the last toe is empty and waiting. No other footprint anywhere.
+- **One toe left** (generate; `states.seasons.season-1`): Spring, just after rain, wide, seen from a little above: one enormous paw-shaped footprint pressed deep in warm brown earth, four big round toes along the top and one great heel, all full of clear rainwater with the sky in it, pink and white star-flowers round the edge. In one toe a mourning dove bathes with wings half open; in the next a small green frog floats with its eyes above the water; in the third the fox hatchling, exactly as approved, sits up to its tummy, blissful, ears out sideways; the last toe is empty and waiting. No other footprint anywhere.
 - **The tea is hot** (generate; `states.seasons.season-2`): Winter, wide: a small white clearing at blue dusk, deep smooth snow with not one mark in it; in the middle the low round table, laid with two leaf mugs, one slice of berry cake and the stitched napkin; steam rising from both mugs; no snow on the table, a round cushion of untouched snow on each stump; snowy trees all round. Nobody.
 - **A spoon, in case** (plate door; `states.states.state-1`): Tall view of the tiny plum tree door at the foot of its tree on a bright morning, a tiny pale wooden spoon lying neatly on the flat stone step.
 - **Rain** (plate door; `states.states.state-2`): The same view in soft rain, the step dark and wet, the spoon still there.

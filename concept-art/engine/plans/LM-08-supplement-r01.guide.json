@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "LM-08-supplement-r01",
-  "planSha256": "1df67fffe312408f79e4a64fa9ff7e13988488f8c5559305de27c96bf9d88d29",
+  "planSha256": "8f0a0b80ca6b7b82facbc4095124b285b00dd20ea007b931dbc68838763c1a55",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {
@@ -19,7 +19,7 @@
     ],
     "hiddenPages": []
   },
-  "consistency": "Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with five gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.",
+  "consistency": "Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with four gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.",
   "swatches": {
     "elevations.materials.swatch-1": {
       "name": "Honey wood",
@@ -406,10 +406,10 @@
     },
     "states.seasons.season-1": {
       "mode": "generate",
-      "label": "Every toe is taken",
+      "label": "One toe left",
       "required": true,
       "subject": "Spring, just after rain, wide, seen from a little above: one enormous paw-shaped footprint pressed deep in warm brown earth, four big round toes along the top and one great heel, all full of clear rainwater with the sky in it, pink and white star-flowers round the edge. In one toe a mourning dove bathes with wings half open; in the next a small green frog floats with its eyes above the water; in the third the fox hatchling, exactly as approved, sits up to its tummy, blissful, ears out sideways; the last toe is empty and waiting. No other footprint anywhere.",
-      "purpose": "Every toe is taken",
+      "purpose": "One toe left",
       "from": "LM-08 supplement plan §4",
       "references": [
         "things",

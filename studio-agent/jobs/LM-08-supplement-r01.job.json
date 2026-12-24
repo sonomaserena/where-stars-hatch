@@ -1,0 +1,443 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Wayside Objects and Small Mysteries, supplement sheet: first full draft",
+ "plan": "LM-08-supplement-r01",
+ "assignment": "LM-08-supplement",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "whole",
+   "file": "whole.png",
+   "name": "whole",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "whos-in",
+   "file": "whos-in.png",
+   "name": "whos-in",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "visitors",
+   "file": "visitors.png",
+   "name": "visitors",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "close",
+   "file": "close.png",
+   "name": "close",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "birdhouse",
+   "file": "birdhouse.png",
+   "name": "birdhouse",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "chime",
+   "file": "chime.png",
+   "name": "chime",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "mailbox",
+   "file": "mailbox.png",
+   "name": "mailbox",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "musicbox",
+   "file": "musicbox.png",
+   "name": "musicbox",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-swing",
+   "file": "d-swing.png",
+   "name": "d-swing",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-look",
+   "file": "d-look.png",
+   "name": "d-look",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "toes",
+   "file": "toes.png",
+   "name": "toes",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "tea",
+   "file": "tea.png",
+   "name": "tea",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "door",
+   "file": "door.png",
+   "name": "door",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Outline from the path of the wayside tree: birdhouse and chime hanging from one low branch, the mailbox on its post beside the path.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "The same from the side at the same scale: the branch reaching over the grass toward the path, birdhouse and chime one behind the other, the mailbox in profile.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "The same from behind at the same scale: plain backs of the birdhouse and mailbox.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "whole",
+   "expect": "A bend in a pale earth path on a soft gold morning. One old honey-brown tree leans over it, and from its low branch hang the birdhouse, a small round cream bird looking out of the hole, and beside it the wooden-capped wind chime with four brass tubes. At the edge of the path stands the teal-sage mailbox on its walnut post, its little door dropped open on a cream envelope. Star-flowers and moss round the foot. Far back through the trees, small and easily missed, a low round table laid with two mugs, a stump either side. Nobody there.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Plan of a wandering path: birdhouse, chime, mailbox and music box close beside it; tree door, stone, footprint and table each a few steps off it, each alone behind its own trees. Placement provisional.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "A cut through the tree with the tiny door: root, step, spoon, door and frame, and behind the door a plain dotted blank, left undrawn on purpose.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "whos-in",
+   "expect": "The birdhouse alone on plain parchment, cut open down one side like a doll's house: sage board walls, plum shingles, a wooden floor with a deep round nest of wool ends in cream, rose and sage, and the small round cream bird settled in it with its feathers fluffed up, looking straight out at us, mildly put out.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "visitors",
+   "expect": "Bramble, exactly as approved, holding a small paintbrush with plum paint in one hand and the birdhouse up in the other, its roof shingles half painted; the small round cream bird is already sitting in the hole, perfectly at home; Bramble looks sideways at it with great wounded dignity, one white eyebrow up, and the start of a smile.",
+   "crop": {
+    "x": 15,
+    "y": 60,
+    "w": 694,
+    "h": 620
+   },
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "One ground line: a 1.7 m doll, a hatchling, the mailbox, birdhouse, chime, music box, tree door, stone, table and footprint.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "Four things taken apart: birdhouse, chime, mailbox and music box.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "close",
+   "expect": "Close view of the underside of the chime's round wooden cap, four plum cords coming down through four small holes, each knotted to the top of a brass tube, the tubes four different lengths.",
+   "crop": {
+    "x": 16,
+    "y": 33,
+    "w": 929,
+    "h": 815
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "close",
+   "expect": "Close view of one gold five-pointed star set into mossy violet-grey stone, a cream-gold cord running from it along a carved groove, pale lichen just beginning to grow over one point.",
+   "crop": {
+    "x": 975,
+    "y": 62,
+    "w": 931,
+    "h": 817
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "close",
+   "expect": "Close view of the edge of the plum board door where it meets its wooden frame: soft green moss has grown from the frame over the gap and onto the door in one unbroken piece.",
+   "crop": {
+    "x": 1937,
+    "y": 73,
+    "w": 928,
+    "h": 814
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "birdhouse",
+   "expect": "The whole birdhouse alone: sage boards, plum shingles, round dark hole, cream star-flower, rope loop. Nobody in.",
+   "crop": {
+    "x": 4,
+    "y": 65,
+    "w": 848,
+    "h": 771
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "chime",
+   "expect": "The whole wind chime alone, hanging still, four brass tubes.",
+   "crop": {
+    "x": 4,
+    "y": 40,
+    "w": 848,
+    "h": 771
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "mailbox",
+   "expect": "The whole wayside mailbox alone on its post, its door dropped open, one cream envelope inside.",
+   "crop": {
+    "x": 4,
+    "y": 71,
+    "w": 848,
+    "h": 771
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "musicbox",
+   "expect": "The music box alone, lid up, brass drum with tiny pins showing, small brass handle at the side.",
+   "crop": {
+    "x": 4,
+    "y": 75,
+    "w": 848,
+    "h": 771
+   },
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-swing",
+   "expect": "Four small views: the mailbox door dropping forward, the music box lid lifting and its handle turning, the birdhouse floor sliding out for cleaning, and the tree door, shut.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-look",
+   "expect": "Side view of how near you come to each: standing at the mailbox, looking up at the birdhouse, a hatchling nose to nose with the tree door, and the clear ground round the footprint.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places where separate pieces go: rope over the branch, hook for the chime, mailbox on its post, door frame in the root, stars in the stone, spoon on the step.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "The chime swaying, the bird looking out, the drum turning, steam over the mugs, rings in the footprint. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "toes",
+   "expect": "Spring, just after rain, wide, seen from a little above: one enormous paw-shaped footprint pressed deep in warm brown earth, four big round toes along the top and one great heel, all full of clear rainwater with the sky in it, pink and white star-flowers round the edge. In one toe a mourning dove bathes with wings half open; in the next a small green frog floats with its eyes above the water; in the third the fox hatchling, exactly as approved, sits up to its tummy, blissful, ears out sideways; the last toe is empty and waiting. No other footprint anywhere.",
+   "crop": {
+    "x": 0,
+    "y": 38,
+    "w": 2240,
+    "h": 872
+   },
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "tea",
+   "expect": "Winter, wide: a small white clearing at blue dusk, deep smooth snow with not one mark in it; in the middle the low round table, laid with two leaf mugs, one slice of berry cake and the stitched napkin; steam rising from both mugs; no snow on the table, a round cushion of untouched snow on each stump; snowy trees all round. Nobody.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "door",
+   "expect": "Tall view of the tiny plum tree door at the foot of its tree on a bright morning, a tiny pale wooden spoon lying neatly on the flat stone step.",
+   "crop": {
+    "x": 13,
+    "y": 78,
+    "w": 552,
+    "h": 803
+   },
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "door",
+   "expect": "The same view in soft rain, the step dark and wet, the spoon still there.",
+   "crop": {
+    "x": 588,
+    "y": 77,
+    "w": 553,
+    "h": 804
+   },
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "door",
+   "expect": "The same view in autumn, red and gold leaves heaped against the door, the spoon still there on top of the step.",
+   "crop": {
+    "x": 1164,
+    "y": 77,
+    "w": 553,
+    "h": 804
+   },
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "door",
+   "expect": "The same view in snow, the step a smooth white cushion, the spoon still there with a little ridge of snow along it.",
+   "crop": {
+    "x": 1740,
+    "y": 77,
+    "w": 553,
+    "h": 804
+   },
+   "fit": "cover"
+  },
+  "states.states.state-5": {
+   "art": "door",
+   "expect": "The same view in deep blue moonlight, the door dark, no light at any crack, the spoon still there.",
+   "crop": {
+    "x": 2318,
+    "y": 78,
+    "w": 552,
+    "h": 803
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "visitors",
+   "expect": "Tall picture: Clover, exactly as approved, crouched low by the tiny tree door, setting a tiny pale wooden spoon down on the stone step between finger and thumb with enormous care, tongue between their teeth.",
+   "crop": {
+    "x": 757,
+    "y": 16,
+    "w": 650,
+    "h": 926
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-2": {
+   "art": "visitors",
+   "expect": "Tall picture: night; the bunny hatchling, exactly as approved, sitting on top of the mossy constellation stone, head tipped right back, looking up at a deep blue sky full of ordinary scattered stars, one paw resting on a gold star in the stone.",
+   "crop": {
+    "x": 1477,
+    "y": 16,
+    "w": 650,
+    "h": 926
+   },
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/LM-08"
+}
