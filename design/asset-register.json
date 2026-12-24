@@ -3906,11 +3906,15 @@
       "approach": "focus",
       "requirement": "conditional",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/PRP-009-light-and-mount-r01.md"
       ],
-      "note": "Allocate distinct model IDs when designs and mounts are defined."
+      "note": "Allocate distinct model IDs when designs and mounts are defined.",
+      "referencePaths": [
+        "concept-art/places/PRP-009-light-and-mount-r01.png",
+        "concept-art/places/PRP-009-light-and-mount-r01-page-2.png"
+      ]
     },
     {
       "id": "COL-020-overview",

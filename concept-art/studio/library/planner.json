@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "98872bf3da833abc589337e6393241281338da392acb27c768fc15b762e09709",
+   "sha256": "e899be6c2892c396dd257544c83d1ddea223f4e8c0f54e0e530de4a615cb33ab",
    "version": 6,
    "identities": 251,
    "collections": 47,
@@ -22,8 +22,8 @@
     "system": 16
    },
    "status": {
-    "art-approved": 222,
-    "unverified": 2
+    "art-approved": 223,
+    "unverified": 1
    }
   },
   "plans": {
@@ -36,9 +36,9 @@
   "dispositions": {
    "active-writer": 6,
    "deferred": 1,
-   "preserve-accepted": 216,
+   "preserve-accepted": 217,
    "artwork-correction": 0,
-   "resume-plan": 1,
+   "resume-plan": 0,
    "add-guide": 0,
    "verify-reference": 0,
    "await-dependency": 0,
@@ -95,7 +95,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 34
+    "info": 33
    }
   }
  },
@@ -1277,11 +1277,11 @@
    "subjects": [
     "PRP-009"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan PRP-009-light-and-mount-r01, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
     "order": 42

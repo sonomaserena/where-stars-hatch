@@ -112,7 +112,7 @@ Two pages: views, states and construction with counts `states` 4, `details` 4, `
 - Non-blocking: the hollow in the sill, the flower on the back, the stars under the foot and the stars inside the shade are new here. If the founder approves the art, they become part of the lights.
 - Non-blocking: how the light behaves in the game, and whether the chain can be reached, are untested.
 
-Claude Code paints it with ElevenLabs next.
+The artwork came later the same day and is recorded below.
 
 ## Image-generation brief
 
@@ -121,3 +121,23 @@ Two small household lights in felt, turned wood, cloth and glazed ceramic, match
 ## Handoff
 
 Paint in ElevenLabs from the approved sheets, compose in the Studio family above, show the founder the finished pages, and file only on their approval.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Nightlight and Lamp sheet, so I can file it and start on the resident lineup, the last one?", she answered "Yes I approve".
+- Claude Code painted 20 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the lights, the furnishings, the beds, the cottage, the bear hatchling and the moth. The other 2 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/PRP-009-light-and-mount-r01.drawings.py), [Studio job](../../../studio-agent/jobs/PRP-009-light-and-mount-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `PRP-009-light-and-mount-agent-20261224-095557`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/PRP-009-light-and-mount-r01.png` (the nightlight): 7678897 bytes, SHA-256 `e28857af384e29b58b7f592d4dc0193224a510f00497bb5ad128fa735ed7460e`.
+- `concept-art/places/PRP-009-light-and-mount-r01-page-2.png` (the lamp): 8442842 bytes, SHA-256 `2d350ad4447abb9ef7c701afce496055efcfe2684f91255b8a0e0e511a829248`.
+
+**Read these with the pictures.**
+
+- The two lights keep the model IDs they already had: PRP-019 for the nightlight and PRP-020 for the lamp. The mounts need none of their own.
+- Claude Code finished four things by hand: the second large star inside the shade, the moth, whose legs came from an earlier painting, the two crescents in the garden picture, turned to face the right way from outside, and the three evening lamp pictures, narrowed by about 3% to fit their frames.
+- The nightlight is painted large on its sill so that it reads. Follow the written size, 0.15 m.
+- In "Reaching it" the dormer's ceiling is an assumption: the plain roof slope alone gives less headroom over the pillow. Check it when the loft is built.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.

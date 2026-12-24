@@ -10896,6 +10896,62 @@
    "duplicates": [],
    "dhash": "3381c44587860311",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-009-light-and-mount-r01.png",
+   "folder": "places",
+   "code": "PRP-009",
+   "title": "Light And Mount R01",
+   "bytes": 7678897,
+   "sha256": "e28857af384e29b58b7f592d4dc0193224a510f00497bb5ad128fa735ed7460e",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/e28857af384e29b5.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-009-light-and-mount-agent-20261224-095557-object@2x.png"
+   },
+   "plans": [
+    "PRP-009-light-and-mount-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-009-light-and-mount"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "71434a73f3d3cbe3",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-009-light-and-mount-r01-page-2.png",
+   "folder": "places",
+   "code": "PRP-009",
+   "title": "Light And Mount R01 Page 2",
+   "bytes": 8442842,
+   "sha256": "2d350ad4447abb9ef7c701afce496055efcfe2684f91255b8a0e0e511a829248",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/2d350ad4447abb9e.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-009-light-and-mount-agent-20261224-095557-variations@2x.png"
+   },
+   "plans": [
+    "PRP-009-light-and-mount-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-009-light-and-mount"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "7167727e66330c23",
+   "similar": []
   }
  ],
  "plans": [
@@ -81468,7 +81524,7 @@
    "assignment": "PRP-009-light-and-mount",
    "sha256": {
     "json": "3508817b5a41355b3e85534a94cbf9215731bb68ff711185a961617983fa973e",
-    "markdown": "d9d766de55276633044448b6f48776674662b4ff21e881a6d169913b45ba308e"
+    "markdown": "433eb0d93ca0282be67957677714aae0a9cba548dfed5df33b2129c352755972"
    },
    "spec": {
     "identity": "Two approved household lights. The nightlight: a plump pearl-glazed ceramic crescent with fine crackle, opening to the right seen from the front, a painted spray of sage leaves, rose flowers and gold buds up its left side, one small round pearl resting in its lap, a round honey-wood foot. The lamp: turned honey-wood stem on a stepped round foot, deep butter-cream pleated shade with a scalloped rose-corded hem and small stitched leaves, brass bead chain with a round end. Celestial Folkcraft felt, wool, cloth, turned wood and glazed ceramic, warm small steady light, no glare. No text.",
@@ -81513,13 +81569,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/PRP-009-light-and-mount-r01.guide.json",
-    "sha256": "1ea152d2c52afbe61f8e8220ab08b0282b6982fe52bf2be5b504975e6755d44a",
+    "sha256": "0c9f1ceca89787de2610804b0f77a71f8ad7f875fab44a35bbb5dde05dd718b3",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "PRP-009-light-and-mount-r01",
-     "planSha256": "d9d766de55276633044448b6f48776674662b4ff21e881a6d169913b45ba308e",
+     "planSha256": "433eb0d93ca0282be67957677714aae0a9cba548dfed5df33b2129c352755972",
      "family": "object-turnaround@1",
      "author": "Claude Code",
      "layout": {
@@ -94387,7 +94443,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "98872bf3da833abc589337e6393241281338da392acb27c768fc15b762e09709",
+  "sha256": "e899be6c2892c396dd257544c83d1ddea223f4e8c0f54e0e530de4a615cb33ab",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -98296,11 +98352,15 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "planPaths": [
      "concept-art/engine/plans/PRP-009-light-and-mount-r01.md"
     ],
-    "note": "Allocate distinct model IDs when designs and mounts are defined."
+    "note": "Allocate distinct model IDs when designs and mounts are defined.",
+    "referencePaths": [
+     "concept-art/places/PRP-009-light-and-mount-r01.png",
+     "concept-art/places/PRP-009-light-and-mount-r01-page-2.png"
+    ]
    },
    {
     "id": "COL-020-overview",
