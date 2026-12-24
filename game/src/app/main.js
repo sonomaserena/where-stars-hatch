@@ -4,7 +4,7 @@ import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
 import { plantMeadow } from '../core/meadow.js';
 import { openGrove } from '../core/grove.js';
-import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
+import { NEST, RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
@@ -34,7 +34,7 @@ import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
-import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
+import { tryoutGarden, dateFor, HOUR, toneOf } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
 import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
 
@@ -109,12 +109,15 @@ if (garden?.charts || garden?.hatched) try { const { key } = modelFor(familyOf(g
 const first = Promise.allSettled([dollReady, ...Object.values(models)]);
 const later = (after, keys) => HOST !== 'web' ? Promise.resolve(null) : after.then(() => Promise.all(keys.map(k => window.__asset(k)))).then(l => l.map(a => a.bytes)).catch(err => { console.error(err); return null; });
 const HERS = [HER.FILE, 'felt-grain', 'draco-js', 'draco-wasm', HER.FILE + '-skin'], HIS = ['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'];
-const named = l => l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'skin', 'rod'].map((k, i) => [k, l[i]])), hillFirst = TRY?.place === 'hill';
+const named = l => l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'skin', 'rod'].map((k, i) => [k, l[i]])), hillFirst = ['hill', 'nest'].includes(TRY?.place);
+// The doll's cloths, right after the doll (D-126), and the Nest once the people are in. Each file is asked for when something first needs it
+const fetchFile = key => window.__asset(key).then(a => a.bytes);
 // the bumps in the ground (D-112), then the Angler, who you meet first, and his frog; then Mrs. Birdsong, and Button, who comes along with her
 const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])]).then(l => l?.[0]);
 const nearest = later(first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
 const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
 const frogReady = later(anglerReady, ['pond-frog']).then(l => l?.[0]), buttonReady = later(birdReady, ['resident-button']).then(l => l?.[0]);
+const nestReady = later(TRY?.place === 'nest' ? first : Promise.all([nearest, second]), ['nest', 'nest-boulder']);
 mark('titleShown');
 
 // the births come first: a new garden starts from them, and a garden from before the charts is asked
@@ -169,6 +172,7 @@ async function begin(g) {
   R.meadow.ground(terrain, SEASON); R.meadow.plant(plantMeadow(), SEASON);
   mossReady.then(b => b && R.mossOn(b)).catch(err => { console.error(err); errors.push('The moss: ' + (err.message || err)); });   // smooth felt until it comes
   cozyLayer = R.node(decor.cozy, 'glow');
+  const plainChairs = R.node(decor.seats, 'lit');
   festiveLayer = R.node(decor.festive, 'lit');
   ambientPatch = R.node(decor.motes, SEASON === 'summer' ? 'firefly' : 'lit');
   applyGardenDecor();
@@ -185,6 +189,9 @@ async function begin(g) {
   say('Waking everyone up…', 80);
   const [player, angler, standInBird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
   let bird = standInBird;
+  // the player's clothes and skin, in the cloths Serena approved. Until they come, or on the single-page build, the plain painted ones
+  if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile, TRY ? toneOf(TRY.tone) : undefined)).then(dye => { parts.dye = dye; mark('dollDressed'); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
+  nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile)).then(n => { if (n) { parts.nest = n; plainChairs.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
   mark('dollReady');
   // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
   // a stand-in for a page without his own model
@@ -213,7 +220,7 @@ async function begin(g) {
   // Until someone's own model comes, their place is empty; the stand-in shows only if you've waited beside it a while.
   const starts = TRY && !['egg', 'waking'].includes(TRY.age) ? TRY.place : '';   // the test room can start beside either of them
   parts.due = { angler: HOST === 'web', birdsong: HOST === 'web', frog: HOST === 'web' }; parts.waited = { angler: 0, birdsong: 0 };
-  const uphill = starts === 'hill' ? Promise.resolve() : new Promise(r => { parts.callHer = r; });
+  const uphill = starts === 'hill' || starts === 'nest' ? Promise.resolve() : new Promise(r => { parts.callHer = r; });
   const herself = Promise.all([birdReady, uphill]).then(async ([files]) => {
     if (!files) { parts.due.birdsong = false; return; }
     try {
@@ -251,7 +258,7 @@ async function begin(g) {
     catch (err) { console.error(err); errors.push('The pond frog: ' + (err.message || err)); }
     parts.due.frog = false;
   });
-  if (starts === 'dock' || starts === 'hill') await Promise.race([starts === 'dock' ? himself : herself, new Promise(r => setTimeout(r, 6000))]);
+  if (starts === 'dock' || starts === 'hill' || starts === 'nest' && !TRY.nest) await Promise.race([starts === 'dock' ? himself : herself, new Promise(r => setTimeout(r, 6000))]);
   // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
@@ -263,7 +270,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = familyOf(garden);
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog, talk: TRY.talk } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog, talk: TRY.talk, nest: TRY.nest } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -660,7 +667,7 @@ function draw(f, dt = 1 / 60) {
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const c = window.__wsh.debugCam || f.camera;  // a fixed camera for local layout checks only
   R.setCamera(c.pos, c.target, c.up);
-  const s = f.sky;
+  const s = f.sky; P.nest?.step(dt, { ...f.nest, glow: s.glow, quiet: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
   skyCss(s);
   ambientPatch.show(!reduced() && (SEASON !== 'summer' || s.stars > 0.25));
@@ -1498,7 +1505,7 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };

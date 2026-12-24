@@ -20,7 +20,7 @@ const ground = (x, z, f, up = 0, back = 0) => { const n = HILL.at(x, z), t = tan
 const out = v.mul(HILL.frame.f, -1), side = HILL.frame.r;
 export const SPOTS = {
   pebble: ground(2.12, 0.16, v.add(v.mul(out, 1), v.mul(side, -0.75))),
-  chair: ground(HILL.otherChair[0], HILL.otherChair[1] + 0.22, v.add(out, v.mul(side, -0.25)), HILL.seatHeight + 0.485, 0.2),
+  chair: ground(HILL.otherChair[0], HILL.otherChair[1] + 0.22, v.add(out, v.mul(side, -0.25)), HILL.seatHeight + 0.485, 0.5),
 };
 // between two places: a low arc, facing the way he's going, level with the ground. a and b are { pos, quat }
 const slerp = (a, b, t) => { let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; const s = d < 0 ? -1 : 1, q = a.map((x, i) => x * (1 - t) + b[i] * s * t), l = Math.hypot(...q) || 1; return q.map(x => x / l); };

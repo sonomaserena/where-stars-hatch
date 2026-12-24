@@ -23,8 +23,8 @@ export function openNest(bytes) {
     return out;
   }
   // many copies as one piece
-  function join(list) {
-    let n = 0, t = 0; const all = list.map(([s, l]) => { const o = shape(s), m = spots(l); n += o.positions.length / 3 * l[1]; t += o.indices.length * l[1]; return [o, m]; }), out = { positions: new Float32Array(n * 3), normals: new Float32Array(n * 3), uvs: new Float32Array(n * 2), colors: new Uint8Array(n * 4), indices: new Uint32Array(t) }; let v = 0, i = 0;
+  function join(list, settle) {
+    let n = 0, t = 0; const all = list.map(([s, l]) => { const o = shape(s); let m = spots(l); if (settle) { const keep = []; for (let c = 0; c < m.length; c += 16) { const up = settle(m[c + 12], m[c + 13], m[c + 14]); if (up !== null) { const q = m.slice(c, c + 16); q[13] += up; keep.push(...q); } } m = Float32Array.from(keep); } n += o.positions.length / 3 * m.length / 16; t += o.indices.length * m.length / 16; return [o, m]; }), out = { positions: new Float32Array(n * 3), normals: new Float32Array(n * 3), uvs: new Float32Array(n * 2), colors: new Uint8Array(n * 4), indices: new Uint32Array(t) }; let v = 0, i = 0;
     for (const [o, M] of all) for (let c = 0; c < M.length; c += 16) {
       const s = Math.hypot(M[c], M[c + 1], M[c + 2]), many = o.positions.length / 3;
       for (let p = 0; p < many; p++) for (let k = 0; k < 3; k++) { out.positions[(v + p) * 3 + k] = M[c + k] * o.positions[p * 3] + M[c + 4 + k] * o.positions[p * 3 + 1] + M[c + 8 + k] * o.positions[p * 3 + 2] + M[c + 12 + k]; out.normals[(v + p) * 3 + k] = (M[c + k] * o.normals[p * 3] + M[c + 4 + k] * o.normals[p * 3 + 1] + M[c + 8 + k] * o.normals[p * 3 + 2]) / s; }
@@ -36,8 +36,9 @@ export function openNest(bytes) {
     from: head.from, parts: Object.keys(head.parts), seasons: Object.keys(head.seasons),
     /** One joined piece, already standing where it goes. Undefined if it's left out at that weight. */
     part: (name, far = 0) => { const s = head.parts[name][far]; return s === null || s === undefined ? undefined : shape(s); },
-    /** A season's ivy, flowers and fallen leaves, all in one piece. Winter has none. */
-    dressing: (season, far = 0, only = '') => { const l = head.seasons[season].filter(([, , k]) => k.startsWith(only)); return l.length ? join(l.map(([shapes, where]) => [shapes[far], where])) : undefined; },
+    /** A season's ivy, flowers and fallen leaves, all in one piece. Winter has none. settle(x, y, z) says how far to raise the one standing
+     *  there, for ground that isn't the room's, or null to leave it out. */
+    dressing: (season, far = 0, only = '', settle = null) => { const l = head.seasons[season].filter(([, , k]) => k.startsWith(only)); return l.length ? join(l.map(([shapes, where]) => [shapes[far], where]), settle) : undefined; },
     /** The moss along the doorstep's edge, all in one piece. */
     edge: (far = 0) => join([[head.edge[far], head.edgeAt]]),
     /** The strands friends have given, in order, as one piece, and where each one ends in it: draw up to ends[n - 1] for n. */

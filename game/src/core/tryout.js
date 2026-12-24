@@ -12,6 +12,8 @@ import { HATCHLING } from './content.js';
 import { moonAge } from './sky.js';
 import { newGarden } from './save.js';
 import { expressions } from './expressions.mjs';
+import { SKIN_TONES } from '../look/textileRegistry.js';
+import { MOST_STRANDS } from './nest.js';
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const COLOR = { fire: 'Peach', earth: 'Sage', air: 'Butter yellow', water: 'Lavender' };
@@ -34,12 +36,15 @@ export const CHOICES = {
   coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
   markA: ['First Moon mark', list(MARK)], markB: ['Second Moon mark', [...list(MARK)].reverse()],
   earA: ['Left ear pattern', list(EAR)], earB: ['Right ear pattern', [...list(EAR)].reverse()],
+  tone: ['Your skin', [...SKIN_TONES].reverse().map(([name]) => [name, name])],
   tail: ['Tail', [['curl', 'Curls up'], ['sweep', 'Long and sweeping'], ['short', 'Short and sweet']]],
   spot: ['Favourite spot', list(SPOT)],
   season: ['Season', [['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn'], ['winter', 'Winter'], ['festival', 'Winter, with the December decorations']]],
   light: ['Light', [['afternoon', 'Late afternoon'], ['sunset', 'Sunset'], ['dusk', 'Dusk'], ['night', 'Night'], ['morning', 'Morning']]],
   clock: ['Time', [['hold', 'Hold the light still'], ['pass', 'Let the evening pass']]],
   moon: ['Moon', [['half', 'Half Moon'], ['crescent', 'Crescent'], ['full', 'Full Moon'], ['none', 'No Moon']]],
+  nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening']]],
+  strands: ['Friends’ yarn in its roof', Array.from({ length: MOST_STRANDS + 1 }, (_, n) => [String(n), n ? n + (n > 1 ? ' strands' : ' strand') : 'None yet'])],
   evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
   angler: ['The Angler', [['', 'Whatever the moment brings'], ['fish', 'Watching the float'], ['lift', 'Lifting the rod tip'], ['room', 'Making room'], ['snag', 'Working the line off a button']]],
   bird: ['Mrs. Birdsong', [['', 'Whatever the moment brings'], ['glad', 'Glad you came'], ['doubt', 'A doubtful alibi'], ['finish', 'Letting you finish'], ['laugh', 'Private laugh'], ['interrupt', 'About to interrupt, finger up'], ['letFinish', 'Finger up, then slowly down'], ['mend', 'Turning her cuff to see the mend'], ['listen', 'Listening over her glasses'], ['aloud', 'Reading aloud'], ['cuffOut', 'The mend worn facing out'], ['Hat', 'Straightening her hat'], ['Greeting', 'A little wave']]],
@@ -50,15 +55,19 @@ export const CHOICES = {
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
   habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
-  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['cottage', 'Inside the cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
+  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['cottage', 'Inside the cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
 };
 export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
+  ['You', ['tone']],
   ['The garden', ['season', 'light', 'clock', 'moon']],
+  ['The Nest', ['nest', 'strands']],
   ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
 ];
 export const LOOKS = GROUPS[1][1];
+/** The dye for a chosen skin tone. */
+export const toneOf = name => SKIN_TONES.find(([n]) => n === name)?.[1];
 
 // anything missing or unknown falls back to the default, so an old saved choice can never break the room
 export function cleanChoices(c) {
@@ -162,6 +171,7 @@ export function tryoutGarden(choices, settings = null) {
   g.charts = { ...charts, choice: 0 };
   if (settings) g.settings = { ...g.settings, ...settings };
   g.settings.festiveDecor = c.season === 'festival';
+  g.birdsong.strands = Number(c.strands);
   if (c.age === 'egg') return { garden: g, missed };
   const kin = inherit(charts), quirks = quirksOf(charts);
   if (c.habit) quirks.sort((x, y) => (y.kind === c.habit) - (x.kind === c.habit));   // the chosen one shows first

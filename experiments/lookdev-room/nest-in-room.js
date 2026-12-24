@@ -13,9 +13,9 @@ const DAY = { sun: RIG.sun, intensity: RIG.intensity, sky: RIG.sky, ground: RIG.
 // The light each moment is painted in. top and low are the sky overhead and at the horizon; fog is the haze that meets it
 export const MOODS = {
   day: { ...DAY, fog: '#dde7e4', top: '#3d92f2', low: '#b4d9f8' }, frost: { ...DAY, fog: '#e2dbea', top: '#6fa6ea', low: '#dfe0f2' },
-  dusk: { sun: '#ffc6a0', intensity: 0.85, sky: '#b7a2da', ground: '#c08a7c', fill: 0.56, fog: '#e7a084', top: '#43308c', low: '#f79a72' },
-  rain: { sun: '#d5daea', intensity: 0.50, sky: '#c2cbe4', ground: '#aaa69c', fill: 0.78, fog: '#a4adc0', top: '#6f7b94', low: '#a9b2c4' },
-  night: { sun: '#a9b6ee', intensity: 0.55, sky: '#98a3e2', ground: '#7c7690', fill: 0.64, fog: '#3c4476', top: '#1b2358', low: '#46508a' },
+  dusk: { ...RIG.dusk, fog: '#e7a084', top: '#43308c', low: '#f79a72' },
+  rain: { ...RIG.rain, fog: '#a4adc0', top: '#6f7b94', low: '#a9b2c4' },
+  night: { ...RIG.night, fog: '#3c4476', top: '#1b2358', low: '#46508a' },
 };
 /** The ground: the bank round the house, rolling away. The feet of anything outside stand on this. */
 export const site = (x, z) => N.bank(x, z) - 0.006 * Math.max(0, Math.hypot(x, z) - 4.5) ** 2 + 0.10 * ease(5, 9, Math.hypot(x, z)) * Math.sin(x * 0.5 + 1) * Math.cos(z * 0.4);

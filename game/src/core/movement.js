@@ -1,6 +1,6 @@
 // Walking on a sphere, the follow camera and tap picking. Engine-independent.
 import { v, rotate, tangent, signedAngle } from './math.js';
-import { RADIUS, OBSTACLES, onWalkway, dist } from './world.js';
+import { RADIUS, OBSTACLES, onWalkway, dist, groundRise, upright } from './world.js';
 
 // a walker is a unit surface point n and a facing tangent f
 export const walker = (n, f) => ({ n: v.norm(n), f: tangent(f, v.norm(n)) });
@@ -35,17 +35,17 @@ export const toward = (w, p) => tangent(v.sub(p, w.n), w.n);
 // The camera keeps its own heading on the tangent plane, carried along as the player walks.
 // It never enters the cottage: it swings round it, nearest side first.
 export function cameraPose(w, cam) {
-  const h = tangent(cam.heading, w.n);
-  const tgt = v.add(v.mul(w.n, RADIUS + cam.lift), cam.shift || [0, 0, 0]);
-  const back = v.mul(h, -Math.cos(cam.pitch)), up = v.mul(w.n, Math.sin(cam.pitch));
+  const u = upright(w.n), h = tangent(cam.heading, u);
+  const tgt = v.add(v.add(v.mul(w.n, RADIUS + groundRise(w.n)), v.mul(u, cam.lift)), cam.shift || [0, 0, 0]);
+  const back = v.mul(h, -Math.cos(cam.pitch)), up = v.mul(u, Math.sin(cam.pitch));
   let pos = v.add(tgt, v.mul(v.add(back, up), cam.distance));
   const blocked = p => { const n = v.norm(p), ht = v.len(p) - RADIUS; return OBSTACLES.some(([q, r, top]) => top && ht < top && dist(n, q) < r + 0.4); };
   for (let i = 1; i <= 12 && blocked(pos); i++) {
     const a = Math.ceil(i / 2) * 0.26 * (i % 2 ? 1 : -1);
-    const hb = v.mul(rotate(h, w.n, a), -Math.cos(cam.pitch));
+    const hb = v.mul(rotate(h, u, a), -Math.cos(cam.pitch));
     pos = v.add(tgt, v.mul(v.add(hb, up), cam.distance));
   }
-  return { pos, target: tgt, up: w.n };
+  return { pos, target: tgt, up: u };
 }
 
 // A ray from the camera through a screen point (x, y in 0..1 from the top left), for picking.

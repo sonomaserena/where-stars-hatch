@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPlanet, buildDecor, pathDistance, dist, OBSTACLES, TREES, RADIUS } from '../src/core/world.js';
+import { buildPlanet, buildDecor, pathDistance, dist, OBSTACLES, TREES, RADIUS, NEST, groundRise } from '../src/core/world.js';
+import { onStep } from '../src/core/nest.js';
 import { plantMeadow, inSight, PATCHES } from '../src/core/meadow.js';
 import { v } from '../src/core/math.js';
 
@@ -13,7 +14,8 @@ const spots = k => Array.from({ length: k.spots.length / 16 }, (_, i) => v.norm(
 test('nothing grows on the path, in the water, or through the furniture', () => {
   for (const k of [...grass, kinds.find(k => k.name === 'daisy')]) for (const p of spots(k)) {
     assert.ok(pathDistance(p) > 0.5, k.name + ' on the path');
-    for (const [q, r, , water] of OBSTACLES) assert.ok(dist(p, q) > (water ? r + 0.3 : r - 0.02), k.name + ' inside something');
+    if (NEST.near(p)) { const [x, z] = NEST.local(p); assert.ok(Math.hypot(x, z) > 2.12 && onStep(x, z, 0) <= 0, k.name + ' in the Nest or on its doorstep'); }
+    for (const [q, r, tall, water] of OBSTACLES) if (!(tall && NEST.near(q))) assert.ok(dist(p, q) > (water ? r + 0.3 : r - 0.02), k.name + ' inside something');
   }
   for (const k of kinds.filter(k => k.name.startsWith('moss'))) for (const p of spots(k)) assert.ok(pathDistance(p) > 0.55, 'moss on the path');
 });
@@ -21,7 +23,7 @@ test('grass by the path is short, so little ones stay in sight', () => {
   for (const p of spots(grass.find(k => k.name === 'tall'))) assert.ok(pathDistance(p) > 0.85);
 });
 test('it stands on the ground, and there is moss by the trees', () => {
-  for (const k of kinds) for (let i = 0; i < k.spots.length; i += 16) assert.ok(Math.abs(Math.hypot(...k.spots.slice(i + 12, i + 15)) - RADIUS) < 0.02);
+  for (const k of kinds) for (let i = 0; i < k.spots.length; i += 16) assert.ok(Math.abs(Math.hypot(...k.spots.slice(i + 12, i + 15)) - RADIUS - groundRise(v.norm(k.spots.slice(i + 12, i + 15)))) < 0.02);
   const moss = kinds.filter(k => k.name.startsWith('moss')).flatMap(spots);
   assert.ok(TREES.filter(t => moss.some(p => dist(p, t.n) < 0.9)).length > TREES.length * 0.8);
 });

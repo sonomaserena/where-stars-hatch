@@ -1155,3 +1155,16 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **The Nest is about a third of its old weight,** and a seventh of it far off. The numbers are in [the room's notes](../experiments/lookdev-room/README.md#the-nest). They're counts, not timings: nobody has measured its speed on a real phone.
 - **Publishing.** The room now touches `game/`, so `deploy.yml` skips the `lookdev-pbr` branch. The private game changes only when something reaches `main`.
 - **Next, step 2 (task m1b0qb):** the house, the doll and the light go into the garden for Serena to try. The planet is round and 7 m to its middle, and the house is 4.6 m across, so its foot has to be bent to the ground, as the trees' feet are ([D-117](#d-117--the-gardens-trees-accepted-with-shade-under-them)).
+
+## D-126 · The Nest and the dressed doll go in the garden
+
+**December 24, 2026. Crosswalk task m1b0qb, step 2 of 2.** They wait for Serena to try them on her iPhone and iPad. Until she has, neither is accepted in the game.
+
+- **The doll** wears the look-dev room's cloth: skin without blotches, thread eyes, brows and smile, a knitted sweater with clean bands, and denim. All eight skin tones are in the Test room. Deep is the one it starts with, as it always has been. The bones and movements are the old ones. The garden's light turned the paler tones yellow, so their dye is a little rosier here than in the room.
+- **The Nest** stands on the stargazing hill behind her chairs, 5.6 m from the telescope, with its door toward them. The hill rises round its sides and back to meet the wall, so nothing had to float or be cut. Trees and bushes in its way moved, and nothing tall grows between her chairs and her door. The planet is so small that anyone on the doorstep leaned well back from the door, so people straighten up as they come near it. [Pictures from the garden](look-check/2026-12-24-nest-in-the-garden.jpg).
+- **The armchairs** from [D-124](#d-124--the-nest-accepted-and-its-props-sculpted) replace the plain ones on the hill, fitted to Mrs. Birdsong and to Button's perch. Her basket moved over to make room for the arm.
+- **Four moments, one rule.** While she's out, the window is dark, the chimney doesn't smoke, and her boots are gone. She's out every ordinary evening for now. Reading in the rain or snow waits for the weather (4.5), so the Test room is where to see it, with the evening she asks you in and the opening door. While she's in, she isn't on the hill as well.
+- **The strands** are saved with the garden, one at a time, up to thirteen, and never taken away. Nothing gives one until the sweaters (3.6). The Test room can show any number.
+- **The little ones walk round it.** The way home used to run through the house, so a sleepy one could get stuck behind it.
+- **Not in yet:** going inside, the sculpted telescope (the hill's own one turns and is looked through, so its parts have to be separated first), and the title screen's bookshelf, which hasn't been built. The two stand-in dolls keep their plain paint.
+- **Not measured:** its speed on a real phone. It draws fewer triangles as you walk away, and none when it's behind the planet.

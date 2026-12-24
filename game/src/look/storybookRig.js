@@ -6,6 +6,10 @@ export const RIG = {
   sun: '#FFF0D6', intensity: 1.15, sky: '#DCE4F5', ground: '#C9B29B', fill: 0.5, fog: '#F4E6D0', exposure: 1.05,
   winter: ['#E2DBEA', '#8E86AE'],
   evening: { sun: '#FFC58A', intensity: 1.0, sky: '#C3BFDC', ground: '#D9A884', fill: 0.62, fog: '#B79C9C' },
+  // the light the Nest was painted in at other hours, for the room's pictures of it and for the garden's evenings
+  dusk: { sun: '#ffc6a0', intensity: 0.85, sky: '#b7a2da', ground: '#c08a7c', fill: 0.56 },
+  rain: { sun: '#d5daea', intensity: 0.50, sky: '#c2cbe4', ground: '#aaa69c', fill: 0.78 },
+  night: { sun: '#a9b6ee', intensity: 0.55, sky: '#98a3e2', ground: '#7c7690', fill: 0.64 },
 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c.map(x => x ** 2.2), mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 // PlayCanvas's plain ambient light is one colour from everywhere. This makes it two, for every material in the scene
@@ -32,5 +36,7 @@ export function storybookRig(pc, app, camera, { sun = null } = {}) {
   }
   // how bright it is against a clear day, for things that carry their own light (Mrs. Birdsong's skin)
   const against = (k, other = null) => { const all = q => { const e = other || RIG.evening, c = lin(mix(rgb(RIG.sun), rgb(e.sun), q)), s = lin(mix(rgb(RIG.sky), rgb(e.sky), q)), n = RIG.intensity + (e.intensity - RIG.intensity) * q, f = RIG.fill + (e.fill - RIG.fill) * q; return c.map((x, i) => x * n * 0.8 + s[i] * f); }, day = all(0); return all(k).map((x, i) => (x / day[i]) ** (1 / 2.2)); };
-  mood(0); return { sun, mood, against };
+  // the two-coloured fill alone, partway from one of the lights above to another, and turned down by `dim`. For the garden, whose sun has its own hours
+  const fill = (from, to = from, k = 0, dim = 1) => { const f = (from.fill + (to.fill - from.fill) * k) * dim; scope('uSkyLight').setValue(lin(mix(rgb(from.sky), rgb(to.sky), k)).map(x => x * f)); scope('uGroundLight').setValue(lin(mix(rgb(from.ground), rgb(to.ground), k)).map(x => x * f)); };
+  mood(0); return { sun, mood, fill, against };
 }

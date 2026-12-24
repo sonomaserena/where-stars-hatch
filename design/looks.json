@@ -57,11 +57,11 @@
     },
     {
       "id": "player",
-      "model": "assets/doll/h-doll-slim-half-light-packed.glb",
-      "sha256": "b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9",
+      "model": "assets/doll/h-doll-dressed-r01.glb",
+      "sha256": "613c1b4e3a6e53f35e8466946b7e305448ea2d444b5e5dcdce66d69e953620b4",
       "target": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
       "state": "unchecked",
-      "note": "The shared test doll. Not yet compared with the sheet."
+      "note": "The shared test doll, in the look-dev room's felt, knit and denim since D-126. The skin tones were matched to the sheet there. Waiting for Serena's word on it in the garden."
     },
     {
       "id": "angler",

@@ -3,7 +3,7 @@
 // morning or on the next visit. Its stage, the dates and the doorframe's pencil marks are kept with the
 // garden. Growth is never lost and never goes back. Engine-free.
 import { v, tangent, rotate, hex } from './math.js';
-import { RADIUS, DOCK, COTTAGE_FRAME, dist } from './world.js';
+import { RADIUS, DOCK, COTTAGE_FRAME, dist, NEST, OBSTACLES } from './world.js';
 import { place, MeshBuilder, box } from './mesh.js';
 
 export const STAGES = ['hatchling', 'budling', 'bloom'];
@@ -84,6 +84,24 @@ const angleAt = n => { const d = v.sub(v.mul(n, RADIUS), fr.o); return Math.atan
 const ringPoint = (a, r) => ground(Math.sin(a) * r, Math.cos(a) * r);
 const COTTAGE_RING = 3.3, STEP = 0.7;
 
+// Mrs. Birdsong's house: any part of the way that would go through it goes round it instead, the shorter way, and wide of its stones
+const NEST_CLEAR = 3.5, NEST_RING = 3.9;
+function roundTheNest(from, route) {
+  const out = [], angle = p => { const [x, z] = NEST.local(p); return Math.atan2(x, z); };
+  let p = from;
+  for (const q of route) {
+    if (passes(p, q, NEST.n) < Math.min(NEST_CLEAR, dist(p, NEST.n) - 0.05, dist(q, NEST.n) - 0.05)) {
+      const a = angle(p), d = angle(q) - a, turn = Math.atan2(Math.sin(d), Math.cos(d)), steps = Math.ceil(Math.abs(turn) / 0.5);
+      for (let k = 0; k <= steps; k++) for (let r = NEST_RING; r < 5.5; r += 0.15) {
+        const b = a + turn * k / steps, n = NEST.at(Math.sin(b) * r, Math.cos(b) * r);
+        if (OBSTACLES.every(([o, w, , , soft]) => soft || dist(o, n) > w + 0.4)) { out.push(n); break; }
+      }
+    }
+    out.push(q); p = q;
+  }
+  return out;
+}
+
 // The waypoints from a point anywhere on the planet to the foot of the cushion: round the pond if it is
 // in the way, onto the ring round the cottage on that side, round to the front, and to the cushion.
 export function homeRoute(from, { onJetty = false } = {}) {
@@ -113,7 +131,7 @@ export function homeRoute(from, { onJetty = false } = {}) {
   route.push(APPROACH);
   // drop any waypoint already behind us (the first one, if we're past it; off the jetty only by its land end)
   while (!onJetty && route.length > 1 && dist(from, route[1]) < dist(route[0], route[1]) && dist(from, route[0]) < 1.2) route.shift();
-  return route;
+  return roundTheNest(from, route);
 }
 
 // a point on the ring round the cottage, for tests and the founder's checks

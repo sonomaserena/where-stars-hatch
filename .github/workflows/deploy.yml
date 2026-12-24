@@ -16,6 +16,7 @@ on:
       - 'assets/doll/**'
       - 'assets/places/**'
       - 'assets/trees/garden/**'
+      - 'assets/nest/garden/**'
       - 'assets/textures/pbr/**'
       - 'assets/hatchlings/*.glb'
       - 'assets/budlings/*.glb'

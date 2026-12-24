@@ -2,9 +2,9 @@
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
 // statistics. Changing engines means rewriting this file and nothing in src/core.
 import {
-  ADDRESS_REPEAT, Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
+  ADDRESS_REPEAT, Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, version, meshoptInitialize, dracoInitialize,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize,
 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
@@ -13,6 +13,8 @@ import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
 import { actor } from './acting.js';
 import { meadowStudio } from './meadow.js';
 import { groveStudio } from './grove.js';
+import { clothStudio } from './cloth.js';
+import { nestStudio, CLOTHS } from './nest.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -127,8 +129,8 @@ export function createRenderer(canvas) {
   app.scene.layers.push(stageLayer);
   // The land (the ground, what grows on it, and the scenery) has a layer and a sun of its own, the same as the other sun but with the
   // trees' shade in it. People and little ones keep the light they were approved in, wherever they stand.
-  const land = new Layer({ name: 'Land' }), shade = new Layer({ name: 'tree shade' }), landSun = new Entity('land sun'); app.scene.layers.insert(land, 0); app.scene.layers.push(shade); camera.camera.layers = [land.id, ...camera.camera.layers];
-  landSun.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 1.1, castShadows: true, shadowResolution: 2048, shadowDistance: 14, shadowIntensity: SHADE, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [land.id, shade.id] }); app.root.addChild(landSun);
+  const land = new Layer({ name: 'Land' }), shade = new Layer({ name: 'tree shade' }), landSun = new Entity('land sun'), home = new Layer({ name: 'the Nest' }); app.scene.layers.insert(home, 0); app.scene.layers.insert(land, 0); app.scene.layers.push(shade); camera.camera.layers = [land.id, home.id, ...camera.camera.layers];      // the Nest has a layer to itself so its window lights nothing else, which would slow all the grass
+  landSun.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 1.1, castShadows: true, shadowResolution: 2048, shadowDistance: 14, shadowIntensity: SHADE, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [land.id, home.id, shade.id] }); app.root.addChild(landSun);
   // whatever throws a shadow in another layer throws it on the land too: a layer nobody draws, that lends the land's sun the other's list
   const alsoShades = other => { const echo = new Layer({ name: other.name + ', on the land' }); Object.defineProperty(echo, 'shadowCasters', { get: () => other.shadowCasters }); app.scene.layers.push(echo); landSun.light.layers = [...landSun.light.layers, echo.id]; };
   alsoShades(app.scene.layers.getLayerByName('World'));
@@ -165,6 +167,10 @@ export function createRenderer(canvas) {
   const felt = feltStudio(app, camera, FOV);
   const growing = { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
   const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
+
+  // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
+  const fine = { ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SHADERLANGUAGE_GLSL, ShaderChunks, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
+  let cloth = null, nest = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile);
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
@@ -258,6 +264,9 @@ export function createRenderer(canvas) {
     },
     // the trees and bushes from their approved sheets (grove.js), once their file is here. halo: the soft round glow round a lantern
     plantGrove(pack, halo) { grove.plant(pack, () => ({ mesh: meshOf(halo), material: material('halo') })); return grove; },
+    // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
+    dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
+    async buildNest([bytes, stone], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, season); return nest = N; },
     // plain stand-in trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
     addTrees(list, at = [], hedge = null) {
       const mat = material('lit');
@@ -420,7 +429,7 @@ export function createRenderer(canvas) {
       felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps }); grove.light({ ...meadow.light({ color }), glow, bounce: [0, 1, 2].map(k => color[k] * intensity * 0.14 + ambient[k] * ambientIntensity * 0.5) });
       sun.light.color = landSun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
       sun.light.intensity = landSun.light.intensity = intensity;
-      lightResidents(dir, intensity, glow);
+      lightResidents(dir, intensity, glow); cloth?.light(glow);
       app.scene.ambientLight = new Color(ambient[0] ** (1 / 2.2) * ambientIntensity, ambient[1] ** (1 / 2.2) * ambientIntensity, ambient[2] ** (1 / 2.2) * ambientIntensity);
       const up = [-dir[0], -dir[1], -dir[2]], side = Math.abs(up[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
       const f = norm(cross(side, up)), r = cross(up, f);
@@ -452,7 +461,7 @@ export function createRenderer(canvas) {
         base = on ? [roomLayer.id] : worldLayers;
         camera.camera.layers = base;
         roomKey.enabled = roomFill.enabled = roomFire.enabled = on; sun.enabled = landSun.enabled = !on;
-        roomFire.setPosition(hearth[0], hearth[1], hearth[2]);
+        roomFire.setPosition(hearth[0], hearth[1], hearth[2]); if (on) cloth?.indoors();
         if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
       },
     },

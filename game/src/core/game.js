@@ -8,8 +8,9 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, SPRUCE, dist, onWalkway } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, SPRUCE, NEST, dist, onWalkway, groundRise, upright } from './world.js';
 import { createBirdsong } from './hill.js';
+import { MOMENTS, strandsOf } from './nest.js';
 import { createButton } from './songbird.js';
 import { talkSide, talkPose } from './speech.js';
 import { anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
@@ -17,7 +18,7 @@ import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
 import { treesInTheWay, stepFades } from './foliage.js';
-import { EVENING, skyAt, mixSky, MORNING, frogTime, season as seasonOf } from './sky.js';
+import { EVENING, skyAt, mixSky, MORNING, WET, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { TRIP, homeward } from './felt-frog.js';
 import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH } from './content.js';
@@ -30,7 +31,7 @@ const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
 
 const JETTY_LIFT = 0.19;               // the planks' top above the ground under them
-const groundLift = n => (onWalkway(n) ? JETTY_LIFT : 0);
+const groundLift = n => (onWalkway(n) ? JETTY_LIFT : groundRise(n));
 // the Bond Book's pace (D-032, revised): seconds together before the first page and between pages, seconds
 // into an evening before a habit shows, and pages an evening
 export const PACE = { first: 600, between: 1200, intoEvening: 150, perEvening: 1 };
@@ -56,7 +57,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', talk: heldTalk = '', stroll }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', stroll }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -82,7 +83,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const doorStep = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, 2.0 / RADIUS)));
   // the test room can start a visit up the hill instead, a few steps in front of Mrs. Birdsong
   // or on the path to the dock, just before the Angler sees you coming
-  const uphill = start === 'hill', begins = uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : doorStep, faces = uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : PLACES.dock;
+  const uphill = start === 'hill' || start === 'nest', begins = start === 'nest' ? NEST.at(-1.2, 4.7) : uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : doorStep, faces = start === 'nest' ? NEST.n : uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : PLACES.dock;
   const player = { w: walker(begins, tangent(v.sub(faces, begins), begins)), speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
@@ -91,7 +92,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
   const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
-  const cam = { heading: rotate(player.w.f, player.w.n, uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
+  const cam = { heading: rotate(player.w.f, player.w.n, start === 'nest' ? -0.1 : uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
   const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
     scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [],
@@ -151,7 +152,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   if (garden.hatched?.growth?.sleepy && !garden.hatched.growth.tucked && stageOf(garden.hatched) === 'hatchling') visit.sleepyAt = 12;
   // Mrs. Birdsong's evening on the hill (hill.js); the game's clock is tonight's real date for her telescope
-  const birdsong = createBirdsong({ garden, visit, emit, rand, stroll, hold: heldTalk, now: () => now + visit.time * 1000 });
+  let wet = 0;
+  // at home is the Test room's word for now; every ordinary evening she's out, and the house is dark (nest.js)
+  const birdsong = createBirdsong({ garden, visit, emit, rand, stroll, hold: heldTalk, home: MOMENTS[heldNest]?.home ? heldNest : '', now: () => now + visit.time * 1000 });
   // Button, who rides on her hat and does as he pleases (songbird.js)
   const button = createButton({ garden, visit, emit, rand, season, birdsong, reducedMotion, hold: heldButton });
   // the orchard on the path home, in the real season (D-023)
@@ -562,7 +565,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       { id: 'bench', centre: surface(seatPoint(D.seats.player), 0.45), radius: 0.45 },
       { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
     ];
-    list.push(...birdsong.targets(), button.target(), ...orchard.targets());
+    list.push(...birdsong.targets(), ...(birdsong.home ? [] : [button.target()]), ...orchard.targets());
     return player.mode === 'sitting' ? list.filter(t => t.id !== 'bench') : list;
   }
   function tap(id) {
@@ -758,7 +761,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (visit.dayAt != null && visit.time > visit.dayAt) { if (!visit.saidDay) { visit.saidDay = true; caption(GROWTH.day); } visit.morning = Math.max(0, visit.morning - dt / 10); }
     if (visit.morning <= 0) visit.hour = Math.min(EVENING.hold, visit.hour + rate * dt);
     visit.blanket += ((visit.blanketTo || 0) - visit.blanket) * Math.min(1, dt * 3);
-    const sky = mixSky(skyAt(visit.hour), MORNING, smooth(visit.morning));
+    if (heldNest) wet = MOMENTS[birdsong.home]?.weather ? 1 : Math.max(0, wet - dt / 8);      // it clears as she comes out
+    const sky = mixSky(mixSky(skyAt(visit.hour), MORNING, smooth(visit.morning)), WET, smooth(wet) * 0.85);
 
     // the frog sits on the lily from dusk, croaking now and then
     const wasVisible = frog.visible;
@@ -838,7 +842,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       else setPlayerClip('Walk', WALK_RATE * Math.max(0.5, player.speed / WALK_SPEED));
     } else if (player.mode === 'free') { player.speed = 0; player.gait = 'Walk'; if (visit.time >= (player.waveUntil || 0)) setPlayerClip('Idle'); }
     if (!visit.beenOut && dist(player.w.n, COTTAGE_DOOR) > 6) visit.beenOut = true;
-    const lift = onWalkway(player.w.n) ? JETTY_LIFT : 0;
+    const lift = groundLift(player.w.n);
     player.lift += (lift - player.lift) * Math.min(1, dt * 12);
 
     // ---- the Angler makes room when the hatchling comes near ----
@@ -876,7 +880,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
     // ---- the hill: Mrs. Birdsong's evening, and the lamp that draws you up once the frog is found ----
     hill = birdsong.update(dt, { playerN: player.w.n, playerIdle: player.mode === 'free' && !player.auto && player.speed < 0.05 });
-    button.update(dt, { act: birdsong.frame().birdsong.act });
+    if (!birdsong.home) button.update(dt, { act: birdsong.frame().birdsong.act });
     if (garden.journal.pondFrog && frogTime(visit.hour) && !garden.hints.includes('hill') && !birdsong.night.metBirdsong && dist(player.w.n, PLACES.hill) > 6 && !growthPending() && visit.sleepyAt == null) {
       visit.hillAfter = visit.hillAfter ?? visit.time + (visit.frogFoundThisVisit ? 7 : 2);
       if (visit.time > visit.hillAfter && player.mode !== 'sitting') { hint('hill'); if (hatch.mode === 'follow') { hatch.mode = 'lead'; hatch.leadT = 0; } }
@@ -1404,13 +1408,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const P = frame.player;
     P.pos = surface(player.w.n, player.lift);
     // seated: the Sit clip moves the body 0.22 m back, so the feet stay in front of the seat
-    P.quat = basisQuat(player.w.n, player.w.f);
+    { const up = upright(player.w.n); P.quat = basisQuat(up, tangent(player.w.f, up)); }
     P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);
     { // pitch tips it forward from its feet (nose down), roll leans it to one side
-      const P = hatch.pose, r = v.cross(hatch.w.n, hatch.w.f), f1 = rotate(hatch.w.f, r, P.pitch), n1 = rotate(hatch.w.n, r, P.pitch);
-      H.quat = Math.abs(P.pitch) + Math.abs(P.roll) > 0.002 ? basisQuat(rotate(n1, f1, P.roll), f1) : basisQuat(hatch.w.n, hatch.w.f);
+      const P = hatch.pose, n0 = upright(hatch.w.n), f0 = tangent(hatch.w.f, n0), r = v.cross(n0, f0), f1 = rotate(f0, r, P.pitch), n1 = rotate(n0, r, P.pitch);
+      H.quat = Math.abs(P.pitch) + Math.abs(P.roll) > 0.002 ? basisQuat(rotate(n1, f1, P.roll), f1) : basisQuat(n0, f0);
     }
     H.scale = [1 + (1 - squash) * 0.6, squash * (1 + stretch * 0.14), 1 + (1 - squash) * 0.6];
     if (hatch.asleep) { const b = Math.sin(visit.time * 1.6) * 0.025; H.scale = [1.12 + b, 0.8 - b, 1.12 + b]; }
@@ -1488,7 +1492,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // only the residents near enough to matter are drawn and animated (the planet view shows everyone)
     const wide = cam.view === 'planet';
     frame.angler.show = wide || dist(player.w.n, PLACES.dock) < 9;
-    frame.birdsong.show = wide || dist(player.w.n, PLACES.hill) < 9;
+    frame.birdsong.show = !birdsong.home && (wide || dist(player.w.n, PLACES.hill) < 9);
+    frame.nest = { moment: birdsong.home || !MOMENTS[heldNest]?.home ? heldNest || 'out' : 'out', strands: strandsOf(garden) };
     frame.button = button.frame(); frame.button.show = frame.birdsong.show;
     frame.orchard = orchard.frame(); frame.player.holding = orchard.held ? 'apple' : null;
     frame.action = action();

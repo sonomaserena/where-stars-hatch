@@ -7,6 +7,7 @@ import { MeshBuilder, place, dirOf, subFrame, lathe, ball, ellipsoid, box, disc,
 
 import { SEASONS } from './seasons.mjs';
 import { SIZES } from './grove.js';
+import { SINK, EDGE, STEP, SLIPPERS, BOULDERS, ground, onStep } from './nest.js';
 
 export const RADIUS = 7;            // metres; the doll is 1.7 m tall
 // Gaits, as accepted in P3-04B: the walk runs ahead of its short stride; the jog plants its feet at 2 m/s.
@@ -77,11 +78,22 @@ export function buildPlanet() {
     for (const [a, b, c] of faces) { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
     faces = next;
   }
+  // round the Nest the ground has a shape of its own, so it's cut finer there. The new points along the outside of that patch
+  // sit on the old edges, so no gap opens
+  {
+    const mids = new Map(), next = [], flat = new Map(), fine = f => f.some(i => v.dot(verts[i], NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)), id = (a, b) => a < b ? a + '_' + b : b + '_' + a;
+    const coarse = new Set(); for (const f of faces) if (!fine(f)) for (let i = 0; i < 3; i++) coarse.add(id(f[i], f[(i + 1) % 3]));
+    const mid = (a, b) => { const key = id(a, b); if (!mids.has(key)) { mids.set(key, verts.length); const m = v.mul(v.add(verts[a], verts[b]), 0.5); verts.push(coarse.has(key) ? m : v.norm(m)); } return mids.get(key); };
+    for (const f of faces) { if (!fine(f)) { next.push(f); continue; } const [a, b, c] = f, ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
+    faces = next;
+  }
+  // which way the ground faces where it isn't simply up
+  const slope = p => { const a = tangent(Math.abs(p[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], p), b = v.cross(p, a), e = 0.012, on = d => { const q = v.norm(v.add(p, d)); return v.mul(q, RADIUS + NEST.rise(q)); }; return v.norm(v.cross(v.sub(on(v.mul(a, e)), on(v.mul(a, -e))), v.sub(on(v.mul(b, e)), on(v.mul(b, -e))))); };
   const mb = new MeshBuilder();
-  for (const p of verts) {
-    const pd = pathDistance(p);
+  for (const at of verts) {
+    const p = v.norm(at), lift = NEST.rise(p), pd = pathDistance(p);
     const off = Math.min(1, Math.max(0, (pd - 0.38) / 0.22));
-    mb.vertex(v.mul(p, RADIUS), p, mix(P.path, moss, off), off);
+    mb.vertex(v.mul(at, RADIUS + lift), NEST.near(p) ? slope(p) : p, mix(P.path, moss, off), off);
   }
   for (const [a, b, c] of faces) mb.tri(a, b, c);
   return mb.finish();
@@ -139,6 +151,27 @@ export const HILL = (() => {
     talkSpot: [0.85, 1.55],             // a step back from her, either at the telescope or in her chair
   };
 })();
+// The Nest (D-101, D-126), behind her chairs and to the left as you look through the telescope, so the telescope keeps its sky and you
+// see the house as you come up from the dock. Its door faces the other chair. `frame` stands on the house's own ground, let into the hill.
+// rise(p): how far the ground there is above the bare planet (below it, under the front of the house). x, z: a spot in the house's metres
+export const NEST = (() => {
+  const H = HILL.frame, away = rotate(H.f, H.u, -50 * Math.PI / 180), n = v.norm(rotate(H.u, v.norm(v.cross(H.u, away)), 5.6 / RADIUS)), f = tangent(v.sub(HILL.at(2.7, 1.2), n), n), r = v.cross(n, f), low = RADIUS - SINK;
+  const frame = { o: v.mul(n, low), r, u: n, f }, rim = Math.cos((EDGE + 0.5) / RADIUS), at = (x, z) => v.norm(place(frame, x, ground(x, z, Math.sqrt(RADIUS * RADIUS - x * x - z * z) - low), z));
+  const local = p => { let t = RADIUS, x, z, y; for (let i = 0; i < 12; i++) { x = t * v.dot(p, r); z = t * v.dot(p, f); y = ground(x, z, Math.sqrt(RADIUS * RADIUS - x * x - z * z) - low); t = (y + low) / v.dot(p, n); } return [x, z, y, t]; };
+  return { n, frame, at, local, near: p => v.dot(p, n) > rim, rise: p => v.dot(p, n) > rim ? local(p)[3] - RADIUS : 0 };
+})();
+/** How high the ground is under someone's feet, above the bare planet: the bank round the Nest, and its doorstep. */
+export function groundRise(p) {
+  if (!NEST.near(p)) return 0;
+  const [x, z, y, t] = NEST.local(p); return t - RADIUS + Math.max(0, STEP - y) * onStep(x, z);
+}
+/** Which way is up for someone standing here. Everywhere but the Nest it's straight out from the planet. Her house and doorstep are square to
+ *  one another, not to the planet, so people straighten up to match as they come near the door. By her chairs and the telescope nothing changes. */
+export function upright(p) {
+  if (!NEST.near(p)) return p;
+  const [x, z] = NEST.local(p), t = Math.min(1, Math.max(0, (4.6 - Math.hypot(x, z)) / 1.7));
+  return t ? v.norm(v.lerp(p, NEST.n, t * t * (3 - 2 * t))) : p;
+}
 // The orchard (design 3: "cultivated abundance"): four apple trees in two rows either side of the path
 // home, so the rows make a recognisable way back; a sheltered basket and a modest bench face each other
 // across the path, with a few short fence pieces and clover. Its frame looks along the path toward the
@@ -183,6 +216,21 @@ export const SPRUCE = (() => {
 // where a young one stands now, in place of a woodland tree: one near the cottage, one by the pond and one below the hill
 const YOUNG = [16, 30, 32], OLD = 34;
 
+// Last of all, whatever grew where the Nest stands moves to the nearest free ground, and nothing else in the garden stirs. Then the house
+// itself: you can come up onto the doorstep, but not through the walls or up the bank to the eaves
+function makeRoomForTheNest() {
+  // nothing tall between her chairs and her door, either
+  const infront = p => { if (dist(p, NEST.n) > 9) return false; const [x, z] = NEST.local(p); return z > 2 && Math.abs(x) < 3.4; }, clear = (p, far) => dist(p, NEST.n) > far && !infront(p) && placeDistance(p) > 2.6, free = (from, ok) => { for (let m = 0.4; m < 30; m *= 1.05) for (let i = 0; i < 40; i++) { const f = frameAt(from, i / 40 * Math.PI * 2), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (ok(p)) return p; } return null; };
+  for (const t of TREES) {
+    if (dist(t.n, NEST.n) >= 5 && !infront(t.n)) continue;
+    const base = OBSTACLES.find(o => o[0] === t.n), p = free(t.n, p => clear(p, 5) && placeDistance(p) > 4 && dist(p, SPRUCE.n) > SIZES[t.kind].reach * SIZES[t.kind].least + 2.5 && pathDistance(p) > 1.9 && TREES.every(q => q === t || dist(q.n, p) > 2.3) && OBSTACLES.every(([q, r, , , soft]) => soft || dist(q, p) > r + 1.4) && BUSHES.every(b => dist(b.n, p) > 0.9));
+    if (!p) throw new Error('nowhere for a tree to go'); const K = SIZES[t.kind], next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, p))), high = Math.max(K.least, Math.min(t.high, next * 0.62 / K.reach, (dist(p, SPRUCE.n) - 2.45) / K.reach));
+    Object.assign(t, { n: p, high, crown: K.crown * high, reach: K.reach * high }); base[0] = p;
+  }
+  for (const b of BUSHES) { if (dist(b.n, NEST.n) >= 5 && !infront(b.n)) continue; const p = free(b.n, p => clear(p, 5) && pathDistance(p) > 1 && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
+  OBSTACLES.push([NEST.n, 2.5, 3.6], [NEST.at(0, -0.95), 2.9, 3.6], [NEST.at(SLIPPERS[0], SLIPPERS[1]), SLIPPERS[2]], ...BOULDERS.map(([x, z, k]) => [NEST.at(x, z), 0.42 * k]));
+}
+
 // The scenery as three meshes: lit (ordinary materials), glow (lanterns and windows, which light up
 // toward dusk) and water (the pond, drawn with a soft sheen).
 // seatFront: where the seat of Mrs. Birdsong's chair starts, behind the place her heels stand (her second body needs it further back)
@@ -192,7 +240,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   BUSHES.length = 0;
   // a tree of one kind (core/grove.js), `high` metres tall. lit: it carries its lanterns when cozy decor is on
   const tree = (kind, n, turn, high, lit = false) => { const t = { n, crown: SIZES[kind].crown * high, reach: SIZES[kind].reach * high, kind, turn, high, lit }; TREES.push(t); return t; };
-  const cozy = new MeshBuilder(), festive = new MeshBuilder(), motes = new MeshBuilder();
+  const seats = new MeshBuilder(), cozy = new MeshBuilder(), festive = new MeshBuilder(), motes = new MeshBuilder();
 
   // cottage at the north pole: stone plinth, round cream walls, a curved rose roof, plum door,
   // three round windows (which glow), a chimney, and the pair's star on the door
@@ -322,8 +370,8 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   }
 
   // stargazing hill: Mrs. Birdsong's telescope on a tall tripod (its brass tube is a separate prop so it
-  // can turn), her chair and a second one, a little table with two cups and a folded crossword, a pair of
-  // enormous slippers, a basket of yarn, a tall lamp that lights at dusk, and wildflowers in the grass.
+  // can turn), her chair and a second one, a little table with two cups and a folded crossword, a basket of yarn,
+  // a tall lamp that lights at dusk, and wildflowers in the grass. The enormous slippers are on the Nest's doorstep now.
   // The second cup, the slippers and the crossword are never labelled (Volume I, the household mystery).
   {
     const H = HILL, fr = H.frame, gf = (x, z, h = 0) => groundFrame(fr, x, z, h);
@@ -331,16 +379,16 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
     for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; tube(mb, tf, [[Math.cos(a) * 0.42, -0.05, Math.sin(a) * 0.42], [Math.cos(a) * 0.2, top * 0.55, Math.sin(a) * 0.2], [0, top, 0]], 0.028, P.timber, 5); }
     lathe(mb, tf, [[0.001, top - 0.02], [0.07, top - 0.02], [0.07, top + 0.05], [0.001, top + 0.05]], P.brass, 10);
     // chairs: a seat on four legs and a back, facing the view (-z); seats are where a sitter's feet stand
-    // deep: how much further back the seat goes, for a big sweater
+    // deep: how much further back the seat goes, for a big sweater. These are plain stand-ins, in a mesh of their own, until the sculpted armchairs come (render/nest.js)
     const chair = (x, z, c, deep = 0, front = 0) => {
       const cf = gf(x, z + 0.22);
-      box(mb, cf, [0, H.seatHeight - 0.03, (deep + front) / 2], [0.24, 0.035, 0.22 + (deep - front) / 2], c);
-      box(mb, cf, [0, H.seatHeight + 0.32, 0.2 + deep], [0.24, 0.16, 0.03], c);
-      for (const [lx, lz] of [[-0.2, front - 0.18], [0.2, front - 0.18], [-0.2, 0.18 + deep], [0.2, 0.18 + deep]]) box(mb, cf, [lx, H.seatHeight / 2 - 0.03, lz], [0.025, H.seatHeight / 2, 0.025], P.timber);
-      OBSTACLES.push([v.norm(cf.o), 0.3]);
+      box(seats, cf, [0, H.seatHeight - 0.03, (deep + front) / 2], [0.24, 0.035, 0.22 + (deep - front) / 2], c);
+      box(seats, cf, [0, H.seatHeight + 0.32, 0.2 + deep], [0.24, 0.16, 0.03], c);
+      for (const [lx, lz] of [[-0.2, front - 0.18], [0.2, front - 0.18], [-0.2, 0.18 + deep], [0.2, 0.18 + deep]]) box(seats, cf, [lx, H.seatHeight / 2 - 0.03, lz], [0.025, H.seatHeight / 2, 0.025], P.timber);
+      OBSTACLES.push([v.norm(gf(x, z + 0.36).o), 0.42]);
     };
     chair(H.chair[0], H.chair[1], hex('#b98fb8'), 0.16, seatFront);
-    chair(H.otherChair[0], H.otherChair[1], hex('#8fa9b9'));
+    chair(H.otherChair[0], H.otherChair[1], hex('#8fa9b9'), 0.3);
     // the table, two cups, a folded paper with a half-filled grid
     const tb = gf(H.table[0], H.table[1]);
     lathe(mb, tb, [[0.001, 0.5], [0.3, 0.5], [0.3, 0.54], [0.001, 0.54]], P.timber, 18);
@@ -353,14 +401,8 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
     box(mb, tb, [0.04, 0.548, 0.14], [0.11, 0.006, 0.08], hex('#f4efe4'));
     for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) if ((i + k) % 3 !== 1) box(mb, tb, [-0.03 + i * 0.035, 0.555, 0.1 + k * 0.025], [0.012, 0.002, 0.009], (i * 7 + k) % 4 ? hex('#3b3550') : hex('#f4efe4'));
     OBSTACLES.push([v.norm(tb.o), 0.36]);
-    // enormous slippers, in front of the other chair
-    for (const sx of [-0.13, 0.13]) {
-      const sf = gf(H.otherChair[0] + sx, H.otherChair[1] - 0.28, 0.08 * Math.sign(sx));
-      ellipsoid(mb, sf, [0, 0.045, 0], [0.085, 0.055, 0.2], hex('#9a7a9e'), 12);
-      ellipsoid(mb, sf, [0, 0.085, -0.05], [0.07, 0.03, 0.09], hex('#f2e6d8'), 10);
-    }
     // a basket of yarn beside her chair, two colours
-    const bk = gf(H.chair[0] - 0.42, H.chair[1] + 0.25);
+    const bk = gf(H.chair[0] - 0.66, H.chair[1] + 0.25);
     lathe(mb, bk, [[0.001, 0], [0.15, 0], [0.19, 0.16], [0.17, 0.17], [0.001, 0.05]], P.timber, 14);
     ball(mb, bk, -0.05, 0.17, 0, 0.08, hex('#d9727a'), 10); ball(mb, bk, 0.06, 0.16, 0.03, 0.075, hex('#e8bd77'), 10);
     // the tall lamp: lit at dusk, it is what shows over the curve of the planet from the dock path
@@ -378,9 +420,9 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
       const a = hr() * Math.PI * 2, r = 1.4 + hr() * 2.2, x = Math.cos(a) * r, z = Math.sin(a) * r;
       if (OBSTACLES.some(([q, rr]) => dist(H.at(x, z), q) < rr + 0.25)) continue;
       const ff = gf(x, z), col = P.flowers[(hr() * P.flowers.length) | 0], h = 0.16 + hr() * 0.14;
+      n++; if (NEST.near(v.norm(ff.o))) continue;      // the Nest has flowers of its own
       lathe(mb, ff, [[0.01, 0], [0.008, h]], P.moss, 4);
       ball(mb, ff, 0, h + 0.025, 0, 0.045, col, 7);
-      n++;
     }
   }
 
@@ -491,6 +533,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   TREES[OLD] = { n: SPRUCE.n, kind: 'nightcap', turn: SPRUCE.turn, high: SPRUCE.high, crown: SIZES.nightcap.crown * SPRUCE.high, reach: SIZES.nightcap.reach * SPRUCE.high, lit: true, front: SPRUCE.front };
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
+  makeRoomForTheNest();
   // plain round stand-ins, for a page that has no trees of its own or hasn't got them yet
   const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2, mitten: P.fir, nightcap: P.fir };
   const roundTree = t => {
@@ -503,7 +546,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   const treeMeshes = TREES.map(roundTree), hedge = new MeshBuilder();
   for (const b of BUSHES) { const fr = frameAt(b.n, b.turn), c = b.kind === 'moonshrub' ? P.moss : P.leaf2; ball(hedge, fr, 0, 0.3, 0, 0.36, c, 14); ball(hedge, fr, 0.33, 0.22, 0.1, 0.26, mix(c, P.grass2, 0.3), 12); }
   DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
-  return { lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes, bushes: hedge.finish(), cozy: cozy.finish(), festive: festive.finish(), motes: motes.finish() };
+  return { seats: seats.finish(), lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes, bushes: hedge.finish(), cozy: cozy.finish(), festive: festive.finish(), motes: motes.finish() };
 }
 
 export { place, dirOf, subFrame, disc };

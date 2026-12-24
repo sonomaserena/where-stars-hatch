@@ -44,6 +44,8 @@ export function skyAt(hour) {
 // it wakes, then the day goes by into the usual evening. The real-sky clock is untouched (mixSky only
 // colours the light); the game's own clock waits at the start of the evening until the morning has gone.
 export const MORNING = { sky: ['#a7c4ec', '#cddcf3', '#f4e6dc', '#ffefcf'], el: 14, sun: '#ffe7c6', si: 1.05, amb: '#e3e9f6', ai: 0.5, glow: 0.05, stars: 0 };
+// A wet or snowy day, as the Nest was painted reading through one. Only the Test room asks for it until the weather's built (build plan 4.5)
+export const WET = { sky: ['#6f7b94', '#8c97ad', '#a9b2c4', '#b9bfcb'], el: 46, sun: '#d5daea', si: 0.62, amb: '#c2cbe4', ai: 0.62, glow: 0.62, stars: 0 };
 export function mixSky(s, m, t) {
   if (t <= 0) return s;
   const k = (x, y) => x + (y - x) * t;
@@ -51,7 +53,7 @@ export function mixSky(s, m, t) {
     sky: s.sky.map((c, i) => toHex(mix(lin(c), lin(m.sky[i]), t))),
     elevation: k(s.elevation, m.el * Math.PI / 180), sunColor: mix(s.sunColor, lin(m.sun), t), sunIntensity: k(s.sunIntensity, m.si),
     ambientColor: mix(s.ambientColor, lin(m.amb), t), ambientIntensity: k(s.ambientIntensity, m.ai),
-    glow: k(s.glow, m.glow), stars: k(s.stars, m.stars), phase: t > 0.5 ? 'morning' : s.phase };
+    glow: k(s.glow, m.glow), stars: k(s.stars, m.stars), phase: m === MORNING && t > 0.5 ? 'morning' : s.phase };
 }
 export const frogTime = hour => hour >= EVENING.frog;
 export const clockText = hour => { const h = Math.floor(hour), m = Math.floor((hour - h) * 60); return (h > 12 ? h - 12 : h) + ':' + String(m).padStart(2, '0') + ' pm'; };

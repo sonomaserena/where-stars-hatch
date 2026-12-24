@@ -13,9 +13,9 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync }
 import { join } from 'node:path';
 import { ALL_FILES, assetOf } from './src/look/textileRegistry.js';
 
-// The packed doll (D-063): h-doll-slim-half-light.glb with the Walk clip's forward travel baked out, packed by
-// tools/pack-model.mjs. Its geometry is already compressed, so it skips the byte-plane shuffle.
-const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-slim-half-light-packed.glb', sha: 'b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9', shuffle: false };
+// The player's doll, made by tools/dress-doll.mjs from the packed doll (D-063) with even cloth coordinates (D-126). Its walk is already in place.
+// Its geometry is already compressed, so it skips the byte-plane shuffle.
+const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-dressed-r01.glb', sha: '613c1b4e3a6e53f35e8466946b7e305448ea2d444b5e5dcdce66d69e953620b4', shuffle: false };
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
 // the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
@@ -98,6 +98,9 @@ const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathnam
   'grove-summer': ['grove-summer.bin', 'cbfee9ebcdc5a5eeaf19a4ac5311a6c3daee634ef769fc7225202fff89d42be1'],
   'grove-autumn': ['grove-autumn.bin', '3ddb915ad94ba3c6bd27646a8bcf0433312369b28bb0f91b74308aea92200524'],
   'grove-winter': ['grove-winter.bin', 'c0016227d49454b8f36c629032863c9f3ac9e653c578a733e1062e29e4880003'] } };
+// the Nest (D-126), baked by tools/bake-nest.mjs, and the doll's sewn face, which the cloth's shader reads as thread and blush. Hosted build only too
+const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname, files: { nest: ['nest.bin', '845f93356df51c0b5629205cce3c5cbb66a409b0d63ee1a5742103ccf8a21f04'], 'nest-boulder': ['boulder.glb', '5914ebdc9a378dc596a037cb155aa9c894a9d00679c4ae74f33e32580132f3e5'] } };
+const FACE = { dir: new URL('../assets/doll/', import.meta.url).pathname, files: { 'doll-face': ['doll-face.png', '4c1949c8c0a8809cdd7017de14db8187797a03ef22b904f66fac7cd72c74807d'] } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
@@ -170,7 +173,7 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, FACE].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

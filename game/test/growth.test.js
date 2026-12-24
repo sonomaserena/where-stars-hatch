@@ -8,7 +8,7 @@ import { createGame } from '../src/core/game.js';
 import { newGarden, validate, migrate } from '../src/core/save.js';
 import { quirksOf } from '../src/core/quirks.js';
 import { stageOf, grow, doorMarks, doorMarksMesh, homeRoute, passes, CUSHION, STAGE_SCALE, markHeight, allPagesFound, pondRing } from '../src/core/growth.js';
-import { dist, DOCK, HILL, ORCHARD, PLACES, COTTAGE_FRAME, onWalkway, buildDecor } from '../src/core/world.js';
+import { dist, DOCK, HILL, ORCHARD, PLACES, COTTAGE_FRAME, onWalkway, buildDecor, NEST } from '../src/core/world.js';
 import { place } from '../src/core/mesh.js';
 import { v } from '../src/core/math.js';
 import { skyAt } from '../src/core/sky.js';
@@ -45,6 +45,7 @@ test('the route home goes round the pond and the cottage, never through them, fr
   const starts = [
     DOCK.at(0.95, -1.3), DOCK.at(-0.85, 0.6), DOCK.at(3.1, -2.3), DOCK.at(0, -5.3), DOCK.at(-3.3, -1.9), DOCK.at(2.6, 2.4),
     HILL.at(0, 0), HILL.at(0.5, -0.55), ORCHARD.at(0, 0), ORCHARD.at(-1.2, 0.85),
+    ...[[0.2, 3.2], [2, 4.6], [-3.5, 1.5], [4, 0], [-1, 4.4], [1.5, -4.3]].map(([x, z]) => NEST.at(x, z)),   // round Mrs. Birdsong's house
     v.norm(place(COTTAGE_FRAME, 0, 0, -3.4)), v.norm(place(COTTAGE_FRAME, 3, 0, 1)), v.norm(place(COTTAGE_FRAME, -0.4, 0, 3.4)), [0, -1, 0],
     ...[0, 45, 90, 135, 180, 225, 270, 315].map(lon => { const a = lon * Math.PI / 180; return v.norm([Math.sin(a), 0.1, Math.cos(a)]); }),
   ];
@@ -60,7 +61,7 @@ test('the route home goes round the pond and the cottage, never through them, fr
       g.update(1 / 30, {});
       g.events.splice(0);
       if (!onWalkway(h.w.n)) worst = Math.min(worst, dist(h.w.n, pond));
-      assert.ok(dist(h.w.n, PLACES.cottage) > 1.95, 'never into the cottage walls');
+      assert.ok(dist(h.w.n, PLACES.cottage) > 1.95, 'never into the cottage walls'); assert.ok(dist(h.w.n, NEST.n) > 2.7, 'nor into the Nest');
     }
     run(g, 6, {}, behind(g, h, 1.4));
     assert.ok(['cushion', 'tucked'].includes(h.mode), `reaches the cushion from ${s.map(x => x.toFixed(2))} (got ${h.mode} after ${t.toFixed(0)} s)`);

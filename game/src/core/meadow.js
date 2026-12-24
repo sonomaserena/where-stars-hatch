@@ -4,7 +4,8 @@
 // Everything is one small shape drawn many times. The planet is split into patches, so the drawing layer can leave out
 // whatever is over the horizon or behind you (render/meadow.js). Engine-free.
 import { v, rng, tangent, rotate } from './math.js';
-import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, pathDistance, dist, frameAt } from './world.js';
+import { onStep } from './nest.js';
+import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, NEST, pathDistance, dist, frameAt } from './world.js';
 
 const TAU = 2 * Math.PI, clamp = x => Math.min(1, Math.max(0, x)), lerp = (a, b, t) => a + (b - a) * t, blend = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -66,17 +67,18 @@ export const PATCHES = 220;
 const patchOf = (() => { const g = Math.PI * (3 - Math.sqrt(5)), at = Array.from({ length: PATCHES }, (_, i) => { const y = 1 - (i + 0.5) / PATCHES * 2, r = Math.sqrt(1 - y * y); return [Math.cos(i * g) * r, y, Math.sin(i * g) * r]; });
   return { at, near(p) { let best = 0, d = -2; for (let i = 0; i < PATCHES; i++) { const k = v.dot(p, at[i]); if (k > d) { d = k; best = i; } } return best; } }; })();
 // somewhere a person, a chair or a thing already is. The ground under it stays bare
-const rooms = [[HILL.frame, [...[HILL.eyepiece, HILL.herSpot, HILL.talkSpot, HILL.chair, HILL.otherChair].map(p => [...p, 0.42]), [2.7, 0.2, 0.4], [0.7, 0.95, 0.35]]],
+const rooms = [[HILL.frame, [...[HILL.eyepiece, HILL.herSpot, HILL.talkSpot, HILL.chair, HILL.otherChair].map(p => [...p, 0.42]), [0.7, 0.95, 0.35]]],
   [DOCK.frame, [[DOCK.bench.x - 0.5, 1.2, 0.8], [DOCK.bench.x + 0.5, 1.2, 0.8], [DOCK.jetty.x, 0.95, 0.75], [DOCK.lantern[0], DOCK.lantern[1], 0.25]]]].flatMap(([fr, list]) => list.map(([x, z, r]) => [v.norm(v.add(fr.o, v.add(v.mul(fr.r, x), v.mul(fr.f, z)))), r])).concat([[1.0, 0.5], [1.6, 0.42], [2.2, 0.36], [2.8, 0.32]].map(([m, r]) => [SPRUCE.out(m), r]));   // and the way little feet have worn to the hollow
 export function bare(p, room = 0) {
   if (pathDistance(p) < 0.56 + room) return true;
-  return OBSTACLES.some(([q, r, , water]) => dist(p, q) < (water ? r + 0.42 : r + 0.04) + room) || rooms.some(([q, r]) => dist(p, q) < r + room);
+  if (NEST.near(p)) { const [x, z] = NEST.local(p); if (Math.hypot(x, z) < 2.14 + room || onStep(x, z, 0.06 + room) > 0) return true; }      // up to its walls and its doorstep, and no further
+  return OBSTACLES.some(([q, r, tall, water]) => !(tall && NEST.near(q)) && dist(p, q) < (water ? r + 0.42 : r + 0.04) + room) || rooms.some(([q, r]) => dist(p, q) < r + room);
 }
 // call after buildDecor, which says where the trees and the furniture stand. Each kind: its shape close by, its shape further
 // off, its colour, and `spots`, 16 numbers for each one (a matrix, column by column), in patch order. `from[i]` is where patch i starts
 export function plantMeadow({ tufts = 15000 } = {}) {
   const r = rng(505), lists = {}, add = (kind, p, normal, turn, size, sink = 0.006) => {
-    const f = tangent(rotate(tangent(Math.abs(p[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], normal), normal, turn), normal), x = v.cross(normal, f), at = v.mul(p, RADIUS - sink);
+    const f = tangent(rotate(tangent(Math.abs(p[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], normal), normal, turn), normal), x = v.cross(normal, f), at = v.mul(p, RADIUS + NEST.rise(p) - sink);
     (lists[kind] ??= []).push([patchOf.near(p), [...v.mul(x, size), 0, ...v.mul(normal, size), 0, ...v.mul(f, size), 0, ...at, 1]]);
   };
   const lean = (p, k) => v.norm(v.add(p, v.mul([r() - 0.5, r() - 0.5, r() - 0.5], k))), anywhere = () => { const z = r() * 2 - 1, a = r() * TAU, w = Math.sqrt(1 - z * z); return [w * Math.cos(a), z, w * Math.sin(a)]; };
