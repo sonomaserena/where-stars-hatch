@@ -140,4 +140,24 @@ One small woodland place handmade in felt, wool, cloth and wood, on two levels, 
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. Claude Code paints it with ElevenLabs next. The approved grove, tree, ring, mushroom, Fern, Clover and axolotl sheets all stay as they are. No game change.
+Saved with its brief and guide, approved and pushed. The artwork came later the same day and is recorded below. The approved grove, tree, ring, mushroom, Fern, Clover and axolotl sheets all stay as they are. No game change.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Grove and Hollow as it stands, so I can file it and start on the wayside objects and small mysteries?", she answered "Yes".
+- Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the grove, the whispering tree, the mushroom ring, Fern, Clover and the axolotl hatchling. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-07-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-07-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-07-supplement-agent-20261224-023812`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/LM-07-supplement-r01.png` (elevations, plan and section): 5063503 bytes, SHA-256 `9915658a39b0a453b43ac8e2224c5e4e2a5b37dc7ef1871cf4407c35ee48782a`.
+- `concept-art/places/LM-07-supplement-r01-page-2.png` (construction, modules and fit): 6229889 bytes, SHA-256 `eaaae678afee7c3999f0e95ff63a92ab840f97c592134e163ddad282036e54b9`.
+- `concept-art/places/LM-07-supplement-r01-page-3.png` (seasons and states): 10620049 bytes, SHA-256 `b7288e7c6bb4cf9888033099534138c1fd9a7b6e02995e6ad45a7a83a71a2d2e`.
+
+**Read these with the pictures.**
+
+- Claude Code retouched two pictures of Fern by hand: some freckles in the autumn picture and a stray mark beside the cheek in "Good afternoon". Fern has no freckles on their own sheet.
+- The turned-over leaves look cream or peach in warm light. The colour to follow is the Moon pearl swatch.
+- The line drawings show the tree with fewer, plainer leaf pads than the paintings. Follow the paintings and the tree's own sheet for its shape.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.

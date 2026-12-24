@@ -10640,6 +10640,90 @@
    "duplicates": [],
    "dhash": "335bec2c08282813",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-07-supplement-r01.png",
+   "folder": "places",
+   "code": "LM-07",
+   "title": "Supplement R01",
+   "bytes": 5063503,
+   "sha256": "9915658a39b0a453b43ac8e2224c5e4e2a5b37dc7ef1871cf4407c35ee48782a",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/9915658a39b0a453.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-07-supplement-agent-20261224-023812-elevations@2x.png"
+   },
+   "plans": [
+    "LM-07-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-07-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3156572e6e6fd1d3",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-07-supplement-r01-page-2.png",
+   "folder": "places",
+   "code": "LM-07",
+   "title": "Supplement R01 Page 2",
+   "bytes": 6229889,
+   "sha256": "eaaae678afee7c3999f0e95ff63a92ab840f97c592134e163ddad282036e54b9",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/eaaae678afee7c39.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-07-supplement-agent-20261224-023812-construction@2x.png"
+   },
+   "plans": [
+    "LM-07-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-07-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "313a3630c2011d99",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-07-supplement-r01-page-3.png",
+   "folder": "places",
+   "code": "LM-07",
+   "title": "Supplement R01 Page 3",
+   "bytes": 10620049,
+   "sha256": "b7288e7c6bb4cf9888033099534138c1fd9a7b6e02995e6ad45a7a83a71a2d2e",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/b7288e7c6bb4cf98.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-07-supplement-agent-20261224-023812-states@2x.png"
+   },
+   "plans": [
+    "LM-07-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-07-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "73a0a5a5e8e93007",
+   "similar": []
   }
  ],
  "plans": [
@@ -78366,7 +78450,7 @@
    "assignment": "LM-07-supplement",
    "sha256": {
     "json": "45682795bfb5914f27f0f3485b80b800c215bfb6c50d7ae550b0e7ededeff0be",
-    "markdown": "683d6319e4695259ce50279f9de1c215b5ba0e506719beb099bcfeb7def88593"
+    "markdown": "b1101630d1b51e7f8764676d57089eb1c8a32bda41e3d6fea8b5960d5b443d38"
    },
    "spec": {
     "identity": "One small woodland place on two levels. Upstairs on a low mossy bank stands the approved Whispering Tree: long curved trunk leaning far out over the hollow toward the light, broad fan of mossy roots, separate flat pads of leaves with sky between, clear arch, no face and no knotholes; leaves green on top and moon-pearl pale underneath. Three of its roots make worn steps down. Downstairs in a shallow dip: one broad old stump with stitched rings, one mossy fallen log with amber shelf fungi, ferns, violet-grey stones, and a broken ring of small mushrooms round a bare patch. A pale open path goes round by a gentle slope. Damp, friendly, never eerie. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. No text.",
@@ -78421,13 +78505,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-07-supplement-r01.guide.json",
-    "sha256": "6dc7dfd7c04a7bb9fb1e5d2905cb2ba52924ed907a9b22987b29866a736090d7",
+    "sha256": "16b25770683c07785fb24b5c4e84c18e56ea21ec53c0fd3957fb9d2da717c4c8",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-07-supplement-r01",
-     "planSha256": "683d6319e4695259ce50279f9de1c215b5ba0e506719beb099bcfeb7def88593",
+     "planSha256": "b1101630d1b51e7f8764676d57089eb1c8a32bda41e3d6fea8b5960d5b443d38",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -92305,7 +92389,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "6ffd7cee81d7e4b98f129dafe30a0338911114dd7372e8863aea71f68fec372e",
+  "sha256": "5e857b67f387b2ef9a2da06474930b7d28312c89343726990800a0cd5c9da7b3",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -95986,9 +96070,12 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "referencePaths": [
-     "concept-art/places/LM-07-grove-and-hollow.png"
+     "concept-art/places/LM-07-grove-and-hollow.png",
+     "concept-art/places/LM-07-supplement-r01.png",
+     "concept-art/places/LM-07-supplement-r01-page-2.png",
+     "concept-art/places/LM-07-supplement-r01-page-3.png"
     ],
     "planPaths": [
      "concept-art/engine/plans/LM-07-supplement-r01.md"

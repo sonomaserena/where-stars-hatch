@@ -3678,9 +3678,12 @@
       "approach": "focus",
       "requirement": "conditional",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/places/LM-07-grove-and-hollow.png"
+        "concept-art/places/LM-07-grove-and-hollow.png",
+        "concept-art/places/LM-07-supplement-r01.png",
+        "concept-art/places/LM-07-supplement-r01-page-2.png",
+        "concept-art/places/LM-07-supplement-r01-page-3.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/LM-07-supplement-r01.md"
