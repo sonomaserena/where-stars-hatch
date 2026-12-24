@@ -1,0 +1,422 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Moon Garden, supplement sheet: first full draft",
+ "plan": "LM-01-supplement-r01",
+ "assignment": "LM-01-supplement",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 1
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "behind-r3",
+   "file": "behind-r3.png",
+   "name": "behind-r3",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "slice",
+   "file": "slice.png",
+   "name": "slice",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "gardener",
+   "file": "gardener.png",
+   "name": "gardener",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "joins",
+   "file": "joins.png",
+   "name": "joins",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "pieces",
+   "file": "pieces.png",
+   "name": "pieces",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "bench-r3",
+   "file": "bench-r3.png",
+   "name": "bench-r3",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-planting",
+   "file": "d-planting.png",
+   "name": "d-planting",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-room",
+   "file": "d-room.png",
+   "name": "d-room",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "first-spring",
+   "file": "first-spring.png",
+   "name": "first-spring",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "snow",
+   "file": "snow.png",
+   "name": "snow",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "growth-r2",
+   "file": "growth-r2.png",
+   "name": "growth-r2",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "moonlight",
+   "file": "moonlight.png",
+   "name": "moonlight",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Outline from the grass: the ring of stones, the wooden rim above it, a few flowers over the rim, and the bench on the far side facing us with its star-flower.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "Outline from the side at the same scale: the bench at the right in profile, standing across the rim with its front legs on the wood and its back legs on the flat stones.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "Outline from behind the bench at the same scale: the plain boarded back, its crosspiece and its two back legs on the flat stones, with the ring of stones either side.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "behind-r3",
+   "expect": "The whole round garden seen from behind and to one side of its bench, a little above a doll's eye height, in soft morning light: in the near right the plain back of the small grey-green painted bench standing across the wooden rim, three upright boards rounded at the top with one crosspiece and worn paint, its back legs on two flat stones in the grass; beyond it the full circle of twelve flower plots divided by soft green cords around one round pale stone, the honey-coloured wooden rim, the ring of bare and mossy fieldstones; past the garden, open meadow, round trees and low violet hills. Nobody there.",
+   "crop": {
+    "x": 330,
+    "y": 0,
+    "w": 1605,
+    "h": 1360
+   },
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Plan from above: the round bed with its twelve plots, the bench across the rim, a clear ring of grass all the way round, the stepping-stone path passing on the bench side, and the edge of the round cottage with its door. Placement is provisional.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "A cut straight through: grass, fieldstone, wooden rim, soil, cord, middle stone, and on the right the bench across the rim with a seated doll whose feet hang clear of the flowers.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "slice",
+   "expect": "One plot lifted out whole on plain parchment, like a slice of cake, showing its layers from the side: felt flowers on top, crumbly dark brown felt soil, a layer of small round pebbles under it, and a scrap of coarse linen at the bottom; the wooden rim and two fieldstones at its wide end, a wedge of the pale middle stone at its narrow end, a green cord along each cut side.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "gardener",
+   "expect": "The Gardener, exactly as approved, sitting on the little bench in the late afternoon, facing the middle of the bed, leaning forward with elbows on knees and a broad pleased smile at two flowers that have come up together; short legs hanging clear above the blooms, the star-flower on the bench back beside a shoulder.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "One ground line: a 1.7 m doll standing, the bed and bench, a hatchling, and a kneeling doll reaching over the rim.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "The garden taken apart, bottom to top: ring of stones, wooden rim in twelve curved pieces, bed of soil, twelve cords, middle stone, flowers, bench. Each is a separate piece.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "joins",
+   "expect": "Close view of two curved pieces of honey-coloured wooden rim meeting end to end with one round peg each side of the join, the tops of one bare and one mossy fieldstone tucked snugly against the outside.",
+   "crop": {
+    "x": 12,
+    "y": 69,
+    "w": 936,
+    "h": 821
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "joins",
+   "expect": "Close view of three soft green cords running in from the plots and tucking under the edge of the round pale middle stone, dark felt soil between them.",
+   "crop": {
+    "x": 970,
+    "y": 69,
+    "w": 938,
+    "h": 823
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "joins",
+   "expect": "Close view of one short front leg of the grey-green bench standing on the flat top of the wooden rim, held by a round peg, a pink felt flower leaning beside it.",
+   "crop": {
+    "x": 1932,
+    "y": 69,
+    "w": 936,
+    "h": 821
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "pieces",
+   "expect": "One wedge-shaped plot from above and in front, dark felt soil between two green cords, one lavender flower and one pink one with their leaves.",
+   "crop": {
+    "x": 80,
+    "y": 16,
+    "w": 884,
+    "h": 804
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "pieces",
+   "expect": "One curved piece of wooden rim with its two pegs and the two fieldstones that belong to it, one bare and one mossy.",
+   "crop": {
+    "x": 1116,
+    "y": 16,
+    "w": 884,
+    "h": 804
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "pieces",
+   "expect": "The round pale stone alone, low and flat-topped with soft edges, worn slightly hollow in the centre.",
+   "crop": {
+    "x": 80,
+    "y": 844,
+    "w": 884,
+    "h": 804
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "bench-r3",
+   "expect": "The small grey-green bench alone from the front, two-board seat, rounded back with one yellow star-flower, two short front legs and two longer back legs, no arms, paint worn at the edges.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-planting",
+   "expect": "Side outline of a doll kneeling on the grass and leaning over the rim, an arc showing the reach, and the planting place in the outer half of the plot.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-room",
+   "expect": "From above, the bed with a clear path all round wide enough for two dolls, and an open side to the bench at each end.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places where separate pieces go: each plot's planting places, the bench on its rim piece, snow on the stones, rim, middle stone and bench, the hatchling's seat on the middle stone, a doll's seat on the bench.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "Flowers swaying from the foot of the stem, a bud opening, soil settling after planting, a sitting doll's feet swinging, the hatchling's tiptoe along a cord. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "first-spring",
+   "expect": "The garden before anything has been planted, from the front on a bright spring morning: all twelve plots bare, dark, freshly raked felt soil between the green cords, the middle stone, rim, bench and mossy stones as ever, and spring flowers out in the meadow beyond but not one in the bed.",
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 2240,
+    "h": 872
+   },
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "snow",
+   "expect": "The same garden close up on a still winter morning from the front, soft snow lying in one plump cushion on the middle stone, along the wooden rim, on the bench seat and on the caps of the fieldstones, a light dusting on the soil, and all the felt flowers still open and bright above it.",
+   "crop": {
+    "x": 0,
+    "y": 0,
+    "w": 2240,
+    "h": 872
+   },
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "growth-r2",
+   "expect": "One plot close up at soil level: a small, freshly patted round mound of dark felt soil with one little fingertip dent in the top, nothing showing yet.",
+   "crop": {
+    "x": 4,
+    "y": 296,
+    "w": 748,
+    "h": 928
+   },
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "growth-r2",
+   "expect": "The same place, a short pale green stem with two small round leaves.",
+   "crop": {
+    "x": 780,
+    "y": 299,
+    "w": 744,
+    "h": 923
+   },
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "growth-r2",
+   "expect": "The same place, a taller stem with four leaves and one closed green bud, a thin line of lavender showing at its tip.",
+   "crop": {
+    "x": 1548,
+    "y": 299,
+    "w": 744,
+    "h": 923
+   },
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "growth-r2",
+   "expect": "The same place, one open lavender flower with a yellow centre on that stem.",
+   "crop": {
+    "x": 2318,
+    "y": 299,
+    "w": 744,
+    "h": 923
+   },
+   "fit": "cover"
+  },
+  "states.states.state-5": {
+   "art": "growth-r2",
+   "expect": "The same place, the stem forked near the top with two open lavender flowers side by side, one a little higher.",
+   "crop": {
+    "x": 3088,
+    "y": 276,
+    "w": 748,
+    "h": 928
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "moonlight",
+   "expect": "Night at the garden under a big soft Moon: the player, exactly as approved, kneeling on the grass at the rim and patting a small mound of soil with one hand, while the little orange fox hatchling sits on the round middle stone among the flowers, looking up at the Moon. The cottage's warm window gives the only other light.",
+   "crop": "full",
+   "fit": "cover"
+  }
+ },
+ "text": {
+  "elevations.sidebar.identity-text": "The round flower bed by the cottage, from every side."
+ },
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/LM-01"
+}
