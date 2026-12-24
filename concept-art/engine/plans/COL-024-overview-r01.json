@@ -1,0 +1,103 @@
+{
+  "code": "COL-024",
+  "revision": 1,
+  "category": "people",
+  "title": "Resident lineup — overview",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-03-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/characters/CH-01-the-angler.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "design/narrative/Volume-III-A-Living-Community.md",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "5e24a90e33c087cded2d224c4c775e9483779087"
+    }
+  ],
+  "identity": "Fourteen approved residents and the player doll, each exactly as on their own sheet: felt faces with plain dark oval eyes and soft blush, spun-yarn hair, stitched felt and knitted clothes. One relative scale. Celestial Folkcraft felt, wool, yarn and wood in warm soft light. Gentle, quietly funny. No text.",
+  "materials": "Felt skin, spun-yarn hair, knitted wool, stitched felt coats and aprons, leather-look felt boots, straw, petal-layered lilac felt for Wisp.",
+  "scale": "Heights beside the player at 1: Bramble 1.20, Peregrine 1.19, Mothkeeper 1.17, Juniper 1.14, Gardener 1.12, Mallow 1.10, Cartographer 1.05, Angler 1.04, Mrs. Birdsong 1.00, Clover 0.84, Nettle 0.83, Fern 0.77, Wisp 0.42, Button 0.15. Read off drawings, not measured.",
+  "states": "One neutral front view each, and one small moment each.",
+  "clearances": "No figure hides another's face, hat or hands in the lineup. Wisp floats clear of the ground and everyone else.",
+  "variation": "The player doll stands in for any player. No resident varies by player.",
+  "sourceStatus": "Brings together fifteen approved character sheets without changing them. Plan approved under D-066 and the founder's direction of 2026-12-21; optional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}

@@ -4755,6 +4755,9 @@
       "requirement": "optional",
       "revision": 1,
       "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/COL-024-overview-r01.md"
+      ],
       "collectionId": "COL-RES-01"
     },
     {

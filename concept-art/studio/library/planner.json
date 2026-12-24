@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "e899be6c2892c396dd257544c83d1ddea223f4e8c0f54e0e530de4a615cb33ab",
+   "sha256": "ec911712ed6516ef3557056eff5b23542ae58bab46ac74c1a2e48b0a372a3736",
    "version": 6,
    "identities": 251,
    "collections": 47,
@@ -27,18 +27,18 @@
    }
   },
   "plans": {
-   "saved": 234,
-   "approved": 116,
-   "guides": 192,
-   "validGuides": 189,
-   "assignmentsWithPlan": 223
+   "saved": 235,
+   "approved": 117,
+   "guides": 193,
+   "validGuides": 190,
+   "assignmentsWithPlan": 224
   },
   "dispositions": {
    "active-writer": 6,
-   "deferred": 1,
+   "deferred": 0,
    "preserve-accepted": 217,
    "artwork-correction": 0,
-   "resume-plan": 0,
+   "resume-plan": 1,
    "add-guide": 0,
    "verify-reference": 0,
    "await-dependency": 0,
@@ -95,7 +95,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 33
+    "info": 34
    }
   }
  },
@@ -2376,17 +2376,20 @@
     "CH-26",
     "CH-27"
    ],
-   "disposition": "deferred",
+   "disposition": "resume-plan",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Awaiting artwork",
    "blockers": [],
-   "next": "Optional assignment. Include only when its condition or a founder selection is recorded.",
+   "next": "Generate artwork from approved plan COL-024-overview-r01, then register it for review.",
    "priority": {
     "batch": 32,
     "order": 83
    },
-   "target": null,
-   "plan": null
+   "target": "COL-024-overview-r01",
+   "plan": {
+    "id": "COL-024-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-04-growth-lineup",

@@ -1,0 +1,354 @@
+{
+ "plan": "COL-024-overview-r01",
+ "family": "collection-lineup@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "lineup": 8,
+   "details": 4,
+   "materials": 8,
+   "members": 6
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "from": "COL-024 overview plan §4",
+ "consistency": "Fourteen approved residents and the player doll, each exactly as on their own sheet: felt faces with plain dark oval eyes and soft blush, spun-yarn hair, stitched felt and knitted clothes. One relative scale. Celestial Folkcraft felt, wool, yarn and wood in warm soft light. Gentle, quietly funny. No text.",
+ "references": [
+  {
+   "id": "ch10",
+   "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+   "role": "Approved sheet for the player doll. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch01",
+   "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+   "role": "Approved sheet for the Angler. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch02",
+   "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+   "role": "Approved sheet for Mrs. Birdsong. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch03",
+   "path": "concept-art/characters/CH-03-identity-turnaround-r01.png",
+   "role": "Approved sheet for Button. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch17",
+   "path": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+   "role": "Approved sheet for the Gardener. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch18",
+   "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+   "role": "Approved sheet for the Cartographer. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch19",
+   "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+   "role": "Approved sheet for the Mothkeeper. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch20",
+   "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+   "role": "Approved sheet for Juniper. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch21",
+   "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "role": "Approved sheet for Bramble. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch22",
+   "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "role": "Approved sheet for Mallow. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch23",
+   "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "role": "Approved sheet for Clover. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch24",
+   "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+   "role": "Approved sheet for Peregrine. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch25",
+   "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+   "role": "Approved sheet for Fern. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch26",
+   "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+   "role": "Approved sheet for Nettle. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "ch27",
+   "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+   "role": "Approved sheet for Wisp. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "bench",
+   "path": "concept-art/characters/CH-01-the-angler.png",
+   "role": "Approved Angler poses, including sliding along the low wooden bench to make room.",
+   "required": false
+  },
+  {
+   "id": "bear",
+   "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "role": "Accepted bear hatchling. Match it exactly. No wings.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "ch10"
+   ],
+   "exclude": "Words, letters, numbers, eyelashes, changed hair or clothes, extra people, open garden gate, wings on hatchlings, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+   "match": "lineup.distance.distance"
+  },
+  "supplied": {
+   "references": [
+    "ch10"
+   ],
+   "exclude": "Redrawn or altered figures, cropped hats or hands."
+  }
+ },
+ "panels": {
+  "lineup.lineup.member-1": {
+   "references": [
+    "ch02",
+    "ch01",
+    "ch03"
+   ]
+  },
+  "lineup.lineup.member-2": {
+   "references": [
+    "ch19",
+    "ch17"
+   ]
+  },
+  "lineup.lineup.member-3": {
+   "references": [
+    "ch20",
+    "ch22"
+   ]
+  },
+  "lineup.lineup.member-4": {
+   "references": [
+    "ch18",
+    "ch23"
+   ]
+  },
+  "lineup.lineup.member-5": {
+   "references": [
+    "ch24",
+    "ch26"
+   ]
+  },
+  "lineup.lineup.member-6": {
+   "references": [
+    "ch21",
+    "ch25"
+   ]
+  },
+  "lineup.lineup.member-7": {
+   "references": [
+    "ch27"
+   ]
+  },
+  "lineup.lineup.member-8": {
+   "references": [
+    "ch10"
+   ]
+  },
+  "lineup.silhouettes.silhouettes": {
+   "references": [
+    "ch10",
+    "ch01",
+    "ch02",
+    "ch03",
+    "ch17",
+    "ch18",
+    "ch19",
+    "ch20",
+    "ch21",
+    "ch22",
+    "ch23",
+    "ch24",
+    "ch25",
+    "ch26",
+    "ch27"
+   ]
+  },
+  "lineup.distance.distance": {
+   "references": [
+    "ch10",
+    "ch01",
+    "ch02",
+    "ch03",
+    "ch17",
+    "ch18",
+    "ch19",
+    "ch20",
+    "ch21",
+    "ch22",
+    "ch23",
+    "ch24",
+    "ch25",
+    "ch26",
+    "ch27"
+   ]
+  },
+  "lineup.scale.with-resident": {
+   "references": [
+    "ch01",
+    "bench",
+    "ch02",
+    "ch03",
+    "ch10"
+   ]
+  },
+  "lineup.details.detail-1": {
+   "references": [
+    "ch20",
+    "ch23",
+    "ch21"
+   ]
+  },
+  "lineup.details.detail-2": {
+   "references": [
+    "ch22",
+    "ch01"
+   ]
+  },
+  "lineup.details.detail-3": {
+   "references": [
+    "ch26"
+   ]
+  },
+  "lineup.details.detail-4": {
+   "references": [
+    "ch03",
+    "ch01"
+   ]
+  },
+  "members.members.close-1": {
+   "references": [
+    "ch21",
+    "ch26"
+   ]
+  },
+  "members.members.close-2": {
+   "references": [
+    "ch20",
+    "ch22"
+   ]
+  },
+  "members.members.close-3": {
+   "references": [
+    "ch17",
+    "ch19"
+   ]
+  },
+  "members.members.close-4": {
+   "references": [
+    "ch23",
+    "ch25"
+   ]
+  },
+  "members.members.close-5": {
+   "references": [
+    "ch18",
+    "ch24"
+   ]
+  },
+  "members.members.close-6": {
+   "references": [
+    "ch10",
+    "ch27",
+    "bear"
+   ]
+  }
+ },
+ "text": {
+  "lineup.header.title": "COL-024 — The Residents",
+  "lineup.header.kicker": "EVERYBODY, MORE OR LESS · R01",
+  "lineup.footer.status": "COL-024 overview r01 · approved plan · sizes provisional.",
+  "lineup.sidebar.collection-text": "Fourteen neighbours and you, all in one place for the first time.",
+  "lineup.sidebar.shared-text": "Felt, yarn and dark oval eyes. Everyone here is drawn to one scale.",
+  "lineup.sidebar.differences-text": "Bramble and Peregrine are the tall ones. Fern, Nettle and Clover are the small ones. Wisp doesn't touch the ground.",
+  "lineup.sidebar.sources-text": "COL-024 r01 · source 5e24a90 · CH-10, CH-01 to 03, CH-17 to 27, CH-05 · Character Bible I to III · D-066, D-075.",
+  "lineup.lineup.note": "Each beside a neighbour they'd choose"
+ },
+ "groups": {
+  "things": {
+   "subject": "Four close studies in the same handmade style.",
+   "purpose": "The small things you'd know somebody by."
+  },
+  "day": {
+   "subject": "Three tall scenes with two neighbours in each: tea, a sour pastry, a night flower.",
+   "purpose": "How these pairs are together."
+  },
+  "path": {
+   "subject": "Three tall scenes: two under a mushroom, two on a walk, and the player with a hatchling and Wisp.",
+   "purpose": "How these pairs are together."
+  }
+ },
+ "brief": {
+  "code": "COL-024",
+  "revision": 1,
+  "category": "people",
+  "title": "Resident lineup — overview",
+  "materials": "Felt skin, spun-yarn hair, knitted wool, stitched felt coats and aprons, leather-look felt boots, straw, petal-layered lilac felt for Wisp.",
+  "scale": "Heights beside the player at 1: Bramble 1.20, Peregrine 1.19, Mothkeeper 1.17, Juniper 1.14, Gardener 1.12, Mallow 1.10, Cartographer 1.05, Angler 1.04, Mrs. Birdsong 1.00, Clover 0.84, Nettle 0.83, Fern 0.77, Wisp 0.42, Button 0.15. Read off drawings, not measured.",
+  "states": "One neutral front view each, and one small moment each.",
+  "clearances": "No figure hides another's face, hat or hands in the lineup. Wisp floats clear of the ground and everyone else.",
+  "variation": "The player doll stands in for any player. No resident varies by player.",
+  "sourceStatus": "Brings together fifteen approved character sheets without changing them. Plan approved under D-066 and the founder's direction of 2026-12-21; optional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.",
+  "sourceCommit": "5e24a90",
+  "references": [
+   "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+   "concept-art/characters/CH-01-identity-turnaround-r01.png",
+   "concept-art/characters/CH-02-identity-turnaround-r01.png",
+   "concept-art/characters/CH-03-identity-turnaround-r01.png",
+   "concept-art/characters/CH-17-identity-turnaround-r01.png",
+   "concept-art/characters/CH-18-identity-turnaround-r01.png",
+   "concept-art/characters/CH-19-identity-turnaround-r01.png",
+   "concept-art/characters/CH-20-identity-turnaround-r01.png",
+   "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "concept-art/characters/CH-24-identity-turnaround-r01.png",
+   "concept-art/characters/CH-25-identity-turnaround-r01.png",
+   "concept-art/characters/CH-26-identity-turnaround-r01.png",
+   "concept-art/characters/CH-27-identity-turnaround-r01.png",
+   "concept-art/characters/CH-01-the-angler.png",
+   "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "design/narrative/Volume-III-A-Living-Community.md",
+   "design/game-design.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/collection-lineup.layout.json"
+  ]
+ }
+}
