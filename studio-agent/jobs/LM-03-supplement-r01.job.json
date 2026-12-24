@@ -1,0 +1,436 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Paths, rests and waymarks, supplement sheet: first full draft",
+ "plan": "LM-03-supplement-r01",
+ "assignment": "LM-03-supplement",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "turning",
+   "file": "turning.png",
+   "name": "turning",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "under-stone",
+   "file": "under-stone.png",
+   "name": "under-stone",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Trimmed from the joins plate; plain parchment carried out at the sides."
+  },
+  {
+   "id": "people",
+   "file": "people.png",
+   "name": "people",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "board",
+   "file": "board.png",
+   "name": "board",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Trimmed from the joins plate; fish turned to face the way the board points."
+  },
+  {
+   "id": "joins",
+   "file": "joins.png",
+   "name": "joins",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "signpost",
+   "file": "signpost.png",
+   "name": "signpost",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Trimmed from the pieces plate; plain parchment carried out at the sides."
+  },
+  {
+   "id": "pieces",
+   "file": "pieces.png",
+   "name": "pieces",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-sitting",
+   "file": "d-sitting.png",
+   "name": "d-sitting",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-room",
+   "file": "d-room.png",
+   "name": "d-room",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "long-way",
+   "file": "long-way.png",
+   "name": "long-way",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "home-snow",
+   "file": "home-snow.png",
+   "name": "home-snow",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "path-r2",
+   "file": "path-r2.png",
+   "name": "path-r2",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Outline of one resting place from the path: the lantern post, the bench facing us with its star-flower, a tree beside it, the signpost, edge stones and stepping stones in front.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "Outline of the same resting place from the side at the same scale: the bench in profile, the signpost edge-on, the lantern post, and two timber steps going up a low bank.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "Outline from behind at the same scale: the bench's plain back, the signpost and the lantern post in reverse order.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "turning",
+   "expect": "Golden late afternoon at a place where a stepping-stone path divides in two: in the near middle one wide flat rosy stone, and just beyond it, in the wedge of grass between the two ways, the signpost, square walnut post with a little pointed top and three cream arrow boards, the top one carved with a small fish and pointing left, the middle one carved with an apple and pointing right, the lowest carved with a small round house with a curl of smoke and pointing left; the left path runs down between mossy edge stones under a big golden-leaved tree, the right path climbs two honey-wood timber steps and goes over the round green curve of the little planet, with three stacked mossy stones at the top against a lavender-pink sky. Nobody there.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Plan from above of a turning and its resting place: the path in, the wide stone, the two ways out, signpost between them, bench facing the path, lantern post, stone wall seat, stump, log, ribbon post and stacked stones. Placement is provisional.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "A cut straight across the path and up the bank: turf, a stepping stone set nearly flush in the earth, an edge stone, two timber steps let into the bank with their pegs, and a doll climbing them.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "under-stone",
+   "expect": "One mossy grey-lilac edge stone on plain parchment, tipped up on its side edge, the turf cut away below it like a slice of cake to show dark felt earth, pale thread roots, and a small smooth hollow where the stone sat with one moon-coloured beetle resting in it: lavender felt wing-cases with gold crescents, stars and stitching, dark cocoa head and legs.",
+   "crop": {
+    "x": 17,
+    "y": 62,
+    "w": 909,
+    "h": 740
+   },
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "people",
+   "expect": "The Cartographer, exactly as approved, sitting on the low mossy stone wall seat in warm afternoon shade, eyes closed in contentment, holding half a big sandwich cut corner to corner in both hands, the other half on a folded cloth beside them, map tube on their back; at their knee stands the lunch sign, a small crooked cream arrow board on a short walnut peg, carved with a sandwich, pointing along the wall.",
+   "crop": {
+    "x": 26,
+    "y": 115,
+    "w": 915,
+    "h": 817
+   },
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "One ground line: a 1.7 m doll, the lantern post, the signpost, the ribbon post, the stacked stones, the lunch sign and a hatchling.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "The signpost taken apart: post, pointed top, three boards with their carved pictures, pegs; then the ribbon and its post, the three stacked stones, the timber step with its two pegs, and the lunch sign.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "board",
+   "expect": "Close view of one cream painted arrow board fixed to the square walnut post and held by one round brass peg, a small fish carved in it and rubbed with teal.",
+   "crop": {
+    "x": 0,
+    "y": 120,
+    "w": 684,
+    "h": 600
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "joins",
+   "expect": "Close view of the teal knitted ribbon tied once round the walnut post, two tails hanging, a cream star stitched on each, the wood worn smooth beneath.",
+   "crop": {
+    "x": 742,
+    "y": 147,
+    "w": 686,
+    "h": 602
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "joins",
+   "expect": "Close view of where the top stone of a stack sits on the middle one, a cushion of gold-green moss between them and one ladybird on the edge.",
+   "crop": {
+    "x": 1452,
+    "y": 198,
+    "w": 688,
+    "h": 604
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "signpost",
+   "expect": "The whole signpost alone, three cream arrow boards carved with a fish, an apple and a round house with a curl of smoke.",
+   "crop": {
+    "x": 0,
+    "y": 12,
+    "w": 912,
+    "h": 829
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "pieces",
+   "expect": "The low crooked lunch sign alone, one cream arrow board on a short walnut peg, carved with a sandwich cut corner to corner, a tuft of grass at its foot.",
+   "crop": {
+    "x": 733,
+    "y": 223,
+    "w": 697,
+    "h": 634
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "pieces",
+   "expect": "Two honey-wood timber steps let into a low grassy bank, brass pegs at each end, a mossy stone at either side.",
+   "crop": {
+    "x": 1451,
+    "y": 222,
+    "w": 698,
+    "h": 635
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "pieces",
+   "expect": "Five rosy stepping stones in short grass, one leading to a wide middle stone and the way dividing in two beyond it.",
+   "crop": {
+    "x": 2170,
+    "y": 179,
+    "w": 696,
+    "h": 633
+   },
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-sitting",
+   "expect": "Side outline of one doll sitting in turn on the bench, the wall, the stump and the log, feet on the ground each time.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-room",
+   "expect": "From above, the earth path wide enough for two dolls side by side, the stepping stones one at a time with clear grass either side, and nothing standing in the way.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places where separate pieces go: boards on the post, the lantern on its arm, the ribbon on its post, seats, snow on tops and boards.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "Ribbon tails lifting, a lantern swinging, leaves blowing over a stone, a ring spreading in a puddle, light growing in the glass. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "long-way",
+   "expect": "Spring morning on the far side of the little planet: the stepping-stone path curves in from the left, passes the log seat, the stump seat and the low stone wall under pink blossom trees, goes by the short post with its teal ribbon, and slips away over the round green horizon at the right beside three stacked stones; petals on the stones, soft lavender-blue sky.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "home-snow",
+   "expect": "Blue dusk, deep soft snow over the same kind of path: two lantern posts already lit along it, throwing round gold pools, the teal ribbon bright above the snow, and two sets of footprints going away from us side by side, a doll's boots and a hatchling's small round feet, toward one tiny warm lit round window far off over the curve of the planet. Nobody in sight.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "path-r2",
+   "expect": "The ribbon post beside three stepping stones going away through short grass, soft early sun.",
+   "crop": {
+    "x": 17,
+    "y": 141,
+    "w": 547,
+    "h": 795
+   },
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "path-r2",
+   "expect": "The same view in autumn, red and gold leaves drifted over the grass, the tops of the stones still showing.",
+   "crop": {
+    "x": 591,
+    "y": 141,
+    "w": 547,
+    "h": 795
+   },
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "path-r2",
+   "expect": "The same view after rain, stones dark and shining, a round puddle in the grass in front of them with the sky in it, the ribbon wet and hanging straight.",
+   "crop": {
+    "x": 1166,
+    "y": 141,
+    "w": 547,
+    "h": 795
+   },
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "path-r2",
+   "expect": "The same view under smooth snow, a soft round dimple over each stone, a cap of snow on the post and the teal ribbon bright below it.",
+   "crop": {
+    "x": 1742,
+    "y": 141,
+    "w": 547,
+    "h": 795
+   },
+   "fit": "cover"
+  },
+  "states.states.state-5": {
+   "art": "path-r2",
+   "expect": "The same view at night, warm lantern light from outside the picture falling across the nearest stones and the ribbon, deep indigo beyond.",
+   "crop": {
+    "x": 2316,
+    "y": 141,
+    "w": 547,
+    "h": 795
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "people",
+   "expect": "Tall picture from behind: the player, with their big dark brown yarn bun and plum embroidered jacket, and the pink axolotl hatchling beside them, both looking up at the tall signpost where the path divides; the player points toward the apple board's way and the hatchling gazes up at the fish.",
+   "crop": {
+    "x": 1132,
+    "y": 24,
+    "w": 637,
+    "h": 908
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-2": {
+   "art": "people",
+   "expect": "Tall picture: Clover, exactly as approved, crouched beside the stump seat in dappled sun, one finger on the pale rings, tongue between their teeth in concentration, a small notebook open on their knee, the stepping-stone path curving away behind.",
+   "crop": {
+    "x": 2095,
+    "y": 24,
+    "w": 637,
+    "h": 908
+   },
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/LM-03"
+}

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "LM-03-supplement-r01",
-  "planSha256": "f8248e1f84fadb9bf3ff946a8fff6fa4737d381e77fecbbb04a55dd0e4c89fc4",
+  "planSha256": "2fe47717171ffcaa8e7310dc011168f54cb0173382575b79eb798c7529dd06e3",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {
@@ -151,7 +151,7 @@
       "mode": "supplied",
       "label": "Front",
       "required": true,
-      "subject": "Outline of one resting place from the path: the lantern post, the bench facing us with its star-flower, the signpost, edge stones and stepping stones in front.",
+      "subject": "Outline of one resting place from the path: the lantern post, the bench facing us with its star-flower, a tree beside it, the signpost, edge stones and stepping stones in front.",
       "purpose": "Front",
       "from": "LM-03 supplement plan §4",
       "references": [
@@ -239,7 +239,7 @@
       "mode": "generate",
       "label": "The Cartographer at lunch",
       "required": true,
-      "subject": "The Cartographer, exactly as approved, sitting on the low mossy stone wall seat in warm afternoon shade, eyes closed in contentment, holding half a big sandwich cut corner to corner in both hands, the other half on a folded cloth beside them, map tube on their back; at their knee stands the lunch sign, a small crooked cream arrow board on a short walnut peg, carved with a sandwich, pointing at the wall.",
+      "subject": "The Cartographer, exactly as approved, sitting on the low mossy stone wall seat in warm afternoon shade, eyes closed in contentment, holding half a big sandwich cut corner to corner in both hands, the other half on a folded cloth beside them, map tube on their back; at their knee stands the lunch sign, a small crooked cream arrow board on a short walnut peg, carved with a sandwich, pointing along the wall.",
       "purpose": "The Cartographer at lunch",
       "from": "LM-03 supplement plan §4",
       "references": [
@@ -279,7 +279,7 @@
       "mode": "plate",
       "label": "A carved board",
       "required": true,
-      "subject": "Close view of one cream painted arrow board let into a notch in the square walnut post and held by one round brass peg, a small fish carved in it and rubbed with teal.",
+      "subject": "Close view of one cream painted arrow board fixed to the square walnut post and held by one round brass peg, a small fish carved in it and rubbed with teal.",
       "purpose": "A carved board",
       "from": "LM-03 supplement plan §4",
       "group": "joins"
@@ -405,7 +405,7 @@
       "mode": "generate",
       "label": "Going home in snow",
       "required": true,
-      "subject": "Blue dusk, deep soft snow over the same kind of path: two lantern posts already lit along it, throwing round gold pools, the teal ribbon bright above the snow, soft dimples where the stones are, and two sets of footprints going away from us side by side, a doll's boots and a hatchling's small round feet, toward one tiny warm lit round window far off over the curve of the planet. Nobody in sight.",
+      "subject": "Blue dusk, deep soft snow over the same kind of path: two lantern posts already lit along it, throwing round gold pools, the teal ribbon bright above the snow, and two sets of footprints going away from us side by side, a doll's boots and a hatchling's small round feet, toward one tiny warm lit round window far off over the curve of the planet. Nobody in sight.",
       "purpose": "Going home in snow",
       "from": "LM-03 supplement plan §4",
       "references": [
@@ -438,7 +438,7 @@
       "mode": "plate",
       "label": "After rain",
       "required": true,
-      "subject": "The same view after rain, stones dark and shining, a round puddle in the grass between two of them with the sky in it, the ribbon wet and hanging straight.",
+      "subject": "The same view after rain, stones dark and shining, a round puddle in the grass in front of them with the sky in it, the ribbon wet and hanging straight.",
       "purpose": "After rain",
       "from": "LM-03 supplement plan §4",
       "group": "path",
@@ -469,7 +469,7 @@
       "mode": "generate",
       "label": "Which way?",
       "required": true,
-      "subject": "Tall picture from behind: the player, with their big dark brown yarn bun and plum embroidered jacket, and the pink axolotl hatchling beside them, both looking up at the tall signpost where the path divides; the player is looking at the apple board and the hatchling is leaning toward the fish.",
+      "subject": "Tall picture from behind: the player, with their big dark brown yarn bun and plum embroidered jacket, and the pink axolotl hatchling beside them, both looking up at the tall signpost where the path divides; the player points toward the apple board's way and the hatchling gazes up at the fish.",
       "purpose": "Which way?",
       "from": "LM-03 supplement plan §4",
       "references": [
