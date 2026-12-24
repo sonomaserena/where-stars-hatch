@@ -2,12 +2,12 @@
 
 A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a phone, before any of it goes near the game. Built December 24, 2026, for crosswalk task t3u2rr. **Serena hasn't seen it yet, and nothing here is approved.** The game doesn't import any of it.
 
-- `materials/textileRegistry.js`: nine cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
+- `materials/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - `materials/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added.
 - `lighting/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening.
 - `main.js`, `page.html`: the room and its drawer. `setDollSkinTone(hex)` is new and lives here. The game has no such function.
 
-In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and nine balls, one per cloth. There's no Meshy cottage or stump in the repository, so the box and book stand in for the cottage and the stump is made in code. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
+In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and a ball for every cloth. To add a cloth, put its maps in `assets/textures/pbr/` and a line in the registry (with a `color` for its ball); the **Cloths** view makes room for it. There's no Meshy cottage or stump in the repository, so the box and book stand in for the cottage and the stump is made in code. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
 
 ## Where it departs from the task, and why
 

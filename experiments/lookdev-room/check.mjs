@@ -1,7 +1,7 @@
 // The library against its spec and its files. node check.mjs
 import assert from 'node:assert/strict'; import { readdirSync, readFileSync } from 'node:fs'; import { TEXTILES as T, ALL_FILES, SKIN_TONES } from './materials/textileRegistry.js'; import { LOOK } from './materials/felt.js'; import { RIG } from './lighting/storybookRig.js';
 const dir = new URL('../../assets/textures/pbr/', import.meta.url);
-assert.deepEqual([...ALL_FILES].sort(), readdirSync(dir).filter(f => f.endsWith('.jpg')).sort(), 'every map is used once, by its exact name'); assert.equal(ALL_FILES.length, 23);
+assert.deepEqual([...ALL_FILES].sort(), readdirSync(dir).filter(f => f.endsWith('.jpg')).sort(), 'every map is used once, by its exact name');
 const row = (id, ...n) => assert.deepEqual([T[id].roughness, T[id].bump, T[id].sheen, T[id].tile], n, id);
 row('MAT_FELT_BODY', .92, .35, .75, 4); row('MAT_KNIT_CHUNK', .88, .85, .65, 6); row('MAT_YARN_BRAID', .90, 1, .70, 3); row('MAT_FABRIC_WOVEN', .85, .45, .35, 8); row('MAT_LEATHER_MATTE', .72, .40, .20, 4); row('MAT_WOOD_PAINTED', .78, .50, .10, 2); row('MAT_WICKER_REED', .86, .90, .25, 5); row('MAT_MOSS_TERRAIN', .95, .65, .80, 10);
 assert.deepEqual([T.MAT_METAL_MUTED.metalness, T.MAT_METAL_MUTED.roughness, T.MAT_METAL_MUTED.sheen], [.65, .45, 0]);

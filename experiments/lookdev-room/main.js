@@ -1,4 +1,4 @@
-// The look-dev room: the PBR textile library on a doll, a box, a basket, a stump and nine pincushions, under the storybook
+// The look-dev room: the PBR textile library on a doll, a box, a basket, a stump and a wall of pincushions, under the storybook
 // light. A standalone page. The game doesn't import it, and it only borrows Mrs. Birdsong's own files to stand her beside it.
 import * as pc from 'playcanvas';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
@@ -67,9 +67,9 @@ const dyed = {}, once = (k, f) => dyed[k] || (dyed[k] = f());
 meshy(boxFile, 0.62, n => once(n, () => n === 'Part-3' ? make('MAT_METAL_MUTED', { color: '#c9a35c' }) : make('MAT_WOOD_PAINTED', { color: n === 'Part-1' ? '#7f9a8c' : '#a9bfae' })), [0.98, hill(0.98, 0.42) + 0.15, 0.42], [0, -24, 0]);
 meshy(bookFile, 0.5, n => once(n, () => n === 'Book-2' || n === 'Ribbon' ? make('MAT_LEATHER_MATTE', { color: n === 'Ribbon' ? '#a5536a' : '#8d5a3c' }) : n.startsWith('Thread') ? make('MAT_YARN_BRAID', { color: { 'Thread-pink': '#d68ba0', 'Thread-green': '#8ba36b', 'Thread-cream': '#f0e0bd' }[n] }) : make('MAT_FABRIC_WOVEN', { color: '#f1e4c8' })), [stump[0] + 0.12, stump[1] + 0.585, stump[2] + 0.12], [-90, 24, 0]);
 
-// ---------- nine pincushions, one for each cloth ----------
+// ---------- pincushions, one for each cloth in the registry, three to a row. Add a cloth there and its ball appears here ----------
 const cushions = new pc.Entity('pincushions'), HUE = { MAT_FELT_BODY: '#e2a367', MAT_KNIT_CHUNK: '#b99cc0', MAT_YARN_BRAID: '#b98d5c', MAT_FABRIC_WOVEN: '#7d8fb0', MAT_LEATHER_MATTE: '#8d5a3c', MAT_WOOD_PAINTED: '#8fae9f', MAT_WICKER_REED: '#c2935c', MAT_MOSS_TERRAIN: '#8f9a63', MAT_METAL_MUTED: '#c9a35c' }; cushions.setPosition(0, 0, -40); app.root.addChild(cushions);
-{ const p = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI; p.push([Math.sin(a) * 0.36, -Math.cos(a) * 0.36]); } const ball = turned(p, { around: 72 }); Object.keys(TEXTILES).forEach((id, i) => solid(id, ball, make(id, { color: HUE[id], tile: TEXTILES[id].tile / 2.4 }), [(i % 3 - 1) * 0.84, 1.84 - Math.floor(i / 3) * 0.84, 0], [0, 0, 0], cushions)); }
+{ const p = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI; p.push([Math.sin(a) * 0.36, -Math.cos(a) * 0.36]); } const ball = turned(p, { around: 72 }); Object.keys(TEXTILES).forEach((id, i) => solid(id, ball, make(id, { color: HUE[id] || TEXTILES[id].color || '#cbb8a0', tile: TEXTILES[id].tile / 2.4 }), [(i % 3 - 1) * 0.84, 1.84 - Math.floor(i / 3) * 0.84, 0], [0, 0, 0], cushions)); }
 
 // ---------- rain: two still sheets of threads that take turns falling ----------
 const rain = new pc.Entity('rain'); { const pos = []; for (let i = 0; i < 260; i++) { const x = (Math.random() - 0.5) * 7, y = Math.random() * 5, z = (Math.random() - 0.5) * 6, l = 0.10 + Math.random() * 0.12; pos.push(x, y, z, x + 0.012, y + l, z); } const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.update(pc.PRIMITIVE_LINES); const w = new pc.StandardMaterial(); w.useLighting = false; w.useSkybox = false; w.diffuse = pc.Color.BLACK; w.emissive = new pc.Color(0.85, 0.88, 1); w.opacity = 0.3; w.blendType = pc.BLEND_NORMAL; w.depthWrite = false; w.update(); for (const y of [0, 5]) { const e = solid('threads', m, w, [0, y, 0], [0, 0, 0], rain); e.render.castShadows = false; } rain.enabled = false; app.root.addChild(rain); }
@@ -85,8 +85,8 @@ const invite = () => coming || (coming = (async () => {
 })().catch(e => { coming = null; $('say').textContent = "Mrs. Birdsong couldn't be fetched. Try again in a moment."; throw e; }));
 
 // ---------- the state of the room ----------
-const SEASONS = { spring: { season: [1.02, 1.16, 0.82], snow: 0 }, summer: { season: [1, 1, 1], snow: 0 }, autumn: { season: [1.55, 0.92, 0.50], snow: 0 }, winter: { season: [0.90, 0.96, 1.0], snow: 0.85 } };
-const VIEWS = { doll: { yaw: 14, pitch: 5, y: 0.92, tall: 2.25, wide: 1.6 }, things: { yaw: 8, pitch: 12, y: 0.62, tall: 2.3, wide: 3.5 }, cloths: { yaw: 0, pitch: 0, y: 1.0, tall: 2.9, wide: 2.75 }, birdsong: { yaw: 0, pitch: 4, y: 0.96, tall: 2.3, wide: 3.0, x: -0.2 } };
+const ROWS = Math.ceil(Object.keys(TEXTILES).length / 3), SEASONS = { spring: { season: [1.02, 1.16, 0.82], snow: 0 }, summer: { season: [1, 1, 1], snow: 0 }, autumn: { season: [1.55, 0.92, 0.50], snow: 0 }, winter: { season: [0.90, 0.96, 1.0], snow: 0.85 } };
+const VIEWS = { doll: { yaw: 14, pitch: 5, y: 0.92, tall: 2.25, wide: 1.6 }, things: { yaw: 8, pitch: 12, y: 0.62, tall: 2.3, wide: 3.5 }, cloths: { yaw: 0, pitch: 0, y: 2.26 - ROWS * 0.42, tall: ROWS * 0.84 + 0.38, wide: 2.75 }, birdsong: { yaw: 0, pitch: 4, y: 0.96, tall: 2.3, wide: 3.0, x: -0.2 } };
 const state = { view: 'things', tone: '#e2a367', season: 'summer', evening: false, hers: false, fuzz: LOOK.fuzz, grain: LOOK.grain }, eye = { yaw: 0, pitch: 0, zoom: 1, x: 0, y: 1, tall: 2, wide: 2, z: 0 }, to = { ...eye };
 function look() { Object.assign(to, { zoom: 1, x: 0, z: state.view === 'cloths' ? -40 : 0 }, VIEWS[state.view]); if (state.view === 'cloths' || eye.z !== to.z) Object.assign(eye, to); }
 function apply() {
