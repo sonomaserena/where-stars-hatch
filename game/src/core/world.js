@@ -63,8 +63,10 @@ export const P = {
 };
 
 // ---------- the planet ----------
-export function buildPlanet(season = 'summer') {
-  const [shade, light] = SEASONS[season].ground.map(hex);
+// Its colour is the moss Serena approved (D-111). The season, the drifts of warm and cool, the bumps and the snow are laid over it
+// as it's drawn (render/meadow.js), and so that they can leave the path alone, a vertex's alpha is 0 on the path and 1 off it.
+export function buildPlanet() {
+  const moss = hex('#88925f');
   const t = (1 + Math.sqrt(5)) / 2;
   let verts = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(v.norm);
   let faces = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
@@ -77,10 +79,8 @@ export function buildPlanet(season = 'summer') {
   const mb = new MeshBuilder();
   for (const p of verts) {
     const pd = pathDistance(p);
-    const n1 = 0.5 + 0.5 * Math.sin(p[0] * 3.1 + p[1] * 1.7) * Math.cos(p[2] * 2.6 - p[0] * 1.3);
-    let c = mix(shade, light, n1 * 0.8 + 0.1);
-    if (pd < 0.6) c = mix(P.path, c, Math.max(0, (pd - 0.38) / 0.22));
-    mb.vertex(v.mul(p, RADIUS), p, c);
+    const off = Math.min(1, Math.max(0, (pd - 0.38) / 0.22));
+    mb.vertex(v.mul(p, RADIUS), p, mix(P.path, moss, off), off);
   }
   for (const [a, b, c] of faces) mb.tri(a, b, c);
   return mb.finish();

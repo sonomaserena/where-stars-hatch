@@ -4,13 +4,14 @@
 import {
   ADDRESS_REPEAT, Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, version, meshoptInitialize, dracoInitialize,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, version, meshoptInitialize, dracoInitialize,
 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
 import { feltSkin } from './felt-skin.js';
 import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
 import { actor } from './acting.js';
+import { meadowStudio } from './meadow.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -153,6 +154,7 @@ export function createRenderer(canvas) {
   let base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
   const felt = feltStudio(app, camera, FOV);
+  const meadow = meadowStudio(app, camera, { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES });
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
@@ -236,6 +238,13 @@ export function createRenderer(canvas) {
       const mat = material(kind), e = new Entity(kind);
       e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow' });
       app.root.addChild(e);
+    },
+    // the ground and what grows on it (meadow.js). mossOn: its bumps, a picture that can come after the garden has opened
+    meadow,
+    async mossOn(bytes) {
+      const url = blobOf(bytes, 'image/jpeg'), asset = new Asset('moss', 'texture', { url, filename: 'moss.jpg' }); app.assets.add(asset);
+      await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); }); URL.revokeObjectURL(url);
+      const t = asset.resource; t.addressU = t.addressV = ADDRESS_REPEAT; t.anisotropy = 4; meadow.bumps(t);
     },
     // trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
     addTrees(list, at = []) {
@@ -390,10 +399,10 @@ export function createRenderer(canvas) {
         entity: holder,
       };
     },
-    setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); },
+    setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); meadow.look(); },
     // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
     setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow, lamps }) {
-      felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps });
+      felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps }); meadow.light({ color });
       sun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
       sun.light.intensity = intensity;
       lightResidents(dir, intensity, glow);

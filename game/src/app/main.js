@@ -2,6 +2,7 @@
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
+import { plantMeadow } from '../core/meadow.js';
 import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
@@ -106,6 +107,8 @@ const anglerReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resid
 // and Button, who is small enough to come along with her
 const buttonReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('resident-button').then(a => a.bytes).catch(err => { console.error(err); return null; });
 // and the pond frog, who comes out at dusk
+// the bumps in the ground (D-112), hosted build only, like the residents
+const mossReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('moss-ground').then(a => a.bytes).catch(err => { console.error(err); return null; });
 const frogReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('pond-frog').then(a => a.bytes).catch(err => { console.error(err); return null; });
 mark('titleShown');
 
@@ -157,8 +160,9 @@ async function begin(g) {
   $('game').classList.add('on');
   R = createRenderer($('scene'));
   const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
-  const terrain = buildPlanet(SEASON);
-  R.addStatic(terrain, 'lit');
+  const terrain = buildPlanet();
+  R.meadow.ground(terrain, SEASON); R.meadow.plant(plantMeadow(), SEASON);
+  mossReady.then(b => b && R.mossOn(b)).catch(err => { console.error(err); errors.push('The moss: ' + (err.message || err)); });   // smooth felt until it comes
   cozyLayer = R.node(decor.cozy, 'glow');
   festiveLayer = R.node(decor.festive, 'lit');
   ambientPatch = R.node(decor.motes, SEASON === 'summer' ? 'firefly' : 'lit');
@@ -1431,7 +1435,7 @@ function showResults() {
     'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID + (HOST === 'claude' ? '' : ' (' + HOST + ')'),
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
-    'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
+    'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, grass and moss in view ' + Math.round(R.meadow.triangles).toLocaleString('en-US') + ', ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
     'Companion: ' + creatureInfo,
     'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
@@ -1481,7 +1485,7 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { closer: who => openCloser(who), spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { grass: () => R.meadow.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };

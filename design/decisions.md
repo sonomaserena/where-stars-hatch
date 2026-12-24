@@ -1008,3 +1008,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Yarn for hair.** Of the yarn balls in the basket (`MAT_YARN_BRAID`): "that could make wonderfully for the yarn hair of the residents and playable doll hairstyles and whatever else calls for yarn." It's the yarn to use for the player's hairstyles and for residents still to be made. The twist is sized to the strand, and no strand is reshaped. Mrs. Birdsong and the Angler are accepted as they are and don't change.
 - **The land helps her judge everything else.** "I like the grass too because it makes everything look more higher quality makes it easier to assess other things. In previous builds because we haven't done the landscape pass for trees and grass and stuff it makes it difficult to tell what's good quality and what isn't". Until a place has its ground and grass, show her new things in the room or somewhere like it, not on bare ground.
 - **What it doesn't cover:** nothing from the room is in the game yet. Speed, warmth and memory on her phone haven't been measured. The doll is still the stand-in (D-012), and its trousers poke through the sweater's hem at the hip, which is in the model. That's to be put right when the player is remade.
+
+## D-112 · The ground, grass and moss go in the garden
+
+**December 24, 2026. Founder direction.** Serena: "Yes put the ground, grass and moss in the garden." The look is the one she approved in the look-dev room ([D-111](#d-111--the-look-dev-rooms-textures-are-approved)). She hasn't seen it in the garden yet.
+
+- **What's in:** mossy felt ground, about 15,000 tufts of grass, a few daisies, and moss at the feet of the trees, among the pond's stones and along the cottage wall. Spring and autumn change its colour. In winter it snows over and the grass stands through as straw. It all grows in the same places all year.
+- **Room for people:** nothing grows on the path, in the water or where someone sits. Grass gets shorter toward the path so little ones stay in sight.
+- **Evening light:** the approved olive went rust under a red sun and mud under a blue moon, so it leans green at dusk and at night. By day it's the room's colour.
+- **Not in:** the trees, bushes, ball flowers, dock, hill and orchard furniture are still the old smooth shapes. The approved stump isn't placed.
+- **On the phone:** only the patches in view are drawn, thinner further off. Standing and turning that came to 50,000 to 88,000 triangles. Speed on her phone hasn't been measured. If walking stutters, lower `tufts` in `plantMeadow` first.
