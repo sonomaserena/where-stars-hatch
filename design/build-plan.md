@@ -153,7 +153,7 @@ The rest of the village, one person at a time, each with somewhere to be.
 | 6.5 | [Questions worth asking](game-design.md#conversational-curiosity) for everyone | **Partly built.** The Angler and Mrs. Birdsong have theirs |
 | 6.6 | [Things to follow and find](game-design.md#curiosity-in-the-world), and village traditions | **Planned** |
 | 6.7 | The journal's second layer: the rainbow snail, the whispering tree, the music box | **Idea** |
-| 6.8 | [The Correspondence Book](game-design.md#the-correspondence-book): everyone's portrait, calling them on a strand of yarn, and seeing where they are ([D-123](decisions.md#d-123--the-correspondence-book-calls-and-finds-people)) | **Planned.** Needs the camera that keeps hold of someone, 2.4, and neighbours with days of their own, 4.7. The book is drawn and approved, without the new parts. Its letters and parcels come with 7.1 |
+| 6.8 | [The Correspondence Book](game-design.md#the-correspondence-book): everyone's portrait, calling them on a strand of yarn, and seeing where they are ([D-123](decisions.md#d-123--the-correspondence-book-calls-and-finds-people)) | **Planned.** Needs the camera that keeps hold of someone, 2.4, and neighbours with days of their own, 4.7. The ideas are approved. The book is drawn and approved too, but the new parts still need drawing. Its letters and parcels come with 7.1 |
 
 ## Phase 7 · Letters and company
 

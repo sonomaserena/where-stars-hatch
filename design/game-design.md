@@ -377,7 +377,7 @@ A working tabletop model in the cottage reading nook, with two independently rot
 
 ### The Correspondence Book
 
-**Serena's idea, December 24, 2026 (D-123).** The book Starpost already has becomes the neighbours' phone book as well. Portraits, names, calling, finding and Look Closer from the book are hers. The yarn line, the empty portraits, the away slip and calling home are a first draft by Claude, for her to change.
+**Approved direction (D-123, Serena, December 24, 2026).** Her idea: the book Starpost already has becomes the neighbours' phone book as well.
 
 Everyone you've met has a page, with a small felt portrait and their name. From there you can:
 
