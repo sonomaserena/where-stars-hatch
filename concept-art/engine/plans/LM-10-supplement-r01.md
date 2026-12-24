@@ -141,4 +141,25 @@ Three quiet places, handmade in felt, wool, cloth and wood, matching the approve
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. Claude Code paints it with ElevenLabs next. The approved Quiet Places, Nettle, Wisp, Bramble, Cartographer, Mallow and bear sheets all stay as they are. No game change.
+Saved with its brief and guide, approved and pushed. The artwork came later the same day and is recorded below. The approved Quiet Places, Nettle, Wisp, Bramble, Cartographer, Mallow and bear sheets all stay as they are. No game change.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Quiet Places as they stand, so I can file them and start on the nightlight, the lamp and their mounts?", she answered "I approve of Quiet Places".
+- Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the quiet places, Nettle, Bramble, the Cartographer, Mallow, Wisp, the bear hatchling and the field mouse. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-10-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-10-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-10-supplement-agent-20261224-064821`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/LM-10-supplement-r01.png` (elevations, plan and section): 4898921 bytes, SHA-256 `e736d6d63ead3618c27446a716884d0b918de2e778b5cd78ec7957f75e3be0a6`.
+- `concept-art/places/LM-10-supplement-r01-page-2.png` (construction, modules and fit): 5943219 bytes, SHA-256 `57c0b7c193aa73fbad74e439097435a8705406307d42bfef497cbead2cc0dda7`.
+- `concept-art/places/LM-10-supplement-r01-page-3.png` (seasons and states): 10305726 bytes, SHA-256 `e94a4251a566c2bdfc43b42ebe25ad4b69cb1e27d039d7184f455fb641f1c5b8`.
+
+**Read these with the pictures.**
+
+- The lunch basket has a lid in its own portrait and an open top in the meadow. Follow the portrait.
+- The gate and its posts are painted small and stout beside the two friends. Follow the written sizes: gate 1.9 m, posts 1.4 m.
+- Claude Code painted a low sun out of the meadow's sky by hand, because the shade fell the wrong way for it, and narrowed the picture of Wisp and the bear by about 3% to fit its frame. Wisp's own sheet leads for their shape.
+- The line drawings simplify the hedge, the leaf and the stones. Follow the paintings for how they look.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.

@@ -10812,6 +10812,90 @@
    "duplicates": [],
    "dhash": "339bb523cbc88933",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-10-supplement-r01.png",
+   "folder": "places",
+   "code": "LM-10",
+   "title": "Supplement R01",
+   "bytes": 4898921,
+   "sha256": "e736d6d63ead3618c27446a716884d0b918de2e778b5cd78ec7957f75e3be0a6",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/e736d6d63ead3618.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-10-supplement-agent-20261224-064821-elevations@2x.png"
+   },
+   "plans": [
+    "LM-10-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-10-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "334f4e13432fd6d7",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-10-supplement-r01-page-2.png",
+   "folder": "places",
+   "code": "LM-10",
+   "title": "Supplement R01 Page 2",
+   "bytes": 5943219,
+   "sha256": "57c0b7c193aa73fbad74e439097435a8705406307d42bfef497cbead2cc0dda7",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/57c0b7c193aa73fb.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-10-supplement-agent-20261224-064821-construction@2x.png"
+   },
+   "plans": [
+    "LM-10-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-10-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "333634135a96190e",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-10-supplement-r01-page-3.png",
+   "folder": "places",
+   "code": "LM-10",
+   "title": "Supplement R01 Page 3",
+   "bytes": 10305726,
+   "sha256": "e94a4251a566c2bdfc43b42ebe25ad4b69cb1e27d039d7184f455fb641f1c5b8",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/e94a4251a566c2bd.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-10-supplement-agent-20261224-064821-states@2x.png"
+   },
+   "plans": [
+    "LM-10-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-10-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3381c44587860311",
+   "similar": []
   }
  ],
  "plans": [
@@ -79862,7 +79946,7 @@
    "assignment": "LM-10-supplement",
    "sha256": {
     "json": "4cfbb786f4a3c8215a77ac6d83cb86de2ab1ee145d719982daa4d4dd969fc936",
-    "markdown": "94451cadd61b259a4d3cf633484e4b7edb7f3f27e04c9d68f0c9386b59ce3914"
+    "markdown": "4f7a6763c8ed7d0e6b493dd4fe0b49373567fee04eaee845a8191de79e75925e"
    },
    "spec": {
     "identity": "Three quiet places exactly as on the approved Quiet Places sheet. The Far Meadow: one broad low shade tree on open rolling long grass. The Moonmirror Clearing: a ring of eight flat pale moon-stones and one low mossy stone seat among silvery moonleaf shrubs, no water. Nettle's garden gate: round-topped sage boards with one carved leaf, always shut, wooden latch with an iron ring, two square flat-topped gateposts with a carved diamond, rounded hedge with white flowers, one glimpsed wall with a round-topped window, blue-sage shutters and a flower box. New: a small honey-wood chair with a carved leaf in its top rail and a seat woven in plum and cream wool cord. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Quiet, never lonely. No text.",
@@ -79917,13 +80001,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-10-supplement-r01.guide.json",
-    "sha256": "f21c9adca781471899396f915d884882b8ba0317ee782f031521d4989120da55",
+    "sha256": "037761688fb208901d0a03183b6605a3c262a67a13a55a9ff4d90e43423a3103",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-10-supplement-r01",
-     "planSha256": "94451cadd61b259a4d3cf633484e4b7edb7f3f27e04c9d68f0c9386b59ce3914",
+     "planSha256": "4f7a6763c8ed7d0e6b493dd4fe0b49373567fee04eaee845a8191de79e75925e",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -93798,7 +93882,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "42b90e395e66c3b8a097d40ef269b1d1a12a088bf893b8753e4e0fe10d23e0d5",
+  "sha256": "aeb54b00fce76cb2777932a31aaf375cda1bb003efbb2f42103416b47510c421",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -97523,9 +97607,12 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "referencePaths": [
-     "concept-art/places/LM-10-quiet-places.png"
+     "concept-art/places/LM-10-quiet-places.png",
+     "concept-art/places/LM-10-supplement-r01.png",
+     "concept-art/places/LM-10-supplement-r01-page-2.png",
+     "concept-art/places/LM-10-supplement-r01-page-3.png"
     ],
     "planPaths": [
      "concept-art/engine/plans/LM-10-supplement-r01.md"
