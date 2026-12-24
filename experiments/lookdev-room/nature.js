@@ -77,11 +77,11 @@ export function nature({ pc, app, make, hill }) {
     put('moss', mesh(o), leafy('#787f35', { tile: 5 }), parent); put('moss sprigs', sprig(), leafy('#8b9140'), parent, { many, shade: false });
   }
 
-  // ---------- the meadow: clumps with bare ground between. keep: circles of [x, z, radius] where nothing grows ----------
-  function meadow(parent, keep) {
+  // ---------- the meadow: clumps with bare ground between. keep: circles of [x, z, radius] where nothing grows; lush: thicker here ----------
+  function meadow(parent, keep, { wide = 6.8, most = 1500, lush = () => 0 } = {}) {
     const r = seeded(5), kinds = [tuft(3, 15, 0.165), tuft(8, 13, 0.13), tuft(21, 10, 0.09, 2)], lots = [[], [], []], flowers = []; let made = 0;
-    for (let i = 0; i < 12000 && made < 1500; i++) {
-      const d = 6.8 * r() ** 0.85, a = r() * TAU, x = Math.cos(a) * d, z = Math.sin(a) * d - 0.4, here = noise(x * 0.95 + 20, z * 0.95 + 4) * 0.65 + noise(x * 2.6 + 3, z * 2.6) * 0.35; if (keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr) || here < 0.44 + 0.08 * r()) continue;
+    for (let i = 0; i < most * 8 && made < most; i++) {
+      const d = wide * r() ** 0.85, a = r() * TAU, x = Math.cos(a) * d, z = Math.sin(a) * d - 0.4, here = noise(x * 0.95 + 20, z * 0.95 + 4) * 0.65 + noise(x * 2.6 + 3, z * 2.6) * 0.35 + lush(x, z); if (keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr) || here < 0.44 + 0.08 * r()) continue;
       const lean = new pc.Vec3((r() - 0.5) * 0.2, 1, (r() - 0.5) * 0.2).normalize(), kind = here > 0.57 ? 0 : here > 0.51 ? 1 : 2; place(lots[kind], [x, hill(x, z) - 0.006, z], lean, r() * 360, 0.8 + 0.5 * r()); made++;
       if (here > 0.5 && r() < 0.028 && !keep.some(([kx, kz, kr]) => Math.hypot(x + 0.05 - kx, z + 0.06 - kz) < kr + 0.12)) place(flowers, [x + 0.05, hill(x, z) - 0.005, z + 0.06], new pc.Vec3((r() - 0.5) * 0.4, 1, 0.25).normalize(), r() * 360, 0.85 + 0.4 * r());
     }

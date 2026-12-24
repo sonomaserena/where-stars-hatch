@@ -11,7 +11,7 @@ A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a
 - `nature.js`: the stump, moss, grass and daisies, made in code, from crosswalk task yq2nib.
 - `main.js`, `page.html`: the room and its drawer. `setDollSkinTone(hex)` is new and lives here. The game has no such function.
 
-In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and a ball for every cloth. To add a cloth, put its maps in `assets/textures/pbr/` and a line in the registry (with a `color` for its ball); the **Cloths** view makes room for it. There's no Meshy cottage in the repository, so the box and book stand in for one. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
+In the room: the test doll, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and a ball for every cloth. To add a cloth, put its maps in `assets/textures/pbr/` and a line in the registry (with a `color` for its ball); the **Cloths** view makes room for it. The Angler's tackle box stood in for a cottage until the Nest was built. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
 
 ## Which sheets the nature and book follow
 
@@ -34,6 +34,19 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 - **Winter:** wool snow along every bough and twig, icicles, falling snow, lavender haze and straw-pale grass. Trees stay bare, except the spruce. Bushes keep some leaves and carry snow, and the berry bush keeps its red berries.
 - **Still short of the sheets:** leaf edges are a little angular close up. The moonleaf shrub is flatter and paler than BOT-029, with softer veins. Close up you can find the place where the carved trunk hands over to the plainer boughs. The festive dressings aren't made.
 - A tree in leaf is 80,000 to 200,000 triangles. That's for looking at one. The garden has 34, so it needs lighter copies for the ones farther off.
+
+## The Nest
+
+The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf3s35. Built December 24, 2026. Serena hasn't judged it yet. It follows `concept-art/places/ARC-018-exterior-r01.png` and its two other pages. `nest.js` holds the shapes, `nest-in-room.js` the cloths, light, seasons and moments. It's all made in code but the boulders, which are the Whispering Tree's stone.
+
+- **Moments:** the house, She's out, Reading in the rain, You've been asked in, The door open. `STATES` in `nest.js` says what each one gives away, and `check.mjs` holds it to that: no light, smoke or boots while she's out, one shadow and only when she's reading, none once you've been asked in. The door opens on a curtain with a warm glow behind it. There is no room.
+- **The roof:** her own five ends of yarn are always there. Yours go in one at a time, in the order in `STRANDS`, up to 13. The game must never take one out. Going back to **A new friend's roof** only shows an earlier day.
+- **Beside the door** stands the doll and Mrs. Birdsong on the step, to judge the sizes by.
+- **Sizes:** the door is the sheet's 0.95 by 1.8 m. Beside that door the painted house is bigger than the 3.6 m written on the sheet, so the painting won: 4.6 m across the wall, 5.3 m across the roof and about 4 m to the top of the bun.
+- **Where the sheet overruled the task:** the doorstep is one flat, mossy stone, not cobbles. The chimney is a bent tin stovepipe, not a clay pot. So neither new texture is on the house as itself, though the step borrows the clay's fine grit.
+- **Props that are stand-ins:** the chairs and the telescope are plain shapes made in code, and would gain most from Meshy. The slippers are made in code too, and closer to their painting, but they're solid felt with no loose wool. The boots are small and plain.
+- **Short of the sheet:** no painted clouds, no fox at the open door, and Mrs. Birdsong waves you in without holding the curtain, because she has no clip for that. The ivy's leaves are plainer than the crinkled ones painted, and there's moss on the step but less of it.
+- **Weight:** about 680,000 triangles in summer, counting its grass. That's more than twice a tree in its meadow. It hasn't been timed on a real phone.
 
 ## Where it departs from the task, and why
 
@@ -66,7 +79,7 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 
 ## Running it
 
-`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong` and `trees` press the buttons at iPhone size.
+`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong`, `trees`, `nest` and `moments` press the buttons at iPhone size.
 
 **December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. Later that day Serena confirmed that the whole body shows, and that the knit is good. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
 

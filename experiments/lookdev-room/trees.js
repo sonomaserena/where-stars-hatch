@@ -25,7 +25,7 @@ const SHAPES = {      // where along the leaf, and how wide it is there
   willow: [[0, 0.02], [0.30, 0.17], [0.65, 0.15], [1, 0.01]],
 };
 // one leaf: a strip with a sunk vein, cupped, bending down toward its tip. at: where its stem is; turn: which way it points
-function leaf(o, shape, { at = [0, 0, 0], turn = 0, rise = 0, long = 1, wide = 1, droop = 0.25, cup = 0.10, base, tip, vein, puff = 0.55, roll = 0, rib = false }) {
+export function leaf(o, shape, { at = [0, 0, 0], turn = 0, rise = 0, long = 1, wide = 1, droop = 0.25, cup = 0.10, base, tip, vein, puff = 0.55, roll = 0, rib = false }) {
   const W = SHAPES[shape], steps = W.length - 1, s = Math.sin(turn), c = Math.cos(turn), first = o.pos.length / 3, cr = Math.cos(roll), sr = Math.sin(roll), across = rib ? [-1, -0.13, 0, 0.13, 1] : [-1, 0, 1], C = across.length;      // rib: a thin pale vein and a lighter edge, for leaves big enough to show them
   for (let i = 0; i <= steps; i++) {
     const t = W[i][0], half = W[i][1] * wide * long, z = t * long * Math.cos(rise), y = t * long * Math.sin(rise) - droop * long * t * t;
@@ -40,14 +40,14 @@ function leaf(o, shape, { at = [0, 0, 0], turn = 0, rise = 0, long = 1, wide = 1
   }
 }
 // a spray: leaves in a ring, a few above, all lying outward like shingles
-function spray(shape, tones, { ring = 5, top = 2, long = 0.62, droop = 0.34, seed = 3, wide = 1, tilt = 0.16, spread = 0.10 }) {
+export function spray(shape, tones, { ring = 5, top = 2, long = 0.62, droop = 0.34, seed = 3, wide = 1, tilt = 0.16, spread = 0.10 }) {
   const o = fresh(), r = seeded(seed), [dark, main, light, vein] = tones;
   for (let i = 0; i < ring; i++) { const a = (i + 0.35 * r()) / ring * TAU, k = r(); leaf(o, shape, { at: [Math.sin(a) * spread, -0.03, Math.cos(a) * spread], turn: a, rise: tilt * (0.4 + r()), long: long * (0.85 + 0.3 * r()), droop: droop * (0.7 + 0.6 * r()), wide, roll: (r() - 0.5) * 0.5, base: dark.map(x => x * 0.62), tip: lerp(main, light, k * 0.7), vein }); }
   for (let i = 0; i < top; i++) { const a = (i + 0.2 + 0.5 * r()) / top * TAU + 0.5; leaf(o, shape, { at: [Math.sin(a) * 0.02, 0.05 + 0.02 * i, Math.cos(a) * 0.02], turn: a, rise: tilt * 2.4 + 0.2 * r(), long: long * (0.66 + 0.2 * r()), droop: droop * 0.7, wide, roll: (r() - 0.5) * 0.4, base: lerp(dark, main, 0.6), tip: light, vein }); }
   return o;
 }
 // a felt flower: rounded petals, a little cupped, and a stuffed gold middle
-function flower(petal, deep, gold, { petals = 5, point = 0, cup = 0.16, seed = 1 } = {}) {
+export function flower(petal, deep, gold, { petals = 5, point = 0, cup = 0.16, seed = 1 } = {}) {
   const o = fresh(), r = seeded(seed);
   for (let i = 0; i < petals; i++) {
     const a = i / petals * TAU + 0.12 * (r() - 0.5), s = Math.sin(a), c = Math.cos(a), first = o.pos.length / 3, up = i % 2 * 0.012 + 0.01, shade = 0.92 + 0.12 * r(), put = (x, z, y, k) => { const p = [c * x + s * z, y + up, -s * x + c * z]; o.pos.push(...p); o.nor.push(...norm([p[0] * 0.9 + s * -0.1, 0.9, p[2] * 0.9 + c * -0.1])); o.uv.push(x * 0.2, z * 0.2); o.col.push(...lerp(deep, petal, k).map(v => v * shade), 1); };

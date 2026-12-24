@@ -18,14 +18,15 @@ export function storybookRig(pc, app, camera) {
   sun.addComponent('light', { type: 'directional', castShadows: true, shadowType: pc.SHADOW_PCF5_32F, shadowResolution: 2048, shadowDistance: 11, numCascades: 1, shadowBias: 0.15, normalOffsetBias: 0.04, shadowIntensity: 0.78 });
   sun.setEulerAngles(48, -38, 0); app.root.addChild(sun);
   const fog = app.scene.fog; fog.type = pc.FOG_LINEAR; fog.start = 9; fog.end = 30;
-  // k: from a clear day to a cozy evening. cold: winter's far-off haze is lavender (CF-06B); the light on faces stays as it is
-  function mood(k, cold = false) {
-    const e = RIG.evening, at = (a, b) => mix(rgb(a), rgb(b), k), fill = RIG.fill + (e.fill - RIG.fill) * k, haze = cold ? mix(rgb(RIG.winter[0]), rgb(RIG.winter[1]), k) : at(RIG.fog, e.fog);
+  // k: from a clear day to a cozy evening. cold: winter's far-off haze is lavender (CF-06B); the light on faces stays as it is.
+  // other: a light of its own in place of the evening, with the same names (the Nest's dusk, rain and night)
+  function mood(k, cold = false, other = null) {
+    const e = other || RIG.evening, at = (a, b) => mix(rgb(a), rgb(b), k), fill = RIG.fill + (e.fill - RIG.fill) * k, haze = cold && !other ? mix(rgb(RIG.winter[0]), rgb(RIG.winter[1]), k) : at(RIG.fog, e.fog);
     sun.light.color = new pc.Color(...at(RIG.sun, e.sun)); sun.light.intensity = RIG.intensity + (e.intensity - RIG.intensity) * k;
     scope('uSkyLight').setValue(lin(at(RIG.sky, e.sky)).map(x => x * fill)); scope('uGroundLight').setValue(lin(at(RIG.ground, e.ground)).map(x => x * fill));
     fog.color = new pc.Color(...haze); camera.camera.clearColor = new pc.Color(...haze);
   }
   // how bright it is against a clear day, for things that carry their own light (Mrs. Birdsong's skin)
-  const against = k => { const all = q => { const e = RIG.evening, c = lin(mix(rgb(RIG.sun), rgb(e.sun), q)), s = lin(mix(rgb(RIG.sky), rgb(e.sky), q)), n = RIG.intensity + (e.intensity - RIG.intensity) * q, f = RIG.fill + (e.fill - RIG.fill) * q; return c.map((x, i) => x * n * 0.8 + s[i] * f); }, day = all(0); return all(k).map((x, i) => (x / day[i]) ** (1 / 2.2)); };
+  const against = (k, other = null) => { const all = q => { const e = other || RIG.evening, c = lin(mix(rgb(RIG.sun), rgb(e.sun), q)), s = lin(mix(rgb(RIG.sky), rgb(e.sky), q)), n = RIG.intensity + (e.intensity - RIG.intensity) * q, f = RIG.fill + (e.fill - RIG.fill) * q; return c.map((x, i) => x * n * 0.8 + s[i] * f); }, day = all(0); return all(k).map((x, i) => (x / day[i]) ** (1 / 2.2)); };
   mood(0); return { sun, mood, against };
 }

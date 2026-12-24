@@ -2,7 +2,7 @@
 
 What's done, what's half done, and what comes next, in nine phases. The [game design](game-design.md) says what the game is. This page says when each part gets built and how far along it is. If any other page disagrees about order or status, this one is right.
 
-**Now: Phase 2, the first friends.** Next in it is the Nest, when Serena says go.
+**Now: Phase 2, the first friends.** In hand is the Nest.
 
 Last checked against the game itself on December 24, 2026 ([D-109](decisions.md#d-109--one-build-plan-in-nine-phases)).
 
@@ -72,7 +72,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 | 2.2 | [The first three](game-design.md#the-first-three): Button (04N), Mrs. Birdsong (04P, 04R) and the Angler (04S) in their own bodies, with pages of their own | **Done,** December 23 |
 | 2.7 | [The small speech card](game-design.md#talking-with-their-face-still-in-view) (04T) | **Done,** December 24. "I tested out and love it" |
 | 2.8 | The felt pond frog | **Done,** December 24. "Already seen in game and approved" |
-| 2.9 | [The Nest](decisions.md#d-105--what-the-nest-looks-like-and-your-yarn-in-its-roof), Mrs. Birdsong's house | **Next,** when Serena says go. The art is approved. The yarn in its roof waits for the sweaters, 3.6 |
+| 2.9 | [The Nest](decisions.md#d-105--what-the-nest-looks-like-and-your-yarn-in-its-roof), Mrs. Birdsong's house | **Partly built.** The outside is in the [look-dev room](../experiments/lookdev-room/README.md#the-nest) with its seasons, moments and strands, and waits for Serena's eye. It isn't in the garden yet. The chairs and telescope there are stand-ins. The yarn in its roof waits for the sweaters, 3.6 |
 | 2.4 | [The camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone), and looking around from the bench (04V) | **Planned** |
 | 2.3 | The player in the residents' felt and light, with hands that close and a page of their own (04S) | **Planned.** Same shape as the test doll, everything on top made again (D-103). Hair in the approved yarn, and the trousers kept from poking through the sweater (D-111) |
 | 2.5 | [Photographs and little films](game-design.md#photographs-and-little-films) (04F) | **Planned.** After the camera and the player |
