@@ -17,7 +17,6 @@ Nothing has a deadline now. Meshy carries on: Serena moved to Premium on Decembe
 ## Waiting for Serena
 
 - The five sculpts above.
-- [Two mock-ups](../experiments/little-universe/README.md) of the planet from far away, morning and night (4.16).
 
 This is the only list of what's waiting. Dated notes elsewhere that say "awaiting" are history, so don't ask her from those. When she answers, take it off here and change its row in the same sitting.
 
@@ -126,7 +125,7 @@ The world stops being a stage set. Weather, seasons, animals and plants carry on
 | 4.13 | [The Midnight Railway](game-design.md#the-midnight-railway) | **Planned.** The art is approved |
 | 4.14 | What the orchard's apple stand holds in winter ([D-118](decisions.md#d-118--the-garden-music-tells-the-iphone-its-music)) | **Idea.** Serena finds the apples a little off beside bare trees. Hers: a gift, a candy cane or a gingerbread man for the little ones, or nothing at all. Sweets that belong to the holidays go with the "Festive decorations" switch (D-022), so the stand needs something of its own for plain winter too |
 | 4.15 | The hollow in the old Mitten Spruce: stop in front and the little one goes in for a nap ([D-121](decisions.md#d-121--the-mitten-spruce-goes-in-the-garden-and-somebody-naps-in-it)) | **Done.** It works for all four kinds, young and grown. Serena, after an axolotl went in: "Looks good." **Idea** for later, from her joke: brush or tap the tree and it wobbles as if it were ticklish. It doesn't speak |
-| 4.16 | [The planet from far away](game-design.md#the-planet-from-far-away): the handmade planet, its neighbours, the wool galaxy and the faraway music ([D-122](decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)) | **Planned.** The ideas are approved. The two mock-ups are waiting for Serena |
+| 4.16 | [The planet from far away](game-design.md#the-planet-from-far-away): the handmade planet, its neighbours, the wool galaxy and the faraway music ([D-122](decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)) | **Planned.** The ideas are approved, and [the two mock-ups](../experiments/little-universe/README.md) show the vision. When it's built, the sky is quieter behind the house |
 
 ## Phase 5 · Growing wings
 

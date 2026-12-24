@@ -462,14 +462,14 @@ Trees and roofs that block the view fade selectively, the camera adjusts modestl
 
 ### The planet from far away
 
-**Approved direction (D-122, Serena, December 24, 2026).** Her idea: from far off the planet looked lonely, so give it company. Nothing out here can be tapped. It's somewhere to look, take a picture or record a little film. The [two mock-ups](../experiments/little-universe/README.md) show it on her own phone screen.
+**Approved direction (D-122, Serena, December 24, 2026).** Her idea: from far off the planet looked lonely, so give it company. Nothing out here can be tapped. It's somewhere to look, take a picture or record a little film. The [two mock-ups](../experiments/little-universe/README.md) show it on her own phone screen, and she agrees with the vision in them.
 
 - **Getting there.** The garden slips behind a band of cloud. When the cloud parts you're in space, whatever the hour, looking at a handmade version of your world. Coming back, you hear the frogs and crickets before the cloud clears.
 - **Your planet** turns its best side to you. It's plump as a pincushion, with an oversized cottage and a lit window. The trees are fewer and smaller, so the house and pond keep the outline. The season, the pond and the Angler's hat stay.
 - **Mrs. Birdsong's telescope** is fat and brass, nearly as tall as the house, and pointed at you.
 - **The neighbours** are the real planets, out of a sewing basket: Jupiter a wound ball of yarn, Saturn in a crocheted doily, Uranus asleep on its side. One big one, a couple of small ones and the Moon at a time, and they take turns on different nights. Most of them doze. Now and then one opens an eye, finds your planet, looks pleased and nods off again.
 - **The Moon** keeps tonight's real phase. A little station sits on it with washing on the line, and an astronaut floats nearby on a long yarn tether. Small ships pass on errands, such as Starpost's.
-- **The galaxy** is unspun wool in the pair's two colours, combed together like the hatchling's coat, from edge to edge.
+- **The galaxy** is unspun wool in the pair's two colours, combed together like the hatchling's coat, from edge to edge. It's quieter behind the house and the planet than in the mock-ups, so they stand out.
 - **Two bright stars,** one for each person, are the only stars with faces. Their closest contact decides how they behave. Conjunction: they lean together. Opposition: they gaze at each other across the whole sky. Square: back to back, sneaking looks. Trine: they drift in easy company. Sextile: they take turns winking. The game doesn't explain it.
 - **The music** is the garden's own tune heard from very far off, slower and with fewer notes, over a low hum, a murmur of radio and a planet snoring.
 - **Room to breathe.** One large thing moves at a time, and some nights everyone's asleep. The stick, the buttons and the menu fade. A small way back down and the camera button stay. With motion reduced, the faces and the company stay and the drifting stops.

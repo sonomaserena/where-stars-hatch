@@ -2,7 +2,7 @@
 
 What [D-122](../../design/decisions.md#d-122--company-for-the-planet-carrying-and-staying-home) might look like on Serena's phone. The status bar and Safari bar are from their own screenshots, and everything between is new.
 
-**Where it stands, December 24, 2026:** waiting for Serena. These are still pictures drawn in Blender. They aren't the game, and speed on a phone is unknown.
+**Where it stands, December 24, 2026:** Serena sees the vision in them. One change for the real thing: the sky should be a shade quieter behind the house. She doesn't need these redrawn. These are still pictures drawn in Blender. They aren't the game, and speed on a phone is unknown.
 
 | Morning, in spring | Night, in winter |
 | --- | --- |
