@@ -1091,3 +1091,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **A few cones** hang on cord hooks in summer, autumn and winter, from the sheet's hook drawing.
 - **The trunk** is a Meshy sculpt, 20 credits. Only its foot shows on the sheet, so the rest is drawn up out of sight.
 - **Evidence:** [the sheet above, the room below](../assets/trees/evidence/mitten-spruce-r01.jpg).
+
+## D-120 · The nightcap, the hollow and the lantern bough
+
+**December 24, 2026.** D-119 followed Muse's drawing, which left out three things from the plan. Serena: "A floppy nightcap, hollow and lantern bough makes it sound so much more fun tho", and she chose Muse for the drawing "because it's most consistent". Her latest word comes before the art (D-075), so there's now a second tree beside the first in the look-dev room, called **Mitten Spruce, nightcap**. **She hasn't seen it yet, and neither tree is in the garden.**
+
+- **The nightcap:** the top tapers and flops over to the left as you face it, with a seam along it.
+- **The hollow:** the plan put it behind the lowest boughs, but the drawn tree stands clear of the ground. So it's a dry, round-topped hollow in the foot of the trunk, and two of the lowest pads part above it. It's a look for now. Whether a hatchling ever curls up in there is still open.
+- **The lantern bough:** one bare bough on the right with PRP-008's brass star lantern, ending in a single upturned mitten, thumb and all. The lantern goes out with the **Lanterns** button (D-022).
+- **Everything else is the drawn tree:** its pads, fur, stitching, seasons and trunk.
+- **Recommended:** this is the one for the garden. The Muse sheet stays the reference for its shape and cloth.
+- **Evidence:** [the drawn tree above, the nightcap below](../assets/trees/evidence/mitten-spruce-nightcap-r01.jpg).

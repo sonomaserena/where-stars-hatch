@@ -30,7 +30,7 @@ export function grove({ pc, app, make, mesh, put, hill, load }) {
   const need = {}, once = (k, f) => need[k] ||= f().catch(e => { delete need[k]; throw e; });
   return {
     // fetch what a tree needs before it's shown
-    ready: id => id === 'bushes' ? Promise.resolve() : Promise.all([once(id, async () => { trunks[id] = readTrunk(await fetch(new URL(PLANTS[id].sheet.slice(0, 3) + '-trunk.bin', location.href)).then(r => { if (!r.ok) throw new Error('no trunk'); return r.arrayBuffer(); })); }), ...(['cloudblossom', 'woodland'].includes(id) ? ['lantern'] : id === 'whispering' ? ['stone', 'mushrooms'] : []).map(n => once(n, async () => { props[n] = { file: await load(n + '.glb', 'container') }; }))]),
+    ready: id => id === 'bushes' ? Promise.resolve() : Promise.all([once(id, async () => { trunks[id] = readTrunk(await fetch(new URL(PLANTS[id].sheet.slice(0, 3) + '-trunk.bin', location.href)).then(r => { if (!r.ok) throw new Error('no trunk'); return r.arrayBuffer(); })); }), ...(['cloudblossom', 'woodland', 'nightcap'].includes(id) ? ['lantern'] : id === 'whispering' ? ['stone', 'mushrooms'] : []).map(n => once(n, async () => { props[n] = { file: await load(n + '.glb', 'container') }; }))]),
     has: id => id === 'bushes' || !!trunks[id],
     show(id, season) {
       for (const k in kept) kept[k].enabled = false; if (!id) return 0; const key = id + season;
