@@ -136,7 +136,7 @@ Paint in ElevenLabs from the approved sheets, compose in the Studio family above
 
 - **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Residents sheet, so I can file it and close out the nine?", she answered "You did well approved".
 - Claude Code painted 12 panels with ElevenLabs, at her direction, from this plan and her approved sheets. The other 9 are her own approved figures, cut out and set side by side at one scale ([lineup script](../../../studio-agent/jobs/COL-024-overview-r01.lineup.py), [Studio job](../../../studio-agent/jobs/COL-024-overview-r01.job.json)). Claude Code was the only reviewer before she saw it.
-- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `COL-024-overview-agent-20261224-101559`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `COL-024-overview-agent-20261224-101559`. Its panels count as approved there (D-110).
 
 Approved output:
 

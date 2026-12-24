@@ -140,7 +140,7 @@ Saved with its brief and guide, approved and pushed. The artwork came later the 
 
 - **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Little Bakery as it stands, so I can file it and start on the grove and hollow?", she answered "Yes and start the grove and hollow".
 - Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the bakery, Mallow, Juniper and Bramble. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-06-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-06-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
-- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-06-supplement-agent-20261224-022401`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-06-supplement-agent-20261224-022401`. Its panels count as approved there (D-110).
 
 Approved output:
 

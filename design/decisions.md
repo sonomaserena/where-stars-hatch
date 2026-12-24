@@ -989,3 +989,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Her rule:** anything new goes in whichever phase it fits best, in the same change that writes it down. A test fails if a part of the game design has no row.
 - **Done means she accepted it.** In the game but not yet seen by her is "To try". Some of it built is "Partly built", and the row says what's missing.
 - **The map** is the first step of Phase 6, when there are more places to find. It had no step before.
+
+## D-110 · One yes is enough
+
+**December 24, 2026. Founder direction.** The Studio kept calling approved sheets "drafts" until each panel was ticked by hand. Serena: "Well I have 0 capacity to go through hundreds of sheets to mark them as approved even tho they all are." Then: "Yes teach the Studio to take my recorded approval".
+
+- **When she approves a finished sheet, its panels are approved in the Studio too.** Nobody asks her to tick them.
+- **It covers the exact pictures she saw.** `concept-art/studio/approvals.json` lists them, panel by panel. Earlier tries of the same sheet stay drafts, and so does any picture changed afterwards. Claude's choice: most of the shared projects are early tries, and trusting the sheet's name alone would have approved those too.
+- **Her own mark on a panel still comes first,** so she can send one back at any time.
+- **Agents still can't approve anything.** The [recording tool](../concept-art/studio/tools/record-approval.mjs) refuses unless the plan already holds her dated approval and names that project. A test fails if an approved sheet is filed without it.
+- **It says nothing about building.** Sizes, moving parts and how a thing runs in the game are still checked separately.

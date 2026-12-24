@@ -26,8 +26,9 @@ import { createTextViewer } from './text-viewer.js';
 import { applyPanelGuide, validatePanelGuide, parsePanelGuide, guideLayout, letteringPlanText } from './panel-guide.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
-import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
+import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, panelBasis, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
   requirementsFromPlan, setRequirements, assetSpec, foundrySeeds, implementationPlan, panelBrief, panelFile, packageRoot, packageReadme, revisionHistory, KNOWN_CATEGORIES } from './production.js';
+import { setRecordedApprovals, sheetApproval, approvedProject } from './approvals.js';
 
 const STUDIO = new URL('../', import.meta.url);
 const REPO_ROOT = new URL('../../', STUDIO); // repository root as served by serve.mjs
@@ -112,7 +113,7 @@ async function openProject(project, { note, stay = false } = {}) {
   if (!stay) showView('sheet'); // stay: the shared workspace swapped the open sheet while you were elsewhere
   refresh(); renderSaveState();
   if (!stay) fitStage(); else state.fitView = true;
-  await loadLibrary().catch(() => null);
+  if (!state.library) { await loadLibrary().catch(() => null); refresh(); } // the library brings the founder's recorded approvals
   const mismatch = linkMismatch(state.project, state.library?.register);
   if (mismatch) toast(`${mismatch.text.split('. ')[0]}. See Handoff → Plan.`);
   else if (note) toast(note);
@@ -271,7 +272,7 @@ function renderShared() {
   $('shared-list').innerHTML = w.projects.length ? w.projects.map((p) => {
     const from = p.origin === 'agent' ? `<i class="sync-chip agent">From ${esc(p.createdBy)}</i>` : '';
     const here = onDevice(p.id) ? '<i class="sync-chip">On this device</i>' : '<i class="sync-chip new">Not on this device yet</i>';
-    return `<div class="draft shared-row" data-shared-row="${esc(p.id)}"><div class="t"><strong>${esc(p.title)}</strong> <span class="chips">${from}${here}</span>
+    return `<div class="draft shared-row" data-shared-row="${esc(p.id)}"><div class="t"><strong>${esc(p.title)}</strong> <span class="chips">${approvedChip(p.id)}${from}${here}</span>
       <div class="muted">${esc(p.template)} · revision ${p.head} · ${esc(when(p.headAt))} · by ${esc(p.headRole === 'agent' ? p.headBy : 'you')}</div></div>
       <button data-shared-open="${esc(p.id)}">Open</button><button class="ghost" data-shared-history="${esc(p.id)}">History</button><button class="ghost" data-shared-trash="${esc(p.id)}">Move to shared trash</button>
       <div class="shared-history" data-history-for="${esc(p.id)}" ${state.sharedHistory?.id === p.id ? '' : 'hidden'}>${state.sharedHistory?.id === p.id ? state.sharedHistory.html : ''}</div></div>`;
@@ -477,12 +478,16 @@ async function renderPalettes() {
   } catch (e) { box.textContent = 'Palettes unavailable: ' + e.message; }
 }
 
+// Her recorded approval (D-110), wherever an older "draft" note would otherwise have the last word.
+const approvedOn = (a) => new Date(`${a.date}T12:00:00`).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' });
+const approvedNote = (p) => { const a = sheetApproval(p); return a ? `<p class="approved-note"><span class="st st-approved">approved</span> You approved this sheet on ${esc(approvedOn(a))}. The note above is from when it was made.</p>` : ''; };
+const approvedChip = (id) => (approvedProject(id) ? '<i class="sync-chip approved">Approved</i>' : '');
 async function renderProjectPanel() {
   const p = state.project;
   const a = p.asset ?? {};
   let html = `${field('Asset code', 'pj-code', a.code ?? '', 'text', 'style="flex:1"')}${field('Asset name', 'pj-title', a.title ?? '', 'text', 'style="flex:1"')}
     ${field('Plan', 'pj-plan', a.plan ?? '', 'text', 'style="flex:1" placeholder="concept-art/engine/plans/…"')}
-    <div class="row"><label>Status</label></div><textarea id="pj-status" style="min-height:48px">${esc(p.status ?? '')}</textarea>
+    <div class="row"><label>Status</label></div><textarea id="pj-status" style="min-height:48px">${esc(p.status ?? '')}</textarea>${approvedNote(p)}
     <div class="row"><button id="placeholders-fill">Fill empty slots with placeholders</button><button id="placeholders-clear">Clear placeholders</button></div>
     <div class="row"><input type="text" id="snapshot-label" placeholder="Name this revision" style="flex:1"><button id="snapshot-save">Save revision</button></div><div id="snapshots" class="muted">…</div>
     <h3 class="ph">Shared palettes <span class="muted">(this device)</span></h3><div id="palette-box" class="muted">…</div>`;
@@ -606,6 +611,7 @@ async function loadLibrary() {
   libraryLoad ??= Promise.all([loadJson('library/index.json'), loadJson('library/production.json')]).then(([lib, prod]) => {
     prod.register = lib.register;
     lib.production = prod;
+    setRecordedApprovals(lib.approvals);
     return (state.library = lib);
   }).finally(() => { libraryLoad = null; });
   return libraryLoad;
@@ -645,7 +651,7 @@ async function renderDrafts({ onlyIfChanged = false } = {}) {
     renderDrafts.sig = sig;
     const last = drafts[0];
     $('home-continue').innerHTML = last ? `<div class="t"><div class="muted">Continue where you left off</div><b>${esc(last.title)}</b><div class="muted">${esc(last.template)} · saved ${new Date(last.updatedAt).toLocaleString()}</div></div><button class="primary" data-draft="${esc(last.id)}">Continue</button>` : '';
-    $('home-drafts').innerHTML = drafts.length ? drafts.map((d) => `<div class="draft"><div class="t"><strong>${esc(d.title)}</strong><span data-sync-chip="${esc(d.id)}">${syncChip(d.id)}</span><div class="muted">${esc(d.template)} · ${new Date(d.updatedAt).toLocaleString()}</div></div><button data-draft="${esc(d.id)}">Open</button><button class="ghost" data-delete-draft="${esc(d.id)}">Delete</button></div>`).join('')
+    $('home-drafts').innerHTML = drafts.length ? drafts.map((d) => `<div class="draft"><div class="t"><strong>${esc(d.title)}</strong>${approvedChip(d.id)}<span data-sync-chip="${esc(d.id)}">${syncChip(d.id)}</span><div class="muted">${esc(d.template)} · ${new Date(d.updatedAt).toLocaleString()}</div></div><button data-draft="${esc(d.id)}">Open</button><button class="ghost" data-delete-draft="${esc(d.id)}">Delete</button></div>`).join('')
       : '<p class="muted">No drafts on this device yet. Every change you make is saved here automatically.</p>';
     $('home-batch').hidden = drafts.length < 2;
     $('home-batch-list').innerHTML = drafts.map((d) => `<label class="row"><input type="checkbox" data-batch-draft="${esc(d.id)}"> <span><b>${esc(d.title)}</b> <span class="muted">${esc(d.assignment ?? d.template)}</span></span></label>`).join('');
@@ -673,7 +679,8 @@ async function renderHome() {
     if (img) { img.onerror = () => img.remove(); img.src = new URL(`previews/${l.id}-${l.pages[0].id}.jpg`, STUDIO).href; }
   }).catch(() => document.querySelector(`img[data-preview="${CSS.escape(e.key)}"]`)?.remove());
   await renderDrafts();
-  const lib = await loadLibrary().catch(() => null);
+  const first = !state.library, lib = await loadLibrary().catch(() => null);
+  if (first && lib) await renderDrafts(); // now the approved sheets are known
   const plans = lib?.plans.filter((p) => ['BRD-001', 'BRD-002', 'BRD-003'].includes(p.code)) ?? [];
   $('experience-plans').innerHTML = plans.length
     ? plans.map((p) => `<button data-open-plan="${esc(p.id)}">${esc(p.title)}</button>`).join('')
@@ -1133,7 +1140,7 @@ function reviewControls(id) {
   const r = p.review;
   const canReview = !['missing', 'empty', 'placeholder', 'hidden'].includes(p.status);
   return `<h3 class="ph">Review ${helpTip('review')}</h3>
-    <div class="row"><span class="st st-${p.status}">${esc(STATUS_TEXT[p.status])}</span>${r ? `<span class="muted">${esc(r.status)} ${new Date(r.at).toLocaleDateString()}${r.stale ? ' · art changed since' : ''}</span>` : ''}</div>
+    <div class="row"><span class="st st-${p.status}">${esc(STATUS_TEXT[p.status])}</span>${r ? `<span class="muted">${esc(r.status)} ${new Date(r.at).toLocaleDateString()}${r.recorded ? ' · you approved the finished sheet' : ''}${r.stale ? ' · art changed since' : ''}</span>` : ''}</div>
     ${canReview ? `<div class="row"><select id="rv-status" aria-label="Review decision">${REVIEW_STATES.map((s) => `<option value="${s}" ${(r && !r.stale ? r.status : 'draft') === s ? 'selected' : ''}>${esc(STATUS_TEXT[s])}</option>`).join('')}</select>
       <input type="text" id="rv-note" placeholder="Note (optional)" value="${esc(r?.note ?? '')}" style="flex:1"></div>
       <div class="row"><button id="rv-save">Record review</button></div>
@@ -1146,6 +1153,8 @@ function renderHandoff() {
   if (!el || !state.project) return;
   const lib = state.library;
   const r = readiness();
+  // Her approval settles the pictures (D-110); what is left is for whoever builds from the sheet.
+  const artSettled = r.state === 'in-review' && sheetApproval(state.project) && !r.counts.draft && !r.counts.needsChanges;
   const id = identityOf(state.project, lib?.register);
   const link = state.project.production?.plan;
   const cur = currentPlan();
@@ -1166,7 +1175,8 @@ function renderHandoff() {
   const assignOpts = (lib?.register?.assignments ?? []).filter((a) => layoutForAssignment(a)?.key === family || a.id === id.assignment)
     .map((a) => `<option value="${esc(a.id)}"></option>`).join('');
   el.innerHTML = `
-    <div class="ready-card rc-${r.state}"><b>${esc(READY_TEXT[r.state])} ${helpTip('readiness')}</b><span>${r.counts.approved} approved · ${r.counts.draft} draft · ${r.counts.needsChanges} to change · ${r.counts.placeholder} placeholder · ${r.counts.missing} missing</span></div>
+    <div class="ready-card rc-${r.state}"><b>${esc(artSettled ? 'Artwork approved, build notes to finish' : READY_TEXT[r.state])} ${helpTip('readiness')}</b><span>${r.counts.approved} approved · ${r.counts.draft} draft · ${r.counts.needsChanges} to change · ${r.counts.placeholder} placeholder · ${r.counts.missing} missing</span></div>
+    ${sheetApproval(state.project) ? `<p class="muted">You approved this sheet on ${esc(approvedOn(sheetApproval(state.project)))}, so its pictures count as approved here.</p>` : ''}
     <p class="muted">${esc(r.disclaimer)}</p>
     ${r.blockers.length ? `<ul class="checks">${r.blockers.map((b) => `<li class="warn">${b.slot ? `<a href="#" data-goto="${esc(b.slot)}">${esc(b.text)}</a>` : esc(b.text)}</li>`).join('')}</ul>` : '<ul class="checks"><li class="ok">No blockers.</li></ul>'}
     ${r.warnings.length ? `<details><summary class="muted">${r.warnings.length} note${r.warnings.length > 1 ? 's' : ''}</summary><ul class="checks">${r.warnings.map((w) => `<li>${w.slot ? `<a href="#" data-goto="${esc(w.slot)}">${esc(w.text)}</a>` : esc(w.text)}</li>`).join('')}</ul></details>` : ''}
@@ -1332,7 +1342,7 @@ async function buildPackage({ deliverTo = 'ready' } = {}) {
   const panelFiles = {};
   for (const x of await collectPanels()) {
     panelFiles[x.p.id] = x.path;
-    await add(x.path, x.blob, 'panel', x.p.status === 'approved' ? 'studio-review' : 'artistic-reference', `${x.p.label} (${x.p.status}), ${x.p.crop.w} × ${x.p.crop.h} source pixels from ${x.p.source.id}`);
+    await add(x.path, x.blob, 'panel', panelBasis(x.p), `${x.p.label} (${x.p.status}), ${x.p.crop.w} × ${x.p.crop.h} source pixels from ${x.p.source.id}`);
   }
   for (const [id, s] of Object.entries(p.sources)) {
     const b = state.sources[id]?.blob;

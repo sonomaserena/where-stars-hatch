@@ -58,7 +58,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | 2. Concept Planner | Read-only plans with status, register assignment, coverage and copyable briefs; a new sheet from a plan inherits identity, status, palette, written specs and proposed requirements; briefs per panel or group; a generation package per sheet, panel or section with inspectable context and chosen references (M5) |
 | 3. Sheet Composer | Full: slots, layers, pages, layout controls, imports, library art, placeholders, exports |
 | 4. Art Direction | Shared design tokens, bundled fonts, vector ornaments, eighteen template families, layout presets and shared palettes |
-| 5. Revisions and approval | Per-slot history and restore, named revisions, slot locks, and a dated founder review per panel (draft, approved, needs changes) that reopens when the art changes; no approval is ever automatic |
+| 5. Revisions and approval | Per-slot history and restore, named revisions, slot locks, and a dated founder review per panel (draft, approved, needs changes) that reopens when the art changes; no approval is ever automatic. When she approves a finished sheet elsewhere, `tools/record-approval.mjs` lists the exact pictures she approved in `approvals.json`, and those panels count as approved (D-110) |
 | 6. Production Handoff | Readiness review, asset spec JSON, production package ZIP with checksummed manifest and a pending Asset Foundry record, vector PDF |
 
 ## Immediate handoff

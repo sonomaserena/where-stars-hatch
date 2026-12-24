@@ -139,7 +139,7 @@ Saved with its brief and guide, approved and pushed. The artwork came later the 
 
 - **Founder artistic verdict: approved, December 24, 2026.** Asked "Is this your Moon Garden?", she answered "Yes and start Lanternwood".
 - Claude Code painted 18 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the Moon Garden, the Gardener, the player and the fox. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-01-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-01-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
-- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-01-supplement-agent-20261224-013459`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-01-supplement-agent-20261224-013459`. Its panels count as approved there (D-110).
 
 Approved output:
 

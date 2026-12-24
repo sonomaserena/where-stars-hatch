@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "PRP-009-light-and-mount-r01",
-  "planSha256": "433eb0d93ca0282be67957677714aae0a9cba548dfed5df33b2129c352755972",
+  "planSha256": "be5bae7db5afb41a01c9b8d5191e060a956ba69f3cb29f4d27fc270e184fd5ff",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {

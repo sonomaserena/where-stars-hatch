@@ -5,6 +5,7 @@
 import { wrapText } from './compose.js';
 import { coverageStatus } from './model.js';
 import { destinationOf, DESTINATION_TEXT } from './register.js';
+import { recordedReview, sheetApproval } from './approvals.js';
 
 export const SPEC_FORMAT = 'wsh-studio-asset-spec';
 export const PACKAGE_FORMAT = 'wsh-studio-package';
@@ -25,6 +26,7 @@ export const BASIS = {
   proposed: 'A written or sampled technical proposal from the plan or the sheet. Unverified until measured.',
   verified: 'A production measurement or decision with recorded evidence (a path in the repository).',
   'studio-review': 'The founder\'s panel review as entered in the Studio. Covers this sheet\'s panel only.',
+  'recorded-approval': 'The founder\'s approval of the finished sheet, recorded in its plan. Covers this picture in this panel.',
   'register-pointer': 'Master Asset Register identity and planning status (D-026). A pointer, not an approval.',
   'plan-record': 'Concept Engine plan file; its own status line records whether and when it was approved.',
 };
@@ -85,7 +87,7 @@ const labelOf = (template, project, slot) => {
 export function reviewOf(project, slotId) {
   const r = project.production?.review?.[slotId];
   const a = project.slots[slotId];
-  if (!r) return null;
+  if (!r) return recordedReview(project, slotId); // her recorded approval of the finished sheet (D-110), if any
   return { ...r, stale: !!a && (a.rev ?? 1) !== r.rev };
 }
 
@@ -114,6 +116,8 @@ export function panels(template, project, sourceStatus = {}) {
       crop: a?.crop ?? null };
   });
 }
+
+export const panelBasis = (p) => (p.status !== 'approved' ? 'artistic-reference' : p.review?.recorded ? 'recorded-approval' : 'studio-review');
 
 export function setReview(project, slotId, status, note = '', at = today()) {
   if (!REVIEW_STATES.includes(status)) throw Error('Unknown review state ' + status);
@@ -275,6 +279,8 @@ export const packageRoot = (project, date = today()) => `${(project.asset?.code 
 
 // ---------- asset spec ----------
 
+const approvalOf = (project) => { const a = sheetApproval(project); return a ? { basis: 'recorded-approval', date: a.date, plan: a.plan } : null; };
+
 export function assetSpec(template, project, { register = null, currentPlan = null, readiness, files = {}, foundryTemplate = null, generatedAt = today() } = {}) {
   const id = identityOf(project, register);
   const plan = project.production?.plan ?? null;
@@ -293,13 +299,13 @@ export function assetSpec(template, project, { register = null, currentPlan = nu
       destination: sheetDestination(template, project, register), destinationText: DESTINATION_TEXT[sheetDestination(template, project, register)] ?? 'unknown: category not resolved',
     },
     plan: plan ? { basis: 'plan-record', ...plan, currentSha256: currentPlan?.sha256 ?? null, copies: files.plan ?? [] } : null,
-    sheet: { project: project.id, revision: project.revision, template: project.template, status: project.status ?? '', pages: template.pages?.map((p) => p.id) ?? [null],
+    sheet: { project: project.id, revision: project.revision, template: project.template, status: project.status ?? '', approval: approvalOf(project), pages: template.pages?.map((p) => p.id) ?? [null],
       files: files.sheets ?? [] },
     written: Object.fromEntries(Object.entries(spec).map(([k, v]) => [k, { basis: 'proposed', source: plan ? `plan ${plan.id}` : null, text: v }])),
     palette: template.slots.filter((s) => s.kind === 'swatch' && project.slots[s.id]?.hex).map((s) => ({ slot: s.id, name: project.slots[s.id].name,
       hex: project.slots[s.id].hex, valueSource: project.slots[s.id].valueSource ?? null, basis: /verified/i.test(project.slots[s.id].valueSource ?? '') ? 'verified' : 'proposed' })),
     requirements: Object.fromEntries(REQUIREMENT_KINDS.map((k) => [k, (project.production?.requirements ?? []).filter((r) => r.kind === k)])),
-    panels: ps.map((p) => ({ ...p, box: undefined, basis: p.status === 'approved' ? 'studio-review' : 'artistic-reference', file: files.panels?.[p.id] ?? null })),
+    panels: ps.map((p) => ({ ...p, box: undefined, basis: panelBasis(p), file: files.panels?.[p.id] ?? null })),
     readiness,
     foundry: ['3d', null].includes(sheetDestination(template, project, register))
       ? { basis: 'proposed', seed: files.foundry ?? [], template: foundryTemplate ? { path: foundryTemplate.path, sha256: foundryTemplate.sha256 } : null,

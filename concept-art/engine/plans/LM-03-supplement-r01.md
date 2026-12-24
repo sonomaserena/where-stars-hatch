@@ -145,7 +145,7 @@ Saved with its brief and guide, approved and pushed. The artwork came later the 
 
 - **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve this sheet, so I can file it as accepted art and start the Little Bakery?", she answered "Yes and start the Little Bakery".
 - Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the paths, the Cartographer, Clover, the axolotl and the moon-coloured beetle. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-03-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-03-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
-- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-03-supplement-agent-20261224-021151`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-03-supplement-agent-20261224-021151`. Its panels count as approved there (D-110).
 
 Approved output:
 

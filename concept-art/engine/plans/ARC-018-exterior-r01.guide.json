@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "ARC-018-exterior-r01",
-  "planSha256": "5ecdd649d33d79b77ad13ac8faa984e3182fd9e8c408b6611f98a6e28825fcee",
+  "planSha256": "2dd6b044ae30bc8010fd845c2638240c27cf773eb656c15517fb8625b3ff5b9a",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {

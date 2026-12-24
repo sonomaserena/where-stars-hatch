@@ -86,6 +86,7 @@ export function searchAssignments(ix, q, list = [...ix.assignments.values()]) {
 
 // ---------- state of one assignment ----------
 
+const APPROVED_VERDICT = /^(founder-)?approved(, [a-z]+ \d{1,2}, \d{4})?$/; // as the plan's review record words it
 // local: [{ id, title, updatedAt, assignment }] drafts on this device (from IndexedDB), may be empty.
 export function assignmentState(prod, ix, id, local = []) {
   const s = ix.assignments.get(id);
@@ -98,7 +99,7 @@ export function assignmentState(prod, ix, id, local = []) {
   const approvedPlan = plan && /^(approved|plan-approved)$/.test(plan.status);
   let stage;
   if (s.status === 'needs-correction' || review?.agent === 'needs correction' || /correction/.test(review?.founder ?? '')) stage = 'needs-correction';
-  else if (/^(approved|founder-approved)$/.test(review?.founder ?? '') || /^(founder-approved|art-approved)$/.test(s.status)) stage = 'art-approved';
+  else if (APPROVED_VERDICT.test(review?.founder ?? '') || /^(founder-approved|art-approved)$/.test(s.status)) stage = 'art-approved';
   else if (output.length) stage = 'awaiting-review';
   else if (approvedPlan) stage = 'awaiting-generation';
   else if (plan) stage = 'plan-draft';

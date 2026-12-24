@@ -126,7 +126,7 @@ Paint in ElevenLabs from the approved sheets, compose in the Studio family above
 
 - **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Nightlight and Lamp sheet, so I can file it and start on the resident lineup, the last one?", she answered "Yes I approve".
 - Claude Code painted 20 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the lights, the furnishings, the beds, the cottage, the bear hatchling and the moth. The other 2 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/PRP-009-light-and-mount-r01.drawings.py), [Studio job](../../../studio-agent/jobs/PRP-009-light-and-mount-r01.job.json)). Claude Code was the only reviewer before she saw it.
-- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `PRP-009-light-and-mount-agent-20261224-095557`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `PRP-009-light-and-mount-agent-20261224-095557`. Its panels count as approved there (D-110).
 
 Approved output:
 

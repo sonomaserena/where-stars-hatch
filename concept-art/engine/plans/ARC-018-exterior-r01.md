@@ -157,7 +157,7 @@ Saved with its brief and guide, approved and pushed; Momo picks it up from the r
 
 - **Founder artistic verdict: approved, December 23, 2026.** "Those are freaking fantastic the face that you thought up to make the roof look like a nested version of Mrs. Birdsongs hair is WILD. Definitely approved push it to main".
 - Claude Code painted 22 panels with ElevenLabs, on the founder's plan and at her direction, using this plan and her approved sheets for the building kit, the bakery, Mrs. Birdsong, Button, the player and the fox. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/ARC-018-exterior-r01.drawings.py), [Studio job](../../../studio-agent/jobs/ARC-018-exterior-r01.job.json)).
-- The editable sheet, with all 33 pictures at full size, is in the Studio's shared Projects as `ARC-018-exterior-agent-20261223-213016`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+- The editable sheet, with all 33 pictures at full size, is in the Studio's shared Projects as `ARC-018-exterior-agent-20261223-213016`. Its panels count as approved there (D-110).
 
 Approved output:
 

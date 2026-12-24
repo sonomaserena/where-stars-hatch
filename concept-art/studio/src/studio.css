@@ -137,6 +137,7 @@ main { flex: 1; min-height: 0; position: relative; }
 .draft .t { flex: 1; min-width: 160px; }
 .chips i.sync-chip { color: var(--muted, #6b5a4e); }
 .chips i.sync-chip.agent { background: #F4E7C9; }
+i.sync-chip.approved { background: #DDE8D2; color: #3F5A34; }
 .chips i.sync-chip.new { border-style: dashed; }
 .shared-history { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 6px; }
 .shared-history .hist { justify-content: space-between; flex-wrap: wrap; }

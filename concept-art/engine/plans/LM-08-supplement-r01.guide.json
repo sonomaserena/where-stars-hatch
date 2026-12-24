@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "LM-08-supplement-r01",
-  "planSha256": "e5a29113e91e0459e30da041e660dad6e969e82f536485a2e5650f726203ba7d",
+  "planSha256": "0855c5bd053fd442977388a4e25e9def371bee4e266915af5c6257f4a65007b4",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {

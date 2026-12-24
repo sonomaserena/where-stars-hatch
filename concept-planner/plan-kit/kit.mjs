@@ -139,7 +139,7 @@ async function finish(id, entry) {
   const run = (cmd, a) => execFileSync(cmd, a, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, NODE_NO_WARNINGS: '1' } });
   try {
     run('node', ['concept-art/studio/tools/build-library.mjs']);
-    run('node', ['--test', 'concept-art/studio/test/layout.test.mjs']);
+    run('node', ['--test', 'concept-art/studio/test/layout.test.mjs', 'concept-art/studio/test/approvals.test.mjs']);
   } catch { fail('finish: the Studio library build or layout test failed; see above. New artwork also needs python3 concept-art/studio/tools/build-thumbs.py.'); }
   console.log(`${id}: finished. Commit the plan, brief, guide, config, register and library index together, push, and verify with git ls-remote.`);
 }
