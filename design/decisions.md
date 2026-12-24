@@ -1115,3 +1115,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Mended after her pictures:** a pinecone hung in mid-air. The bake bends a tree's foot to the planet's curve, and it was bending the lowest boughs' needles, stitches, snow and cones as well, but not the cloth and cords that hold them. Now only what's on the ground follows it.
 - **To see it:** Test room, Start, "By the old Mitten Spruce".
 - **Evidence:** [the garden's own tree in four seasons, and four sleepers](../assets/trees/evidence/mitten-spruce-garden-r01.jpg).
+
+## D-122 · Company for the planet, carrying, and staying home
+
+**December 24, 2026. Founder direction.** Serena: zoomed out, the planet "looks lonely and so isolated". She asked for a cosy, handmade version of it seen from far away, with neighbours, faces, an astronaut and different music, and for hatchlings you can carry and leave at home. Claude built on those ideas and she answered: "I love all of your ideas and approve of them!" She also asked for mock-ups. **None of it is in the game yet.**
+
+- **What it is** is in the game design: [the planet from far away](game-design.md#the-planet-from-far-away), [carrying them](game-design.md#carrying-them) and [at home without you](game-design.md#at-home-without-you).
+- **Where it goes:** 4.16, 2.16 and 3.12 in the [build plan](build-plan.md).
+- **Changed by this:** the Little Universe view was the live planet itself. Now it's a handmade version of it. The garden music also changes out there, which is the one exception to D-032's "keep it continuous".
+- **Faces** go on the planets, the Moon and the pair's two stars. The rest of the stars stay plain, so the sky doesn't stare.
+- **The mock-ups** ([page](../experiments/little-universe/README.md)) sit in Serena's own screenshots. **She hasn't seen them yet.** They're still pictures drawn in Blender, not the game, so nothing is known about speed on a phone.

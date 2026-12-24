@@ -186,6 +186,24 @@ Petting (each family reacts its own way), brushing, and sitting together, which 
 
 Optional pronouns for the creature, and free, reversible renaming, are part of its page (see 11). In a shared garden there is a clear way to agree on a name.
 
+### Carrying them
+
+**Approved direction (D-122, Serena, December 24, 2026).** You can pick a hatchling up whenever you like and carry it about.
+
+- **Each kind feels different in your arms.** The bear is a sandbag hugged to your chest. The fox drapes himself round your neck like a scarf. The bunny rides with her chin on your shoulder, watching where you've been. The axolotl is carried in both hands, like wet soap.
+- **Carry home.** Walk gently for long enough and it gets heavy and its eyes close. Then "Carry home" appears. Tap it, and you walk the whole way back and tuck it in.
+- **The day it's too big.** You go to lift your new Budling, and only the front half leaves the ground.
+
+### At home without you
+
+**Approved direction (D-122, Serena, December 24, 2026).** Crossing the doorstep is the rule. Inside, the little one is off duty and roams as it likes: asleep, playing, or busy with something of its own.
+
+- **It stays** if you carried it in, or told it to go home, go to bed or stay inside. Otherwise it trots out after you.
+- **While you're out,** its small shape shows in the lit window. That's the light you can see from [far away](#the-planet-from-far-away).
+- **When you come back,** something has moved: a cushion dragged to the hearth, or one sock missing. It's never sad that you went, and sometimes it's too asleep to notice you're back.
+- **Sleep comes from the two Moons,** and the game never says so. One person's Moon shapes the nights, the other's the naps. Fire fights it, then drops mid-pounce. Earth keeps the same spot at the same hour. Air takes six short naps in six places. Water only settles near somebody.
+- **It learns your hours.** It usually sleeps at night. But if you always come late, after a week or so it naps earlier and waits up for you.
+
 ## 5 · Growing up
 
 **Approved direction. Every growth stage is free.**
@@ -438,9 +456,23 @@ Our Chart is a celestial atlas, the bond book a hand-bound scrapbook, the field 
 
 - **Wander**, the everyday view for walking and exploring.
 - **Look Closer**, intimate views of characters and objects (see 9).
-- **Little Universe**, the whole live planet framed against the cosmos with a thin atmospheric halo and its landmarks visible, gently turnable, and good for photographs.
+- **Little Universe**, the planet from far away, handmade and in good company (D-122). See [the planet from far away](#the-planet-from-far-away). Gently turnable, and good for photographs.
 
 Trees and roofs that block the view fade selectively, the camera adjusts modestly, and paths stay clear.
+
+### The planet from far away
+
+**Approved direction (D-122, Serena, December 24, 2026).** Her idea: from far off the planet looked lonely, so give it company. Nothing out here can be tapped. It's somewhere to look, take a picture or record a little film. The [two mock-ups](../experiments/little-universe/README.md) show it on her own phone screen.
+
+- **Getting there.** The garden slips behind a band of cloud. When the cloud parts you're in space, whatever the hour, looking at a handmade version of your world. Coming back, you hear the frogs and crickets before the cloud clears.
+- **Your planet** turns its best side to you. It's plump as a pincushion, with an oversized cottage and a lit window. The trees are fewer and smaller, so the house and pond keep the outline. The season, the pond and the Angler's hat stay.
+- **Mrs. Birdsong's telescope** is fat and brass, nearly as tall as the house, and pointed at you.
+- **The neighbours** are the real planets, out of a sewing basket: Jupiter a wound ball of yarn, Saturn in a crocheted doily, Uranus asleep on its side. One big one, a couple of small ones and the Moon at a time, and they take turns on different nights. Most of them doze. Now and then one opens an eye, finds your planet, looks pleased and nods off again.
+- **The Moon** keeps tonight's real phase. A little station sits on it with washing on the line, and an astronaut floats nearby on a long yarn tether. Small ships pass on errands, such as Starpost's.
+- **The galaxy** is unspun wool in the pair's two colours, combed together like the hatchling's coat, from edge to edge.
+- **Two bright stars,** one for each person, are the only stars with faces. Their closest contact decides how they behave. Conjunction: they lean together. Opposition: they gaze at each other across the whole sky. Square: back to back, sneaking looks. Trine: they drift in easy company. Sextile: they take turns winking. The game doesn't explain it.
+- **The music** is the garden's own tune heard from very far off, slower and with fewer notes, over a low hum, a murmur of radio and a planet snoring.
+- **Room to breathe.** One large thing moves at a time, and some nights everyone's asleep. The stick, the buttons and the menu fade. A small way back down and the camera button stay. With motion reduced, the faces and the company stay and the drifting stops.
 
 ### Talking, with their face still in view
 

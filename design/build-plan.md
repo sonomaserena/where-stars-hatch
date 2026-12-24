@@ -17,6 +17,7 @@ Nothing has a deadline now. Meshy carries on: Serena moved to Premium on Decembe
 ## Waiting for Serena
 
 - The five sculpts above.
+- [Two mock-ups](../experiments/little-universe/README.md) of the planet from far away, morning and night (4.16).
 
 This is the only list of what's waiting. Dated notes elsewhere that say "awaiting" are history, so don't ask her from those. When she answers, take it off here and change its row in the same sitting.
 
@@ -83,6 +84,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 | 2.13 | The first three look back when you come near, with their name in gold stitch the first time (D-102) | **Planned** |
 | 2.14 | [The Angler's day and winter](decisions.md#d-101--the-nest-and-where-the-angler-goes): when the rod goes home | **Planned** |
 | 2.15 | More [affection](game-design.md#affection): brushing, and lying in the grass | **Partly built.** You can admire it, sit beside it and tuck it in |
+| 2.16 | [Carrying them](game-design.md#carrying-them), and "Carry home" ([D-122](decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)) | **Planned.** After the player's new hands, 2.3 |
 
 ## Phase 3 · The home
 
@@ -101,6 +103,7 @@ The cottage becomes a real place to live, inside and out. All of it is in the [c
 | 3.9 | The fire and the clock, moved indoors | **Partly built.** The fire and the clock are both accepted. They play on the goodnight card until there's an indoors |
 | 3.10 | [The Garden Orrery](game-design.md#the-garden-orrery) | **Planned** |
 | 3.11 | Bedtime stories, made from one discovery and one chart contact | **Planned** |
+| 3.12 | [At home without you](game-design.md#at-home-without-you): it stays in, sleeps by its two Moons and learns your hours ([D-122](decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)) | **Planned.** After the inside of the cottage, 3.3 |
 
 ## Phase 4 · The living planet
 
@@ -111,7 +114,7 @@ The world stops being a stage set. Weather, seasons, animals and plants carry on
 | 4.1 | The scenery in [Celestial Folkcraft](game-design.md#celestial-folkcraft): ground, trees, dock, hill and orchard, with real materials | **Partly built.** The ground, grass and moss are in the garden ([D-112](decisions.md#d-112--the-ground-grass-and-moss-go-in-the-garden)), and Serena likes them there: "It looks great." Trees and bushes are in the look-dev room, and she calls them "lovely" ([D-114](decisions.md#d-114--trees-and-bushes-loved-and-winter-gets-dressed)). With carved trunks, lanterns and snow they "all still look lovely in all seasons", and one evergreen, T07, has a [concept plan](../concept-art/engine/plans/T07-species-turnaround-r01.md) ([D-115](decisions.md#d-115--the-dressed-trees-accepted-and-one-evergreen-planned)). They're now in the garden ([D-116](decisions.md#d-116--the-trees-and-bushes-go-in-the-garden)), and she says "the trees are good". The one that looked off is mended and they now shade the ground: "it looks good" ([D-117](decisions.md#d-117--the-gardens-trees-accepted-with-shade-under-them)). The evergreen is in too: one old Mitten Spruce with a nightcap, which "has so much character", and three young ones ([D-121](decisions.md#d-121--the-mitten-spruce-goes-in-the-garden-and-somebody-naps-in-it)). Serena has seen them there in winter: "Looks good." Still missing: flowers, and real materials for the cottage, dock, hill and orchard. A [look-dev room](../experiments/lookdev-room/README.md) for trying real cloths, surfaces and hair wools is built, outside the game. Serena approved its textures, stump, moss and grass ([D-111](decisions.md#d-111--the-look-dev-rooms-textures-are-approved)) |
 | 4.2 | Flowers, fungi and woodland plants | **Partly built.** The Moonbell and Cosmos models are approved as art. Neither is in the garden |
 | 4.3 | Four seasons, and a night of its own for each | **Partly built.** Colours, simple decorations and summer fireflies change with the date. The real pieces and the special nights don't exist |
-| 4.4 | [Light and sky](game-design.md#light-sky-and-sound): the pair's own stars, meteors, the dawn rim | **Partly built.** Dusk, night, the real Moon and a first starry sky are in. The Little Universe view needs its finish: [three ways to look](game-design.md#three-ways-to-look) |
+| 4.4 | [Light and sky](game-design.md#light-sky-and-sound): the pair's own stars, meteors, the dawn rim | **Partly built.** Dusk, night, the real Moon and a first starry sky are in. The Little Universe view, one of the [three ways to look](game-design.md#three-ways-to-look), gets its finish in 4.16 |
 | 4.5 | Weather, then puddles | **Planned** |
 | 4.6 | Sixteen kinds of wildlife | **Partly built.** The frog and simple fireflies |
 | 4.7 | [Residents with days of their own](game-design.md#a-world-that-goes-on-without-you) | **Partly built.** Mrs. Birdsong's evening and the Angler's snag nights |
@@ -123,6 +126,7 @@ The world stops being a stage set. Weather, seasons, animals and plants carry on
 | 4.13 | [The Midnight Railway](game-design.md#the-midnight-railway) | **Planned.** The art is approved |
 | 4.14 | What the orchard's apple stand holds in winter ([D-118](decisions.md#d-118--the-garden-music-tells-the-iphone-its-music)) | **Idea.** Serena finds the apples a little off beside bare trees. Hers: a gift, a candy cane or a gingerbread man for the little ones, or nothing at all. Sweets that belong to the holidays go with the "Festive decorations" switch (D-022), so the stand needs something of its own for plain winter too |
 | 4.15 | The hollow in the old Mitten Spruce: stop in front and the little one goes in for a nap ([D-121](decisions.md#d-121--the-mitten-spruce-goes-in-the-garden-and-somebody-naps-in-it)) | **Done.** It works for all four kinds, young and grown. Serena, after an axolotl went in: "Looks good." **Idea** for later, from her joke: brush or tap the tree and it wobbles as if it were ticklish. It doesn't speak |
+| 4.16 | [The planet from far away](game-design.md#the-planet-from-far-away): the handmade planet, its neighbours, the wool galaxy and the faraway music ([D-122](decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)) | **Planned.** The ideas are approved. The two mock-ups are waiting for Serena |
 
 ## Phase 5 · Growing wings
 
