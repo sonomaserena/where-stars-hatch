@@ -144,4 +144,23 @@ A small round clearing in an old storybook wood, handmade in felt, wool, wood an
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. Claude Code paints it with ElevenLabs next. The approved Lanternwood, Mothkeeper, moth, Moonbell, moonleaf, axolotl and lantern sheets all stay as they are. No game change.
+Saved with its brief and guide, approved and pushed. The artwork came later the same day and is recorded below. The approved Lanternwood, Mothkeeper, moth, Moonbell, moonleaf, axolotl and lantern sheets all stay as they are. No game change.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Is this your Lanternwood?", she answered "Yes and start the paths, rests and waymarks".
+- Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for Lanternwood, the Mothkeeper, the moth, the Moonbell and the axolotl. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-02-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-02-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-02-supplement-agent-20261224-015602`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/LM-02-supplement-r01.png` (elevations, plan and section): 5194138 bytes, SHA-256 `aa1b6e714ffff9975b06d846a23f3da78582b9c3b19f708705bcd7c670da2899`.
+- `concept-art/places/LM-02-supplement-r01-page-2.png` (construction, modules and fit): 6121775 bytes, SHA-256 `62cd790623381f679ef0f785677a1350d52ef5e0b1fe2a90708963a0eba468b1`.
+- `concept-art/places/LM-02-supplement-r01-page-3.png` (seasons and states): 10119251 bytes, SHA-256 `1697a2b707e51c9bc7b01423734d2f6249efcadf333595c6c0b60e8e7c773870`.
+
+**Where the approved art differs from the plan or another sheet, the art leads (D-075).**
+
+- Two of the moths around the Mothkeeper wear their crescent on the wing where the moth sheet puts a star. She was told before she approved. The [moth's own sheet](../../environment/WLD-002-anatomy-motion-r01.png) governs how a moth is built.
+- The stretches of ring stones lie in a gentle line on page 2 and in a curve everywhere else. The curve is the one to build.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.

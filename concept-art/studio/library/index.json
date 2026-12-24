@@ -10382,6 +10382,90 @@
    "duplicates": [],
    "dhash": "3355cc8682802503",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-02-supplement-r01.png",
+   "folder": "places",
+   "code": "LM-02",
+   "title": "Supplement R01",
+   "bytes": 5194138,
+   "sha256": "aa1b6e714ffff9975b06d846a23f3da78582b9c3b19f708705bcd7c670da2899",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/aa1b6e714ffff997.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-02-supplement-agent-20261224-015602-elevations@2x.png"
+   },
+   "plans": [
+    "LM-02-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-02-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "334e4f0f2e2ed9db",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-02-supplement-r01-page-2.png",
+   "folder": "places",
+   "code": "LM-02",
+   "title": "Supplement R01 Page 2",
+   "bytes": 6121775,
+   "sha256": "62cd790623381f679ef0f785677a1350d52ef5e0b1fe2a90708963a0eba468b1",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/62cd790623381f67.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-02-supplement-agent-20261224-015602-construction@2x.png"
+   },
+   "plans": [
+    "LM-02-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-02-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "33f3b33241491b85",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-02-supplement-r01-page-3.png",
+   "folder": "places",
+   "code": "LM-02",
+   "title": "Supplement R01 Page 3",
+   "bytes": 10119251,
+   "sha256": "1697a2b707e51c9bc7b01423734d2f6249efcadf333595c6c0b60e8e7c773870",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/1697a2b707e51c9b.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-02-supplement-agent-20261224-015602-states@2x.png"
+   },
+   "plans": [
+    "LM-02-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-02-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "33aca327e6c61223",
+   "similar": []
   }
  ],
  "plans": [
@@ -76192,7 +76276,7 @@
    "assignment": "LM-02-supplement",
    "sha256": {
     "json": "38125cde6176ced81fed830a9065e5e7b34965d35d1daeb30becd7d794dd262e",
-    "markdown": "2bc8122ddaacac13e91cc9b73c8daa8bcd9350791856dcbebecd820f4a24ae11"
+    "markdown": "fef5769d663a5f2a3c282876559cd20b9409ce98875be95f900a20c8d10b8925"
    },
    "spec": {
     "identity": "Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.",
@@ -76247,13 +76331,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-02-supplement-r01.guide.json",
-    "sha256": "119a64615d65a65a39b8899582a0b0888c60d818a33f8008cc24fe26d8ba2dcd",
+    "sha256": "77e48210c088b9156a351b0954065870fc28c4f600b1813f9d15211c4f161d4f",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-02-supplement-r01",
-     "planSha256": "2bc8122ddaacac13e91cc9b73c8daa8bcd9350791856dcbebecd820f4a24ae11",
+     "planSha256": "fef5769d663a5f2a3c282876559cd20b9409ce98875be95f900a20c8d10b8925",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -90128,7 +90212,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "3e263328ca31fac9cbd2497990d14c058a640394c54c739fdd2f9278ed2b304d",
+  "sha256": "c2264a3a4d9127064035aef5eefead68829d65b0fd3ef5e824ad86787cbc6395",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -93743,9 +93827,12 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "referencePaths": [
-     "concept-art/places/LM-02-lanternwood.png"
+     "concept-art/places/LM-02-lanternwood.png",
+     "concept-art/places/LM-02-supplement-r01.png",
+     "concept-art/places/LM-02-supplement-r01-page-2.png",
+     "concept-art/places/LM-02-supplement-r01-page-3.png"
     ],
     "planPaths": [
      "concept-art/engine/plans/LM-02-supplement-r01.md"
