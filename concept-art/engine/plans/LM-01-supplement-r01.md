@@ -11,7 +11,7 @@
 
 ### 1. What this sheet is
 
-The approved Moon Garden sheet shows the garden beautifully from the front: morning, dusk and night, all four seasons, and the bed filling up. It never shows the back of the bench, what's under the flowers, how the pieces meet, or what a planting looks like in the days before it blooms. This sheet draws only those things.
+The approved Moon Garden sheet shows the garden beautifully from the front: morning, dusk and night, all four seasons, and the bed filling up. It never shows the back of the bench, what's under the flowers, how the pieces meet, what the bed looks like before anyone has planted in it, or what a planting looks like in the days before it blooms. This sheet draws only those things.
 
 It also settles two places where the approved sheet disagrees with itself. In the painting the bench stands inside the bed; in the plan from above it sits outside, across the wooden rim. And the scale drawing makes the bed three and a half dolls across, while the painting shows something about two dolls across, small enough to lean over.
 
@@ -46,11 +46,13 @@ Sources, inspected by Claude Code on 2026-12-24:
 
 **The middle stone** is the hatchling's. It's too far for a doll's short stride, but a hatchling can tiptoe along a cord, one paw after another, and sit there with flowers on every side.
 
-**A planting, day by day.** First a small patted mound, with two fingertip dents. Then a pair of round leaves. Then a closed green bud showing one thread of colour at its tip. Then the flower. When the Moon has come back to one of your birth Moons, two flowers open on the one stem. The flower's colour never changes once it's there.
+**The empty bed.** On the first visit nothing has been planted. The approved sheet's barest view already has a seedling in every plot, so this one shows the bed waiting: clean raked soil, and nothing else.
+
+**A planting, day by day.** First a small patted mound, with one fingertip dent where the seed went in. Then a pair of round leaves. Then a closed green bud showing one thread of colour at its tip. Then the flower. When the Moon has come back to one of your birth Moons, two flowers open on the one stem. The flower's colour never changes once it's there.
 
 ### 4. Exact Studio arrangement — architecture-documentation@1
 
-Three pages: elevations with `materials` 8; construction with `joins` 3 and `modules` 4, furniture hidden; states with `seasons` 1, `states` 5 and `settings` 1. Diagrams are supplied vector drawings drafted from §3. Generated panels carry no text or glyphs and all show the same garden.
+Three pages: elevations with `materials` 8; construction with `joins` 3 and `modules` 4, furniture hidden; states with `seasons` 2, `states` 5 and `settings` 1. Diagrams are supplied vector drawings drafted from §3. Generated panels carry no text or glyphs and all show the same garden.
 
 **Page 1 — The garden from the other side**
 
@@ -82,8 +84,9 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 
 **Page 3 — A planting, and a winter**
 
-- **Under snow** (generate; `states.seasons.season-1`): The same garden close up on a still winter morning from the front, soft snow lying in one plump cushion on the middle stone, along the wooden rim, on the bench seat and on the caps of the fieldstones, a light dusting on the soil, and all the felt flowers still open and bright above it.
-- **Just planted** (plate growth; `states.states.state-1`): One plot close up at soil level: a small, freshly patted round mound of dark felt soil with two little fingertip dents in it, nothing showing yet.
+- **The first spring** (generate; `states.seasons.season-1`): The garden before anything has been planted, from the front on a bright spring morning: all twelve plots bare, dark, freshly raked felt soil between the green cords, the middle stone, rim, bench and mossy stones as ever, and spring flowers out in the meadow beyond but not one in the bed.
+- **Under snow** (generate; `states.seasons.season-2`): The same garden close up on a still winter morning from the front, soft snow lying in one plump cushion on the middle stone, along the wooden rim, on the bench seat and on the caps of the fieldstones, a light dusting on the soil, and all the felt flowers still open and bright above it.
+- **Just planted** (plate growth; `states.states.state-1`): One plot close up at soil level: a small, freshly patted round mound of dark felt soil with one little fingertip dent in the top, nothing showing yet.
 - **Two leaves** (plate growth; `states.states.state-2`): The same place, a short pale green stem with two small round leaves.
 - **A thread of colour** (plate growth; `states.states.state-3`): The same place, a taller stem with four leaves and one closed green bud, a thin line of lavender showing at its tip.
 - **In bloom** (plate growth; `states.states.state-4`): The same place, one open lavender flower with a yellow centre on that stem.
@@ -126,7 +129,7 @@ The art's warm light pulls every sampled colour toward honey. Moss is green, and
 
 ## Image-generation brief
 
-A small round flower garden beside a storybook cottage, handmade in felt, wood and stone, exactly matching the approved Moon Garden sheet. Twelve wedge-shaped plots of dark brown felt soil surround one round pale stone, divided by soft green cords. A honey-coloured wooden rim with round pegs holds them, inside a ring of rounded fieldstones, some bare and some mossy. Large five- and six-petalled felt flowers with yellow centres grow in pink, coral, butter, lavender, blue and cream. A small grey-green painted bench with a rounded back stands across the rim, its front legs on the wood and its back legs on flat stones outside, facing the middle. One yellow star-flower decorates the front of its back; the reverse is plain boards. Show the garden from behind the bench in morning light; one plot lifted out like a slice of cake; the Gardener sitting on the bench; close studies of the joins and separate pieces; one plot at five moments from a patted mound to a double bloom; the garden under snow with its flowers still open; and the player planting by moonlight while a fox hatchling sits on the middle stone. Soft light, matte visible fibre, parchment ground for studies. No zodiac signs, no text.
+A small round flower garden beside a storybook cottage, handmade in felt, wood and stone, exactly matching the approved Moon Garden sheet. Twelve wedge-shaped plots of dark brown felt soil surround one round pale stone, divided by soft green cords. A honey-coloured wooden rim with round pegs holds them, inside a ring of rounded fieldstones, some bare and some mossy. Large five- and six-petalled felt flowers with yellow centres grow in pink, coral, butter, lavender, blue and cream. A small grey-green painted bench with a rounded back stands across the rim, its front legs on the wood and its back legs on flat stones outside, facing the middle. One yellow star-flower decorates the front of its back; the reverse is plain boards. Show the garden from behind the bench in morning light; one plot lifted out like a slice of cake; the Gardener sitting on the bench; close studies of the joins and separate pieces; one plot at five moments from a patted mound to a double bloom; the bed on its first spring morning with nothing planted; the garden under snow with its flowers still open; and the player planting by moonlight while a fox hatchling sits on the middle stone. Soft light, matte visible fibre, parchment ground for studies. No zodiac signs, no text.
 
 ## Handoff
 

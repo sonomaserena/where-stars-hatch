@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "LM-01-supplement-r01",
-  "planSha256": "c73d55d39dd81feaec79c71ffb5a002ae5ce0638cf93ae100f91f6366cb06d46",
+  "planSha256": "bab1c4a14f5f53545ec71d049ab3e92b2b5083b98fe45a6ed874b9774c88bd74",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {
@@ -10,7 +10,7 @@
       "materials": 8,
       "joins": 3,
       "modules": 4,
-      "seasons": 1,
+      "seasons": 2,
       "states": 5,
       "settings": 1
     },
@@ -98,7 +98,7 @@
     "elevations.sidebar.sources-text": "LM-01 supplement r01 · source 18cb53d · LM-01, CH-17, CH-10, CH-04 · D-066, D-075.",
     "elevations.elevations.note": "Same garden from every side · provisional",
     "construction.modules.note": "Separate pieces of the same garden",
-    "states.seasons.note": "Winter adds snow and takes nothing",
+    "states.seasons.note": "Before the first planting, and in winter",
     "states.states.note": "One planting, day by day",
     "states.production-notes.text": "Sizes and placement are provisional. No sign, glyph or number marks any plot. A flower keeps the colour it opened with. Nothing here wilts, and winter only adds snow."
   },
@@ -375,6 +375,21 @@
     },
     "states.seasons.season-1": {
       "mode": "generate",
+      "label": "The first spring",
+      "required": true,
+      "subject": "The garden before anything has been planted, from the front on a bright spring morning: all twelve plots bare, dark, freshly raked felt soil between the green cords, the middle stone, rim, bench and mossy stones as ever, and spring flowers out in the meadow beyond but not one in the bed.",
+      "purpose": "The first spring",
+      "from": "LM-01 supplement plan §4",
+      "references": [
+        "garden"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs or astrological glyphs, plant labels or markers, wilted or dead flowers, a second bench, a bench standing inside the flower plots, fountains, statues, added lanterns, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.seasons.season-2": {
+      "mode": "generate",
       "label": "Under snow",
       "required": true,
       "subject": "The same garden close up on a still winter morning from the front, soft snow lying in one plump cushion on the middle stone, along the wooden rim, on the bench seat and on the caps of the fieldstones, a light dusting on the soil, and all the felt flowers still open and bright above it.",
@@ -392,7 +407,7 @@
       "mode": "plate",
       "label": "Just planted",
       "required": true,
-      "subject": "One plot close up at soil level: a small, freshly patted round mound of dark felt soil with two little fingertip dents in it, nothing showing yet.",
+      "subject": "One plot close up at soil level: a small, freshly patted round mound of dark felt soil with one little fingertip dent in the top, nothing showing yet.",
       "purpose": "Just planted",
       "from": "LM-01 supplement plan §4",
       "group": "growth"
