@@ -1,0 +1,163 @@
+{
+ "plan": "LM-06-supplement-r01",
+ "family": "architecture-documentation@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  },
+  "hiddenSections": [
+   "furniture"
+  ],
+  "hiddenPages": []
+ },
+ "from": "LM-06 supplement plan §4",
+ "consistency": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
+ "references": [
+  {
+   "id": "bakery",
+   "path": "concept-art/places/LM-06-little-bakery.png",
+   "role": "Approved Little Bakery: building, thatch, half-door, window, awning, sign, bench, basket and pot. Match them exactly.",
+   "required": true
+  },
+  {
+   "id": "mallow",
+   "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "role": "Accepted Mallow. Keep face, chestnut curls, peach daisy bandana, honey knit, cream apron with floral pocket, rose shorts, tan shoes and floury cheek exactly.",
+   "required": false
+  },
+  {
+   "id": "mallow-acting",
+   "path": "concept-art/characters/CH-22-expressions-r01.png",
+   "role": "Accepted faces and gestures for Mallow, with the flowered bowl, tray and recipe book.",
+   "required": false
+  },
+  {
+   "id": "juniper",
+   "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+   "role": "Accepted Juniper. Keep copper curls with pencil and leaf, striped mustard sleeves, russet dungarees with patches and mismatched boots exactly.",
+   "required": false
+  },
+  {
+   "id": "bramble",
+   "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "role": "Accepted Bramble. Keep brown cap, white beard, plum check shirt, ochre leather apron, olive trousers and brown boots exactly.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "bakery"
+   ],
+   "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+   "match": "elevations.elevations.three-quarter"
+  },
+  "supplied": {
+   "references": [
+    "bakery"
+   ],
+   "exclude": "Shading, painted illustration. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "elevations.section.cutaway": {
+   "references": [
+    "bakery",
+    "mallow-acting"
+   ]
+  },
+  "elevations.scale.with-resident": {
+   "references": [
+    "bakery",
+    "mallow",
+    "mallow-acting"
+   ]
+  },
+  "states.seasons.season-1": {
+   "references": [
+    "bakery",
+    "mallow",
+    "juniper"
+   ]
+  },
+  "states.seasons.season-2": {
+   "references": [
+    "bakery",
+    "mallow",
+    "bramble"
+   ]
+  },
+  "states.settings.setting-1": {
+   "references": [
+    "bakery",
+    "mallow",
+    "juniper"
+   ]
+  },
+  "states.settings.setting-2": {
+   "references": [
+    "bakery",
+    "mallow"
+   ]
+  }
+ },
+ "text": {
+  "elevations.header.title": "LM-06 — Little Bakery",
+  "elevations.header.kicker": "SUPPLEMENT · R01",
+  "elevations.footer.status": "LM-06 supplement r01 · approved plan · sizes provisional.",
+  "elevations.sidebar.identity-text": "What's behind the half-door, and how to tell what kind of day Mallow is having.",
+  "elevations.sidebar.basis-text": "The approved bakery sheet leads. It measures in player heights, turned into metres here for a 1.7 m doll. Not tried in the game.",
+  "elevations.sidebar.scale-text": "Roof ridge 4.1 m. Doorway 2.5 m. Half-door and sill 1.2 m. Front 5.1 m wide. Alcove 1.2 m deep.",
+  "elevations.sidebar.sources-text": "LM-06 supplement r01 · source 34b9884 · LM-06, CH-22, CH-20, CH-21 · D-066, D-075, D-101.",
+  "elevations.elevations.note": "The same building, with the alcove filled in",
+  "construction.modules.note": "There are always two trays",
+  "states.seasons.note": "Apples in autumn, pudding in winter",
+  "states.states.note": "One doorway, one day"
+ },
+ "groups": {
+  "joins": {
+   "subject": "Three close studies on the front of the bakery, same soft light and closeness.",
+   "purpose": "The worn edge people lean on, how the awning hangs, and how the sign swings."
+  },
+  "pieces": {
+   "subject": "Four separate pieces of the bakery, each alone on plain parchment, same light and angle.",
+   "purpose": "The pieces a modeller builds."
+  },
+  "day": {
+   "subject": "The half-door at five moments of one day, camera and building unchanged, only the light, weather and door changing.",
+   "purpose": "What the door tells you from the path."
+  }
+ },
+ "brief": {
+  "code": "LM-06",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Little Bakery — supplement",
+  "materials": "Cream plaster felt; golden knitted thatch; honey wood; rounded fieldstone; glazed blue pot; pink and cream stitched cotton; brass fittings; oven with stone foot and plaster dome; pewter trays. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: roof ridge 4.1 m, doorway 2.5 m, lower half-door 1.2 m, sill 1.2 m, front 5.1 m wide, body about 3 m deep, alcove 1.2 m deep, bench seat 0.45 m. Starting proportions, not measurements.",
+  "states": "First light; autumn apples arriving; winter pudding on the bench; the doorway before dawn, open, in rain, shut with the boots tag, and shut for the night; Juniper surprised; Mallow walking in the rain.",
+  "clearances": "The upper half of the door opens outward and lies against the wall, clear of the sign and the basket. Path to the door clear. Nobody enters. Bench clear of the door.",
+  "variation": "Hour, season, weather, whether the door is open, whether the tag is out, and what is on the second tray. The building never changes.",
+  "sourceStatus": "Adds to the approved LM-06 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.",
+  "sourceCommit": "34b9884",
+  "references": [
+   "concept-art/places/LM-06-little-bakery.png",
+   "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "concept-art/characters/CH-22-expressions-r01.png",
+   "concept-art/characters/CH-20-identity-turnaround-r01.png",
+   "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "design/game-design.md",
+   "design/narrative/Volume-II-Wider-Community.md",
+   "design/narrative/Volume-III-A-Living-Community.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/architecture-documentation.layout.json"
+  ]
+ }
+}

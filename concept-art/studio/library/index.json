@@ -1005,7 +1005,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "6F9E19D1-EABE-4C13-B1E8-C0754EEAE644.PNG"
    },
-   "plans": [],
+   "plans": [
+    "LM-06-supplement-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -77579,6 +77581,632 @@
    }
   },
   {
+   "id": "LM-06-supplement-r01",
+   "code": "LM-06",
+   "revision": 1,
+   "category": "architecture",
+   "title": "Little Bakery — supplement",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/LM-06-supplement-r01.md",
+   "json": "concept-art/engine/plans/LM-06-supplement-r01.json",
+   "references": [
+    {
+     "path": "concept-art/places/LM-06-little-bakery.png",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "concept-art/characters/CH-22-expressions-r01.png",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "design/narrative/Volume-II-Wider-Community.md",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "design/narrative/Volume-III-A-Living-Community.md",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+     "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+     "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    }
+   ],
+   "brief": "LM-06-r01 · Little Bakery — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-06-little-bakery.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-22-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-22-expressions-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-20-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/characters/CH-21-identity-turnaround-r01.png@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/game-design.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/narrative/Volume-II-Wider-Community.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/narrative/Volume-III-A-Living-Community.md@34b9884a12f7a465f702c3e2742709db0081b29a\ndesign/decisions.md@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/engine/coverage.json@34b9884a12f7a465f702c3e2742709db0081b29a\nconcept-art/studio/templates/architecture-documentation.layout.json@34b9884a12f7a465f702c3e2742709db0081b29a\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.\nmaterials: Cream plaster felt; golden knitted thatch; honey wood; rounded fieldstone; glazed blue pot; pink and cream stitched cotton; brass fittings; oven with stone foot and plaster dome; pewter trays. Matte, visible fibre.\nscale: For a 1.7 m doll: roof ridge 4.1 m, doorway 2.5 m, lower half-door 1.2 m, sill 1.2 m, front 5.1 m wide, body about 3 m deep, alcove 1.2 m deep, bench seat 0.45 m. Starting proportions, not measurements.\nstates: First light; autumn apples arriving; winter pudding on the bench; the doorway before dawn, open, in rain, shut with the boots tag, and shut for the night; Juniper surprised; Mallow walking in the rain.\nclearances: The upper half of the door opens outward and lies against the wall, clear of the sign and the basket. Path to the door clear. Nobody enters. Bench clear of the door.\nvariation: Hour, season, weather, whether the door is open, whether the tag is out, and what is on the second tray. The building never changes.\nsourceStatus: Adds to the approved LM-06 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "supplement",
+   "assignment": "LM-06-supplement",
+   "sha256": {
+    "json": "1dd957e46c3ac319c29b29b9099478a63543994ee0f16e1853f2c095e7189334",
+    "markdown": "7c889a681d4ee1e4d78f560f6d07400a07cfd2a4e77b11491d1b2525001f6b99"
+   },
+   "spec": {
+    "identity": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
+    "materials": "Cream plaster felt; golden knitted thatch; honey wood; rounded fieldstone; glazed blue pot; pink and cream stitched cotton; brass fittings; oven with stone foot and plaster dome; pewter trays. Matte, visible fibre.",
+    "scale": "For a 1.7 m doll: roof ridge 4.1 m, doorway 2.5 m, lower half-door 1.2 m, sill 1.2 m, front 5.1 m wide, body about 3 m deep, alcove 1.2 m deep, bench seat 0.45 m. Starting proportions, not measurements.",
+    "states": "First light; autumn apples arriving; winter pudding on the bench; the doorway before dawn, open, in rain, shut with the boots tag, and shut for the night; Juniper surprised; Mallow walking in the rain.",
+    "clearances": "The upper half of the door opens outward and lies against the wall, clear of the sign and the basket. Path to the door clear. Nobody enters. Bench clear of the door.",
+    "variation": "Hour, season, weather, whether the door is open, whether the tag is out, and what is on the second tray. The building never changes.",
+    "sourceStatus": "Adds to the approved LM-06 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+   },
+   "palette": [
+    {
+     "name": "Thatch gold",
+     "hex": "#E8980B",
+     "basis": "Sampled from the thatch swatch on LM-06; not final"
+    },
+    {
+     "name": "Plaster cream",
+     "hex": "#FBD5A9",
+     "basis": "Sampled from the plaster swatch on LM-06; not final"
+    },
+    {
+     "name": "Honey wood",
+     "hex": "#B06533",
+     "basis": "Sampled from the painted wood swatch on LM-06; not final"
+    },
+    {
+     "name": "Fieldstone",
+     "hex": "#A37864",
+     "basis": "Sampled from the fieldstone swatch on LM-06; not final"
+    },
+    {
+     "name": "Pot blue",
+     "hex": "#76767F",
+     "basis": "Sampled from the ceramic swatch on LM-06; not final"
+    },
+    {
+     "name": "Awning pink",
+     "hex": "#F7A892",
+     "basis": "Sampled from the cotton swatch on LM-06; not final"
+    },
+    {
+     "name": "Awning cream",
+     "hex": "#FCE5A4",
+     "basis": "Sampled from the awning on LM-06; not final"
+    },
+    {
+     "name": "Oven glow",
+     "hex": "#F5A92D",
+     "basis": "Sampled from the lit side window on LM-06; not final"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/LM-06-supplement-r01.guide.json",
+    "sha256": "f237c37b79d9000fc7a14f33256755cd2028b69ca6af97c156961ddf4f5468da",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "LM-06-supplement-r01",
+     "planSha256": "7c889a681d4ee1e4d78f560f6d07400a07cfd2a4e77b11491d1b2525001f6b99",
+     "family": "architecture-documentation@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "materials": 8,
+       "joins": 3,
+       "modules": 4,
+       "seasons": 2,
+       "states": 5,
+       "settings": 2
+      },
+      "hiddenSections": [
+       "furniture"
+      ],
+      "hiddenPages": []
+     },
+     "consistency": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
+     "swatches": {
+      "elevations.materials.swatch-1": {
+       "name": "Thatch gold",
+       "hex": "#E8980B",
+       "valueSource": "Sampled from the thatch swatch on LM-06; not final"
+      },
+      "elevations.materials.swatch-2": {
+       "name": "Plaster cream",
+       "hex": "#FBD5A9",
+       "valueSource": "Sampled from the plaster swatch on LM-06; not final"
+      },
+      "elevations.materials.swatch-3": {
+       "name": "Honey wood",
+       "hex": "#B06533",
+       "valueSource": "Sampled from the painted wood swatch on LM-06; not final"
+      },
+      "elevations.materials.swatch-4": {
+       "name": "Fieldstone",
+       "hex": "#A37864",
+       "valueSource": "Sampled from the fieldstone swatch on LM-06; not final"
+      },
+      "elevations.materials.swatch-5": {
+       "name": "Pot blue",
+       "hex": "#76767F",
+       "valueSource": "Sampled from the ceramic swatch on LM-06; not final"
+      },
+      "elevations.materials.swatch-6": {
+       "name": "Awning pink",
+       "hex": "#F7A892",
+       "valueSource": "Sampled from the cotton swatch on LM-06; not final"
+      },
+      "elevations.materials.swatch-7": {
+       "name": "Awning cream",
+       "hex": "#FCE5A4",
+       "valueSource": "Sampled from the awning on LM-06; not final"
+      },
+      "elevations.materials.swatch-8": {
+       "name": "Oven glow",
+       "hex": "#F5A92D",
+       "valueSource": "Sampled from the lit side window on LM-06; not final"
+      }
+     },
+     "references": [
+      {
+       "id": "bakery",
+       "path": "concept-art/places/LM-06-little-bakery.png",
+       "role": "Approved Little Bakery: building, thatch, half-door, window, awning, sign, bench, basket and pot. Match them exactly.",
+       "required": true
+      },
+      {
+       "id": "mallow",
+       "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+       "role": "Accepted Mallow. Keep face, chestnut curls, peach daisy bandana, honey knit, cream apron with floral pocket, rose shorts, tan shoes and floury cheek exactly.",
+       "required": false
+      },
+      {
+       "id": "mallow-acting",
+       "path": "concept-art/characters/CH-22-expressions-r01.png",
+       "role": "Accepted faces and gestures for Mallow, with the flowered bowl, tray and recipe book.",
+       "required": false
+      },
+      {
+       "id": "juniper",
+       "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+       "role": "Accepted Juniper. Keep copper curls with pencil and leaf, striped mustard sleeves, russet dungarees with patches and mismatched boots exactly.",
+       "required": false
+      },
+      {
+       "id": "bramble",
+       "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+       "role": "Accepted Bramble. Keep brown cap, white beard, plum check shirt, ochre leather apron, olive trousers and brown boots exactly.",
+       "required": false
+      }
+     ],
+     "text": {
+      "elevations.header.title": "LM-06 — Little Bakery",
+      "elevations.header.kicker": "SUPPLEMENT · R01",
+      "elevations.footer.status": "LM-06 supplement r01 · approved plan · sizes provisional.",
+      "elevations.sidebar.identity-text": "What's behind the half-door, and how to tell what kind of day Mallow is having.",
+      "elevations.sidebar.basis-text": "The approved bakery sheet leads. It measures in player heights, turned into metres here for a 1.7 m doll. Not tried in the game.",
+      "elevations.sidebar.scale-text": "Roof ridge 4.1 m. Doorway 2.5 m. Half-door and sill 1.2 m. Front 5.1 m wide. Alcove 1.2 m deep.",
+      "elevations.sidebar.sources-text": "LM-06 supplement r01 · source 34b9884 · LM-06, CH-22, CH-20, CH-21 · D-066, D-075, D-101.",
+      "elevations.elevations.note": "The same building, with the alcove filled in",
+      "construction.modules.note": "There are always two trays",
+      "states.seasons.note": "Apples in autumn, pudding in winter",
+      "states.states.note": "One doorway, one day",
+      "states.production-notes.text": "Nobody goes in. The alcove is as deep as one long step. Two trays, always. Boots on the door mean Mallow is out walking. Nothing here is for sale."
+     },
+     "groups": {
+      "joins": {
+       "subject": "Three close studies on the front of the bakery, same soft light and closeness.",
+       "purpose": "The worn edge people lean on, how the awning hangs, and how the sign swings.",
+       "panels": [
+        "construction.joins.join-1",
+        "construction.joins.join-2",
+        "construction.joins.join-3"
+       ]
+      },
+      "pieces": {
+       "subject": "Four separate pieces of the bakery, each alone on plain parchment, same light and angle.",
+       "purpose": "The pieces a modeller builds.",
+       "panels": [
+        "construction.modules.module-1",
+        "construction.modules.module-2",
+        "construction.modules.module-3",
+        "construction.modules.module-4"
+       ]
+      },
+      "day": {
+       "subject": "The half-door at five moments of one day, camera and building unchanged, only the light, weather and door changing.",
+       "purpose": "What the door tells you from the path.",
+       "panels": [
+        "states.states.state-1",
+        "states.states.state-2",
+        "states.states.state-3",
+        "states.states.state-4",
+        "states.states.state-5"
+       ]
+      }
+     },
+     "panels": {
+      "elevations.elevations.front": {
+       "mode": "supplied",
+       "label": "Front",
+       "required": true,
+       "subject": "Outline of the front with the upper door open: sign, half-door, oven mouth and shelves seen through it, window with two trays, awning, bench, basket, chimney.",
+       "purpose": "Front",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.side": {
+       "mode": "supplied",
+       "label": "Side",
+       "required": true,
+       "subject": "Outline of the chimney side at the same scale, with its small shuttered window, the awning in profile and the bench.",
+       "purpose": "Side",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.rear": {
+       "mode": "supplied",
+       "label": "Rear",
+       "required": true,
+       "subject": "Outline of the back at the same scale: plain wall, one shuttered window, chimney now on the left.",
+       "purpose": "Rear",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.three-quarter": {
+       "mode": "generate",
+       "label": "First light",
+       "required": true,
+       "subject": "The whole bakery from its front left corner in the blue-lavender quiet before sunrise, dew on the grass, the upper half of the door standing open and deep gold oven light pouring out of the doorway across the stepping stones, a thin curl of smoke rising straight up from the chimney, the lace curtains lit from behind, one tray already on the sill. Nobody in sight.",
+       "purpose": "First light",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio."
+      },
+      "elevations.plan.floor-plan": {
+       "mode": "supplied",
+       "label": "From above",
+       "required": true,
+       "subject": "Plan with the roof off: the thick wall, the shallow alcove with oven, worktable and Mallow's standing place, the door swinging outward against the wall, window sill, bench, basket, sign, and the stepping stones up to the door.",
+       "purpose": "From above",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.section": {
+       "mode": "supplied",
+       "label": "Through the middle",
+       "required": true,
+       "subject": "A cut from front to back through the doorway: a doll outside at the half-door, Mallow inside, the oven, the thatch above, and the back wall one long step in.",
+       "purpose": "Through the middle",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.cutaway": {
+       "mode": "generate",
+       "label": "The whole of it",
+       "required": true,
+       "subject": "The alcove on its own like a doll's house room with the front wall taken away, on plain parchment: at the right a small domed oven of fieldstone and cream plaster with a round glowing mouth, along the back a honey-wood worktable with the flowered bowl, rolling pin and yellow recipe book, two shelves of jars above, a string of dried apple rings, a cream apron on a peg, flour everywhere on the floor. Nobody there.",
+       "purpose": "The whole of it",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery",
+        "mallow-acting"
+       ],
+       "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.with-resident": {
+       "mode": "generate",
+       "label": "One more pinch",
+       "required": true,
+       "subject": "Seen from outside over the closed lower half of the door: Mallow, exactly as approved, at the worktable, sprinkling a pinch of pepper into the flowered bowl with a private corner smile, lids lowered, the flour smudge on their cheek, oven light on one side of their face.",
+       "purpose": "One more pinch",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery",
+        "mallow",
+        "mallow-acting"
+       ],
+       "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.comparison": {
+       "mode": "supplied",
+       "label": "How big it is",
+       "required": true,
+       "subject": "One ground line: a 1.7 m doll, the half-door with its lower half shut, the window sill with its trays, the bench, and a hatchling on tiptoe.",
+       "purpose": "How big it is",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.exploded.exploded": {
+       "mode": "supplied",
+       "label": "Parts",
+       "required": true,
+       "subject": "The front of the bakery taken apart: thatch, chimney, the two halves of the door, window with sill, awning on its rail, sign and bracket, oven, worktable, two trays, the boots tag.",
+       "purpose": "Parts",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.joins.join-1": {
+       "mode": "plate",
+       "label": "The floury edge",
+       "required": true,
+       "subject": "Close view of the top edge of the lower half-door, honey wood worn pale, one brass bolt, and one small floury handprint beside a smear where somebody tried to wipe it.",
+       "purpose": "The floury edge",
+       "from": "LM-06 supplement plan §4",
+       "group": "joins"
+      },
+      "construction.joins.join-2": {
+       "mode": "plate",
+       "label": "Awning and rail",
+       "required": true,
+       "subject": "Close view of the pink and cream scalloped awning looped over a round wooden rail and held with big cream stitches, light coming through the cloth.",
+       "purpose": "Awning and rail",
+       "from": "LM-06 supplement plan §4",
+       "group": "joins"
+      },
+      "construction.joins.join-3": {
+       "mode": "plate",
+       "label": "The sign's two links",
+       "required": true,
+       "subject": "Close view of the carved croissant sign hanging from its walnut bracket by two short brass chains.",
+       "purpose": "The sign's two links",
+       "from": "LM-06 supplement plan §4",
+       "group": "joins"
+      },
+      "construction.modules.module-1": {
+       "mode": "plate",
+       "label": "The oven",
+       "required": true,
+       "subject": "The small domed oven alone, fieldstone below and cream plaster dome above, round mouth glowing, its little iron door standing open, one split log beside it.",
+       "purpose": "The oven",
+       "from": "LM-06 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-2": {
+       "mode": "plate",
+       "label": "The sensible tray, and the other one",
+       "required": true,
+       "subject": "Two pewter trays side by side: on the left six neat round golden pastries all alike; on the right four odd ones and two empty places, one speckled with peppercorns, one with a green sprig standing up in it, one purple, one folded like a pointed hat.",
+       "purpose": "The sensible tray, and the other one",
+       "from": "LM-06 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-3": {
+       "mode": "plate",
+       "label": "The worktable",
+       "required": true,
+       "subject": "The honey-wood worktable alone with the flowered bowl, a rolling pin, the yellow recipe book open with little drawings in it, a pepper mill and a heap of flour.",
+       "purpose": "The worktable",
+       "from": "LM-06 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-4": {
+       "mode": "plate",
+       "label": "The boots tag",
+       "required": true,
+       "subject": "A small round honey-wood tag on a loop of teal yarn over a wooden peg, carved with a pair of walking boots.",
+       "purpose": "The boots tag",
+       "from": "LM-06 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.openings.door-swing": {
+       "mode": "supplied",
+       "label": "How the door works",
+       "required": true,
+       "subject": "Three small front views: both halves shut; upper half open; both open for Mallow to go out.",
+       "purpose": "How the door works",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.openings.openings": {
+       "mode": "supplied",
+       "label": "Looking in",
+       "required": true,
+       "subject": "From the side, a doll leaning on the half-door and a hatchling with its paws on the lower rail, with lines showing how much of the alcove each can see.",
+       "purpose": "Looking in",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.attachment": {
+       "mode": "supplied",
+       "label": "Where things attach",
+       "required": true,
+       "subject": "Places where separate pieces go: sign on its bracket, tag on its peg, trays on the sill, awning on its rail, book and one sitter on the bench, snow on thatch, awning, sign and bench.",
+       "purpose": "Where things attach",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.moving": {
+       "mode": "supplied",
+       "label": "What moves",
+       "required": true,
+       "subject": "Smoke curling, the sign swinging, the awning's edge lifting, oven light breathing, steam over a tray. A still version of each for reduced motion.",
+       "purpose": "What moves",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "states.seasons.season-1": {
+       "mode": "generate",
+       "label": "Pastry weather",
+       "required": true,
+       "subject": "Autumn morning, wide: Juniper, exactly as approved, arriving from the left along the stepping stones with an overfull basket of apples, talking, one arm flung out, an apple already rolling away behind; at the right Mallow, exactly as approved, leaning over the half-door, holding out a tray with both hands and looking shyly aside; red and gold leaves on the thatch and grass, a curl of smoke.",
+       "purpose": "Pastry weather",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery",
+        "mallow",
+        "juniper"
+       ],
+       "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.seasons.season-2": {
+       "mode": "generate",
+       "label": "Wouldn't mind another",
+       "required": true,
+       "subject": "Winter dusk, wide: Bramble, exactly as approved, sitting on the bench under the snowy awning with an empty plate on their knee, looking hopefully toward the door; Mallow leaning out over the half-door at the left with a second pudding already held out on a small plate; golden light from door and window over the snow, thick snow on the thatch except a melted ring round the chimney.",
+       "purpose": "Wouldn't mind another",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery",
+        "mallow",
+        "bramble"
+       ],
+       "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.states.state-1": {
+       "mode": "plate",
+       "label": "Before anyone's up",
+       "required": true,
+       "subject": "The doorway in blue early dark, lower half shut, upper half open a hand's width, a bar of gold light through the gap.",
+       "purpose": "Before anyone's up",
+       "from": "LM-06 supplement plan §4",
+       "group": "day"
+      },
+      "states.states.state-2": {
+       "mode": "plate",
+       "label": "Open",
+       "required": true,
+       "subject": "The same doorway in morning sun, the upper half open wide, shelves and oven glow inside, one tray cooling on the door's ledge.",
+       "purpose": "Open",
+       "from": "LM-06 supplement plan §4",
+       "group": "day"
+      },
+      "states.states.state-3": {
+       "mode": "plate",
+       "label": "Raining",
+       "required": true,
+       "subject": "The same doorway in rain, upper half open, drops running from the edge of the thatch, puddle on the step, everything gold inside.",
+       "purpose": "Raining",
+       "from": "LM-06 supplement plan §4",
+       "group": "day"
+      },
+      "states.states.state-4": {
+       "mode": "plate",
+       "label": "Gone for a wander",
+       "required": true,
+       "subject": "The same doorway in soft afternoon light, both halves shut, the round tag carved with boots hanging on the upper one.",
+       "purpose": "Gone for a wander",
+       "from": "LM-06 supplement plan §4",
+       "group": "day"
+      },
+      "states.states.state-5": {
+       "mode": "plate",
+       "label": "Put to bed",
+       "required": true,
+       "subject": "The same doorway at night under stars, both halves shut, no tag, a thin line of ember light under the door.",
+       "purpose": "Put to bed",
+       "from": "LM-06 supplement plan §4",
+       "group": "day"
+      },
+      "states.settings.setting-1": {
+       "mode": "generate",
+       "label": "There's a little pepper in it",
+       "required": true,
+       "subject": "Tall picture: Juniper in front of the window with an odd pastry in one hand and one large bite gone, eyes wide, cheeks full, thrilled; behind them Mallow peeking out between the lace curtains just above the trays to see how it went.",
+       "purpose": "There's a little pepper in it",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery",
+        "mallow",
+        "juniper"
+       ],
+       "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.settings.setting-2": {
+       "mode": "generate",
+       "label": "Rather hoping to",
+       "required": true,
+       "subject": "Tall picture: Mallow out on a stepping-stone path in soft steady rain, bandana and curls soaked, no umbrella, face lifted, eyes closed, smiling; the little bakery small on the curve of the planet behind, door shut, no smoke.",
+       "purpose": "Rather hoping to",
+       "from": "LM-06 supplement plan §4",
+       "references": [
+        "bakery",
+        "mallow"
+       ],
+       "exclude": "Words, letters, numbers, prices, coins, tills, queues, a room beyond the alcove, extra doors or windows, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      }
+     },
+     "open": [
+      "the two trays, the boots tag and the book on the bench are new here. If the founder approves the art, they become part of the bakery.",
+      "the odd pastries are pictures only. They bring no recipes, food system or tasting for the player.",
+      "whether the player ever sees the door close behind Mallow, or only finds the tag, waits for the build.",
+      "where the bakery sits on the planet waits for route tests.",
+      "sizes come from the approved sheet's player-height scale and have not been tried in the game.",
+      "palette values are sampled from accepted art and are not final."
+     ]
+    }
+   }
+  },
+  {
    "id": "MAT-015-surface-study-r01",
    "code": "MAT-015",
    "revision": 1,
@@ -90928,7 +91556,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "648af5dce9a73392e13ee9bb1c65a3fe24a1c33906a4f890502659c21053f67e",
+  "sha256": "1746c1ed8a320fe985cb79d3dcf8ee7bb22d791f7e19774861ccdcfd440bb7bd",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -94590,6 +95218,9 @@
     "status": "unverified",
     "referencePaths": [
      "concept-art/places/LM-06-little-bakery.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/LM-06-supplement-r01.md"
     ]
    },
    {

@@ -3659,6 +3659,9 @@
       "status": "unverified",
       "referencePaths": [
         "concept-art/places/LM-06-little-bakery.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/LM-06-supplement-r01.md"
       ]
     },
     {

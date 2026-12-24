@@ -1,0 +1,59 @@
+{
+  "code": "LM-06",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Little Bakery — supplement",
+  "references": [
+    {
+      "path": "concept-art/places/LM-06-little-bakery.png",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "concept-art/characters/CH-22-expressions-r01.png",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "design/narrative/Volume-III-A-Living-Community.md",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "34b9884a12f7a465f702c3e2742709db0081b29a"
+    }
+  ],
+  "identity": "The Little Bakery exactly as on the approved LM-06 sheet: one low rounded cream felt building on a fieldstone foot; deep golden knitted thatch with a cream laced ridge; one capped fieldstone chimney at the right; at the left of the front an arched doorway with a honey-wood half-door on brass fittings; at the right one deep-silled window with lace curtains under a pink and cream striped scalloped awning; a hanging sign carved with a croissant at the left; a basket of red apples, a small backless bench, a blue pot and white climbing flowers. Behind the half-door is one shallow alcove with a small domed stone oven, a worktable and shelves, and nothing deeper. There are always two trays of pastries: one neat, one odd. Signs carry pictures, never words. Celestial Folkcraft felt, wool, wood, stone and cotton, matte visible fibre, steady soft light. No text.",
+  "materials": "Cream plaster felt; golden knitted thatch; honey wood; rounded fieldstone; glazed blue pot; pink and cream stitched cotton; brass fittings; oven with stone foot and plaster dome; pewter trays. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: roof ridge 4.1 m, doorway 2.5 m, lower half-door 1.2 m, sill 1.2 m, front 5.1 m wide, body about 3 m deep, alcove 1.2 m deep, bench seat 0.45 m. Starting proportions, not measurements.",
+  "states": "First light; autumn apples arriving; winter pudding on the bench; the doorway before dawn, open, in rain, shut with the boots tag, and shut for the night; Juniper surprised; Mallow walking in the rain.",
+  "clearances": "The upper half of the door opens outward and lies against the wall, clear of the sign and the basket. Path to the door clear. Nobody enters. Bench clear of the door.",
+  "variation": "Hour, season, weather, whether the door is open, whether the tag is out, and what is on the second tray. The building never changes.",
+  "sourceStatus": "Adds to the approved LM-06 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}
