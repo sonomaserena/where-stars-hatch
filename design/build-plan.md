@@ -74,7 +74,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 | 2.8 | The felt pond frog | **Done,** December 24. "Already seen in game and approved" |
 | 2.9 | [The Nest](decisions.md#d-105--what-the-nest-looks-like-and-your-yarn-in-its-roof), Mrs. Birdsong's house | **Next,** when Serena says go. The art is approved. The yarn in its roof waits for the sweaters, 3.6 |
 | 2.4 | [The camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone), and looking around from the bench (04V) | **Planned** |
-| 2.3 | The player in the residents' felt and light, with hands that close and a page of their own (04S) | **Planned.** Same shape as the test doll, everything on top made again (D-103) |
+| 2.3 | The player in the residents' felt and light, with hands that close and a page of their own (04S) | **Planned.** Same shape as the test doll, everything on top made again (D-103). Hair in the approved yarn, and the trousers kept from poking through the sweater (D-111) |
 | 2.5 | [Photographs and little films](game-design.md#photographs-and-little-films) (04F) | **Planned.** After the camera and the player |
 | 2.6 | [Reasons to show off](game-design.md#reasons-to-show-off), part one: faces for what already happens (04B) | **Partly built.** The bear and fox have theirs. The bunny and axolotl don't. One fix: the bear looks bashful while the caption says he lifts his chin |
 | 2.10 | Part two: hide and seek, the tall step, the pebble, copycat and the pond (04C) | **Planned** |
@@ -108,7 +108,7 @@ The world stops being a stage set. Weather, seasons, animals and plants carry on
 
 | Step | What | Where it stands |
 | --- | --- | --- |
-| 4.1 | The scenery in [Celestial Folkcraft](game-design.md#celestial-folkcraft): ground, trees, dock, hill and orchard, with real materials | **Planned.** Starts by finding the look you'd know from one screenshot. A [look-dev room](../experiments/lookdev-room/README.md) for trying real cloths, surfaces and hair wools is built, outside the game, and waits for Serena's eye |
+| 4.1 | The scenery in [Celestial Folkcraft](game-design.md#celestial-folkcraft): ground, trees, dock, hill and orchard, with real materials | **Planned.** Starts by finding the look you'd know from one screenshot. A [look-dev room](../experiments/lookdev-room/README.md) for trying real cloths, surfaces and hair wools is built, outside the game. Serena approved its textures, stump, moss and grass ([D-111](decisions.md#d-111--the-look-dev-rooms-textures-are-approved)). None of it is in the game yet |
 | 4.2 | Flowers, fungi and woodland plants | **Partly built.** The Moonbell and Cosmos models are approved as art. Neither is in the garden |
 | 4.3 | Four seasons, and a night of its own for each | **Partly built.** Colours, simple decorations and summer fireflies change with the date. The real pieces and the special nights don't exist |
 | 4.4 | [Light and sky](game-design.md#light-sky-and-sound): the pair's own stars, meteors, the dawn rim | **Partly built.** Dusk, night, the real Moon and a first starry sky are in. The Little Universe view needs its finish: [three ways to look](game-design.md#three-ways-to-look) |

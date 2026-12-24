@@ -1,6 +1,6 @@
 # The look-dev room
 
-A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a phone, before any of it goes near the game. Built December 24, 2026, for crosswalk task t3u2rr. **Serena has opened it on their phone, but nothing here is approved.** The game doesn't import any of it.
+A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a phone, before any of it goes near the game. Built December 24, 2026, for crosswalk task t3u2rr. **Serena approved the textures and the meadow on December 24, 2026** ([D-111](../../design/decisions.md#d-111--the-look-dev-rooms-textures-are-approved)). The game doesn't import any of it yet.
 
 - `materials/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
@@ -42,6 +42,8 @@ There's no whole tree in the room, only the stump. T01 to T06 are full models to
 Beside Mrs. Birdsong the library's knit now shows its cables, but they're still printed on, not raised, and the doll's skin has the colour of her wool but none of the loose fibres that stand off it. Maps can't give the thick, raised yarn on CH-10: hers is modelled. 
 
 The same goes for hair. On CH-11 a coil, a loc and a braid are thick, separate ropes of wool. The doll has one short coily crop, so all four wools sit on that shape. Locs and twists shows most. `mat_hair_braids` is a very fine jersey (Poly Haven's `knitted_fleece`), with no plait in it, and `mat_hair_coils_tight` is a suiting bouclé with a faint window-pane check. Real braids and locs have to be modelled.
+
+The doll's trousers poke through the sweater's hem at the hip. That's the model, not the cloth, and it's the same doll the game uses.
 
 The library looks strongest on wicker, braid, moss, painted wood and brass.
 

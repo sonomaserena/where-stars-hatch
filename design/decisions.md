@@ -999,3 +999,12 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Her own mark on a panel still comes first,** so she can send one back at any time.
 - **Agents still can't approve anything.** The [recording tool](../concept-art/studio/tools/record-approval.mjs) refuses unless the plan already holds her dated approval and names that project. A test fails if an approved sheet is filed without it.
 - **It says nothing about building.** Sizes, moving parts and how a thing runs in the game are still checked separately.
+
+## D-111 · The look-dev room's textures are approved
+
+**December 24, 2026. Founder approval.** Serena, on her phone in the [look-dev room](../experiments/lookdev-room/README.md), first: "woah everything looks so much better!" Then, after looking closely: "Genuinely after looking everything over I think these textures are all good," and "I would approve all these."
+
+- **What's approved:** the look of the cloths and surfaces in the room as she saw them, with the doll's even skin and sewn face, the stump, the moss, the grass and the book. For anything made with them, that look is the one to reach (D-075).
+- **Yarn for hair.** Of the yarn balls in the basket (`MAT_YARN_BRAID`): "that could make wonderfully for the yarn hair of the residents and playable doll hairstyles and whatever else calls for yarn." It's the yarn to use for the player's hairstyles and for residents still to be made. The twist is sized to the strand, and no strand is reshaped. Mrs. Birdsong and the Angler are accepted as they are and don't change.
+- **The land helps her judge everything else.** "I like the grass too because it makes everything look more higher quality makes it easier to assess other things. In previous builds because we haven't done the landscape pass for trees and grass and stuff it makes it difficult to tell what's good quality and what isn't". Until a place has its ground and grass, show her new things in the room or somewhere like it, not on bare ground.
+- **What it doesn't cover:** nothing from the room is in the game yet. Speed, warmth and memory on her phone haven't been measured. The doll is still the stand-in (D-012), and its trousers poke through the sweater's hem at the hip, which is in the model. That's to be put right when the player is remade.
