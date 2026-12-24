@@ -1,0 +1,67 @@
+{
+  "code": "LM-02",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Lanternwood — supplement",
+  "references": [
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/environment/WLD-002-anatomy-motion-r01.png",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/environment/BOT-020-species-study-r01.png",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/environment/BOT-029-species-study-r01.png",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/places/PRP-008-light-and-mount-r01.png",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "design/living-rhythm.md",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    }
+  ],
+  "identity": "Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.",
+  "materials": "Ridged brown felt bark flecked with gold thread; thick lobed felt leaves; muted brass with amber painted glass and cream stars; warm wood crooks; plum velvet bows; pink-and-cream felt petals thin enough to glow; golden wool; sage-green painted boards, worn; flat rosy stones. Matte, visible fibre.",
+  "scale": "Beside a 1.7 m doll: lantern post 2.7 m with the lantern's foot at 2.0 m, lantern 0.45 m, Glowbells 0.6 to 1.0 m, bench 1.9 m wide with a 0.5 m seat, grass 6 by 4.5 m, ring 0.9 m wide, gap in the leaves 4 m. Starting proportions, not measurements.",
+  "states": "First moths of spring; winter snow with no moths; a Glowbell shut by day, loosening at dusk, open and lit, visited by a moth, folding at first light; stargazing through the leaves; an ordinary afternoon with lanterns out.",
+  "clearances": "Ring and path two dolls wide; lanterns above every head; grass open for two to lie down; bench facing the path.",
+  "variation": "Season, hour and which moths have come. The trees, posts, bench and ring never change.",
+  "sourceStatus": "Adds to the approved LM-02 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}

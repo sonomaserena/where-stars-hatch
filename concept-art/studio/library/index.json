@@ -911,7 +911,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "F24786FB-4AEA-4553-8F93-E6E6F36FA110.PNG"
    },
-   "plans": [],
+   "plans": [
+    "LM-02-supplement-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -76121,6 +76123,662 @@
    }
   },
   {
+   "id": "LM-02-supplement-r01",
+   "code": "LM-02",
+   "revision": 1,
+   "category": "architecture",
+   "title": "Lanternwood — supplement",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/LM-02-supplement-r01.md",
+   "json": "concept-art/engine/plans/LM-02-supplement-r01.json",
+   "references": [
+    {
+     "path": "concept-art/places/LM-02-lanternwood.png",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/environment/WLD-002-anatomy-motion-r01.png",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/environment/BOT-020-species-study-r01.png",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/environment/BOT-029-species-study-r01.png",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/places/PRP-008-light-and-mount-r01.png",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "design/living-rhythm.md",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "design/narrative/Volume-II-Wider-Community.md",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    },
+    {
+     "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+     "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
+    }
+   ],
+   "brief": "LM-02-r01 · Lanternwood — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-02-lanternwood.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/characters/CH-19-identity-turnaround-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/WLD-002-anatomy-motion-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/BOT-020-species-study-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/BOT-029-species-study-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/companions/CH-07-hatchling-turnaround-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/places/PRP-008-light-and-mount-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/game-design.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/living-rhythm.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/narrative/Volume-II-Wider-Community.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/decisions.md@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/engine/coverage.json@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/studio/templates/architecture-documentation.layout.json@03d55343273ea19cf7803af15efe1f337b0196a9\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.\nmaterials: Ridged brown felt bark flecked with gold thread; thick lobed felt leaves; muted brass with amber painted glass and cream stars; warm wood crooks; plum velvet bows; pink-and-cream felt petals thin enough to glow; golden wool; sage-green painted boards, worn; flat rosy stones. Matte, visible fibre.\nscale: Beside a 1.7 m doll: lantern post 2.7 m with the lantern's foot at 2.0 m, lantern 0.45 m, Glowbells 0.6 to 1.0 m, bench 1.9 m wide with a 0.5 m seat, grass 6 by 4.5 m, ring 0.9 m wide, gap in the leaves 4 m. Starting proportions, not measurements.\nstates: First moths of spring; winter snow with no moths; a Glowbell shut by day, loosening at dusk, open and lit, visited by a moth, folding at first light; stargazing through the leaves; an ordinary afternoon with lanterns out.\nclearances: Ring and path two dolls wide; lanterns above every head; grass open for two to lie down; bench facing the path.\nvariation: Season, hour and which moths have come. The trees, posts, bench and ring never change.\nsourceStatus: Adds to the approved LM-02 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "supplement",
+   "assignment": "LM-02-supplement",
+   "sha256": {
+    "json": "95f005431295a4420ed4e8516ebf3bad06db7403e45882fed44e4409d9c5ca07",
+    "markdown": "23662b2b072b9a97101d2db34dca14b39ce1a0080faa02590cbbbdc0d4ae27d0"
+   },
+   "spec": {
+    "identity": "Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.",
+    "materials": "Ridged brown felt bark flecked with gold thread; thick lobed felt leaves; muted brass with amber painted glass and cream stars; warm wood crooks; plum velvet bows; pink-and-cream felt petals thin enough to glow; golden wool; sage-green painted boards, worn; flat rosy stones. Matte, visible fibre.",
+    "scale": "Beside a 1.7 m doll: lantern post 2.7 m with the lantern's foot at 2.0 m, lantern 0.45 m, Glowbells 0.6 to 1.0 m, bench 1.9 m wide with a 0.5 m seat, grass 6 by 4.5 m, ring 0.9 m wide, gap in the leaves 4 m. Starting proportions, not measurements.",
+    "states": "First moths of spring; winter snow with no moths; a Glowbell shut by day, loosening at dusk, open and lit, visited by a moth, folding at first light; stargazing through the leaves; an ordinary afternoon with lanterns out.",
+    "clearances": "Ring and path two dolls wide; lanterns above every head; grass open for two to lie down; bench facing the path.",
+    "variation": "Season, hour and which moths have come. The trees, posts, bench and ring never change.",
+    "sourceStatus": "Adds to the approved LM-02 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+   },
+   "palette": [
+    {
+     "name": "Felt bark",
+     "hex": "#965B3C",
+     "basis": "Sampled from the bark swatch on LM-02; not final"
+    },
+    {
+     "name": "Olive leaf",
+     "hex": "#7D7138",
+     "basis": "Sampled from the green palette chip on LM-02; not final"
+    },
+    {
+     "name": "Lavender leaf",
+     "hex": "#A78597",
+     "basis": "Sampled from the lavender palette chip on LM-02; not final"
+    },
+    {
+     "name": "Muted brass",
+     "hex": "#AD6C22",
+     "basis": "Sampled from the brass swatch on LM-02; not final"
+    },
+    {
+     "name": "Lantern glass",
+     "hex": "#FCDD90",
+     "basis": "Sampled from the painted glass swatch on LM-02; not final"
+    },
+    {
+     "name": "Bell petal",
+     "hex": "#F7D2A6",
+     "basis": "Sampled from the stitched petal swatch on LM-02; not final"
+    },
+    {
+     "name": "Plum bow",
+     "hex": "#905764",
+     "basis": "Sampled from the plum palette chip on LM-02; not final"
+    },
+    {
+     "name": "Night indigo",
+     "hex": "#4A486A",
+     "basis": "Sampled from the indigo palette chip on LM-02; not final"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/LM-02-supplement-r01.guide.json",
+    "sha256": "0d0337a90f1a4102e0c9bc961faa904502411dd40bd782331e90336549bdae10",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "LM-02-supplement-r01",
+     "planSha256": "23662b2b072b9a97101d2db34dca14b39ce1a0080faa02590cbbbdc0d4ae27d0",
+     "family": "architecture-documentation@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "materials": 8,
+       "joins": 3,
+       "modules": 4,
+       "seasons": 2,
+       "states": 5,
+       "settings": 2
+      },
+      "hiddenSections": [
+       "furniture"
+      ],
+      "hiddenPages": []
+     },
+     "consistency": "Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.",
+     "swatches": {
+      "elevations.materials.swatch-1": {
+       "name": "Felt bark",
+       "hex": "#965B3C",
+       "valueSource": "Sampled from the bark swatch on LM-02; not final"
+      },
+      "elevations.materials.swatch-2": {
+       "name": "Olive leaf",
+       "hex": "#7D7138",
+       "valueSource": "Sampled from the green palette chip on LM-02; not final"
+      },
+      "elevations.materials.swatch-3": {
+       "name": "Lavender leaf",
+       "hex": "#A78597",
+       "valueSource": "Sampled from the lavender palette chip on LM-02; not final"
+      },
+      "elevations.materials.swatch-4": {
+       "name": "Muted brass",
+       "hex": "#AD6C22",
+       "valueSource": "Sampled from the brass swatch on LM-02; not final"
+      },
+      "elevations.materials.swatch-5": {
+       "name": "Lantern glass",
+       "hex": "#FCDD90",
+       "valueSource": "Sampled from the painted glass swatch on LM-02; not final"
+      },
+      "elevations.materials.swatch-6": {
+       "name": "Bell petal",
+       "hex": "#F7D2A6",
+       "valueSource": "Sampled from the stitched petal swatch on LM-02; not final"
+      },
+      "elevations.materials.swatch-7": {
+       "name": "Plum bow",
+       "hex": "#905764",
+       "valueSource": "Sampled from the plum palette chip on LM-02; not final"
+      },
+      "elevations.materials.swatch-8": {
+       "name": "Night indigo",
+       "hex": "#4A486A",
+       "valueSource": "Sampled from the indigo palette chip on LM-02; not final"
+      }
+     },
+     "references": [
+      {
+       "id": "wood",
+       "path": "concept-art/places/LM-02-lanternwood.png",
+       "role": "Approved Lanternwood: trees, leaves, lanterns, crooks, bows, bench, Glowbells, stones and light. Match it exactly.",
+       "required": true
+      },
+      {
+       "id": "mothkeeper",
+       "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+       "role": "Accepted Mothkeeper. Keep face, locs, bow, indigo coat, lilac lining, plum knit and slippers exactly.",
+       "required": false
+      },
+      {
+       "id": "moth",
+       "path": "concept-art/environment/WLD-002-anatomy-motion-r01.png",
+       "role": "Accepted moth: plush cream body, lavender wings with cream edges, gold crescent and star, feathery gold antennae.",
+       "required": false
+      },
+      {
+       "id": "moonbell",
+       "path": "concept-art/environment/BOT-020-species-study-r01.png",
+       "role": "Accepted Moonbell: two lavender crescent cups standing up on one branching stem, each holding a pale pearl.",
+       "required": false
+      },
+      {
+       "id": "moonleaf",
+       "path": "concept-art/environment/BOT-029-species-study-r01.png",
+       "role": "Accepted moonleaf shrub.",
+       "required": false
+      },
+      {
+       "id": "axolotl",
+       "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+       "role": "Accepted axolotl hatchling.",
+       "required": false
+      },
+      {
+       "id": "lantern",
+       "path": "concept-art/places/PRP-008-light-and-mount-r01.png",
+       "role": "Accepted hook and single ring only. Lanternwood's own lantern has six sides.",
+       "required": false
+      }
+     ],
+     "text": {
+      "elevations.header.title": "LM-02 — Lanternwood",
+      "elevations.header.kicker": "SUPPLEMENT · R01",
+      "elevations.footer.status": "LM-02 supplement r01 · approved plan · sizes and placement provisional.",
+      "elevations.sidebar.identity-text": "The Mothkeeper's wood, from the sides its first sheet never showed.",
+      "elevations.sidebar.basis-text": "The approved Lanternwood sheet leads. Every size is a proposed proportion. Nothing here has been tried in the game.",
+      "elevations.sidebar.scale-text": "1.7 m doll. Post 2.7 m, lantern foot at 2.0 m. Bench 1.9 m wide. Grass 6 × 4.5 m. Glowbells 0.6 to 1.0 m.",
+      "elevations.sidebar.sources-text": "LM-02 supplement r01 · source 03d5534 · LM-02, CH-19, WLD-002, BOT-020, CH-07 · D-066, D-075.",
+      "elevations.elevations.note": "Same wood from every side · provisional",
+      "construction.modules.note": "Separate pieces of the same wood",
+      "states.seasons.note": "The first moths of spring, and a winter without them",
+      "states.states.note": "One Glowbell, from one morning to the next",
+      "states.production-notes.text": "Sizes and placement are provisional. Moths come from spring to autumn, and never have to. Moonbells sleep in winter. Lanterns and Glowbells keep a steady light, with no flicker."
+     },
+     "groups": {
+      "joins": {
+       "subject": "Three close studies in Lanternwood, same soft light and closeness.",
+       "purpose": "How the lantern hangs, how its post stands, and where a moth sleeps.",
+       "panels": [
+        "construction.joins.join-1",
+        "construction.joins.join-2",
+        "construction.joins.join-3"
+       ]
+      },
+      "pieces": {
+       "subject": "Four separate pieces of Lanternwood, each alone on plain parchment, same light and angle.",
+       "purpose": "The pieces a modeller builds.",
+       "panels": [
+        "construction.modules.module-1",
+        "construction.modules.module-2",
+        "construction.modules.module-3",
+        "construction.modules.module-4"
+       ]
+      },
+      "night": {
+       "subject": "One Glowbell at five moments, camera and plant unchanged, only the light and the petals changing.",
+       "purpose": "A Glowbell's day and night.",
+       "panels": [
+        "states.states.state-1",
+        "states.states.state-2",
+        "states.states.state-3",
+        "states.states.state-4",
+        "states.states.state-5"
+       ]
+      }
+     },
+     "panels": {
+      "elevations.elevations.front": {
+       "mode": "supplied",
+       "label": "Front",
+       "required": true,
+       "subject": "Outline from the path: three trees and their joined leaves, two lantern posts either side, the ring of stones, and the bench on the far side facing us with its star-flower.",
+       "purpose": "Front",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.side": {
+       "mode": "supplied",
+       "label": "Side",
+       "required": true,
+       "subject": "Outline from the side at the same scale: a tree at each end with leaves meeting above and a gap over the middle, two lantern posts, and the bench in profile at the right.",
+       "purpose": "Side",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.rear": {
+       "mode": "supplied",
+       "label": "Rear",
+       "required": true,
+       "subject": "Outline from behind the bench at the same scale: the plain boarded back with its two crosspieces, lantern posts beyond, trees either side.",
+       "purpose": "Rear",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.three-quarter": {
+       "mode": "generate",
+       "label": "From behind the bench",
+       "required": true,
+       "subject": "Lanternwood at dusk seen from behind and to one side of its bench, a little above a doll's eye height: in the near right the plain back of the bench, rounded sage-green boards with worn paint, two honey-wood crosspieces, honey-wood posts and arms, standing on one broad flat stone; beyond it the oval of grass with its ring of flat rosy stepping stones all the way round, six brass star lanterns just lit on wooden crooks with plum bows spaced around the ring, and on the far side the short stone path leading out between two leaning trees toward open lavender evening; Glowbells and pale flowers along the edge, big olive and lavender leaves overhead. Nobody there.",
+       "purpose": "From behind the bench",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Text, letters, numbers, zodiac signs or glyphs, plant labels, a second bench, buildings, fences, bats, real wings on the Mothkeeper, flames or bulbs inside flowers, neon, heavy bloom, frightening darkness, fairy lights strung in trees, plastic gloss, photorealism. Labels come from Studio."
+      },
+      "elevations.plan.floor-plan": {
+       "mode": "supplied",
+       "label": "From above",
+       "required": true,
+       "subject": "Plan from above: the grass, the ring of stones, the path in, six numbered lantern posts, the bench on its flat stone facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.",
+       "purpose": "From above",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.section": {
+       "mode": "supplied",
+       "label": "Through the middle",
+       "required": true,
+       "subject": "A cut straight through from the path to the bench: a tree at each side, leaves meeting overhead with the gap in the middle, two lanterns on their posts, a doll lying on the grass with a dashed cone of view up to the stars, and the bench.",
+       "purpose": "Through the middle",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.cutaway": {
+       "mode": "generate",
+       "label": "Inside a Glowbell",
+       "required": true,
+       "subject": "One Glowbell on plain parchment with the front of its bell folded back like a curtain, showing a soft round heart of glowing golden wool hanging inside on a short thread; the layered pink-and-cream felt petals thin enough to let the light through; the arched green stem and two broad leaves, and below the ground line a cut through dark felt soil showing a round bulb and pale wool roots.",
+       "purpose": "Inside a Glowbell",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Text, letters, numbers, zodiac signs or glyphs, plant labels, a second bench, buildings, fences, bats, real wings on the Mothkeeper, flames or bulbs inside flowers, neon, heavy bloom, frightening darkness, fairy lights strung in trees, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.with-resident": {
+       "mode": "generate",
+       "label": "The Mothkeeper at work",
+       "required": true,
+       "subject": "Night, close to one brass star lantern on its crook: the Mothkeeper, exactly as approved, standing quite still with both arms slowly lifted and wide indigo sleeves open like wings, lilac lining showing, heavy-lidded and quietly delighted; one lavender moth settled on a cuff, a second just landing on the other sleeve, a third circling the lantern.",
+       "purpose": "The Mothkeeper at work",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood",
+        "mothkeeper",
+        "moth"
+       ],
+       "exclude": "Text, letters, numbers, zodiac signs or glyphs, plant labels, a second bench, buildings, fences, bats, real wings on the Mothkeeper, flames or bulbs inside flowers, neon, heavy bloom, frightening darkness, fairy lights strung in trees, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.comparison": {
+       "mode": "supplied",
+       "label": "How big it is",
+       "required": true,
+       "subject": "One ground line: a 1.7 m doll standing, a lantern post, a Glowbell, a Moonbell, the bench, and a hatchling.",
+       "purpose": "How big it is",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.exploded.exploded": {
+       "mode": "supplied",
+       "label": "Parts",
+       "required": true,
+       "subject": "One lantern post taken apart and the clearing's separate pieces beside it: crook, bow, lantern, collar of leaves; then tree trunk, leaf cloud, ring stone, bench, bench stone and Glowbell.",
+       "purpose": "Parts",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.joins.join-1": {
+       "mode": "plate",
+       "label": "Ring and hook",
+       "required": true,
+       "subject": "Close view of the curled wooden end of the crook with the lantern's single round brass ring hanging over it, the six-sided brass cap just below, the ring free to swing.",
+       "purpose": "Ring and hook",
+       "from": "LM-02 supplement plan §4",
+       "group": "joins",
+       "references": [
+        "wood",
+        "lantern"
+       ]
+      },
+      "construction.joins.join-2": {
+       "mode": "plate",
+       "label": "Where the post goes in",
+       "required": true,
+       "subject": "Close view of the foot of the wooden post going into the ground through a snug collar of small green felt leaves and moss, a violet stone leaning against it.",
+       "purpose": "Where the post goes in",
+       "from": "LM-02 supplement plan §4",
+       "group": "joins"
+      },
+      "construction.joins.join-3": {
+       "mode": "plate",
+       "label": "A moth asleep",
+       "required": true,
+       "subject": "Close view by daylight of ridged brown felt bark flecked with gold thread, and one lavender-and-cream moth asleep flat against it, wings folded down like a little tent, a gold crescent on the wing.",
+       "purpose": "A moth asleep",
+       "from": "LM-02 supplement plan §4",
+       "group": "joins",
+       "references": [
+        "wood",
+        "moth"
+       ]
+      },
+      "construction.modules.module-1": {
+       "mode": "plate",
+       "label": "The tree",
+       "required": true,
+       "subject": "One whole Lanternwood tree alone, short fat leaning trunk splitting low into two arms, thick roots, one wide cloud of big lobed olive and lavender leaves.",
+       "purpose": "The tree",
+       "from": "LM-02 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-2": {
+       "mode": "plate",
+       "label": "The bench from behind",
+       "required": true,
+       "subject": "The bench alone seen from the back, plain rounded sage-green boards, two honey-wood crosspieces, honey-wood posts and arms, on its one broad flat stone.",
+       "purpose": "The bench from behind",
+       "from": "LM-02 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-3": {
+       "mode": "plate",
+       "label": "A length of the ring",
+       "required": true,
+       "subject": "Four flat rosy stepping stones set close together in a gentle curve, flush in short felt grass with a few tiny flowers in the gaps.",
+       "purpose": "A length of the ring",
+       "from": "LM-02 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-4": {
+       "mode": "plate",
+       "label": "Two night flowers",
+       "required": true,
+       "subject": "A Glowbell and a Moonbell side by side to show the difference: the Glowbell tall with its pink-and-cream bell hanging down and warm light inside, the Moonbell shorter, its two lavender crescent cups standing up, each holding a pale pearl.",
+       "purpose": "Two night flowers",
+       "from": "LM-02 supplement plan §4",
+       "group": "pieces",
+       "references": [
+        "wood",
+        "moonbell"
+       ]
+      },
+      "construction.openings.door-swing": {
+       "mode": "supplied",
+       "label": "Hanging a lantern",
+       "required": true,
+       "subject": "Side outline of the Mothkeeper lifting a lantern onto the crook with a long hooked pole, an arc showing the lift.",
+       "purpose": "Hanging a lantern",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.openings.openings": {
+       "mode": "supplied",
+       "label": "Ways through",
+       "required": true,
+       "subject": "From above, the ring of stones and the path in, each clear and wide enough for two dolls, and the grass open in the middle for lying down.",
+       "purpose": "Ways through",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.attachment": {
+       "mode": "supplied",
+       "label": "Where things attach",
+       "required": true,
+       "subject": "Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.",
+       "purpose": "Where things attach",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.moving": {
+       "mode": "supplied",
+       "label": "What moves",
+       "required": true,
+       "subject": "Leaves lifting in a breeze, a lantern swinging on its ring, a bell opening, a moth circling, light growing in the glass. A still version of each for reduced motion.",
+       "purpose": "What moves",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "states.seasons.season-1": {
+       "mode": "generate",
+       "label": "The moths come back",
+       "required": true,
+       "subject": "The first warm evening of spring from the path: young pink leaves among the olive ones, petals on the stepping stones, the six lanterns lit, and a loose handful of lavender-and-cream moths drifting in toward them between the trees; the bench empty and facing us.",
+       "purpose": "The moths come back",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood",
+        "moth"
+       ],
+       "exclude": "Text, letters, numbers, zodiac signs or glyphs, plant labels, a second bench, buildings, fences, bats, real wings on the Mothkeeper, flames or bulbs inside flowers, neon, heavy bloom, frightening darkness, fairy lights strung in trees, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.seasons.season-2": {
+       "mode": "generate",
+       "label": "Under snow",
+       "required": true,
+       "subject": "The same view on a still winter night: snow along the branches, on the lantern caps, along the bench and between the stones, gold circles of lantern light on the white, a clump of Glowbells still shining, each with a small round cap of snow, and no moths at all.",
+       "purpose": "Under snow",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood"
+       ],
+       "exclude": "Text, letters, numbers, zodiac signs or glyphs, plant labels, a second bench, buildings, fences, bats, real wings on the Mothkeeper, flames or bulbs inside flowers, neon, heavy bloom, frightening darkness, fairy lights strung in trees, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.states.state-1": {
+       "mode": "plate",
+       "label": "Shut for the day",
+       "required": true,
+       "subject": "One Glowbell in soft daylight, its bell drawn closed like a folded umbrella, pale and unlit.",
+       "purpose": "Shut for the day",
+       "from": "LM-02 supplement plan §4",
+       "group": "night"
+      },
+      "states.states.state-2": {
+       "mode": "plate",
+       "label": "Dusk",
+       "required": true,
+       "subject": "The same Glowbell in lavender dusk, the petal tips loosening and one thread of gold light showing.",
+       "purpose": "Dusk",
+       "from": "LM-02 supplement plan §4",
+       "group": "night"
+      },
+      "states.states.state-3": {
+       "mode": "plate",
+       "label": "After dark",
+       "required": true,
+       "subject": "The same Glowbell at night, fully open and glowing warm, its light falling on the two leaves below.",
+       "purpose": "After dark",
+       "from": "LM-02 supplement plan §4",
+       "group": "night"
+      },
+      "states.states.state-4": {
+       "mode": "plate",
+       "label": "A visitor",
+       "required": true,
+       "subject": "The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell and looking up inside.",
+       "purpose": "A visitor",
+       "from": "LM-02 supplement plan §4",
+       "group": "night",
+       "references": [
+        "wood",
+        "moth"
+       ]
+      },
+      "states.states.state-5": {
+       "mode": "plate",
+       "label": "First light",
+       "required": true,
+       "subject": "The same Glowbell in pale early morning, light nearly gone, petals folding in, two drops of dew.",
+       "purpose": "First light",
+       "from": "LM-02 supplement plan §4",
+       "group": "night"
+      },
+      "states.settings.setting-1": {
+       "mode": "generate",
+       "label": "Looking up",
+       "required": true,
+       "subject": "Lying on the grass and looking straight up at night: a ragged round window of big olive and lavender felt leaves lit warm from below by lanterns, and through it a deep indigo sky full of stars with a slim crescent Moon; at the bottom edge the tops of two heads side by side, the player's big dark brown yarn bun and the pink axolotl hatchling's frills.",
+       "purpose": "Looking up",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood",
+        "axolotl"
+       ],
+       "exclude": "Text, letters, numbers, zodiac signs or glyphs, plant labels, a second bench, buildings, fences, bats, real wings on the Mothkeeper, flames or bulbs inside flowers, neon, heavy bloom, frightening darkness, fairy lights strung in trees, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.settings.setting-2": {
+       "mode": "generate",
+       "label": "An ordinary afternoon",
+       "required": true,
+       "subject": "Bright afternoon in the empty wood: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench facing us, and one moth asleep on the bark of the nearest tree.",
+       "purpose": "An ordinary afternoon",
+       "from": "LM-02 supplement plan §4",
+       "references": [
+        "wood",
+        "moth"
+       ],
+       "exclude": "Text, letters, numbers, zodiac signs or glyphs, plant labels, a second bench, buildings, fences, bats, real wings on the Mothkeeper, flames or bulbs inside flowers, neon, heavy bloom, frightening darkness, fairy lights strung in trees, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      }
+     },
+     "open": [
+      "how the Glowbell shuts by day and what lights it are new here. If the founder approves the art, they become how the flower works.",
+      "the Glowbell isn't in The Living Rhythm's list of twelve flowers and has no Field Journal page. It stays part of the scenery unless the founder wants to add it.",
+      "the lantern here has six sides, as on this wood's own sheet. The lantern on PRP-008 has four and stays the dock's.",
+      "the wood's real size and its place on the planet wait for a try-out in the game.",
+      "palette values are sampled from accepted art and are not final."
+     ]
+    }
+   }
+  },
+  {
    "id": "MAT-015-surface-study-r01",
    "code": "MAT-015",
    "revision": 1,
@@ -89470,7 +90128,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "5727a7a0da65e8f6d7748432c0d1a2752e9238d6592067c1b507affdc1013fe0",
+  "sha256": "3e263328ca31fac9cbd2497990d14c058a640394c54c739fdd2f9278ed2b304d",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -93088,6 +93746,9 @@
     "status": "unverified",
     "referencePaths": [
      "concept-art/places/LM-02-lanternwood.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/LM-02-supplement-r01.md"
     ]
    },
    {

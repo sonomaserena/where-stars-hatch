@@ -3615,6 +3615,9 @@
       "status": "unverified",
       "referencePaths": [
         "concept-art/places/LM-02-lanternwood.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/LM-02-supplement-r01.md"
       ]
     },
     {
