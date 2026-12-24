@@ -8,11 +8,12 @@ Flow can't see this repository, Drive or crosswalk. Serena uploads pictures of t
 
 **What we learned from Bramble, Mallow, Clover, Peregrine and Fern:**
 
+- **Back in Flow, on Pro.** Serena moved to Google AI Pro on December 24, 2026, with 1,000 Flow credits a month that don't roll over. She doesn't want them spent freely. [Google's prices](https://support.google.com/flow/answer/16526234?hl=en), checked that day for Omni Flash 1.2: 360p costs 1 credit a second up to 10 seconds, then 2. So 10 seconds is 10 credits and 15 is 20. At 720p it's three times that. 360p is clear enough to read motion from, and making one bigger later is free up to 10 seconds, or 5 credits for 15. The longest single clip is 15 seconds. Name Omni Flash in the prompt, because Veo 3.1 Lite stops at 8.
 - **Pictures only.** Serena found that Flow won't use video clips as material for a new video.
 - **Ask the agent.** With the length set to 15 seconds on the settings panel, one clip still came out at 5. Asking Flow's agent worked. So each prompt opens with the length, shape, quality and number of versions.
 - **When Flow runs low, it changes the video itself.** Serena's screen on Mallow's last clip shows the agent choosing "Veo 3.1 - Lite" at 8 seconds and 720p, under a low-credits notice, though the prompt asked for 15 seconds and 360p. Nothing in her settings was wrong. The plan gives 50 credits a day, plus 200 a month.
 - **Then move to the Gemini app.** Its video allowance is separate from Flow's. It refreshes every five hours, up to a weekly cap. On Plus it makes clips of [up to 10 seconds](https://support.google.com/gemini/answer/16126339?hl=en-IE), in the shape of the picture uploaded. So the kits now have 10-second clips and pictures already in the right shape. All seven of Clover's came back the same day at the full 10 seconds and 720p. We don't know how close that came to the weekly cap.
-- **Ask for one long clip and two short ones** (founder direction, December 24, 2026). The [Gemini app's help page](https://support.google.com/gemini/answer/16126339?hl=en) says a finished clip can be extended by up to another 10 seconds. Nettle's is the first kit to try it. We don't know yet how much of the allowance an extension uses.
+- **Ask for one long clip and two short ones** (founder direction, December 24, 2026). Each is one prompt, sent once. No add-on messages.
 - **Put the best scenes first**, so that a clip lost to the limit is one we can do without.
 - **Name what focus isn't.** Bramble's and Mallow's concentrating faces came out sad. Clover's matched the sheet once we asked for brows pulled down and together, "not sad and not angry".
 - **Save the resident as a character** from the front and back pictures. Serena did this for Bramble.
