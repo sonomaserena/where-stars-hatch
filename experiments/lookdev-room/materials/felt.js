@@ -15,7 +15,7 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin 
 const PS_DECLARE = `
 uniform float uFuzzStrength, uFuzzPower, uFuzzTake, uMicroGrainStrength, uGrainTake, uGrainTile;
 uniform vec3 uFuzzTint, uShadowTint, uSeasonTint;
-uniform float uSnowAmount, uSnowTake, uSeasonTake, uRainWetness, uWetTake;
+uniform float uSnowAmount, uSnowTake, uSeasonTake, uRainWetness, uWetTake, uCrevice, uMottle;
 uniform sampler2D uSnowNormal, uSnowRoughness;
 float dSnow = 0.0, dSheer = 1.0;
 float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -39,6 +39,13 @@ void getEmission() {
     highp vec3 q = vec3({STD_NORMAL_TEXTURE_UV} / uGrainTile, 0.37) * 95.0; float far = clamp(1.6 - length(fwidth(q)) * 1.1, 0.0, 1.0);
     float n = folkNoise(vec3(q.x + q.y * 0.6, (q.y - q.x) * 0.22, q.z)) + folkNoise(vec3((q.x + q.z) * 0.22, q.y + q.z * 0.5, q.z - q.x) * 1.7) - 1.0;
     n *= uMicroGrainStrength * uGrainTake * far; litArgs_albedo *= 1.0 + n * 1.6; litArgs_gloss = clamp(litArgs_gloss - n * 0.25, 0.01, 1.0);
+  }
+  if (uCrevice > 0.0) {                                                           // paint worn thin where the grain cuts in: darker, and browner than it is black
+    float cut = smoothstep(0.0015, 0.03, 1.0 - dot(litArgs_worldNormal, dVertexNormalW)) * uCrevice; litArgs_albedo *= mix(vec3(1.0), vec3(0.50, 0.36, 0.26), cut);
+  }
+  if (uMottle > 0.0) {                                                            // slow drifts of warm and cool moss, as wide as a stride, and never the same twice
+    float drift = folkNoise(vPositionW * 0.9) * 0.6 + folkNoise(vPositionW * 2.7 + 7.0) * 0.4;
+    litArgs_albedo *= mix(vec3(1.0), mix(vec3(0.76, 0.93, 0.98), vec3(1.20, 1.07, 0.78), smoothstep(0.28, 0.72, drift)), uMottle);
   }
   litArgs_albedo = mix(litArgs_albedo, litArgs_albedo * uSeasonTint, uSeasonTake);
   float wet = uRainWetness * uWetTake; litArgs_albedo *= 1.0 - ${f(LOOK.wetDark)} * wet; litArgs_gloss = min(litArgs_gloss + ${f(LOOK.wetGloss)} * wet, 0.95);
@@ -82,20 +89,21 @@ export function createFelt(pc, app) {
   const flipped = from => swap(stock.get('aoPS'), 'dAo *= aoBase;', `dAo *= clamp(1.0 - (aoBase - ${f(from)}), 0.0, 1.0);`);
 
   // stock: PlayCanvas's own shader with only the maps, for a phone that can't draw ours
-  function make(id, { maps, color = '#ffffff', uv = 1, unit = 1, tile, stock: plain = false, paint = null, vertexColor = false, fuzz = 1, grain = 1, snow = 1 } = {}) {
+  function make(id, { maps, color = '#ffffff', uv = 1, unit = 1, tile, stock: plain = false, paint = null, vertexColor = false, hollows = false, fuzz = 1, grain = 1, snow = 1 } = {}) {
     const t = TEXTILES[id], m = new pc.StandardMaterial(), [normal, rough, ao] = filesOf(t).map(n => maps[n]), tiles = (tile || t.tile) * (uv === 0 && paint?.tiling ? paint.tiling.x : 1), tiling = () => new pc.Vec2(tiles, tiles);
     m.name = id; m.useMetalness = true; m.metalness = t.metalness || 0;
     m.normalMap = normal; m.normalMapUv = uv; m.normalMapTiling = tiling(); m.bumpiness = t.bump;
     m.glossMap = rough; m.glossMapUv = uv; m.glossMapTiling = tiling(); m.glossMapChannel = 'r'; m.glossInvert = true; m.gloss = t.roughness / t.mean;
-    if (ao) { m.aoMap = ao; m.aoMapUv = uv; m.aoMapTiling = tiling(); m.aoMapChannel = 'r'; m.aoIntensity = t.ao; }
+    if (ao) { m.aoMap = ao; m.aoMapUv = uv; m.aoMapTiling = tiling(); m.aoMapChannel = 'r'; m.aoIntensity = t.ao; if (t.direct) m.occludeDirect = true; }
     if (t.sheen) { m.useSheen = true; m.sheenGloss = LOOK.sheenGloss; }
     if (paint) { m.diffuseMap = paint.map; m.diffuseMapUv = 0; if (paint.tiling) m.diffuseMapTiling = paint.tiling; if (paint.offset) m.diffuseMapOffset = paint.offset; }
+    if (hollows) { m.aoVertexColor = true; m.aoVertexColorChannel = 'r'; m.aoIntensity = 1; m.occludeDirect = true; }       // the model brings its own grooves, dark in its vertex colours
     if (vertexColor) { m.diffuseVertexColor = true; m.vertexColorGamma = false; }
     const own = plain ? new Map() : m.getShaderChunks(pc.SHADERLANGUAGE_GLSL); for (const k in pieces) own.set(k, pieces[k]);
     if (t.aoFlip) own.set('aoPS', flipped(t.aoFlip));
     if (paint?.dyeFrom) { own.set('diffusePS', DYE); m.setParameter('uDyeFrom', lin(paint.dyeFrom)); }
     if (!plain) m.shaderChunksVersion = '2.24';
-    const set = { uGrainTile: tiles / unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0 };
+    const set = { uGrainTile: tiles / unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0, uCrevice: t.crevice || 0, uMottle: t.mottle || 0 };
     set.uFuzzTake *= fuzz; for (const k in set) m.setParameter(k, set[k]);
     m.folk = t; m.stock = plain; m.stockOver = plain && paint?.over; made.add(m); applyTint(m, color); return m;
   }

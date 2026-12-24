@@ -1,5 +1,5 @@
-// The page as a phone sees it: every button big enough, nothing off screen, no errors. node phone.cjs OUT_DIR drawer|birdsong [url]
-// Two parts that don't need each other, so they can run side by side.
+// The page as a phone sees it: every button big enough, nothing off screen, no errors. node phone.cjs OUT_DIR drawer|hair|birdsong [url]
+// Three parts that don't need each other, so they can run side by side.
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium, devices } = require('playwright'); const out = process.argv[2], PART = process.argv[3], D = path.join(__dirname, 'dist'), T = { html: 'text/html', js: 'text/javascript', wasm: 'application/wasm', jpg: 'image/jpeg', webp: 'image/webp' };
 (async () => {
   const s = http.createServer((q, r) => { let f = path.join(D, new URL(q.url, 'http://x').pathname); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(D, 'index.html'); r.writeHead(200, { 'Content-Type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
@@ -13,8 +13,13 @@ const http = require('http'), fs = require('fs'), path = require('path'), { chro
     for (const q of ['[data-season=spring]', '[data-season=autumn]', '[data-season=summer]', '#evening']) { await press(q); if (await p.locator(q).getAttribute('aria-pressed') !== 'true') bad.push(q + ' did not stay pressed'); }
     await p.locator('#fuzz').evaluate(e => { e.value = 1; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (await p.locator('#fuzzV').textContent() !== '1.00') bad.push('the fuzz slider did nothing');
     if (await p.locator('#hers').isVisible()) bad.push('her light is offered when she is away');
+  } else if (PART === 'hair') {
+    await press('#drawer'); await press('[data-view=doll]');
+    if (await p.locator('#dyes').isVisible()) bad.push('hair colours are offered for the old yarn');
+    for (const id of ['COILS_TIGHT', 'CURLS_DEFINED', 'BRAIDS', 'LOCS_TWISTS']) { const q = `[data-hair=MAT_HAIR_${id}]`; await press(q); await p.waitForFunction(q => document.querySelector(q).getAttribute('aria-pressed') === 'true', q, { timeout: 30000 }); }
+    await press('[data-dye="#574a45"]'); await fits(); await snap('5-hair');
   } else {
-    await press('[data-view=birdsong]'); await p.waitForFunction(`document.querySelector('[data-view=birdsong]').getAttribute('aria-pressed') === 'true'`, null, { timeout: 30000 }); await press('#drawer'); await press('#hers'); await fits(); await snap('3-birdsong'); await press('#drawer'); await press('[data-view=cloths]'); await snap('4-cloths');
+    await press('[data-view=birdsong]'); await p.waitForFunction(`document.querySelector('[data-view=birdsong]').getAttribute('aria-pressed') === 'true'`, null, { timeout: 30000 }); await press('#drawer'); await press('#hers'); await fits(); await snap('3-birdsong'); await press('#drawer'); await press('[data-view=cloths]'); await p.waitForFunction(`document.querySelector('[data-view=cloths]').getAttribute('aria-pressed') === 'true'`, null, { timeout: 30000 }); await snap('4-cloths');
   }
   if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) bad.push('the page scrolls sideways');
   console.log(bad.length ? bad.join('\n') : PART + ' on a phone: all good'); await b.close(); s.close(); process.exit(bad.length ? 1 : 0);

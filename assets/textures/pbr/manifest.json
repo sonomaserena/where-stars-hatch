@@ -1,7 +1,7 @@
 {
   "folder": "Textile Library",
-  "file_count": 23,
-  "total_size_mb": 5.97,
+  "file_count": 35,
+  "total_size_mb": 9.46,
   "notes": "Normals are OpenGL (NormalGL). mat_yarn_braid_ao and mat_wicker_reed_ao derived from source displacement (ambientCG packs ship no AO map); mat_knit_chunk_ao is source AO.",
   "files": [
     {
@@ -186,6 +186,114 @@
       "size_bytes": 374793,
       "normal_opengl": null,
       "source": "https://ambientcg.com/view?id=Snow010A",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_braids_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 344578,
+      "normal_opengl": null,
+      "ao_type": "native",
+      "source": "https://polyhaven.com/a/knitted_fleece",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_braids_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 356205,
+      "normal_opengl": true,
+      "ao_type": null,
+      "source": "https://polyhaven.com/a/knitted_fleece",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_braids_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 420087,
+      "normal_opengl": null,
+      "ao_type": null,
+      "source": "https://polyhaven.com/a/knitted_fleece",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_coils_tight_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 298549,
+      "normal_opengl": null,
+      "ao_type": "native",
+      "source": "https://polyhaven.com/a/wool_boucle",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_coils_tight_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 313183,
+      "normal_opengl": true,
+      "ao_type": null,
+      "source": "https://polyhaven.com/a/wool_boucle",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_coils_tight_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 470932,
+      "normal_opengl": null,
+      "ao_type": null,
+      "source": "https://polyhaven.com/a/wool_boucle",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_curls_defined_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 237072,
+      "normal_opengl": null,
+      "ao_type": "native",
+      "source": "https://polyhaven.com/a/curly_teddy_natural",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_curls_defined_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 161341,
+      "normal_opengl": true,
+      "ao_type": null,
+      "source": "https://polyhaven.com/a/curly_teddy_natural",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_curls_defined_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 343224,
+      "normal_opengl": null,
+      "ao_type": null,
+      "source": "https://polyhaven.com/a/curly_teddy_natural",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_locs_twists_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 80082,
+      "normal_opengl": null,
+      "ao_type": "displacement-derived",
+      "source": "https://ambientcg.com/view?id=Rope002",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_locs_twists_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 305568,
+      "normal_opengl": true,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=Rope002",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_hair_locs_twists_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 156067,
+      "normal_opengl": null,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=Rope002",
       "license": "CC0"
     }
   ]
