@@ -1,7 +1,7 @@
 {
   "folder": "Textile Library",
-  "file_count": 35,
-  "total_size_mb": 9.46,
+  "file_count": 40,
+  "total_size_mb": 10.42,
   "notes": "Normals are OpenGL (NormalGL). mat_yarn_braid_ao and mat_wicker_reed_ao derived from source displacement (ambientCG packs ship no AO map); mat_knit_chunk_ao is source AO.",
   "files": [
     {
@@ -294,6 +294,51 @@
       "normal_opengl": null,
       "ao_type": null,
       "source": "https://ambientcg.com/view?id=Rope002",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_stone_cobble_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 271627,
+      "normal_opengl": true,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=PavingStones128",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_stone_cobble_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 195985,
+      "normal_opengl": null,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=PavingStones128",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_stone_cobble_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 46916,
+      "normal_opengl": null,
+      "ao_type": "displacement-derived, raised bright/crevices dark",
+      "source": "https://ambientcg.com/view?id=PavingStones128",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_plaster_clay_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 352136,
+      "normal_opengl": true,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=Plaster001",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_plaster_clay_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 94436,
+      "normal_opengl": null,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=Plaster001",
       "license": "CC0"
     }
   ]

@@ -19,6 +19,10 @@ export const TEXTILES = {
   MAT_WICKER_REED:  { map: 'mat_wicker_reed',  roughness: 0.86, mean: 0.603, bump: 0.90, sheen: 0.25, tile: 5, ao: 0.65, aoFlip: 0.373, snow: 1 },
   MAT_MOSS_TERRAIN: { map: 'mat_moss_terrain', roughness: 0.95, mean: 0.609, bump: 0.95, sheen: 0.80, tile: 10, snow: 1, season: 1, mottle: 0.5 },
   MAT_METAL_MUTED:  { map: 'mat_metal_muted',  roughness: 0.60, mean: 0.469, bump: 0.30, sheen: 0, tile: 4, metalness: 0.65 },       // no bump or tile was given for this one
+  // Hard things, so no sheen, which also means no fuzz and no felt grain. The task gave no numbers for these two: they're set by eye.
+  // The stone is straight-jointed paving (PavingStones128), not rounded cobbles. Its depth map arrived the right way up
+  MAT_STONE_COBBLE: { map: 'mat_stone_cobble', roughness: 0.90, mean: 0.527, bump: 1.20, sheen: 0, tile: 2, ao: 0.65, wet: 1, color: '#a89c8b' },
+  MAT_PLASTER_CLAY: { map: 'mat_plaster_clay', roughness: 0.92, mean: 0.790, bump: 0.80, sheen: 0, tile: 2, wet: 1, color: '#bd7b58' },
   // The wool of the hair. Shape comes from the model: on CH-11 a braid or a loc is a thick rope, and this is only the fibre on it
   MAT_HAIR_COILS_TIGHT:  { map: 'mat_hair_coils_tight',  roughness: 0.93, mean: 0.657, bump: 1.40, sheen: 0.50, tile: 0.9, ao: 1.2, direct: true, hair: 'Tight coils', color: '#76523f' },
   MAT_HAIR_CURLS_DEFINED:{ map: 'mat_hair_curls_defined',roughness: 0.91, mean: 0.702, bump: 1.40, sheen: 0.50, tile: 1.3, ao: 0.9, direct: true, hair: 'Defined curls', color: '#76523f' },

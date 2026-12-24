@@ -4,6 +4,7 @@ A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a
 
 - `materials/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
+- Stone and clay, from crosswalk task qwfaqc (December 24, 2026), for the Nest and the paths. Serena hasn't judged them yet.
 - `materials/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added.
 - `lighting/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening.
 - `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
@@ -48,6 +49,9 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 - The knit and the hair let their depth maps darken sunlit cloth too. PlayCanvas leaves that off, which is most of why the knit looked flat.
 - The doll's own hair is one flat near-black, darker than Black on CH-11, and it hid the new wools. They're dyed Black or Dark brown from that sheet instead. **Yarn, as before** still has the old colour.
 - The painted wood came with no depth map, so its grain is darkened from the bump map, and the stump's bark from its own shape.
+- **The stone isn't cobbles.** `mat_stone_cobble` is ambientCG's PavingStones128: straight-sided blocks laid like bricks. The Nest's sheet (`concept-art/places/ARC-018-exterior-r01.png`) has one flat, mossy stone at the door. For that, model the stone and keep the map's joints off it, or fetch a rounder map.
+- The stone's depth map arrived the right way up, so it isn't turned over: heights worked out from its normal map agree with it (+0.47), where the braid and wicker disagree (-0.93, -0.95).
+- No numbers were given for the stone and clay. Theirs are set by eye, with no sheen, so they get no fuzz.
 - No bump or tiling was given for the metal, so those two are guesses (0.30 and 4).
 
 ## What to look at
@@ -66,6 +70,6 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 
 **December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. Later that day Serena confirmed that the whole body shows, and that the knit is good. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
 
-Checked in a desktop browser pretending to be a phone, with software drawing. **Speed, warmth and memory on a real iPhone or iPad haven't been measured.** The library's maps take about 120 MB of graphics memory, and the hair about 65 MB more once it's fetched.
+Checked in a desktop browser pretending to be a phone, with software drawing. **Speed, warmth and memory on a real iPhone or iPad haven't been measured.** The library's maps take about 150 MB of graphics memory (worked out from their sizes), and the hair about 65 MB more once it's fetched.
 
 Its private page is `wsh-lookdev-room` on Cloudflare, published with Serena's OK on December 24, 2026. Pushing a change to `lookdev-pbr` republishes it through `.github/workflows/deploy-lookdev-room.yml`. `python3 key.py` makes new links. Serena's link and the guest link (made for Gemini) are separate: raise `GUEST_ROUND` in `worker.js` to shut guests out without touching hers. `node --test gate.test.mjs` checks the lock.
