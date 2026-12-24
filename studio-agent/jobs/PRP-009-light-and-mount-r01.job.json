@@ -1,0 +1,304 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Nightlight and Lamp, light and mount: first full draft",
+ "plan": "PRP-009-light-and-mount-r01",
+ "assignment": "PRP-009-light-and-mount",
+ "family": "object-turnaround@1",
+ "layout": {
+  "counts": {
+   "states": 4,
+   "details": 4,
+   "materials": 6,
+   "variations": 6
+  }
+ },
+ "artwork": [
+  {
+   "id": "turn",
+   "file": "turn.png",
+   "name": "turn",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "night",
+   "file": "night.png",
+   "name": "night",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-underside",
+   "file": "d-underside.png",
+   "name": "d-underside",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-reach",
+   "file": "d-reach.png",
+   "name": "d-reach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "close",
+   "file": "close.png",
+   "name": "close",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "lampa",
+   "file": "lampa.png",
+   "name": "lampa",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "chain",
+   "file": "chain.png",
+   "name": "chain",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "floor",
+   "file": "floor.png",
+   "name": "floor",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "reach",
+   "file": "reach.png",
+   "name": "reach",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "object.turnaround.front": {
+   "art": "turn",
+   "expect": "The crescent nightlight, unlit, straight on: pearl-glazed crescent open to the right, painted spray up its left side, the small round pearl in its lap, round honey-wood foot.",
+   "crop": {
+    "x": 13,
+    "y": 152,
+    "w": 596,
+    "h": 638
+   },
+   "fit": "cover"
+  },
+  "object.turnaround.three-quarter": {
+   "art": "turn",
+   "expect": "The same turned a little, showing how plump the crescent is and how the pearl sits in a shallow dip.",
+   "crop": {
+    "x": 584,
+    "y": 152,
+    "w": 596,
+    "h": 638
+   },
+   "fit": "cover"
+  },
+  "object.turnaround.side": {
+   "art": "turn",
+   "expect": "The same from its closed side: the rounded back of the crescent like a smooth egg shape on its foot, the painted spray curving round it.",
+   "crop": {
+    "x": 1120,
+    "y": 152,
+    "w": 596,
+    "h": 638
+   },
+   "fit": "cover"
+  },
+  "object.turnaround.back": {
+   "art": "turn",
+   "expect": "The same from behind, so the crescent opens to the left: the spray comes round the edge and ends in one single rose flower on an otherwise plain back.",
+   "crop": {
+    "x": 1685,
+    "y": 152,
+    "w": 596,
+    "h": 638
+   },
+   "fit": "cover"
+  },
+  "object.turnaround.top": {
+   "art": "turn",
+   "expect": "The same from straight above: a slim curved almond of pearl glaze, the round pearl resting in its lap, the edge of the round foot showing beneath.",
+   "crop": {
+    "x": 2270,
+    "y": 152,
+    "w": 596,
+    "h": 638
+   },
+   "fit": "cover"
+  },
+  "object.states.state-1": {
+   "art": "night",
+   "expect": "Tall view of the nightlight unlit on its honey-wood dormer sill, soft morning light and green treetops outside, the arched lavender headboard and cream pillow below.",
+   "crop": {
+    "x": 16,
+    "y": 130,
+    "w": 553,
+    "h": 749
+   },
+   "fit": "cover"
+  },
+  "object.states.state-2": {
+   "art": "night",
+   "expect": "The same view at dusk, one of the doll's fingers just touching the pearl, which is beginning to glow.",
+   "crop": {
+    "x": 590,
+    "y": 130,
+    "w": 554,
+    "h": 751
+   },
+   "fit": "cover"
+  },
+  "object.states.state-3": {
+   "art": "night",
+   "expect": "The same view in deep night with stars outside, the pearl a low warm ember, somebody's dark hair bun showing above the quilt.",
+   "crop": {
+    "x": 1164,
+    "y": 130,
+    "w": 553,
+    "h": 749
+   },
+   "fit": "cover"
+  },
+  "object.states.state-4": {
+   "art": "night",
+   "expect": "The same view at sunrise, the pearl out, the quilt thrown back, a dent in the pillow.",
+   "crop": {
+    "x": 1737,
+    "y": 130,
+    "w": 554,
+    "h": 751
+   },
+   "fit": "cover"
+  },
+  "object.contact.underside": {
+   "art": "d-underside",
+   "expect": "The foot from below with its felt pad and two tiny stars, and under it a cut through foot, hollow and sill.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "object.contact.grip": {
+   "art": "d-reach",
+   "expect": "Section at the head of the bed: mattress, pillow, headboard, sill, nightlight, window and roof slope, a doll sitting up with an arm out.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "object.scale.with-resident": {
+   "art": "night",
+   "expect": "The accepted player doll sitting up in bed under the lavender quilt, warm in the nightlight's glow, looking up at it on the sill beside them.",
+   "crop": {
+    "x": 2312,
+    "y": 220,
+    "w": 553,
+    "h": 701
+   },
+   "fit": "cover"
+  },
+  "object.details.detail-1": {
+   "art": "close",
+   "expect": "Very close view of the glowing pearl in the curve of the crescent, light spreading through crackled pearl glaze.",
+   "crop": {
+    "x": 16,
+    "y": 76,
+    "w": 698,
+    "h": 847
+   },
+   "fit": "cover"
+  },
+  "object.details.detail-2": {
+   "art": "close",
+   "expect": "Close view of the honey-wood sill in daylight with the shallow round hollow worn into it and the nightlight set down just beside it.",
+   "crop": {
+    "x": 733,
+    "y": 57,
+    "w": 697,
+    "h": 846
+   },
+   "fit": "cover"
+  },
+  "object.details.detail-3": {
+   "art": "close",
+   "expect": "Close view of the crescent's plain back with one small painted rose flower and two leaves.",
+   "crop": {
+    "x": 1449,
+    "y": 18,
+    "w": 696,
+    "h": 845
+   },
+   "fit": "cover"
+  },
+  "object.details.detail-4": {
+   "art": "close",
+   "expect": "Night, seen from inside: the lit nightlight on the sill, and close up against the outside of the window glass the approved moth, looking in.",
+   "crop": {
+    "x": 2164,
+    "y": 75,
+    "w": 701,
+    "h": 851
+   },
+   "fit": "cover"
+  },
+  "variations.variations.variant-1": {
+   "art": "lampa",
+   "expect": "Tall view of the pleated lamp unlit by day, alone on plain parchment.",
+   "crop": {
+    "x": 32,
+    "y": 0,
+    "w": 451,
+    "h": 1024
+   },
+   "fit": "cover"
+  },
+  "variations.variations.variant-2": {
+   "art": "lampa",
+   "expect": "The same lamp in the same place, lit, a soft round pool of warm light at its foot.",
+   "crop": {
+    "x": 546,
+    "y": 0,
+    "w": 451,
+    "h": 1024
+   },
+   "fit": "cover"
+  },
+  "variations.variations.variant-3": {
+   "art": "chain",
+   "expect": "Evening in the reading corner: the bear hatchling, exactly as approved, stretched up on tiptoe on a knitted pouf beside the lamp with one paw round the end of the brass bead chain, face full of joy.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "variations.variations.variant-4": {
+   "art": "floor",
+   "expect": "Seen from low on the rug looking up: the bear hatchling lies on its back beside the lamp's foot, and above it the wide open underside of the lit shade shows a gold lining covered in tiny stitched stars, two larger than the rest.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "variations.variations.variant-5": {
+   "art": "reach",
+   "expect": "The accepted player doll sunk deep in the rose armchair, book open in their lap, leaning over the arm at full stretch, fingertips just touching the end of the lamp's chain.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "variations.variations.variant-6": {
+   "art": "lampa",
+   "expect": "Night, from the garden behind the approved cottage: the dark rose-shingled roof with its two round-topped dormers side by side under a sky of stars, one tiny warm crescent light in each window.",
+   "crop": {
+    "x": 1062,
+    "y": 0,
+    "w": 451,
+    "h": 1024
+   },
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/PRP-009"
+}

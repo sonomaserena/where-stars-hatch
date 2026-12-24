@@ -39,7 +39,7 @@ Not drawn again here: the candle, the fairy lights and the paper lanterns. COL-0
 
 **One more flower.** The painted spray goes on round the back of the crescent, where it faces the window, and ends in one more flower. You'd only know if you picked it up. On the bottom, under the foot, there's a felt pad and two very small stars.
 
-**Somebody's looking in.** On a warm night a moth sits on the outside of the glass and looks at the nightlight for a long time.
+**Somebody's looking in.** On a warm night a moth comes up to the outside of the glass and looks at the nightlight for a long time.
 
 **On. Off. On.** The bear hatchling has discovered the lamp's chain.
 
@@ -72,14 +72,14 @@ Two pages: views, states and construction with counts `states` 4, `details` 4, `
 - **In its lap** (plate close; `object.details.detail-1`): Very close view of the glowing pearl in the curve of the crescent, light spreading through crackled pearl glaze.
 - **Its own place** (plate close; `object.details.detail-2`): Close view of the honey-wood sill in daylight with the shallow round hollow worn into it and the nightlight set down just beside it.
 - **One more flower** (plate close; `object.details.detail-3`): Close view of the crescent's plain back with one small painted rose flower and two leaves.
-- **Somebody's looking in** (plate close; `object.details.detail-4`): Night, seen from inside: the lit nightlight on the sill, and on the outside of the window glass the approved moth, clinging, looking in.
+- **Somebody's looking in** (plate close; `object.details.detail-4`): Night, seen from inside: the lit nightlight on the sill, and close up against the outside of the window glass the approved moth, looking in.
 - **Materials**: six swatches, §5.
 
 **Page 2 — The lamp**
 
 - **Off** (plate lamp; `variations.variations.variant-1`): Tall view of the pleated lamp unlit by day, alone on plain parchment.
 - **On** (plate lamp; `variations.variations.variant-2`): The same lamp in the same place, lit, a soft round pool of warm light at its foot.
-- **On. Off. On.** (plate lamp; `variations.variations.variant-3`): Evening in the reading corner: the bear hatchling, exactly as approved, stretched up on tiptoe under the lamp with one paw round the end of the brass bead chain, face full of joy.
+- **On. Off. On.** (plate lamp; `variations.variations.variant-3`): Evening in the reading corner: the bear hatchling, exactly as approved, stretched up on tiptoe on a knitted pouf beside the lamp with one paw round the end of the brass bead chain, face full of joy.
 - **Best from the floor** (plate lamp; `variations.variations.variant-4`): Seen from low on the rug looking up: the bear hatchling lies on its back beside the lamp's foot, and above it the wide open underside of the lit shade shows a gold lining covered in tiny stitched stars, two larger than the rest.
 - **Without getting up** (plate lamp; `variations.variations.variant-5`): The accepted player doll sunk deep in the rose armchair, book open in their lap, leaning over the arm at full stretch, fingertips just touching the end of the lamp's chain.
 - **After dark** (plate lamp; `variations.variations.variant-6`): Night, from the garden behind the approved cottage: the dark rose-shingled roof with its two round-topped dormers side by side under a sky of stars, one tiny warm crescent light in each window.

@@ -81468,7 +81468,7 @@
    "assignment": "PRP-009-light-and-mount",
    "sha256": {
     "json": "3508817b5a41355b3e85534a94cbf9215731bb68ff711185a961617983fa973e",
-    "markdown": "82c3abae18679d2151437b894c102ae809aeefecdc8fcb9f5920efe9c84a8e3b"
+    "markdown": "d9d766de55276633044448b6f48776674662b4ff21e881a6d169913b45ba308e"
    },
    "spec": {
     "identity": "Two approved household lights. The nightlight: a plump pearl-glazed ceramic crescent with fine crackle, opening to the right seen from the front, a painted spray of sage leaves, rose flowers and gold buds up its left side, one small round pearl resting in its lap, a round honey-wood foot. The lamp: turned honey-wood stem on a stepped round foot, deep butter-cream pleated shade with a scalloped rose-corded hem and small stitched leaves, brass bead chain with a round end. Celestial Folkcraft felt, wool, cloth, turned wood and glazed ceramic, warm small steady light, no glare. No text.",
@@ -81513,13 +81513,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/PRP-009-light-and-mount-r01.guide.json",
-    "sha256": "81df78f7758904931adca4338d206ad91144e7449ec927602163b07795549b34",
+    "sha256": "1ea152d2c52afbe61f8e8220ab08b0282b6982fe52bf2be5b504975e6755d44a",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "PRP-009-light-and-mount-r01",
-     "planSha256": "82c3abae18679d2151437b894c102ae809aeefecdc8fcb9f5920efe9c84a8e3b",
+     "planSha256": "d9d766de55276633044448b6f48776674662b4ff21e881a6d169913b45ba308e",
      "family": "object-turnaround@1",
      "author": "Claude Code",
      "layout": {
@@ -81829,7 +81829,7 @@
        "mode": "plate",
        "label": "Somebody's looking in",
        "required": true,
-       "subject": "Night, seen from inside: the lit nightlight on the sill, and on the outside of the window glass the approved moth, clinging, looking in.",
+       "subject": "Night, seen from inside: the lit nightlight on the sill, and close up against the outside of the window glass the approved moth, looking in.",
        "purpose": "Somebody's looking in",
        "from": "PRP-009 light and mount plan §4",
        "group": "close",
@@ -81861,7 +81861,7 @@
        "mode": "plate",
        "label": "On. Off. On.",
        "required": true,
-       "subject": "Evening in the reading corner: the bear hatchling, exactly as approved, stretched up on tiptoe under the lamp with one paw round the end of the brass bead chain, face full of joy.",
+       "subject": "Evening in the reading corner: the bear hatchling, exactly as approved, stretched up on tiptoe on a knitted pouf beside the lamp with one paw round the end of the brass bead chain, face full of joy.",
        "purpose": "On. Off. On.",
        "from": "PRP-009 light and mount plan §4",
        "group": "lamp",
