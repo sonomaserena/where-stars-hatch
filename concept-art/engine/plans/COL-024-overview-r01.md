@@ -134,8 +134,21 @@ Paint in ElevenLabs from the approved sheets, compose in the Studio family above
 
 ## Generation and review record
 
-- **Founder artistic verdict: waiting.** Nothing here is accepted until she says so.
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve the Residents sheet, so I can file it and close out the nine?", she answered "You did well approved".
 - Claude Code painted 12 panels with ElevenLabs, at her direction, from this plan and her approved sheets. The other 9 are her own approved figures, cut out and set side by side at one scale ([lineup script](../../../studio-agent/jobs/COL-024-overview-r01.lineup.py), [Studio job](../../../studio-agent/jobs/COL-024-overview-r01.job.json)). Claude Code was the only reviewer before she saw it.
-- Two of the evening and night scenes were painted twice: the first night flower wasn't one of hers, and in the first "Behind you" the picture didn't read.
-- Claude Code finished some things by hand. Both repainted scenes have extra sky above, borrowed from their first versions, with two stray leaf tips painted out ([script](../../../studio-agent/jobs/COL-024-overview-r01.sky.py)). The first is also narrowed by about 4%, and the second by about 3%. "Very nice", "A little sharper" and "Look at this side" are narrowed by about 4% to fit their frames.
-- Small differences from the character sheets: Bramble's boots on the step are taller than the pair they wear, and Mrs. Birdsong's jumper is a little more purple on the dock. The character sheets are right.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `COL-024-overview-agent-20261224-101559`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/characters/COL-024-overview-r01.png` (everybody at one scale): 7064849 bytes, SHA-256 `56999ec1c91f202435dcdc343c9a33513ba0f49e2d5ba031862d38eaa5ff7bc3`.
+- `concept-art/characters/COL-024-overview-r01-page-2.png` (six moments): 9867256 bytes, SHA-256 `cd00543eeb555bd398b3e9d89effce814a2c4c6565c955a5ad4ebe4a4b34445b`.
+
+**Read these with the pictures.**
+
+- Heights come from pictures made one at a time, so they agree only roughly. She was asked to say if anyone looked too tall or too small.
+- The group photograph is a portrait. It doesn't promise a gathering in the game, and the six moments are not new canon.
+- Two scenes were painted twice. The first night flower wasn't one of hers, so it became the approved Moonbell. The first "Behind you" didn't read.
+- Claude Code finished some things by hand. Both repainted scenes have extra sky above, borrowed from their first versions, with two stray leaf tips painted out ([script](../../../studio-agent/jobs/COL-024-overview-r01.sky.py)). "Good morning. Goodnight.", "Very nice", "A little sharper" and "Look at this side" are narrowed by about 4% to fit their frames, and "Behind you" by about 3%.
+- Where this sheet strays from a character sheet, the character sheet is right: Bramble's boots on the step are taller than the pair they wear, and Mrs. Birdsong's jumper is a little more purple on the dock.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.

@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "ec911712ed6516ef3557056eff5b23542ae58bab46ac74c1a2e48b0a372a3736",
+   "sha256": "dd0714fd2ba50f67ea85535175428d58b402557b03f6011c32b0492073a7facc",
    "version": 6,
    "identities": 251,
    "collections": 47,
@@ -22,8 +22,7 @@
     "system": 16
    },
    "status": {
-    "art-approved": 223,
-    "unverified": 1
+    "art-approved": 224
    }
   },
   "plans": {
@@ -36,9 +35,9 @@
   "dispositions": {
    "active-writer": 6,
    "deferred": 0,
-   "preserve-accepted": 217,
+   "preserve-accepted": 218,
    "artwork-correction": 0,
-   "resume-plan": 1,
+   "resume-plan": 0,
    "add-guide": 0,
    "verify-reference": 0,
    "await-dependency": 0,
@@ -95,7 +94,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 34
+    "info": 33
    }
   }
  },
@@ -2376,11 +2375,11 @@
     "CH-26",
     "CH-27"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan COL-024-overview-r01, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
     "order": 83

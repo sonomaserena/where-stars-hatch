@@ -4754,11 +4754,15 @@
       "approach": "group",
       "requirement": "optional",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/COL-024-overview-r01.md"
       ],
-      "collectionId": "COL-RES-01"
+      "collectionId": "COL-RES-01",
+      "referencePaths": [
+        "concept-art/characters/COL-024-overview-r01.png",
+        "concept-art/characters/COL-024-overview-r01-page-2.png"
+      ]
     },
     {
       "id": "CH-04-growth-lineup",

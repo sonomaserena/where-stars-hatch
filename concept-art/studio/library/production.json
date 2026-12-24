@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "ec911712ed6516ef3557056eff5b23542ae58bab46ac74c1a2e48b0a372a3736",
+   "sha256": "dd0714fd2ba50f67ea85535175428d58b402557b03f6011c32b0492073a7facc",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,12 +14,12 @@
   },
   "plans": {
    "count": 235,
-   "sha256": "d38564ff6b246b64d4b7474addde12b543356e599b7e1ddb4a820239f07154d0"
+   "sha256": "bd263ff832a463117557554edda3ddbdd3350228910fba8db8ba85fe487a6671"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "d44ccfdaf175789094247fee4929bf02358075beb72fce6e4a2803855cf4bb89",
-   "files": 373
+   "sha256": "ca336cf3c3e6fd02075dae8d5805eb1642dce351feeb4d4e4ca388eadc6d13e1",
+   "files": 375
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
@@ -1862,12 +1862,14 @@
      "statusDate": null,
      "path": "concept-art/engine/plans/COL-024-overview-r01.md",
      "review": {
-      "founder": "waiting",
+      "founder": "approved, december 24, 2026",
       "agent": null
      }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/characters/COL-024-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -5115,7 +5117,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 34
+   "info": 33
   },
   "issues": [
    {
@@ -5348,13 +5350,6 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "COL-024-overview",
-    "text": "Plan COL-024-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

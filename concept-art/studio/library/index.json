@@ -10952,6 +10952,62 @@
    "duplicates": [],
    "dhash": "7167727e66330c23",
    "similar": []
+  },
+  {
+   "path": "concept-art/characters/COL-024-overview-r01.png",
+   "folder": "characters",
+   "code": "COL-024",
+   "title": "Overview R01",
+   "bytes": 7064849,
+   "sha256": "56999ec1c91f202435dcdc343c9a33513ba0f49e2d5ba031862d38eaa5ff7bc3",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/56999ec1c91f2024.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "COL-024-overview-agent-20261224-101559-lineup@2x.png"
+   },
+   "plans": [
+    "COL-024-overview-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "COL-024-overview"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "336ded4c4cede2e2",
+   "similar": []
+  },
+  {
+   "path": "concept-art/characters/COL-024-overview-r01-page-2.png",
+   "folder": "characters",
+   "code": "COL-024",
+   "title": "Overview R01 Page 2",
+   "bytes": 9867256,
+   "sha256": "cd00543eeb555bd398b3e9d89effce814a2c4c6565c955a5ad4ebe4a4b34445b",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/cd00543eeb555bd3.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "COL-024-overview-agent-20261224-101559-members@2x.png"
+   },
+   "plans": [
+    "COL-024-overview-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "COL-024-overview"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "31e3a6b0a2e20b23",
+   "similar": []
   }
  ],
  "plans": [
@@ -65056,7 +65112,7 @@
    "assignment": "COL-024-overview",
    "sha256": {
     "json": "54a1532d696653a458788e72229ad7d3f31e0f566c4f1b3ea74992a820fbab58",
-    "markdown": "32a914b199bff68b3edbaebae5ec48b5cfb61e7039ba7051ef8738123a74a5de"
+    "markdown": "bfcc87daa787bfe2a165c899e1a9733887f50ff7bf9a562c292f64a41f9e5a76"
    },
    "spec": {
     "identity": "Fourteen approved residents and the player doll, each exactly as on their own sheet: felt faces with plain dark oval eyes and soft blush, spun-yarn hair, stitched felt and knitted clothes. One relative scale. Celestial Folkcraft felt, wool, yarn and wood in warm soft light. Gentle, quietly funny. No text.",
@@ -65111,13 +65167,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/COL-024-overview-r01.guide.json",
-    "sha256": "5eab4612a7757b4a4840718cb60fb776cc55c59099ab3f175c9b3fad37b8d055",
+    "sha256": "2ca5422effab514899cb8f8abc30482509b11552a5184512264726fe37db3f71",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "COL-024-overview-r01",
-     "planSha256": "32a914b199bff68b3edbaebae5ec48b5cfb61e7039ba7051ef8738123a74a5de",
+     "planSha256": "bfcc87daa787bfe2a165c899e1a9733887f50ff7bf9a562c292f64a41f9e5a76",
      "family": "collection-lineup@1",
      "author": "Claude Code",
      "layout": {
@@ -95137,7 +95193,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "ec911712ed6516ef3557056eff5b23542ae58bab46ac74c1a2e48b0a372a3736",
+  "sha256": "dd0714fd2ba50f67ea85535175428d58b402557b03f6011c32b0492073a7facc",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -99894,11 +99950,15 @@
     "approach": "group",
     "requirement": "optional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "planPaths": [
      "concept-art/engine/plans/COL-024-overview-r01.md"
     ],
-    "collectionId": "COL-RES-01"
+    "collectionId": "COL-RES-01",
+    "referencePaths": [
+     "concept-art/characters/COL-024-overview-r01.png",
+     "concept-art/characters/COL-024-overview-r01-page-2.png"
+    ]
    },
    {
     "id": "CH-04-growth-lineup",
