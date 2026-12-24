@@ -89,5 +89,5 @@ export function nature({ pc, app, make, hill }) {
       lots.reduce((n, l, i) => n + l.length / 16 * kinds[i].primitive[0].count / 3, 0) };
   }
   // G01's winter grass has dried to straw, where the ground's own tint only cools it
-  return { stump, moss, meadow, season(name, tint) { for (const m of leaves) m.setParameter('uSeasonTint', name === 'winter' ? [1.75, 1.12, 1.15] : tint); } };
+  return { mesh, put, stump, moss, meadow, season(name, tint) { for (const m of leaves) m.setParameter('uSeasonTint', name === 'winter' ? [1.75, 1.12, 1.15] : tint); } };
 }

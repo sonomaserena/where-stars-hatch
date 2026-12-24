@@ -11,4 +11,8 @@ assert.deepEqual([RIG.sun, RIG.intensity, RIG.sky, RIG.ground, RIG.exposure], ['
 assert.ok(!/game\/src|felt-yarn|felt-skin/.test(readFileSync(new URL('./materials/felt.js', import.meta.url), 'utf8').replace(/^\/\/.*$/gm, '')), "felt.js borrows nothing of the game's");
 assert.equal(HAIR.length, 4); assert.ok(!/fetch|load\(/.test(readFileSync(new URL('./nature.js', import.meta.url), 'utf8')), 'the meadow is made in code and downloads nothing'); assert.deepEqual(Object.keys(T).filter(id => T[id].fleck), ['MAT_FELT_BODY'], 'only skin is heathered');
 const M = JSON.parse(readFileSync(new URL('manifest.json', dir))); assert.deepEqual(M.files.map(f => f.filename).sort(), [...ALL_FILES].sort()); for (const f of M.files) assert.equal(readFileSync(new URL(f.filename, dir)).length, f.size_bytes, f.filename + ' is as it arrived');
-console.log('the library matches its spec and its files');
+const { PLANTS, growPlant } = await import('./trees.js'); for (const id in PLANTS) for (const s of ['spring', 'summer', 'autumn', 'winter']) {
+  const g = growPlant(id, s), all = Object.values(g.lots).flat(); assert.ok([...g.wood.pos, ...g.wood.nor, ...all].every(Number.isFinite), id + ' ' + s + ' has a hole in it'); assert.ok(Object.keys(g.lots).every(k => g.shapes[k]), id + ' ' + s + ' wears a shape nobody made');
+  assert.equal(all.length === 0, s === 'winter' && id !== 'moonshrub', id + ' is bare in winter, except the moonleaf shrub'); assert.deepEqual(growPlant(id, 'winter').wood.pos, g.wood.pos, id + ' is the same tree all year');
+}
+console.log('the library matches its spec and its files, and every tree and bush grows');

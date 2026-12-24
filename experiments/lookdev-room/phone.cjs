@@ -1,5 +1,5 @@
-// The page as a phone sees it: every button big enough, nothing off screen, no errors. node phone.cjs OUT_DIR drawer|hair|cloths|birdsong [url]
-// Four parts that don't need each other, so they can run side by side.
+// The page as a phone sees it: every button big enough, nothing off screen, no errors. node phone.cjs OUT_DIR drawer|hair|cloths|birdsong|trees [url]
+// Five parts that don't need each other, so they can run side by side.
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium, devices } = require('playwright'); const out = process.argv[2], PART = process.argv[3], D = path.join(__dirname, 'dist'), T = { html: 'text/html', js: 'text/javascript', wasm: 'application/wasm', jpg: 'image/jpeg', webp: 'image/webp' };
 (async () => {
   const s = http.createServer((q, r) => { let f = path.join(D, new URL(q.url, 'http://x').pathname); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(D, 'index.html'); r.writeHead(200, { 'Content-Type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
@@ -7,12 +7,16 @@ const http = require('http'), fs = require('fs'), path = require('path'), { chro
   p.on('pageerror', e => bad.push('error: ' + e)); p.on('console', m => m.type() === 'error' && bad.push('console: ' + m.text().slice(0, 300)));
   await p.goto(process.argv[4] || `http://127.0.0.1:${s.address().port}/`); await p.waitForFunction('window.READY', null, { timeout: 60000 }); fs.mkdirSync(out, { recursive: true });
   const snap = async n => { await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/${n}.png` }); }, press = q => p.locator(q).first().click({ timeout: 15000 });
-  const fits = async () => { for (const e of await p.locator('button:visible').all()) { const [w, h, cut] = await e.evaluate(e => { const r = e.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(); return [r.width, r.height, r.bottom > q.bottom + 1 || r.top < q.top - 1]; }); if (h < 43.5 || w < 43.5 || cut) bad.push((cut ? 'cut off: ' : 'too small: ') + (await e.textContent() || await e.getAttribute('aria-label'))); } };
+  const fits = async () => bad.push(...await p.evaluate(() => [...document.querySelectorAll('button')].filter(e => e.offsetParent).flatMap(e => { const r = e.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(), cut = r.bottom > q.bottom + 1 || r.top < q.top - 1; return cut || r.height < 43.5 || r.width < 43.5 ? [(cut ? 'cut off: ' : 'too small: ') + (e.textContent || e.getAttribute('aria-label'))] : []; })));      // all at once: asking about them one by one took a minute
   if (PART === 'drawer') {
     await snap('1-open'); await press('#drawer'); await press('[data-tone="#895537"]'); await press('[data-season=winter]'); await press('#face'); await fits(); await snap('2-drawer');
     for (const q of ['[data-season=spring]', '[data-season=autumn]', '[data-season=summer]', '#evening']) { await press(q); if (await p.locator(q).getAttribute('aria-pressed') !== 'true') bad.push(q + ' did not stay pressed'); }
     await p.locator('#fuzz').evaluate(e => { e.value = 1; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (await p.locator('#fuzzV').textContent() !== '1.00') bad.push('the fuzz slider did nothing');
     if (await p.locator('#hers').isVisible()) bad.push('her light is offered when she is away');
+  } else if (PART === 'trees') {
+    if (await p.locator('#plants').isVisible()) bad.push('trees are offered before anyone asks for them');
+    await press('[data-view=trees]'); await press('[data-season=autumn]'); if (await p.locator('[data-season=autumn]').getAttribute('aria-pressed') !== 'true') bad.push('autumn did not stay pressed'); await press('[data-season=spring]'); for (const id of ['cloudblossom', 'willow', 'bushes']) { await press(`[data-plant=${id}]`); await p.waitForFunction('window.TREE > 5000', null, { timeout: 20000 }); if (id !== 'bushes') await snap('6-' + id); }
+    await fits(); await snap('6-bushes'); await press('[data-view=doll]'); if (await p.locator('#plants').isVisible()) bad.push('trees are still offered beside the doll');
   } else if (PART === 'cloths') {
     await press('[data-view=cloths]'); await p.waitForFunction(`document.querySelector('[data-view=cloths]').getAttribute('aria-pressed') === 'true'`, null, { timeout: 30000 }); await snap('4-cloths');
   } else if (PART === 'hair') {

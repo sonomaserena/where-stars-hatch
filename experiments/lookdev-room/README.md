@@ -19,7 +19,14 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 - **Grass and daisies:** G01, straw-coloured in winter as it is there. Each tuft is one small mesh drawn many times.
 - **Book:** Mallow's recipe book on `concept-art/characters/CH-22-mallow.png`. It had been given brown leather here. It's honey cloth with a rose ribbon.
 
-There's no whole tree in the room, only the stump. T01 to T06 are full models to make.
+## Trees and bushes
+
+`trees.js` grows them in code and `trees-in-room.js` draws them, one at a time, under **Trees and bushes**. Built December 24, 2026, after Serena said "yes I'd say trees and bushes next." **She hasn't seen them yet**, and nothing goes in the garden until she loves them.
+
+- **Trees:** the turnaround sheets T01 to T06 in `concept-art/environment/`. **Bushes:** BOT-029 moonleaf shrub, BOT-030 berry bush, and the shrub on COL-002.
+- Each has a trunk and a list of cushions placed where its sheet has them. Boughs find their own way from one to the other, so the winter tree is the same wood without its leaves.
+- **Still short of the sheets:** leaf edges are a little angular close up. The moonleaf shrub is flatter and paler than BOT-029, with softer veins. COL-002's winter shrub carries snow, and this one is bare. T05's stones, mushrooms and grass, and the hanging lights and festive dressings, aren't made.
+- A tree in leaf is 80,000 to 165,000 triangles. That's for looking at one. The garden has 34, so it needs lighter copies for the ones farther off.
 
 ## Where it departs from the task, and why
 
