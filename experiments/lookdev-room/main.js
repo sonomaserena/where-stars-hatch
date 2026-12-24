@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { TEXTILES, TEX_SNOW_OVERLAY, ALL_FILES, HAIR, HAIR_FILES, HAIR_DYES, SKIN_TONES } from './materials/textileRegistry.js';
 import { createFelt, LOOK } from './materials/felt.js';
 import { storybookRig } from './lighting/storybookRig.js';
+import { nature } from './nature.js';
 import { feltYarn, STUDIO as HERS } from '../../game/src/render/felt-yarn.js';
 import { feltSkin } from '../../game/src/render/felt-skin.js';
 import { woolTile } from '../../game/src/render/felt.js';
@@ -65,12 +66,11 @@ function turned(points, { around = 48, wob = () => 0, upright = false, hollows =
 }
 const hill = (x, z) => 0.05 * Math.sin(x * 1.1 + 0.6) * Math.cos(z * 0.9) * Math.min(1, Math.hypot(x, z) / 2) - 0.012 * Math.max(0, Math.hypot(x, z) - 2) ** 2;
 { const S = 72, R = 9, pos = [], uv = [], idx = []; for (let j = 0; j <= S; j++) for (let i = 0; i <= S; i++) { const x = (i / S - 0.5) * 2 * R, z = (j / S - 0.5) * 2 * R; pos.push(x, hill(x, z), z); uv.push(x * 0.12, -z * 0.12); } for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const a = j * (S + 1) + i, b = a + S + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
-  const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.setNormals(pc.calculateNormals(pos, idx)); m.setUvs(0, uv); m.setUvs(1, uv); m.setIndices(idx); m.update(); solid('ground', m, make('MAT_MOSS_TERRAIN', { color: '#8f9a63', unit: 1 / 0.12 })).render.castShadows = false; }
+  const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.setNormals(pc.calculateNormals(pos, idx)); m.setUvs(0, uv); m.setUvs(1, uv); m.setIndices(idx); m.update(); solid('ground', m, make('MAT_MOSS_TERRAIN', { color: '#8c9159', unit: 1 / 0.12 })).render.castShadows = false; }
 const set = new pc.Entity('set'); app.root.addChild(set);
-const bark = (a, y) => 0.035 * Math.sin(a * 5 + 1) + 0.02 * Math.sin(a * 11) + (y < 0.12 ? (0.12 - y) * 0.9 * (0.6 + 0.4 * Math.sin(a * 5)) : 0), stump = [-1.28, hill(-1.28, -0.35) - 0.03, -0.35];
-solid('stump', turned([[0.47, 0], [0.45, 0.06], [0.43, 0.14], [0.42, 0.3], [0.42, 0.46], [0.41, 0.5]], { around: 160, wob: bark, upright: true, hollows: true }), make('MAT_WOOD_PAINTED', { color: '#8a6446', hollows: true }), stump, [0, 0, 0], set);
-solid('stump top', turned([[0.41, 0.5], [0.38, 0.515], [0.2, 0.52], [0.0, 0.52]], { around: 80, wob: (a, y) => bark(a, 0.5) }), make('MAT_WOOD_PAINTED', { color: '#d3ae7c' }), stump, [0, 0, 0], set);
-solid('moss cushion', turned([[0.25, 0], [0.235, 0.045], [0.18, 0.085], [0.09, 0.105], [0, 0.11]], { wob: a => 0.03 * Math.sin(a * 3) }), make('MAT_MOSS_TERRAIN', { color: '#8f9a63', tile: 3 }), [stump[0] - 0.2, stump[1] + 0.49, stump[2] - 0.06], [0, 0, 0], set);
+const grow = nature({ pc, app, make, hill }), stump = [-1.28, hill(-1.28, -0.35) - 0.01, -0.35], cut = grow.stump(set, stump);
+for (const m of [[[-0.86, 0.10], 0.17, 0.075, 3], [[-1.72, 0.12], 0.13, 0.06, 9], [[0.60, -0.36], 0.11, 0.05, 17]]) grow.moss(set, ...m);
+const field = new pc.Entity('meadow'); app.root.addChild(field); window.MEADOW = grow.meadow(field, [[0, 0, 0.42], [0.62, 0, 0.42], [-0.95, 0, 0.45], [-1.28, -0.35, 0.60], [0.98, -0.62, 0.40], [0.98, 0.42, 0.42], [-0.86, 0.10, 0.17], [-1.72, 0.12, 0.13], [0.60, -0.36, 0.11]]);
 const wicker = make('MAT_WICKER_REED', { color: '#c2935c' }); wicker.cull = pc.CULLFACE_NONE; wicker.twoSidedLighting = true; wicker.update();
 const basket = [0.98, hill(0.98, -0.62) - 0.01, -0.62]; solid('basket', turned([[0.0, 0.01], [0.26, 0.0], [0.29, 0.04], [0.34, 0.2], [0.37, 0.38], [0.355, 0.385], [0.32, 0.2], [0.26, 0.08], [0, 0.07]]), wicker, basket, [0, 0, 0], set);
 const rope = make('MAT_YARN_BRAID', { color: '#e3cfa6' }); { const ring = []; for (let i = 0; i <= 12; i++) { const a = i / 12 * 2 * Math.PI; ring.push([0.365 + Math.cos(a) * 0.032, 0.385 + Math.sin(a) * 0.032]); } solid('basket rim', turned(ring), rope, basket, [0, 0, 0], set); }
@@ -78,7 +78,8 @@ for (const [x, y, z, r, c] of [[-0.12, 0.33, 0.05, 0.15, '#c98a9c'], [0.13, 0.32
 function meshy(file, scale, dress, at, turn) { const e = file.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); for (const r of e.findComponents('render')) for (const mi of r.meshInstances) mi.material = dress(mi.material.name); e.setLocalScale(scale, scale, scale); e.setLocalPosition(...at); e.setLocalEulerAngles(...turn); set.addChild(e); return e; }
 const dyed = {}, once = (k, f) => dyed[k] || (dyed[k] = f());
 meshy(boxFile, 0.62, n => once(n, () => n === 'Part-3' ? make('MAT_METAL_MUTED', { color: '#c9a35c' }) : make('MAT_WOOD_PAINTED', { color: n === 'Part-1' ? '#7f9a8c' : '#a9bfae' })), [0.98, hill(0.98, 0.42) + 0.15, 0.42], [0, -24, 0]);
-meshy(bookFile, 0.5, n => once(n, () => n === 'Book-2' || n === 'Ribbon' ? make('MAT_LEATHER_MATTE', { color: n === 'Ribbon' ? '#a5536a' : '#8d5a3c' }) : n.startsWith('Thread') ? make('MAT_YARN_BRAID', { color: { 'Thread-pink': '#d68ba0', 'Thread-green': '#8ba36b', 'Thread-cream': '#f0e0bd' }[n] }) : make('MAT_FABRIC_WOVEN', { color: '#f1e4c8' })), [stump[0] + 0.12, stump[1] + 0.585, stump[2] + 0.12], [-90, 24, 0]);
+// Mallow's recipe book, as on CH-22-mallow.png: honey cloth, cream pages and stitches, a rose ribbon
+meshy(bookFile, 0.5, n => once(n, () => n.startsWith('Thread') ? make('MAT_YARN_BRAID', { color: { 'Thread-pink': '#d98b8f', 'Thread-green': '#8a8f5a', 'Thread-cream': '#f3e3c3' }[n] }) : make('MAT_FABRIC_WOVEN', { color: n === 'Book-2' ? '#cd9244' : n === 'Ribbon' ? '#cf7f80' : '#f1e4c8', fleck: n === 'Book-2' ? 0.55 : 0 })), [stump[0] + 0.06, stump[1] + cut + 0.062, stump[2] + 0.06], [-90, 24, 0]);
 
 // ---------- pincushions, one for each cloth in the registry, three to a row. Add a cloth there and its ball appears here ----------
 const cushions = new pc.Entity('pincushions'), HUE = { MAT_FELT_BODY: '#e2a367', MAT_KNIT_CHUNK: '#b99cc0', MAT_YARN_BRAID: '#b98d5c', MAT_FABRIC_WOVEN: '#7d8fb0', MAT_LEATHER_MATTE: '#8d5a3c', MAT_WOOD_PAINTED: '#8fae9f', MAT_WICKER_REED: '#c2935c', MAT_MOSS_TERRAIN: '#8f9a63', MAT_METAL_MUTED: '#c9a35c' }; cushions.setPosition(0, 0, -40); app.root.addChild(cushions); let pin;
@@ -105,10 +106,10 @@ const VIEWS = { doll: { yaw: 14, pitch: 5, y: 0.92, tall: 2.25, wide: 1.6 }, thi
 const state = { view: 'things', tone: '#e2a367', season: 'summer', hair: hairNow, dye: HAIR_DYES[1][1], evening: false, hers: false, fuzz: LOOK.fuzz, grain: LOOK.grain }, eye = { yaw: 0, pitch: 0, zoom: 1, x: 0, y: 1, tall: 2, wide: 2, z: 0 }, to = { ...eye };
 function look() { Object.assign(to, { zoom: 1, x: 0, z: state.view === 'cloths' ? -40 : 0 }, VIEWS[state.view]); if (state.view === 'cloths' || eye.z !== to.z) Object.assign(eye, to); }
 function apply() {
-  const b = state.view === 'birdsong'; setDollSkinTone(state.tone); if (HAIR.includes(hairNow)) felt.applyTint(wool(hairNow), state.dye); felt.set({ ...SEASONS[state.season], wet: state.evening ? 1 : 0, fuzz: state.fuzz, grain: state.grain });
+  const b = state.view === 'birdsong'; setDollSkinTone(state.tone); if (HAIR.includes(hairNow)) felt.applyTint(wool(hairNow), state.dye); grow.season(state.season, SEASONS[state.season].season); felt.set({ ...SEASONS[state.season], wet: state.evening ? 1 : 0, fuzz: state.fuzz, grain: state.grain });
   const hers = state.hers && b; rig.mood(state.evening ? 1 : 0); rig.sun.enabled = !hers; herLight.enabled = hers; rain.enabled = state.evening && !hers && state.view !== 'cloths'; camera.camera.toneMapping = hers ? pc.TONEMAP_ACES : pc.TONEMAP_ACES2; app.scene.exposure = hers ? 1 : 1.05; app.scene.fog.type = hers || state.view === 'cloths' ? pc.FOG_NONE : pc.FOG_LINEAR;
   if (hers) { const s = HERS.sky.map(x => x ** 2.2); for (const n of ['uSkyLight', 'uGroundLight']) app.graphicsDevice.scope.resolve(n).setValue(s); camera.camera.clearColor = new pc.Color().fromString(HERS.background); }
-  set.enabled = !b; cushions.enabled = state.view === 'cloths'; doll.setPosition(b ? 0.62 : 0, 0, 0); if (bird) { bird.wool.light({ sky: hers ? [1, 1, 1] : rig.against(state.evening ? 1 : 0) }); bird.e.enabled = b; }
+  set.enabled = !b; field.enabled = state.view !== 'cloths'; cushions.enabled = state.view === 'cloths'; doll.setPosition(b ? 0.62 : 0, 0, 0); if (bird) { bird.wool.light({ sky: hers ? [1, 1, 1] : rig.against(state.evening ? 1 : 0) }); bird.e.enabled = b; }
 }
 function frame() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight, bar = TEST ? 0 : Math.min(0.55, $('hud').offsetHeight / h), tall = Math.max(eye.tall / (1 - bar), eye.wide * h / w), d = tall / 2 / Math.tan(FOV / 2 * Math.PI / 180) / eye.zoom, a = eye.yaw * Math.PI / 180, p = eye.pitch * Math.PI / 180, y = eye.y - bar * 0.5 * tall / eye.zoom;

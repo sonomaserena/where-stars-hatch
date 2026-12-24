@@ -99,7 +99,7 @@ export function createFelt(pc, app) {
   const flipped = from => swap(stock.get('aoPS'), 'dAo *= aoBase;', `dAo *= clamp(1.0 - (aoBase - ${f(from)}), 0.0, 1.0);`);
 
   // stock: PlayCanvas's own shader with only the maps, for a phone that can't draw ours
-  function make(id, { maps, color = '#ffffff', uv = 1, unit = 1, tile, stock: plain = false, paint = null, vertexColor = false, hollows = false, fuzz = 1, grain = 1, snow = 1 } = {}) {
+  function make(id, { maps, color = '#ffffff', uv = 1, unit = 1, tile, stock: plain = false, paint = null, vertexColor = false, hollows = false, fuzz = 1, grain = 1, snow = 1, fleck, capped = false } = {}) {
     const t = TEXTILES[id], m = new pc.StandardMaterial(), [normal, rough, ao] = filesOf(t).map(n => maps[n]), tiles = (tile || t.tile) * (uv === 0 && paint?.tiling ? paint.tiling.x : 1), tiling = () => new pc.Vec2(tiles, tiles);
     m.name = id; m.useMetalness = true; m.metalness = t.metalness || 0;
     m.normalMap = normal; m.normalMapUv = uv; m.normalMapTiling = tiling(); m.bumpiness = t.bump;
@@ -114,7 +114,7 @@ export function createFelt(pc, app) {
     if (paint?.face) own.set('diffusePS', FACE);
     if (!plain) m.shaderChunksVersion = '2.24';
     if (uv === 0 && paint?.tiling) unit *= paint.tiling.x;             // the game's file keeps its layout shrunk to a corner, so a scene unit is that much smaller in it
-    const set = { uGrainTile: tiles / unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0, uCrevice: t.crevice || 0, uMottle: t.mottle || 0, uFleck: t.fleck || 0 };
+    const set = { uGrainTile: tiles / unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || (capped ? 1 : 0)) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0, uCrevice: t.crevice || 0, uMottle: t.mottle || 0, uFleck: fleck ?? t.fleck ?? 0 };
     set.uFuzzTake *= fuzz; for (const k in set) m.setParameter(k, set[k]);
     m.folk = t; m.stock = plain; m.stockOver = plain && paint?.over; made.add(m); applyTint(m, color); return m;
   }

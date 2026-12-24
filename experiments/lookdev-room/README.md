@@ -7,9 +7,19 @@ A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a
 - `materials/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added.
 - `lighting/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening.
 - `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
+- `nature.js`: the stump, moss, grass and daisies, made in code, from crosswalk task yq2nib.
 - `main.js`, `page.html`: the room and its drawer. `setDollSkinTone(hex)` is new and lives here. The game has no such function.
 
-In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and a ball for every cloth. To add a cloth, put its maps in `assets/textures/pbr/` and a line in the registry (with a `color` for its ball); the **Cloths** view makes room for it. There's no Meshy cottage or stump in the repository, so the box and book stand in for the cottage and the stump is made in code. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
+In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and a ball for every cloth. To add a cloth, put its maps in `assets/textures/pbr/` and a line in the registry (with a `color` for its ball); the **Cloths** view makes room for it. There's no Meshy cottage in the repository, so the box and book stand in for one. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
+
+## Which sheets the nature and book follow
+
+- **Stump:** NAT-005 on `concept-art/environment/COL-006-overview-r01.png`, with the bark of T04 and T05 (`T04-species-turnaround-r01.png`, `T05-species-turnaround-r01.png`). Its cap of snow is from LM-07.
+- **Moss:** COL-006, and the moss edge on `concept-art/environment/G01-patch-study-r01.png`.
+- **Grass and daisies:** G01, straw-coloured in winter as it is there. Each tuft is one small mesh drawn many times.
+- **Book:** Mallow's recipe book on `concept-art/characters/CH-22-mallow.png`. It had been given brown leather here. It's honey cloth with a rose ribbon.
+
+There's no whole tree in the room, only the stump. T01 to T06 are full models to make.
 
 ## Where it departs from the task, and why
 
@@ -24,7 +34,7 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 - Snow stays off the doll's hair, where it looked like salt.
 - The knit and the hair let their depth maps darken sunlit cloth too. PlayCanvas leaves that off, which is most of why the knit looked flat.
 - The doll's own hair is one flat near-black, darker than Black on CH-11, and it hid the new wools. They're dyed Black or Dark brown from that sheet instead. **Yarn, as before** still has the old colour.
-- The painted wood came with no depth map, so its grain is darkened from the bump map, and the stump's grooves from its own shape.
+- The painted wood came with no depth map, so its grain is darkened from the bump map, and the stump's bark from its own shape.
 - No bump or tiling was given for the metal, so those two are guesses (0.30 and 4).
 
 ## What to look at
@@ -39,7 +49,7 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 
 `npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths` and `birdsong` press the buttons at iPhone size.
 
-**December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
+**December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. Later that day Serena confirmed that the whole body shows, and that the knit is good. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
 
 Checked in a desktop browser pretending to be a phone, with software drawing. **Speed, warmth and memory on a real iPhone or iPad haven't been measured.** The library's maps take about 120 MB of graphics memory, and the hair about 65 MB more once it's fetched.
 
