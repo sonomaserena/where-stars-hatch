@@ -11,8 +11,8 @@ Last checked against the game itself on December 24, 2026 ([D-109](decisions.md#
 **Meshy ends December 28, 2026. Treat December 27 as the last day** ([D-098](decisions.md#d-098--the-residents-own-bodies-and-meshy-while-it-lasts)). This is the only thing here with a deadline, so it can jump the phases. It makes raw sculpts for Phase 6. Nobody goes into the game early.
 
 - **Sculpted, waiting for Serena's eye:** Juniper, the Mothkeeper, the Gardener, Bramble and Mallow ([side by side with their art](../experiments/resident-sculpts/six-sculpts.jpg)).
-- **Clips in, not sculpted:** Clover, whom Serena is holding for a fresh chat, and Peregrine.
-- **Still waiting for clips:** Fern, Nettle, the Cartographer and Wisp. Anyone without clips on December 27 is sculpted from their sheet.
+- **Clips in, not sculpted:** Clover, whom Serena is holding for a fresh chat, Peregrine and Fern.
+- **Still waiting for clips:** Nettle, the Cartographer and Wisp. Anyone without clips on December 27 is sculpted from their sheet.
 - 165 credits were left at last count, and a plain body takes 20. The full spending order, with coats and hands, is in [the residents' plan](../research/resident-rigging-plan.md#meshy-before-december-28).
 
 ## Waiting for Serena

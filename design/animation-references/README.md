@@ -709,6 +709,50 @@ The eyes stayed solid and dark in every take, full length included.
 
 No retake is needed. Peregrine has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
+## CH-25 Fern — Eight takes, from Serena
+Files: [the recoil](CH-25-fern-recoil-r01.mp4), [the apology](CH-25-fern-apology-r01.mp4), [good afternoon](CH-25-fern-good-afternoon-r01.mp4), [fanning](CH-25-fern-motion-study-loop-r01.mp4), [walking and touching the hat](CH-25-fern-motion-study-r01.mp4), [four faces](CH-25-fern-motion-study-face-r01.mp4), [three more faces](CH-25-fern-motion-study-face-2-r01.mp4) and [front to back](CH-25-fern-motion-study-turnaround-r01.mp4). Made by Serena, December 24, 2026, from [these prompts](../../research/google-flow/CH-25-fern.md). Each is 10 seconds at 24 frames a second on a cream backdrop, with sound we don't use. The walk and front to back are 720 × 1280 and the rest are 1280 × 720. Stored unchanged. Claude Code read all eight from stills twice a second, with the recoil, the kneeling, the leaf and the hat closer still. No cuts found, but four faces fades between two framings at 2 seconds. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **The recoil**, 1.5–7.5 seconds. The sniff is a deep bend at the waist with a heel lifting. They come up and stand wide-eyed for nearly a second, the face crumples first, and only then do the hands fly up and the left boot kick out. They hold it for two seconds or more. The wait before the kick is the joke, so keep it.
+- **The peep**, 7.5–10 seconds of the same take. Boot down, still holding their nose, brows up, sneaking a look at the mushroom.
+- **The three bows**, 0.5–7.5 seconds of the apology. Each goes lower than the last, and the third stays down longest. The hat tips with the head and never comes near the floor or the mushroom. A pat of the chest and a contented blink close it, at 8.5–9 seconds.
+- **The introduction**, 3.5–8.5 seconds of good afternoon. Kneeling, a slow nod with the eyes shut, then the head tips to listen.
+- **Fanning**, from 1 second on. About one stroke a second, all from the forearm and wrist, while the rest of them barely moves.
+- **Touching the hat**, 7–9 seconds of the walk. The left hand comes up from the side and two fingers meet the brim. Then the head dips.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Hollow neutral | Four faces, 0–1.5 s |
+| How distinguished | Four faces, 2.5–4 s |
+| Oh. Dear. | Four faces, 5–6.5 s |
+| My apologies | Four faces, 7.5–10 s |
+| Let's have a look | The sheet. The clip tips the brows up in the middle, so it looks worried |
+| You noticed! | Three more faces, 4–6 s |
+| Between us | Three more faces, 7.5–10 s |
+
+**Don't copy:**
+
+- **The eyes in the wide scenes.** The recoil, the apology and good afternoon give them whites, freckles and lines round the nose. The sheet has solid dark ovals and a smooth face. Lines belong only to "Oh. Dear."
+- **The long legs** in the walk and front to back. The sheet's legs are about a third shorter below the jumper. Build from the turnaround.
+- **The drop to the knees**, 1.3–1.8 seconds of good afternoon. Both knees go down together and the boots leave the floor. Put one knee down, then the other.
+- **The leaf on the mushroom.** At the bottom of each stroke it dips over the cap. Leave some air between them.
+- **The clothes in the close-ups.** Four faces loses the scalloped hem and laces the boots, and three more faces knits cables into the jumper. The other takes have the jumper right.
+
+The hat stays a hat, and Fern stays a person, in every take.
+
+**What their own model will need**, from these takes and the sheets:
+
+- A wide hat fixed to the head, with room for it to tip forward in a deep bow, and to clear the shoulders when they lean back.
+- A deep bend at the waist, with a scalloped hem that can swing away from the trousers.
+- Knees that fold all the way to the floor, and boots that fold behind.
+- Hands that reach the nose, the chest and the brim, and one that can hold a leaf.
+- Brows that tip up in the middle and pull down, eyelids that lower halfway, and a shut, wrinkled face for "Oh. Dear."
+
+No retake is needed. Fern has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

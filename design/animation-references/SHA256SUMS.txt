@@ -81,3 +81,11 @@ efc0d790b496ef40646fc4253a6c658037dcef19d5581bd8720dc74cc6bcdce5  CH-23-clover-m
 3fd30524673a3982b8b83c944e58edf05c8fc2784a9d2ecbf091fa782b591364  CH-24-peregrine-motion-study-r01.mp4
 5043123409bf3fdcccd1771b59f1d954d34192e2227107a9e388bb5d20a9a0a1  CH-24-peregrine-motion-study-turnaround-r01.mp4
 04c8822ab78c2abb2cac03183ddddc2e8ca822b412e4fed08d00e815508ceb4a  CH-24-peregrine-out-of-tune-r01.mp4
+69af7b88288ade2bb9223f29ec43d81804788b31700553ec1e459a489aea461c  CH-25-fern-apology-r01.mp4
+cd09b9402135c5bdabf5130bda02ffa597f9fe11129f37cd841954b3e31b98bb  CH-25-fern-good-afternoon-r01.mp4
+a95b678f1690099a2e078b062baa221089a7ebb71fd0876068fcbe72b944cd43  CH-25-fern-motion-study-face-2-r01.mp4
+d385adb80f6df1af737d5d88515f7a2769f9b0d465750915fff51f915d4956ab  CH-25-fern-motion-study-face-r01.mp4
+97d52de3f04604b2601a6bd8c79a97094268b61b8dd8db3bfc98b26783de4c4b  CH-25-fern-motion-study-loop-r01.mp4
+f1c5c7dd1b989cd3d95c772df9523fe49eabaca0511314d64d41b4fe0613bfaa  CH-25-fern-motion-study-r01.mp4
+6c2393624bff778eddca2c4364c7a41df9cd26de47f856ebd48d88b152c1bdc2  CH-25-fern-motion-study-turnaround-r01.mp4
+06efb1ecf20228ea9bf44e98b73465ad82b29e0c8ec99a855ff9b6ad72ec668b  CH-25-fern-recoil-r01.mp4
