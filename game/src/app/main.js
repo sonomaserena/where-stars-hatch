@@ -941,7 +941,7 @@ function renderNotes(formOpen = false) {
   const F = lastFrame?.hatchling || {}, night = (lastFrame?.sky?.stars ?? 0) > 0.6;
   const mood = F.mode === 'tucked' || F.mode === 'cushion' ? 'Asleep on its cushion by the door' : F.mode === 'sleepy' || F.mode === 'homeward' ? 'Very sleepy, and taking you home'
     : F.mode === 'growing' ? 'Just awake, and finding out how big it is' : F.holding === 'apple' || F.mode === 'fetch' ? 'Carrying something, very carefully'
-    : F.asleep ? 'Sleepy, curled up for a nap' : F.mode === 'favourite' ? 'Happy, in its favourite spot' : F.mode === 'apple' ? 'Thinking about apples'
+    : F.mode === 'hollow' ? 'Curled up in the hollow under the Mitten Spruce' : F.asleep ? 'Sleepy, curled up for a nap' : F.mode === 'favourite' ? 'Happy, in its favourite spot' : F.mode === 'apple' ? 'Thinking about apples'
     : F.mode === 'bench' ? 'Sitting with the Angler, watching the float' : F.mode === 'quirk' ? 'Busy with one of its habits' : F.mode === 'admire' ? 'Showing itself off for you' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
   const colour = (H.profile?.coat || [t.coat.a.colour])[0];
   const stage = H.stage && STAGES.includes(H.stage) ? H.stage : 'hatchling', nowAt = STAGES.indexOf(stage);

@@ -20,10 +20,12 @@ function segmentNear(a, b, c, r) {
 // Which trees are in the way: walked into, brushing the camera, or hiding one of the targets (world
 // points) from the camera.
 export function treesInTheWay(player, camPos, targets) {
-  const out = new Set();
+  const out = new Set(), before = (t, p) => { const d = v.sub(p, v.mul(t.n, RADIUS)), flat = v.sub(d, v.mul(t.n, v.dot(d, t.n))), l = v.len(flat); return l > 1.5 && v.dot(flat, t.front) > 0.8 * l; };
   TREES.forEach((t, i) => {
     const d = dist(player, t.n);
     if (d > NEAR) return;
+    // the one with a hollow stays while you and the camera are both out in front of it: it's what you're looking at, and hides nobody
+    if (t.front && before(t, v.mul(player, RADIUS)) && before(t, camPos) && v.len(v.sub(camPos, v.mul(t.n, RADIUS + t.crown))) > t.reach + 0.35) return;
     if (d < t.reach * 0.8 + 0.35) { out.add(i); return; }
     const crown = v.mul(t.n, RADIUS + t.crown), trunk = v.mul(t.n, RADIUS + t.crown * 0.4);
     const c = v.sub(camPos, crown);

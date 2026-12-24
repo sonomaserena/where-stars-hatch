@@ -51,10 +51,10 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
 // the bumps in the planet's ground (D-112): ambientCG's Moss002, CC0, as recorded in the folder's manifest.json. Hosted build only too
 const GROUND = { dir: new URL('../assets/textures/pbr/', import.meta.url).pathname, files: { 'moss-ground': ['mat_moss_terrain_normal.jpg', '258be705dbb6720c047851099a8f03e65a9589d08069f8205486dd2b6911da82'] } };
 // the trees and bushes, one file a season, and a visit asks for one (D-115). Baked by tools/bake-trees.mjs. Hosted build only too
-const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathname, files: { 'grove-spring': ['grove-spring.bin', '61cb074deedb6b3af03754c1c2a3e693df32256f39e3f0032405a216ad833e4a'],
-  'grove-summer': ['grove-summer.bin', 'c66ab7efdb2dc1700205247fd1ff88fae40779c8a8762849cdc702b96efc8591'],
-  'grove-autumn': ['grove-autumn.bin', 'c354e520f273d37f24676464c5e48a889f381826a1b76b92243f123413e8f6a7'],
-  'grove-winter': ['grove-winter.bin', '9edeafe012e86c250b5dd80d7dffd542c32de06752fd8c3153ae038ab8cad974'] } };
+const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathname, files: { 'grove-spring': ['grove-spring.bin', '9ec1727eda473d067bf6b2dae269e83d9c1f04ebd5494709b3538cf662d9a9f5'],
+  'grove-summer': ['grove-summer.bin', '9af1cddb56dad5bb048c3c2c8466341140ce806a52e65b2ed96ce95ff884d04e'],
+  'grove-autumn': ['grove-autumn.bin', '936b42c7d88288081bcd04f90cd225b0aed43a47108775738c36ee57fc5e3763'],
+  'grove-winter': ['grove-winter.bin', '34bf38df6eb9d6d5d117f0d026038b1cbdbcd7469eabf4c1f2369570ec4f2657'] } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';

@@ -8,6 +8,7 @@ export const KIND = { wood: 0, felt: 1, snow: 2, stone: 3, brass: 4, glass: 5, i
 export const SIZES = {
   cloudblossom: { crown: 0.70, reach: 0.55, least: 2.4, tall: 3.2 }, willow: { crown: 0.62, reach: 0.56, least: 3.0, tall: 3.6 }, apple: { crown: 0.70, reach: 0.57, least: 2.3, tall: 3.0 },
   woodland: { crown: 0.68, reach: 0.44, least: 2.9, tall: 4.4 }, whispering: { crown: 0.74, reach: 0.50, least: 2.7, tall: 3.7 }, moonleaf: { crown: 0.70, reach: 0.47, least: 2.5, tall: 3.4 },
+  mitten: { crown: 0.55, reach: 0.55, least: 2.4, tall: 3.2 }, nightcap: { crown: 0.60, reach: 0.55, least: 4.3, tall: 4.3 },      // the Mitten Spruce, young and old (D-121)
   moonshrub: { least: 0.62, tall: 0.82 }, berry: { least: 0.55, tall: 0.74 }, garden: { least: 0.60, tall: 0.85 },
 };
 

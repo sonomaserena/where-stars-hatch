@@ -5,7 +5,7 @@ import { TREES, BUSHES, RADIUS, frameAt } from '../core/world.js';
 import { v } from '../core/math.js';
 import { LOOK, NOISE, WRAPPED, finish } from './meadow.js';
 
-const f = x => x.toFixed(4), EVEN = 0.80, NEAR = { tree: [5.6, 8, 11], bush: [3.2, 6.5, 10] }, CLOSEST = 2;     // metres; and how many trees at once get their closest version
+const f = x => x.toFixed(4), EVEN = 0.80, NEAR = { old: [8, 11, 14], tree: [5.6, 8, 11], bush: [3.2, 6.5, 10] }, CLOSEST = 2;     // metres; and how many trees at once get their closest version
 const DECLARE = `
 uniform float uFuzzTake, uSnow, uMoon, uDusk, uGlow; uniform vec3 uFuzzTint, uBounce;
 float dSnow = 0.0, dFuzz = 1.0;
@@ -55,7 +55,7 @@ export function groveStudio(app, camera, pc, land, shade) {
     if (frames === 2) for (const p of plants) if (p.tree) fade(p, 0.999); if (frames === 3) for (const p of plants) if (p.tree) fade(p, 1);
     if (frames > 3 && wanted.length) { const [kind, k] = wanted.shift().split('|'); shape(kind, +k); for (const o of plants) if (o.kind === kind && !o.lods[k]) { o.lods[k] = piece(shape(kind, +k), o.body); o.lods[k].visible = false; fade(o, o.k); } force = true; }
     if (force || frames < 5 || !last || Math.hypot(eye[0] - last[0], eye[1] - last[1], eye[2] - last[2]) > 0.04) { last = eye;
-      const near = []; for (const p of plants) { p.seen = p.k > 0 && v.dot(p.n, up) > rim(high, p.high); p.far = v.len(v.sub(p.at, eye)); const [a, b, c] = NEAR[p.tree ? 'tree' : 'bush'], slack = k => (p.level <= k ? 1.07 : 1); p.want = p.far < a * slack(0) ? 0 : p.far < b * slack(1) ? 1 : p.far < c * slack(2) ? 2 : 3; if (p.seen && p.tree && p.want === 0) near.push(p); }
+      const near = []; for (const p of plants) { p.seen = p.k > 0 && v.dot(p.n, up) > rim(high, p.high); p.far = v.len(v.sub(p.at, eye)); const [a, b, c] = NEAR[p.kind === 'nightcap' ? 'old' : p.tree ? 'tree' : 'bush'], slack = k => (p.level <= k ? 1.07 : 1); p.want = p.far < a * slack(0) ? 0 : p.far < b * slack(1) ? 1 : p.far < c * slack(2) ? 2 : 3; if (p.seen && p.tree && p.want === 0) near.push(p); }
       near.sort((p, q) => p.far - q.far).slice(CLOSEST).forEach(p => { p.want = 1; });
       for (const p of plants) {
         if (p.seen) { const key = p.kind + '|' + p.want; if (!p.lods[p.want] && !wanted.includes(key)) wanted.push(key); p.level = p.lods[p.want] ? p.want : p.want < 2 && p.lods[1] ? 1 : 2; }

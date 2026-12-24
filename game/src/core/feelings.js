@@ -28,7 +28,7 @@ export function habitFace(kind, t, done) {
 export function feeling(s) {
   if (s.mode === 'quirk') return s.habit ? habitFace(s.habit.kind, s.habit.t, s.habit.done) : null;
   if (s.mode === 'admire') return s.admired.before < 2 ? 'bashful' : 'proud';   // shy of being looked at, until it's used to you
-  if (s.mode === 'waking' || !['follow', 'bench', 'favourite', 'apple', 'lead', 'fetch', 'knitting'].includes(s.mode)) return null;
+  if (s.mode === 'waking' || !['follow', 'bench', 'favourite', 'apple', 'lead', 'fetch', 'knitting', 'hollow'].includes(s.mode)) return null;
   if (between(s.croak, 0, 1.3)) return 'surprised';
   if (between(s.croak, 1.3, 3.8)) return 'confused';   // where did that come from?
   if (between(s.snag, 0, 4.5)) return 'upset';   // a small pout, on the Angler's behalf
@@ -37,6 +37,7 @@ export function feeling(s) {
   if (s.sniffing || s.mode === 'knitting' || (s.mode === 'lead' && s.lead < 5)) return 'curious';
   if (between(s.woke, 0, 3)) return 'happy';
   if (s.beside != null) return s.beside < 6 ? 'content' : between(s.beside % 26, 6, 12) ? 'affectionate' : null;
+  if (s.mode === 'hollow') return between(s.spot, 0.5, 6) ? 'content' : null;
   if (s.mode === 'favourite') return between(s.spot, 5, 9) ? 'content' : null;
   return null;
 }

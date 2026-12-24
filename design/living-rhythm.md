@@ -136,6 +136,7 @@ Soundscape: gentle intermittent dove coos in daytime, soft owl calls on eligible
 | Whispering tree | T05 | Sun | House invention: it leans toward the light |
 | Cloudblossom | T01 | Jupiter | House invention: it likes plenty of room |
 | Moonleaf tree | T06 | Moon | House invention |
+| Mitten Spruce | T07 | Moon | House invention: a tree with curtains, and a hollow just big enough for one |
 | Moonbell | BOT-020 | Moon | House invention |
 | Mooncap | BOT-026 | Moon | House invention |
 

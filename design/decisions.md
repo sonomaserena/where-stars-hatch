@@ -1102,3 +1102,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Everything else is the drawn tree:** its pads, fur, stitching, seasons and trunk.
 - **Recommended:** this is the one for the garden. The Muse sheet stays the reference for its shape and cloth.
 - **Evidence:** [the drawn tree above, the nightcap below](../assets/trees/evidence/mitten-spruce-nightcap-r01.jpg).
+
+## D-121 · The Mitten Spruce goes in the garden, and somebody naps in it
+
+**December 24, 2026.** Serena saw both trees in the look-dev room: "They both look great". Of the nightcap: it "has so much character it looks like if you try to shake it it might actually freaking speak and say stop it that tickles", and "I vote that one in game and with your idea that a little one can go inside." She wondered whether to keep both "as two different versions of the same species or if it's too much with all the trees we have already", and asked for "tree lore for it like the others". **She hasn't seen it in the garden yet.**
+
+- **Both, as one species, old and young.** There's a single old one with the nightcap, on the last stretch of path from the orchard to the cottage. It's somebody you know, so there's only ever one. The tree as drawn is the young one, smaller, and there are three: near the cottage, by the pond and below the hill. All four take the places of trees already there, so the garden still has 37 and nothing else moved.
+- **The hollow.** Stop in front of it and in a couple of seconds the little one trots in, turns round, turns round again and lies down facing you. Before long it's asleep. It wakes and catches you up when you walk on. Somebody who's grown only fits halfway, and an axolotl keeps its frills outside. Its diary has a line about it.
+- **The tree stays put** while you and the camera are both in front of it. Anywhere else it steps aside like the rest (D-017).
+- **The lore** is `mittenSpruce` in `HERBAL.plants`. It belongs to the Moon, a house invention. Like every Herbal page, it waits in `content.js` until that part of the Field Journal is built.
+- **Lighter for the phone:** fewer, wider needles, checked beside the room at the same angle. A summer evening weighs what it did. A winter one is about 15% heavier than before, and still lighter than summer. That's counted, not measured on a phone.
+- **To see it:** Test room, Start, "By the old Mitten Spruce".
+- **Evidence:** [the garden's own tree in four seasons, and four sleepers](../assets/trees/evidence/mitten-spruce-garden-r01.jpg).

@@ -172,6 +172,17 @@ export function onWalkway(n) {
 }
 export const DECOR_COUNTS = {};
 
+// The old Mitten Spruce with the nightcap (D-121), on the last stretch of path home from the orchard. Its hollow looks out over the
+// path: `front` is the way it faces (the model's own hollow is ten degrees off its middle), and out(m) is so many metres from the trunk's
+// middle that way. A little one curls up at `den`, and goes in by `mouth`.
+export const SPRUCE = (() => {
+  const n = v.norm([0.0209, 0.7221, -0.6915]), turn = 5.759, high = 4.3, fr = frameAt(n, turn), a = -10 / 180 * Math.PI, front = v.add(v.mul(fr.r, Math.sin(a)), v.mul(fr.f, Math.cos(a)));
+  const out = (m, side = 0) => v.norm(v.add(fr.o, v.add(v.mul(front, m), v.mul(v.cross(n, front), side))));
+  return { n, turn, high, front, out, den: out(0.46), mouth: out(1.3), stand: out(4.6) };
+})();
+// where a young one stands now, in place of a woodland tree: one near the cottage, one by the pond and one below the hill
+const YOUNG = [16, 30, 32], OLD = 34;
+
 // The scenery as three meshes: lit (ordinary materials), glow (lanterns and windows, which light up
 // toward dusk) and water (the pond, drawn with a soft sheen).
 // seatFront: where the seat of Mrs. Birdsong's chair starts, behind the place her heels stand (her second body needs it further back)
@@ -474,13 +485,18 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
     }
     patches++;
   }
+  // The Mitten Spruces come last, in the places of trees already standing, so nothing else in the garden moves for them
+  for (const i of YOUNG) { const t = TREES[i], K = SIZES.mitten, next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, t.n))), high = Math.min(K.tall, Math.max(K.least, Math.min(next * 0.62, pathDistance(t.n) - 0.45) / K.reach)); Object.assign(t, { kind: 'mitten', high, crown: K.crown * high, reach: K.reach * high, lit: false }); }
+  OBSTACLES.splice(OBSTACLES.findIndex(o => o[0] === TREES[OLD].n), 1, [SPRUCE.n, 0.78, 0, false, true]);
+  TREES[OLD] = { n: SPRUCE.n, kind: 'nightcap', turn: SPRUCE.turn, high: SPRUCE.high, crown: SIZES.nightcap.crown * SPRUCE.high, reach: SIZES.nightcap.reach * SPRUCE.high, lit: true, front: SPRUCE.front };
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
   // plain round stand-ins, for a page that has no trees of its own or hasn't got them yet
-  const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2 };
+  const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2, mitten: P.fir, nightcap: P.fir };
   const roundTree = t => {
     const mb = new MeshBuilder(), fr = frameAt(t.n, t.turn), s = t.high / 3.15; lathe(mb, fr, [[0.2 * s, -0.1], [0.14 * s, 1.2 * s], [0.1 * s, 1.8 * s]], P.trunk, 10);
-    if (season === 'winter') for (let i = 0; i < 5; i++) { const x = Math.cos(i * Math.PI * 0.4) * s, z = Math.sin(i * Math.PI * 0.4) * s; tube(mb, fr, [[0, 1.22 * s, 0], [0.52 * x, 1.78 * s, 0.52 * z], [0.88 * x, 2.34 * s, 0.88 * z]], 0.065 * s, P.trunk, 6); }
+    if (t.kind === 'mitten' || t.kind === 'nightcap') lathe(mb, fr, [[0.95 * s, 0.75 * s], [0.62 * s, 1.7 * s], [0.02, 3.0 * s]], P.fir, 16);      // the evergreen
+    else if (season === 'winter') for (let i = 0; i < 5; i++) { const x = Math.cos(i * Math.PI * 0.4) * s, z = Math.sin(i * Math.PI * 0.4) * s; tube(mb, fr, [[0, 1.22 * s, 0], [0.52 * x, 1.78 * s, 0.52 * z], [0.88 * x, 2.34 * s, 0.88 * z]], 0.065 * s, P.trunk, 6); }
     else { const c = mix(plain[t.kind], hex(SEASONS[season].canopy), season === 'autumn' ? 0.78 : 0.22); ball(mb, fr, 0, 2.15 * s, 0, 1.0 * s, c, 18); ball(mb, fr, 0.62 * s, 1.85 * s, 0.2 * s, 0.68 * s, mix(c, P.cream, 0.06), 14); ball(mb, fr, -0.5 * s, 1.95 * s, -0.35 * s, 0.72 * s, mix(c, P.moss, 0.12), 14); }
     return mb.finish();
   };

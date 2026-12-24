@@ -8,7 +8,7 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, dist, onWalkway } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, SPRUCE, dist, onWalkway } from './world.js';
 import { createBirdsong } from './hill.js';
 import { createButton } from './songbird.js';
 import { talkSide, talkPose } from './speech.js';
@@ -82,7 +82,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const doorStep = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, 2.0 / RADIUS)));
   // the test room can start a visit up the hill instead, a few steps in front of Mrs. Birdsong
   // or on the path to the dock, just before the Angler sees you coming
-  const uphill = start === 'hill', begins = uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : doorStep, faces = uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : PLACES.dock;
+  const uphill = start === 'hill', begins = uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : doorStep, faces = uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : PLACES.dock;
   const player = { w: walker(begins, tangent(v.sub(faces, begins), begins)), speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
@@ -127,7 +127,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     player.w = walker(v.norm(v.add(TUCK_SPOT, v.mul(v.sub(TUCK_SPOT, CUSHION.n), 0.55))), v.sub(CUSHION.n, TUCK_SPOT));
     cam.heading = rotate(toward(player.w, CUSHION.n), player.w.n, 0.5); cam.override = 'cushion';
     emit('caption', { text: visit.morning ? GROWTH.morning : GROWTH.nextVisit(garden.hatched.name), delay: visit.morning ? 1.4 : 0.6, raw: true });
-  } else if (returning && !opening && !uphill) {
+  } else if (returning && !opening && !uphill && start !== 'spruce') {
     const sc = HATCHLING.returns[(garden.hatchling.returnCursor || 0) % HATCHLING.returns.length];
     garden.hatchling.returnCursor = (garden.hatchling.returnCursor || 0) + 1;
     visit.scene = sc.id;
@@ -353,6 +353,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (hatch.mode === 'waiting') { wake(); return; }
     if (hatch.mode === 'cushion') { tuck(); return; }
     if (hatch.mode === 'tucked') { if (!visit.saidAsleep) { visit.saidAsleep = true; caption(GROWTH.asleep); } hatch.earT = [0.01, 0]; return; }
+    if (hatch.mode === 'hollow' && hatch.asleep) { hatch.earT = [0.01, 0.2]; emit('sound', { name: 'trill', gain: 0.35 }); return; }   // fast asleep: an ear, and no more
     if (['sleepy', 'homeward', 'growing'].includes(hatch.mode)) { hatch.eyesClosedUntil = visit.time + 0.8; hatch.earT = [0.01, 0.2]; emit('sound', { name: 'trill', gain: 0.5 }); return; }
     hatch.squish = 1; hatch.eyesClosedUntil = visit.time + 1.3; hatch.earT = [0.01, 0.25]; hatch.petAt = visit.time;
     emit('sound', { name: 'trill' });
@@ -822,7 +823,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     if (dir) {
       if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
-      if (['frog', 'shake', 'admire', 'cushion', 'measure', 'talk', 'button'].includes(cam.override)) cam.override = null;
+      if (['frog', 'shake', 'admire', 'cushion', 'measure', 'talk', 'button', 'hollow'].includes(cam.override)) cam.override = null;
       birdsong.hush(); angler.toldUntil = -1; greetT = 0;
       player.tucking = false;
       turnToward(player.w, dir, dt * 7);
@@ -915,7 +916,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once
@@ -924,7 +925,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
     // trees step aside: anything you walk into, or that hides you or the little one, fades (D-017)
     const seen = cam.view === 'planet' ? [] : [surface(player.w.n, player.lift + 1.0)];
-    if (seen.length && dist(hatch.w.n, player.w.n) < 6) seen.push(surface(hatch.w.n, 0.3));
+    if (seen.length && dist(hatch.w.n, player.w.n) < 6 && !(hatch.mode === 'hollow' && hatch.hollowT)) seen.push(surface(hatch.w.n, 0.3));
     const shaken = cam.held === 'shake' && cam.blend > 0.15 ? TREES.findIndex(t => t.n === ORCHARD.treeInfo?.[shakeView.i]?.n) : -1;
     if (telling) seen.push(surface(speaker(told).n, speaker(told).eye));   // and whoever is talking
     if (shaken >= 0 && seen.length) seen.push(surface(TREES[shaken].n, TREES[shaken].crown));   // and whatever hides the tree itself
@@ -964,6 +965,11 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // looking down on it, with the cushion in the top half of the screen, clear of the cards
     const eyeN = v.norm(v.add(CUSHION.n, v.add(v.mul(CUSHION.out, 1.6 / RADIUS), v.mul(side, -1.4 / RADIUS))));
     return { pos: surface(eyeN, 1.85), target: surface(CUSHION.n, -0.2), up: eyeN };
+  }
+  // in front of the old Mitten Spruce, looking into its hollow, from whichever side you aren't standing on
+  function hollowPose() {
+    const d = v.sub(v.mul(player.w.n, RADIUS), v.mul(SPRUCE.n, RADIUS)), side = v.dot(d, v.cross(SPRUCE.n, SPRUCE.front)) > 0 ? -1 : 1, eye = SPRUCE.out(4.7, 1.7 * side);
+    return { pos: surface(eye, 1.75), target: surface(SPRUCE.out(0.5), -0.32), up: eye };   // the hollow in the top half of the screen, clear of the cards
   }
   // close on the doorframe, the little one standing against it and the marks above its head
   function measurePose() {
@@ -1152,6 +1158,36 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (h.sleepT > 1.6 && h.sleepT < 2.1) h.eyesClosedUntil = visit.time + 0.1;
     if (h.sleepT > ({ bear: 4.8, fox: 4.4 }[garden.hatched?.family] || 3)) { h.mode = 'homeward'; h.home = null; }
   }
+  let hollowIdle = 0, hollowNext = 0, hollowSaid = 0;
+  // near enough to the old Mitten Spruce, and on the side its hollow looks out of
+  function inFront(far = 4.9) {
+    const d = v.sub(v.mul(player.w.n, RADIUS), v.mul(SPRUCE.n, RADIUS)), l = v.len(d);
+    return l < far && l > 1.5 && v.dot(d, SPRUCE.front) > 0.6 * l;
+  }
+  // in by the front, round to look back at you, down, and before long asleep
+  function updateHollow(dt, stepToward) {
+    const h = hatch, leave = player.mode !== 'free' || !inFront(5.7) || visit.sleepyAt != null;
+    if (leave) {
+      const slept = h.asleep; h.asleep = false; h.lieTo = 0; hollowNext = visit.time + 45; if (cam.override === 'hollow') cam.override = null;
+      if (h.hollowT > 0 && hollowSaid === 1) { hollowSaid = 2; caption(ownEars(HATCHLING.hollowOut(garden.hatched?.name || 'Your hatchling'))); }
+      if (slept) { h.stretch = 1.6; h.wokeAt = visit.time; h.wakeT = 1.6; h.mode = 'waking'; } else h.mode = 'follow';
+      h.hollowT = 0; return;
+    }
+    if (!h.hollowT) {
+      const den = SPRUCE.out(grown() ? 0.86 : garden.hatched?.family === 'axolotl' ? 0.68 : 0.46), goal = h.hollowIn ? den : SPRUCE.mouth;      // frills are wide, and so is anybody who's grown
+      h.hollowWalk += dt;
+      if (dist(h.w.n, goal) > 0.1 && h.hollowWalk < 14) { stepToward(goal, h.hollowIn ? 0.8 : 1.5, dt); return; }
+      if (!h.hollowIn) { h.hollowIn = true; return; }
+      h.w.n = den; h.hollowT = 0.001; h.squish = 0.6; emit('sound', { name: 'shuffle', gain: 0.5 });
+      if (!hollowSaid) { hollowSaid = 1; caption((grown() ? GROWTH : HATCHLING).hollowIn(garden.hatched?.name || 'Your hatchling')); }
+      if (player.mode === 'free' && !cam.override) cam.override = 'hollow';
+    }
+    h.hollowT += dt; h.speed = 0; h.hop = 0; h.lift = 0;
+    // round once and round again, and then its face to the door
+    const t = smooth(Math.min(1, h.hollowT / 3)), out = tangent(SPRUCE.front, h.w.n);
+    if (reducedMotion || t >= 1) turnToward(h.w, out, dt * 3.2); else h.w.f = rotate(out, h.w.n, (1 - t) * Math.PI * 3);
+    if (h.hollowT > 5) { if (!h.asleep) emit('sound', { name: 'trill', gain: 0.4 }); h.asleep = true; h.eyesClosedUntil = visit.time + 0.5; }
+  }
   // the way home (growth.js homeRoute), at a sleepy pace, stopping to wait if you fall behind
   function updateHomeward(dt, stepToward) {
     const h = hatch;
@@ -1249,6 +1285,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (h.mode === 'tucked') { h.speed = 0; h.hop = 0; h.lift = CUSHION.top; h.eyesClosedUntil = visit.time + 0.5; turnToward(h.w, CUSHION.out, dt * 2); return; }
     if (h.mode === 'growing') { updateGrowing(dt, stepToward, slow); return; }
     if (h.mode === 'fetch') { updateFetch(dt, stepToward); return; }
+    // the hollow in the old Mitten Spruce (D-121): stop in front of it and in it goes, for as long as you stay near
+    hollowIdle = player.mode === 'free' && !player.auto && player.speed < 0.1 && inFront() ? hollowIdle + dt : 0;
+    if (h.mode === 'follow' && !h.asleep && hollowIdle > 2 && visit.time > hollowNext && !orchard.st.carried && !teller() && visit.sleepyAt == null) { h.mode = 'hollow'; h.hollowT = 0; h.hollowWalk = 0; h.hollowIn = false; }
+    if (h.mode === 'hollow') { updateHollow(dt, stepToward); return; }
     // its quirks (D-032): one of its habits, when the moment suits it, until you respond and understand it
     quirkIdle = player.mode !== 'standing' && !player.auto && player.speed < 0.1 ? quirkIdle + dt : 0;
     if ((h.mode === 'follow' || h.mode === 'bench') && !h.jump && visit.time > quirkNext && quirkAllowed() && cam.override !== 'shake' && cam.override !== 'frog') {
@@ -1385,7 +1425,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       h.besideT = h.mode === 'bench' && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
       H.feeling = FEELS.includes(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: h.wokeAt == null ? null : ago(h.wokeAt) - (LONG_STRETCH[garden.hatched.family] || 1.5),
-        croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.favT }) : null;
+        croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null;
       H.paw = !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
       H.lounge = bear && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
       // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your

@@ -4,7 +4,7 @@
 // Everything is one small shape drawn many times. The planet is split into patches, so the drawing layer can leave out
 // whatever is over the horizon or behind you (render/meadow.js). Engine-free.
 import { v, rng, tangent, rotate } from './math.js';
-import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, pathDistance, dist, frameAt } from './world.js';
+import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, pathDistance, dist, frameAt } from './world.js';
 
 const TAU = 2 * Math.PI, clamp = x => Math.min(1, Math.max(0, x)), lerp = (a, b, t) => a + (b - a) * t, blend = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -67,7 +67,7 @@ const patchOf = (() => { const g = Math.PI * (3 - Math.sqrt(5)), at = Array.from
   return { at, near(p) { let best = 0, d = -2; for (let i = 0; i < PATCHES; i++) { const k = v.dot(p, at[i]); if (k > d) { d = k; best = i; } } return best; } }; })();
 // somewhere a person, a chair or a thing already is. The ground under it stays bare
 const rooms = [[HILL.frame, [...[HILL.eyepiece, HILL.herSpot, HILL.talkSpot, HILL.chair, HILL.otherChair].map(p => [...p, 0.42]), [2.7, 0.2, 0.4], [0.7, 0.95, 0.35]]],
-  [DOCK.frame, [[DOCK.bench.x - 0.5, 1.2, 0.8], [DOCK.bench.x + 0.5, 1.2, 0.8], [DOCK.jetty.x, 0.95, 0.75], [DOCK.lantern[0], DOCK.lantern[1], 0.25]]]].flatMap(([fr, list]) => list.map(([x, z, r]) => [v.norm(v.add(fr.o, v.add(v.mul(fr.r, x), v.mul(fr.f, z)))), r]));
+  [DOCK.frame, [[DOCK.bench.x - 0.5, 1.2, 0.8], [DOCK.bench.x + 0.5, 1.2, 0.8], [DOCK.jetty.x, 0.95, 0.75], [DOCK.lantern[0], DOCK.lantern[1], 0.25]]]].flatMap(([fr, list]) => list.map(([x, z, r]) => [v.norm(v.add(fr.o, v.add(v.mul(fr.r, x), v.mul(fr.f, z)))), r])).concat([[1.0, 0.5], [1.6, 0.42], [2.2, 0.36], [2.8, 0.32]].map(([m, r]) => [SPRUCE.out(m), r]));   // and the way little feet have worn to the hollow
 export function bare(p, room = 0) {
   if (pathDistance(p) < 0.56 + room) return true;
   return OBSTACLES.some(([q, r, , water]) => dist(p, q) < (water ? r + 0.42 : r + 0.04) + room) || rooms.some(([q, r]) => dist(p, q) < r + room);

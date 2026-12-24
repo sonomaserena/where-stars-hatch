@@ -4,12 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { openGrove, SIZES, KIND } from '../src/core/grove.js';
-import { RADIUS, buildDecor, TREES, BUSHES, ORCHARD, pathDistance } from '../src/core/world.js';
+import { RADIUS, buildDecor, TREES, BUSHES, ORCHARD, PLACES, SPRUCE, dist, frameAt, pathDistance } from '../src/core/world.js';
+import { v } from '../src/core/math.js';
 
 const SEASONS = ['spring', 'summer', 'autumn', 'winter'], DIR = new URL('../../assets/trees/garden/', import.meta.url), file = s => readFileSync(new URL('grove-' + s + '.bin', DIR));
 const packs = Object.fromEntries(SEASONS.map(s => [s, openGrove(file(s))])), kindOf = a => Math.floor(a / 32), TREE = Object.keys(SIZES).filter(k => SIZES[k].reach);
 
-test('every season holds all nine kinds, each lighter the further off it stands', () => {
+test('every season holds all eleven kinds, each lighter the further off it stands', () => {
   for (const s of SEASONS) {
     assert.deepEqual([...packs[s].kinds].sort(), Object.keys(SIZES).sort());
     for (const id of packs[s].kinds) {
@@ -54,4 +55,17 @@ test('they stand where the plain ones stood, the same in every season, with the 
 test('the build ships exactly these files', () => {
   const build = readFileSync(new URL('../build.mjs', import.meta.url), 'utf8');
   for (const s of SEASONS) assert.ok(build.includes(createHash('sha256').update(file(s)).digest('hex')), s);
+});
+
+test('the Mitten Spruces keep their mittens on all winter, and the old one has its hollow, its lantern and the room to stand (D-121)', () => {
+  buildDecor(); const old = TREES.filter(t => t.kind === 'nightcap'), young = TREES.filter(t => t.kind === 'mitten');
+  assert.equal(old.length, 1); assert.equal(young.length, 3); assert.equal(TREES.length, 37); assert.ok(old[0].lit && old[0].n === SPRUCE.n);
+  assert.ok(dist(SPRUCE.n, PLACES.cottage) > 5 && pathDistance(SPRUCE.stand) < 0.6, 'you see it from the path'); assert.ok(young.every(t => t.high < SPRUCE.high * 0.8));
+  for (const t of TREES) if (t !== old[0]) assert.ok(dist(t.n, SPRUCE.n) > t.reach + 2.4, 'nothing grows into it: ' + t.kind);
+  for (const id of ['mitten', 'nightcap']) { const c = packs.winter.grow(id, 1).colors; let felt = 0; for (let i = 3; i < c.length; i += 4) if (kindOf(c[i]) === KIND.felt) felt++; assert.ok(felt > 5000, id); }
+  // the game sends the little one to where the model's hollow really is: bark all round, and nothing in the way of it
+  const d = packs.summer.grow('nightcap', 0), fr = frameAt(SPRUCE.n, SPRUCE.turn), spot = (n, h) => { const p = v.sub(v.mul(n, RADIUS + h), fr.o); return [v.dot(p, fr.r), v.dot(p, fr.u), v.dot(p, fr.f)].map(x => x / SPRUCE.high); };
+  const near = at => { let best = 9; for (let i = 0; i < d.positions.length; i += 3) best = Math.min(best, Math.hypot(d.positions[i] - at[0], d.positions[i + 1] - at[1], d.positions[i + 2] - at[2])); return best * SPRUCE.high; };
+  for (const m of [0.35, 0.5, 0.7, 1.0]) assert.ok(near(spot(SPRUCE.out(m), 0.28)) > 0.14, m + ' m out is clear: ' + near(spot(SPRUCE.out(m), 0.28)));
+  for (const side of [-0.42, 0.42]) assert.ok(near(spot(SPRUCE.out(0.46, side), 0.28)) < 0.2, 'bark at its side');
 });

@@ -219,6 +219,10 @@ export const HERBAL = {
       place: 'The edges of the woods', when: 'All year',
       note: 'Dark leaves with pale undersides. When the wind turns them over, the whole tree goes silver for a moment.',
       herbal: 'The old herbals never met the moonleaf. In this garden it belongs to the Moon. Turn a leaf over and you’ll see why.' },
+    mittenSpruce: { title: 'Mitten Spruce', id: 'T07', planet: 'moon', kind: 'house', tree: true, piece: 'a sprig of needles',
+      place: 'The woods, and one old one beside the path home from the Orchard', when: 'All year',
+      note: 'Its branches are fat green mittens, and it keeps them on all winter. The young ones stand up straight. The oldest has flopped over at the top like a nightcap, and when the wind gets under it the whole tree wobbles as if somebody had tickled it.',
+      herbal: 'The old herbals never met the Mitten Spruce. In this garden it belongs to the Moon, who likes the curtains drawn and a cushion just so. Look in the hollow at the bottom and you’ll find room for one.' },
   },
 };
 
@@ -234,6 +238,9 @@ export const HATCHLING = {
   felt: name => `${name}’s felt has taken on a little of each of you tonight. Pet it, then look closer to see where each part came from.`,
   // the first time in an evening it settles in its favourite spot (D-030)
   favourite: (name, spot) => `${name} has settled ${{ step: 'on the cottage step', jetty: 'at the end of the jetty', bench: 'at the dock bench', hilltop: 'at the top of the hill', chair: 'by Mrs. Birdsong’s chair', orchard: 'under the apple trees' }[spot]}. It seems to like it here best of anywhere.`,
+  // the hollow at the foot of the old Mitten Spruce (D-121): the first time in an evening, and when it comes out again
+  hollowIn: name => `${name} goes into the hollow, turns round, turns round again, and lies down.`,
+  hollowOut: name => `${name} comes out of the hollow and catches you up. It smells of spruce.`,
   // once, for a garden whose hatchling first showed as the bunny stand-in and now has its own felt (D-024)
   becomes: (name, family) => `${name} looks more like itself tonight: a felt ${family}, the way your stars said.`,
   // never text for its feelings: these describe what it does, for readers with sound off
@@ -262,6 +269,7 @@ export const HATCHLING = {
     'I listened for the frog. I think it was listening for me.',
     'I tried to carry the lantern light home in my paws. It got out on the way.',
     'The pond had the whole sky in it. I only drank a little.',
+    'There is a hollow in the mitten tree. It is exactly my size.',
   ],
 };
 
@@ -298,6 +306,8 @@ export const GROWTH = {
   day: 'The day goes by round the garden, the way days do.',
   // carrying (design 5: "The budling can now carry things")
   carry: ['Your budling takes the apple in its mouth, very carefully, and carries it about with its chin up.', 'Your budling takes the apple and trots along beside you with it.'],
+  // the hollow in the old Mitten Spruce, now that it has grown (D-121)
+  hollowIn: name => `${name} is bigger than the hollow now. It goes in as far as it can, and sleeps half in and half out.`,
   carryDown: 'It sets the apple down in front of you, then gets on with eating it.',
   fetch: 'Your budling picks up the windfall in its mouth and brings it over to you.',
   fetchGiven: 'It drops the windfall at your feet. You pick it up.',
