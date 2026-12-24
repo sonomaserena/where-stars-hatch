@@ -139,4 +139,23 @@ The footpaths of a tiny storybook planet, handmade in felt, wool, wood, stone an
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. Claude Code paints it with ElevenLabs next. The approved paths, Cartographer, Clover, axolotl, beetle and path-kit sheets all stay as they are. No game change.
+Saved with its brief and guide, approved and pushed. The artwork came later the same day and is recorded below. The approved paths, Cartographer, Clover, axolotl, beetle and path-kit sheets all stay as they are. No game change.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Do you approve this sheet, so I can file it as accepted art and start the Little Bakery?", she answered "Yes and start the Little Bakery".
+- Claude Code painted 19 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the paths, the Cartographer, Clover, the axolotl and the moon-coloured beetle. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-03-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-03-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-03-supplement-agent-20261224-021151`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/LM-03-supplement-r01.png` (elevations, plan and section): 4841931 bytes, SHA-256 `d78c36482ac89738e07dd7b70a3898a349b90fcf29b6ae31b12ddf0e9ecb4d7f`.
+- `concept-art/places/LM-03-supplement-r01-page-2.png` (construction, modules and fit): 5844638 bytes, SHA-256 `931e7bfad13e3f527532e802ea63d488dd7941954b5adc8f32919277ed9180d1`.
+- `concept-art/places/LM-03-supplement-r01-page-3.png` (seasons and states): 10342021 bytes, SHA-256 `5ccf2da569c3fa7a9daf85c808109fb44c9be5e2c85bf9da1a71f7da5a8b664a`.
+
+**Where the approved pictures differ from one another.**
+
+- In the close-up on page 2, the fish is a carved outline and its board has one brass peg. On the whole signpost the fish is solid teal and each board has two pegs. She was told before she approved. Follow the whole signpost when it's built.
+- On the older approved sheet, the size strip calls the axolotl "Clover". She was told that this sheet treats that as a slip: Clover is the child, and the axolotl is a hatchling.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.

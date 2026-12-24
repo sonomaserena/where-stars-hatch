@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "48b2d438d4f510f4c982a5fb9c0945103de01feef966058ff075108de232c216",
+   "sha256": "648af5dce9a73392e13ee9bb1c65a3fe24a1c33906a4f890502659c21053f67e",
    "version": 6,
    "identities": 251,
    "collections": 47,
@@ -22,8 +22,8 @@
     "system": 16
    },
    "status": {
-    "art-approved": 217,
-    "unverified": 7
+    "art-approved": 218,
+    "unverified": 6
    }
   },
   "plans": {
@@ -36,9 +36,9 @@
   "dispositions": {
    "active-writer": 6,
    "deferred": 6,
-   "preserve-accepted": 211,
+   "preserve-accepted": 212,
    "artwork-correction": 0,
-   "resume-plan": 1,
+   "resume-plan": 0,
    "add-guide": 0,
    "verify-reference": 0,
    "await-dependency": 0,
@@ -95,7 +95,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 34
+    "info": 33
    }
   }
  },
@@ -951,11 +951,11 @@
    "subjects": [
     "LM-03"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan LM-03-supplement-r01, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
     "order": 30

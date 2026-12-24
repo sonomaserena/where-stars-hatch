@@ -10468,6 +10468,90 @@
    "duplicates": [],
    "dhash": "33aca327e6c61223",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-03-supplement-r01.png",
+   "folder": "places",
+   "code": "LM-03",
+   "title": "Supplement R01",
+   "bytes": 4841931,
+   "sha256": "d78c36482ac89738e07dd7b70a3898a349b90fcf29b6ae31b12ddf0e9ecb4d7f",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/d78c36482ac89738.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-03-supplement-agent-20261224-021151-elevations@2x.png"
+   },
+   "plans": [
+    "LM-03-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-03-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "314a5b07262fdada",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-03-supplement-r01-page-2.png",
+   "folder": "places",
+   "code": "LM-03",
+   "title": "Supplement R01 Page 2",
+   "bytes": 5844638,
+   "sha256": "931e7bfad13e3f527532e802ea63d488dd7941954b5adc8f32919277ed9180d1",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/931e7bfad13e3f52.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-03-supplement-agent-20261224-021151-construction@2x.png"
+   },
+   "plans": [
+    "LM-03-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-03-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "713c3c33e3191994",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-03-supplement-r01-page-3.png",
+   "folder": "places",
+   "code": "LM-03",
+   "title": "Supplement R01 Page 3",
+   "bytes": 10342021,
+   "sha256": "5ccf2da569c3fa7a9daf85c808109fb44c9be5e2c85bf9da1a71f7da5a8b664a",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/5ccf2da569c3fa7a.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-03-supplement-agent-20261224-021151-states@2x.png"
+   },
+   "plans": [
+    "LM-03-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-03-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "719a8bc3c9ca8937",
+   "similar": []
   }
  ],
  "plans": [
@@ -76926,7 +77010,7 @@
    "assignment": "LM-03-supplement",
    "sha256": {
     "json": "411201bcff00a9ece01a1370b475ba92ddb3d57a5be7685940d920f73084530e",
-    "markdown": "2fe47717171ffcaa8e7310dc011168f54cb0173382575b79eb798c7529dd06e3"
+    "markdown": "6bc2cf3ae797fa981e5c91e8d2cec656abdb985b2ee581e0364c72b38bfc3a8a"
    },
    "spec": {
     "identity": "The trails of the little planet exactly as on the approved LM-03 sheet: flat rounded rosy stepping stones low in short moss-green grass; mossy grey-lilac edge stones; square walnut posts with a little pointed top; cream arrow boards; a teal knitted ribbon with a cream star stitched on each tail; three mossy stones stacked big to small with white flowers; honey-wood timber steps with brass pegs; the sage-green bench with a yellow star-flower and honey-wood arms; log, stump and low stone wall seats; a square walnut lantern post with a straight braced arm and one brass lantern with amber glass and cream stars. Signboards carry one small carved picture each, a fish, an apple, a round house with a curl of smoke or a sandwich, and never a word. The planet is small and the ground curves away. Celestial Folkcraft felt, wool, wood, stone and brass, matte visible fibre, steady soft light. No text.",
@@ -76981,13 +77065,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-03-supplement-r01.guide.json",
-    "sha256": "72a4cdc1ad527169a5b44cad441594bafb98da2ead0d58ea0d009d69d2344ea9",
+    "sha256": "f0988f6b9a3a423c62807f08368426aa5260f85c8654a5ecdaa191d541283ca4",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-03-supplement-r01",
-     "planSha256": "2fe47717171ffcaa8e7310dc011168f54cb0173382575b79eb798c7529dd06e3",
+     "planSha256": "6bc2cf3ae797fa981e5c91e8d2cec656abdb985b2ee581e0364c72b38bfc3a8a",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -90844,7 +90928,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "48b2d438d4f510f4c982a5fb9c0945103de01feef966058ff075108de232c216",
+  "sha256": "648af5dce9a73392e13ee9bb1c65a3fe24a1c33906a4f890502659c21053f67e",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -94481,9 +94565,12 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "referencePaths": [
-     "concept-art/places/LM-03-paths-rests-and-waymarks.png"
+     "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+     "concept-art/places/LM-03-supplement-r01.png",
+     "concept-art/places/LM-03-supplement-r01-page-2.png",
+     "concept-art/places/LM-03-supplement-r01-page-3.png"
     ],
     "planPaths": [
      "concept-art/engine/plans/LM-03-supplement-r01.md"
