@@ -43,8 +43,8 @@ And from the Gardener's: when one feeling turns into another, say how many secon
 | Done | Peregrine (CH-24) | Comes and goes, sometimes for days | Tuning a peg, then playing. Stopping mid-step for a bird's tune. | [Clip notes](../design/animation-references/README.md) |
 | Done | Fern (CH-25) | Mushroom Hollow | Kneeling to greet a mushroom. The dramatic recoil, then the solemn apology. | [Clip notes](../design/animation-references/README.md) |
 | Done | Nettle (CH-26) | Opens up slowly, and appears by choice | One earmuff nudged aside, foot tapping, caught. Leaving a parcel on the gatepost. | Guarded, never menacing. An adult in their sixties. |
-| Next | The Cartographer (CH-18) | Three loose pieces swing at once, so they're easier once the others have taught us how | Folding the map and winning. Lowering a pointing hand to let someone else lead. | Scarf, braid and map tube. A blank map. |
-| 13 | Wisp (CH-27) | The rarest, and the only one with no legs | Peeking from behind a tree. Warming in colour as a moth comes near. | Drifts instead of walking. Pale on cream, so ask for one extra take on dusk blue to see the glow. |
+| Done | The Cartographer (CH-18) | Three loose pieces swing at once, so they're easier once the others have taught us how | Folding the map and winning. Lowering a pointing hand to let someone else lead. | Scarf, braid and map tube. A blank map. |
+| Next | Wisp (CH-27) | The rarest, and the only one with no legs | Peeking from behind a tree. Warming in colour as a moth comes near. | Drifts instead of walking. Pale on cream, so ask for one extra take on dusk blue to see the glow. |
 
 The order can bend. If the game needs someone sooner, they move up.
 
@@ -67,4 +67,5 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | December 23, 2026 | Peregrine | None. [Seven prompts for the Gemini app](google-flow/CH-24-peregrine.md) | Seven back from Serena the same day, viewed and filed December 24. No retakes. |
 | December 24, 2026 | Fern | None. [Eight prompts for the Gemini app](google-flow/CH-25-fern.md) | Eight back from Serena the same day, viewed and filed. No retakes. |
 | December 24, 2026 | Nettle | None. [One long clip and two short ones for Flow](google-flow/CH-26-nettle.md) | Three back from Serena the same day, viewed and filed. No retakes. |
-| December 24, 2026 | The Cartographer | None. [One long clip and two short ones for Flow](google-flow/CH-18-the-cartographer.md) | Ready for Serena |
+| December 24, 2026 | The Cartographer | None. [One long clip and two short ones for Flow](google-flow/CH-18-the-cartographer.md) | Three back from Serena the same day, viewed and filed. No retakes. |
+| December 24, 2026 | Wisp | None. [One long clip and two short ones for Flow](google-flow/CH-27-wisp.md) | Ready for Serena |

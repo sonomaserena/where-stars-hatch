@@ -798,6 +798,49 @@ They don't pat the stone. The hand rests there, and it says the same thing more 
 
 No retake is needed. Nettle has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
+## CH-18 The Cartographer — Three takes, from Serena
+Files: [checking the fold](CH-18-cartographer-checking-the-fold-r01.mp4) (15 seconds), [letting them lead](CH-18-cartographer-letting-them-lead-r01.mp4) and [an unhurried lunch](CH-18-cartographer-unhurried-lunch-r01.mp4) (10 seconds each). Made by Serena in Flow, December 24, 2026, from [these prompts](../../research/google-flow/CH-18-the-cartographer.md). All three are 640 × 360 at 24 frames a second on a cream backdrop. Stored unchanged. Claude Code read all three from stills twice a second, with the fold, the walk and the pointing closer still. No cuts found. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **The fold**, 0.5–7.5 seconds of checking the fold. Half closed, open again, and a long look with the brows down. Then the whole map opens wide, folds in on itself, and gets pressed flat. The win comes last: eyes shut, chin up, map held out in front of them like a certificate.
+- **The map going away**, 8–9 seconds. Right hand to the right-hand lower pocket, and one pleased pat.
+- **The hello**, 12–15 seconds. The left hand comes up open to shoulder height and rocks a little from the wrist.
+- **The pointing**, 0.8–4.5 seconds of letting them lead. The arm goes up fast and sure. The head comes round to the friend, and the arm stays out for about two seconds, forgotten, before it drops. That wait is the joke, so keep it.
+- **After you**, 5–6 seconds. The other hand opens low, palm up, and then they go.
+- **Working out the sandwich**, 0–4.5 seconds of lunch. The head tips one way and then the other, the sandwich turns, and they lean down to it.
+- **Fancy that**, 6.5–9.5 seconds. The head lifts, the mouth goes round for a good second, and the smile takes its time. The sandwich never moves.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Easy neutral | Letting them lead, 5–5.5 s |
+| Good to see you | Checking the fold, 12–15 s |
+| Checking the fold | Checking the fold, 2–3.5 s. The sheet's lids are lower |
+| Best of three? | The sheet |
+| There I go again | Letting them lead, 4.5–5 s |
+| Fancy that | Lunch, 6.5–7.5 s |
+| I'll come along | Letting them lead, 8.5–10 s |
+
+**Don't copy:**
+
+- **The second braid.** From about 9.8 to 12 seconds of checking the fold, another one hangs down their back. There is one braid, in front of the right shoulder.
+- **The scarf changing sides**, 1.3–2.2 seconds of letting them lead. It flies out on the left and then comes back on the right. Both ends hang on the right.
+- **The map changing size** as it opens. Pick one size and one set of folds.
+- **The stepping** in the fold and the pointing. The walks in both takes are smooth.
+- **The pencils.** All three takes follow the picture they were given, with three in the open end of the tube. The turnaround has two, tucked in the hair behind a closed tube, so build that.
+
+**What their own model will need**, from these takes and the sheets:
+
+- A braid and two scarf ends that swing separately and settle late, clear of the strap, the tube and the arm.
+- A tube fixed to the back that stays out of the hair when the head tips.
+- A map in two or three shapes, open, half folded and folded, swapped while the hands cover it.
+- Hands that can point, open flat, and hold a map or a sandwich between them.
+- Brows that pull down together and tip up in the middle.
+
+No retake is needed. The Cartographer has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

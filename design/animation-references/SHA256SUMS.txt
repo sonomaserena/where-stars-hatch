@@ -92,3 +92,6 @@ f1c5c7dd1b989cd3d95c772df9523fe49eabaca0511314d64d41b4fe0613bfaa  CH-25-fern-mot
 b440f80cd4d9e88e593060ef2709e8b38ee5e152dde478927c9098c9bec91a30  CH-26-nettle-had-one-spare-r01.mp4
 b8b3333ce0c3d2f333949cd61c170d44ecca37e22b54ce70ceaa7f6f21a8ed3e  CH-26-nettle-hadnt-noticed-r01.mp4
 e58cd100fce784198d7f8749b18e102c7f1dcbb4b583cc89976436f24f31b56b  CH-26-nettle-stay-a-little-longer-r01.mp4
+f43876c4bbab4580d25b5de42fd23b9c5e8a283860bfc0660775ba406816ab39  CH-18-cartographer-checking-the-fold-r01.mp4
+2146afe5288aa7356a975d6ad52cf03f03977bced694adf6f3a4e25bc27c0e70  CH-18-cartographer-letting-them-lead-r01.mp4
+d0794781ad2db1d3b994425f7be9b766989dbb18158583ad53fb670c7b0ff109  CH-18-cartographer-unhurried-lunch-r01.mp4
