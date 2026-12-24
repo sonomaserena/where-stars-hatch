@@ -9,6 +9,6 @@ for (const [id, t] of Object.entries(T)) { assert.equal(!!t.aoFlip, ['MAT_YARN_B
 assert.deepEqual([LOOK.fuzz, LOOK.fuzzPower, LOOK.fuzzTint, LOOK.wrap, LOOK.shadowTint, LOOK.shadowBlend, LOOK.wetDark, LOOK.wetGloss], [.65, 2.6, '#FFF4E0', .25, '#6B4433', .18, .15, .18]); assert.ok(LOOK.grain >= .08 && LOOK.grain <= .15 && LOOK.sheenGloss >= .15 && LOOK.sheenGloss <= .25);
 assert.deepEqual([RIG.sun, RIG.intensity, RIG.sky, RIG.ground, RIG.exposure], ['#FFF0D6', 1.15, '#DCE4F5', '#C9B29B', 1.05]); assert.equal(SKIN_TONES.length, 8);
 assert.ok(!/game\/src|felt-yarn|felt-skin/.test(readFileSync(new URL('./materials/felt.js', import.meta.url), 'utf8').replace(/^\/\/.*$/gm, '')), "felt.js borrows nothing of the game's");
-assert.equal(HAIR.length, 4);
+assert.equal(HAIR.length, 4); assert.deepEqual(Object.keys(T).filter(id => T[id].fleck), ['MAT_FELT_BODY'], 'only skin is heathered');
 const M = JSON.parse(readFileSync(new URL('manifest.json', dir))); assert.deepEqual(M.files.map(f => f.filename).sort(), [...ALL_FILES].sort()); for (const f of M.files) assert.equal(readFileSync(new URL(f.filename, dir)).length, f.size_bytes, f.filename + ' is as it arrived');
 console.log('the library matches its spec and its files');

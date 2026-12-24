@@ -6,6 +6,7 @@ A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
 - `materials/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added.
 - `lighting/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening.
+- `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
 - `main.js`, `page.html`: the room and its drawer. `setDollSkinTone(hex)` is new and lives here. The game has no such function.
 
 In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and a ball for every cloth. To add a cloth, put its maps in `assets/textures/pbr/` and a line in the registry (with a `color` for its ball); the **Cloths** view makes room for it. There's no Meshy cottage or stump in the repository, so the box and book stand in for the cottage and the stump is made in code. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
@@ -14,7 +15,11 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 
 - `mat_yarn_braid_ao.jpg`, `mat_wicker_reed_ao.jpg` and `mat_hair_locs_twists_ao.jpg` arrived inside out, with raised strands dark. The shader turns them over. The files are untouched.
 - Each roughness is the cloth's average. The map's own average is divided out first, or 0.92 would come out nearer 0.75.
-- Dyes are brought down by a third (`even`) so a swatch looks like itself in full light. Without that the deepest skin came out about 30% too bright and read as mid-brown. The forehead now measures within about 12% of the CH-10 swatch in each colour for seven of the tones. The deepest is 4% up in red and 18% down in blue, so a little warmer than its swatch.
+- Dyes are brought down by a third (`even`) so a swatch looks like itself in full light. Without that the deepest skin came out about 30% too bright and read as mid-brown. The light also washes the red out of pale cloth, so the lighter tones are dyed slightly warmer (`warmed` in `main.js`). The forehead now measures within about 12% of the CH-10 swatch in each colour. The palest can't get as bright as its swatch, and the deepest is a little redder than its own.
+- **The skin's blotches** were in the model's own picture: two browns smeared together, which showed once they were dyed lighter. That picture isn't used any more. `paint/doll-face.png` holds only thread and blush, so the skin is the dye and nothing else.
+- **The face** is sewn in brown thread like Mrs. Birdsong's, with a soft uneven edge, where the black paint used to be. The blush on the nose is from CH-10.
+- **The flecks** in the felt are Mrs. Birdsong's own wool tile, laid at her scale. On deep skin a fleck is a lighter thread of the same dye, never cream.
+- **The sweater's collar, cuffs and hem** are even bands now. The pattern on the chest is as it was.
 - Fuzz fades on very dark cloth. Cream fuzz was turning black hair grey.
 - Snow stays off the doll's hair, where it looked like salt.
 - The knit and the hair let their depth maps darken sunlit cloth too. PlayCanvas leaves that off, which is most of why the knit looked flat.
@@ -24,7 +29,7 @@ In the room: the test doll, the Angler's tackle box, Mallow's recipe book, a stu
 
 ## What to look at
 
-Beside Mrs. Birdsong the library's knit now shows its cables, but they're still printed on, not raised, and its skin has no loose wool. Maps can't give the thick, raised yarn on CH-10: hers is modelled. 
+Beside Mrs. Birdsong the library's knit now shows its cables, but they're still printed on, not raised, and the doll's skin has the colour of her wool but none of the loose fibres that stand off it. Maps can't give the thick, raised yarn on CH-10: hers is modelled. 
 
 The same goes for hair. On CH-11 a coil, a loc and a braid are thick, separate ropes of wool. The doll has one short coily crop, so all four wools sit on that shape. Locs and twists shows most. `mat_hair_braids` is a very fine jersey (Poly Haven's `knitted_fleece`), with no plait in it, and `mat_hair_coils_tight` is a suiting bouclé with a faint window-pane check. Real braids and locs have to be modelled.
 

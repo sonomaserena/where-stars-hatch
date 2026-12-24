@@ -10,7 +10,7 @@
 //   hair        one of the hair wools. Fetched only when somebody asks to see them, and named for the drawer
 //   snow, season, wet   how much of each the cloth takes, 0 to 1
 export const TEXTILES = {
-  MAT_FELT_BODY:    { map: 'mat_felt_body',    roughness: 0.92, mean: 0.818, bump: 0.35, sheen: 0.75, tile: 4 },
+  MAT_FELT_BODY:    { map: 'mat_felt_body',    roughness: 0.92, mean: 0.818, bump: 0.35, sheen: 0.75, tile: 4, fleck: 0.75 },
   MAT_KNIT_CHUNK:   { map: 'mat_knit_chunk',   roughness: 0.88, mean: 0.862, bump: 1.50, sheen: 0.65, tile: 3, ao: 1.35, direct: true },
   MAT_YARN_BRAID:   { map: 'mat_yarn_braid',   roughness: 0.90, mean: 0.650, bump: 1.00, sheen: 0.70, tile: 3, ao: 0.65, aoFlip: 0.545, snow: 1 },
   MAT_FABRIC_WOVEN: { map: 'mat_fabric_woven', roughness: 0.85, mean: 0.663, bump: 0.45, sheen: 0.35, tile: 8 },

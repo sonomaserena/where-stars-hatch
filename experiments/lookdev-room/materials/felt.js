@@ -7,6 +7,8 @@
 //   felt.applyTint(m, '#895537');  felt.set({ fuzz: 0.65, grain: 0.1, snow: 1, season: '#e8b27a', wet: 0 });
 import { TEXTILES, filesOf } from './textileRegistry.js';
 
+// how big Mrs. Birdsong's fibres are: 0.64 / 0.42 of her tile to a scene unit, from game/src/render/felt-skin.js
+const WOOL = 1.524;
 export const LOOK = { fuzz: 0.65, fuzzPower: 2.6, fuzzTint: '#FFF4E0', wrap: 0.25, shadowTint: '#6B4433', shadowBlend: 0.18, grain: 0.10, sheenGloss: 0.2, even: 0.66, wetDark: 0.15, wetGloss: 0.18 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = h => rgb(h).map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4), f = x => x.toFixed(4);
 
@@ -15,9 +17,9 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin 
 const PS_DECLARE = `
 uniform float uFuzzStrength, uFuzzPower, uFuzzTake, uMicroGrainStrength, uGrainTake, uGrainTile;
 uniform vec3 uFuzzTint, uShadowTint, uSeasonTint;
-uniform float uSnowAmount, uSnowTake, uSeasonTake, uRainWetness, uWetTake, uCrevice, uMottle;
-uniform sampler2D uSnowNormal, uSnowRoughness;
-float dSnow = 0.0, dSheer = 1.0;
+uniform float uSnowAmount, uSnowTake, uSeasonTake, uRainWetness, uWetTake, uCrevice, uMottle, uFleck;
+uniform vec3 uPale; uniform sampler2D uSnowNormal, uSnowRoughness, uWool;
+float dSnow = 0.0, dSheer = 1.0, dSewn = 0.0;
 float folkHash(highp vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float folkNoise(highp vec3 p) { highp vec3 i = floor(p), u = fract(p); u = u * u * (3.0 - 2.0 * u);
   return mix(mix(mix(folkHash(i), folkHash(i + vec3(1,0,0)), u.x), mix(folkHash(i + vec3(0,1,0)), folkHash(i + vec3(1,1,0)), u.x), u.y),
@@ -39,6 +41,11 @@ void getEmission() {
     highp vec3 q = vec3({STD_NORMAL_TEXTURE_UV} / uGrainTile, 0.37) * 95.0; float far = clamp(1.6 - length(fwidth(q)) * 1.1, 0.0, 1.0);
     float n = folkNoise(vec3(q.x + q.y * 0.6, (q.y - q.x) * 0.22, q.z)) + folkNoise(vec3((q.x + q.z) * 0.22, q.y + q.z * 0.5, q.z - q.x) * 1.7) - 1.0;
     n *= uMicroGrainStrength * uGrainTake * far; litArgs_albedo *= 1.0 + n * 1.6; litArgs_gloss = clamp(litArgs_gloss - n * 0.25, 0.01, 1.0);
+  }
+  if (uFleck > 0.0) {                                                             // heathered wool: darker and lighter threads of the same dye, matted together. Mrs. Birdsong's own fibres, in the colour itself
+    vec2 q = {STD_NORMAL_TEXTURE_UV} / uGrainTile * ${f(WOOL)}; float h = (texture2D(uWool, q, 0.6).b - 0.5) * 0.80 + (texture2D(uWool, q * 2.7 + 0.13).b - 0.5) * 0.45;
+    vec3 wool = h < 0.0 ? litArgs_albedo * mix(vec3(1.0), vec3(0.74, 0.40, 0.29), clamp(-h * 3.2, 0.0, 1.0) * uFleck) : mix(litArgs_albedo, uPale * ${f(LOOK.even)}, clamp(h * 2.2, 0.0, 1.0) * 0.34 * uFleck);
+    litArgs_albedo = mix(wool, litArgs_albedo, dSewn);
   }
   if (uCrevice > 0.0) {                                                           // paint worn thin where the grain cuts in: darker, and browner than it is black
     float cut = smoothstep(0.0015, 0.03, 1.0 - dot(litArgs_worldNormal, dVertexNormalW)) * uCrevice; litArgs_albedo *= mix(vec3(1.0), vec3(0.50, 0.36, 0.26), cut);
@@ -68,12 +75,15 @@ vec3 folkFinish(vec3 color) {
   float rim = pow(1.0 - clamp(dot(litArgs_worldNormal, dViewDirW), 0.0, 1.0), uFuzzPower);
   return color + uFuzzTint * dDiffuseLight * rim * uFuzzStrength * uFuzzTake * dSheer * (1.0 - dSnow) * 0.35;
 }`;
-// the painted face stays: only what is close to the doll's own brown is dyed. Eyes, brows, smile and glints keep their paint
-const DYE = `
-uniform vec3 material_diffuse; uniform vec3 uDyeFrom;
+// The doll's face (paint.py): red is blush, green is thread, blue is how light the thread is. Everywhere else the skin is
+// the dye and nothing but the dye
+const THREAD = [[0.150, 0.082, 0.058], [0.47, 0.31, 0.23], [0.985, 0.935, 0.885]], glsl = c => `vec3(${c.map(x => f(x ** 2.2)).join()})`;
+const FACE = `
+uniform vec3 material_diffuse; uniform float uThreadDeep;
 void getAlbedo() {
-  vec3 paint = {STD_DIFFUSE_TEXTURE_DECODE}(texture2DBias({STD_DIFFUSE_TEXTURE_NAME}, {STD_DIFFUSE_TEXTURE_UV}, {STD_TEXTURE_BIAS})).rgb, part = paint / uDyeFrom;
-  float l = dot(part, vec3(0.3333)); dAlbedo = mix(paint, min(material_diffuse * part, vec3(1.0)), smoothstep(0.22, 0.62, l) * (1.0 - smoothstep(2.6, 4.5, l)));
+  vec3 sewn = texture2DBias({STD_DIFFUSE_TEXTURE_NAME}, {STD_DIFFUSE_TEXTURE_UV}, {STD_TEXTURE_BIAS}).rgb;
+  vec3 thread = mix(mix(${glsl(THREAD[0])}, ${glsl(THREAD[1])}, min(sewn.b / 0.8, 1.0)) * uThreadDeep, ${glsl(THREAD[2])}, smoothstep(0.82, 0.93, sewn.b));
+  dSewn = smoothstep(0.08, 0.92, sewn.g); dAlbedo = mix(material_diffuse * mix(vec3(1.0), vec3(1.03, 0.52, 0.50), sewn.r), thread, dSewn);
 }`;
 const swap = (text, a, b) => { if (!text.includes(a)) throw new Error('PlayCanvas changed a shader piece: ' + a); return text.replace(a, b); };
 
@@ -101,9 +111,10 @@ export function createFelt(pc, app) {
     if (vertexColor) { m.diffuseVertexColor = true; m.vertexColorGamma = false; }
     const own = plain ? new Map() : m.getShaderChunks(pc.SHADERLANGUAGE_GLSL); for (const k in pieces) own.set(k, pieces[k]);
     if (t.aoFlip) own.set('aoPS', flipped(t.aoFlip));
-    if (paint?.dyeFrom) { own.set('diffusePS', DYE); m.setParameter('uDyeFrom', lin(paint.dyeFrom)); }
+    if (paint?.face) own.set('diffusePS', FACE);
     if (!plain) m.shaderChunksVersion = '2.24';
-    const set = { uGrainTile: tiles / unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0, uCrevice: t.crevice || 0, uMottle: t.mottle || 0 };
+    if (uv === 0 && paint?.tiling) unit *= paint.tiling.x;             // the game's file keeps its layout shrunk to a corner, so a scene unit is that much smaller in it
+    const set = { uGrainTile: tiles / unit, uFuzzPower: LOOK.fuzzPower, uFuzzTake: t.sheen ? 0.4 + 0.6 * t.sheen / 0.8 : 0, uGrainTake: t.sheen >= 0.35 ? grain : 0, uSnowTake: (t.snow || 0) * snow, uSeasonTake: t.season || 0, uWetTake: t.wet || 0, uCrevice: t.crevice || 0, uMottle: t.mottle || 0, uFleck: t.fleck || 0 };
     set.uFuzzTake *= fuzz; for (const k in set) m.setParameter(k, set[k]);
     m.folk = t; m.stock = plain; m.stockOver = plain && paint?.over; made.add(m); applyTint(m, color); return m;
   }
@@ -113,6 +124,8 @@ export function createFelt(pc, app) {
     const c = rgb(hex), white = Math.min(...c) > 0.985, up = c.map((x, i) => Math.min(1, x + (1 - x) * 0.15 + [0.03, 0.01, -0.02][i])), l = lin('#' + (white ? rgb(LOOK.fuzzTint) : up).map(x => Math.round(Math.max(0, x) * 255).toString(16).padStart(2, '0')).join(''));
     const under = m.stockOver ? rgb(m.stockOver) : [1, 1, 1], even = m.stock ? LOOK.even ** (1 / 2.2) : 1;       // the plain shader multiplies by the paint underneath, so that's divided out first
     m.diffuse = new pc.Color(...c.map((x, i) => x / under[i] * even)); m.setParameter('uFuzzTint', l);
+    const L = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2], deep = Math.min(1, L / 0.70), k = 0.72 * Math.min(1, Math.max(0.1, L * 1.25)) * deep;      // hers too: on deep skin a fibre is a lighter thread of the same dye, never cream, and the sewing is darker
+    m.setParameter('uPale', c.map((x, i) => Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + [1, 0.941, 0.871][i] * k) ** 2.2)); m.setParameter('uThreadDeep', 0.45 + 0.55 * deep);
     if (m.useSheen) m.sheen = new pc.Color(...(white ? rgb(LOOK.fuzzTint) : up).map(x => x * (m.folk.sheen ** (1 / 2.2)) * 0.6));
     m.update();
   }
@@ -121,5 +134,5 @@ export function createFelt(pc, app) {
     if ('snow' in o) world('uSnowAmount', o.snow); if ('wet' in o) world('uRainWetness', o.wet); if ('season' in o) world('uSeasonTint', o.season);
   }
   world('uShadowTint', lin(LOOK.shadowTint)); set({ fuzz: LOOK.fuzz, grain: LOOK.grain, snow: 0, wet: 0, season: [1, 1, 1] });
-  return { make, applyTint, set, made, snowMaps(n, r) { world('uSnowNormal', n); world('uSnowRoughness', r); } };
+  return { make, applyTint, set, made, snowMaps(n, r) { world('uSnowNormal', n); world('uSnowRoughness', r); }, wool(t) { world('uWool', t); } };
 }

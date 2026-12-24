@@ -7,6 +7,7 @@ import { createFelt, LOOK } from './materials/felt.js';
 import { storybookRig } from './lighting/storybookRig.js';
 import { feltYarn, STUDIO as HERS } from '../../game/src/render/felt-yarn.js';
 import { feltSkin } from '../../game/src/render/felt-skin.js';
+import { woolTile } from '../../game/src/render/felt.js';
 import { actor } from '../../game/src/render/acting.js';
 import { pose as birdPose } from '../../game/src/core/acting.js';
 
@@ -21,8 +22,15 @@ app.start(); app.autoRender = false;
 
 const maps = {}, FIRST = ALL_FILES.filter(f => !HAIR_FILES.includes(f)); let got = 0;
 const unpack = async f => { const t = await load('pbr/' + f, 'texture'); t.addressU = t.addressV = pc.ADDRESS_REPEAT; t.anisotropy = 4; maps[f] = t; };
-const [dollFile, boxFile, bookFile] = await Promise.all([load('doll.glb', 'container'), load('tackle-box.glb', 'container'), load('recipe-book.glb', 'container'), ...FIRST.map(async f => { await unpack(f); $('say').textContent = `Unpacking the cloth… ${++got} of ${FIRST.length}`; })]);
+const [dollFile, boxFile, bookFile, face, knit] = await Promise.all([load('doll.glb', 'container'), load('tackle-box.glb', 'container'), load('recipe-book.glb', 'container'), load('doll-face.png', 'texture'), load('doll-knit.jpg', 'texture'), ...FIRST.map(async f => { await unpack(f); $('say').textContent = `Unpacking the cloth… ${++got} of ${FIRST.length}`; })]);
 felt.snowMaps(maps[TEX_SNOW_OVERLAY.normal], maps[TEX_SNOW_OVERLAY.roughness]);
+for (const t of [face, knit]) t.anisotropy = 4;
+felt.wool(new pc.Texture(app.graphicsDevice, { name: 'matted wool', width: 1024, height: 1024, format: pc.PIXELFORMAT_RGBA8, mipmaps: true, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_REPEAT, anisotropy: 4, levels: [woolTile(1024)] }));      // the same tile Mrs. Birdsong's skin is made of
+// For PlayCanvas's plain shader, which can't read the face as thread and blush: the same face as an ordinary picture, on the brown it was made for
+let plainFace = null; const flatFace = () => plainFace ??= (() => {
+  const n = 1024, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(face.getSource(), 0, 0, n, n); const p = g.getImageData(0, 0, n, n), d = p.data, skin = [99, 59, 47], dark = [16, 9, 9], light = [50, 33, 32];
+  for (let i = 0; i < d.length; i += 4) { const [r, s, b] = [d[i] / 255, d[i + 1] / 255, d[i + 2] / 255]; for (let k = 0; k < 3; k++) { const cloth = skin[k] * (1 - r * [0, 0.26, 0.27][k]), thread = b > 0.87 ? 250 : dark[k] + (light[k] - dark[k]) * Math.min(1, b / 0.8); d[i + k] = cloth + (thread - cloth) * s; } }
+  g.putImageData(p, 0, 0); const t = new pc.Texture(app.graphicsDevice, { width: n, height: n, format: pc.PIXELFORMAT_SRGBA8, mipmaps: true, anisotropy: 4 }); t.setSource(c); return t; })();
 const make = (id, o) => felt.make(id, { maps, ...o });
 
 // ---------- the doll ----------
@@ -35,13 +43,15 @@ const wools = {}, wool = id => wools[way + id] || (wools[way + id] = make(id, { 
 const comb = id => { hairNow = id; for (const mi of locks) mi.material = wool(id); };
 async function dress() {
   const file = way ? await load('game-doll.glb', 'container') : dollFile, o = { stock: way > 1, uv: way ? 0 : 1 }, worn = new Map(); locks = []; doll?.destroy(); doll = file.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); app.root.addChild(doll);
-  const cloth = { 'Deep skin': m => skin = make('MAT_FELT_BODY', { ...o, paint: { ...m, [way > 1 ? 'over' : 'dyeFrom']: '#633b2f' } }), 'Coiled hair': () => wool(hairNow), 'Knit sweater': m => make('MAT_KNIT_CHUNK', { ...o, paint: m }), 'Corduroy trousers': m => make('MAT_FABRIC_WOVEN', { ...o, paint: m }) };
+  const cloth = { 'Deep skin': m => skin = make('MAT_FELT_BODY', { ...o, unit: way ? 2.34 : 1, paint: way > 1 ? { ...m, map: flatFace(), over: '#633b2f' } : { ...m, map: face, face: true } }), 'Coiled hair': () => wool(hairNow), 'rolled-collar': m => make('MAT_KNIT_CHUNK', { ...o, paint: m }), 'Knit sweater': m => make('MAT_KNIT_CHUNK', { ...o, paint: { ...m, map: knit } }), 'Corduroy trousers': m => make('MAT_FABRIC_WOVEN', { ...o, paint: m }) };
   for (const r of doll.findComponents('render')) for (const mi of r.meshInstances) { const old = mi.material, kind = Object.keys(cloth).find(k => old.name.includes(k)); if (!kind) throw new Error('No cloth for ' + old.name); if (!worn.has(old)) worn.set(old, cloth[kind]({ map: old.diffuseMap, tiling: old.diffuseMapTiling, offset: old.diffuseMapOffset })); mi.material = worn.get(old); if (kind === 'Coiled hair') { mi.node.isHair = true; locks.push(mi); } }
   doll.addComponent('anim', { activate: true, speed: still ? 0 : 1 }); doll.anim.assignAnimation('Idle', file.animations.find(a => a.resource.name === 'Idle').resource, undefined, 1, true);
 }
 await dress();
 /** Dye the doll's skin. Her painted eyes, brows, smile and blush stay. */
-export const setDollSkinTone = hex => felt.applyTint(skin, hex); window.setDollSkinTone = setDollSkinTone;
+// This light washes the red out of pale cloth, so light tones came out grey-beige. They're dyed a little warmer to come out the peach on CH-10
+const warmed = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), t = Math.min(1, Math.max(0, (r - 185) / 38)); return '#' + [r, g * (1 - 0.075 * t), b * (1 - 0.105 * t)].map(x => Math.round(x).toString(16).padStart(2, '0')).join(''); };
+export const setDollSkinTone = hex => felt.applyTint(skin, warmed(hex)); window.setDollSkinTone = setDollSkinTone;
 
 // ---------- the things around her ----------
 function solid(name, mesh, material, at = [0, 0, 0], turn = [0, 0, 0], parent = app.root) { const e = new pc.Entity(name); e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, material)], castShadows: true, receiveShadows: true }); e.setLocalPosition(...at); e.setLocalEulerAngles(...turn); parent.addChild(e); return e; }
