@@ -74,7 +74,7 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 **Page 2 — How it's put together**
 
 - **Parts** (supplied; `construction.exploded.exploded`): The place taken apart: trunk and roots, leaf pad, bank, root steps, stump, log with shelf fungus, ring in three short arcs, fern, stones, pebbles.
-- **The top stair** (plate joins; `construction.joins.join-1`): Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small pink felt paw print in the dust.
+- **The top stair** (plate joins; `construction.joins.join-1`): Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small paw print in the dust.
 - **Both sides of a leaf** (plate joins; `construction.joins.join-2`): Close view of a twig with four felt leaves, two showing green tops, two turned over showing pale pearl undersides with stitched veins.
 - **Fern's knees** (plate joins; `construction.joins.join-3`): Close view of two round dents side by side in deep moss at the foot of the stump, a small brass magnifying glass left lying between them.
 - **The stump** (plate pieces; `construction.modules.module-1`): The broad old stump alone, stitched growth rings on top, moss round its foot.

@@ -1,0 +1,419 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Grove and Hollow, supplement sheet: first full draft",
+ "plan": "LM-07-supplement-r01",
+ "assignment": "LM-07-supplement",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "whole",
+   "file": "whole.png",
+   "name": "whole",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "under-moss",
+   "file": "under-moss.png",
+   "name": "under-moss",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "people2",
+   "file": "people2.png",
+   "name": "people2",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "A stray mark beside Fern's cheek removed by hand."
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "joins",
+   "file": "joins.png",
+   "name": "joins",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "pieces",
+   "file": "pieces.png",
+   "name": "pieces",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-swing",
+   "file": "d-swing.png",
+   "name": "d-swing",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-look",
+   "file": "d-look.png",
+   "name": "d-look",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "autumn",
+   "file": "autumn.png",
+   "name": "autumn",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": "Stray freckles on Fern removed by hand."
+  },
+  {
+   "id": "winter",
+   "file": "winter.png",
+   "name": "winter",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "day",
+   "file": "day.png",
+   "name": "day",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "saving",
+   "file": "saving.png",
+   "name": "saving",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Outline of the whole place: the tree on its bank at the left, leaning right over the dip; three root steps; the ring, stump and log below at the right.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "Outline from the hollow end at the same scale: stump in front, steps behind it, the tree foreshortened above.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "Outline from behind at the same scale: the bank on the right, the tree leaning left.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "whole",
+   "expect": "The whole place on a breezy late afternoon. At upper left, on a low mossy bank, the whispering tree leans far out to the right over the hollow, some pads of leaves green and others turned over and pale. Three big smooth roots make steps down the bank. Below at the right, in a shallow dip, the broad old stump, the mossy fallen log, ferns, and a broken ring of small mushrooms round a bare patch. A shaft of gold light comes through the gap above the stump. A pale path runs round by a gentle slope. Nobody in sight.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Plan: the bank edge, tree and roots, root steps, slope path, ring, stump, log, Fern's knees, the two worn places, and the dotted edge of the leaves reaching over the stump.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "A cut through bank and hollow: the tree at the left, steps, the dip, the stump, the gap in the leaves with light coming down, and one long root underground.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "under-moss",
+   "expect": "The bank cut open like a slice of cake, on plain parchment: layers of felted moss, brown cloth earth and stones; the foot of the whispering tree at the left above; the old stump at the right; underneath, one long root from the tree running down and coming to rest against the old stump's root; fine cream threads from the mushrooms between them; one field mouse asleep in a round leaf-lined pocket.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "people2",
+   "expect": "Fern, exactly as approved, kneeling in the moss beside the old stump, leaning forward to be introduced to one small red-capped toadstool, one hand politely on their chest, delighted.",
+   "crop": {
+    "x": 22,
+    "y": 81,
+    "w": 915,
+    "h": 817
+   },
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "One ground line: a 1.7 m doll, the tree, the stump, the log, a toadstool and a hatchling.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "The place taken apart: trunk and roots, leaf pad, bank, root steps, stump, log with shelf fungus, ring in three short arcs, fern, stones, pebbles.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "joins",
+   "expect": "Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small pink felt paw print in the dust.",
+   "crop": {
+    "x": 13,
+    "y": 236,
+    "w": 693,
+    "h": 608
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "joins",
+   "expect": "Close view of a twig with four felt leaves, two showing green tops, two turned over showing pale pearl undersides with stitched veins.",
+   "crop": {
+    "x": 734,
+    "y": 161,
+    "w": 693,
+    "h": 608
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "joins",
+   "expect": "Close view of two round dents side by side in deep moss at the foot of the stump, a small brass magnifying glass left lying between them.",
+   "crop": {
+    "x": 1454,
+    "y": 286,
+    "w": 693,
+    "h": 608
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "pieces",
+   "expect": "The broad old stump alone, stitched growth rings on top, moss round its foot.",
+   "crop": {
+    "x": 14,
+    "y": 176,
+    "w": 691,
+    "h": 628
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "pieces",
+   "expect": "The hollow mossy fallen log alone with two amber shelf fungi on its side.",
+   "crop": {
+    "x": 734,
+    "y": 176,
+    "w": 691,
+    "h": 628
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "pieces",
+   "expect": "One great curved root alone with two smooth dips in it, a wide one and a small one beside it.",
+   "crop": {
+    "x": 1453,
+    "y": 175,
+    "w": 693,
+    "h": 630
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "pieces",
+   "expect": "One short curved row of mushrooms alone in moss: a red-capped toadstool, two cream buttons, a cluster of tiny brown ones, one golden chanterelle, one lilac Mooncap, unlit.",
+   "crop": {
+    "x": 2174,
+    "y": 175,
+    "w": 692,
+    "h": 629
+   },
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-swing",
+   "expect": "Three small views: hanging still, lifting, turned over pale.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-look",
+   "expect": "Side view of the two ways down: three root steps with sizes and a gentle slope, a hatchling at the bottom of the tall step.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places where separate pieces go: leaf pads on twigs, moss on roots, shelf fungus on the log, three arcs of ring, pebbles in winter, snow on limb, stump and log.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "The pale patch crossing the crown, light shifting on the stump, fern fronds nodding, a leaf coming down, the Mooncap's rim breathing. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "autumn",
+   "expect": "Autumn in the hollow, wide: Clover, exactly as approved, flat on their stomach in the leaves with their cheek almost on the ground, pointing up underneath a big golden chanterelle; Fern, exactly as approved, on hands and knees on the other side of it, twisting round to look, mouth open in a delighted \"oh\"; stump and mossy log behind, mushrooms everywhere, red and gold leaves, warm low light.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "winter",
+   "expect": "Winter, wide: snow in the hollow, the bare whispering tree leaning across the top of the picture with frost along its limb, the stump capped with snow; the ring drawn on the snow in smooth round pebbles; Fern crouching, setting down the last pebble with great care, breath showing.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "day",
+   "expect": "Tall view up from the hollow to the leaning tree: stump and ring below, tree above, morning, no wind, every leaf green.",
+   "crop": {
+    "x": 13,
+    "y": 96,
+    "w": 549,
+    "h": 798
+   },
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "day",
+   "expect": "The same view, a wide band of leaves turned over and pale across the middle of the crown.",
+   "crop": {
+    "x": 589,
+    "y": 96,
+    "w": 549,
+    "h": 798
+   },
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "day",
+   "expect": "The same view in soft rain, beads on the leaves and caps, a small snail on the stump.",
+   "crop": {
+    "x": 1165,
+    "y": 96,
+    "w": 549,
+    "h": 798
+   },
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "day",
+   "expect": "The same view at sunset, one long shaft of gold falling through the gap onto the stump.",
+   "crop": {
+    "x": 1741,
+    "y": 95,
+    "w": 550,
+    "h": 800
+   },
+   "fit": "cover"
+  },
+  "states.states.state-5": {
+   "art": "day",
+   "expect": "The same view in deep blue moonlight, one Mooncap with a soft lilac rim, one moth.",
+   "crop": {
+    "x": 2318,
+    "y": 94,
+    "w": 551,
+    "h": 801
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "saving",
+   "expect": "Tall picture: the axolotl hatchling, exactly as approved, sitting in the small worn place on the great root, looking up at pale leaves turning over; the larger worn place beside it empty.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.settings.setting-2": {
+   "art": "joins",
+   "expect": "Tall picture: the same axolotl hatchling halfway up the top root step, tummy on the edge, back feet paddling in the air, frowning with effort; Clover crouched behind with both hands ready under its bottom, not quite pushing yet.",
+   "crop": {
+    "x": 2174,
+    "y": 16,
+    "w": 650,
+    "h": 926
+   },
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/LM-07"
+}

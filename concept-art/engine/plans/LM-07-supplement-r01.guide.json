@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "LM-07-supplement-r01",
-  "planSha256": "f54948e1da1ebadd28ff812a4a91d2299ceda4ddb7cf029c0a05f31a09141fb9",
+  "planSha256": "683d6319e4695259ce50279f9de1c215b5ba0e506719beb099bcfeb7def88593",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {
@@ -294,7 +294,7 @@
       "mode": "plate",
       "label": "The top stair",
       "required": true,
-      "subject": "Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small pink felt paw print in the dust.",
+      "subject": "Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small paw print in the dust.",
       "purpose": "The top stair",
       "from": "LM-07 supplement plan §4",
       "group": "joins"

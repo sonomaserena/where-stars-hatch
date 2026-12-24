@@ -78366,7 +78366,7 @@
    "assignment": "LM-07-supplement",
    "sha256": {
     "json": "45682795bfb5914f27f0f3485b80b800c215bfb6c50d7ae550b0e7ededeff0be",
-    "markdown": "f54948e1da1ebadd28ff812a4a91d2299ceda4ddb7cf029c0a05f31a09141fb9"
+    "markdown": "683d6319e4695259ce50279f9de1c215b5ba0e506719beb099bcfeb7def88593"
    },
    "spec": {
     "identity": "One small woodland place on two levels. Upstairs on a low mossy bank stands the approved Whispering Tree: long curved trunk leaning far out over the hollow toward the light, broad fan of mossy roots, separate flat pads of leaves with sky between, clear arch, no face and no knotholes; leaves green on top and moon-pearl pale underneath. Three of its roots make worn steps down. Downstairs in a shallow dip: one broad old stump with stitched rings, one mossy fallen log with amber shelf fungi, ferns, violet-grey stones, and a broken ring of small mushrooms round a bare patch. A pale open path goes round by a gentle slope. Damp, friendly, never eerie. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. No text.",
@@ -78421,13 +78421,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-07-supplement-r01.guide.json",
-    "sha256": "e81bc235fa69b7257211f0f1987b2fb849479a7249677a65b010fb34eb820e0e",
+    "sha256": "6dc7dfd7c04a7bb9fb1e5d2905cb2ba52924ed907a9b22987b29866a736090d7",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-07-supplement-r01",
-     "planSha256": "f54948e1da1ebadd28ff812a4a91d2299ceda4ddb7cf029c0a05f31a09141fb9",
+     "planSha256": "683d6319e4695259ce50279f9de1c215b5ba0e506719beb099bcfeb7def88593",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -78719,7 +78719,7 @@
        "mode": "plate",
        "label": "The top stair",
        "required": true,
-       "subject": "Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small pink felt paw print in the dust.",
+       "subject": "Close view of the highest root step, bark worn pale and smooth on top, moss left on its sides, one small paw print in the dust.",
        "purpose": "The top stair",
        "from": "LM-07 supplement plan §4",
        "group": "joins"
