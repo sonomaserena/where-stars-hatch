@@ -1,0 +1,26 @@
+// The music has to survive an iPhone: sound only starts inside a finished touch, and a call or another app can take it away.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+let touching = false, made = null;
+const param = () => new Proxy({ value: 0 }, { get: (o, k) => (k in o ? o[k] : () => {}) });
+const node = () => new Proxy({ connect() {}, start() {}, stop() {} }, { get: (o, k) => (k in o ? o[k] : (o[k] = param())), set: () => true });
+class PhoneAudio {
+  constructor() { this.state = 'suspended'; this.currentTime = 0; this.sampleRate = 10; this.asked = 0; made = this; return new Proxy(this, { get: (o, k) => (k in o ? (typeof o[k] === 'function' ? o[k].bind(o) : o[k]) : /^create/.test(k) ? node : undefined) }); }
+  async resume() { this.asked++; if (!touching) return new Promise(() => {}); this.state = 'running'; }   // out of a touch, Safari leaves the promise hanging
+  async suspend() { this.state = 'suspended'; }
+}
+globalThis.window = { AudioContext: PhoneAudio };
+const page = globalThis.document = Object.assign(new EventTarget(), { hidden: false });
+const { createAudio } = await import('../src/platform/audio.js');
+const touch = () => { page.dispatchEvent(new Event('pointerdown')); touching = true; page.dispatchEvent(new Event('touchend')); page.dispatchEvent(new Event('click')); touching = false; };
+
+test('music asked for before a touch starts with the first one, in the Test room too', async () => {
+  const audio = createAudio(); audio.start(); assert.notEqual(audio.info().state, 'running'); touch(); await 0;
+  assert.equal(audio.info().state, 'running'); assert.equal(audio.info().playing, true);
+  made.state = 'interrupted'; audio.resume(); await 0; assert.equal(audio.info().state, 'interrupted', 'a call took it, and coming back to the page is not a touch');
+  touch(); await 0; assert.equal(audio.info().state, 'running', 'the next touch brings it back');
+  const asked = made.asked; touch(); assert.equal(made.asked, asked, 'and it is left alone while it plays');
+  audio.close();
+});
+test('it stays quiet until something asks for sound', () => { made = null; const audio = createAudio(); touch(); assert.equal(made, null); audio.close(); });

@@ -34,6 +34,8 @@ test('the first evening: dock, welcome, frog, bench, home', () => {
   run(g, 10);
   assert.equal(g.player.mode, 'sitting');
   assert.equal(g.garden.flags.satTogether, true);
+  assert.equal(g.debug.hatch.mode, 'bench');
+  assert.equal(g.frame.hatchling.moving, false, 'the little one sits on the bench, rather than walking on the spot');
 
   g.act('stand');
   run(g, 2);

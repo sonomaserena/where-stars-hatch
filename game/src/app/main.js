@@ -98,18 +98,21 @@ document.addEventListener('pointerdown', () => {
 
 // the doll is unpacked in the background while the title shows
 const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
-// Mrs. Birdsong's own model comes down meanwhile too. The single-page build doesn't carry her, and keeps the stand-in
-const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all([HER.FILE, 'felt-grain', 'draco-js', 'draco-wasm', HER.FILE + '-skin'].map(k => window.__asset(k)))
-  .then(([model, grain, js, wasm, skin]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes, skin: skin.bytes })).catch(err => { console.error(err); return null; });
-// and the Angler's, with his rod. He's the one you meet first, but he's a walk away from the doorstep
-const anglerReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'].map(k => window.__asset(k)))
-  .then(([model, grain, js, wasm, skin, rod]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes, skin: skin.bytes, rod: rod.bytes })).catch(err => { console.error(err); return null; });
-// and Button, who is small enough to come along with her
-const buttonReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('resident-button').then(a => a.bytes).catch(err => { console.error(err); return null; });
-// and the pond frog, who comes out at dusk
-// the bumps in the ground (D-112), hosted build only, like the residents
-const mossReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('moss-ground').then(a => a.bytes).catch(err => { console.error(err); return null; });
-const frogReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('pond-frog').then(a => a.bytes).catch(err => { console.error(err); return null; });
+// What the garden needs before it can open comes first: the doll and the little one. Everyone else is a walk away, and their files are
+// far bigger, so they wait their turn. Asked for all at once they shared the line, and the garden opened last (founder, December 24, 2026:
+// "maybe 30 seconds"). The single-page build carries none of them, and keeps the stand-ins.
+const familyOf = g => ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(g);   // the override is for local checks only
+const models = {}, creatureFile = key => { const p = models[key] || readDoll(key); delete models[key]; return p; };   // used once: painting it changes the bytes
+if (garden?.charts || garden?.hatched) try { const { key } = modelFor(familyOf(garden), garden.hatched?.stage); models[key] = readDoll(key); models[key].catch(() => {}); } catch { /* asked for again, and reported, when the garden opens */ }
+const first = Promise.allSettled([dollReady, ...Object.values(models)]);
+const later = (after, keys) => HOST !== 'web' ? Promise.resolve(null) : after.then(() => Promise.all(keys.map(k => window.__asset(k)))).then(l => l.map(a => a.bytes)).catch(err => { console.error(err); return null; });
+const HERS = [HER.FILE, 'felt-grain', 'draco-js', 'draco-wasm', HER.FILE + '-skin'], HIS = ['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'];
+const named = l => l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'skin', 'rod'].map((k, i) => [k, l[i]])), hillFirst = TRY?.place === 'hill';
+// the bumps in the ground (D-112), then the Angler, who you meet first, and his frog; then Mrs. Birdsong, and Button, who comes along with her
+const mossReady = later(first, ['moss-ground']).then(l => l?.[0]);
+const nearest = later(first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
+const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
+const frogReady = later(anglerReady, ['pond-frog']).then(l => l?.[0]), buttonReady = later(birdReady, ['resident-button']).then(l => l?.[0]);
 mark('titleShown');
 
 // the births come first: a new garden starts from them, and a garden from before the charts is asked
@@ -232,6 +235,7 @@ async function begin(g) {
   // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
   herself.then(() => buttonReady).then(async bytes => {
     if (!bytes || !parts.bird.live) return;
+    while (!parts.bird.whole()) await new Promise(r => setTimeout(r, 50));   // he stands on her hat, so not before there's a hat
     try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); R.stage.include(parts.button); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
     catch (err) { console.error(err); errors.push('Button: ' + (err.message || err)); }
   });
@@ -252,7 +256,7 @@ async function begin(g) {
   // the sculpted creature of the family the two charts chose (D-016, D-024), as its stage's model; if anything
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
-  const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
+  const family = familyOf(garden);
   game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog, talk: TRY.talk } : {}) });
   if (TRY) setTheLight();
   try {
@@ -281,7 +285,7 @@ let sceneTris = 0, dollTris = 0, dollInfo = null, creatureInfo = 'placeholder';
 // The model for a family at a stage (D-036): a budling's own where one is made, else the hatchling standing
 // in. Fetched, checked, painted and loaded out of sight; showCreature puts it in place of the one before.
 async function readyCreature(family, stage) {
-  const m = modelFor(family, stage), b = await readDoll(m.key);
+  const m = modelFor(family, stage), b = await creatureFile(m.key);
   if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + m.key + ' file ' + b.check);
   const prep = prepareCreature(b.bytes, family, lookNow(), m.stage);
   const c = await R.loadCreature(prep.glb, prep); c.show(false);
@@ -330,7 +334,7 @@ const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creature
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
 const SEASON = (() => { try { const override = !TRY && localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
 // her hat for the season
-const hatReady = HOST === 'web' ? window.__asset(HER.FILE + '-hat-' + SEASON).then(a => a.bytes).catch(err => { console.error(err); return null; }) : Promise.resolve(null);
+const hatReady = later(first, [HER.FILE + '-hat-' + SEASON]).then(l => l?.[0]);
 const nearFull = moonTonight(visitDate).lit >= 0.995;
 const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -774,7 +778,7 @@ function drawAngler(f, dt) {
 // are. They go down on her knees while both hands are at her cuff
 function drawHer(Bd, dt, seen) {
   const P = parts, her = P.bird, lively = !reduced(), shown = TRY?.bird ? birdTry(performance.now() / 1000) : { act: Bd.act, cuffOut: Bd.cuffOut }, pick = birdHeld?.[0] ?? TRY?.bird;
-  if (!seen) { for (const k in P.lap) P.lap[k].show(false); return; }
+  if (!seen || !P.bird.whole()) { for (const k in P.lap) P.lap[k].show(false); return; }
   const act = birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut }), busy = !!(act.point || act.fix || her.now.point || her.now.fix);
   const M = P.moves(Bd, dt, { fresh: !P.birdSeen, lively, busy, choice: pick === 'Hat' || pick === 'Greeting' ? pick : '' });
   her.set(Bd.pos, Bd.quat); her.play(M.clip, 1, M.at / her.durations[M.clip], M.fade); her.live(dt, { lively, act });
@@ -1436,6 +1440,7 @@ function showResults() {
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
     'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, grass and moss in view ' + Math.round(R.meadow.triangles).toLocaleString('en-US') + ', ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
+    'Sound: ' + audio.info().state + (audio.info().playing ? ', music on' : ', music off'),
     'Companion: ' + creatureInfo,
     'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
@@ -1494,8 +1499,6 @@ setUpTestRoom({
   note: () => (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : ''),
   beforeLeaving: async () => { if (TRY || !garden || !started) return; writeSave(); await Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]); },
   enter: async () => {
-    // sound waits for a touch, and this garden opens without one
-    document.addEventListener('pointerdown', () => audio.start(), { once: true });
     try { await begin(garden); } catch (err) { leaveTestRoom(); throw err; }   // the next opening is the founder's own garden
     // after the evening's own first hint has had its turn
     if (TRY.habit && ['hatchling', 'budling'].includes(TRY.age)) setTimeout(showHabit, 7000);

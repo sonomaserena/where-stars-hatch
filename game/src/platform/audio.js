@@ -27,7 +27,7 @@ export function createAudio() {
   let ctx = null, master, musicBus, sfxBus, voiceBus, ambBus, delay, started = false;
   const amb = {}, curves = fadeCurves(64);
   const on = { music: true, sounds: true, voices: true };
-  let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0;
+  let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0, wanted = false, seen = [-1, 0];
 
   function init() {
     if (ctx) return true;
@@ -188,11 +188,23 @@ export function createAudio() {
     trill: () => { for (let i = 0; i < 5; i++) voice(980 + (i % 2) * 160, { type: 'sine', attack: 0.01, release: 0.07, gain: 0.035, bus: voiceBus, when: i * 0.055 }); },
   };
 
+  // An iPhone lets sound begin only as a finger lifts, not as it lands, and a call, Siri or another app can take it away for good.
+  // So once sound is wanted, every touch checks that it's really going, and starts it again if it isn't
+  function rouse() {
+    if (!wanted || document.hidden || !init()) return;
+    const now = performance.now(), stuck = ctx.state === 'running' && ctx.currentTime === seen[0] && now - seen[1] > 700;   // says it's playing, but its clock has stopped
+    if (ctx.currentTime !== seen[0]) seen = [ctx.currentTime, now];
+    if (stuck) ctx.suspend().then(() => ctx.resume()).catch(() => {}); else if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  }
+  const touches = ['touchend', 'pointerup', 'click', 'keydown'], heard = { capture: true, passive: true };
+  for (const t of touches) document.addEventListener(t, rouse, heard);
+
   return {
-    // call from a tap: browsers only allow sound after the player touches the page
-    async start() {
+    // from now on the garden has sound, from this touch or the next one that lifts
+    start() {
+      wanted = true;
       if (!init()) return false;
-      try { await ctx.resume(); } catch { return false; }
+      rouse();
       if (!started) { started = true; timer = setInterval(tick, 250); for (const n of Object.keys(amb)) wake(n); }
       musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music ? 0.9 : 0, t0(), 2.5);
       return true;
@@ -224,6 +236,8 @@ export function createAudio() {
     },
     ambienceInfo(name) { const a = amb[name]; return a && { want: a.want, playing: !!a.next, copies: a.copies.length, seconds: a.len, failed: a.failed || null, gain: a.gain?.gain.value }; },
     suspend() { ctx?.suspend(); },
-    resume() { if (started) ctx?.resume(); },
+    resume() { if (started) ctx?.resume()?.catch(() => {}); },   // if the phone won't allow it here, the next touch will
+    info: () => ({ state: ctx?.state || 'not started', playing: started && on.music }),
+    close() { clearInterval(timer); for (const t of touches) document.removeEventListener(t, rouse, heard); },
   };
 }

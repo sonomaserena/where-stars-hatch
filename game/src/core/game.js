@@ -1232,6 +1232,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (h.mode === 'bench') h.onBenchT = (h.onBenchT || 0) + dt; else h.onBenchT = 0;
     // a hop up onto the bench or the cushion, or down again
     if (h.jump) {
+      h.speed = 0;   // in the air, not walking
       h.jump.t = Math.min(1, h.jump.t + dt / 0.55);
       const t = smooth(h.jump.t);
       h.w.n = v.norm(v.lerp(h.jump.from, h.jump.to, t));
@@ -1323,7 +1324,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     if (h.mode === 'bench') {
       turnToward(h.w, player.mode === 'sitting' || !nearBench ? facePond(h.w.n) : toward(h.w, player.w.n), dt * 3);
-      h.lift = D.bench.seatHeight + 0.01; h.hop = 0;
+      h.lift = D.bench.seatHeight + 0.01; h.hop = 0; h.speed = 0;   // sat down: without this its legs kept the speed it came up with
       // a hatchling whose favourite spot is the dock bench says so once it has sat a while
       if (garden.hatched?.profile?.spot === 'bench' && !favSaid && (h.benchT = (h.benchT || 0) + dt) > 6) { favSaid = true; caption(HATCHLING.favourite(garden.hatched.name, 'bench')); }
       if (!nearBench || player.mode === 'free' && dist(player.w.n, benchSeat) > 2.6) {

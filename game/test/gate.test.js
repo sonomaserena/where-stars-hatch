@@ -50,3 +50,11 @@ test('a playtester key is not a founder key, and a different GATE_KEY gives a di
   const other = await gate.fetch(new Request(ORIGIN + '/?g=' + gkey), { ...env, GATE_KEY: KEY + 'x' });
   assert.equal(other.status, 404);
 });
+
+test('a phone keeps the files named after their contents, but always asks for the page itself', async () => {
+  const c = await founderCookie(), kept = async (p, e) => (await get(p, c, e)).headers.get('Cache-Control') || '';
+  for (const p of ['/a/resident-angler.74604a773748.gz.bin', '/game.46b6be8395cc.js']) assert.match(await kept(p), /^private, .*immutable$/, p);
+  for (const p of ['/', '/index.html', '/a/x.js']) assert.doesNotMatch(await kept(p), /immutable/, p);
+  assert.doesNotMatch(await kept('/a/gone.74604a773748.gz.bin', { ...env, ASSETS: { fetch: async () => new Response('', { status: 404 }) } }), /immutable/);
+  assert.equal((await get('/a/resident-angler.74604a773748.gz.bin')).status, 404, 'and a stranger still gets nothing');
+});

@@ -465,7 +465,9 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     out.set(s.subarray(m * 4), m * 4);
     return out;
   };
-  window.__asset = async id => {
+  const kept = {};   // asked for twice, fetched once: the two people share their grain and their unpacker
+  window.__asset = id => kept[id] ||= read(id).then(a => { if (a.bytes.length > 1e6) delete kept[id]; return a; }, err => { delete kept[id]; throw err; });
+  const read = async id => {
     let meta, gz;
     if (manifest) {
       meta = manifest.assets[id];

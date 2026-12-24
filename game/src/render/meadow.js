@@ -65,7 +65,7 @@ export function meadowStudio(app, camera, pc) {
   const meshOf = d => { const m = new Mesh(device); m.setPositions(d.positions); m.setNormals(d.normals); m.setColors(d.colors, 4); m.setIndices(d.indices); m.update(PRIMITIVE_TRIANGLES); return m; };
   function put(name, instances) { const e = new Entity(name); e.addComponent('render', { meshInstances: instances, castShadows: false, receiveShadows: true }); app.root.addChild(e); return e; }
 
-  let land = null, kinds = [], seen = new Uint8Array(PATCHES), was = new Uint8Array(PATCHES).fill(9), last = null, drawn = 0;
+  let straw = false, land = null, kinds = [], seen = new Uint8Array(PATCHES), was = new Uint8Array(PATCHES).fill(9), last = null, drawn = 0;
   // is a ball of this size, here, inside the picture? Worked out from where the camera is now, not where it was last frame
   let view = null;
   function look() {
@@ -86,9 +86,9 @@ export function meadowStudio(app, camera, pc) {
       });
       this.season(season); last = null;
     },
-    season(name) { const s = YEAR[name] || YEAR.summer; for (const m of made) { m.setParameter('uSeason', m === land ? s.ground : s.leaf || s.ground); m.setParameter('uSnow', s.snow || 0); } },
+    season(name) { const s = YEAR[name] || YEAR.summer; straw = !!s.leaf; for (const m of made) { m.setParameter('uSeason', m === land ? s.ground : s.leaf || s.ground); m.setParameter('uSnow', s.snow || 0); } },
     // how blue the light is, 1 under the moon, and how red, 1 with the sun almost down. Both are 0 in the afternoon
-    light({ color: [r, g, b] }) { const to = x => Math.min(1, Math.max(0, x)), moon = to((1 - r / Math.max(1e-4, b)) / 0.4), dusk = to((1 - g / Math.max(1e-4, r) - 0.18) / 0.2); for (const m of made) { m.setParameter('uMoon', moon); m.setParameter('uDusk', dusk); } },
+    light({ color: [r, g, b] }) { const to = x => Math.min(1, Math.max(0, x)), moon = to((1 - r / Math.max(1e-4, b)) / 0.4), dusk = to((1 - g / Math.max(1e-4, r) - 0.18) / 0.2); for (const m of made) { const k = straw && m !== land ? 0.2 : 1; m.setParameter('uMoon', moon * k); m.setParameter('uDusk', dusk * k); } },
     // once a frame, after the camera has moved. Hands the phone only the patches it can see, and only when those change
     look() {
       if (!kinds.length) return;

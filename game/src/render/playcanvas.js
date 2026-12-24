@@ -348,13 +348,15 @@ export function createRenderer(canvas) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) acts.move(act, dt, lid, fresh || !lively); else who.blink(lid);
       };
-      // drawn as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't preparing all of them at
-      // once in the middle of your walk up to them
-      let warming = false; const show = doll.show; doll.show = on => show(on || warming);
+      // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
+      // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang
+      // in the air waiting for the rest of her
+      let warming = false; doll.whole = () => !warming; const show = doll.show; doll.show = on => show(on || warming);
       doll.warm = () => {
-        const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), culled = left.filter(mi => mi.cull);
+        const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), culled = left.filter(mi => mi.cull), ink = [...new Set(left.map(mi => mi.material))].map(m => [m, m.redWrite, m.greenWrite, m.blueWrite, m.alphaWrite, m.depthWrite]);
+        const inked = on => { for (const [m, r, g, b, a, d] of ink) { m.redWrite = on && r; m.greenWrite = on && g; m.blueWrite = on && b; m.alphaWrite = on && a; m.depthWrite = on && d; } }; inked(false);
         for (const mi of left) mi.visible = false; for (const mi of culled) mi.cull = false; warming = true; doll.show(true);
-        const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length) return; app.off('prerender', more); app.once('postrender', () => { for (const mi of culled) mi.cull = true; warming = false; }); };
+        const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length) return; app.off('prerender', more); app.once('postrender', () => { inked(true); for (const mi of culled) mi.cull = true; warming = false; }); };
         app.on('prerender', more);
       };
       // a spot measured from her head bone, and which way her face is turned: where Button stands

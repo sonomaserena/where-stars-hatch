@@ -80,6 +80,8 @@ export default {
     }
 
     const res = await env.ASSETS.fetch(request), out = new Response(res.body, res);
+    // these files are named after what's in them, so a phone that has one never needs to ask about it again. Kept by that phone only
+    if (res.ok && /^\/(a\/.+\.[0-9a-f]{12}\.gz\.bin|game\.[0-9a-f]{12}\.js)$/.test(url.pathname)) out.headers.set('Cache-Control', 'private, max-age=31536000, immutable');
     out.headers.set('X-Robots-Tag', QUIET['X-Robots-Tag']); out.headers.set('Referrer-Policy', QUIET['Referrer-Policy']);
     return out;
   },
