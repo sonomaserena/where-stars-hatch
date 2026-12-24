@@ -753,6 +753,51 @@ The hat stays a hat, and Fern stays a person, in every take.
 
 No retake is needed. Fern has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
+## CH-26 Nettle — Three takes, from Serena
+Files: [hadn't noticed](CH-26-nettle-hadnt-noticed-r01.mp4) (15 seconds), [had one spare](CH-26-nettle-had-one-spare-r01.mp4) and [you can stay a little longer](CH-26-nettle-stay-a-little-longer-r01.mp4) (10 seconds each). Made by Serena in Flow, December 24, 2026, from [these prompts](../../research/google-flow/CH-26-nettle.md). All three are 640 × 360 at 24 frames a second on a cream backdrop. Stored unchanged. The first resident filmed as one long clip and two short ones. Claude Code read all three from stills twice a second, with the arm fold, the turn, the parcel and the hand on the stone closer still. No cuts found. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **Caught**, 3–6 seconds of hadn't noticed. The right mitten holds the earmuff off the ear while the left toe taps. The eyes open and the mouth goes round, and everything else stays exactly where it was, toe in the air, for well over a second. Then the earmuff drops, the arms come in, the eyes shut, and the head turns away last. The whole cover-up takes less than a second.
+- **The toe starting again**, 7.5–8.5 seconds. Arms still folded, face still turned away, and the smile creeps in after the toe does.
+- **The goodbye nod**, about 13.5 seconds. Eyes shut, a small dip of the head, then a barely-there smile.
+- **The parcel**, 0.5–4 seconds of had one spare. Both hands set it down, one stays behind to nudge it straight.
+- **Nothing to see here**, 4.5–9.5 seconds. A look back over the shoulder with one hand still on the parcel, then both mittens into the pockets. The round mouth lasts until the hands are hidden, and only then comes the smile.
+- **Making room**, 3–7.5 seconds of you can stay. A shuffle along the stone, one boot and then the other. The left arm opens wide and comes down to rest on the empty place.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Afternoon | The sheet |
+| A quiet afternoon | The sheet. The folded arms at 6–7.5 s of hadn't noticed are right, but the frown is milder |
+| Caught out | Hadn't noticed, 3.5–5 s |
+| Rather nice | Had one spare, 8.5–10 s |
+| Deep contentment | Hadn't noticed, 0–3 s, and you can stay, 0–1.5 s |
+| Doing something | The sheet |
+| You can stay | You can stay, 7.5–10 s |
+
+**Don't copy:**
+
+- **The stepping.** Where they move most, all three hold each pose for two frames. Take the order and the length, and let the game move smoothly.
+- **The turn at 12.2 seconds** of hadn't noticed. After two or three steps they flip from facing one way to the other in a single step. Turn them through the front.
+- **The parcel's hop**, about 3 seconds in. It tips and lifts off the post when it's nudged. Slide it.
+- **The second lavender**, which fades in beside the step at 3 seconds, and the rest of the fence in had one spare. Neither is on the sheet.
+- **The thin pale rim round the eyes**, and the freckles. The sheet has neither.
+
+They don't pat the stone. The hand rests there, and it says the same thing more quietly. Either will do.
+
+**What their own model will need**, from these takes and the sheets:
+
+- An earmuff that comes off the collar with the hand and goes back to it.
+- Sleeves full enough to fold across a big coat without sinking into it.
+- Pockets a mitten can slide into, or a pose that hides the wrist behind the pocket's edge.
+- An ankle that taps on its own, with the heel down.
+- A coat that opens over the knees when they sit.
+- Hands that can hold a parcel and a cup.
+
+No retake is needed. Nettle has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

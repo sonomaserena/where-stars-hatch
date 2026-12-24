@@ -89,3 +89,6 @@ d385adb80f6df1af737d5d88515f7a2769f9b0d465750915fff51f915d4956ab  CH-25-fern-mot
 f1c5c7dd1b989cd3d95c772df9523fe49eabaca0511314d64d41b4fe0613bfaa  CH-25-fern-motion-study-r01.mp4
 6c2393624bff778eddca2c4364c7a41df9cd26de47f856ebd48d88b152c1bdc2  CH-25-fern-motion-study-turnaround-r01.mp4
 06efb1ecf20228ea9bf44e98b73465ad82b29e0c8ec99a855ff9b6ad72ec668b  CH-25-fern-recoil-r01.mp4
+b440f80cd4d9e88e593060ef2709e8b38ee5e152dde478927c9098c9bec91a30  CH-26-nettle-had-one-spare-r01.mp4
+b8b3333ce0c3d2f333949cd61c170d44ecca37e22b54ce70ceaa7f6f21a8ed3e  CH-26-nettle-hadnt-noticed-r01.mp4
+e58cd100fce784198d7f8749b18e102c7f1dcbb4b583cc89976436f24f31b56b  CH-26-nettle-stay-a-little-longer-r01.mp4
