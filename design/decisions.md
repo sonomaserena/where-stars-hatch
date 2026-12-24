@@ -161,7 +161,7 @@ Adopt the [shared founder directive](../AGENTS.md#founder-repository-governance)
 
 **December 10, 2026. Founder approval of the formal art-direction brief.** Adopt [Where Wonder Sleeps](title-screen.md), an internal name for the symbolic 2D bedroom vignette before birth entry. Four inanimate canonical Hatchling toys, Mrs. Birdsong and Button, a cherished chest and selected keepsakes, warm indoor light and cool starry window with two stars establish an intimate Celestial Folkcraft opening. Develop an original storybook serif Where Stars Hatch wordmark and paired-star emblem with required responsive and icon variants, preserving name-clearance requirements. Separate artwork layers, editable branding and live accessible menu controls; quiet skippable motion/static alternative, interaction-gated lullaby, save-safe new/returning flow and existing optional introduction before birth entry and hatching. BRD-001–003 and six required sheet assignments use a dedicated branding category, reusing existing visual identities without 3D toy meshes. Approval covers direction, not exact plans, final art or implementation. Final dimensions, lettering, colors and motion timing are refined in subsequent plans and tested; no new spending or deployment authorized.
 
-**December 10, 2026 — founder release of temporary hold.** All six BRD-001–003 r01 plans and briefs retain their original approvals; the founder confirmed the holds were temporary and explicitly released them. Resume 04B with BRD-001-wordmark-r01, then dependent artwork, 04C and 05 under existing reference, artistic review, rights and production gates. Remove the matching Studio hold pointer in the same commit. No artwork, implementation or spending is performed by this release. See [checkpoint](title-screen.md#10-founder-resume-checkpoint--december-10-2026).
+**December 10, 2026 — founder release of temporary hold.** All six BRD-001–003 r01 plans and briefs retain their original approvals; the founder confirmed the holds were temporary and explicitly released them. Resume 04B with BRD-001-wordmark-r01, then dependent artwork, 04C and 05 under existing reference, artistic review, rights and production gates. Remove the matching Studio hold pointer in the same commit. No artwork, implementation or spending is performed by this release. See [checkpoint](title-screen.md#10-founder-resume-checkpoint--december-23-2026).
 
 ## D-032 · The Sound of Little Stars — musical identity and ambience
 
@@ -969,3 +969,13 @@ Its movement is in `game/src/core/felt-frog.js`, its felt in `game/src/render/fe
 - **The Test room** has "What Mrs. Birdsong says" and "Size of the words when someone talks".
 
 Button keeps his one small question, without a card, because he doesn't speak. The telescope's own card is unchanged. Checked at 320, 375 and 390 wide and on a phone's side, in a desktop browser drawing in software, then tried by Serena.
+
+## D-109 · One build plan in nine phases
+
+**December 24, 2026. Founder direction.** Serena: "make sure our blueprint and planning docs are all organized and up to date. Anything completed marked as such and anything partially updated", and "everything is organized by phases to help us move more easily into building including a rule if new things are added to place it in whatever phase it would fit into the best."
+
+- **[The build plan](build-plan.md) is the one place for order and status.** The game design says what the game is. The [visual rollout](visual-rollout.md), which only ever covered how things look, stays as a record of its steps.
+- **Nine phases:** the first evenings (finished), the first friends (now), the home, the living planet, growing wings, the neighbours, letters and company, the front door, and afterwards. The order is Claude's, by what each part needs to exist first. Serena can move anything.
+- **Her rule:** anything new goes in whichever phase it fits best, in the same change that writes it down. A test fails if a part of the game design has no row.
+- **Done means she accepted it.** In the game but not yet seen by her is "To try". Some of it built is "Partly built", and the row says what's missing.
+- **The map** is the first step of Phase 6, when there are more places to find. It had no step before.

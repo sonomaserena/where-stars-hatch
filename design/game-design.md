@@ -1,6 +1,6 @@
 # Where Stars Hatch · Game design
 
-**Current design document, first edition, December 4, 2026.** This is the one source of truth for what Where Stars Hatch is and how it plays. It stands on its own: nothing here depends on reading the older Astral Bloom prototype or its blueprint. Characters' voices and lives are in the [Resident Character Bible](narrative/README.md). Money is in the [commercial sustainability principles](commercial-sustainability.md). Decisions and their reasons are in the [decision log](decisions.md).
+**Current design document, first edition, December 4, 2026.** This is the one source of truth for what Where Stars Hatch is and how it plays. It stands on its own: nothing here depends on reading the older Astral Bloom prototype or its blueprint. Characters' voices and lives are in the [Resident Character Bible](narrative/README.md). What's built, what's half built and what comes next is in the [build plan](build-plan.md). Money is in the [commercial sustainability principles](commercial-sustainability.md). Decisions and their reasons are in the [decision log](decisions.md).
 
 ## How to read this document
 
@@ -9,9 +9,9 @@ Every part carries one of four labels:
 - **Approved direction.** The founder has approved this as part of the game. It can still be refined in production, but its heart stays.
 - **Exploratory.** A promising idea to prototype and test. It may change shape or be dropped if testing says so.
 - **Deferred.** Approved in spirit, held until the game it depends on exists.
-- **Open technical decision.** Something the game needs that feasibility research has not settled yet: engines, renderers, file formats, servers, asset pipelines.
+- **Open technical decision.** Something the game needs that hasn't been settled yet, such as file formats or how a shared garden is hosted. The engine is settled: PlayCanvas ([D-011](decisions.md)).
 
-Being written here is never permission to build something now. Production order, scope per release and technology are set separately, after feasibility work.
+Being written here is never permission to build something now. These labels say whether an idea is approved, not whether it exists. For that, and for the order everything is built in, see the [build plan](build-plan.md). **Anything new written here gets a row there in the same change,** in whichever phase it fits best (D-109).
 
 ---
 
@@ -116,7 +116,7 @@ The original eight states (curious, delighted, sleepy, surprised, content, affec
 
 ### Reasons to show off
 
-**Approved direction: Serena asked for this section on December 22, 2026.** The moments in it are a first draft by Claude, to try in play and change. She hasn't approved them one by one. Nothing here is built yet. It comes after the felt Hatchlings, as steps 04B and 04C of the [rollout](visual-rollout.md).
+**Approved direction: Serena asked for this section on December 22, 2026.** The moments in it are a first draft by Claude, to try in play and change. She hasn't approved them one by one. The bear and the fox already have their faces for ordinary moments. The rest is in Phase 2 of the [build plan](build-plan.md#phase-2--the-first-friends).
 
 A Hatchling can now wink, pout, blush behind a paw and burst with delight. Most of that never happens on an ordinary evening, because nothing in the garden asks for it. This section gives every face a reason. Something happens, the little one reacts, and there is usually something you can do back.
 
@@ -166,7 +166,7 @@ There's no score and nothing to finish. It ends when somebody falls asleep. It n
 
 Still to settle: which contact wins when a pair has several, in a way that holds up for someone who reads charts; what a pair plays if none of these three planets touch; and games for the Moon and the rest.
 
-**When it gets built.** Its place is in the [rollout](visual-rollout.md), Stage 04. Faces for what already happens are step 04B, after all four Hatchlings are remade in felt. The games that need nothing new in the garden are step 04C, right after. Playing on the rug comes after 04C, starting with one game. The season games follow the season kits. The nose, the puddles and the music follow the Living Rhythm. Each one goes in the Test room as it's built.
+**When it gets built.** Faces for what already happens come first, then the games that need nothing new in the garden, then the rug, starting with one game: Phase 2 of the [build plan](build-plan.md#phase-2--the-first-friends), steps 2.6, 2.10 and 2.11. The season games, the nose, the puddles and the music wait for the seasons, animals, rain and musicians they need, in Phase 4 (4.12). Each one goes in the Test room as it's built.
 
 ### The egg and the hatching
 
@@ -406,7 +406,7 @@ Look Closer has no stats, numbers, ratings or rarity. It's a place to enjoy some
 
 ## 10 · Look, sound and feel
 
-**Approved direction for the creative target. The technology that achieves it is an open technical decision within the selected PlayCanvas engine.** D-022 establishes the [canonical visual specification](visual-spec.md), including mandatory production-aware concept sheets, four seasons and decorative layers, character expressions, natural and personalized symbolic cosmos, and celestial events. All are required; implement in dependency order with the [visual rollout](visual-rollout.md).
+**Approved direction for the creative target. The technology that achieves it is an open technical decision within the selected PlayCanvas engine.** D-022 establishes the [canonical visual specification](visual-spec.md), including mandatory production-aware concept sheets, four seasons and decorative layers, character expressions, natural and personalized symbolic cosmos, and celestial events. All are required; build them in the order of the [build plan](build-plan.md).
 
 ### Celestial Folkcraft
 
@@ -420,13 +420,13 @@ A handcrafted storybook universe: intimate like an artisan's miniature diorama, 
 
 **A look you know at a glance: exploratory, needs brainstorming (founder, December 8, 2026).** Celestial Folkcraft describes the materials and mood. It does not yet give the game a look so distinct that someone seeing one screenshot, or a few seconds of play, knows straight away that it's Where Stars Hatch and not another cosy game. Finding that signature is its own creative task for the art-direction stage: a few things only this game does, carried through the planet, the characters, the light and the interface, and tested by whether people recognise it. Everything the first slice builds from simple shapes (trees, cottage, dock, frog, bench) is a stand-in until that pass remakes it in the game's own look.
 
-**Textured materials for the whole game: approved direction, deferred (founder, December 9, 2026).** Today everything in the game is drawn in flat colour with no texture: the companions' felt is one colour per vertex, and the doll, residents, buildings and plants are plain shaded shapes. That falls short of the visual target above. Next to its concept sheet, a companion reads as a smooth painted toy, not a felted one. The game will eventually move to better-quality colour with textures throughout: felt with visible fibre on the companions, knit and yarn on clothes, grain on wood, mottling on stone, paper and ceramic where they belong. Three things it must keep:
+**Textured materials for the whole game: approved direction (founder, December 9, 2026), under way.** The four Hatchlings, Button, Mrs. Birdsong, the Angler and the pond frog are felt and wool now. The player, the Budlings, the cottage, the trees and the places are still plain shaded shapes, which fall short of the visual target above. In the end everything has its material: felt with visible fibre on the companions, knit and yarn on clothes, grain on wood, mottling on stone, paper and ceramic where they belong. Three things it must keep:
 
 - **Genetics still colour every companion.** The texture carries the material, its fibre, grain and stitching. The pair's colours still tint it in the game, so no baked texture freezes one garden's look.
 - **It stays readable at phone distance,** with the detail showing up close, and never turns noisy.
 - **It fits the phone's memory, download and frame budgets,** measured on the founder's iPhone.
 
-It is one pass across the whole game, planned with the art-direction stage and the signature look above, not companion by companion. Until then, new models keep the flat-colour form so they can move across with everything else. How it's done (texture sets, shaders, procedural fibre, file formats) is an open technical decision.
+This was first planned as one pass over the whole game. Since the felt Hatchlings it goes one character and one place at a time, through the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) (D-078).
 
 **Characters** keep rounded doll proportions with big round heads and one shared face language: dark oval eyes with a white highlight, soft blush tuned to skin tone, simple mouths. Sheets and designs show the range a system produces, never one fixed look that would make every garden the same. The approved concept sheets in [concept-art](../concept-art/README.md) are reference only: their pixels never enter the game, and they guide original 3D work.
 
@@ -526,7 +526,7 @@ Exports and shared images leave out raw birth details, private relationship labe
 
 ### The title screen
 
-**Approved direction (D-031):** [Where Wonder Sleeps](title-screen.md), the internal name of the title illustration, is a warm layered 2D storybook bedroom vignette: four ordinary felt Hatchling toys, Mrs. Birdsong and Button, a toy chest, meaningful keepsakes and an open-curtained window with moonlit trees and two stars. This symbolic room precedes birth entry and is not a playable location. A distinctive bespoke Where Stars Hatch wordmark and paired-star emblem are required, with name clearance before final adoption. Two stars trace the mark in a brief, skippable animation; static reduced-motion equivalent, inanimate toys and gentle atmospheric layers. First visit: **Play**, Settings, Credits. Returning: **Return to garden**, New game, Settings, Credits. Live accessible controls sit in reserved space in responsive phone/tablet/desktop compositions. The first permitted tap can start the lullaby if sound is on. Return-to-title and new-garden actions preserve saves and explicit recovery/replacement protections. No long opening video, ads or required account. Play leads to the existing optional introduction, then birth information and actual hatching; returning players go directly to their garden.
+**Approved direction (D-031):** [Where Wonder Sleeps](title-screen.md), the internal name of the title illustration, is a warm layered 2D storybook bedroom vignette: four ordinary felt Hatchling toys, limp as dolls, Mrs. Birdsong and Button, a worn bookshelf, meaningful keepsakes and an open-curtained window with moonlit trees and two stars, drawn in coloured pencil. The approved pictures lead, wherever older words differ ([D-099](decisions.md)). This symbolic room precedes birth entry and is not a playable location. The stitched Where Stars Hatch wordmark and paired-star emblem are approved, with name clearance before final adoption. Two stars trace the mark in a brief, skippable animation; static reduced-motion equivalent, inanimate toys and gentle atmospheric layers. First visit: **Play**, Settings, Credits. Returning: **Return to garden**, New game, Settings, Credits. Live accessible controls sit in reserved space in responsive phone/tablet/desktop compositions. The first permitted tap can start the lullaby if sound is on. Return-to-title and new-garden actions preserve saves and explicit recovery/replacement protections. No long opening video, ads or required account. Play leads to the existing optional introduction, then birth information and actual hatching; returning players go directly to their garden.
 
 ### The first minutes
 
@@ -548,7 +548,7 @@ Our Chart, the door, the bond book and the map are always one tap away and never
 
 ### The map
 
-An illustrated folio map of the planet with live markers: discovered destinations named, undiscovered ones as silhouettes, positions taken from where things really are, so the map follows the world as it changes. It stays separate from the Little Universe camera. **You can tap it** (Serena, December 24, 2026). What a tap on a place does is still to be decided. It isn't built yet, and she's happy for it to come later.
+An illustrated folio map of the planet with live markers: discovered destinations named, undiscovered ones as silhouettes, positions taken from where things really are, so the map follows the world as it changes. It stays separate from the Little Universe camera. **You can tap it** (Serena, December 24, 2026). What a tap on a place does is still to be decided. It has a place in the [build plan](build-plan.md#phase-6--the-neighbours), Phase 6, and she's happy for it to wait.
 
 ## 13 · Playing together
 
@@ -606,17 +606,17 @@ Every growth stage. Privacy, accessibility, save recovery and security. A satisf
 
 ## 17 · What this document does not decide
 
-**Open technical decisions**, settled by feasibility research and recorded as decisions when made:
+**Settled since this was first written:** the engine and platform (PlayCanvas in the browser, [D-011](decisions.md)), how the planet is built and walked, how characters are made (the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) and [Make a resident](../asset-foundry/make-a-resident/SKILL.md)), and the charts and birthplace search, which run on the player's own device ([D-016](decisions.md)).
 
-- The engine, renderer and platform (web, native or both). The current comparison is in [Phase 3 research](../research/phase-3/README.md), and it explicitly judges how each candidate handles the round planet.
-- How the planet is built and moved over: its size, gravity and movement model, camera, collision and how the far side is streamed or drawn.
-- How characters, clothes and hair are built, rigged and finished, and how chart-driven colours are applied.
-- How birthplace search and time zones are implemented, and what runs on the device. The chart calculation starts from the Astral Bloom prototype's engine ([D-016](decisions.md)).
-- How the shared garden is hosted, how saves are stored and recovered, and how purchases are verified and restored.
+**Open technical decisions**, recorded as decisions when made:
+
+- Whether there's ever a native app beside the browser game.
+- How player clothes and hair are made to swap.
+- How the shared garden is hosted, how saves survive a lost phone, and how purchases are verified and restored.
 - Performance budgets and quality settings for phones.
 - The name-clearance checks (app stores, domains, social handles, trademarks) before the logo is final.
 
-Production order, the contents of each release, and test plans (including watching unfamiliar players and the wandering-playtest targets) come later, in their own documents.
+The order of building is in the [build plan](build-plan.md). What goes in each release, and the test plans, come later.
 
 ---
 

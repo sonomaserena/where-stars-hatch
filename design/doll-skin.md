@@ -16,7 +16,7 @@ Founder approval: December 11, 2026 (D-042). The material that the faces, necks 
 >
 > **Accepted on Mrs. Birdsong, December 23, 2026:** "Yes that is exactly what was missing." It's `game/src/render/felt-skin.js` (D-091). No deep tone has been tried yet, and the deepest comes first when the player gets it.
 >
-> The shape of the face, hair, clothes and light stay as they are. The plan and its order are in the [rollout](visual-rollout.md), step 04P.
+> The shape of the face, hair, clothes and light stay as they are. Done on Mrs. Birdsong ([rollout](visual-rollout.md), step 04P). The player is next, step 2.3 of the [build plan](build-plan.md).
 
 ## What it is
 

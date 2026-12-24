@@ -1,4 +1,6 @@
-# Handoff: the hill and Mrs. Birdsong
+# Game handoff
+
+**Start here.** The [build plan](../design/build-plan.md) says what's done, what's next, and what's waiting for Serena. We're in Phase 2, and next in it is the Nest, when she says go. Clover and the other sculpts have a deadline of their own, December 27. The updates below are a dated log, newest first, for how each thing works in the code. Further down is the original handoff for the hill and Mrs. Birdsong, long since built.
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
@@ -8,7 +10,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 >
 > **Update, December 23, 2026, newest: Mrs. Birdsong's second body is in every garden ([D-103](../design/decisions.md#d-103--mrs-birdsong-and-the-player-made-again-and-the-little-one-goes-in-too)). Start here.** Serena, after seeing both: "Yes the new Birdsong can replace the one in game." When she moves and what she holds: `src/core/birdsong.js` and `drawHer` in `src/app/main.js`. Tests: `test/birdsong.test.js`. To go back to the first body, revert the commit that made the switch; her files are still in `assets/residents`. Checked only in a desktop browser drawing in software, so ask how she runs on Serena's phone.
 >
-> **Next is Clover, and only when Serena says to start.** She's holding Clover for a fresh chat. Clover isn't sculpted, and nothing has been spent on them.
+> **Clover, only when Serena says to start.** She's holding Clover for a fresh chat. Clover isn't sculpted, and nothing has been spent on them.
 > - Sheet: `concept-art/characters/CH-23-clover.png`. Seven clips: `design/animation-references/CH-23-clover-*.mp4`.
 > - Begin at step 1 of [the resident skill](../asset-foundry/make-a-resident/SKILL.md), and read [what Mrs. Birdsong taught](../asset-foundry/make-a-resident/references/bones-and-movements.md#what-mrs-birdsong-taught) before the bones. Clover has a child's proportions, a satchel and their own run, so measure every joint from the sheet.
 > - Meshy has 165 credits and ends December 28 (D-098). Mrs. Birdsong took 40.
@@ -174,12 +176,9 @@ Sensible defaults, to change if the work shows better:
 2. **Stand-ins.** The player and the Angler are the test doll (D-012). Their real characters, and Mrs. Birdsong's, are still to be made. Trees, cottage, dock, frog and bench are simple built shapes. The art-direction pass remakes them in the game's own look (design section 10). Don't polish them now.
 3. **The bunny's chart tint isn't applied**, because there are no charts yet. The bunny wears its own cream felt.
 
-## Later, in order
+## Later
 
-- The orchard.
-- Bringing in the chart engine, the other sculpted families and the Field notes page (D-016).
-- The egg-hatching opening, made more fun (design section 4).
-- The seasonal nights, residents' comings and goings, and the distinct look (design sections 7 and 10), each of which still needs brainstorming.
+The order of what comes next is in the [build plan](../design/build-plan.md). The list that stood here is done, apart from the seasonal nights and residents' own days (Phase 4) and a hatching that's more fun (Phase 8).
 
 ## Boundaries
 

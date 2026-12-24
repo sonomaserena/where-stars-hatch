@@ -14,8 +14,9 @@ The visual direction is **Celestial Folkcraft**: handcrafted storybook miniature
 
 ## Development status
 
-Established November 30, 2026. **In development: building the first playable slice in PlayCanvas** ([D-013](design/decisions.md)). Feasibility is closed: PlayCanvas is the engine (D-011) and the dressed doll is the test character (D-012). The game is private; release, spending and public deployment each need the founder's go.
+Established November 30, 2026. **In development, in PlayCanvas.** The first evenings are playable and accepted. The [build plan](design/build-plan.md) says what's done, what's next, and which of its nine phases we're in. The game is private; release, spending and public deployment each need the founder's go.
 
+- [Build plan](design/build-plan.md): nine phases, with the state of every part.
 - [Game design](design/README.md): the design document, the Resident Character Bible, commercial principles and the decision log.
 - [Research agenda](research/README.md): questions, evidence standards, deliverables and feasibility handoff.
 - [Asset Foundry](asset-foundry/README.md): shared 3D asset production toolkit and staged validation.
@@ -26,7 +27,7 @@ Established November 30, 2026. **In development: building the first playable sli
 1. Retrospective and evidence gathering — completed in the research archive.
 2. Professional industry research — accepted and closed.
 3. Technology feasibility — closed December 5, 2026 ([engine comparison closeout](research/phase-3/04-engine-comparison/closeout.md)).
-4. **Foundational playable experience — now.** Build one cohesive, bounded gameplay loop in PlayCanvas, properly enough to keep and grow. Architecture and production standards are decided inside the build and recorded only when they matter (D-013).
+4. Foundational playable experience — done: Phase 1 of the [build plan](design/build-plan.md), which carries on from here.
 
 A prior research prototype, [Astral Bloom](https://github.com/sonomaserena/astral-bloom), remains separately maintained. Its accepted retrospective is evidence for preproduction, while Where Stars Hatch has its own standalone design and development history.
 

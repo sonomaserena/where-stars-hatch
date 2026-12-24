@@ -19,6 +19,7 @@ The founder keeps a personal working copy of key Where Stars Hatch files, outsid
 | `design/title-screen.md` | Creative Direction/Where Wonder Sleeps - Title Screen and Brand Identity (D-031).md |
 | `design/doll-skin.md` | Creative Direction/Doll Skin - MAT-015 (D-042).md |
 | `design/game-design.md` | Game Design/Game Design Document.md |
+| `design/build-plan.md` | Game Design/Build Plan.md (new; offered December 24, 2026) |
 | `design/decisions.md` | Game Design/Decision Log.md |
 | `design/cottage-spec.md` | Game Design/The Hearth Between Two Stars - Cottage (ARC-001).md |
 | `design/living-rhythm.md` | Game Design/The Living Rhythm - Plants, Wildlife and Residents.md |

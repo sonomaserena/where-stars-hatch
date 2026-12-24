@@ -62,7 +62,7 @@ Production notes should distinguish actual mesh silhouette, modular geometry, te
 
 ## 6. Acceptance and rollout
 
-All requirements are tracked in [visual rollout](visual-rollout.md). New sheets follow the mandatory standard as it is established; technical production follows Asset Foundry now. Each feature is accepted through applicable concept, runtime, geometry/motion, accessibility, save/privacy, and actual device checks with evidence. Maintain existing founder acceptance rules; measure performance against a representative garden benchmark. No need to finish all art before the game continues. No new dependency, paid generation, external transfer, public deployment or edits to active writers' branches are authorized by this record. This scope lives only in Where Stars Hatch; consult CharacterForge or Software Foundry as reference when needed.
+All requirements are tracked in the [build plan](build-plan.md); the [visual rollout](visual-rollout.md) keeps the early record. New sheets follow the mandatory standard as it is established; technical production follows Asset Foundry now. Each feature is accepted through applicable concept, runtime, geometry/motion, accessibility, save/privacy, and actual device checks with evidence. Maintain existing founder acceptance rules; measure performance against a representative garden benchmark. No need to finish all art before the game continues. No new dependency, paid generation, external transfer, public deployment or edits to active writers' branches are authorized by this record. This scope lives only in Where Stars Hatch; consult CharacterForge or Software Foundry as reference when needed.
 
 ## Accepted decor, lighting, effects and sky studies — December 23, 2026
 

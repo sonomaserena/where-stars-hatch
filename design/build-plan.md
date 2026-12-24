@@ -1,0 +1,200 @@
+# The build plan
+
+What's done, what's half done, and what comes next, in nine phases. The [game design](game-design.md) says what the game is. This page says when each part gets built and how far along it is. If any other page disagrees about order or status, this one is right.
+
+**Now: Phase 2, the first friends.** Next in it is the Nest, when Serena says go.
+
+Last checked against the game itself on December 24, 2026 ([D-109](decisions.md#d-109--one-build-plan-in-nine-phases)).
+
+## On the clock
+
+**Meshy ends December 28, 2026. Treat December 27 as the last day** ([D-098](decisions.md#d-098--the-residents-own-bodies-and-meshy-while-it-lasts)). This is the only thing here with a deadline, so it can jump the phases. It makes raw sculpts for Phase 6. Nobody goes into the game early.
+
+- **Sculpted, waiting for Serena's eye:** Juniper, the Mothkeeper, the Gardener, Bramble and Mallow ([side by side with their art](../experiments/resident-sculpts/six-sculpts.jpg)).
+- **Clips in, not sculpted:** Clover, whom Serena is holding for a fresh chat, and Peregrine.
+- **Still waiting for clips:** Fern, Nettle, the Cartographer and Wisp. Anyone without clips on December 27 is sculpted from their sheet.
+- 165 credits were left at last count, and a plain body takes 20. The full spending order, with coats and hands, is in [the residents' plan](../research/resident-rigging-plan.md#meshy-before-december-28).
+
+## Waiting for Serena
+
+- The felt pond frog on its lily, and whether the garden still runs smoothly with it (2.8).
+- A walk through the plain blockout of the cottage, from the goodnight card: **Look around inside** (3.1).
+- The clock by the fire, now that it's softer (3.9).
+- The five sculpts above.
+
+## What the marks mean
+
+| Mark | Meaning |
+| --- | --- |
+| **Done** | In the game, and Serena has accepted it |
+| **To try** | In the game or on a test page, waiting for Serena |
+| **Partly built** | Some of it is in the game. The row says what's missing |
+| **Next** | The step to start now |
+| **Planned** | Approved, not begun |
+| **Idea** | Worth trying. It may change or be dropped |
+
+Approved concept art isn't a mark here, because nearly everything has it: all the required sheets in the [asset register](asset-register.md) are approved. Codes such as 04V are the old names from the [visual rollout](visual-rollout.md).
+
+## Adding something new
+
+Serena's rule, December 24, 2026: anything new goes in whichever phase it fits best.
+
+1. **Write it in two places in the same change:** what it is, in the [game design](game-design.md) or the page for that part of the game, and a row here. An idea that's only in the decision log, a handoff or a chat isn't in the plan yet.
+2. **Choose the phase by what it needs and what it belongs with.** Everything it depends on should already exist by then. If two phases fit, take the later one. If its natural phase is finished, it goes in the current one.
+3. **It joins the end of its phase,** unless something else needs it first or Serena says it goes sooner.
+4. **Keep the marks honest.** Change the row in the same change as the work. **Done** needs Serena's acceptance. If part is missing, it's **Partly built**, and the row says which part.
+5. **Tell Serena where it went,** in a sentence. She doesn't have to choose the phase, and she can always move it.
+
+Row numbers are names, not the order. Work down the rows as they're listed, and never renumber.
+
+## Phase 1 · The first evenings
+
+**Finished.** A whole small game: two births, an egg, a walk around the planet, and a reason to come back tomorrow.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 1.1 | [The round planet](game-design.md#the-backbone-loop), with the cottage, dock, hill and orchard | **Done.** Scenery is still simple shapes. Its real look is 4.1 |
+| 1.2 | [The first evening at the dock](game-design.md#the-first-evening-at-the-dock), and later evenings | **Done** |
+| 1.3 | Two births and [Our Chart](game-design.md#our-chart), wheel and list | **Done.** Saving and sharing a picture of the chart is 7.6 |
+| 1.4 | [The egg and the hatching](game-design.md#the-egg-and-the-hatching) | **Done.** Making it more fun is 8.4 |
+| 1.5 | [Four families](game-design.md#families), and [what the charts change](game-design.md#what-the-charts-change): coat, markings, tail, ears and favourite spot | **Done** |
+| 1.6 | Habits, and [why it did that](game-design.md#why-did-my-hatchling-do-that), with the Bond Book | **Done** |
+| 1.7 | Growing up to [Budling](game-design.md#budling), with [the doorframe](game-design.md#the-doorframe) | **Done** as an event. The Budlings' own looks are 2.12 |
+| 1.8 | [Look Closer](game-design.md#the-spotlight-stage) as a lit stage | **Done** for the hatchling, Button, Mrs. Birdsong and the Angler. The player's page is 2.3 |
+| 1.9 | Chart, door and Bond Book [one tap away](game-design.md#core-actions-within-reach) | **Done.** The map joins them at 6.1 |
+| 1.10 | The private page, playtester links, and the Test room | **Done** |
+
+## Phase 2 · The first friends
+
+**Now.** Everyone you meet on the first evenings, finished: handmade up close, easy to talk to, and with more to do together.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 2.1 | All four Hatchlings in felt with [their own faces](game-design.md#expressions) (04A) | **Done,** December 23 |
+| 2.2 | [The first three](game-design.md#the-first-three): Button (04N), Mrs. Birdsong (04P, 04R) and the Angler (04S) in their own bodies, with pages of their own | **Done,** December 23 |
+| 2.7 | [The small speech card](game-design.md#talking-with-their-face-still-in-view) (04T) | **Done,** December 24. "I tested out and love it" |
+| 2.8 | The felt pond frog | **To try.** Its test page is accepted. Serena hasn't said how it looks in the garden |
+| 2.9 | [The Nest](decisions.md#d-105--what-the-nest-looks-like-and-your-yarn-in-its-roof), Mrs. Birdsong's house | **Next,** when Serena says go. The art is approved. The yarn in its roof waits for the sweaters, 3.6 |
+| 2.4 | [The camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone), and looking around from the bench (04V) | **Planned** |
+| 2.3 | The player in the residents' felt and light, with hands that close and a page of their own (04S) | **Planned.** Same shape as the test doll, everything on top made again (D-103) |
+| 2.5 | [Photographs and little films](game-design.md#photographs-and-little-films) (04F) | **Planned.** After the camera and the player |
+| 2.6 | [Reasons to show off](game-design.md#reasons-to-show-off), part one: faces for what already happens (04B) | **Partly built.** The bear and fox have theirs. The bunny and axolotl don't. One fix: the bear looks bashful while the caption says he lifts his chin |
+| 2.10 | Part two: hide and seek, the tall step, the pebble, copycat and the pond (04C) | **Planned** |
+| 2.11 | Playing on the rug, one game first (D-102) | **Planned** |
+| 2.12 | The Budlings in felt with their own faces, and the same games grown up (04D) | **Partly built.** The fox and bunny are in the game but don't match their sheets. The bear and axolotl aren't made |
+| 2.13 | The first three look back when you come near, with their name in gold stitch the first time (D-102) | **Planned** |
+| 2.14 | [The Angler's day and winter](decisions.md#d-101--the-nest-and-where-the-angler-goes): when the rod goes home | **Planned** |
+| 2.15 | More [affection](game-design.md#affection): brushing, and lying in the grass | **Partly built.** You can admire it, sit beside it and tuck it in |
+
+## Phase 3 · The home
+
+The cottage becomes a real place to live, inside and out. All of it is in the [cottage specification](cottage-spec.md), and the concept art is approved.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 3.1 | The plain walk-through blockout | **To try.** Its sizes stay provisional until Serena has walked it |
+| 3.2 | [The cottage](game-design.md#the-cottage) outside: rose roof, painted shutters, vines and [the pair's emblem](game-design.md#the-pairs-emblem) on the door | **Planned.** A simple stand-in is in the garden |
+| 3.3 | Inside: kitchen, hearth, loft, two beds and the companion's corner, with the cutaway camera | **Planned** |
+| 3.4 | The charts in the furniture: twelve corners, two points of view, the Mercury letter | **Planned** |
+| 3.5 | [Little Moments of Discovery](game-design.md#little-moments-of-discovery) | **Planned** |
+| 3.6 | Squares become sweaters: yarn to untangle, and things Mrs. Birdsong knits from it | **Planned.** Then strands start turning up in the Nest's roof |
+| 3.7 | [The Dressing Nook](game-design.md#the-dressing-nook), the Dressing Table and [the player's look](game-design.md#the-players-look): skin, hair and clothes | **Planned.** After the player is remade, 2.3 |
+| 3.8 | [The Certificate of Hatching](game-design.md#the-certificate-of-hatching) by the door | **Planned** |
+| 3.9 | The fire and the clock, moved indoors | **Partly built.** The fire is accepted. The clock is **To try.** Both play on the goodnight card for now |
+| 3.10 | [The Garden Orrery](game-design.md#the-garden-orrery) | **Planned** |
+| 3.11 | Bedtime stories, made from one discovery and one chart contact | **Planned** |
+
+## Phase 4 · The living planet
+
+The world stops being a stage set. Weather, seasons, animals and plants carry on without you. The details are in [The Living Rhythm](living-rhythm.md), the [visual specification](visual-spec.md) and the [sound plan](audio-spec.md).
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 4.1 | The scenery in [Celestial Folkcraft](game-design.md#celestial-folkcraft): ground, trees, dock, hill and orchard, with real materials | **Planned.** Starts by finding the look you'd know from one screenshot |
+| 4.2 | Flowers, fungi and woodland plants | **Partly built.** The Moonbell and Cosmos models are approved as art. Neither is in the garden |
+| 4.3 | Four seasons, and a night of its own for each | **Partly built.** Colours, simple decorations and summer fireflies change with the date. The real pieces and the special nights don't exist |
+| 4.4 | [Light and sky](game-design.md#light-sky-and-sound): the pair's own stars, meteors, the dawn rim | **Partly built.** Dusk, night, the real Moon and a first starry sky are in. The Little Universe view needs its finish: [three ways to look](game-design.md#three-ways-to-look) |
+| 4.5 | Weather, then puddles | **Planned** |
+| 4.6 | Sixteen kinds of wildlife | **Partly built.** The frog and simple fireflies |
+| 4.7 | [Residents with days of their own](game-design.md#a-world-that-goes-on-without-you) | **Partly built.** Mrs. Birdsong's evening and the Angler's snag nights |
+| 4.8 | Real recorded sounds for each place | **Planned.** Outdoors, sounds are still made in code |
+| 4.9 | The Herbal, plants in the Field Journal | **Partly built.** All its words are written. The pages aren't made |
+| 4.10 | [Synastry in the world](game-design.md#synastry-in-the-world): tuning the floats with the Angler | **Partly built.** Following a habit works |
+| 4.11 | [Small returns](game-design.md#small-returns): retrograde days, and more of what it did while you were gone | **Partly built.** Three opening scenes and the diary |
+| 4.12 | The rest of the showing off: season games, something on its nose, puddles, music | **Planned.** Each follows the season, animal or weather it needs. Music waits for Peregrine, or uses the frog |
+| 4.13 | [The Midnight Railway](game-design.md#the-midnight-railway) | **Planned.** The art is approved |
+
+## Phase 5 · Growing wings
+
+From Budling to Bloom. It needs the cottage's woodstove and the garden's flowers.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 5.1 | [How bodies change](game-design.md#growth-silhouettes-and-proportions) at each age, with the [axolotl's own path](game-design.md#axolotl-aquatic-evolution) | **Partly built.** Every age is drawn and approved. No Bloom has been made |
+| 5.2 | [The Bloom Day cake](game-design.md#the-bloom-day-cake) and its ingredients | **Planned** |
+| 5.3 | [The party](game-design.md#the-party) | **Planned** |
+| 5.4 | [The Bloom](game-design.md#the-bloom): four winged models, flight, and what it can reach | **Planned** |
+| 5.5 | [Book endings](game-design.md#book-endings): the journal's wall plate and the bound Bond Book | **Planned** |
+| 5.6 | Our Song, a tune from each pair's charts | **Idea** ([exploratory prototypes](game-design.md#exploratory-prototypes)) |
+
+## Phase 6 · The neighbours
+
+The rest of the village, one person at a time, each with somewhere to be.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 6.1 | [The map](game-design.md#the-map), clickable. It comes first here, because this is when there are more places to find | **Planned.** Serena is happy for it to wait. The Cartographer brings the illustrated version when they arrive |
+| 6.2 | [The other eleven residents](game-design.md#the-wider-cast), each with a body, a page and their own way of looking back | **Partly built.** Five first sculpts. See **On the clock** |
+| 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Planned** |
+| 6.4 | The Moon Garden's planting | **Planned.** With the Gardener |
+| 6.5 | [Questions worth asking](game-design.md#conversational-curiosity) for everyone | **Partly built.** The Angler and Mrs. Birdsong have theirs |
+| 6.6 | [Things to follow and find](game-design.md#curiosity-in-the-world), and village traditions | **Planned** |
+| 6.7 | The journal's second layer: the rainbow snail, the whispering tree, the music box | **Idea** |
+
+## Phase 7 · Letters and company
+
+The garden opens to someone else.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 7.1 | [Starpost](game-design.md#starpost--correspondence-and-gifts) with the residents: letters, parcels, the mailbox | **Planned.** The art is approved |
+| 7.2 | [Keeping a garden safe](game-design.md#14--trust-and-continuity) across a new phone or lost storage | **Partly built.** You can save a copy and bring it back by hand |
+| 7.3 | [Two people in one garden](game-design.md#13--playing-together), with consent first | **Planned.** How it's hosted is undecided |
+| 7.4 | Leaving, revoking and deleting, kindly | **Planned.** Has to ship with 7.3 |
+| 7.5 | Letters and gifts between two real people | **Planned.** After 7.3 and 7.4 |
+| 7.6 | Chart pictures and the three [share images](game-design.md#signature-moments), private by default | **Planned** |
+
+## Phase 8 · The front door
+
+How a stranger comes in, and everything that has to be right before anyone does. The title screen can start sooner if Serena assigns it, because nothing else has to exist first.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 8.1 | [The title screen](game-design.md#the-title-screen), Where Wonder Sleeps | **Planned.** All the art is approved. The next step is a working visual prototype |
+| 8.2 | [The Book of Two Stars](game-design.md#the-book-of-two-stars), the illustrated birth pages | **Partly built.** The births work. The art is approved and not yet in |
+| 8.3 | [The first minutes](game-design.md#the-first-minutes), and [learning through play](game-design.md#learning-through-play) | **Partly built.** Hints and a sample couple are in |
+| 8.4 | A hatching that's more fun | **Idea.** Needs a brainstorm |
+| 8.5 | The original lullaby, the garden music and the portrait theme | **Partly built.** The title plays a different tune from the one Serena chose |
+| 8.6 | [Books, charts and cards as real objects](game-design.md#interface-as-objects) | **Partly built.** The Bond Book, the speech card and Look Closer have their look |
+| 8.7 | Look Closer without its buttons ([D-104](decisions.md#d-104--look-closer-without-the-buttons)) | **Planned** |
+| 8.8 | Speed, memory and battery on real phones, and a full accessibility pass | **Planned.** Checked in passing all along, never measured properly |
+| 8.9 | Strangers playing it while someone watches | **Planned** |
+| 8.10 | Checking that the name is free to use | **Planned.** Before the logo is final |
+| 8.11 | Opening the doors | Only on Serena's word |
+
+## Phase 9 · Afterwards
+
+What can sit on top once the free game is whole.
+
+| Step | What | Where it stands |
+| --- | --- | --- |
+| 9.1 | [The Observatory](game-design.md#the-observatory) | **Planned,** paid. Price open |
+| 9.2 | [More gardens](game-design.md#more-gardens) on one shelf | **Planned,** paid. Price open |
+| 9.3 | [Other offerings](game-design.md#other-offerings) | **Idea** |
+| 9.4 | [The later list](game-design.md#16--later-and-left-out-on-purpose): picnics, a lantern festival, the Lost and Found, knocks at the door | **Planned** in spirit, once what they need exists |
+
+## True in every phase
+
+These aren't steps, so they never get a mark. Everything is held to them: [the design principles](game-design.md#2--design-principles), [honesty about charts](game-design.md#accuracy-and-honesty), [the residents' writing rules](game-design.md#writing-rules), [belonging](game-design.md#11--belonging) and [what stays free](game-design.md#what-stays-free-always). So are the [house voice](celestial-storybook-english.md) and the [look ledger](looks.json).
+
+`game/test/build-plan.test.js` checks that every part of the game design has a place on this page.

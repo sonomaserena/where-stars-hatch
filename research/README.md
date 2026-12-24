@@ -1,6 +1,6 @@
 # Production research agenda
 
-**Stage:** Phase 2A–2E accepted and industry research closed; Phase 3 comparative feasibility planning underway. Residual decision-relevant evidence verification remains open. This agenda defines questions, not answers, approved technology or production specifications.
+**Stage:** closed. Industry research (Phase 2) and feasibility (Phase 3) are both finished, and the game is being built to the [build plan](../design/build-plan.md). These research phases aren't its phases. The rest of this page is the original agenda. Residual decision-relevant evidence verification remains open. This agenda defines questions, not answers, approved technology or production specifications.
 
 ## Research objective
 
