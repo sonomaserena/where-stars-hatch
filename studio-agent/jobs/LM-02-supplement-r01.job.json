@@ -1,0 +1,416 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Lanternwood, supplement sheet: first full draft",
+ "plan": "LM-02-supplement-r01",
+ "assignment": "LM-02-supplement",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "behind",
+   "file": "behind.png",
+   "name": "behind",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "glowbell",
+   "file": "glowbell.png",
+   "name": "glowbell",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "keeper",
+   "file": "keeper.png",
+   "name": "keeper",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "joins",
+   "file": "joins.png",
+   "name": "joins",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "pieces",
+   "file": "pieces.png",
+   "name": "pieces",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-hanging",
+   "file": "d-hanging.png",
+   "name": "d-hanging",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-room",
+   "file": "d-room.png",
+   "name": "d-room",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "spring",
+   "file": "spring.png",
+   "name": "spring",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "snow",
+   "file": "snow.png",
+   "name": "snow",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "night-r2",
+   "file": "night-r2.png",
+   "name": "night-r2",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "looking-up",
+   "file": "looking-up.png",
+   "name": "looking-up",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "afternoon-r2",
+   "file": "afternoon-r2.png",
+   "name": "afternoon-r2",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Outline from the path: three trees and their joined leaves, two lantern posts either side, the ring of stones, and the bench on the far side facing us with its star-flower.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "Outline from the side at the same scale: a tree at each end with leaves meeting above and a gap over the middle, two lantern posts, and the bench in profile at the right.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "Outline from behind the bench at the same scale: the plain boarded back with its two crosspieces, lantern posts beyond, trees either side.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "behind",
+   "expect": "Lanternwood at dusk seen from behind and to one side of its bench, a little above a doll's eye height: in the near right the plain back of the bench, rounded sage-green boards with worn paint, two honey-wood crosspieces, honey-wood posts and arms, standing on one broad flat stone; beyond it the oval of grass with its ring of flat rosy stepping stones all the way round, six brass star lanterns just lit on wooden crooks with plum bows spaced around the ring, and on the far side the short stone path leading out between two leaning trees toward open lavender evening; Glowbells and pale flowers along the edge, big olive and lavender leaves overhead. Nobody there.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Plan from above: the grass, the ring of stones, the path in, six lantern posts, the bench on its flat stone just outside the ring, facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "A cut straight through from the path to the bench: a tree at each side, leaves meeting overhead with the gap in the middle, two lanterns on their posts, a doll lying on the grass with a dashed cone of view up to the stars, and the bench.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "glowbell",
+   "expect": "One Glowbell on plain parchment with the front of its bell folded back like a curtain, showing a soft round heart of glowing golden wool hanging inside on a short thread; the layered pink-and-cream felt petals thin enough to let the light through; the arched green stem and two broad leaves, and below the ground line a cut through dark felt soil showing a round bulb and pale wool roots.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "keeper",
+   "expect": "Night, close to one brass star lantern on its crook: the Mothkeeper, exactly as approved, standing quite still with both arms slowly lifted and wide indigo sleeves open like wings, lilac lining showing, heavy-lidded and quietly delighted; one lavender moth settled on a cuff, a second just landing on the other sleeve, a third circling the lantern.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "One ground line: a 1.7 m doll standing, a lantern post, a Glowbell, a Moonbell, the bench, and a hatchling.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "One lantern post taken apart and the clearing's separate pieces beside it: crook, bow, lantern, collar of leaves; then tree trunk, leaf cloud, ring stone, bench, bench stone and Glowbell.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "joins",
+   "expect": "Close view of the curled wooden end of the crook with the lantern's single round brass ring hanging over it, the six-sided brass cap just below, the ring free to swing.",
+   "crop": {
+    "x": 20,
+    "y": 65,
+    "w": 926,
+    "h": 812
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "joins",
+   "expect": "Close view of the foot of the wooden post going into the ground through a snug collar of small green felt leaves and moss, a violet stone leaning against it.",
+   "crop": {
+    "x": 978,
+    "y": 66,
+    "w": 924,
+    "h": 811
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "joins",
+   "expect": "Close view by daylight of ridged brown felt bark flecked with gold thread, and one lavender-and-cream moth asleep flat against it, wings folded down like a little tent, a gold crescent on the wing.",
+   "crop": {
+    "x": 1934,
+    "y": 65,
+    "w": 926,
+    "h": 812
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "pieces",
+   "expect": "One whole Lanternwood tree alone, short fat leaning trunk splitting low into two arms, thick roots, one wide cloud of big lobed olive and lavender leaves.",
+   "crop": {
+    "x": 94,
+    "y": 28,
+    "w": 871,
+    "h": 792
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "pieces",
+   "expect": "The bench alone seen from the back, plain rounded sage-green boards, two honey-wood crosspieces, honey-wood posts and arms, on its one broad flat stone.",
+   "crop": {
+    "x": 1118,
+    "y": 28,
+    "w": 871,
+    "h": 792
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "pieces",
+   "expect": "Four flat rosy stepping stones set close together in a gentle curve, flush in short felt grass with a few tiny flowers in the gaps.",
+   "crop": {
+    "x": 96,
+    "y": 848,
+    "w": 860,
+    "h": 782
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "pieces",
+   "expect": "A Glowbell and a Moonbell side by side to show the difference: the Glowbell tall with its pink-and-cream bell hanging down and warm light inside, the Moonbell shorter, its two lavender crescent cups standing up, each holding a pale pearl.",
+   "crop": {
+    "x": 1124,
+    "y": 848,
+    "w": 860,
+    "h": 782
+   },
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-hanging",
+   "expect": "Side outline of the Mothkeeper lifting a lantern onto the crook with a long hooked pole, an arc showing the lift.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-room",
+   "expect": "From above, the ring of stones and the path in, clear all the way round with room for two dolls, one on the stones and one on the grass, and two places to lie down in the middle.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark, bells and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "Leaves lifting in a breeze, a lantern swinging on its ring, a bell opening, a moth circling, light growing in the glass. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "spring",
+   "expect": "The first warm evening of spring from the path: young pink leaves among the olive ones, petals on the stepping stones, the six lanterns lit, and a loose handful of lavender-and-cream moths drifting in toward them between the trees; the bench empty and facing us.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "snow",
+   "expect": "The same view on a still winter night: snow along the branches, on the lantern caps, along the bench and between the stones, gold circles of lantern light on the white, a clump of Glowbells still shining, each with a small round cap of snow, and no moths at all.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "night-r2",
+   "expect": "One Glowbell in soft daylight, its bell drawn closed like a folded umbrella, pale and unlit.",
+   "crop": {
+    "x": 26,
+    "y": 58,
+    "w": 732,
+    "h": 1064
+   },
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "night-r2",
+   "expect": "The same Glowbell in lavender dusk, the petal tips loosening and one thread of gold light showing.",
+   "crop": {
+    "x": 790,
+    "y": 58,
+    "w": 732,
+    "h": 1064
+   },
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "night-r2",
+   "expect": "The same Glowbell at night, fully open and glowing warm, its light falling on the two leaves below.",
+   "crop": {
+    "x": 1554,
+    "y": 58,
+    "w": 732,
+    "h": 1064
+   },
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "night-r2",
+   "expect": "The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell, head up toward the light.",
+   "crop": {
+    "x": 2318,
+    "y": 56,
+    "w": 734,
+    "h": 1067
+   },
+   "fit": "cover"
+  },
+  "states.states.state-5": {
+   "art": "night-r2",
+   "expect": "The same Glowbell in pale early morning, light nearly gone, petals folding in, two drops of dew.",
+   "crop": {
+    "x": 3084,
+    "y": 58,
+    "w": 732,
+    "h": 1064
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "looking-up",
+   "expect": "Lying on the grass and looking straight up at night: a ragged round window of big olive and lavender felt leaves lit warm from below by lanterns, and through it a deep indigo sky full of stars with a slim crescent Moon; at the bottom edge the tops of two heads side by side, the player's big dark brown yarn bun and the pink axolotl hatchling's frills.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.settings.setting-2": {
+   "art": "afternoon-r2",
+   "expect": "Bright afternoon in the empty wood: seen from beside one of the trees: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench across the clearing, and one moth asleep on the bark of the nearest trunk.",
+   "crop": "full",
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/LM-02"
+}

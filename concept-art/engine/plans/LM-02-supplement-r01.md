@@ -42,7 +42,7 @@ Sources, inspected by Claude Code on 2026-12-24:
 
 ### 3. What is new
 
-**The bench from behind.** Plain sage boards with worn paint, two honey-wood crosspieces, and no star-flower. It stands on one broad flat stone on the far side of the clearing, facing the path, so whoever is sitting there sees you coming.
+**The bench from behind.** Plain sage boards with worn paint, two honey-wood crosspieces, and no star-flower. It stands on one broad flat stone just outside the ring, on the far side of the clearing, facing the path, so whoever is sitting there sees you coming.
 
 **A whole tree.** A short fat trunk that leans, splits low into two arms, and carries one wide cloud of leaves. It has roots thick enough to sit against. By day a moth sleeps flat against the bark, and you could easily walk past it.
 
@@ -68,7 +68,7 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 - **Side** (supplied; `elevations.elevations.side`): Outline from the side at the same scale: a tree at each end with leaves meeting above and a gap over the middle, two lantern posts, and the bench in profile at the right.
 - **Rear** (supplied; `elevations.elevations.rear`): Outline from behind the bench at the same scale: the plain boarded back with its two crosspieces, lantern posts beyond, trees either side.
 - **From behind the bench** (generate; `elevations.elevations.three-quarter`): Lanternwood at dusk seen from behind and to one side of its bench, a little above a doll's eye height: in the near right the plain back of the bench, rounded sage-green boards with worn paint, two honey-wood crosspieces, honey-wood posts and arms, standing on one broad flat stone; beyond it the oval of grass with its ring of flat rosy stepping stones all the way round, six brass star lanterns just lit on wooden crooks with plum bows spaced around the ring, and on the far side the short stone path leading out between two leaning trees toward open lavender evening; Glowbells and pale flowers along the edge, big olive and lavender leaves overhead. Nobody there.
-- **From above** (supplied; `elevations.plan.floor-plan`): Plan from above: the grass, the ring of stones, the path in, six numbered lantern posts, the bench on its flat stone facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.
+- **From above** (supplied; `elevations.plan.floor-plan`): Plan from above: the grass, the ring of stones, the path in, six lantern posts, the bench on its flat stone just outside the ring, facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.
 - **Through the middle** (supplied; `elevations.section.section`): A cut straight through from the path to the bench: a tree at each side, leaves meeting overhead with the gap in the middle, two lanterns on their posts, a doll lying on the grass with a dashed cone of view up to the stars, and the bench.
 - **Inside a Glowbell** (generate; `elevations.section.cutaway`): One Glowbell on plain parchment with the front of its bell folded back like a curtain, showing a soft round heart of glowing golden wool hanging inside on a short thread; the layered pink-and-cream felt petals thin enough to let the light through; the arched green stem and two broad leaves, and below the ground line a cut through dark felt soil showing a round bulb and pale wool roots.
 - **The Mothkeeper at work** (generate; `elevations.scale.with-resident`): Night, close to one brass star lantern on its crook: the Mothkeeper, exactly as approved, standing quite still with both arms slowly lifted and wide indigo sleeves open like wings, lilac lining showing, heavy-lidded and quietly delighted; one lavender moth settled on a cuff, a second just landing on the other sleeve, a third circling the lantern.
@@ -86,8 +86,8 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 - **A length of the ring** (plate pieces; `construction.modules.module-3`): Four flat rosy stepping stones set close together in a gentle curve, flush in short felt grass with a few tiny flowers in the gaps.
 - **Two night flowers** (plate pieces; `construction.modules.module-4`): A Glowbell and a Moonbell side by side to show the difference: the Glowbell tall with its pink-and-cream bell hanging down and warm light inside, the Moonbell shorter, its two lavender crescent cups standing up, each holding a pale pearl.
 - **Hanging a lantern** (supplied; `construction.openings.door-swing`): Side outline of the Mothkeeper lifting a lantern onto the crook with a long hooked pole, an arc showing the lift.
-- **Ways through** (supplied; `construction.openings.openings`): From above, the ring of stones and the path in, each clear and wide enough for two dolls, and the grass open in the middle for lying down.
-- **Where things attach** (supplied; `construction.attachment.attachment`): Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.
+- **Ways through** (supplied; `construction.openings.openings`): From above, the ring of stones and the path in, clear all the way round with room for two dolls, one on the stones and one on the grass, and two places to lie down in the middle.
+- **Where things attach** (supplied; `construction.attachment.attachment`): Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark, bells and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.
 - **What moves** (supplied; `construction.attachment.moving`): Leaves lifting in a breeze, a lantern swinging on its ring, a bell opening, a moth circling, light growing in the glass. A still version of each for reduced motion.
 
 **Page 3 — A night in the wood, and a winter**
@@ -97,10 +97,10 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 - **Shut for the day** (plate night; `states.states.state-1`): One Glowbell in soft daylight, its bell drawn closed like a folded umbrella, pale and unlit.
 - **Dusk** (plate night; `states.states.state-2`): The same Glowbell in lavender dusk, the petal tips loosening and one thread of gold light showing.
 - **After dark** (plate night; `states.states.state-3`): The same Glowbell at night, fully open and glowing warm, its light falling on the two leaves below.
-- **A visitor** (plate night; `states.states.state-4`): The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell and looking up inside.
+- **A visitor** (plate night; `states.states.state-4`): The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell, head up toward the light.
 - **First light** (plate night; `states.states.state-5`): The same Glowbell in pale early morning, light nearly gone, petals folding in, two drops of dew.
 - **Looking up** (generate; `states.settings.setting-1`): Lying on the grass and looking straight up at night: a ragged round window of big olive and lavender felt leaves lit warm from below by lanterns, and through it a deep indigo sky full of stars with a slim crescent Moon; at the bottom edge the tops of two heads side by side, the player's big dark brown yarn bun and the pink axolotl hatchling's frills.
-- **An ordinary afternoon** (generate; `states.settings.setting-2`): Bright afternoon in the empty wood: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench facing us, and one moth asleep on the bark of the nearest tree.
+- **An ordinary afternoon** (generate; `states.settings.setting-2`): Bright afternoon in the empty wood: seen from beside one of the trees: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench across the clearing, and one moth asleep on the bark of the nearest trunk.
 - **Production notes** (`states.production-notes.text`): Sizes and placement are provisional. Moths come from spring to autumn, and never have to. Moonbells sleep in winter. Lanterns and Glowbells keep a steady light, with no flicker.
 
 ### 5. Palette

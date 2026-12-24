@@ -76186,20 +76186,20 @@
      "commit": "03d55343273ea19cf7803af15efe1f337b0196a9"
     }
    ],
-   "brief": "LM-02-r01 · Lanternwood — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-02-lanternwood.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/characters/CH-19-identity-turnaround-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/WLD-002-anatomy-motion-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/BOT-020-species-study-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/BOT-029-species-study-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/companions/CH-07-hatchling-turnaround-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/places/PRP-008-light-and-mount-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/game-design.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/living-rhythm.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/narrative/Volume-II-Wider-Community.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/decisions.md@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/engine/coverage.json@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/studio/templates/architecture-documentation.layout.json@03d55343273ea19cf7803af15efe1f337b0196a9\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.\nmaterials: Ridged brown felt bark flecked with gold thread; thick lobed felt leaves; muted brass with amber painted glass and cream stars; warm wood crooks; plum velvet bows; pink-and-cream felt petals thin enough to glow; golden wool; sage-green painted boards, worn; flat rosy stones. Matte, visible fibre.\nscale: Beside a 1.7 m doll: lantern post 2.7 m with the lantern's foot at 2.0 m, lantern 0.45 m, Glowbells 0.6 to 1.0 m, bench 1.9 m wide with a 0.5 m seat, grass 6 by 4.5 m, ring 0.9 m wide, gap in the leaves 4 m. Starting proportions, not measurements.\nstates: First moths of spring; winter snow with no moths; a Glowbell shut by day, loosening at dusk, open and lit, visited by a moth, folding at first light; stargazing through the leaves; an ordinary afternoon with lanterns out.\nclearances: Ring and path two dolls wide; lanterns above every head; grass open for two to lie down; bench facing the path.\nvariation: Season, hour and which moths have come. The trees, posts, bench and ring never change.\nsourceStatus: Adds to the approved LM-02 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "brief": "LM-02-r01 · Lanternwood — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-02-lanternwood.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/characters/CH-19-identity-turnaround-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/WLD-002-anatomy-motion-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/BOT-020-species-study-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/environment/BOT-029-species-study-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/companions/CH-07-hatchling-turnaround-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/places/PRP-008-light-and-mount-r01.png@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/game-design.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/living-rhythm.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/narrative/Volume-II-Wider-Community.md@03d55343273ea19cf7803af15efe1f337b0196a9\ndesign/decisions.md@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/engine/coverage.json@03d55343273ea19cf7803af15efe1f337b0196a9\nconcept-art/studio/templates/architecture-documentation.layout.json@03d55343273ea19cf7803af15efe1f337b0196a9\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.\nmaterials: Ridged brown felt bark flecked with gold thread; thick lobed felt leaves; muted brass with amber painted glass and cream stars; warm wood crooks; plum velvet bows; pink-and-cream felt petals thin enough to glow; golden wool; sage-green painted boards, worn; flat rosy stones. Matte, visible fibre.\nscale: Beside a 1.7 m doll: lantern post 2.7 m with the lantern's foot at 2.0 m, lantern 0.45 m, Glowbells 0.6 to 1.0 m, bench 1.9 m wide with a 0.5 m seat, grass 6 by 4.5 m, ring 0.9 m wide, gap in the leaves 4 m. Starting proportions, not measurements.\nstates: First moths of spring; winter snow with no moths; a Glowbell shut by day, loosening at dusk, open and lit, visited by a moth, folding at first light; stargazing through the leaves; an ordinary afternoon with lanterns out.\nclearances: Clear all the way round the ring with room for two dolls, one on the stones and one on the grass; lanterns above every head; grass open for two to lie down; bench just outside the ring, facing the path.\nvariation: Season, hour and which moths have come. The trees, posts, bench and ring never change.\nsourceStatus: Adds to the approved LM-02 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
    "briefError": null,
    "purpose": "supplement",
    "assignment": "LM-02-supplement",
    "sha256": {
-    "json": "95f005431295a4420ed4e8516ebf3bad06db7403e45882fed44e4409d9c5ca07",
-    "markdown": "23662b2b072b9a97101d2db34dca14b39ce1a0080faa02590cbbbdc0d4ae27d0"
+    "json": "38125cde6176ced81fed830a9065e5e7b34965d35d1daeb30becd7d794dd262e",
+    "markdown": "2bc8122ddaacac13e91cc9b73c8daa8bcd9350791856dcbebecd820f4a24ae11"
    },
    "spec": {
     "identity": "Lanternwood exactly as on the approved LM-02 sheet: a small round clearing in old woodland, a ring of flat rosy stepping stones round a patch of grass, a short stone path leading in. Stout leaning trees with ridged brown felt bark flecked with gold thread; big lobed felt leaves, olive and gold with lavender-pink among them, meeting overhead with one gap over the grass. Six muted brass six-sided lanterns with amber glass and one cream star on each side, each hung by one ring from a wooden shepherd's crook with a plum bow. Glowbells on tall arched stems, one hanging pink-and-cream bell each, lit warm from inside. One bench with rounded sage-green boards, honey-wood arms and posts, a yellow star-flower on the front of its back and a plain reverse, on the far side facing the path. Pale pink and white flowers with gold centres, silver moonleaf, violet mossy stones. Celestial Folkcraft felt, wool, wood and brass, matte visible fibre, steady soft light. No text.",
     "materials": "Ridged brown felt bark flecked with gold thread; thick lobed felt leaves; muted brass with amber painted glass and cream stars; warm wood crooks; plum velvet bows; pink-and-cream felt petals thin enough to glow; golden wool; sage-green painted boards, worn; flat rosy stones. Matte, visible fibre.",
     "scale": "Beside a 1.7 m doll: lantern post 2.7 m with the lantern's foot at 2.0 m, lantern 0.45 m, Glowbells 0.6 to 1.0 m, bench 1.9 m wide with a 0.5 m seat, grass 6 by 4.5 m, ring 0.9 m wide, gap in the leaves 4 m. Starting proportions, not measurements.",
     "states": "First moths of spring; winter snow with no moths; a Glowbell shut by day, loosening at dusk, open and lit, visited by a moth, folding at first light; stargazing through the leaves; an ordinary afternoon with lanterns out.",
-    "clearances": "Ring and path two dolls wide; lanterns above every head; grass open for two to lie down; bench facing the path.",
+    "clearances": "Clear all the way round the ring with room for two dolls, one on the stones and one on the grass; lanterns above every head; grass open for two to lie down; bench just outside the ring, facing the path.",
     "variation": "Season, hour and which moths have come. The trees, posts, bench and ring never change.",
     "sourceStatus": "Adds to the approved LM-02 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
    },
@@ -76247,13 +76247,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-02-supplement-r01.guide.json",
-    "sha256": "0d0337a90f1a4102e0c9bc961faa904502411dd40bd782331e90336549bdae10",
+    "sha256": "119a64615d65a65a39b8899582a0b0888c60d818a33f8008cc24fe26d8ba2dcd",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-02-supplement-r01",
-     "planSha256": "23662b2b072b9a97101d2db34dca14b39ce1a0080faa02590cbbbdc0d4ae27d0",
+     "planSha256": "2bc8122ddaacac13e91cc9b73c8daa8bcd9350791856dcbebecd820f4a24ae11",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -76456,7 +76456,7 @@
        "mode": "supplied",
        "label": "From above",
        "required": true,
-       "subject": "Plan from above: the grass, the ring of stones, the path in, six numbered lantern posts, the bench on its flat stone facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.",
+       "subject": "Plan from above: the grass, the ring of stones, the path in, six lantern posts, the bench on its flat stone just outside the ring, facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.",
        "purpose": "From above",
        "from": "LM-02 supplement plan §4",
        "references": [
@@ -76623,7 +76623,7 @@
        "mode": "supplied",
        "label": "Ways through",
        "required": true,
-       "subject": "From above, the ring of stones and the path in, each clear and wide enough for two dolls, and the grass open in the middle for lying down.",
+       "subject": "From above, the ring of stones and the path in, clear all the way round with room for two dolls, one on the stones and one on the grass, and two places to lie down in the middle.",
        "purpose": "Ways through",
        "from": "LM-02 supplement plan §4",
        "references": [
@@ -76635,7 +76635,7 @@
        "mode": "supplied",
        "label": "Where things attach",
        "required": true,
-       "subject": "Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.",
+       "subject": "Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark, bells and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.",
        "purpose": "Where things attach",
        "from": "LM-02 supplement plan §4",
        "references": [
@@ -76717,7 +76717,7 @@
        "mode": "plate",
        "label": "A visitor",
        "required": true,
-       "subject": "The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell and looking up inside.",
+       "subject": "The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell, head up toward the light.",
        "purpose": "A visitor",
        "from": "LM-02 supplement plan §4",
        "group": "night",
@@ -76755,7 +76755,7 @@
        "mode": "generate",
        "label": "An ordinary afternoon",
        "required": true,
-       "subject": "Bright afternoon in the empty wood: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench facing us, and one moth asleep on the bark of the nearest tree.",
+       "subject": "Bright afternoon in the empty wood: seen from beside one of the trees: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench across the clearing, and one moth asleep on the bark of the nearest trunk.",
        "purpose": "An ordinary afternoon",
        "from": "LM-02 supplement plan §4",
        "references": [

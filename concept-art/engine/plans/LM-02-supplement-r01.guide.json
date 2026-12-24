@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "LM-02-supplement-r01",
-  "planSha256": "23662b2b072b9a97101d2db34dca14b39ce1a0080faa02590cbbbdc0d4ae27d0",
+  "planSha256": "2bc8122ddaacac13e91cc9b73c8daa8bcd9350791856dcbebecd820f4a24ae11",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {
@@ -205,7 +205,7 @@
       "mode": "supplied",
       "label": "From above",
       "required": true,
-      "subject": "Plan from above: the grass, the ring of stones, the path in, six numbered lantern posts, the bench on its flat stone facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.",
+      "subject": "Plan from above: the grass, the ring of stones, the path in, six lantern posts, the bench on its flat stone just outside the ring, facing the path, trees round the edge, and a dashed line for the gap in the leaves. Placement is provisional.",
       "purpose": "From above",
       "from": "LM-02 supplement plan §4",
       "references": [
@@ -372,7 +372,7 @@
       "mode": "supplied",
       "label": "Ways through",
       "required": true,
-      "subject": "From above, the ring of stones and the path in, each clear and wide enough for two dolls, and the grass open in the middle for lying down.",
+      "subject": "From above, the ring of stones and the path in, clear all the way round with room for two dolls, one on the stones and one on the grass, and two places to lie down in the middle.",
       "purpose": "Ways through",
       "from": "LM-02 supplement plan §4",
       "references": [
@@ -384,7 +384,7 @@
       "mode": "supplied",
       "label": "Where things attach",
       "required": true,
-      "subject": "Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.",
+      "subject": "Places where separate pieces go: lanterns on their hooks, moths on lantern caps, bark, bells and sleeves, seats on the bench, two places to lie on the grass, snow on leaves, lantern caps, bench and bells.",
       "purpose": "Where things attach",
       "from": "LM-02 supplement plan §4",
       "references": [
@@ -466,7 +466,7 @@
       "mode": "plate",
       "label": "A visitor",
       "required": true,
-      "subject": "The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell and looking up inside.",
+      "subject": "The same Glowbell at night, still glowing, one lavender-and-cream moth holding on to the rim of the bell, head up toward the light.",
       "purpose": "A visitor",
       "from": "LM-02 supplement plan §4",
       "group": "night",
@@ -504,7 +504,7 @@
       "mode": "generate",
       "label": "An ordinary afternoon",
       "required": true,
-      "subject": "Bright afternoon in the empty wood: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench facing us, and one moth asleep on the bark of the nearest tree.",
+      "subject": "Bright afternoon in the empty wood: seen from beside one of the trees: sun through the leaves in soft patches on the grass, lanterns unlit, Glowbells folded shut, the bench across the clearing, and one moth asleep on the bark of the nearest trunk.",
       "purpose": "An ordinary afternoon",
       "from": "LM-02 supplement plan §4",
       "references": [
