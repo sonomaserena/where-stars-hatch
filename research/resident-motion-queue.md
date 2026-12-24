@@ -6,7 +6,7 @@
 
 - **One resident at a time.** The next request goes out once the last set is viewed and filed.
 - **Small flaws get a note, not a retake.** Ask again only when a flaw hides the thing we needed to see, or changes who the character is.
-- **Everyone gets the same four takes:** the study (30 s), the turnaround (10 s), the face (15 s) and the loops (about 20 s). Then two or three shorts of the things only they do.
+- **One long clip and two short ones** (founder direction, December 24, 2026: eight clips a person is too much for the usage limits). The long one is about 20 seconds: the thing they're best known for, then a few steps and a hello. The two shorts are the other things only they do. Skip the turnaround, the face take and the loops. The approved sheets already show every side and every face, and the walk, hello, sitting and standing are shared by everyone. The Angler's own movements came mostly from his making room and snagged line. Wisp can't share the walk, so one of Wisp's three shows them drifting.
 - **Muse first, then Google Flow.** When Muse's video limit stops a resident partway, Serena finishes it in Flow on her Google AI Plus plan (founder direction, December 23, 2026). She uploads pictures, then sends one prompt per clip. What to upload and paste is in [google-flow](google-flow/README.md).
 - **Reread first.** Before writing a request, open that resident's chapter in the [Character Bible](../design/narrative/README.md) and both approved sheets. The notes below are a plan, not a finished brief.
 
@@ -66,4 +66,4 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | December 23, 2026 | Clover | None. [Seven prompts for the Gemini app](google-flow/CH-23-clover.md), since Flow is out of credits | Seven back from Serena, viewed and filed the same day. No retakes. |
 | December 23, 2026 | Peregrine | None. [Seven prompts for the Gemini app](google-flow/CH-24-peregrine.md) | Seven back from Serena the same day, viewed and filed December 24. No retakes. |
 | December 24, 2026 | Fern | None. [Eight prompts for the Gemini app](google-flow/CH-25-fern.md) | Eight back from Serena the same day, viewed and filed. No retakes. |
-| December 24, 2026 | Nettle | None. [Eight prompts for the Gemini app](google-flow/CH-26-nettle.md) | Ready for Serena |
+| December 24, 2026 | Nettle | None. [One long clip and two short ones for the Gemini app](google-flow/CH-26-nettle.md) | Ready for Serena |

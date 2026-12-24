@@ -73,7 +73,7 @@ This short brief is for timing one movement. To meet a whole character, ask for 
 
 ## The motion study
 
-Approved by the founder on December 22, 2026 ([D-076](../design/decisions.md#d-076--the-motion-study-joins-the-workshop)). Pilcrow wrote the template after making the first two, for the bunny Hatchling (CH-06) and Budling (CH-28). Use it for every new character study: Hatchlings, Budlings, Blooms, residents and playable characters. The residents go one at a time, in [this order](resident-motion-queue.md).
+Approved by the founder on December 22, 2026 ([D-076](../design/decisions.md#d-076--the-motion-study-joins-the-workshop)). Pilcrow wrote the template after making the first two, for the bunny Hatchling (CH-06) and Budling (CH-28). Use it for every new character study: Hatchlings, Budlings, Blooms, residents and playable characters. The residents go one at a time, in [this order](resident-motion-queue.md). From Nettle on, a resident gets a shorter set, one long clip and two short ones, described there.
 
 The study shows how a whole character moves, for whoever models and rigs it. The short brief above times one movement. Start with the study, then ask for a short clip of any movement that needs measuring.
 

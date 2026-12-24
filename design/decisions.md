@@ -559,6 +559,8 @@ All four hatchlings have drifted, not only the axolotl ([side by side](look-chec
 
 The two bunny clips stand as made. This doesn't approve them as art, order retakes, or authorize spending beyond the subscription.
 
+**Residents, December 24, 2026. Founder direction.** Eight clips a person was too much to manage under the usage limits. From Nettle on, each resident gets [one long clip and two short ones](../research/resident-motion-queue.md#how-it-runs).
+
 ## D-077 · The felt axolotl joins the game
 
 **December 22, 2026. Serena said yes to putting her in the game and on the private test page. She accepted the look on her phone the same day: "She looks so good!" She hasn't yet said how smoothly it runs.** The axolotl Hatchling is now the [felt axolotl](../experiments/felt-axolotl/README.md), in place of `hatchling-axolotl.glb`, which stays in the repository unused.
