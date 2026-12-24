@@ -1,4 +1,4 @@
-// The look-dev room's private page. Publish only with Serena's OK: bash publish.sh
+// The look-dev room's private page. Published by .github/workflows/deploy-lookdev-room.yml, with Serena's OK.
 {
   "name": "wsh-lookdev-room",
   "main": "worker.js",

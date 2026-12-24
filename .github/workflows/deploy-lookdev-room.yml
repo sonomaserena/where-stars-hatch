@@ -1,0 +1,46 @@
+# Puts the look-dev room (experiments/lookdev-room/) on its own private Cloudflare Worker, wsh-lookdev-room, with Serena's OK
+# (December 24, 2026). GitHub's network leaves wrangler's upload ticket alone, as in deploy.yml. It never touches the game.
+# The lock's key, GATE_KEY, is set apart from this by experiments/lookdev-room/key.py: these logs are public.
+name: Deploy the look-dev room
+
+on:
+  push:
+    branches: [lookdev-pbr]
+    paths:
+      - 'experiments/lookdev-room/**'
+      - '.github/workflows/deploy-lookdev-room.yml'
+
+concurrency:
+  group: lookdev-room-deploy
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+      - name: Test and build
+        run: |
+          (cd game && npm ci --no-audit --no-fund)
+          cd experiments/lookdev-room
+          node check.mjs
+          node --test gate.test.mjs
+          bash build.sh
+      - name: Deploy
+        working-directory: experiments/lookdev-room
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 4a2df916bb8abcd3bd9d13d9c043ca3e
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.172.1 deploy
+      - name: Check it's closed to visitors without the key
+        run: |
+          for i in 1 2 3 4 5 6; do code=$(curl -s -o /dev/null -w '%{http_code}' https://wsh-lookdev-room.neptune-archives.workers.dev/doll.glb); [ "$code" = 404 ] && break; sleep 5; done
+          echo "Without the key: $code"; [ "$code" = 404 ]

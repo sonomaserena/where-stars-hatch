@@ -28,4 +28,4 @@ The library's knit is a fine, flat jersey next to Mrs. Birdsong's cable knit, an
 
 Checked in a desktop browser pretending to be a phone, with software drawing. **Speed, warmth and memory on a real iPhone or iPad haven't been measured.** The library's maps alone take about 120 MB of graphics memory.
 
-`bash publish.sh --new` puts it on a locked Cloudflare page, `wsh-lookdev-room`. Publish only with Serena's OK. The lock was tested on this machine: no key, no page and no files.
+Its private page is `wsh-lookdev-room` on Cloudflare, published with Serena's OK on December 24, 2026. Pushing a change to `lookdev-pbr` republishes it through `.github/workflows/deploy-lookdev-room.yml`. `python3 key.py` makes new links. Serena's link and the guest link (made for Gemini) are separate: raise `GUEST_ROUND` in `worker.js` to shut guests out without touching hers. `node --test gate.test.mjs` checks the lock.
