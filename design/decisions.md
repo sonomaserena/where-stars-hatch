@@ -1036,4 +1036,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Meshy:** nine models, 210 credits (six trunks at 20, three props at 30). 1,955 were left. Records are beside each model in `assets/trees`, `assets/lantern`, `assets/stone` and `assets/mushrooms`.
 - **Her worry about winter:** with every tree bare, "I worry if it'll make winter in the game 'ugly'."
 - **Recommended:** keep the six trees bare, as their sheets have them, and dress them in wool snow, icicles and lantern light. Bushes keep some leaves and red berries. That much is built in the room. Then add **one** evergreen, not several winter trees. The [visual spec](visual-spec.md) already asks for evergreens in winter, and COL-026 paints dark spruces behind the cottage. It needs its own approved sheet first.
-- **Not decided:** the evergreen, and when any of this goes in the garden.
+- **Not decided:** the evergreen, and when any of this goes in the garden. (Both are taken further in D-115.)
+
+## D-115 · The dressed trees accepted, and one evergreen planned
+
+**December 24, 2026. Founder direction.** Serena went through every tree and bush with the carved trunks, lights and winter snow: "they all still look lovely in all seasons and the bushes! Yes write the concept plan for the evergreen."
+
+- **Accepted in the look-dev room:** the six trees and three bushes, in all four seasons. She hasn't yet said to put them in the garden.
+- **One evergreen, T07,** with a [saved plan](../concept-art/engine/plans/T07-species-turnaround-r01.md). It's a plump felt spruce whose tips are little mittens, with a flopped top like a nightcap and a dry hollow at the foot. It's the only evergreen species, so the other trees' bare winters stay special.
+- **Working name:** Mitten Spruce, chosen by Claude. She can change it. The number stays.
+- **COL-001 and COL-026 stay as accepted,** with six trees. T07 isn't added to them.
+- **Next:** its sheet is drawn from the plan and shown to her. Nothing is modelled, spent or put in the game by this.

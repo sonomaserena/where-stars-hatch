@@ -1,0 +1,159 @@
+{
+ "plan": "T07-species-turnaround-r01",
+ "family": "environment-tree@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "look-closer": 3,
+   "modules": 6,
+   "materials": 9
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "from": "T07 species turnaround plan §4",
+ "consistency": "The Mitten Spruce, one plump handmade evergreen. Deep blue-green matte felt in five overlapping, slightly uneven tiers of drooping boughs, the lowest nearly touching the ground. Every bough ends in rounded stuffed-felt tips shaped like mittens, one broad paddle and one small thumb, with short slanting stitches in lighter green thread instead of needles. The top is one soft stuffed tip that flops over like the end of a nightcap, to the left as you face the front of the tree. One longer bough reaches out to the right from the fourth tier, its end bare wood with a single upturned mitten. At the front only, a little left of centre, two low boughs part on a small dark hollow against a stout, straight, carved brown trunk. Fat little cones hang near the top three shoulders. The shape and the deep green never change with the season. Celestial Folkcraft felt and painted wood, matte visible fibre, soft light. No text.",
+ "references": [
+  {
+   "id": "seasons",
+   "path": "concept-art/environment/COL-026-overview-r01.png",
+   "role": "Accepted four-season garden: the dusty blue-green of the far-off spruces beside the chimney, and the colour of snow and its lavender shade. Use the colour and mood, not their thin pointed shape.",
+   "required": true
+  },
+  {
+   "id": "woodland",
+   "path": "concept-art/environment/T04-species-turnaround-r01.png",
+   "role": "Accepted Woodland Tree, for the way a tree is drawn, its carved bark and its ground shadow. Do not copy its flat leaves, open trunk or tiers.",
+   "required": true
+  },
+  {
+   "id": "holiday",
+   "path": "concept-art/environment/COL-028-overview-r01.png",
+   "role": "Accepted Holiday Kit: the full, low-skirted conifer in its Mounting panel, and its muted lights, ornaments and linen bows. Do not copy its real needles, the cottage or the scene.",
+   "required": true
+  },
+  {
+   "id": "trees",
+   "path": "concept-art/environment/trees-and-ground-cover.png",
+   "role": "The six garden trees together, for the shared handmade manner. None of them is this tree.",
+   "required": false
+  },
+  {
+   "id": "lantern",
+   "path": "concept-art/places/PRP-008-light-and-mount-r01.png",
+   "role": "Accepted brass star lantern. Keep it exactly; hang it by wool cord, not by its bracket.",
+   "required": true
+  },
+  {
+   "id": "player",
+   "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+   "role": "Player doll, for size.",
+   "required": false
+  },
+  {
+   "id": "fox",
+   "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+   "role": "Accepted fox hatchling, for size in the hollow. Keep it exactly.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "seasons",
+    "woodland",
+    "holiday"
+   ],
+   "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+   "match": "identity.turnaround.front"
+  },
+  "supplied": {
+   "references": [
+    "woodland"
+   ],
+   "exclude": "Shading, foliage drawn in full, measurements. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "identity.overlays.cozy-on": {
+   "references": [
+    "seasons",
+    "woodland",
+    "lantern"
+   ]
+  },
+  "identity.overlays.festive-on": {
+   "references": [
+    "seasons",
+    "holiday"
+   ]
+  },
+  "construction.modules.piece-6": {
+   "references": [
+    "woodland",
+    "lantern"
+   ]
+  },
+  "construction.scale.with-resident": {
+   "references": [
+    "seasons",
+    "woodland",
+    "player",
+    "fox"
+   ]
+  },
+  "construction.scale.grove": {
+   "references": [
+    "seasons",
+    "woodland",
+    "trees"
+   ]
+  }
+ },
+ "text": {
+  "identity.header.title": "T07 — Mitten Spruce",
+  "identity.header.kicker": "SPECIES TURNAROUND · R01",
+  "identity.footer.status": "T07 species turnaround r01 · approved plan · proportions illustrative.",
+  "identity.sidebar.identity-text": "The garden's one evergreen. Every bough ends in a small felt mitten, and it keeps its green when the other trees are bare.",
+  "identity.sidebar.silhouette-text": "Five loose skirts nearly to the ground, a soft tip flopped over like a nightcap, and one long bough on the other side.",
+  "identity.sidebar.feeling-text": "Coming round the corner in the snow and finding something green, with a dry place underneath.",
+  "identity.sidebar.seasonal-text": "Pale new tips in spring, ripe cones in autumn, wool snow in winter. The shape and the deep green stay the same.",
+  "identity.sidebar.sources-text": "T07 species turnaround r01 · source ff4e161 · COL-026, COL-028, T04, PRP-008 · D-022, D-114, D-115.",
+  "identity.turnaround.note": "Same tree · one ground line · illustrative views",
+  "identity.seasons.note": "Same tree, same view",
+  "identity.overlays.note": "Lantern and holiday · off and on",
+  "construction.structure.note": "Illustrative construction · not measured",
+  "construction.scale.note": "Beside a doll · from across the garden",
+  "construction.modules.note": "Repeated pieces and parts",
+  "construction.materials.note": "Exact values from the plan",
+  "construction.handoff.text": "Trunk, tiers, cones, snow, lantern and dressing are separate pieces. Keep the gaps and the hollow open. Goes to the look-dev room before the garden."
+ },
+ "groups": {},
+ "brief": {
+  "code": "T07",
+  "revision": 1,
+  "category": "tree",
+  "title": "Mitten Spruce — species turnaround",
+  "materials": "Matte stuffed wool felt in deep and dusty spruce green with lighter thread stitches; painted carved brown wood; small honey-brown wooden cones; carded-wool snow with lavender shade; brass star lantern on brown wool cord; muted linen, carved wood and cream ceramic for the holiday layer.",
+  "scale": "With tree height H: lowest skirt 0.80H across, hem 0.08H off the ground, hollow 0.16H high and 0.20H wide, player doll 0.33H. Starting proportions, not measurements.",
+  "states": "Spring, summer, autumn, winter; cozy lantern off and on; holiday dressing off and on.",
+  "clearances": "Dark gaps stay open between the five tiers. The front hollow stays open and free of snow. The lantern hangs clear of every other bough. Static tree, nothing rigged.",
+  "variation": "New tips, cones and wool snow by season; removable lantern; removable holiday dressing. Shape and deep green never change.",
+  "sourceStatus": "First art for the evergreen. Rules from D-022, D-114 and D-115. Plan approved under D-066 and the founder's direction of 2026-12-21. No artwork generated and no game change.",
+  "sourceCommit": "ff4e161",
+  "references": [
+   "concept-art/environment/COL-026-overview-r01.png",
+   "concept-art/environment/T04-species-turnaround-r01.png",
+   "concept-art/environment/COL-028-overview-r01.png",
+   "concept-art/environment/trees-and-ground-cover.png",
+   "concept-art/places/PRP-008-light-and-mount-r01.png",
+   "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+   "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+   "design/decisions.md",
+   "design/visual-spec.md",
+   "design/celestial-folkcraft.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/environment-tree.layout.json"
+  ]
+ }
+}

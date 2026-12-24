@@ -89,6 +89,15 @@
       ]
     },
     {
+      "id": "T07",
+      "name": "Mitten Spruce",
+      "category": "tree",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/visual-spec.md",
+      "note": "The garden's one evergreen (D-115). Working name. Not part of the accepted six-tree sheets COL-001 and COL-026."
+    },
+    {
       "id": "G01",
       "name": "Meadow Grass",
       "category": "ground",
@@ -3099,6 +3108,24 @@
       "referencePaths": [
         "concept-art/environment/T06-species-turnaround-r01.png"
       ]
+    },
+    {
+      "id": "T07-species-turnaround",
+      "code": "T07",
+      "purpose": "species-turnaround",
+      "category": "tree",
+      "subjects": [
+        "T07"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/T07-species-turnaround-r01.md"
+      ],
+      "specification": "design/visual-spec.md",
+      "note": "First art for the evergreen: every side, four seasons, lantern and holiday layers, parts and size."
     },
     {
       "id": "G01-patch-study",

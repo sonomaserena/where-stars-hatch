@@ -4,17 +4,17 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "dd0714fd2ba50f67ea85535175428d58b402557b03f6011c32b0492073a7facc",
+   "sha256": "ae0270f40644804a907d1b20d705a76d7de1905800a72927a528a82e56d1cb5f",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
   "coverage": {
    "path": "concept-art/engine/coverage.json",
-   "sha256": "4fb21efae84b22adf93b9abf7086fbbf0b9366eff8df3344ffdece14468fc5d4"
+   "sha256": "95057461b5b9f868e8577a43c8a9c78ef3fbb2a1a9479d1bcc22a07722233fca"
   },
   "plans": {
-   "count": 235,
-   "sha256": "2c824ed8a9b13ef2ab194d48eb175beac571e04edbb7d58e4bcb7e58eae88841"
+   "count": 236,
+   "sha256": "48e8ee732f6e244dfd6e7d72bde36b14c929b132b18b79512c4b3daddd151e52"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -33,7 +33,7 @@
   "tree": {
    "category": "Species turnaround",
    "referenceIndex": "CF-01, CF-06B; founder-supplied Trees & Ground Cover master sheet (verify authorized source and register actual image when available)",
-   "required": "T01 Cloudblossom Tree; T02 Lantern Willow; T03 Orchard Apple Tree; T04 Woodland Tree; T05 Whispering Tree; T06 Moonleaf Tree. All six require individual production-aware species coverage; verify existing founder sheets at authorized source before generating or revising.",
+   "required": "T01 Cloudblossom Tree; T02 Lantern Willow; T03 Orchard Apple Tree; T04 Woodland Tree; T05 Whispering Tree; T06 Moonleaf Tree; T07 Mitten Spruce (evergreen, D-115). All seven require individual production-aware species coverage; verify existing founder sheets at authorized source before generating or revising.",
    "panels": "Front, rear, left and right on one ground line; three-quarter; same tree in all four seasons; bare branching, reusable cluster, overlay off/on. Preserve the species-specific trunk, crown silhouette, foliage and seasonal behavior from the master and accepted individual sheets.",
    "status": "reference indexed; production coverage open"
   },
@@ -330,6 +330,23 @@
    "output": [
     "concept-art/environment/T06-species-turnaround-r01.png"
    ],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "environment-tree@1"
+  },
+  "T07-species-turnaround": {
+   "plans": [
+    {
+     "id": "T07-species-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/T07-species-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -5117,7 +5134,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 33
+   "info": 34
   },
   "issues": [
    {
@@ -5350,6 +5367,13 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "T07-species-turnaround",
+    "text": "Plan T07-species-turnaround-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

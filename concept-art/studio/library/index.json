@@ -88051,6 +88051,747 @@
    }
   },
   {
+   "id": "T07-species-turnaround-r01",
+   "code": "T07",
+   "revision": 1,
+   "category": "tree",
+   "title": "Mitten Spruce — species turnaround",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/T07-species-turnaround-r01.md",
+   "json": "concept-art/engine/plans/T07-species-turnaround-r01.json",
+   "references": [
+    {
+     "path": "concept-art/environment/COL-026-overview-r01.png",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/environment/T04-species-turnaround-r01.png",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/environment/COL-028-overview-r01.png",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/environment/trees-and-ground-cover.png",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/places/PRP-008-light-and-mount-r01.png",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "design/celestial-folkcraft.md",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    },
+    {
+     "path": "concept-art/studio/templates/environment-tree.layout.json",
+     "commit": "ff4e16163544d300c20e9d53d783c5c25ff100e5"
+    }
+   ],
+   "brief": "T07-r01 · Mitten Spruce — species turnaround\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/environment/COL-026-overview-r01.png@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/environment/T04-species-turnaround-r01.png@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/environment/COL-028-overview-r01.png@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/environment/trees-and-ground-cover.png@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/places/PRP-008-light-and-mount-r01.png@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/wardrobe/CH-10-player-base-and-skin-tones.png@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/companions/CH-04-hatchling-turnaround-r01.png@ff4e16163544d300c20e9d53d783c5c25ff100e5\ndesign/decisions.md@ff4e16163544d300c20e9d53d783c5c25ff100e5\ndesign/visual-spec.md@ff4e16163544d300c20e9d53d783c5c25ff100e5\ndesign/celestial-folkcraft.md@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/engine/coverage.json@ff4e16163544d300c20e9d53d783c5c25ff100e5\nconcept-art/studio/templates/environment-tree.layout.json@ff4e16163544d300c20e9d53d783c5c25ff100e5\nFront, rear, left and right on one ground line; three-quarter; same tree in all four seasons; bare branching, reusable cluster, overlay off/on. Preserve the species-specific trunk, crown silhouette, foliage and seasonal behavior from the master and accepted individual sheets.\nidentity: The Mitten Spruce, one plump handmade evergreen. Deep blue-green matte felt in five overlapping, slightly uneven tiers of drooping boughs, the lowest nearly touching the ground. Every bough ends in rounded stuffed-felt tips shaped like mittens, one broad paddle and one small thumb, with short slanting stitches in lighter green thread instead of needles. The top is one soft stuffed tip that flops over like the end of a nightcap, to the left as you face the front of the tree. One longer bough reaches out to the right from the fourth tier, its end bare wood with a single upturned mitten. At the front only, a little left of centre, two low boughs part on a small dark hollow against a stout, straight, carved brown trunk. Fat little cones hang near the top three shoulders. The shape and the deep green never change with the season. Celestial Folkcraft felt and painted wood, matte visible fibre, soft light. No text.\nmaterials: Matte stuffed wool felt in deep and dusty spruce green with lighter thread stitches; painted carved brown wood; small honey-brown wooden cones; carded-wool snow with lavender shade; brass star lantern on brown wool cord; muted linen, carved wood and cream ceramic for the holiday layer.\nscale: With tree height H: lowest skirt 0.80H across, hem 0.08H off the ground, hollow 0.16H high and 0.20H wide, player doll 0.33H. Starting proportions, not measurements.\nstates: Spring, summer, autumn, winter; cozy lantern off and on; holiday dressing off and on.\nclearances: Dark gaps stay open between the five tiers. The front hollow stays open and free of snow. The lantern hangs clear of every other bough. Static tree, nothing rigged.\nvariation: New tips, cones and wool snow by season; removable lantern; removable holiday dressing. Shape and deep green never change.\nsourceStatus: First art for the evergreen. Rules from D-022, D-114 and D-115. Plan approved under D-066 and the founder's direction of 2026-12-21. No artwork generated and no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "species-turnaround",
+   "assignment": "T07-species-turnaround",
+   "sha256": {
+    "json": "c2ff41a7424afecb7ceba3bdad49ddcede85a30209f2290c34a7a1417aec8760",
+    "markdown": "922c2b307d0a148607c841dd8d92adc50b6e674afe57be6ba927bbb5193aa0eb"
+   },
+   "spec": {
+    "identity": "The Mitten Spruce, one plump handmade evergreen. Deep blue-green matte felt in five overlapping, slightly uneven tiers of drooping boughs, the lowest nearly touching the ground. Every bough ends in rounded stuffed-felt tips shaped like mittens, one broad paddle and one small thumb, with short slanting stitches in lighter green thread instead of needles. The top is one soft stuffed tip that flops over like the end of a nightcap, to the left as you face the front of the tree. One longer bough reaches out to the right from the fourth tier, its end bare wood with a single upturned mitten. At the front only, a little left of centre, two low boughs part on a small dark hollow against a stout, straight, carved brown trunk. Fat little cones hang near the top three shoulders. The shape and the deep green never change with the season. Celestial Folkcraft felt and painted wood, matte visible fibre, soft light. No text.",
+    "materials": "Matte stuffed wool felt in deep and dusty spruce green with lighter thread stitches; painted carved brown wood; small honey-brown wooden cones; carded-wool snow with lavender shade; brass star lantern on brown wool cord; muted linen, carved wood and cream ceramic for the holiday layer.",
+    "scale": "With tree height H: lowest skirt 0.80H across, hem 0.08H off the ground, hollow 0.16H high and 0.20H wide, player doll 0.33H. Starting proportions, not measurements.",
+    "states": "Spring, summer, autumn, winter; cozy lantern off and on; holiday dressing off and on.",
+    "clearances": "Dark gaps stay open between the five tiers. The front hollow stays open and free of snow. The lantern hangs clear of every other bough. Static tree, nothing rigged.",
+    "variation": "New tips, cones and wool snow by season; removable lantern; removable holiday dressing. Shape and deep green never change.",
+    "sourceStatus": "First art for the evergreen. Rules from D-022, D-114 and D-115. Plan approved under D-066 and the founder's direction of 2026-12-21. No artwork generated and no game change."
+   },
+   "palette": [
+    {
+     "name": "Deep spruce",
+     "hex": "#2E4A3A",
+     "basis": "The green printed on COL-028's palette"
+    },
+    {
+     "name": "Dusty spruce",
+     "hex": "#515D54",
+     "basis": "Sampled from the far spruces in COL-026's summer scene; not final"
+    },
+    {
+     "name": "Stitch green",
+     "hex": "#757A59",
+     "basis": "Sampled from their lit edges on COL-026; not final"
+    },
+    {
+     "name": "New tip",
+     "hex": "#91AA78",
+     "basis": "Moss sage, the Celestial Folkcraft anchor on T04's plan"
+    },
+    {
+     "name": "Carved bark",
+     "hex": "#71513A",
+     "basis": "Bark on T04's plan"
+    },
+    {
+     "name": "Ripe cone",
+     "hex": "#B5763B",
+     "basis": "Sampled from the lit trunk on T04; not final"
+    },
+    {
+     "name": "Wool snow",
+     "hex": "#F7E9F9",
+     "basis": "Sampled from the snow in COL-026's winter scene; not final"
+    },
+    {
+     "name": "Snow shade",
+     "hex": "#D3C4F1",
+     "basis": "Sampled from its shadows on COL-026; not final"
+    },
+    {
+     "name": "Lantern amber",
+     "hex": "#E8BD77",
+     "basis": "Honey amber, the Celestial Folkcraft anchor on T04's plan"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/T07-species-turnaround-r01.guide.json",
+    "sha256": "356b459b31a178754bfcb04b7cc60d77ca972edb7f2e5cc731aeaa806937f9cf",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "T07-species-turnaround-r01",
+     "planSha256": "922c2b307d0a148607c841dd8d92adc50b6e674afe57be6ba927bbb5193aa0eb",
+     "family": "environment-tree@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "look-closer": 3,
+       "modules": 6,
+       "materials": 9
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The Mitten Spruce, one plump handmade evergreen. Deep blue-green matte felt in five overlapping, slightly uneven tiers of drooping boughs, the lowest nearly touching the ground. Every bough ends in rounded stuffed-felt tips shaped like mittens, one broad paddle and one small thumb, with short slanting stitches in lighter green thread instead of needles. The top is one soft stuffed tip that flops over like the end of a nightcap, to the left as you face the front of the tree. One longer bough reaches out to the right from the fourth tier, its end bare wood with a single upturned mitten. At the front only, a little left of centre, two low boughs part on a small dark hollow against a stout, straight, carved brown trunk. Fat little cones hang near the top three shoulders. The shape and the deep green never change with the season. Celestial Folkcraft felt and painted wood, matte visible fibre, soft light. No text.",
+     "swatches": {
+      "construction.materials.swatch-1": {
+       "name": "Deep spruce",
+       "hex": "#2E4A3A",
+       "valueSource": "The green printed on COL-028's palette"
+      },
+      "construction.materials.swatch-2": {
+       "name": "Dusty spruce",
+       "hex": "#515D54",
+       "valueSource": "Sampled from the far spruces in COL-026's summer scene; not final"
+      },
+      "construction.materials.swatch-3": {
+       "name": "Stitch green",
+       "hex": "#757A59",
+       "valueSource": "Sampled from their lit edges on COL-026; not final"
+      },
+      "construction.materials.swatch-4": {
+       "name": "New tip",
+       "hex": "#91AA78",
+       "valueSource": "Moss sage, the Celestial Folkcraft anchor on T04's plan"
+      },
+      "construction.materials.swatch-5": {
+       "name": "Carved bark",
+       "hex": "#71513A",
+       "valueSource": "Bark on T04's plan"
+      },
+      "construction.materials.swatch-6": {
+       "name": "Ripe cone",
+       "hex": "#B5763B",
+       "valueSource": "Sampled from the lit trunk on T04; not final"
+      },
+      "construction.materials.swatch-7": {
+       "name": "Wool snow",
+       "hex": "#F7E9F9",
+       "valueSource": "Sampled from the snow in COL-026's winter scene; not final"
+      },
+      "construction.materials.swatch-8": {
+       "name": "Snow shade",
+       "hex": "#D3C4F1",
+       "valueSource": "Sampled from its shadows on COL-026; not final"
+      },
+      "construction.materials.swatch-9": {
+       "name": "Lantern amber",
+       "hex": "#E8BD77",
+       "valueSource": "Honey amber, the Celestial Folkcraft anchor on T04's plan"
+      }
+     },
+     "references": [
+      {
+       "id": "seasons",
+       "path": "concept-art/environment/COL-026-overview-r01.png",
+       "role": "Accepted four-season garden: the dusty blue-green of the far-off spruces beside the chimney, and the colour of snow and its lavender shade. Use the colour and mood, not their thin pointed shape.",
+       "required": true
+      },
+      {
+       "id": "woodland",
+       "path": "concept-art/environment/T04-species-turnaround-r01.png",
+       "role": "Accepted Woodland Tree, for the way a tree is drawn, its carved bark and its ground shadow. Do not copy its flat leaves, open trunk or tiers.",
+       "required": true
+      },
+      {
+       "id": "holiday",
+       "path": "concept-art/environment/COL-028-overview-r01.png",
+       "role": "Accepted Holiday Kit: the full, low-skirted conifer in its Mounting panel, and its muted lights, ornaments and linen bows. Do not copy its real needles, the cottage or the scene.",
+       "required": true
+      },
+      {
+       "id": "trees",
+       "path": "concept-art/environment/trees-and-ground-cover.png",
+       "role": "The six garden trees together, for the shared handmade manner. None of them is this tree.",
+       "required": false
+      },
+      {
+       "id": "lantern",
+       "path": "concept-art/places/PRP-008-light-and-mount-r01.png",
+       "role": "Accepted brass star lantern. Keep it exactly; hang it by wool cord, not by its bracket.",
+       "required": true
+      },
+      {
+       "id": "player",
+       "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+       "role": "Player doll, for size.",
+       "required": false
+      },
+      {
+       "id": "fox",
+       "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+       "role": "Accepted fox hatchling, for size in the hollow. Keep it exactly.",
+       "required": false
+      }
+     ],
+     "text": {
+      "identity.header.title": "T07 — Mitten Spruce",
+      "identity.header.kicker": "SPECIES TURNAROUND · R01",
+      "identity.footer.status": "T07 species turnaround r01 · approved plan · proportions illustrative.",
+      "identity.sidebar.identity-text": "The garden's one evergreen. Every bough ends in a small felt mitten, and it keeps its green when the other trees are bare.",
+      "identity.sidebar.silhouette-text": "Five loose skirts nearly to the ground, a soft tip flopped over like a nightcap, and one long bough on the other side.",
+      "identity.sidebar.feeling-text": "Coming round the corner in the snow and finding something green, with a dry place underneath.",
+      "identity.sidebar.seasonal-text": "Pale new tips in spring, ripe cones in autumn, wool snow in winter. The shape and the deep green stay the same.",
+      "identity.sidebar.sources-text": "T07 species turnaround r01 · source ff4e161 · COL-026, COL-028, T04, PRP-008 · D-022, D-114, D-115.",
+      "identity.turnaround.note": "Same tree · one ground line · illustrative views",
+      "identity.seasons.note": "Same tree, same view",
+      "identity.overlays.note": "Lantern and holiday · off and on",
+      "construction.structure.note": "Illustrative construction · not measured",
+      "construction.scale.note": "Beside a doll · from across the garden",
+      "construction.modules.note": "Repeated pieces and parts",
+      "construction.materials.note": "Exact values from the plan",
+      "construction.handoff.text": "Trunk, tiers, cones, snow, lantern and dressing are separate pieces. Keep the gaps and the hollow open. Goes to the look-dev room before the garden.",
+      "construction.production-notes.text": "Shape and proportions are illustrative. Tiers, mittens, cones and snow are repeated pieces. The gaps between tiers and the hollow stay open. Snow, lantern and holiday dressing each lift off. Nothing is rigged. Far copies need far fewer mittens."
+     },
+     "groups": {},
+     "panels": {
+      "identity.turnaround.front": {
+       "mode": "generate",
+       "label": "Front",
+       "required": true,
+       "subject": "The whole tree in summer, straight on, in soft neutral daylight on plain parchment: a plump, deep blue-green felt spruce with five overlapping, slightly uneven tiers that nearly reach the ground, every bough ending in rounded stuffed-felt mitten tips with a small thumb and slanting pale-green stitches, a soft top that flops over to the left like the end of a nightcap, one longer bough with a bare end reaching out to the right from the fourth tier, two low boughs parted a little left of centre on a small dark hollow against a stout carved brown trunk, and a few tiny green cones near the upper shoulders.",
+       "purpose": "Front",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio."
+      },
+      "identity.turnaround.three-quarter": {
+       "mode": "generate",
+       "label": "Three-quarter",
+       "required": true,
+       "subject": "The same tree turned a little so its front and its right side both show: the long lantern bough coming forward to the right, the hollow now seen at an angle, the nightcap tip leaning away to the left.",
+       "purpose": "Three-quarter",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.left": {
+       "mode": "generate",
+       "label": "Left side",
+       "required": true,
+       "subject": "The same tree from its left: the nightcap tip flopping toward us, the long lantern bough hidden behind the tree, the parted boughs of the hollow just visible at one edge, the tiers a little narrower than from the front.",
+       "purpose": "Left side",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.back": {
+       "mode": "generate",
+       "label": "Back",
+       "required": true,
+       "subject": "The same tree from behind: the lowest skirt closed all the way across with no hollow, the nightcap tip leaning right, the long lantern bough reaching out to the left.",
+       "purpose": "Back",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.right": {
+       "mode": "generate",
+       "label": "Right side",
+       "required": true,
+       "subject": "The same tree from its right: the long lantern bough coming straight toward us with its one upturned mitten, the nightcap tip leaning away behind the top.",
+       "purpose": "Right side",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.seasons.spring": {
+       "mode": "generate",
+       "label": "Spring",
+       "required": true,
+       "subject": "The three-quarter view in spring: the same deep green tree with a small pale sage new tip at the end of every mitten, no cones.",
+       "purpose": "Spring",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.seasons.summer": {
+       "mode": "generate",
+       "label": "Summer",
+       "required": true,
+       "subject": "The three-quarter view in summer: full, plain deep green, the upper faces lit a dusty blue-green, a few small green cones.",
+       "purpose": "Summer",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.seasons.autumn": {
+       "mode": "generate",
+       "label": "Autumn",
+       "required": true,
+       "subject": "The three-quarter view in autumn: exactly the same deep green, with ripe honey-brown cones hanging in twos and threes near the top three shoulders. No orange or yellow foliage.",
+       "purpose": "Autumn",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.seasons.winter": {
+       "mode": "generate",
+       "label": "Winter",
+       "required": true,
+       "subject": "The three-quarter view in winter: thick soft rolls of carded-wool snow along every shoulder and one on the nightcap tip, pale lavender in their shade, deep green showing plainly beneath each roll, a few cones peeking out, the hollow dark and free of snow. No lights and no decorations.",
+       "purpose": "Winter",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.overlays.cozy-off": {
+       "mode": "generate",
+       "label": "Cozy, off",
+       "required": true,
+       "subject": "The three-quarter summer tree at dusk with nothing hung on it, the lantern bough bare.",
+       "purpose": "Cozy, off",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.overlays.cozy-on": {
+       "mode": "generate",
+       "label": "Cozy, on",
+       "required": true,
+       "subject": "Exactly the same tree and dusk, with one small brass star lantern hanging by a loop of brown wool cord from the bare end of the long bough, clear of every other bough, its warm light just touching the mittens nearest it.",
+       "purpose": "Cozy, on",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "lantern"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.overlays.festive-off": {
+       "mode": "generate",
+       "label": "Holiday, off",
+       "required": true,
+       "subject": "The three-quarter winter tree at dusk under its wool snow, with no lantern and no decorations, still beautiful.",
+       "purpose": "Holiday, off",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.overlays.festive-on": {
+       "mode": "generate",
+       "label": "Holiday, on",
+       "required": true,
+       "subject": "Exactly the same snowy tree and dusk, dressed by hand: one loose string of small steady warm lights winding down the tiers, about a dozen matte ornaments of carved wood and cream ceramic, four soft linen bows in cream and faded brick red, and one cream felt star stitched to the flopped nightcap tip, hanging a little crooked.",
+       "purpose": "Holiday, on",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.look-closer.detail-1": {
+       "mode": "generate",
+       "label": "A mitten",
+       "required": true,
+       "subject": "Very close view of one stuffed felt mitten tip: the broad rounded paddle, the small thumb, matte blue-green wool with a fine nap, and slanting running stitches in lighter green thread.",
+       "purpose": "A mitten",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.look-closer.detail-2": {
+       "mode": "generate",
+       "label": "Snow on a shoulder",
+       "required": true,
+       "subject": "Close view of one tier in winter: a thick soft roll of carded wool resting on the boughs, loose fibres at its edge, lavender shade beneath, green mittens and two honey-brown cones showing below it.",
+       "purpose": "Snow on a shoulder",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.look-closer.detail-3": {
+       "mode": "generate",
+       "label": "The hollow",
+       "required": true,
+       "subject": "Close view of the front at ground level in winter: two low boughs parted like a curtain, snow on top of them, and behind them a small dark dry space against the carved trunk with a soft floor of old brown felt tips. Empty.",
+       "purpose": "The hollow",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.structure.bare-front": {
+       "mode": "supplied",
+       "label": "Under the skirts, front",
+       "required": true,
+       "subject": "Front skeleton with the foliage off: the straight trunk, the five whorls of drooping boughs, the curled tip leaning left, the longer lantern bough at the right in the fourth whorl, and the gap at the bottom where the hollow is. The tree never looks like this in the game.",
+       "purpose": "Under the skirts, front",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "woodland"
+       ],
+       "exclude": "Shading, foliage drawn in full, measurements. Labels come from Studio."
+      },
+      "construction.structure.bare-side": {
+       "mode": "supplied",
+       "label": "Under the skirts, side",
+       "required": true,
+       "subject": "The same skeleton from the right side at the same scale: the lantern bough foreshortened toward us, the whorls a little narrower, the front gap at one edge.",
+       "purpose": "Under the skirts, side",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "woodland"
+       ],
+       "exclude": "Shading, foliage drawn in full, measurements. Labels come from Studio."
+      },
+      "construction.structure.root-plan": {
+       "mode": "supplied",
+       "label": "From above",
+       "required": true,
+       "subject": "Plan from above: the trunk and root flare, the five skirts as uneven rings one inside another, the opening of the hollow at the front, the lantern bough reaching past the rings, and the direction the nightcap leans.",
+       "purpose": "From above",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "woodland"
+       ],
+       "exclude": "Shading, foliage drawn in full, measurements. Labels come from Studio."
+      },
+      "construction.scale.with-resident": {
+       "mode": "generate",
+       "label": "Beside you",
+       "required": true,
+       "subject": "The summer tree with a player doll in a lavender sweater standing beside it, the doll's head about a third of the way up, and a small orange fox hatchling curled in the hollow with its tail over its nose.",
+       "purpose": "Beside you",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "player",
+        "fox"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.scale.camera": {
+       "mode": "generate",
+       "label": "Across the garden",
+       "required": true,
+       "subject": "The snowy tree from a few steps off at a raised garden-camera angle, standing on plain snow with open space around it, its green and its nightcap easy to pick out.",
+       "purpose": "Across the garden",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.scale.silhouette": {
+       "mode": "generate",
+       "label": "Outline",
+       "required": true,
+       "subject": "The whole tree as one flat dark shape on parchment, front view: the stepped skirts, the tip flopped to the left, the long bough at the right.",
+       "purpose": "Outline",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.scale.grove": {
+       "mode": "generate",
+       "label": "In company",
+       "required": true,
+       "subject": "The snowy evergreen standing on one ground line between two bare winter trees carrying wool snow, a tall tiered one and a slender twisting one, the only green among them.",
+       "purpose": "In company",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "trees"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-1": {
+       "mode": "generate",
+       "label": "One mitten",
+       "required": true,
+       "subject": "A single mitten tip on its own, lying at an angle so that its thickness, thumb, stitched top and plain darker underside can all be read.",
+       "purpose": "One mitten",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-2": {
+       "mode": "generate",
+       "label": "A bough",
+       "required": true,
+       "subject": "One drooping bough on its own with seven mittens of slightly different sizes along a carved brown stem, the end one turned up.",
+       "purpose": "A bough",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-3": {
+       "mode": "generate",
+       "label": "The nightcap",
+       "required": true,
+       "subject": "The top of the tree on its own: the last small tier narrowing into one soft stuffed tip that flops to the left.",
+       "purpose": "The nightcap",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-4": {
+       "mode": "generate",
+       "label": "Cones",
+       "required": true,
+       "subject": "One small green summer cone, and a hanging group of three ripe honey-brown ones, like fat wound wooden beads.",
+       "purpose": "Cones",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-5": {
+       "mode": "generate",
+       "label": "A roll of snow",
+       "required": true,
+       "subject": "One carded-wool snow roll lifted off its bough, curved to fit a shoulder, thick in the middle and thin at the ends, with a lavender underside.",
+       "purpose": "A roll of snow",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "seasons",
+        "woodland",
+        "holiday"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-6": {
+       "mode": "generate",
+       "label": "The lantern's tie",
+       "required": true,
+       "subject": "The bare end of the long bough with a loop of brown wool cord wrapped twice round it and the brass ring of the star lantern hanging from the loop. No nail or bracket.",
+       "purpose": "The lantern's tie",
+       "from": "T07 species turnaround plan §4",
+       "references": [
+        "woodland",
+        "lantern"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, real needles, spikes, flat broad leaves, a sharp pointed top, a perfect cone, yellow or orange foliage, tinsel, baubles or lights unless the panel asks for them, faces on the tree, actual gloves, scenery, ground plants, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      }
+     },
+     "open": [
+      "the name. \"Mitten Spruce\" is Claude's working name; Serena can change it, and the number stays.",
+      "where it stands in the garden, and how many. The plain cone-shaped trees there now are stand-ins.",
+      "whether the little one ever tucks into the hollow in play. The sheet shows it for size and authorizes no behaviour.",
+      "its Herbal page and whether it has a planet. No herbal source has been checked, so none is claimed."
+     ]
+    }
+   }
+  },
+  {
    "id": "UI-001-birth-entry-r01",
    "code": "UI-001",
    "revision": 1,
@@ -94991,7 +95732,7 @@
   "tree": {
    "category": "Species turnaround",
    "panels": "Front, rear, left and right on one ground line; three-quarter; same tree in all four seasons; bare branching, reusable cluster, overlay off/on. Preserve the species-specific trunk, crown silhouette, foliage and seasonal behavior from the master and accepted individual sheets.",
-   "required": "T01 Cloudblossom Tree; T02 Lantern Willow; T03 Orchard Apple Tree; T04 Woodland Tree; T05 Whispering Tree; T06 Moonleaf Tree. All six require individual production-aware species coverage; verify existing founder sheets at authorized source before generating or revising."
+   "required": "T01 Cloudblossom Tree; T02 Lantern Willow; T03 Orchard Apple Tree; T04 Woodland Tree; T05 Whispering Tree; T06 Moonleaf Tree; T07 Mitten Spruce (evergreen, D-115). All seven require individual production-aware species coverage; verify existing founder sheets at authorized source before generating or revising."
   },
   "ground": {
    "category": "Grass and ground cover",
@@ -95193,7 +95934,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "dd0714fd2ba50f67ea85535175428d58b402557b03f6011c32b0492073a7facc",
+  "sha256": "ae0270f40644804a907d1b20d705a76d7de1905800a72927a528a82e56d1cb5f",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -95283,6 +96024,15 @@
     "referencePaths": [
      "concept-art/environment/T06-species-turnaround-r01.png"
     ]
+   },
+   {
+    "id": "T07",
+    "name": "Mitten Spruce",
+    "category": "tree",
+    "kind": "asset",
+    "identityStatus": "reserved",
+    "specification": "design/visual-spec.md",
+    "note": "The garden's one evergreen (D-115). Working name. Not part of the accepted six-tree sheets COL-001 and COL-026."
    },
    {
     "id": "G01",
@@ -98295,6 +99045,24 @@
     "referencePaths": [
      "concept-art/environment/T06-species-turnaround-r01.png"
     ]
+   },
+   {
+    "id": "T07-species-turnaround",
+    "code": "T07",
+    "purpose": "species-turnaround",
+    "category": "tree",
+    "subjects": [
+     "T07"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "planPaths": [
+     "concept-art/engine/plans/T07-species-turnaround-r01.md"
+    ],
+    "specification": "design/visual-spec.md",
+    "note": "First art for the evergreen: every side, four seasons, lantern and holiday layers, parts and size."
    },
    {
     "id": "G01-patch-study",
