@@ -1,0 +1,192 @@
+{
+  "folder": "Textile Library",
+  "file_count": 23,
+  "total_size_mb": 5.97,
+  "notes": "Normals are OpenGL (NormalGL). mat_yarn_braid_ao and mat_wicker_reed_ao derived from source displacement (ambientCG packs ship no AO map); mat_knit_chunk_ao is source AO.",
+  "files": [
+    {
+      "filename": "mat_fabric_woven_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 403446,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Fabric087",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_fabric_woven_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 341867,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Fabric087",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_felt_body_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 359701,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Fabric034",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_felt_body_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 269654,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Fabric034",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_knit_chunk_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 259718,
+      "normal_opengl": null,
+      "source": "https://transposet.itch.io/livepbr (LivePBR Pack B, oatmeal chunky cable-knit)",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_knit_chunk_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 330904,
+      "normal_opengl": true,
+      "source": "https://transposet.itch.io/livepbr (LivePBR Pack B, oatmeal chunky cable-knit)",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_knit_chunk_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 174326,
+      "normal_opengl": null,
+      "source": "https://transposet.itch.io/livepbr (LivePBR Pack B, oatmeal chunky cable-knit)",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_leather_matte_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 189265,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Leather039",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_leather_matte_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 323030,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Leather039",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_metal_muted_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 70359,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Metal009",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_metal_muted_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 174544,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Metal009",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_moss_terrain_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 519039,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Moss002",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_moss_terrain_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 316895,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Moss002",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wicker_reed_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 107146,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Wicker004",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wicker_reed_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 319409,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Wicker004",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wicker_reed_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 304396,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Wicker004",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wood_painted_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 249043,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=PaintedWood005",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wood_painted_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 190765,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=PaintedWood005",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_yarn_braid_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 73613,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_yarn_braid_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 286165,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_yarn_braid_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 159250,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Rope001",
+      "license": "CC0"
+    },
+    {
+      "filename": "tex_snow_overlay_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 176224,
+      "normal_opengl": true,
+      "source": "https://ambientcg.com/view?id=Snow010A",
+      "license": "CC0"
+    },
+    {
+      "filename": "tex_snow_overlay_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 374793,
+      "normal_opengl": null,
+      "source": "https://ambientcg.com/view?id=Snow010A",
+      "license": "CC0"
+    }
+  ]
+}
