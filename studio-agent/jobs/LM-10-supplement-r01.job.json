@@ -1,0 +1,445 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "Quiet Places, supplement sheet: first full draft",
+ "plan": "LM-10-supplement-r01",
+ "assignment": "LM-10-supplement",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "whole",
+   "file": "whole.png",
+   "name": "whole",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "hedge",
+   "file": "hedge.png",
+   "name": "hedge",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "visitors",
+   "file": "visitors.png",
+   "name": "visitors",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "close",
+   "file": "close.png",
+   "name": "close",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "chair",
+   "file": "chair.png",
+   "name": "chair",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "gatepost",
+   "file": "gatepost.png",
+   "name": "gatepost",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "stone-seat",
+   "file": "stone-seat.png",
+   "name": "stone-seat",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "picnic",
+   "file": "picnic.png",
+   "name": "picnic",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-swing",
+   "file": "d-swing.png",
+   "name": "d-swing",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-look",
+   "file": "d-look.png",
+   "name": "d-look",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "lunch",
+   "file": "lunch.png",
+   "name": "lunch",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "snow",
+   "file": "snow.png",
+   "name": "snow",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "night",
+   "file": "night.png",
+   "name": "night",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  },
+  {
+   "id": "wisp-bear",
+   "file": "wisp-bear.png",
+   "name": "wisp-bear",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-24",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Outline from the path: hedge, gate between its two posts, the spare chair standing on the grass, the teapot on one post, and the window wall over the hedge.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "The same from the end at the same scale: hedge and gatepost edge on, a chair on either side.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "The same from the garden at the same scale: plain back of the gate and Nettle's chair.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "whole",
+   "expect": "Warm late afternoon, seen from a little above so that both sides of the gate show. The round-topped sage gate is shut between its flat-topped posts, the rounded flowering hedge running off either way. On the path side Bramble, exactly as approved, sits in a small wooden chair with their back to the hedge, holding a mug. On the garden side Nettle, exactly as approved, sits in a matching chair with their back to the hedge too, holding a mug. A small round teapot in a knitted cosy stands on top of the gatepost between them. They can't see each other. Both have their eyes nearly closed and the smallest possible smile.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Three plans side by side: the meadow tree with the blanket's patches curving round it, the ring of eight stones with the moon's path marked round it, and the gate with a chair on each side. Placement on the planet stays open.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "A cut across hedge and gatepost: chair, mug, post with teapot on top, chair; a doll standing beside it for height.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "hedge",
+   "expect": "A piece of the rounded felt hedge alone on plain parchment, cut open like a loaf: thick green leaves and white flowers outside, a hollow of brown twigs within, and a tiny field mouse curled asleep in a nest of dry grass and one scrap of plum wool.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "visitors",
+   "expect": "Nettle, exactly as approved, carrying the small wooden chair in front of them in both mittens, looking off to the side with a stern frown and very pink cheeks, as if they just happened to be moving a chair.",
+   "crop": {
+    "x": 16,
+    "y": 52,
+    "w": 689,
+    "h": 616
+   },
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "Two rows, the second at a smaller scale with the doll repeated: a 1.7 m doll, a hatchling, Wisp, chair, stone seat, gatepost and gate, then hedge and shade tree.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "The gate, the chair, one moon-stone in its bed and the lunch, each taken apart.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "visitors",
+   "expect": "Close view of the chair's carved top rail hooked over a stout wooden peg in the side of the gatepost, a raindrop hanging from the rail.",
+   "crop": {
+    "x": 2176,
+    "y": 117,
+    "w": 691,
+    "h": 606
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "close",
+   "expect": "Close view of the carved wooden latch with its iron ring on the sage gate, the iron dull and dark all over but for one small spot rubbed bright.",
+   "crop": {
+    "x": 974,
+    "y": 66,
+    "w": 921,
+    "h": 808
+   },
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "close",
+   "expect": "Close view of the edge of one pale moon-stone sunk in moss, fine silvery threads in the stone catching moonlight.",
+   "crop": {
+    "x": 1932,
+    "y": 76,
+    "w": 921,
+    "h": 808
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "chair",
+   "expect": "The small wooden chair alone: honey wood, a leaf carved in the top rail like the gate's, a seat woven in plum and cream wool cord.",
+   "crop": {
+    "x": 4,
+    "y": 69,
+    "w": 894,
+    "h": 813
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "gatepost",
+   "expect": "One square flat-topped gatepost alone with a carved diamond, a peg low on one side, and on top a small round teapot in a plum knitted cosy and two cream mugs.",
+   "crop": {
+    "x": 4,
+    "y": 24,
+    "w": 894,
+    "h": 813
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "stone-seat",
+   "expect": "The low mossy stone seat alone, its top worn into a shallow dip.",
+   "crop": {
+    "x": 4,
+    "y": 107,
+    "w": 894,
+    "h": 813
+   },
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "picnic",
+   "expect": "A folded cream and mulberry check blanket, a small round-lidded basket, half a loaf and two apples, alone.",
+   "crop": {
+    "x": 4,
+    "y": 64,
+    "w": 894,
+    "h": 813
+   },
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-swing",
+   "expect": "Four small views: the chair down, the chair up on its peg, the window shutters folding back, and the gate, shut.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-look",
+   "expect": "Side views of sitting down in each place: a doll against the tree with a hatchling, a doll on the stone seat with a space beside, a doll in the spare chair.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places where separate pieces go: peg in the post, teapot on the post, leaf on the gate, flowers in the hedge, box under the window, stones in the moss.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "The shade going round the tree, the light going round the ring, steam over the pot, grass lifting again, Wisp drifting. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "lunch",
+   "expect": "Summer, late golden afternoon, wide, seen from a little above: the Cartographer and Mallow, exactly as approved, sit on a cream and mulberry check blanket in the long shade of the broad low meadow tree with bread, apples and a basket. Behind them, curving round the tree in the sunny grass, four neat square patches of flattened grass exactly the size of the blanket, each a little further back. Mallow is about to stand and pick up a corner of the blanket; the Cartographer is in no hurry whatever.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "snow",
+   "expect": "Winter, wide, seen from above: the open meadow under deep smooth snow and a pale rose sky, the bare shade tree far off. In the snow close to us, two shapes side by side where two friends lay down and swept their arms: one the size of a person, one very much smaller with two long bunny ears. Nobody there now. One short line of footprints, large and small together, going away.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "night",
+   "expect": "Tall view of the ring of eight flat pale stones among silvery moonleaf shrubs on a deep blue night, one beam of soft moonlight falling through a gap in the leaves onto the stone at the left, which shines; the others are dim.",
+   "crop": {
+    "x": 20,
+    "y": 81,
+    "w": 551,
+    "h": 801
+   },
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "night",
+   "expect": "The same view, the moonlight now on the stone at the far side of the ring, the others dim.",
+   "crop": {
+    "x": 594,
+    "y": 82,
+    "w": 550,
+    "h": 800
+   },
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "night",
+   "expect": "The same view, the moonlight now on the stone at the right, the others dim.",
+   "crop": {
+    "x": 1167,
+    "y": 84,
+    "w": 548,
+    "h": 797
+   },
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "night",
+   "expect": "The same view with no moonbeam, every stone the same soft grey, the air mild and still.",
+   "crop": {
+    "x": 1738,
+    "y": 82,
+    "w": 550,
+    "h": 800
+   },
+   "fit": "cover"
+  },
+  "states.states.state-5": {
+   "art": "night",
+   "expect": "The same view in early sun, plain pale stones with dew on the moss, a snail crossing one.",
+   "crop": {
+    "x": 2312,
+    "y": 81,
+    "w": 551,
+    "h": 801
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "visitors",
+   "expect": "Tall picture: Nettle in their chair on the garden side of the hedge beneath the window box, a small storybook held close, on the very last page, eyes shining, one mitten pressed to their cheek.",
+   "crop": {
+    "x": 756,
+    "y": 16,
+    "w": 650,
+    "h": 926
+   },
+   "fit": "cover"
+  },
+  "states.settings.setting-2": {
+   "art": "wisp-bear",
+   "expect": "Tall picture: night; the bear hatchling, exactly as approved, asleep curled against the low mossy stone seat; Wisp, exactly as approved, hovering low a few steps away, turned toward it, a warm amber glow under their petals.",
+   "crop": {
+    "x": 14,
+    "y": 0,
+    "w": 650,
+    "h": 926
+   },
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/LM-10"
+}

@@ -62,21 +62,21 @@ Three pages: elevations with `materials` 8; construction with `joins` 3 and `mod
 
 **Page 1 — Over the gate**
 
-- **Front** (supplied; `elevations.elevations.front`): Outline from the path: hedge, gate between its two posts, the spare chair standing on the grass, the teapot on one post.
+- **Front** (supplied; `elevations.elevations.front`): Outline from the path: hedge, gate between its two posts, the spare chair standing on the grass, the teapot on one post, and the window wall over the hedge.
 - **Side** (supplied; `elevations.elevations.side`): The same from the end at the same scale: hedge and gatepost edge on, a chair on either side.
-- **Rear** (supplied; `elevations.elevations.rear`): The same from the garden at the same scale: plain back of the gate, Nettle's chair, the window wall.
+- **Rear** (supplied; `elevations.elevations.rear`): The same from the garden at the same scale: plain back of the gate and Nettle's chair.
 - **Chair's there** (generate; `elevations.elevations.three-quarter`): Warm late afternoon, seen from a little above so that both sides of the gate show. The round-topped sage gate is shut between its flat-topped posts, the rounded flowering hedge running off either way. On the path side Bramble, exactly as approved, sits in a small wooden chair with their back to the hedge, holding a mug. On the garden side Nettle, exactly as approved, sits in a matching chair with their back to the hedge too, holding a mug. A small round teapot in a knitted cosy stands on top of the gatepost between them. They can't see each other. Both have their eyes nearly closed and the smallest possible smile.
 - **Three places** (supplied; `elevations.plan.floor-plan`): Three plans side by side: the meadow tree with the blanket's patches curving round it, the ring of eight stones with the moon's path marked round it, and the gate with a chair on each side. Placement on the planet stays open.
 - **Through the gate** (supplied; `elevations.section.section`): A cut across hedge and gatepost: chair, mug, post with teapot on top, chair; a doll standing beside it for height.
 - **The hedge is taken** (generate; `elevations.section.cutaway`): A piece of the rounded felt hedge alone on plain parchment, cut open like a loaf: thick green leaves and white flowers outside, a hollow of brown twigs within, and a tiny field mouse curled asleep in a nest of dry grass and one scrap of plum wool.
 - **Had one spare** (plate visitors; `elevations.scale.with-resident`): Nettle, exactly as approved, carrying the small wooden chair in front of them in both mittens, looking off to the side with a stern frown and very pink cheeks, as if they just happened to be moving a chair.
-- **How big it is** (supplied; `elevations.scale.comparison`): One ground line: a 1.7 m doll, a hatchling, Wisp, chair, stone seat, gatepost, gate, hedge and shade tree.
+- **How big it is** (supplied; `elevations.scale.comparison`): Two rows, the second at a smaller scale with the doll repeated: a 1.7 m doll, a hatchling, Wisp, chair, stone seat, gatepost and gate, then hedge and shade tree.
 - **Materials**: eight swatches, §5.
 
 **Page 2 — How they're made**
 
 - **Parts** (supplied; `construction.exploded.exploded`): The gate, the chair, one moon-stone in its bed and the lunch, each taken apart.
-- **On its peg** (plate close; `construction.joins.join-1`): Close view of the chair's carved top rail hooked over a stout wooden peg in the side of the gatepost, a raindrop hanging from the rail.
+- **On its peg** (plate close; `construction.joins.join-1`): The chair hung up in the rain, its carved top rail hooked over a stout wooden peg in the side of the gatepost, its feet clear of the ground and dripping.
 - **Checked every morning** (plate close; `construction.joins.join-2`): Close view of the carved wooden latch with its iron ring on the sage gate, the iron dull and dark all over but for one small spot rubbed bright.
 - **In its bed** (plate close; `construction.joins.join-3`): Close view of the edge of one pale moon-stone sunk in moss, fine silvery threads in the stone catching moonlight.
 - **The spare chair** (plate pieces; `construction.modules.module-1`): The small wooden chair alone: honey wood, a leaf carved in the top rail like the gate's, a seat woven in plum and cream wool cord.
