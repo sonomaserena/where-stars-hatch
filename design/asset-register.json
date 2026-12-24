@@ -3637,6 +3637,9 @@
       "status": "unverified",
       "referencePaths": [
         "concept-art/places/LM-03-paths-rests-and-waymarks.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/LM-03-supplement-r01.md"
       ]
     },
     {

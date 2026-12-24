@@ -1,0 +1,159 @@
+{
+ "plan": "LM-03-supplement-r01",
+ "family": "architecture-documentation@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  },
+  "hiddenSections": [
+   "furniture"
+  ],
+  "hiddenPages": []
+ },
+ "from": "LM-03 supplement plan §4",
+ "consistency": "The trails of the little planet exactly as on the approved LM-03 sheet: flat rounded rosy stepping stones low in short moss-green grass; mossy grey-lilac edge stones; square walnut posts with a little pointed top; cream arrow boards; a teal knitted ribbon with a cream star stitched on each tail; three mossy stones stacked big to small with white flowers; honey-wood timber steps with brass pegs; the sage-green bench with a yellow star-flower and honey-wood arms; log, stump and low stone wall seats; a square walnut lantern post with a straight braced arm and one brass lantern with amber glass and cream stars. Signboards carry one small carved picture each, a fish, an apple, a round house with a curl of smoke or a sandwich, and never a word. The planet is small and the ground curves away. Celestial Folkcraft felt, wool, wood, stone and brass, matte visible fibre, steady soft light. No text.",
+ "references": [
+  {
+   "id": "paths",
+   "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+   "role": "Approved paths, rests and waymarks: every stone, post, board, ribbon, seat, step and lantern. Match them exactly.",
+   "required": true
+  },
+  {
+   "id": "cartographer",
+   "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+   "role": "Accepted Cartographer. Keep face, side braid with pencils, teal vest, cream scarf, indigo trousers, boots and map tube exactly.",
+   "required": false
+  },
+  {
+   "id": "clover",
+   "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "role": "Accepted Clover, a child of about ten. Keep yarn puffs with twig and leaf, vest, striped sleeves, satchel, rust shorts and pink boots exactly.",
+   "required": false
+  },
+  {
+   "id": "axolotl",
+   "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "role": "Accepted axolotl hatchling.",
+   "required": false
+  },
+  {
+   "id": "beetle",
+   "path": "concept-art/environment/WLD-013-anatomy-motion-r01.png",
+   "role": "Accepted moon-coloured beetle.",
+   "required": false
+  },
+  {
+   "id": "pathkit",
+   "path": "concept-art/environment/COL-011-overview-r01.png",
+   "role": "Accepted stepping stones, dry, wet and frosted.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "paths"
+   ],
+   "exclude": "Words, letters, numbers, zodiac signs or glyphs on signs, blank boards, buildings close up, fences, vehicles, extra people, neon, heavy bloom, frightening darkness, plastic gloss, photorealism. Labels come from Studio.",
+   "match": "elevations.elevations.three-quarter"
+  },
+  "supplied": {
+   "references": [
+    "paths"
+   ],
+   "exclude": "Shading, painted illustration. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "elevations.section.cutaway": {
+   "references": [
+    "paths",
+    "beetle"
+   ]
+  },
+  "elevations.scale.with-resident": {
+   "references": [
+    "paths",
+    "cartographer"
+   ]
+  },
+  "states.states.state-3": {
+   "references": [
+    "paths",
+    "pathkit"
+   ]
+  },
+  "states.settings.setting-1": {
+   "references": [
+    "paths",
+    "axolotl"
+   ]
+  },
+  "states.settings.setting-2": {
+   "references": [
+    "paths",
+    "clover"
+   ]
+  }
+ },
+ "text": {
+  "elevations.header.title": "LM-03 — Paths, rests and waymarks",
+  "elevations.header.kicker": "SUPPLEMENT · R01",
+  "elevations.footer.status": "LM-03 supplement r01 · approved plan · sizes and placement provisional.",
+  "elevations.sidebar.identity-text": "Where the path divides, and how you know which way to go.",
+  "elevations.sidebar.basis-text": "The approved paths sheet leads. Every size is a proposed proportion. Nothing here has been tried in the game.",
+  "elevations.sidebar.scale-text": "1.7 m doll. Signpost 2.1 m. Lantern post 2.6 m, lantern foot at 2.0 m. Seats 0.4 to 0.5 m. Stones 0.8 m across.",
+  "elevations.sidebar.sources-text": "LM-03 supplement r01 · source 558ba49 · LM-03, CH-18, CH-23, CH-07, WLD-013, COL-011 · D-066, D-075.",
+  "elevations.elevations.note": "One resting place from every side · provisional",
+  "construction.modules.note": "Signs carry pictures, never words",
+  "states.seasons.note": "The long way out, and the short way home",
+  "states.states.note": "One stretch of path, and how you find it"
+ },
+ "groups": {
+  "joins": {
+   "subject": "Three close studies on the trail, same soft light and closeness.",
+   "purpose": "How a board is held, how the ribbon is tied, and what sits between two stacked stones."
+  },
+  "pieces": {
+   "subject": "Four separate pieces of the trail, each alone on plain parchment, same light and angle.",
+   "purpose": "The pieces a modeller builds."
+  },
+  "path": {
+   "subject": "One stretch of path beside the ribbon post at five moments, camera, stones and post unchanged, only the weather and light changing.",
+   "purpose": "How the path stays findable."
+  }
+ },
+ "brief": {
+  "code": "LM-03",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Paths, rests and waymarks — supplement",
+  "materials": "Flat rosy stepping stones; mossy grey-lilac fieldstone; warm brown felt earth; square walnut posts; cream painted boards with shallow carving rubbed in teal, red and honey; teal knitted ribbon with cream stitched stars; honey-wood steps with brass pegs; sage painted bench; brass lanterns. Matte, visible fibre.",
+  "scale": "Beside a 1.7 m doll: signpost 2.1 m, lantern post 2.6 m with the lantern's foot at 2.0 m, ribbon post 1.1 m, stacked stones 0.7 m, lunch sign 0.6 m, seats 0.4 to 0.5 m, stepping stones 0.8 m with a 0.2 m gap, timber step rise 0.15 m, earth path 1.6 m wide. Starting proportions, not measurements.",
+  "states": "Blossom time on the long way round; going home in snow; one stretch of path on a fine morning, under leaves, after rain, under snow and after dark; choosing a way; Clover counting rings.",
+  "clearances": "Earth path wide enough for two dolls side by side; stepping stones clear on both sides; lantern above every head; no post or seat standing in the path; two paths leave each turning clearly apart.",
+  "variation": "Season, weather, hour and which carved picture a board carries. The posts, stones, seats and ribbon never change.",
+  "sourceStatus": "Adds to the approved LM-03 sheet, which stays the reference. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.",
+  "sourceCommit": "558ba49",
+  "references": [
+   "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+   "concept-art/characters/CH-18-identity-turnaround-r01.png",
+   "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "concept-art/environment/WLD-013-anatomy-motion-r01.png",
+   "concept-art/environment/COL-011-overview-r01.png",
+   "design/game-design.md",
+   "design/narrative/Volume-II-Wider-Community.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/architecture-documentation.layout.json"
+  ]
+ }
+}
