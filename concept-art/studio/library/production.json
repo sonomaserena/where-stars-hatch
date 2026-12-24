@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "5e857b67f387b2ef9a2da06474930b7d28312c89343726990800a0cd5c9da7b3",
+   "sha256": "0731a17285080aae497a5c55cea677a67a3765e7fc1c66910c5c990ae3ed0fbb",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "4fb21efae84b22adf93b9abf7086fbbf0b9366eff8df3344ffdece14468fc5d4"
   },
   "plans": {
-   "count": 231,
-   "sha256": "065877cedcaed6af19d54419fe69eb5980a1ce0c9a30767534cc695669bce274"
+   "count": 232,
+   "sha256": "47e08c57d4988ad4bf99c86c5d9467ddd3a0c673da93f51f4273b9895be7a50f"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -892,7 +892,16 @@
    "layout": "architecture-documentation@1"
   },
   "LM-08-supplement": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "LM-08-supplement-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/LM-08-supplement-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -5061,7 +5070,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 33
+   "info": 34
   },
   "issues": [
    {
@@ -5294,6 +5303,13 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "LM-08-supplement",
+    "text": "Plan LM-08-supplement-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

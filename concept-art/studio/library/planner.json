@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "5e857b67f387b2ef9a2da06474930b7d28312c89343726990800a0cd5c9da7b3",
+   "sha256": "0731a17285080aae497a5c55cea677a67a3765e7fc1c66910c5c990ae3ed0fbb",
    "version": 6,
    "identities": 251,
    "collections": 47,
@@ -27,18 +27,18 @@
    }
   },
   "plans": {
-   "saved": 231,
-   "approved": 113,
-   "guides": 189,
-   "validGuides": 186,
-   "assignmentsWithPlan": 220
+   "saved": 232,
+   "approved": 114,
+   "guides": 190,
+   "validGuides": 187,
+   "assignmentsWithPlan": 221
   },
   "dispositions": {
    "active-writer": 6,
-   "deferred": 4,
+   "deferred": 3,
    "preserve-accepted": 214,
    "artwork-correction": 0,
-   "resume-plan": 0,
+   "resume-plan": 1,
    "add-guide": 0,
    "verify-reference": 0,
    "await-dependency": 0,
@@ -95,7 +95,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 33
+    "info": 34
    }
   }
  },
@@ -1029,17 +1029,20 @@
    "subjects": [
     "LM-08"
    ],
-   "disposition": "deferred",
+   "disposition": "resume-plan",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Awaiting artwork",
    "blockers": [],
-   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "next": "Generate artwork from approved plan LM-08-supplement-r01, then register it for review.",
    "priority": {
     "batch": 32,
     "order": 33
    },
-   "target": null,
-   "plan": null
+   "target": "LM-08-supplement-r01",
+   "plan": {
+    "id": "LM-08-supplement-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "LM-10-supplement",

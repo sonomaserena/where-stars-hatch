@@ -1,0 +1,75 @@
+{
+  "code": "LM-08",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Wayside Objects and Small Mysteries — supplement",
+  "references": [
+    {
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/characters/CH-21-expressions-r01.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/environment/WLD-005-anatomy-motion-r01.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/environment/WLD-008-anatomy-motion-r01.png",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "design/living-rhythm.md",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "design/narrative/Volume-III-A-Living-Community.md",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    }
+  ],
+  "identity": "Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with five gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.",
+  "materials": "Painted wood in sage, teal and plum; honey and walnut wood; muted brass; mossy violet-grey felt stone; cream glazed ceramic; warm brown cloth earth; twisted rope and wool cord. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: mailbox 1.2 m, birdhouse 0.4 m high with its hole at 1.5 m, chime 0.6 m long, music box 0.3 m across, tree door 0.5 m, stone 1.4 m across and 0.9 m high, table 0.6 m, footprint 2.5 m long. Starting proportions, not measurements.",
+  "states": "Chime still and swaying; mailbox shut and open; music box shut and playing; birdhouse occupied; footprint dry and full of rain; table laid in snow; tree door in sun, rain, leaves, snow and night, always shut and unlit.",
+  "clearances": "Things that answer within reach of the path. Mysteries a few steps off it, each alone, with clear ground all round. Birdhouse and chime clear of a doll's head. Nothing blocks the path.",
+  "variation": "Weather, season, hour, whether the bird is in, and whether the mailbox holds a letter. The door, stone, footprint, table and spoon never move.",
+  "sourceStatus": "Adds to the approved LM-08 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+}

@@ -1069,7 +1069,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "E4CFB977-B39B-409F-BB7A-36424168D38B.PNG"
    },
-   "plans": [],
+   "plans": [
+    "LM-08-supplement-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -79040,6 +79042,663 @@
    }
   },
   {
+   "id": "LM-08-supplement-r01",
+   "code": "LM-08",
+   "revision": 1,
+   "category": "architecture",
+   "title": "Wayside Objects and Small Mysteries — supplement",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/LM-08-supplement-r01.md",
+   "json": "concept-art/engine/plans/LM-08-supplement-r01.json",
+   "references": [
+    {
+     "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/characters/CH-21-expressions-r01.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/environment/WLD-005-anatomy-motion-r01.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/environment/WLD-008-anatomy-motion-r01.png",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "design/living-rhythm.md",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "design/narrative/Volume-II-Wider-Community.md",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "design/narrative/Volume-III-A-Living-Community.md",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    },
+    {
+     "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+     "commit": "cc37a8c56cdb2eaa5642f5375d5af299fc5770bf"
+    }
+   ],
+   "brief": "LM-08-r01 · Wayside Objects and Small Mysteries — supplement\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/LM-08-wayside-objects-and-small-mysteries.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/characters/CH-21-identity-turnaround-r01.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/characters/CH-21-expressions-r01.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/characters/CH-23-identity-turnaround-r01.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/companions/CH-04-hatchling-turnaround-r01.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/companions/CH-06-hatchling-turnaround-r01.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/environment/WLD-005-anatomy-motion-r01.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/environment/WLD-008-anatomy-motion-r01.png@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\ndesign/game-design.md@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\ndesign/living-rhythm.md@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\ndesign/narrative/Volume-II-Wider-Community.md@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\ndesign/narrative/Volume-III-A-Living-Community.md@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\ndesign/decisions.md@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/engine/coverage.json@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nconcept-art/studio/templates/architecture-documentation.layout.json@cc37a8c56cdb2eaa5642f5375d5af299fc5770bf\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with five gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.\nmaterials: Painted wood in sage, teal and plum; honey and walnut wood; muted brass; mossy violet-grey felt stone; cream glazed ceramic; warm brown cloth earth; twisted rope and wool cord. Matte, visible fibre.\nscale: For a 1.7 m doll: mailbox 1.2 m, birdhouse 0.4 m high with its hole at 1.5 m, chime 0.6 m long, music box 0.3 m across, tree door 0.5 m, stone 1.4 m across and 0.9 m high, table 0.6 m, footprint 2.5 m long. Starting proportions, not measurements.\nstates: Chime still and swaying; mailbox shut and open; music box shut and playing; birdhouse occupied; footprint dry and full of rain; table laid in snow; tree door in sun, rain, leaves, snow and night, always shut and unlit.\nclearances: Things that answer within reach of the path. Mysteries a few steps off it, each alone, with clear ground all round. Birdhouse and chime clear of a doll's head. Nothing blocks the path.\nvariation: Weather, season, hour, whether the bird is in, and whether the mailbox holds a letter. The door, stone, footprint, table and spoon never move.\nsourceStatus: Adds to the approved LM-08 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "supplement",
+   "assignment": "LM-08-supplement",
+   "sha256": {
+    "json": "fe7547fecf1f1cb53cc8c37ac74e1a6245ca0224452be291d819defd9c040c13",
+    "markdown": "1df67fffe312408f79e4a64fa9ff7e13988488f8c5559305de27c96bf9d88d29"
+   },
+   "spec": {
+    "identity": "Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with five gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.",
+    "materials": "Painted wood in sage, teal and plum; honey and walnut wood; muted brass; mossy violet-grey felt stone; cream glazed ceramic; warm brown cloth earth; twisted rope and wool cord. Matte, visible fibre.",
+    "scale": "For a 1.7 m doll: mailbox 1.2 m, birdhouse 0.4 m high with its hole at 1.5 m, chime 0.6 m long, music box 0.3 m across, tree door 0.5 m, stone 1.4 m across and 0.9 m high, table 0.6 m, footprint 2.5 m long. Starting proportions, not measurements.",
+    "states": "Chime still and swaying; mailbox shut and open; music box shut and playing; birdhouse occupied; footprint dry and full of rain; table laid in snow; tree door in sun, rain, leaves, snow and night, always shut and unlit.",
+    "clearances": "Things that answer within reach of the path. Mysteries a few steps off it, each alone, with clear ground all round. Birdhouse and chime clear of a doll's head. Nothing blocks the path.",
+    "variation": "Weather, season, hour, whether the bird is in, and whether the mailbox holds a letter. The door, stone, footprint, table and spoon never move.",
+    "sourceStatus": "Adds to the approved LM-08 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change."
+   },
+   "palette": [
+    {
+     "name": "Honey wood",
+     "hex": "#D68237",
+     "basis": "Sampled from the honey wood swatch on LM-08; not final"
+    },
+    {
+     "name": "Sage boards",
+     "hex": "#968B5A",
+     "basis": "Sampled from the moss sage wood swatch on LM-08; not final"
+    },
+    {
+     "name": "Mailbox teal",
+     "hex": "#637672",
+     "basis": "Sampled from the palette on LM-08; not final"
+    },
+    {
+     "name": "Door plum",
+     "hex": "#8B5370",
+     "basis": "Sampled from the palette on LM-08; not final"
+    },
+    {
+     "name": "Mossy stone",
+     "hex": "#C3927C",
+     "basis": "Sampled from the stone swatch on LM-08; not final"
+    },
+    {
+     "name": "Quiet brass",
+     "hex": "#CB8C3C",
+     "basis": "Sampled from the brass swatch on LM-08; not final"
+    },
+    {
+     "name": "Mug cream",
+     "hex": "#F6D7BC",
+     "basis": "Sampled from the ceramic swatch on LM-08; not final"
+    },
+    {
+     "name": "Footprint earth",
+     "hex": "#BD7751",
+     "basis": "Sampled from the footprint on LM-08; not final"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/LM-08-supplement-r01.guide.json",
+    "sha256": "11fa526c2485a285a03d1a42c57ac8bf06e4a4e5a4080939380f86a6e34cf53a",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "LM-08-supplement-r01",
+     "planSha256": "1df67fffe312408f79e4a64fa9ff7e13988488f8c5559305de27c96bf9d88d29",
+     "family": "architecture-documentation@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "materials": 8,
+       "joins": 3,
+       "modules": 4,
+       "seasons": 2,
+       "states": 5,
+       "settings": 2
+      },
+      "hiddenSections": [
+       "furniture"
+      ],
+      "hiddenPages": []
+     },
+     "consistency": "Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with five gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.",
+     "swatches": {
+      "elevations.materials.swatch-1": {
+       "name": "Honey wood",
+       "hex": "#D68237",
+       "valueSource": "Sampled from the honey wood swatch on LM-08; not final"
+      },
+      "elevations.materials.swatch-2": {
+       "name": "Sage boards",
+       "hex": "#968B5A",
+       "valueSource": "Sampled from the moss sage wood swatch on LM-08; not final"
+      },
+      "elevations.materials.swatch-3": {
+       "name": "Mailbox teal",
+       "hex": "#637672",
+       "valueSource": "Sampled from the palette on LM-08; not final"
+      },
+      "elevations.materials.swatch-4": {
+       "name": "Door plum",
+       "hex": "#8B5370",
+       "valueSource": "Sampled from the palette on LM-08; not final"
+      },
+      "elevations.materials.swatch-5": {
+       "name": "Mossy stone",
+       "hex": "#C3927C",
+       "valueSource": "Sampled from the stone swatch on LM-08; not final"
+      },
+      "elevations.materials.swatch-6": {
+       "name": "Quiet brass",
+       "hex": "#CB8C3C",
+       "valueSource": "Sampled from the brass swatch on LM-08; not final"
+      },
+      "elevations.materials.swatch-7": {
+       "name": "Mug cream",
+       "hex": "#F6D7BC",
+       "valueSource": "Sampled from the ceramic swatch on LM-08; not final"
+      },
+      "elevations.materials.swatch-8": {
+       "name": "Footprint earth",
+       "hex": "#BD7751",
+       "valueSource": "Sampled from the footprint on LM-08; not final"
+      }
+     },
+     "references": [
+      {
+       "id": "things",
+       "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+       "role": "Approved wayside objects and mysteries. Leads for every object.",
+       "required": true
+      },
+      {
+       "id": "bramble",
+       "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+       "role": "Accepted Bramble. Keep brown flat cap, white wool beard and hair, plum plaid shirt, ochre apron, olive trousers and brown boots exactly.",
+       "required": false
+      },
+      {
+       "id": "bramble-faces",
+       "path": "concept-art/characters/CH-21-expressions-r01.png",
+       "role": "Accepted Bramble expressions: wounded dignity and dry humour.",
+       "required": false
+      },
+      {
+       "id": "clover",
+       "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+       "role": "Accepted Clover. Keep two yarn puffs with twigs and leaf, vest, striped sleeves, satchel, shorts and pink boots exactly.",
+       "required": false
+      },
+      {
+       "id": "fox",
+       "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+       "role": "Accepted fox hatchling. Match it exactly. No wings.",
+       "required": false
+      },
+      {
+       "id": "bunny",
+       "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+       "role": "Accepted bunny hatchling. Match it exactly.",
+       "required": false
+      },
+      {
+       "id": "frog",
+       "path": "concept-art/environment/WLD-005-anatomy-motion-r01.png",
+       "role": "Approved frog: moss green with ochre spots.",
+       "required": false
+      },
+      {
+       "id": "dove",
+       "path": "concept-art/environment/WLD-008-anatomy-motion-r01.png",
+       "role": "Approved mourning dove: dusty mauve and blush with dark spots.",
+       "required": false
+      }
+     ],
+     "text": {
+      "elevations.header.title": "LM-08 — Wayside Objects",
+      "elevations.header.kicker": "SUPPLEMENT · R01",
+      "elevations.footer.status": "LM-08 supplement r01 · approved plan · sizes provisional.",
+      "elevations.sidebar.identity-text": "Some of these answer you. Some never do.",
+      "elevations.sidebar.basis-text": "The approved sheet leads. Its sizes are in player heights, turned into metres here for a 1.7 m doll. Not tried in the game.",
+      "elevations.sidebar.scale-text": "Mailbox 1.2 m. Birdhouse 0.4 m, its hole at 1.5 m. Tree door 0.5 m. Table 0.6 m. Footprint 2.5 m long.",
+      "elevations.sidebar.sources-text": "LM-08 supplement r01 · source cc37a8c · LM-08, CH-21, CH-23, CH-04, CH-06, WLD-005, WLD-008 · D-029, D-066, D-075.",
+      "elevations.elevations.note": "The ones that answer",
+      "construction.modules.note": "Ring it, open it, wind it, look in",
+      "states.seasons.note": "The ones that don't",
+      "states.states.note": "The spoon is still there",
+      "states.production-notes.text": "Four answer and four don't. The door never opens and never glows. Nobody is ever seen laying the table. Nothing is explained, counted or connected. You never see two mysteries from one spot."
+     },
+     "groups": {
+      "visitors": {
+       "subject": "Upright pictures of three visitors, same handmade style, each in their own light.",
+       "purpose": "How the people and hatchlings behave around these things.",
+       "panels": [
+        "elevations.scale.with-resident",
+        "states.settings.setting-1",
+        "states.settings.setting-2"
+       ]
+      },
+      "close": {
+       "subject": "Three close studies, same soft light and closeness.",
+       "purpose": "The chime's knots, the stars in the stone, and proof that the door hasn't been opened.",
+       "panels": [
+        "construction.joins.join-1",
+        "construction.joins.join-2",
+        "construction.joins.join-3"
+       ]
+      },
+      "pieces": {
+       "subject": "Four separate objects, each alone on plain parchment, same light and angle.",
+       "purpose": "The pieces a modeller builds.",
+       "panels": [
+        "construction.modules.module-1",
+        "construction.modules.module-2",
+        "construction.modules.module-3",
+        "construction.modules.module-4"
+       ]
+      },
+      "door": {
+       "subject": "One tall view of the tiny tree door in five conditions, camera, door, step and spoon unchanged.",
+       "purpose": "The spoon never moves and nobody answers.",
+       "panels": [
+        "states.states.state-1",
+        "states.states.state-2",
+        "states.states.state-3",
+        "states.states.state-4",
+        "states.states.state-5"
+       ]
+      }
+     },
+     "panels": {
+      "elevations.elevations.front": {
+       "mode": "supplied",
+       "label": "Front",
+       "required": true,
+       "subject": "Outline from the path of the wayside tree: birdhouse and chime hanging from one low branch, the mailbox on its post beside the path.",
+       "purpose": "Front",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.side": {
+       "mode": "supplied",
+       "label": "Side",
+       "required": true,
+       "subject": "The same from the side at the same scale: the branch reaching over the grass toward the path, birdhouse and chime one behind the other, the mailbox in profile.",
+       "purpose": "Side",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.rear": {
+       "mode": "supplied",
+       "label": "Rear",
+       "required": true,
+       "subject": "The same from behind at the same scale: plain backs of the birdhouse and mailbox.",
+       "purpose": "Rear",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.elevations.three-quarter": {
+       "mode": "generate",
+       "label": "By the path",
+       "required": true,
+       "subject": "A bend in a pale earth path on a soft gold morning. One old honey-brown tree leans over it, and from its low branch hang the birdhouse, a small round cream bird looking out of the hole, and beside it the wooden-capped wind chime with four brass tubes. At the edge of the path stands the teal-sage mailbox on its walnut post, its little door dropped open on a cream envelope. Star-flowers and moss round the foot. Far back through the trees, small and easily missed, a low round table laid with two mugs, a stump either side. Nobody there.",
+       "purpose": "By the path",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Words, letters, numbers, light behind the tree door, an open tree door, signs of anyone living there, a second giant footprint, marks in the snow, wings on hatchlings, extra people, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio."
+      },
+      "elevations.plan.floor-plan": {
+       "mode": "supplied",
+       "label": "Along the way",
+       "required": true,
+       "subject": "Plan of a wandering path: birdhouse, chime, mailbox and music box close beside it; tree door, stone, footprint and table each a few steps off it, each alone behind its own trees. Placement provisional.",
+       "purpose": "Along the way",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.section": {
+       "mode": "supplied",
+       "label": "Through the tree",
+       "required": true,
+       "subject": "A cut through the tree with the tiny door: root, step, spoon, door and frame, and behind the door a plain dotted blank, left undrawn on purpose.",
+       "purpose": "Through the tree",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "elevations.section.cutaway": {
+       "mode": "generate",
+       "label": "Who's in",
+       "required": true,
+       "subject": "The birdhouse alone on plain parchment, cut open down one side like a doll's house: sage board walls, plum shingles, a wooden floor with a deep round nest of wool ends in cream, rose and sage, and the small round cream bird settled in it with its feathers fluffed up, looking straight out at us, mildly put out.",
+       "purpose": "Who's in",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Words, letters, numbers, light behind the tree door, an open tree door, signs of anyone living there, a second giant footprint, marks in the snow, wings on hatchlings, extra people, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.with-resident": {
+       "mode": "plate",
+       "label": "Somebody likes it",
+       "required": true,
+       "subject": "Bramble, exactly as approved, holding a small paintbrush with plum paint in one hand and the birdhouse up in the other, its roof shingles half painted; the small round cream bird is already sitting in the hole, perfectly at home; Bramble looks sideways at it with great wounded dignity, one white eyebrow up, and the start of a smile.",
+       "purpose": "Somebody likes it",
+       "from": "LM-08 supplement plan §4",
+       "group": "visitors",
+       "references": [
+        "things",
+        "bramble",
+        "bramble-faces"
+       ]
+      },
+      "elevations.scale.comparison": {
+       "mode": "supplied",
+       "label": "How big it is",
+       "required": true,
+       "subject": "One ground line: a 1.7 m doll, a hatchling, the mailbox, birdhouse, chime, music box, tree door, stone, table and footprint.",
+       "purpose": "How big it is",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.exploded.exploded": {
+       "mode": "supplied",
+       "label": "Parts",
+       "required": true,
+       "subject": "Four things taken apart: birdhouse, chime, mailbox and music box.",
+       "purpose": "Parts",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.joins.join-1": {
+       "mode": "plate",
+       "label": "Four notes",
+       "required": true,
+       "subject": "Close view of the underside of the chime's round wooden cap, four plum cords coming down through four small holes, each knotted to the top of a brass tube, the tubes four different lengths.",
+       "purpose": "Four notes",
+       "from": "LM-08 supplement plan §4",
+       "group": "close"
+      },
+      "construction.joins.join-2": {
+       "mode": "plate",
+       "label": "Set in the stone",
+       "required": true,
+       "subject": "Close view of one gold five-pointed star set into mossy violet-grey stone, a cream-gold cord running from it along a carved groove, pale lichen just beginning to grow over one point.",
+       "purpose": "Set in the stone",
+       "from": "LM-08 supplement plan §4",
+       "group": "close"
+      },
+      "construction.joins.join-3": {
+       "mode": "plate",
+       "label": "Moss across the crack",
+       "required": true,
+       "subject": "Close view of the edge of the plum board door where it meets its wooden frame: soft green moss has grown from the frame over the gap and onto the door in one unbroken piece.",
+       "purpose": "Moss across the crack",
+       "from": "LM-08 supplement plan §4",
+       "group": "close"
+      },
+      "construction.modules.module-1": {
+       "mode": "plate",
+       "label": "Birdhouse",
+       "required": true,
+       "subject": "The whole birdhouse alone: sage boards, plum shingles, round dark hole, cream star-flower, rope loop. Nobody in.",
+       "purpose": "Birdhouse",
+       "from": "LM-08 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-2": {
+       "mode": "plate",
+       "label": "Wind chime",
+       "required": true,
+       "subject": "The whole wind chime alone, hanging still, four brass tubes.",
+       "purpose": "Wind chime",
+       "from": "LM-08 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-3": {
+       "mode": "plate",
+       "label": "Mailbox",
+       "required": true,
+       "subject": "The whole wayside mailbox alone on its post, its door dropped open, one cream envelope inside.",
+       "purpose": "Mailbox",
+       "from": "LM-08 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.modules.module-4": {
+       "mode": "plate",
+       "label": "Music box",
+       "required": true,
+       "subject": "The music box alone, lid up, brass drum with tiny pins showing, small brass handle at the side.",
+       "purpose": "Music box",
+       "from": "LM-08 supplement plan §4",
+       "group": "pieces"
+      },
+      "construction.openings.door-swing": {
+       "mode": "supplied",
+       "label": "What opens",
+       "required": true,
+       "subject": "Four small views: the mailbox door dropping forward, the music box lid lifting and its handle turning, the birdhouse floor sliding out for cleaning, and the tree door, shut.",
+       "purpose": "What opens",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.openings.openings": {
+       "mode": "supplied",
+       "label": "Getting close",
+       "required": true,
+       "subject": "Side view of how near you come to each: standing at the mailbox, looking up at the birdhouse, a hatchling nose to nose with the tree door, and the clear ground round the footprint.",
+       "purpose": "Getting close",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.attachment": {
+       "mode": "supplied",
+       "label": "Where things attach",
+       "required": true,
+       "subject": "Places where separate pieces go: rope over the branch, hook for the chime, mailbox on its post, door frame in the root, stars in the stone, spoon on the step.",
+       "purpose": "Where things attach",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "construction.attachment.moving": {
+       "mode": "supplied",
+       "label": "What moves",
+       "required": true,
+       "subject": "The chime swaying, the bird looking out, the drum turning, steam over the mugs, rings in the footprint. A still version of each for reduced motion.",
+       "purpose": "What moves",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Shading, painted illustration. Labels come from Studio."
+      },
+      "states.seasons.season-1": {
+       "mode": "generate",
+       "label": "Every toe is taken",
+       "required": true,
+       "subject": "Spring, just after rain, wide, seen from a little above: one enormous paw-shaped footprint pressed deep in warm brown earth, four big round toes along the top and one great heel, all full of clear rainwater with the sky in it, pink and white star-flowers round the edge. In one toe a mourning dove bathes with wings half open; in the next a small green frog floats with its eyes above the water; in the third the fox hatchling, exactly as approved, sits up to its tummy, blissful, ears out sideways; the last toe is empty and waiting. No other footprint anywhere.",
+       "purpose": "Every toe is taken",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things",
+        "fox",
+        "frog",
+        "dove"
+       ],
+       "exclude": "Words, letters, numbers, light behind the tree door, an open tree door, signs of anyone living there, a second giant footprint, marks in the snow, wings on hatchlings, extra people, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.seasons.season-2": {
+       "mode": "generate",
+       "label": "The tea is hot",
+       "required": true,
+       "subject": "Winter, wide: a small white clearing at blue dusk, deep smooth snow with not one mark in it; in the middle the low round table, laid with two leaf mugs, one slice of berry cake and the stitched napkin; steam rising from both mugs; no snow on the table, a round cushion of untouched snow on each stump; snowy trees all round. Nobody.",
+       "purpose": "The tea is hot",
+       "from": "LM-08 supplement plan §4",
+       "references": [
+        "things"
+       ],
+       "exclude": "Words, letters, numbers, light behind the tree door, an open tree door, signs of anyone living there, a second giant footprint, marks in the snow, wings on hatchlings, extra people, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "states.states.state-1": {
+       "mode": "plate",
+       "label": "A spoon, in case",
+       "required": true,
+       "subject": "Tall view of the tiny plum tree door at the foot of its tree on a bright morning, a tiny pale wooden spoon lying neatly on the flat stone step.",
+       "purpose": "A spoon, in case",
+       "from": "LM-08 supplement plan §4",
+       "group": "door"
+      },
+      "states.states.state-2": {
+       "mode": "plate",
+       "label": "Rain",
+       "required": true,
+       "subject": "The same view in soft rain, the step dark and wet, the spoon still there.",
+       "purpose": "Rain",
+       "from": "LM-08 supplement plan §4",
+       "group": "door"
+      },
+      "states.states.state-3": {
+       "mode": "plate",
+       "label": "Leaves",
+       "required": true,
+       "subject": "The same view in autumn, red and gold leaves heaped against the door, the spoon still there on top of the step.",
+       "purpose": "Leaves",
+       "from": "LM-08 supplement plan §4",
+       "group": "door"
+      },
+      "states.states.state-4": {
+       "mode": "plate",
+       "label": "Snow",
+       "required": true,
+       "subject": "The same view in snow, the step a smooth white cushion, the spoon still there with a little ridge of snow along it.",
+       "purpose": "Snow",
+       "from": "LM-08 supplement plan §4",
+       "group": "door"
+      },
+      "states.states.state-5": {
+       "mode": "plate",
+       "label": "Night",
+       "required": true,
+       "subject": "The same view in deep blue moonlight, the door dark, no light at any crack, the spoon still there.",
+       "purpose": "Night",
+       "from": "LM-08 supplement plan §4",
+       "group": "door"
+      },
+      "states.settings.setting-1": {
+       "mode": "plate",
+       "label": "They'd need very small spoons",
+       "required": true,
+       "subject": "Tall picture: Clover, exactly as approved, crouched low by the tiny tree door, setting a tiny pale wooden spoon down on the stone step between finger and thumb with enormous care, tongue between their teeth.",
+       "purpose": "They'd need very small spoons",
+       "from": "LM-08 supplement plan §4",
+       "group": "visitors",
+       "references": [
+        "things",
+        "clover"
+       ]
+      },
+      "states.settings.setting-2": {
+       "mode": "plate",
+       "label": "It isn't up there",
+       "required": true,
+       "subject": "Tall picture: night; the bunny hatchling, exactly as approved, sitting on top of the mossy constellation stone, head tipped right back, looking up at a deep blue sky full of ordinary scattered stars, one paw resting on a gold star in the stone.",
+       "purpose": "It isn't up there",
+       "from": "LM-08 supplement plan §4",
+       "group": "visitors",
+       "references": [
+        "things",
+        "bunny"
+       ]
+      }
+     },
+     "open": [
+      "the spoon, the moss across the crack, the bathing toes and the hot tea are new here. If the founder approves the art, they become part of the place.",
+      "what the notes in the wayside mailbox say waits for the writing.",
+      "which tune the music box plays, and where it came from, are protected and aren't touched here.",
+      "the first sheet shows three tubes on the still chime and four on the moving one. This sheet uses four.",
+      "where each thing goes on the planet waits for route tests.",
+      "sizes have not been tried in the game, and palette values are not final."
+     ]
+    }
+   }
+  },
+  {
    "id": "MAT-015-surface-study-r01",
    "code": "MAT-015",
    "revision": 1,
@@ -92389,7 +93048,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "5e857b67f387b2ef9a2da06474930b7d28312c89343726990800a0cd5c9da7b3",
+  "sha256": "0731a17285080aae497a5c55cea677a67a3765e7fc1c66910c5c990ae3ed0fbb",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -96095,6 +96754,9 @@
     "status": "unverified",
     "referencePaths": [
      "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/LM-08-supplement-r01.md"
     ]
    },
    {

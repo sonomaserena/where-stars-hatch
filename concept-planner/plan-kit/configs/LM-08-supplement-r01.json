@@ -1,0 +1,176 @@
+{
+ "plan": "LM-08-supplement-r01",
+ "family": "architecture-documentation@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "materials": 8,
+   "joins": 3,
+   "modules": 4,
+   "seasons": 2,
+   "states": 5,
+   "settings": 2
+  },
+  "hiddenSections": [
+   "furniture"
+  ],
+  "hiddenPages": []
+ },
+ "from": "LM-08 supplement plan §4",
+ "consistency": "Small handmade things beside a woodland path, exactly as on the approved Wayside Objects sheet: sage-board birdhouse with plum shingles, round hole, cream star-flower and rope loop; wind chime with domed wooden cap, plum cords and four brass tubes; teal-sage mailbox with plum rim and brass studs on a walnut post; sage music box with cream apple blossom; tiny arched plum tree door with brass knob, mossy frame and one flat stone step, always shut and unlit; mossy violet-grey stone with five gold stars joined by a cord; one enormous paw-shaped footprint; low round honey-wood table with two leaf mugs, one slice of berry cake, a stitched napkin and a stump either side. Celestial Folkcraft felt, wool, cloth and wood, matte visible fibre, steady soft light. Friendly, never eerie. No text.",
+ "references": [
+  {
+   "id": "things",
+   "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+   "role": "Approved wayside objects and mysteries. Leads for every object.",
+   "required": true
+  },
+  {
+   "id": "bramble",
+   "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "role": "Accepted Bramble. Keep brown flat cap, white wool beard and hair, plum plaid shirt, ochre apron, olive trousers and brown boots exactly.",
+   "required": false
+  },
+  {
+   "id": "bramble-faces",
+   "path": "concept-art/characters/CH-21-expressions-r01.png",
+   "role": "Accepted Bramble expressions: wounded dignity and dry humour.",
+   "required": false
+  },
+  {
+   "id": "clover",
+   "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "role": "Accepted Clover. Keep two yarn puffs with twigs and leaf, vest, striped sleeves, satchel, shorts and pink boots exactly.",
+   "required": false
+  },
+  {
+   "id": "fox",
+   "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+   "role": "Accepted fox hatchling. Match it exactly. No wings.",
+   "required": false
+  },
+  {
+   "id": "bunny",
+   "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+   "role": "Accepted bunny hatchling. Match it exactly.",
+   "required": false
+  },
+  {
+   "id": "frog",
+   "path": "concept-art/environment/WLD-005-anatomy-motion-r01.png",
+   "role": "Approved frog: moss green with ochre spots.",
+   "required": false
+  },
+  {
+   "id": "dove",
+   "path": "concept-art/environment/WLD-008-anatomy-motion-r01.png",
+   "role": "Approved mourning dove: dusty mauve and blush with dark spots.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "things"
+   ],
+   "exclude": "Words, letters, numbers, light behind the tree door, an open tree door, signs of anyone living there, a second giant footprint, marks in the snow, wings on hatchlings, extra people, eerie darkness, neon, heavy bloom, plastic gloss, photorealism. Labels come from Studio.",
+   "match": "elevations.elevations.three-quarter"
+  },
+  "supplied": {
+   "references": [
+    "things"
+   ],
+   "exclude": "Shading, painted illustration. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "elevations.scale.with-resident": {
+   "references": [
+    "things",
+    "bramble",
+    "bramble-faces"
+   ]
+  },
+  "states.seasons.season-1": {
+   "references": [
+    "things",
+    "fox",
+    "frog",
+    "dove"
+   ]
+  },
+  "states.settings.setting-1": {
+   "references": [
+    "things",
+    "clover"
+   ]
+  },
+  "states.settings.setting-2": {
+   "references": [
+    "things",
+    "bunny"
+   ]
+  }
+ },
+ "text": {
+  "elevations.header.title": "LM-08 — Wayside Objects",
+  "elevations.header.kicker": "SUPPLEMENT · R01",
+  "elevations.footer.status": "LM-08 supplement r01 · approved plan · sizes provisional.",
+  "elevations.sidebar.identity-text": "Some of these answer you. Some never do.",
+  "elevations.sidebar.basis-text": "The approved sheet leads. Its sizes are in player heights, turned into metres here for a 1.7 m doll. Not tried in the game.",
+  "elevations.sidebar.scale-text": "Mailbox 1.2 m. Birdhouse 0.4 m, its hole at 1.5 m. Tree door 0.5 m. Table 0.6 m. Footprint 2.5 m long.",
+  "elevations.sidebar.sources-text": "LM-08 supplement r01 · source cc37a8c · LM-08, CH-21, CH-23, CH-04, CH-06, WLD-005, WLD-008 · D-029, D-066, D-075.",
+  "elevations.elevations.note": "The ones that answer",
+  "construction.modules.note": "Ring it, open it, wind it, look in",
+  "states.seasons.note": "The ones that don't",
+  "states.states.note": "The spoon is still there"
+ },
+ "groups": {
+  "visitors": {
+   "subject": "Upright pictures of three visitors, same handmade style, each in their own light.",
+   "purpose": "How the people and hatchlings behave around these things."
+  },
+  "close": {
+   "subject": "Three close studies, same soft light and closeness.",
+   "purpose": "The chime's knots, the stars in the stone, and proof that the door hasn't been opened."
+  },
+  "pieces": {
+   "subject": "Four separate objects, each alone on plain parchment, same light and angle.",
+   "purpose": "The pieces a modeller builds."
+  },
+  "door": {
+   "subject": "One tall view of the tiny tree door in five conditions, camera, door, step and spoon unchanged.",
+   "purpose": "The spoon never moves and nobody answers."
+  }
+ },
+ "brief": {
+  "code": "LM-08",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Wayside Objects and Small Mysteries — supplement",
+  "materials": "Painted wood in sage, teal and plum; honey and walnut wood; muted brass; mossy violet-grey felt stone; cream glazed ceramic; warm brown cloth earth; twisted rope and wool cord. Matte, visible fibre.",
+  "scale": "For a 1.7 m doll: mailbox 1.2 m, birdhouse 0.4 m high with its hole at 1.5 m, chime 0.6 m long, music box 0.3 m across, tree door 0.5 m, stone 1.4 m across and 0.9 m high, table 0.6 m, footprint 2.5 m long. Starting proportions, not measurements.",
+  "states": "Chime still and swaying; mailbox shut and open; music box shut and playing; birdhouse occupied; footprint dry and full of rain; table laid in snow; tree door in sun, rain, leaves, snow and night, always shut and unlit.",
+  "clearances": "Things that answer within reach of the path. Mysteries a few steps off it, each alone, with clear ground all round. Birdhouse and chime clear of a doll's head. Nothing blocks the path.",
+  "variation": "Weather, season, hour, whether the bird is in, and whether the mailbox holds a letter. The door, stone, footprint, table and spoon never move.",
+  "sourceStatus": "Adds to the approved LM-08 sheet. Plan approved under D-066 and the founder's direction of 2026-12-21; conditional sheet selected and ElevenLabs generation authorized by the founder on 2026-12-24. No game change.",
+  "sourceCommit": "cc37a8c",
+  "references": [
+   "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+   "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "concept-art/characters/CH-21-expressions-r01.png",
+   "concept-art/characters/CH-23-identity-turnaround-r01.png",
+   "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+   "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+   "concept-art/environment/WLD-005-anatomy-motion-r01.png",
+   "concept-art/environment/WLD-008-anatomy-motion-r01.png",
+   "design/game-design.md",
+   "design/living-rhythm.md",
+   "design/narrative/Volume-II-Wider-Community.md",
+   "design/narrative/Volume-III-A-Living-Community.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/architecture-documentation.layout.json"
+  ]
+ }
+}

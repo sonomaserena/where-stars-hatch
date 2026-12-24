@@ -3703,6 +3703,9 @@
       "status": "unverified",
       "referencePaths": [
         "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/LM-08-supplement-r01.md"
       ]
     },
     {
