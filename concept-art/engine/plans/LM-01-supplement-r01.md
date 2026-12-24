@@ -133,4 +133,24 @@ A small round flower garden beside a storybook cottage, handmade in felt, wood a
 
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. Claude Code paints it with ElevenLabs next. The approved Moon Garden, Gardener, player and fox sheets all stay as they are. No game change.
+Saved with its brief and guide, approved and pushed. The artwork came later the same day and is recorded below. The approved Moon Garden, Gardener, player and fox sheets all stay as they are. No game change.
+
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 24, 2026.** Asked "Is this your Moon Garden?", she answered "Yes and start Lanternwood".
+- Claude Code painted 18 panels with ElevenLabs, at her direction, from this plan and her approved sheets for the Moon Garden, the Gardener, the player and the fox. The other 11 panels are line drawings by Claude Code ([script](../../../studio-agent/jobs/LM-01-supplement-r01.drawings.py), [Studio job](../../../studio-agent/jobs/LM-01-supplement-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `LM-01-supplement-agent-20261224-013459`. Its panels are still marked as drafts there, because only the founder can approve inside the Studio.
+
+Approved output:
+
+- `concept-art/places/LM-01-supplement-r01.png` (elevations, plan and section): 4730581 bytes, SHA-256 `b54f26d9f3b4ac93a17d2d36dc286cd92e74be45f14c194831930cb486738fde`.
+- `concept-art/places/LM-01-supplement-r01-page-2.png` (construction, modules and fit): 6224455 bytes, SHA-256 `8d21c80368b33f83158eb6dd65e60adf76418308caae30497cb8cbe5b21c451f`.
+- `concept-art/places/LM-01-supplement-r01-page-3.png` (seasons and states): 10130043 bytes, SHA-256 `a6c5d7e69dc6bc420755fc57b7386f98c534e5859d677e0c8b30fcd4623fd69f`.
+
+**Where the approved art differs from the plan above, the art leads (D-075).** These are small, and weren't pointed out to her before she approved.
+
+- The bench seat has three boards, not two.
+- The middle stone is a warm rosy grey, darker than its swatch.
+- In the first-spring picture the middle board of the bench back shows a crack behind the star-flower. The bench alone on page 2 is the one to build.
+
+This is concept art. Its size, its place beside the cottage, its model and how it runs in the game are all still to be tested.

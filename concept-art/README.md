@@ -253,3 +253,7 @@ Ten founder-accepted Pilcrow pages close the existing 214 required assignments. 
 ## The Nest — December 23, 2026
 
 - ARC-018 exterior r01: [The house from every side](places/ARC-018-exterior-r01.png) · [How it's made](places/ARC-018-exterior-r01-page-2.png) · [Seasons, and when she's in](places/ARC-018-exterior-r01-page-3.png) · [Plan and review](engine/plans/ARC-018-exterior-r01.md). Mrs. Birdsong's house, approved concept art. It hasn't been built or tried in the game.
+
+## Landmark supplements — from December 24, 2026
+
+- LM-01 supplement r01: [The garden from every side](places/LM-01-supplement-r01.png) · [How it's put together](places/LM-01-supplement-r01-page-2.png) · [A planting, and a winter](places/LM-01-supplement-r01-page-3.png) · [Plan and review](engine/plans/LM-01-supplement-r01.md). It adds to the approved [Moon Garden sheet](places/LM-01-moon-garden.png), which still leads. Approved concept art, not yet tried in the game.

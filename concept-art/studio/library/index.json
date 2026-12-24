@@ -10296,6 +10296,90 @@
    "duplicates": [],
    "dhash": "31aa4a30a0a2a20d",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-01-supplement-r01.png",
+   "folder": "places",
+   "code": "LM-01",
+   "title": "Supplement R01",
+   "bytes": 4730581,
+   "sha256": "b54f26d9f3b4ac93a17d2d36dc286cd92e74be45f14c194831930cb486738fde",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/b54f26d9f3b4ac93.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-01-supplement-agent-20261224-013459-elevations@2x.png"
+   },
+   "plans": [
+    "LM-01-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-01-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "310f5f136372dada",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-01-supplement-r01-page-2.png",
+   "folder": "places",
+   "code": "LM-01",
+   "title": "Supplement R01 Page 2",
+   "bytes": 6224455,
+   "sha256": "8d21c80368b33f83158eb6dd65e60adf76418308caae30497cb8cbe5b21c451f",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/8d21c80368b33f83.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-01-supplement-agent-20261224-013459-construction@2x.png"
+   },
+   "plans": [
+    "LM-01-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-01-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "33b3b4b38b13ae85",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/LM-01-supplement-r01-page-3.png",
+   "folder": "places",
+   "code": "LM-01",
+   "title": "Supplement R01 Page 3",
+   "bytes": 10130043,
+   "sha256": "a6c5d7e69dc6bc420755fc57b7386f98c534e5859d677e0c8b30fcd4623fd69f",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/a6c5d7e69dc6bc42.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "LM-01-supplement-agent-20261224-013459-states@2x.png"
+   },
+   "plans": [
+    "LM-01-supplement-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "LM-01-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3355cc8682802503",
+   "similar": []
   }
  ],
  "plans": [
@@ -75502,7 +75586,7 @@
    "assignment": "LM-01-supplement",
    "sha256": {
     "json": "d6b15fd59195c91030e1f48318c259edc4a26f630291fc83188b7bf25ae209ef",
-    "markdown": "bab1c4a14f5f53545ec71d049ab3e92b2b5083b98fe45a6ed874b9774c88bd74"
+    "markdown": "6d767475fa7d8cd627e3760350ceaed658c9839b1d6e3fac4d90a9e060e71482"
    },
    "spec": {
     "identity": "The Moon Garden exactly as on the approved LM-01 sheet: one small round raised flower bed of twelve wedge-shaped plots of dark brown felt soil around one round pale stone, divided by twelve soft green cords like spokes; a low honey-coloured wooden rim with small round pegs; a ring of rounded fieldstones outside it, some bare and some mossy; large five- and six-petalled felt flowers with yellow centres in pink, coral, butter, lavender, blue and cream. One small grey-green painted bench with a rounded back stands across the rim, front legs on the wood and back legs on two flat stones outside, facing the middle; one yellow star-flower on the front of its back, plain boards behind. Celestial Folkcraft felt, painted wood and stone, matte visible fibre, soft light. No zodiac signs. No text.",
@@ -75557,13 +75641,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/LM-01-supplement-r01.guide.json",
-    "sha256": "aa3ce1088a154daa479cd98b9feb3a18589719f9313240ef3b3000179c61c637",
+    "sha256": "8fb347c455d1ee44b9e339fb0c0a521c0cc484a3f7d5013bf3b2151ef84a09bf",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "LM-01-supplement-r01",
-     "planSha256": "bab1c4a14f5f53545ec71d049ab3e92b2b5083b98fe45a6ed874b9774c88bd74",
+     "planSha256": "6d767475fa7d8cd627e3760350ceaed658c9839b1d6e3fac4d90a9e060e71482",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -89386,7 +89470,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "06ee6d1bd238c8115589486ccdb4cb611b8528eb5671890a85c1de8013db5637",
+  "sha256": "5727a7a0da65e8f6d7748432c0d1a2752e9238d6592067c1b507affdc1013fe0",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -92979,9 +93063,12 @@
     "approach": "focus",
     "requirement": "conditional",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "referencePaths": [
-     "concept-art/places/LM-01-moon-garden.png"
+     "concept-art/places/LM-01-moon-garden.png",
+     "concept-art/places/LM-01-supplement-r01.png",
+     "concept-art/places/LM-01-supplement-r01-page-2.png",
+     "concept-art/places/LM-01-supplement-r01-page-3.png"
     ],
     "planPaths": [
      "concept-art/engine/plans/LM-01-supplement-r01.md"

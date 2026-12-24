@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "06ee6d1bd238c8115589486ccdb4cb611b8528eb5671890a85c1de8013db5637",
+   "sha256": "5727a7a0da65e8f6d7748432c0d1a2752e9238d6592067c1b507affdc1013fe0",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,12 +14,12 @@
   },
   "plans": {
    "count": 227,
-   "sha256": "d831c3380c612ddeb531e0f6fa672e7d850e0910d4b0d8f143558c723f3759b3"
+   "sha256": "7c9c873da049cb16b0b69d4e4cc151e58738fc5aacbc2304352e3e0278e2988f"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "d814ee13aeaf03a3763dc0f7d43d273528cd07d09986574063deb238ac17306c",
-   "files": 350
+   "sha256": "f86636278906059ce9413ac92375f9b55db5a2a7bf82df3874390565904fe835",
+   "files": 353
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
@@ -789,10 +789,15 @@
      "status": "approved",
      "statusDate": null,
      "path": "concept-art/engine/plans/LM-01-supplement-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved, december 24, 2026",
+      "agent": null
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/places/LM-01-supplement-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -5000,7 +5005,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 34
+   "info": 33
   },
   "issues": [
    {
@@ -5233,13 +5238,6 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "LM-01-supplement",
-    "text": "Plan LM-01-supplement-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
    },
    {
     "level": "info",
