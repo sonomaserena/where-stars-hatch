@@ -1078,7 +1078,7 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **What was found:** the game was playing. An iPhone mutes a page's own sound whenever its ring switch is on silent, and most of the garden music was pitched too low and too soft for a phone's speaker. Which of the two she met isn't known yet.
 - **The switch:** while Music is on in the Garden menu, the game now says it's playing music, and the ring switch leaves it alone. It will also pause whatever song or podcast the phone was playing. With Music off, both go back to how they were.
 - **The level:** in a desktop browser, the part of the garden music a small speaker can carry is about nine decibels louder, and now level with the lullaby. The notes are the same, with a soft octave added above the long chords.
-- **Not confirmed on her phone.**
+- **Confirmed on her iPhone, December 24, 2026:** "yes music was back and also some sounds I hadn't noticed were in the game before." The ring switch mutes the small sounds the same way as the music. So it was probably the switch, though she didn't say how hers was set.
 - **The apple stand in winter** looks "a little off" to her beside bare trees. She wants to come back to it, so it's an idea in the build plan (4.14), and nothing has changed.
 
 ## D-119 · The Mitten Spruce, made for the look-dev room
