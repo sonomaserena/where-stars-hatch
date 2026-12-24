@@ -373,7 +373,30 @@ A working tabletop model in the cottage reading nook, with two independently rot
 
 ### Starpost — correspondence and gifts
 
-**Approved required free core feature (D-030).** [Starpost](starpost.md) connects residents and the authorized invited person through a portable Correspondence Book, exterior cottage mailbox, optional Button deliveries and celestial paper-bird Starletters. One inbox/history is available from anywhere; the writing desk is an optional physical entry point. Residents met in play exchange contact details, send authored replies, stories, clues, gifts and postcards, including during off-world absences. Physical availability and postal availability differ under The Living Rhythm. The dock message bottle is now an approved optional delivery encounter: shared messages reach the intended other player; a solo note can wash back on a later visit. No required postal wait, daily check, calls, paid mail or friendship score. Private real-player correspondence and gifts require verified consent, safety, withdrawal and shared-garden controls. No new playable destinations or NPCs.
+**Approved required free core feature (D-030).** [Starpost](starpost.md) connects residents and the authorized invited person through a portable Correspondence Book, exterior cottage mailbox, optional Button deliveries and celestial paper-bird Starletters. One inbox/history is available from anywhere; the writing desk is an optional physical entry point. Residents met in play exchange contact details, send authored replies, stories, clues, gifts and postcards, including during off-world absences. Physical availability and postal availability differ under The Living Rhythm. The dock message bottle is now an approved optional delivery encounter: shared messages reach the intended other player; a solo note can wash back on a later visit. No required postal wait, daily check, paid mail or friendship score. The book can also call and find neighbours: see [the Correspondence Book](#the-correspondence-book). Private real-player correspondence and gifts require verified consent, safety, withdrawal and shared-garden controls. No new playable destinations or NPCs.
+
+### The Correspondence Book
+
+**Serena's idea, December 24, 2026 (D-123).** The book Starpost already has becomes the neighbours' phone book as well. Portraits, names, calling, finding and Look Closer from the book are hers. The yarn line, the empty portraits, the away slip and calling home are a first draft by Claude, for her to change.
+
+Everyone you've met has a page, with a small felt portrait and their name. From there you can:
+
+- **Look closer.** Tap the portrait and it opens their [Look Closer](#the-spotlight-stage) page.
+- **Call them.** Two tin cups and a strand of yarn. You hold one, and the strand runs off over the curve of the planet and pulls tight when they pick up. A call is for now: ask what they're doing, or say you're on your way, and they'll wait for you. The conversation uses the small speech card, with their portrait. All of it is written ahead.
+- **See where they are.** The view leaves you standing where you are, travels over the treetops and settles on them. You can circle them and watch for a while. "Back to me", or a push of the stick, brings it home. Nobody is moved. With motion reduced, the view changes with a gentle cut.
+- **Write to them,** as in [Starpost](starpost.md).
+
+**When someone's away:**
+
+- **Their portrait is empty.** You see their chair, or the peg where the hat hangs. "See where they are" is greyed out, with "Away for now" beneath it. The book never says when they'll be back.
+- **A call gets their message,** each in their own manner. The Angler's is mostly water, then a few words. Mrs. Birdsong hasn't noticed hers has started. You can leave a short one back, and the answer comes later as a letter.
+- **A letter gets an away slip,** a little card in their own stationery that says it's safe and will be waiting. Travellers such as Peregrine may still write back from the road.
+
+**Busy isn't away.** A neighbour in the middle of something says so in a line and can still be found. If Mrs. Birdsong is in the Nest, the view settles on her lit window. With Nettle it stops at the gate.
+
+**The first page is your own little one.** When it's [at home without you](#at-home-without-you) you can call home. It may snuffle into the cup, or knock it off the table. "See where they are" looks in through the lit window.
+
+**A real person is different.** In a shared garden the other player's page has letters and gifts only. There's no calling them, finding them, or seeing whether they're about.
 
 ### Exploratory prototypes
 

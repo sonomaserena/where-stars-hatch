@@ -1125,3 +1125,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Changed by this:** the Little Universe view was the live planet itself. Now it's a handmade version of it. The garden music also changes out there, which is the one exception to D-032's "keep it continuous".
 - **Faces** go on the planets, the Moon and the pair's two stars. The rest of the stars stay plain, so the sky doesn't stare.
 - **The mock-ups** ([page](../experiments/little-universe/README.md)) sit in Serena's own screenshots. She saw them the same day: "I definitely see your vision in the mock ups and agree about the sky!" **The one change:** the combed wool is a shade quieter behind the house. It's made when the view is built, and the mock-ups stay as they are, at her word. They're still pictures drawn in Blender, not the game, so nothing is known about speed on a phone.
+
+## D-123 · The Correspondence Book calls and finds people
+
+**December 24, 2026. Founder direction.** Serena asked for "a kind of phone book" of the residents: a portrait and name, a tap for Look Closer, a way to call them, and a button that moves the camera to where they are, "similar to Sims 3", without moving the player. When someone's away, a call gets a voicemail, a letter gets some kind of away notice, and the button is greyed out. She thought something like it was planned already, and asked for it to be refined and improved.
+
+- **It was, in part.** Starpost's Correspondence Book (D-030, PRP-024) already had portraits, names and a hint of what each resident is doing. So this is the same book, not a second one.
+- **What it is** is in [the game design](game-design.md#the-correspondence-book), which says which parts are hers and which are a draft she hasn't answered yet.
+- **Changed by this:** Starpost said "no phone calls". Now residents can be called, on tin cups and yarn. There are still no cellphones in the world, and still no calls between real people.
+- **Unchanged:** no timetable, no return dates, no friendship score, and nothing that matters waits on a call.
+- **Where it goes:** 6.8 in the [build plan](build-plan.md). It doesn't need the post, so it can come before the letters in 7.1.
+- **Art:** the approved book has no calling, finding or empty portraits, and its four animals are placeholders. Those parts need drawing.
