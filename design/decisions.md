@@ -1255,3 +1255,16 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Why Juniper:** the orchard is already in the garden, so there's no new place to build first.
 - **Until its turn, a clearing stays grassy,** with nothing in it that promises a building.
 - **Unchanged:** nobody goes into the game until Serena accepts them, and this approves no sculpt.
+
+## D-133 · Helper pictures from ElevenLabs
+
+**December 25, 2026. Founder direction.** The concept sheets are essentially finished, and Serena has ElevenLabs credits. She asked for its image generator to be used beside Meshy and everything else whenever a better picture would help with art or animation: "it doesn't need to be a new concept sheet just a tool to use to help because it's there."
+
+- **When to reach for one:** the sheet doesn't show the angle, a detail is too small to read, a sculpt or movement keeps coming out wrong and it's hard to see why, or Meshy needs a cleaner picture to work from.
+- **When not to:** the approved art already answers the question, or the picture is clear and the model is what's wrong. Then fix the model.
+- **How:** give the generator the approved sheet or a crop of it, and ask for one thing at a time. Look at the result beside the sheet. Throw it out if the face, colours, clothes or proportions have wandered.
+- **What it is:** a working reference. It isn't approved art, needs no plan or register entry, and stays out of the game's files. If Serena sees one and loves it, it becomes a look to reach, as with anything else (D-075).
+- **If it invents something the sheet doesn't settle,** such as what's under an apron, say so when showing her the work.
+- **Keeping them:** save the ones that shaped the work beside that work in `experiments/`, named as helper pictures with the art they came from. The rest can go.
+- **Credits:** the ones the plan gives may be used without asking. Make only what the job needs and tell her what was spent. Buying credits or changing the plan still needs her OK.
+- **Unchanged:** a new or changed design still goes through a concept plan and her approval. No player's data or photographs go to the generator.

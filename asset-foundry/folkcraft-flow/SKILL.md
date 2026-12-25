@@ -21,6 +21,8 @@ Work on one character or thing at a time, from start to finish.
 6. **Second look, in the game, on her phone.** Tell her anything that was left out, in the same message. When she accepts it, put her words and the date in the ledger.
 7. **Pass it on.** Add what worked and what didn't to this page. If a movement still feels off, film it from the game and ask Muse for a dress rehearsal in felt.
 
+**Stuck because the art doesn't show something?** Make a [helper picture](../../design/decisions.md#d-133--helper-pictures-from-elevenlabs) with ElevenLabs at any step: the back of a collar, a paw close up, the middle of a turn. Don't guess, and don't wait for a new sheet.
+
 Steps 4 and 6 are the only times Serena is needed. Everything else is ours to do.
 
 ## The pictures
