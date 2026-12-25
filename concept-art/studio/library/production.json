@@ -4,22 +4,22 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "ae0270f40644804a907d1b20d705a76d7de1905800a72927a528a82e56d1cb5f",
+   "sha256": "bb9ced4750da16b1a316c35444d069a3f3dfe9980f51787a1d76a9383ba64b30",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
   "coverage": {
    "path": "concept-art/engine/coverage.json",
-   "sha256": "95057461b5b9f868e8577a43c8a9c78ef3fbb2a1a9479d1bcc22a07722233fca"
+   "sha256": "c27ca86e810a3b19b0d05a8f06f75e214e6ae953f68ded52dc7b415e77c98fec"
   },
   "plans": {
-   "count": 236,
-   "sha256": "48e8ee732f6e244dfd6e7d72bde36b14c929b132b18b79512c4b3daddd151e52"
+   "count": 237,
+   "sha256": "e50783d98eb5844927948623ad6aed1198b070625f86b37b1ee13fb424cebe11"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "ca336cf3c3e6fd02075dae8d5805eb1642dce351feeb4d4e4ca388eadc6d13e1",
-   "files": 375
+   "sha256": "b9bd83465a15ba4ca0fb1724819ebc2c9c3a57dfc6ccc3a61457b219346fc829",
+   "files": 376
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
@@ -54,7 +54,7 @@
   "people": {
    "category": "Player and residents",
    "referenceIndex": "CH-01–03, CH-10, CH-17–27",
-   "required": "player; residents by character ID",
+   "required": "player; residents by character ID; CH-36 the passing folk (D-131)",
    "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.",
    "status": "reference indexed; production coverage open"
   },
@@ -340,13 +340,18 @@
     {
      "id": "T07-species-turnaround-r01",
      "revision": 1,
-     "status": "approved",
-     "statusDate": null,
+     "status": "art-approved",
+     "statusDate": "December 24, 2026",
      "path": "concept-art/engine/plans/T07-species-turnaround-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved",
+      "agent": "reviewed"
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/environment/T07-species-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -4410,6 +4415,23 @@
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
+  "CH-36-overview": {
+   "plans": [
+    {
+     "id": "CH-36-overview-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-25",
+     "path": "concept-art/engine/plans/CH-36-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
+  },
   "PRP-024-starpost-system": {
    "plans": [
     {
@@ -5134,7 +5156,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 34
+   "info": 33
   },
   "issues": [
    {
@@ -5367,13 +5389,6 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "T07-species-turnaround",
-    "text": "Plan T07-species-turnaround-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

@@ -961,6 +961,15 @@
       ]
     },
     {
+      "id": "CH-36",
+      "name": "The passing folk",
+      "category": "people",
+      "kind": "family",
+      "identityStatus": "reserved",
+      "specification": "design/game-design.md",
+      "note": "Unnamed people who come and go (D-131). Four doll patterns with swappable hats, hair, colours and cargo. Not residents and not part of COL-024."
+    },
+    {
       "id": "CH-04",
       "name": "Fox family",
       "category": "companion",
@@ -7530,6 +7539,24 @@
       "referencePaths": [
         "concept-art/characters/CH-03-delivery-motion-r01.png"
       ]
+    },
+    {
+      "id": "CH-36-overview",
+      "code": "CH-36",
+      "purpose": "overview",
+      "category": "people",
+      "subjects": [
+        "CH-36"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-36-overview-r01.md"
+      ],
+      "specification": "design/game-design.md",
+      "note": "First art for the passing folk: eight examples from four patterns, how the parts swap, and six small moments."
     },
     {
       "id": "PRP-024-starpost-system",

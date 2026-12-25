@@ -1,0 +1,430 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-36-overview-r01",
+  "planSha256": "a2a88b319bc7e4c6506125f571ac18a7a19b921b6e3e0780e43f66a2ac6a80b2",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 8,
+      "details": 4,
+      "materials": 8,
+      "members": 6
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Unnamed passers-by, handmade felt and yarn dolls kin to the approved player: large head, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes, one stitched mouth line, soft blush. Four body patterns: long, round, little, small child. Undyed sheep-coloured clothes with one small faded dyed thing each. Plainer and quieter than any resident. Celestial Folkcraft felt, wool and wood in warm soft light. Gentle, quietly funny. No text.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream wool",
+      "hex": "#E9CDB0",
+      "valueSource": "Sampled from the Star Hoodie trousers on CH-15; not final"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Oat wool",
+      "hex": "#D8BE94",
+      "valueSource": "Chosen by eye for undyed fleece; not final"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Fawn wool",
+      "hex": "#B8936A",
+      "valueSource": "Chosen by eye for undyed fleece; not final"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Brown fleece",
+      "hex": "#88552B",
+      "valueSource": "Sampled from the Sweater Vest trousers on CH-15; not final"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Grey fleece",
+      "hex": "#9A9086",
+      "valueSource": "Chosen by eye for undyed fleece; not final"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Dark fleece",
+      "hex": "#4C4039",
+      "valueSource": "Chosen by eye for undyed fleece; not final"
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Moss, faded",
+      "hex": "#88784A",
+      "valueSource": "Sampled from the Quilted Gilet on CH-15; not final"
+    },
+    "lineup.materials.swatch-8": {
+      "name": "Rose, faded",
+      "hex": "#B98A83",
+      "valueSource": "Chosen by eye, duller than Mrs. Birdsong's jumper; not final"
+    }
+  },
+  "references": [
+    {
+      "id": "col024",
+      "path": "concept-art/characters/COL-024-overview-r01.png",
+      "role": "The approved residents and player at one scale. Passing folk are kin to them, plainer and less colourful. Do not copy any resident.",
+      "required": true
+    },
+    {
+      "id": "ch10",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Approved doll build: head, mitten hands, boots, yarn hair, sewn face.",
+      "required": true
+    },
+    {
+      "id": "tones",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "The eight approved skin tones, very light to deep. Same felt for all.",
+      "required": true
+    },
+    {
+      "id": "clothes",
+      "path": "concept-art/wardrobe/CH-15-collection-r01.png",
+      "role": "How everyday clothes and different hair sit on the doll. Style only, not these outfits.",
+      "required": false
+    },
+    {
+      "id": "ch02",
+      "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "role": "Approved Mrs. Birdsong. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "signpost",
+      "path": "concept-art/places/LM-03-supplement-r01-page-2.png",
+      "role": "Approved signpost with fish, apple and round house. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "axolotl",
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "role": "Accepted axolotl hatchling. Match exactly. No wings.",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-36 — The Passing Folk",
+    "lineup.header.kicker": "ON THEIR WAY SOMEWHERE · R01",
+    "lineup.footer.status": "CH-36 overview r01 · sizes provisional.",
+    "lineup.sidebar.collection-text": "The people who come and go. No names, and nothing they need from you.",
+    "lineup.sidebar.shared-text": "Four doll patterns, undyed wool, a plain sewn face.",
+    "lineup.sidebar.differences-text": "The hat, the hair, and whatever they're carrying.",
+    "lineup.sidebar.sources-text": "CH-36 r01 · source 23e0e34 · COL-024, CH-02, CH-07, CH-10, CH-15, LM-03 · D-131, D-102, D-075, D-089.",
+    "lineup.lineup.note": "Nobody is the same person twice",
+    "members.production-notes.text": "Four bodies, and hats, hair, colours and cargo to swap. Much lighter than residents. Never named, tapped or spoken to. None to three on an ordinary day."
+  },
+  "groups": {
+    "workings": {
+      "subject": "Four close studies in the same handmade style.",
+      "purpose": "How a few patterns become a crowd.",
+      "panels": [
+        "lineup.details.detail-1",
+        "lineup.details.detail-2",
+        "lineup.details.detail-3",
+        "lineup.details.detail-4"
+      ]
+    },
+    "strangers": {
+      "subject": "Three tall scenes: an upside-down map, a shared umbrella, a ladder in spring.",
+      "purpose": "Small things to notice in passing.",
+      "panels": [
+        "members.members.close-1",
+        "members.members.close-2",
+        "members.members.close-3"
+      ]
+    },
+    "errands": {
+      "subject": "Three tall scenes: the same ladder in autumn, hats over the horizon, a goose meeting a hatchling.",
+      "purpose": "Small things to notice in passing.",
+      "panels": [
+        "members.members.close-4",
+        "members.members.close-5",
+        "members.members.close-6"
+      ]
+    }
+  },
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "A ladder",
+      "required": true,
+      "subject": "A Long doll with deep skin and close-cropped black yarn hair under a small grey knitted cap, long oat-coloured felt coat, brown boots, faded rose mittens, walking to our right with an old wooden ladder held steeply over one shoulder, one rung wrapped in blue-grey yarn, looking calmly ahead as if this were ordinary.",
+      "purpose": "A ladder",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Too many hatboxes",
+      "required": true,
+      "subject": "A Round doll with light medium skin and a thick fawn yarn plait, cream knitted jumper and brown felt skirt, carrying a leaning stack of seven round hatboxes in creams and browns taller than their own head, one eye peeping round the side; the only hat they own is a plain little fawn one.",
+      "purpose": "Too many hatboxes",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "A goose in a basket",
+      "required": true,
+      "subject": "A Little doll with medium skin, a cream headscarf tied under the chin and a grey shawl, holding a wide basket in both arms with a white felt goose sitting in it, the goose upright and looking straight at us, its owner looking where they're going.",
+      "purpose": "A goose in a basket",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "A cello case",
+      "required": true,
+      "subject": "A Long doll with light skin and shoulder-length chestnut yarn hair under a soft brown felt hat with a narrow brim, charcoal coat, moss-green scarf, with a huge worn brown cello case strapped to their back, its top higher than the hat, leaning forward a little under it.",
+      "purpose": "A cello case",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "A rug",
+      "required": true,
+      "subject": "A Round doll with dark brown skin and short black yarn twists, fawn cardigan and grey trousers, rolling along in a sturdy little wooden wheelchair with spoked wheels, hands on the rims, a long rolled rug across their knees that sticks out well past both sides and droops at the ends.",
+      "purpose": "A rug",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "A turnip",
+      "required": true,
+      "subject": "A Small doll, a child, with warm tan skin and two short brown yarn bunches under a cream bobble hat, oat-coloured coat to the knees, a very long faded blue scarf trailing behind, hugging one enormous pale turnip with its leaves still on, entirely satisfied.",
+      "purpose": "A turnip",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "A small tree",
+      "required": true,
+      "subject": "A Little doll with very light skin, a wispy white yarn beard and a flat grey felt cap, brown waistcoat over cream sleeves, carrying a clay pot against their chest with a young leafy tree in it twice their height, face just visible through the leaves.",
+      "purpose": "A small tree",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "A standing lamp",
+      "required": true,
+      "subject": "A Long doll with brown skin and a high black yarn bun, cream pinafore over a grey jumper, dusty rose socks, one arm round the pole of a tall standing lamp with a pleated cream shade tilted like a hat, the two of them looking like a couple out for a walk.",
+      "purpose": "A standing lamp",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "tones",
+        "clothes"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "By their shapes",
+      "required": true,
+      "subject": "All eight in value only at one scale on one ground line, with the player and Mrs. Birdsong at the end for comparison, the player in plum, and a dashed line at the player's height.",
+      "purpose": "By their shapes",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "col024"
+      ],
+      "exclude": "Redrawn residents, cropped hats or cargo."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "On the path",
+      "required": true,
+      "subject": "An ordinary afternoon on a grassy little planet that curves away, small as on a phone: Mrs. Birdsong in her purple jumper on the hill, clearly the brightest figure; the ladder person going one way along the earth path and the goose person the other, well apart; plenty of empty grass.",
+      "purpose": "On the path",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch10",
+        "ch02",
+        "col024"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Only passing",
+      "required": true,
+      "subject": "Mrs. Birdsong standing by the path, turned to look straight at us over her glasses, warm and interested; just behind her the cello case person walks by, head dipped to us in a small nod, one foot already off the ground.",
+      "purpose": "Only passing",
+      "from": "CH-36 overview plan §4",
+      "references": [
+        "ch02",
+        "ch10",
+        "col024"
+      ],
+      "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "plate",
+      "label": "Same pattern twice",
+      "required": true,
+      "subject": "Two Round dolls side by side with exactly the same body, one in a cream jumper with a fawn plait, the other in a grey coat with black twists and a brown hat, so different you have to look twice.",
+      "purpose": "Same pattern twice",
+      "from": "CH-36 overview plan §4",
+      "group": "workings"
+    },
+    "lineup.details.detail-2": {
+      "mode": "plate",
+      "label": "Hat and hair in one",
+      "required": true,
+      "subject": "Close view on a wooden table of three small felt and knitted hats, each with its own yarn hair sewn inside the brim: chestnut waves, white wisps, two brown bunches.",
+      "purpose": "Hat and hair in one",
+      "from": "CH-36 overview plan §4",
+      "group": "workings"
+    },
+    "lineup.details.detail-3": {
+      "mode": "plate",
+      "label": "A plain face",
+      "required": true,
+      "subject": "Close view of the ladder person's face, two dark brown eyes sewn in thread with a stitched glint, one line of a mouth, deep rose blush brushed into rich deep brown felt with loose soft fibres.",
+      "purpose": "A plain face",
+      "from": "CH-36 overview plan §4",
+      "group": "workings"
+    },
+    "lineup.details.detail-4": {
+      "mode": "plate",
+      "label": "The mended rung",
+      "required": true,
+      "subject": "Close view of the old ladder, worn honey wood, one rung bound tightly in blue-grey yarn with the end tucked in, a faded rose mitten resting beside it.",
+      "purpose": "The mended rung",
+      "from": "CH-36 overview plan §4",
+      "group": "workings"
+    },
+    "members.members.close-1": {
+      "mode": "plate",
+      "label": "Right way up",
+      "required": true,
+      "subject": "A Long doll in a grey coat and brown hat at the approved signpost with its fish, apple and round house, a large folding map held open upside down with little drawn trees standing on their heads, just beginning to turn it.",
+      "purpose": "Right way up",
+      "from": "CH-36 overview plan §4",
+      "group": "strangers",
+      "references": [
+        "ch10",
+        "signpost"
+      ]
+    },
+    "members.members.close-2": {
+      "mode": "plate",
+      "label": "Under one umbrella",
+      "required": true,
+      "subject": "Rain: two strangers, one Round and one Little, walking close together beneath a single patched cream umbrella that covers neither of them properly, each politely tilting it toward the other.",
+      "purpose": "Under one umbrella",
+      "from": "CH-36 overview plan §4",
+      "group": "strangers"
+    },
+    "members.members.close-3": {
+      "mode": "plate",
+      "label": "The ladder, in spring",
+      "required": true,
+      "subject": "A Little doll with grey plaits carrying the same old ladder with its mended rung past blossoming trees, holding it by the middle, both ends nodding.",
+      "purpose": "The ladder, in spring",
+      "from": "CH-36 overview plan §4",
+      "group": "strangers"
+    },
+    "members.members.close-4": {
+      "mode": "plate",
+      "label": "The ladder, in autumn",
+      "required": true,
+      "subject": "A Round doll with a brown beard carrying the same ladder with its mended rung the other way through falling russet leaves, a bird perched on the far end.",
+      "purpose": "The ladder, in autumn",
+      "from": "CH-36 overview plan §4",
+      "group": "errands"
+    },
+    "members.members.close-5": {
+      "mode": "plate",
+      "label": "Over the edge",
+      "required": true,
+      "subject": "Early morning on the curve of the little planet: a bobble hat, the top of a hatbox stack and the rim of a lamp shade coming up over the grassy horizon, before you can see who's under them.",
+      "purpose": "Over the edge",
+      "from": "CH-36 overview plan §4",
+      "group": "errands"
+    },
+    "members.members.close-6": {
+      "mode": "plate",
+      "label": "The goose has a look",
+      "required": true,
+      "subject": "The goose leaning right out of its basket, neck stretched, nose to nose with the pink axolotl hatchling sitting in the grass, both astonished; the owner, already half turned to go, has noticed neither.",
+      "purpose": "The goose has a look",
+      "from": "CH-36 overview plan §4",
+      "group": "errands",
+      "references": [
+        "ch10",
+        "axolotl"
+      ]
+    }
+  },
+  "open": [
+    "heights are drawn proportions, not measurements.",
+    "how many can be out at once, and how plain they have to be, is settled later by trying them on the founder's phone.",
+    "the crowds at the four gatherings belong to the gatherings' own sheet."
+  ]
+}

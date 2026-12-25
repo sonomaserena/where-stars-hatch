@@ -1,0 +1,63 @@
+{
+  "code": "CH-36",
+  "revision": 1,
+  "category": "people",
+  "title": "The passing folk — overview",
+  "references": [
+    {
+      "path": "concept-art/characters/COL-024-overview-r01.png",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-15-collection-r01.png",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/places/LM-03-supplement-r01-page-2.png",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
+    }
+  ],
+  "identity": "Unnamed passers-by, handmade felt and yarn dolls kin to the approved player: large head, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes, one stitched mouth line, soft blush. Four body patterns: long, round, little, small child. Undyed sheep-coloured clothes with one small faded dyed thing each. Plainer and quieter than any resident. Celestial Folkcraft felt, wool and wood in warm soft light. Gentle, quietly funny. No text.",
+  "materials": "Loose handmade felt skin, spun-yarn hair, undyed knitted wool and felt clothes, stitched boots, honey wood, wicker, clay, worn leather-look felt.",
+  "scale": "Heights beside the player at 1: Long 1.15, Round 0.95, Little 0.80, Small 0.65. Drawn proportions, not measured.",
+  "states": "One whole figure each, one nod, and six small moments in spring, autumn, rain and early morning.",
+  "clearances": "Cargo stays clear of the face and the ground. Hands visibly hold it. The rug, ladder and lamp are whole in frame.",
+  "variation": "Hats with hair, clothes, tones and cargo swap freely between the four patterns. No figure is a recurring character.",
+  "sourceStatus": "First art for the passing folk (D-131). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+}

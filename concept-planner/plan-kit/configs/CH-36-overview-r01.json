@@ -1,0 +1,157 @@
+{
+ "plan": "CH-36-overview-r01",
+ "family": "collection-lineup@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "lineup": 8,
+   "details": 4,
+   "materials": 8,
+   "members": 6
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "from": "CH-36 overview plan §4",
+ "consistency": "Unnamed passers-by, handmade felt and yarn dolls kin to the approved player: large head, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes, one stitched mouth line, soft blush. Four body patterns: long, round, little, small child. Undyed sheep-coloured clothes with one small faded dyed thing each. Plainer and quieter than any resident. Celestial Folkcraft felt, wool and wood in warm soft light. Gentle, quietly funny. No text.",
+ "references": [
+  {
+   "id": "col024",
+   "path": "concept-art/characters/COL-024-overview-r01.png",
+   "role": "The approved residents and player at one scale. Passing folk are kin to them, plainer and less colourful. Do not copy any resident.",
+   "required": true
+  },
+  {
+   "id": "ch10",
+   "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+   "role": "Approved doll build: head, mitten hands, boots, yarn hair, sewn face.",
+   "required": true
+  },
+  {
+   "id": "tones",
+   "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+   "role": "The eight approved skin tones, very light to deep. Same felt for all.",
+   "required": true
+  },
+  {
+   "id": "clothes",
+   "path": "concept-art/wardrobe/CH-15-collection-r01.png",
+   "role": "How everyday clothes and different hair sit on the doll. Style only, not these outfits.",
+   "required": false
+  },
+  {
+   "id": "ch02",
+   "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+   "role": "Approved Mrs. Birdsong. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "signpost",
+   "path": "concept-art/places/LM-03-supplement-r01-page-2.png",
+   "role": "Approved signpost with fish, apple and round house. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "axolotl",
+   "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "role": "Accepted axolotl hatchling. Match exactly. No wings.",
+   "required": true
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "ch10",
+    "tones",
+    "clothes"
+   ],
+   "exclude": "Words, letters, numbers, eyelashes, saturated colours, a resident's outfit or hair, blank or sad faces, plastic gloss, photorealism, heavy bloom, cropped cargo. Labels come from Studio.",
+   "match": "lineup.lineup.member-1"
+  },
+  "supplied": {
+   "references": [
+    "col024"
+   ],
+   "exclude": "Redrawn residents, cropped hats or cargo."
+  }
+ },
+ "panels": {
+  "lineup.distance.distance": {
+   "references": [
+    "ch10",
+    "ch02",
+    "col024"
+   ]
+  },
+  "lineup.scale.with-resident": {
+   "references": [
+    "ch02",
+    "ch10",
+    "col024"
+   ]
+  },
+  "members.members.close-1": {
+   "references": [
+    "ch10",
+    "signpost"
+   ]
+  },
+  "members.members.close-6": {
+   "references": [
+    "ch10",
+    "axolotl"
+   ]
+  }
+ },
+ "text": {
+  "lineup.header.title": "CH-36 — The Passing Folk",
+  "lineup.header.kicker": "ON THEIR WAY SOMEWHERE · R01",
+  "lineup.footer.status": "CH-36 overview r01 · sizes provisional.",
+  "lineup.sidebar.collection-text": "The people who come and go. No names, and nothing they need from you.",
+  "lineup.sidebar.shared-text": "Four doll patterns, undyed wool, a plain sewn face.",
+  "lineup.sidebar.differences-text": "The hat, the hair, and whatever they're carrying.",
+  "lineup.sidebar.sources-text": "CH-36 r01 · source 23e0e34 · COL-024, CH-02, CH-07, CH-10, CH-15, LM-03 · D-131, D-102, D-075, D-089.",
+  "lineup.lineup.note": "Nobody is the same person twice"
+ },
+ "groups": {
+  "workings": {
+   "subject": "Four close studies in the same handmade style.",
+   "purpose": "How a few patterns become a crowd."
+  },
+  "strangers": {
+   "subject": "Three tall scenes: an upside-down map, a shared umbrella, a ladder in spring.",
+   "purpose": "Small things to notice in passing."
+  },
+  "errands": {
+   "subject": "Three tall scenes: the same ladder in autumn, hats over the horizon, a goose meeting a hatchling.",
+   "purpose": "Small things to notice in passing."
+  }
+ },
+ "brief": {
+  "code": "CH-36",
+  "revision": 1,
+  "category": "people",
+  "title": "The passing folk — overview",
+  "materials": "Loose handmade felt skin, spun-yarn hair, undyed knitted wool and felt clothes, stitched boots, honey wood, wicker, clay, worn leather-look felt.",
+  "scale": "Heights beside the player at 1: Long 1.15, Round 0.95, Little 0.80, Small 0.65. Drawn proportions, not measured.",
+  "states": "One whole figure each, one nod, and six small moments in spring, autumn, rain and early morning.",
+  "clearances": "Cargo stays clear of the face and the ground. Hands visibly hold it. The rug, ladder and lamp are whole in frame.",
+  "variation": "Hats with hair, clothes, tones and cargo swap freely between the four patterns. No figure is a recurring character.",
+  "sourceStatus": "First art for the passing folk (D-131). Plan awaiting the founder's approval. Nothing generated or spent, no game change.",
+  "sourceCommit": "23e0e34",
+  "references": [
+   "concept-art/characters/COL-024-overview-r01.png",
+   "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+   "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+   "concept-art/wardrobe/CH-15-collection-r01.png",
+   "concept-art/characters/CH-02-identity-turnaround-r01.png",
+   "concept-art/places/LM-03-supplement-r01-page-2.png",
+   "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "design/game-design.md",
+   "design/doll-skin.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/collection-lineup.layout.json"
+  ]
+ }
+}
