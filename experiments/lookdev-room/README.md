@@ -117,29 +117,50 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 
 ## The Cottage
 
-The outside of the player's own house, under **The Cottage**, from crosswalk tasks ik2p4b, h0rjjg and vq6job. Built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She hasn't seen the third yet.** It follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. It's all made in code.
+The player's own house, under **The Cottage**. The outside is from crosswalk tasks ik2p4b, h0rjjg and vq6job, built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She accepted the outside as it stands at `e6dcd39`: "It's good to go!"** The Starpost and the empty rooms came next, from b031mf, and **she hasn't seen those yet**. The outside follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. `cottage-inside.js` holds the rooms. It's all made in code except the Starpost.
 
-- **It comes apart in three,** as on page 1: the roof (shingles, rafters, chimney, dormers) lifts, the front wall (door, two windows, window box, lantern) goes away, and the rest stays. There's a floor inside and nothing else.
+- **It comes apart in three,** as on page 1: the roof (shingles, rafters, chimney, dormers) lifts, the front wall (door, two windows, window box, lantern) goes away, and the rest stays.
 - **What moves, and what it needs:** the door turns 90 degrees inward on its right edge and clears the frame and threshold. The window box and the Starpost come off by themselves. `JOINTS`, `BOX`, `LANTERN` and `POST` hold the numbers, and `check.mjs` tests the door, the lift and the three groups.
 - **Hours:** Daylight, Twilight (lit windows, lantern, chimney smoke, somebody small in the round window) and Arrival (the door open). **On the steps** puts the doll and Mrs. Birdsong there to judge sizes by.
 - **Second round (h0rjjg):** the house is 22 cm lower, with walls that lean in, so the eave rests on the door's arch as painted (the third round changed both). The rim's shingles are the size of the ones above it, and each has its own rose. The two front windows are wider and turned a little toward the path (`turn`), which is why the round one looks round from there. The lantern is stouter and always lit. The stones are different sizes and colours, and the cream wall has more loose fibre.
 - **Third round (vq6job):** measured against the painting on a grid. The wall is a barrel now, fullest at 1.15 m and tucked in under the eave (`wallAt`). The roof is lower and reaches farther out. The round window is bigger, and the arched window and door are shorter and wider. The stones are sandstone, tan, ochre and quiet terracotta, packed closer, and each step is one flat slab with shallow seams. **The painting's stones are rosier than that:** Serena asked for the pink and mauve to go, so her word leads (D-075). The wall is darker under the eave, and that shade leaves when the roof lifts (`G.walls`). The windows and lantern glow amber by day. **Without the vines** hides whatever grows or falls on the roof, to see its line.
-- **Sizes:** 7 m across inside at the floor, from the blueprint. The painting is much squatter than the blueprint's house, so the painting won on height: the eave is at 3.04 m, not 3.4, the shingles stop at 5.55 m, not 7.25, and the door is 1.94 m tall and 1.33 m wide, not 2.2 m tall (`SIZE`). **For the inside:** it's about 7.2 m across at the fullest and 6.5 m at the top of the wall. The roof is lower than in the second round, so check the loft's headroom.
+- **Sizes:** 7 m across inside at the floor, from the blueprint. The painting is much squatter than the blueprint's house, so the painting won on height: the eave is at 3.04 m, not 3.4, the shingles stop at 5.55 m, not 7.25, and the door is 1.94 m tall and 1.33 m wide, not 2.2 m tall (`SIZE`). Inside, it's about 7.2 m across at the fullest and 6.5 m at the top of the wall.
 - **Moved a little:** the stained window sits 9 degrees farther back than drawn, so it doesn't crowd the shutters from the path. The two dormers moved to stay hidden from the front and clear of the chimney.
 - **Dyes:** the rose and the cream are dyed deeper and warmer than their swatches, so they come out near them in this light.
 - **Short of the sheet:** no [pair's emblem](../../design/game-design.md#the-pairs-emblem) on the door, only the sheet's two stars. The painted wool is still softer and hairier, because the loose fibres here are printed on, not raised. The painted chimney has smaller, rounder stones. The view through the glass is a flat picture.
+- **The Starpost (b031mf):** PRP-023, sculpted in Meshy from Serena's sheet as a box, a door and a flag, then hinged, thinned and repainted by `mailbox.py`. 11,242 triangles, 85 cm to the roof's peak. The door swings 110 degrees and the flag 90, both clear of the box (`mailbox_clear.py`). **Mail waiting** raises the flag and puts a letter in the slot. **Open the mailbox** opens the door. At twilight a small warm light catches the brass star. The stones, moss, felt edge and letter are made in code. The five sculpts cost 120 Meshy credits and two of them were rejected; all are kept in `assets/starpost/`, with [its record](../../assets/starpost/asset-record.json).
+- **The rooms (b031mf):** the loft, stair, hearth, washroom, windows from inside and ceiling, with no furniture, after `ARC-001-interior-r01.png` and `ARC-012-stair-clearance-r01.png`. **Open the front** also takes away the front quarter of the roof, as the sheet does, or the loft can't be seen. **Up in the loft** stands the doll at the rail. **Washroom door** swings it. The rooms are drawn only when something is open. It doesn't snow on them.
+- **Room to stand,** from the step to the underside of the rafters, for the 1.7 m doll (`headroom()`, and `check.mjs` fails if any of it drops below 1.77):
+
+| Where | Headroom |
+| --- | --- |
+| Steps 1 to 7 | 2.99 m down to 2.00 m |
+| Step 8, where the stair turns | 1.82 m |
+| Steps 9 to 13 | 1.96 m down to 1.89 m |
+| Stepping onto the loft | 1.80 m |
+| Along the rail, middle | 2.12 m |
+| Along the rail, 0.8 m either side | 2.01 m |
+| Along the rail, 1.2 m to the left | 1.78 m |
+
+- **Where the rooms leave the blueprint, and why:** the blueprint's house is taller than the one Serena approved, and its stair would have come out with 1.05 m over it. So the loft floor is at 2.30 m, not 2.50, and its edge is 23 cm nearer the front. The stair has 14 rises and arrives farther in. The rafters are slimmer indoors and the ring beam higher. The hearth's opening is 1.5 m wide with its lintel from 1.80 to 2.04 m, not 1.6 and 2.30. The washroom runs from 118 to 148 degrees, not 158, to leave the hearth its right side. The rail follows the roof down at each end.
+- **Short of the sheets, inside:** the dormers are arched lights lying in the slope, not deep little bays. The chimney outside doesn't stand over the hearth inside (the outside is locked). The cupboard under the stair has its round mirror but doesn't open. The views out of the windows are flat pictures.
 - **Weight,** in triangles and separate drawings for one picture, grass and shadow included:
 
 | What you're looking at | Weight |
 | --- | --- |
-| Summer | 417,000 in 44 |
-| Winter | 336,000 in 44 |
-| Spring | 403,000 in 44 |
-| Autumn | 403,000 in 44 |
-| Summer twilight | 418,000 in 54 |
-| Summer, with both of them on the steps | 1,051,000 in 105 |
+| Summer | 435,000 in 50 |
+| Winter | 354,000 in 50 |
+| Spring | 421,000 in 50 |
+| Autumn | 422,000 in 50 |
+| Summer twilight | 436,000 in 60 |
+| Summer, front open | 392,000 in 45 |
+| Winter, front open | 357,000 in 45 |
+| Summer, roof lifted | 508,000 in 59 |
+| Summer, front open, doll in the loft | 596,000 in 59 |
+| Summer, arrival, the door open | 515,000 in 63 |
+| Summer, with both of them on the steps | 1,068,000 in 101 |
 
-  Twilight's ten extra drawings are the smoke and the stars. On the steps, the extra is the two people. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
+  The task asked for about 500,000 in 55. The lifted roof and the open door are just over, and twilight is over on drawings: ten of its sixty are the smoke and the stars. The doll is most of the extra where there is one. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
 
 ## Where it departs from the task, and why
 
@@ -174,7 +195,7 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 
 ## Running it
 
-`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong`, `trees`, `sky`, `heavens`, `planet`, `faraway`, `nest`, `moments` and `cottage` press the buttons at iPhone size.
+`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong`, `trees`, `sky`, `heavens`, `planet`, `faraway`, `nest`, `moments`, `cottage` and `indoors` press the buttons at iPhone size.
 
 **December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. Later that day Serena confirmed that the whole body shows, and that the knit is good. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
 

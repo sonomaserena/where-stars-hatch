@@ -1,0 +1,23 @@
+{
+ "id": "01a2adcf-6a19-727f-9879-51d568863a05",
+ "type": "image-to-3d",
+ "prop": "door",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 30,
+ "date": "2026-12-25",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "texture_model": "meshy-7",
+  "enable_pbr": false,
+  "target_polycount": 12000,
+  "topology": "triangle",
+  "images": [
+   "assets/starpost/reference/door.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/starpost/meshy/01a2adcf-6a19/model.glb",
+  "sha256": "3269f7338509fa75d156e5ce1854a05b04550626f8b512f486e8864f50d6dbeb"
+ }
+}

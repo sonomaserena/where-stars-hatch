@@ -1,0 +1,24 @@
+{
+ "id": "01a2adcf-b337-77e2-a975-1b503741ac9e",
+ "type": "image-to-3d",
+ "prop": "box",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 30,
+ "date": "2026-12-25",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "texture_model": "meshy-7",
+  "enable_pbr": false,
+  "target_polycount": 14000,
+  "topology": "triangle",
+  "images": [
+   "assets/starpost/reference/box.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/starpost/meshy/01a2adcf-b337/model.glb",
+  "sha256": "2952979bcb72ccd76e06ef5f9a51dd664ed71b035ca3b3c2dbf1b51cbf090149"
+ },
+ "note": "box.jpg was cut again before this one, so the first box was made from an earlier crop of the same sheet."
+}

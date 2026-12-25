@@ -4,6 +4,7 @@
 // It's in three groups that come apart, as on page 1's lift-off roof: `roof` lifts, `front` (the curved wall with the door and the two
 // windows) goes away, and `base` stays. Seasonal growth hangs on whichever of the three it grows from.
 import * as C from './cottage.js';
+import * as In from './cottage-inside.js';
 import { MOODS } from './nest-in-room.js';
 import { nature } from './nature.js';
 
@@ -16,10 +17,14 @@ const moodOf = (state, season) => C.STATES[state].mood === 'dusk' ? TWILIGHT : M
 export const lawn = (x, z) => { const r = Math.hypot(x, z); return -0.005 * Math.max(0, r - 7) ** 2 + 0.12 * ease(6, 10, r) * Math.sin(x * 0.45 + 1) * Math.cos(z * 0.38); };
 /** Where the two of them stand to be measured: the doll by the door, Mrs. Birdsong on the lower step. */
 export const STOOP = { doll: [-0.62, UP, 4.12, 6], guest: [0.42, UP - 0.20, 4.80, -4] };
+/** And in the loft, at the rail, where ARC-001-interior-r01 stands her. */
+export const ALOFT = [-0.55, UP + In.LOFT.deck, In.LOFT.edge - 0.42, 4];
+/** Which way the Starpost faces, and how far its door and its flag go. */
+export const MAIL = { turn: -16, door: 110, flag: -90 };
 
-export function cottage({ pc, app, make, sun }) {
-  const device = app.graphicsDevice, root = new pc.Entity('the cottage'); root.enabled = false; app.root.addChild(root);
-  const grow = nature({ pc, app, make, hill: lawn }), { mesh, put } = grow, G = {}, seasons = {}, smoke = []; let built = false, now = {}, open = 0, lift = 0;
+export function cottage({ pc, app, make, sun, load }) {
+  const plain = { shade: false }, device = app.graphicsDevice, root = new pc.Entity('the cottage'); root.enabled = false; app.root.addChild(root);
+  const grow = nature({ pc, app, make, hill: lawn }), { mesh, put } = grow, G = {}, seasons = {}, smoke = []; let built = false, now = {}, open = 0, lift = 0, mail = { flag: 0, door: 0 }, ajar = 0, sculpt = null, fetched = null;
   // a layer the camera never draws and the sun does, so the roof and wall cast their shadow from something plain
   const shade = new pc.Layer({ name: 'the cottage’s shadow' }); app.scene.layers.push(shade); sun.light.layers = [...sun.light.layers, shade.id];
   const E = (name, parent = root, at = [0, 0, 0]) => { const e = new pc.Entity(name); e.setLocalPosition(...at); parent.addChild(e); return e; };
@@ -37,7 +42,7 @@ export function cottage({ pc, app, make, sun }) {
   const sky = new pc.Entity('sky'), DOME = { pos: [], nor: [], uv: [], col: [], idx: [] }; let dome, stars;
 
   function build() {
-    built = true; const plain = { shade: false }, wooden = picture(512, 512, streaks, true);
+    built = true; const wooden = picture(512, 512, streaks, true);
     const M = {
       rose: make('MAT_FELT_BODY', { ...V, tile: 2.2, fuzz: 0.28, grain: 1.6, fleck: 1.1, capped: true, snow: 1, ...paint(picture(1024, 1024, heather(['255,186,150', '255,222,190', '132,38,56', '150,50,60', '244,140,104', '255,170,160'], 2600, 0.030, 0.42, 0.16), true), 1.0) }),
       wall: make('MAT_FELT_BODY', { color: '#ffe3ba', vertexColor: true, tile: 2.4, grain: 1.8, fuzz: 1.25, fleck: 0.8, snow: 0, ...paint(picture(1024, 1024, heather(['238,168,84', '214,140,84', '255,248,232', '226,160,112', '196,128,86'], 3600, 0.024, 0.42, 0.045), true), 0.9) }),
@@ -48,25 +53,27 @@ export function cottage({ pc, app, make, sun }) {
     };
     for (const [m, k] of [[M.rose, 2.4], [M.stone, 3.6], [M.wall, 2.8]]) { m.bumpiness *= k; m.update(); }      // seen from the path, felt this big needs a deeper nap
     G.base = E('base', root, [0, UP, 0]); G.front = E('front', root, [0, UP, 0]); G.roof = E('roof', root, [0, UP, 0]);
-    const unseen = (part, parent) => { const e = E('shadow of the ' + part, parent), m = C.shade(part); e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh(m), both(new pc.StandardMaterial()))], castShadows: true, receiveShadows: false, layers: [shade.id] }); };
+    const unseen = (part, parent, cut = x => x) => { const e = E('shadow of the ' + part, parent), m = cut(C.shade(part)); e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh(m), both(new pc.StandardMaterial()))], castShadows: true, receiveShadows: false, layers: [shade.id] }); return e; };
     // ---- the lawn ----
     { const o = { pos: [], uv: [], idx: [] }, A = 96, R = [...Array(46)].map((_, j) => 3.4 + 4.6 * (j / 24) * (j > 24 ? 1 + ((j - 24) / 21) ** 2 * 2.2 : 1)); R.forEach((r, j) => { for (let i = 0; i <= A; i++) { const a = i / A * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r; o.pos.push(x, lawn(x, z), z); o.uv.push(x * 0.12, -z * 0.12); if (j && i < A) { const b = j * (A + 1) + i, c = b - A - 1; o.idx.push(c, b, c + 1, c + 1, b, b + 1); } } });
       const m = new pc.Mesh(device); m.setPositions(o.pos); m.setNormals(pc.calculateNormals(o.pos, o.idx)); m.setUvs(0, o.uv); m.setUvs(1, o.uv); m.setIndices(o.idx); m.update(); put('lawn', m, make('MAT_MOSS_TERRAIN', { color: '#93a046', unit: 1 / 0.12 }), root, plain); }
     const feet = [[0, 0, 4.12]]; for (let i = -4; i <= 4; i++) feet.push([i * 0.46, 4.5, 0.62]); for (const [x, z, w] of C.FLAGS) feet.push([x, z, w * 0.94]); feet.push([C.POST[0], C.POST[2], 0.12]);
     grow.meadow(root, feet, { light: true, wide: 11.5, most: 1450, lush: (x, z) => 0.10 + 0.16 * ease(5.4, 4.2, Math.hypot(x, z)) - 0.25 * ease(1.5, 0.6, Math.abs(x - 0.1)) * ease(4.8, 5.4, z) });
     // ---- base: floor, plinth, steps, the back wall and what stands about ----
-    put('floor', mesh(C.floor()), M.floor, G.base, plain); put('plinth', mesh(C.plinth()), M.stone, G.base, plain); G.walls = [true, false].flatMap(on => [put('back wall', mesh(C.wall(C.SIZE.arc - 0.2, 360.2 - C.SIZE.arc, on)), M.wall, G.base, plain), put('front wall', mesh(C.wall(-C.SIZE.arc, C.SIZE.arc, on)), M.wall, G.front, plain)].map(e => [on, e])); put('back windows', mesh(C.backWood()), M.wood, G.base, plain); unseen('back', G.base);
-    put('mat', mesh(C.mat()), M.reed, G.base, plain); put('pot', mesh(C.pot()), M.clay, G.base); G.post = E('Starpost', G.base); { const s = C.starpost(); put('Starpost', mesh(s.wood), M.wood, G.post); put('its star, and the pot’s', mesh(C.merge(s.metal, C.potStar())), M.brass, G.base, plain); }
+    put('floor', mesh(C.floor()), M.floor, G.base, plain); { const f = C.footing(), a = MAIL.turn * RAD, c = Math.cos(a), n = Math.sin(a), spin = (v, at) => { for (let i = 0; i < v.length; i += 3) { const x = v[i], z = v[i + 2]; v[i] = x * c + z * n + at[0]; v[i + 1] += at[1]; v[i + 2] = z * c - x * n + at[2]; } }; spin(f.pos, C.POST); spin(f.nor, [0, 0, 0]); G.stones = C.merge(C.plinth(), f); } put('plinth', mesh(G.stones), M.stone, G.base, plain); G.walls = [true, false].flatMap(on => [put('back wall', mesh(C.wall(C.SIZE.arc - 0.2, 360.2 - C.SIZE.arc, on)), M.wall, G.base, plain), put('front wall', mesh(C.wall(-C.SIZE.arc, C.SIZE.arc, on)), M.wall, G.front, plain)].map(e => [on, e])); put('back windows', mesh(C.backWood()), M.wood, G.base, plain); unseen('back', G.base);
+    put('mat', mesh(C.mat()), M.reed, G.base, plain); put('pot', mesh(C.pot()), M.clay, G.base); put('the pot’s star', mesh(C.potStar()), M.brass, G.base, plain); post(M);
     // ---- front: the arc that comes away ----
     unseen('front', G.front); put('door stones', mesh(C.surround()), M.stone, G.front); put('front woodwork', mesh(C.frontWood()), M.wood, G.front); put('shutters', mesh(C.shutters()), M.sage, G.front); put('front metal', mesh(C.frontMetal()), M.brass, G.front); G.box = E('window box', G.front); put('window box', mesh(C.box()), M.wood, G.box, plain);
     G.hinge = E('hinge', G.front, C.JOINTS.hinge); put('door', mesh(C.doorLeaf()), M.door, G.hinge, plain); put('door brass', mesh(C.doorBrass()), M.brass, G.hinge, plain);
     // ---- roof: everything that lifts ----
-    { const r = C.rose(); put('shingles', mesh(r.felt), M.rose, G.roof, plain); put('stitches', mesh(C.stitch()), M.thread, G.roof, { many: r.sew, shade: false }); } put('rafters', mesh(C.rafters()), M.wood, G.roof, plain); put('dormer cheeks', mesh(C.cheeks()), M.wall, G.roof, plain); put('chimney', mesh(C.chimney()), M.stone, G.roof, plain); put('flashing', mesh(C.flashing()), M.brass, G.roof, plain); G.drifts = put('snow on the chimney', mesh(C.drifts()), M.snow, G.roof, plain); unseen('roof', G.roof);
+    { const r = { ...C.rose() }, w = C.merge(C.rafters(), C.skylights(true)); r.felt = C.aboveCeiling(r.felt); G.whole = [put('shingles', mesh(r.felt), M.rose, G.roof, plain), put('stitches', mesh(C.stitch()), M.thread, G.roof, { many: r.sew, shade: false }), put('rafters', mesh(w), M.wood, G.roof, plain), unseen('roof', G.roof)];
+      G.cut = () => G.parted ||= [put('shingles, cut away', mesh(C.cutaway(r.felt)), M.rose, G.roof, plain), put('stitches, cut away', mesh(C.stitch()), M.thread, G.roof, { many: C.cutStitches(r.sew), shade: false }), put('rafters, cut away', mesh(C.merge(C.cutaway(w, 0.45), C.cutEdge())), M.wood, G.roof, plain), unseen('roof', G.roof, m => C.cutaway(m))]; } put('dormer cheeks', mesh(C.aboveCeiling(C.cheeks())), M.wall, G.roof, plain); put('chimney', mesh(C.aboveCeiling(C.chimney())), M.stone, G.roof, plain); put('flashing', mesh(C.flashing()), M.brass, G.roof, plain); G.drifts = put('snow on the chimney', mesh(C.drifts()), M.snow, G.roof, plain);
     // ---- the windows, by day and by lamplight ----
     const day = lamp(picture(1536, 1024, (g, w, h) => C.windowPicture(g, w, h, false)), 0.92), lit = lamp(picture(1536, 1024, (g, w, h) => C.windowPicture(g, w, h, true)), 1.15), panes = [['front windows', C.panes(['companion', 'arched']), G.front], ['back panes', C.panes(['stained', 'kitchen', 'washroom']), G.base], ['dormer panes', C.panes(['-151', '152']), G.roof]].map(([n, m, p]) => put(n, mesh(m), day, p, plain)); G.panes = on => { for (const e of panes) e.render.meshInstances[0].material = on ? lit : day; }; put('lantern light', mesh(C.lanternGlass()), lit, G.front, plain);
+    indoors(M, picture);
     G.felt = M.felt;
     // ---- light and smoke ----
-    G.glow = flame('window light', G.front, [Math.sin(C.SIZE.roundAt * RAD) * 4.35, 1.45, Math.cos(C.SIZE.roundAt * RAD) * 4.35], 2.6); G.lantern = flame('lantern', G.front, [C.lanternAt[0], C.lanternAt[1], C.lanternAt[2] + 0.05], 2.4); G.hearth = flame('light indoors', G.base, [-0.2, 2.0, 1.2], 6.5);
+    G.glow = flame('window light', G.front, [Math.sin(C.SIZE.roundAt * RAD) * 4.35, 1.45, Math.cos(C.SIZE.roundAt * RAD) * 4.35], 2.6); G.lantern = flame('lantern', G.front, [C.lanternAt[0], C.lanternAt[1], C.lanternAt[2] + 0.05], 2.4); G.glint = flame('lantern light on the Starpost', G.post, [-0.75, 1.0, 1.15], 2.3); G.hearth = flame('light indoors', G.base, [-0.2, 2.0, 1.2], 6.5);
     const puff = picture(64, 64, (g, n) => { const q = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); q.addColorStop(0, 'rgba(255,255,255,.55)'); q.addColorStop(0.5, 'rgba(255,255,255,.22)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, n, n); }), breath = new pc.StandardMaterial(); Object.assign(breath, { useLighting: false, useFog: false, diffuse: pc.Color.BLACK, emissive: new pc.Color(0.80, 0.74, 0.86), opacityMap: puff, opacityMapChannel: 'a', opacity: 0.5, blendType: pc.BLEND_NORMAL, depthWrite: false, cull: pc.CULLFACE_NONE }); breath.update(); G.smoke = E('smoke', G.roof);
     for (let i = 0; i < 9; i++) { const e = E('puff', G.smoke); e.addComponent('render', { type: 'plane', material: breath, castShadows: false, receiveShadows: false }); smoke.push({ e, t: i / 9 }); }
     // ---- the sky: a painted bowl that goes wherever the eye goes ----
@@ -74,20 +81,40 @@ export function cottage({ pc, app, make, sun }) {
     const paintless = o => { const m = new pc.StandardMaterial(); Object.assign(m, { useLighting: false, useFog: false, diffuse: pc.Color.BLACK, emissive: new pc.Color(1, 1, 1), cull: pc.CULLFACE_NONE, depthWrite: false, ...o }); m.update(); return m; }; root.addChild(sky); G.air = paintless({ emissiveVertexColor: true, vertexColorGamma: false });
     { const r = seeded(15), o = { pos: [], nor: [], uv: [], col: [], idx: [] }; for (let i = 0; i < 420; i++) { const v = mix(8, 80, r() ** 1.6) * RAD, a = r() * 6.283, d = [Math.cos(v) * Math.sin(a), Math.sin(v), Math.cos(v) * Math.cos(a)], s = 0.045 + 0.075 * r() ** 4, x = [Math.cos(a), 0, -Math.sin(a)], y = [-Math.sin(v) * Math.sin(a), Math.cos(v), -Math.sin(v) * Math.cos(a)], f = o.pos.length / 3; for (const [p, q] of [[-1, 0], [0, -1], [1, 0], [0, 1]]) { o.pos.push(...d.map((k, m) => k * 84 + (x[m] * p + y[m] * q) * s)); o.nor.push(0, 1, 0); o.uv.push(0, 0); o.col.push(1, 1, 1, 1); } o.idx.push(f, f + 1, f + 2, f, f + 2, f + 3); } stars = put('stars', mesh(o), paintless({ emissive: new pc.Color(0.8, 0.76, 0.66), blendType: pc.BLEND_ADDITIVE }), sky, plain); }
   }
+  // the Starpost: Meshy's sculpt, in the pieces that move, in the library's painted wood, brass and felt
+  function post(M) {
+    const e = G.post = E('Starpost', G.base, C.POST); e.setLocalEulerAngles(0, MAIL.turn, 0); const p = { paint: { map: sculpt.picture } }, W = { ...p, tile: 3.4, capped: true, snow: 0.8 }, wood = make('MAT_WOOD_PAINTED', { color: '#fdfdfd', ...W }), brass = make('MAT_METAL_MUTED', { color: '#fdfdfd', ...p, tile: 3, snow: 0 }), flag = both(make('MAT_FELT_BODY', { color: '#fdfdfd', ...p, tile: 6, fuzz: 0.5, snow: 0 })); brass.metalness = 0.30; brass.update();
+    const piece = (name, m, parent, cast) => { const g = new pc.Entity(name); g.addComponent('render', { meshInstances: [new pc.MeshInstance(sculpt.pieces[name], m)], castShadows: cast, receiveShadows: true }); parent.addChild(g); return g; };
+    G.mailDoor = E('mailbox door', e, sculpt.at.door); G.flag = E('mailbox flag', e, sculpt.at.pole); piece('box', wood, e, true); piece('door', wood, G.mailDoor, false); piece('star', brass, G.mailDoor, false); piece('pole', brass, G.flag, false); piece('pennant', flag, G.flag, true); put('moss and felt edge', mesh(C.mailFelt()), M.felt, e, plain);
+    const paper = mesh(C.letter()); G.letter = put('letter in the slot', paper, M.felt, G.mailDoor, plain); G.letter.setLocalPosition(-0.144, 0.292, 0.026); G.letter.setLocalEulerAngles(-62, 0, 4); G.found = put('letter inside', paper, M.felt, e, plain); G.found.setLocalPosition(0.01, 0.386, 0.06); G.found.setLocalEulerAngles(-88, 0, 20);
+  }
+  // ARC-001's bare rooms. Drawn only while the house is open one way or another, so shut up it costs what it did
+  function indoors(M, picture) {
+    const e = G.indoors = E('indoors', G.base), f = G.indoorsFront = E('indoors, on the front wall', G.front), up = G.ceiling = E('ceiling', G.roof); put('loft boards', mesh(In.deck()), M.floor, e); put('loft, stair and trim', mesh(C.merge(In.loft(), In.stair(), In.lintel(), In.trim(false))), M.wood, e); put('hearth', mesh(In.hearth()), M.stone, e, plain); put('washroom wall', mesh(In.plaster()), both(M.wall), e, plain); put('mirror and iron', mesh(In.metal()), M.brass, e, plain);
+    const h = In.WASH_HINGE; G.wash = E('washroom door', e, h.at); G.wash.setLocalEulerAngles(0, 0, 0); G.washTurn = Math.atan2(h.z[0], h.z[2]) / RAD; put('washroom door', mesh(In.washDoor()), M.wood, G.wash, plain); put('front trim', mesh(In.trim(true)), M.wood, f, plain); put('medallion and hook', mesh(C.merge(In.medallion(), In.hook())), M.wood, up, plain);
+    const [day, dusk] = [false, true].map(q => lamp(picture(1024, 1024, (g, w, h) => In.outsidePicture(g, w, h, q)), q ? 0.75 : 0.95)), glass = [put('back glass, from inside', mesh(In.lookingOut(['stained', 'kitchen', 'washroom'])), day, e, plain), put('front glass, from inside', mesh(In.lookingOut(['companion', 'arched'])), day, f, plain), put('dormer light, from inside', mesh(C.skylights(false)), day, up, plain)]; G.glass = on => { for (const p of glass) p.render.meshInstances[0].material = on ? dusk : day; };
+    for (const part of [e, f, up]) for (const r of part.findComponents('render')) for (const mi of r.meshInstances) mi.setParameter('uSnowTake', 0);      // it doesn't snow indoors
+  }
   function air(m) { const top = lin(m.top), low = lin(m.low); DOME.col = []; for (const up of BANDS) { const k = ease(-3, 34, up); for (let i = 0; i <= 24; i++) DOME.col.push(...low.map((x, n) => mix(x, top[n], k)), 1); } dome?.destroy(); dome = put('air', mesh(DOME), G.air, sky, { shade: false }); dome.render.receiveShadows = false; }
   // each season's growth, made the first time it comes round, hung on the part it belongs to
-  function dress(season) { for (const k in seasons) for (const e of seasons[k]) e.enabled = k === season; seasons[season] ||= Object.entries(C.dressing(season)).filter(([, m]) => m.idx.length).map(([k, m]) => put(season + ' on the ' + k, mesh(m), G.felt, k === 'front' ? G.box : G[k], { shade: false })); }
+  function dress(season, cut) {
+    for (const k in seasons) for (const e of seasons[k]) e.enabled = k === season; const lot = seasons[season] ||= Object.entries(C.dressing(season)).filter(([, m]) => m.idx.length).map(([k, m]) => Object.assign(put(season + ' on the ' + k, mesh(m), G.felt, k === 'front' ? G.box : G[k], { shade: false }), { shape: k === 'roof' && m }));
+    if (cut && !lot.some(e => e.parted)) { const w = lot.find(e => e.shape); if (w) lot.push(Object.assign(put(season + ' on the roof', mesh(C.cutaway(w.shape)), G.felt, G.roof, { shade: false }), { parted: true })); }
+  }
   return {
     states: C.STATES, joints: C.JOINTS,
     get tris() { let n = 0; if (root.enabled) for (const r of root.findComponents('render')) if (r.enabled && r.entity.enabled && !r.layers.includes(shade.id)) for (const mi of r.meshInstances) if (mi.visible) n += mi.mesh.primitive[0].count / 3 * (mi.instancingCount || 1); return Math.round(n); },
     mood: moodOf,
-    /** state: one of STATES. lifted: the roof is up. opened: the front wall is away. bare: nothing grows on the roof, to see its line */
-    show(on, { state = 'day', season = 'summer', tint = [1, 1, 1], lifted = false, opened = false, bare = false } = {}) {
-      root.enabled = on; if (!on) return; if (!built) build(); const s = C.STATES[state], was = now; now = { state, season, lifted, opened }; if (was.season !== season) { dress(season); grow.season(season, tint); }
-      const dusk = s.mood === 'dusk'; for (const e of seasons[season]) if (e.name.endsWith(' on the roof')) e.enabled = !bare; for (const [on, e] of G.walls) e.enabled = on !== !!lifted; G.drifts.enabled = season === 'winter'; G.front.enabled = !opened; G.panes(dusk); G.glow.enabled = true; G.glow.light.intensity = dusk ? 0.8 : 0.45; G.lantern.enabled = !opened; G.lantern.light.intensity = dusk ? 2.8 : 2.6; G.hearth.enabled = !!s.open || lifted || opened; G.hearth.light.intensity = lifted ? 1.5 : 1.15; G.hearth.setLocalPosition(-0.2, lifted ? 3.6 : 2.0, 1.2); G.smoke.enabled = !!s.smoke; air(moodOf(state, season)); stars.enabled = dusk;
+    /** Fetches the mailbox, once, before anything is drawn. */
+    ready: () => fetched ||= Promise.all([load('starpost.glb', 'container'), load('starpost.jpg', 'texture')]).then(([file, t]) => { t.anisotropy = 4; const from = file.instantiateRenderEntity(), pieces = {}, at = {}; for (const r of from.findComponents('render')) { pieces[r.entity.name] = r.meshInstances[0].mesh; const p = r.entity.getLocalPosition(); at[r.entity.name] = [p.x, p.y, p.z]; } sculpt = { file, from, pieces, at, picture: t }; }).catch(e => { fetched = null; throw e; }),
+    /** state: one of STATES. lifted: the roof is up. opened: the front wall is away. bare: nothing grows on the roof, to see its line.
+     *  waiting: there's a letter, so the flag is up. mailbox: its door is open. washroom: so is that one */
+    show(on, { state = 'day', season = 'summer', tint = [1, 1, 1], lifted = false, opened = false, bare = false, waiting = false, mailbox = false, washroom = false } = {}) {
+      root.enabled = on; if (!on) return; if (!built) build(); const s = C.STATES[state], was = now; now = { state, season, lifted, opened, waiting, mailbox, washroom }; const cut = opened && !lifted; dress(season, cut); if (was.season !== season) grow.season(season, tint); for (const e of G.whole) e.enabled = !cut; if (cut || G.parted) for (const e of G.cut()) e.enabled = cut;
+      const dusk = s.mood === 'dusk'; for (const e of seasons[season]) if (e.name.endsWith(' on the roof')) e.enabled = !bare && !!e.parted === cut; for (const [on, e] of G.walls) e.enabled = on !== !!lifted; G.drifts.enabled = season === 'winter'; G.front.enabled = !opened; G.panes(dusk); G.glass(dusk); G.indoors.enabled = G.indoorsFront.enabled = G.ceiling.enabled = !!s.open || lifted || opened; G.letter.enabled = waiting && !mailbox; G.found.enabled = waiting && mailbox; G.glow.enabled = true; G.glow.light.intensity = dusk ? 0.8 : 0.45; G.lantern.enabled = !opened; G.lantern.light.intensity = dusk ? 2.8 : 2.6; G.glint.enabled = dusk; G.glint.light.intensity = 2.2; G.hearth.enabled = !!s.open || lifted || opened; G.hearth.light.intensity = lifted ? 1.5 : 1.15; G.hearth.setLocalPosition(-0.2, lifted ? 3.6 : 2.0, 1.2); G.smoke.enabled = !!s.smoke; air(moodOf(state, season)); stars.enabled = dusk;
     },
     step(dt, camera, snap, quiet) {
-      if (!root.enabled) return; sky.setPosition(camera.getPosition()); const go = (x, want, k) => snap || quiet ? want : x + Math.max(-dt * k, Math.min(dt * k, want - x)); open = go(open, C.STATES[now.state].open ? 1 : 0, 0.8); lift = go(lift, now.lifted ? 1 : 0, 0.7);
+      if (!root.enabled) return; sky.setPosition(camera.getPosition()); const go = (x, want, k) => snap || quiet ? want : x + Math.max(-dt * k, Math.min(dt * k, want - x)); open = go(open, C.STATES[now.state].open ? 1 : 0, 0.8); lift = go(lift, now.lifted ? 1 : 0, 0.7); mail.flag = go(mail.flag, now.waiting ? 0 : 1, 1.4); mail.door = go(mail.door, now.mailbox ? 1 : 0, 1.1); ajar = go(ajar, now.washroom ? 1 : 0, 0.8); G.flag.setLocalEulerAngles(MAIL.flag * ease(0, 1, mail.flag), 0, 0); G.mailDoor.setLocalEulerAngles(0, MAIL.door * ease(0, 1, mail.door), 0); G.wash.setLocalEulerAngles(0, G.washTurn + In.WASH_HINGE.swing * ease(0, 1, ajar), 0);
       G.hinge.setLocalEulerAngles(0, C.JOINTS.swing * ease(0, 1, open), 0); G.roof.setLocalPosition(0, UP + C.JOINTS.roofLift * ease(0, 1, lift), 0);
       // smoke climbs slowly and wanders. With motion turned down it hangs still
       if (G.smoke.enabled) { const q = camera.getRotation(), [x, y, z] = C.smokeFrom; for (const p of smoke) { if (!quiet && !snap) p.t = (p.t + dt / 12) % 1; const t = p.t, k = 0.30 + 0.62 * t, a = 6.5 * t; p.e.setLocalPosition(x + 0.24 * ease(0, 0.4, t) * Math.sin(a) + 0.35 * t * t, y - 0.05 + 1.7 * t, z); p.e.setLocalScale(k, k, k); p.e.setRotation(q); p.e.rotateLocal(90, 0, 0); p.e.render.meshInstances[0].setParameter('material_opacity', 0.60 * ease(0, 0.10, t) * (1 - ease(0.35, 1, t))); } }

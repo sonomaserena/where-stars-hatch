@@ -1,0 +1,22 @@
+{
+ "id": "01a2adca-b743-7290-a48b-fe67bb759b52",
+ "type": "image-to-3d",
+ "prop": "flag",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 20,
+ "date": "2026-12-25",
+ "input": {
+  "ai_model": "meshy-smart-topology-latest",
+  "texture_model": "meshy-n1",
+  "target_polycount": 2000,
+  "topology": "quad",
+  "images": [
+   "assets/starpost/reference/flag.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/starpost/meshy/01a2adca-b743/model.glb",
+  "sha256": "75cf69cfd4407d08c37dab1ad61bec65b090785f7a6a10297d4eec0637f464d8"
+ }
+}
