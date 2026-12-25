@@ -244,7 +244,7 @@ export const dockPoint = (x, z) => DOCK.at(x, z);
 export const COTTAGE_FRAME = COTTAGE.frame;
 export const COTTAGE_DOOR = COTTAGE.at(0, 5.45);       // the foot of the steps
 // the fairy lights, tucked close under the front of the eave: the wire, and a bulb hanging at each point of it
-export const WIRE = Array.from({ length: 31 }, (_, i) => { const a = (i - 15) * 0.062, r = 4.50; return [r * Math.sin(a), Lot.FLOOR + 2.60 - 0.05 * Math.cos(i * Math.PI / 2), r * Math.cos(a)]; }), BULBS = WIRE.map(([x, y, z]) => [x, y - 0.038, z]);
+export const WIRE = Array.from({ length: 31 }, (_, i) => { const a = (i - 15) * 0.062, r = 4.46; return [r * Math.sin(a), Lot.FLOOR + 2.25 - 0.04 * Math.cos(i * Math.PI / 2), r * Math.cos(a)]; }), BULBS = WIRE.map(([x, y, z]) => [x, y - 0.038, z]);
 export const DOORWAY = COTTAGE.at(0, 4.22);            // on the mat, up at the purple door
 /** Whether a spot in the air is inside the house, or up under its roof. */
 export function inCottage(p, grow = 0) {
