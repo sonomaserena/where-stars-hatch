@@ -122,7 +122,7 @@ const invite = () => coming || (coming = (async () => {
 
 // ---------- the state of the room ----------
 const ROWS = Math.ceil(Object.keys(TEXTILES).length / 3), SEASONS = { spring: { season: [1.02, 1.16, 0.82], snow: 0 }, summer: { season: [1, 1, 1], snow: 0 }, autumn: { season: [1.55, 0.92, 0.50], snow: 0 }, winter: { season: [0.90, 0.96, 1.0], snow: 0.85 } };
-const VIEWS = { doll: { yaw: 14, pitch: 5, y: 0.92, tall: 2.25, wide: 1.6 }, things: { yaw: 8, pitch: 12, y: 0.62, tall: 2.3, wide: 3.5 }, cloths: { yaw: 0, pitch: 0, y: 2.26 - ROWS * 0.42, tall: ROWS * 0.84 + 0.38, wide: 2.75 }, birdsong: { yaw: 0, pitch: 4, y: 0.96, tall: 2.3, wide: 3.0, x: -0.2 }, nest: { yaw: -4, pitch: 5, y: 2.08, tall: 5.8, wide: 6.0, x: 0 }, cottage: { yaw: 0, pitch: -5, y: 3.0, tall: 8.0, wide: 9.5, x: 0 } };
+const VIEWS = { doll: { yaw: 14, pitch: 5, y: 0.92, tall: 2.25, wide: 1.6 }, things: { yaw: 8, pitch: 12, y: 0.62, tall: 2.3, wide: 3.5 }, cloths: { yaw: 0, pitch: 0, y: 2.26 - ROWS * 0.42, tall: ROWS * 0.84 + 0.38, wide: 2.75 }, birdsong: { yaw: 0, pitch: 4, y: 0.96, tall: 2.3, wide: 3.0, x: -0.2 }, nest: { yaw: -4, pitch: 5, y: 2.08, tall: 5.8, wide: 6.0, x: 0 }, cottage: { yaw: 0, pitch: -4.5, y: 2.87, tall: 7.8, wide: 9.5, x: 0 } };
 // at the telescope the eye stands farther round, so she's in front and her dark house is behind her
 const nestView = () => state.moment === 'out' ? { ...VIEWS.nest, yaw: -7, x: -1.0, y: 2.05, tall: 5.8, wide: 6.9 } : state.moment === 'asked' ? { ...VIEWS.nest, y: 1.62, tall: 6.5, wide: 6.2 } : VIEWS.nest;      // far enough back for the telescope, or for both chairs
 // with the roof up there's more to see, and from a little higher
