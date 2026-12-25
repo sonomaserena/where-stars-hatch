@@ -7,6 +7,7 @@ The cloth and the light are the game's own files now, in `game/src/look/`, and t
 - `game/src/look/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
 - Stone and clay, from crosswalk task qwfaqc (December 24, 2026), for the Nest and the paths. Serena hasn't judged them yet.
+- Planks, for the cottage's floors and door, from crosswalk tasks x9tmvf and ik2p4b (December 25, 2026): `cottage-cloths.js`, in this room only until the cottage passes on Serena's phone. The first lines of that file say what to change when it does.
 - `game/src/look/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added. `round: true` is for the planet, where up is away from its middle.
 - `game/src/look/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening. The garden keeps its own sun and hands it over (`sun`).
 - `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
@@ -114,6 +115,68 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
   Most of what's left when she's out is Mrs. Birdsong herself. The room's own grass is in these numbers, and the garden has its own. `node weigh.cjs '[{"view":"nest","moment":"house","season":"summer"}]'` measures any view, and `EACH=12` lists the heaviest things in it. These are counts. It hasn't been timed on a real phone.
 - **What changed to the eye:** set beside the approved pictures at a phone's sharpness, nothing we could find from the front in each season, or close up by the slippers. Far off, each lavender, clover and seed head becomes a few fat beads, and the roof keeps a quarter of its loose fibres, each thicker.
 
+## The Cottage
+
+The player's own house, under **The Cottage**. The outside is from crosswalk tasks ik2p4b, h0rjjg and vq6job, built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She accepted the outside as it stands at `e6dcd39`: "It's good to go!"** The Starpost and the empty rooms came next, from b031mf. She looked at them as they stood at `6501ebd`, said "it looks fine", and OK'd three fixes: the hearth, the dormers and the cupboard. She checked those the same day: "I checked the fixes in dev room and looks good." The furniture came after that, from h2hd7k. **She hasn't seen the furniture yet.** The outside follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. `cottage-inside.js` holds the rooms and `cottage-things.js` the furniture. It's all made in code except the Starpost.
+
+- **It comes apart in three,** as on page 1: the roof (shingles, rafters, chimney, dormers) lifts, the front wall (door, two windows, window box, lantern) goes away, and the rest stays.
+- **What moves, and what it needs:** the door turns 90 degrees inward on its right edge and clears the frame and threshold. The window box and the Starpost come off by themselves. `JOINTS`, `BOX`, `LANTERN` and `POST` hold the numbers, and `check.mjs` tests the door, the lift and the three groups.
+- **Hours:** Daylight, Twilight (lit windows, lantern, chimney smoke, somebody small in the round window) and Arrival (the door open). **On the steps** puts the doll and Mrs. Birdsong there to judge sizes by.
+- **Second round (h0rjjg):** the house is 22 cm lower, with walls that lean in, so the eave rests on the door's arch as painted (the third round changed both). The rim's shingles are the size of the ones above it, and each has its own rose. The two front windows are wider and turned a little toward the path (`turn`), which is why the round one looks round from there. The lantern is stouter and always lit. The stones are different sizes and colours, and the cream wall has more loose fibre.
+- **Third round (vq6job):** measured against the painting on a grid. The wall is a barrel now, fullest at 1.15 m and tucked in under the eave (`wallAt`). The roof is lower and reaches farther out. The round window is bigger, and the arched window and door are shorter and wider. The stones are sandstone, tan, ochre and quiet terracotta, packed closer, and each step is one flat slab with shallow seams. **The painting's stones are rosier than that:** Serena asked for the pink and mauve to go, so her word leads (D-075). The wall is darker under the eave, and that shade leaves when the roof lifts (`G.walls`). The windows and lantern glow amber by day. **Without the vines** hides whatever grows or falls on the roof, to see its line.
+- **Sizes:** 7 m across inside at the floor, from the blueprint. The painting is much squatter than the blueprint's house, so the painting won on height: the eave is at 3.04 m, not 3.4, the shingles stop at 5.55 m, not 7.25, and the door is 1.94 m tall and 1.33 m wide, not 2.2 m tall (`SIZE`). Inside, it's about 7.2 m across at the fullest and 6.5 m at the top of the wall.
+- **Moved a little:** the stained window sits 9 degrees farther back than drawn, so it doesn't crowd the shutters from the path. The two dormers moved to stay hidden from the front and clear of the chimney.
+- **Dyes:** the rose and the cream are dyed deeper and warmer than their swatches, so they come out near them in this light.
+- **Short of the sheet:** no [pair's emblem](../../design/game-design.md#the-pairs-emblem) on the door, only the sheet's two stars. The painted wool is still softer and hairier, because the loose fibres here are printed on, not raised. The painted chimney has smaller, rounder stones. The view through the glass is a flat picture.
+- **The Starpost (b031mf):** PRP-023, sculpted in Meshy from Serena's sheet as a box, a door and a flag, then hinged, thinned and repainted by `mailbox.py`. 11,242 triangles, 85 cm to the roof's peak. The door swings 110 degrees and the flag 90, both clear of the box (`mailbox_clear.py`). **Mail waiting** raises the flag and puts a letter in the slot. **Open the mailbox** opens the door. At twilight a small warm light catches the brass star. The stones, moss, felt edge and letter are made in code. The five sculpts cost 120 Meshy credits and two of them were rejected; all are kept in `assets/starpost/`, with [its record](../../assets/starpost/asset-record.json).
+- **The rooms (b031mf):** the loft, stair, hearth, washroom, windows from inside and ceiling, with no furniture, after `ARC-001-interior-r01.png` and `ARC-012-stair-clearance-r01.png`. **Open the front** also takes away the front quarter of the roof, as the sheet does, or the loft can't be seen. **Up in the loft** stands the doll at the rail. **Washroom door** and **Mirror cupboard** swing those. The rooms are drawn only when something is open. It doesn't snow on them.
+- **Room to stand,** from the step to the underside of the rafters, for the 1.7 m doll (`headroom()`, and `check.mjs` fails if any of it drops below 1.77):
+
+| Where | Headroom |
+| --- | --- |
+| Steps 1 to 7 | 2.99 m down to 2.00 m |
+| Step 8, where the stair turns | 1.82 m |
+| Steps 9 to 13 | 1.96 m down to 1.89 m |
+| Stepping onto the loft | 1.80 m |
+| Along the rail, middle | 2.12 m |
+| Along the rail, 0.8 m either side | 2.01 m |
+| Along the rail, 1.2 m to the left | 1.78 m |
+
+- **The dormers** are little bays now, hollowed out from indoors to the windows that were already outside (`BAY`, `hollow`). **The cupboard** (FUR-018) opens on its tall side: a rail, two bare hangers and a low shelf, as on its First visit picture. FUR-018 draws the stair climbing the other way, so the cupboard is its mirror image.
+- **Where the rooms leave the blueprint, and why:** the blueprint's house is taller than the one Serena approved, and its stair would have come out with 1.05 m over it. So the loft floor is at 2.30 m, not 2.50, and its edge is 23 cm nearer the front. The stair has 14 rises and arrives farther in. The rafters are slimmer indoors and the ring beam higher. The hearth is dead centre, between the two dormers, as the sheet's picture has it and its plan doesn't (172 degrees). Its opening is 1.44 m wide, not 1.6, and its mantel runs from 1.36 to 1.63 m, not at 2.30, so the loft doesn't hide it. The washroom runs from 118 to 148 degrees, not 158, to leave the hearth room. The rail follows the roof down at each end.
+- **The furniture (h2hd7k):** both floors, after `ARC-001-furnished-r01.png` and its pages, COL-014, 015, 016, 032, 033 and 034, FUR-001, 002, 012, 015 and 018, and PRP-010, 013 and 014. About 92,000 triangles, all made in code but the armchairs and the growth bed: no new textures, no painted maps. `PLACES` says where each thing stands. Everything that shares a cloth is one drawing, so the lot costs about a dozen. With only the door open you get what a caller would see. Shut up, the house draws none of it. The fire is lit day and night. The lamp, moons, candle and fairy lights come up at twilight. The clock ticks and the goldfish swims, and both stop when motion is turned down.
+- **Room to move among it,** which `check.mjs` tests: nothing is in the wall, the roof, the stair or anything else, and both doors swing clear of it all. The loft’s path is about 75 cm wide between the quilts and the rail. The tightest spot downstairs is 52 cm between the table and the kitchen counter.
+- **Where the furniture leaves the sheets, and why:**
+  - The big painting shows the beds feet first. FUR-001 and the plan lay them along the wall with their feet together, so that's how they are.
+  - The poufs are cream and sage, from COL-032. The painting has a lavender one.
+  - The painting has a small black stove. This is FUR-015's cookstove, with the red oven door.
+  - The peg rail is at 2.46 m, not 2.10, because the round window's frame is in the way.
+  - The hearth is centred, so the clock, plate racks, knitting basket and counter have each moved a few degrees along the wall. The armchairs are 10 cm farther apart than drawn, to walk between them.
+  - The washroom is narrower than the plan's, so the tub stands on the other side of the washstand, with the stool beside it. From the room you see the washstand through the open door, and the tub only from above.
+  - The cabinet and the keepsake chest are painted on their backs too, because the open front shows those.
+- **The first round of fixes (t9s30m), all in code:** the tub, washbasin, teacups, candle dish and mixing bowl were drawn inside out, so you saw through them; they have bottoms now. The door arch's stones stop inside the wall, and the front door has a honey frame indoors, as the entry painting has. Behind the door the wall opens out wider and flatter (`INNER`), because an arched door can't swing in through an arched tunnel. It clears the frame by 4 cm, and `check.mjs` tests it. The dining chairs have a real round hole through the crest. The walls the rooms see are a paler cream felt of their own (`wall(…, 'in')`), and `TREES` gives each piece its own shade of honey wood. The loft's rail has about half as many posts, and stouter ones. From outside, nothing changes.
+- **The armchair and the growth bed (t9s30m):** FUR-004 and FUR-002, sculpted in Meshy for 60 credits, then thinned, re-dyed and re-corded by `soft.py` into `cottage-soft.js`. The chair is 5,540 triangles, used twice, and the bed is 6,819. No picture maps: they wear the room's own felt. The cushion and the willow basket are made in code, because Meshy's went lumpy and thorny once thinned. The throw is a separate piece, to tuck over whoever sleeps there. The originals and [their record](../../assets/cottage-soft/asset-record.json) are in `assets/cottage-soft/`.
+- **Left out:** the plan also has a letter board, a framed certificate, height marks and a log basket. The task didn't ask for them.
+- **Short of the sheets, inside:** the chimney outside doesn't stand over the hearth inside. That's how the big cutaway paints it too, so it stays. The inside of the hearth isn't as dark as painted. The views out of the windows are flat pictures.
+- **Weight,** in triangles and separate drawings for one picture, grass and shadow included:
+
+| What you're looking at | Weight |
+| --- | --- |
+| Summer | 414,000 in 50 |
+| Winter | 334,000 in 50 |
+| Spring | 400,000 in 50 |
+| Autumn | 401,000 in 50 |
+| Summer twilight | 415,000 in 60 |
+| Summer, front open, furnished | 477,000 in 57 |
+| Winter, front open, furnished | 420,000 in 57 |
+| Summer twilight, front open, furnished | 477,000 in 67 |
+| Summer, roof lifted, furnished | 580,000 in 71 |
+| Summer, front open, doll in the loft | 681,000 in 71 |
+| Summer, arrival, the door open | 538,000 in 70 |
+| Summer, with both of them on the steps | 1,047,000 in 101 |
+
+  The furnished rooms were to stay under about 580,000 in 70, and do, but for one drawing with the roof lifted. To get there, the lifted roof's stitches are simpler, since they're seen from farther off. The doll is most of the extra where there is one. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
+
 ## Where it departs from the task, and why
 
 - `mat_yarn_braid_ao.jpg`, `mat_wicker_reed_ao.jpg` and `mat_hair_locs_twists_ao.jpg` arrived inside out, with raised strands dark. The shader turns them over. The files are untouched.
@@ -132,6 +195,8 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 - The stone's depth map arrived the right way up, so it isn't turned over: heights worked out from its normal map agree with it (+0.47), where the braid and wicker disagree (-0.93, -0.95).
 - No numbers were given for the stone and clay. Theirs are set by eye, with no sheen, so they get no fuzz.
 - No bump or tiling was given for the metal, so those two are guesses (0.30 and 4).
+- **The cottage's planks** aren't in the registry yet. That file is the game's, and `game/` waits until the cottage has passed on Serena's phone. Their depth map arrived the right way up, so it isn't turned over: heights worked out from the normal map agree with it (+0.78).
+- **Three more came with the planks and were turned down** (December 25, 2026). The roof tile was square-cut pantiles in straight columns, the fieldstone a flat rubble wall, and the cast iron riveted sheet metal. The cottage's shingles and stones are modelled in felt instead. The Mars stove (FUR-015) uses the muted metal, dyed `#4A3F3C`, at a roughness near 0.72 and a metalness near 0.25.
 
 ## What to look at
 
@@ -145,7 +210,7 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 
 ## Running it
 
-`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong`, `trees`, `sky`, `heavens`, `planet`, `faraway`, `nest` and `moments` press the buttons at iPhone size.
+`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong`, `trees`, `sky`, `heavens`, `planet`, `faraway`, `nest`, `moments`, `cottage` and `indoors` press the buttons at iPhone size.
 
 **December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. Later that day Serena confirmed that the whole body shows, and that the knit is good. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
 

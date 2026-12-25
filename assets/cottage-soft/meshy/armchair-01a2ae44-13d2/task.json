@@ -1,0 +1,24 @@
+{
+ "id": "01a2ae44-13d2-707f-82fd-8f13d7154b90",
+ "type": "image-to-3d",
+ "prop": "armchair",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 30,
+ "date": "2026-12-25",
+ "input": {
+  "ai_model": "latest (meshy-7.5 that day)",
+  "texture_model": "meshy-7",
+  "should_remesh": false,
+  "enable_pbr": false,
+  "images": [
+   "assets/cottage-soft/reference/armchair.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/cottage-soft/meshy/armchair-01a2ae44-13d2/model.glb.xz",
+  "triangles": 2202484,
+  "unpackedBytes": 67724060,
+  "unpackedSha256": "d26d58d3f3a702e6eb5348b4c91439e3e586d1d9b25882a613f2541f53adee13"
+ }
+}

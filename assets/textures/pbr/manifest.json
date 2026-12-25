@@ -1,7 +1,7 @@
 {
   "folder": "Textile Library",
-  "file_count": 40,
-  "total_size_mb": 10.42,
+  "file_count": 43,
+  "total_size_mb": 10.64,
   "notes": "Normals are OpenGL (NormalGL). mat_yarn_braid_ao and mat_wicker_reed_ao derived from source displacement (ambientCG packs ship no AO map); mat_knit_chunk_ao is source AO.",
   "files": [
     {
@@ -339,6 +339,33 @@
       "normal_opengl": null,
       "ao_type": null,
       "source": "https://ambientcg.com/view?id=Plaster001",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wood_planks_normal.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 67594,
+      "normal_opengl": true,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=WoodFloor043",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wood_planks_roughness.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 108737,
+      "normal_opengl": null,
+      "ao_type": null,
+      "source": "https://ambientcg.com/view?id=WoodFloor043",
+      "license": "CC0"
+    },
+    {
+      "filename": "mat_wood_planks_ao.jpg",
+      "resolution": "1024x1024",
+      "size_bytes": 39325,
+      "normal_opengl": null,
+      "ao_type": "displacement-derived, raised bright/grooves dark",
+      "source": "https://ambientcg.com/view?id=WoodFloor043",
       "license": "CC0"
     }
   ]

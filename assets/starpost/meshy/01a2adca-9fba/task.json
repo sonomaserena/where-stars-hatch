@@ -1,0 +1,22 @@
+{
+ "id": "01a2adca-9fba-7459-b93e-279dea5c604f",
+ "type": "image-to-3d",
+ "prop": "box",
+ "status": "SUCCEEDED",
+ "used": false,
+ "credits": 20,
+ "date": "2026-12-25",
+ "input": {
+  "ai_model": "meshy-smart-topology-latest",
+  "texture_model": "meshy-n1",
+  "target_polycount": 3500,
+  "topology": "quad",
+  "images": [
+   "assets/starpost/reference/box.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/starpost/meshy/01a2adca-9fba/model.glb",
+  "sha256": "0317db3559a0d0ba963aa7be9a101edc61fa6f7dd18fb51432e479798268b052"
+ }
+}

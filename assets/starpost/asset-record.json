@@ -1,0 +1,110 @@
+{
+  "assetId": "PRP-023-starpost",
+  "sourceRevision": "concept-art/places/PRP-023-mailbox-function-r01.png sha256 74a009dba9a80fb2d6d25fe3880972f9fc338c1e7f4b99596271ffa473762a77 (approved concept art)",
+  "route": "Hybrid: Meshy sculpts of the box, the door and the flag from the sheet, then experiments/lookdev-room/mailbox.py cuts, hinges, thins and repaints them in Blender. The stone footing, moss, felt edge and letter are made in code (cottage.js).",
+  "intent": {
+    "requiredGaps": [
+      "box hollow behind the door",
+      "door clear of the frame as it turns",
+      "flag clear of the box side and eave"
+    ],
+    "allowedConnections": [
+      "star to door",
+      "flag pivot to its plate",
+      "box to post"
+    ],
+    "movingParts": [
+      "door with its star, on the right edge",
+      "flag: pole and pennant, on its plate"
+    ],
+    "rangeOfMotion": [
+      "door 0 to 110 degrees",
+      "flag 90 degrees: up is mail waiting, down is collected"
+    ],
+    "targetCamera": "The cottage path, and close up",
+    "budgetBasis": "Task b031mf: the whole cottage near 500,000 triangles and 55 drawings on a phone. The Starpost is 11,242."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 25, 2026. Box, door and flag were cut apart from the sheet and sculpted separately, so nothing that moves was ever joined.",
+      "evidence": [
+        "concept-art/places/PRP-023-mailbox-function-r01.png",
+        "assets/starpost/reference/box.jpg",
+        "assets/starpost/reference/door.jpg",
+        "assets/starpost/reference/flag.jpg",
+        "experiments/lookdev-room/cut_mailbox.py"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "The box body is one closed surface with a real hollow. 0.85 m to the roof's peak. check.mjs tests the pieces, the size and the count.",
+      "evidence": [
+        "assets/starpost/PRP-023-starpost-r01.glb",
+        "experiments/lookdev-room/mailbox.py",
+        "experiments/lookdev-room/check.mjs"
+      ]
+    },
+    "articulation": {
+      "status": "pass",
+      "note": "Measured on every fourth point of the moving parts: the door is clear of the box at 20, 55, 90 and 110 degrees and rests 1.5 mm into its frame when shut. The flag is clear at 0, 30, 60 and 90 degrees.",
+      "evidence": [
+        "experiments/lookdev-room/mailbox_clear.py"
+      ]
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "Drawn in the look-dev room, and its buttons pass on a phone-sized page in a desktop browser. Serena looked at it in the look-dev room on December 25, 2026: \"it looks fine\". Frame rate on a phone not measured. Not in the game.",
+      "evidence": [
+        "assets/starpost/beside-the-sheet.jpg",
+        "experiments/lookdev-room/phone.cjs"
+      ]
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/starpost/meshy/01a2adcf-b337/model.glb",
+      "sha256": "2952979bcb72ccd76e06ef5f9a51dd664ed71b035ca3b3c2dbf1b51cbf090149"
+    },
+    "runtime": {
+      "path": "assets/starpost/PRP-023-starpost-r01.glb",
+      "sha256": "12a896c1f8cd7dbb92b93290005a3664b4f154429751c64103f3a11eadf271c5"
+    }
+  },
+  "checkpoints": [
+    "assets/starpost/meshy/01a2adcf-6a19/model.glb",
+    "assets/starpost/meshy/01a2adca-b743/model.glb"
+  ],
+  "failures": [
+    "01a2adca-9fba and 01a2adca-abb2: the first box and door, on Meshy's low-count model, were rejected. Kept for the record.",
+    "The first door hinge dug 7 mm into the frame by 110 degrees. The hinge moved forward and it's clear.",
+    "The flag dug 4 mm into the eave. It stands 6 mm farther out now."
+  ],
+  "measurements": {
+    "credits": 120,
+    "elapsedMinutes": null,
+    "repairAttempts": 2
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "concept-art/places/PRP-023-mailbox-function-r01.png",
+    "materialRecipes": [
+      "felt.js MAT_WOOD_PAINTED, indigo dye",
+      "MAT_METAL_MUTED for the star and pole"
+    ],
+    "textureMaps": [
+      "assets/starpost/PRP-023-starpost-r01.jpg"
+    ],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [
+      "snow, from the shader"
+    ],
+    "tintContract": "",
+    "lightingProfile": "look-dev room: daylight, twilight, arrival",
+    "comparisonEvidence": [
+      "assets/starpost/beside-the-sheet.jpg"
+    ],
+    "deviceMeasurements": null
+  }
+}
