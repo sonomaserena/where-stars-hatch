@@ -1243,3 +1243,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Changed by this:** Volume III kept gatherings to two or three people and ruled out new festivals. These four are the exception. The Lantern Festival is still for later, and may be a paid expansion.
 - **Unchanged:** residents never sell anything, and nobody loses anything by missing a day.
 - **Where they go:** 6.10, 6.11 and 9.5 in the [build plan](build-plan.md).
+
+## D-132 · One neighbour at a time, and the Gardener is next
+
+**December 25, 2026. Founder direction.** Serena: "I've decided focusing on one at a time is better than mass building." She asked who should come after Mrs. Birdsong and the Angler, and whether people or places should come first. Claude recommended the order below, and she said yes to putting it in the plan.
+
+- **One resident is finished before the next begins,** in the new workflow, with the look-dev room. Sculpts that already exist can be redone.
+- **After the cottage:** the Moon Garden, then the Gardener, then Juniper. Nobody after Juniper is chosen yet.
+- **Places and people go in pairs, the place just ahead.** An empty bakery is a stage set. Building the place first also settles what its person does there: how high the bed is, where they kneel, where they sit.
+- **Why the Gardener:** the Moon Garden is beside the cottage, planting is something new to do, and Bloom needs the garden's flowers. Their long apron should also teach us how to make Bramble's and Mallow's.
+- **Why Juniper:** the orchard is already in the garden, so there's no new place to build first.
+- **Until its turn, a clearing stays grassy,** with nothing in it that promises a building.
+- **Unchanged:** nobody goes into the game until Serena accepts them, and this approves no sculpt.

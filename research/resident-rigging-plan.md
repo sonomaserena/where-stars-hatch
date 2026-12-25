@@ -21,6 +21,8 @@ Recorded as [D-098](../design/decisions.md#d-098--the-residents-own-bodies-and-m
 
 ## What to make with Meshy
 
+**One resident at a time** (Serena, December 25, 2026, [D-132](../design/decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)). The spending list below was written for making everyone's pieces at once. Now make only what the resident in hand needs.
+
 **No deadline any more.** Serena moved to Premium on December 24 ([D-113](../design/decisions.md#d-113--meshy-carries-on-with-premium)). Credits and prices are in [Meshy](meshy.md).
 
 - **Check the balance first.** Whatever is being worked on now may be spending from it too.
@@ -35,6 +37,8 @@ Recorded as [D-098](../design/decisions.md#d-098--the-residents-own-bodies-and-m
 - **A sculpt is raw material.** Making all of them now doesn't change the order they're finished in, and nobody goes into the game until Serena accepts them.
 
 ## The order
+
+**Who's next is Serena's order** ([D-132](../design/decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)): the Gardener, then Juniper, ahead of Bramble in the list below.
 
 1. **Speed reading, and Mrs. Birdsong's lag.** Read her alone, then with Button and a hatchling beside her. Find out which kind of lag it is before changing anything. One hitch as she comes into view points to the phone getting her ready, so prepare her earlier. Slowness the whole time she's close points to too much wool. Thinning her at a distance wouldn't cure either one by itself. Then set a limit for how much one person may draw, wool included.
 2. **The fitting tool.** The code that fitted Mrs. Birdsong's bones is written around her measurements (`experiments/felt-mrs-birdsong/build_model.py`). Turn it into a tool that takes any sculpt and a short list of joint positions. Prove it on her original sculpt and leave her finished model alone.
