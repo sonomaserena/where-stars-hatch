@@ -50,6 +50,17 @@ So before making a new material, or spending credits on one:
 - **Still short of the sheets:** leaf edges are a little angular close up. The moonleaf shrub is flatter and paler than BOT-029, with softer veins. Close up you can find the place where the carved trunk hands over to the plainer boughs. The festive dressings aren't made.
 - A tree in leaf is 80,000 to 200,000 triangles. That's for looking at one. The garden has 34, so it needs lighter copies for the ones farther off.
 
+## The planets
+
+**Planets** shows the eight sleepers of [SKY-003](../../concept-art/environment/SKY-003-overview-r01.png) ([D-122](../../design/decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)): Saturn, Jupiter, Uranus, Neptune, Mars, Venus, Mercury and Pluto, all together or one at a time. **Serena hasn't judged them yet.** They aren't in the game.
+
+- `planets.js` makes the shapes and `planets-in-room.js` dresses them. No new textures were fetched. Everything comes from the drawer except three small things made here: the twist of a strand, Venus's satin (fine threads over small crinkles), and the pearl on two pins.
+- **What's really there, not painted on:** every strand of Jupiter, the crochet in Saturn's ring with daylight through it, Uranus's 11,000 tufts, Mars's ribs, Venus's quilting, the stitches round Mercury's craters, and the loose wool on the felt.
+- **Where the lineup won over the close paintings:** Venus is cream, not gold.
+- **Still short of the sheet:** Venus's pleats are fewer and stiffer under the button. Mars's ribs are cleaner than worn corduroy. Neptune's foam is smoother, and the wave crests are less frayed. Saturn's lace is a little plainer.
+- **Not made yet:** the Moon with its knitted station, the astronaut and the two stars.
+- **Weight:** one planet close up is 375,000 to 835,000 triangles, and all eight are 2,080,000 in 65 drawings, before shadow. That's for looking. The game needs lighter ones, which they can be, because in its sky they're small.
+
 ## The Nest
 
 The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf3s35. Built December 24, 2026. **Serena accepted it the same day** ([D-124](../../design/decisions.md#d-124--the-nest-accepted-and-its-props-sculpted)): "it literally looks damn near like the concept sheet itself!" The sculpted props below came after that, and crosswalk task qjztfp records that she looked them over on her iPhone and gave the go-ahead. It follows `concept-art/places/ARC-018-exterior-r01.png` and its two other pages. `nest.js` holds the shapes, `nest-in-room.js` the cloths, light, seasons and moments. It's all made in code but the boulders, which are the Whispering Tree's stone, and the props.

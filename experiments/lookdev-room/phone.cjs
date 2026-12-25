@@ -1,5 +1,5 @@
-// The page as a phone sees it: every button big enough, nothing off screen, no errors. node phone.cjs OUT_DIR drawer|hair|cloths|birdsong|trees|nest|moments [url]
-// Seven parts that don't need each other, so they can run side by side.
+// The page as a phone sees it: every button big enough, nothing off screen, no errors. node phone.cjs OUT_DIR drawer|hair|cloths|birdsong|trees|sky|nest|moments [url]
+// Eight parts that don't need each other, so they can run side by side.
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium, devices } = require('playwright'); const out = process.argv[2], PART = process.argv[3], D = path.join(__dirname, 'dist'), T = { html: 'text/html', js: 'text/javascript', wasm: 'application/wasm', jpg: 'image/jpeg', webp: 'image/webp' };
 (async () => {
   const s = http.createServer((q, r) => { let f = path.join(D, new URL(q.url, 'http://x').pathname); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(D, 'index.html'); r.writeHead(200, { 'Content-Type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
@@ -13,6 +13,9 @@ const http = require('http'), fs = require('fs'), path = require('path'), { chro
     for (const q of ['[data-season=spring]', '[data-season=autumn]', '[data-season=summer]', '#evening']) { await press(q); if (await p.locator(q).getAttribute('aria-pressed') !== 'true') bad.push(q + ' did not stay pressed'); }
     await p.locator('#fuzz').evaluate(e => { e.value = 1; e.dispatchEvent(new Event('input', { bubbles: true })); }); if (await p.locator('#fuzzV').textContent() !== '1.00') bad.push('the fuzz slider did nothing');
     if (await p.locator('#hers').isVisible()) bad.push('her light is offered when she is away');
+  } else if (PART === 'sky') {
+    if (await p.locator('#worlds').isVisible()) bad.push('planets are offered before anyone asks for them'); await press('[data-view=sky]'); if (await p.locator('#worlds button').count() !== 9) bad.push('there should be eight planets and all of them'); await fits(); await snap('9-planets');
+    for (const id of ['saturn', 'pluto']) { await press(`[data-planet=${id}]`); await p.waitForFunction(id => document.querySelector(`[data-planet=${id}]`).getAttribute('aria-pressed') === 'true', id, { timeout: 20000 }); await snap('9-' + id); } await press('[data-view=doll]'); if (await p.locator('#worlds').isVisible()) bad.push('planets are still offered beside the doll');
   } else if (PART === 'trees') {
     if (await p.locator('#plants').isVisible()) bad.push('trees are offered before anyone asks for them');
     await press('[data-view=trees]'); await press('[data-season=autumn]'); if (await p.locator('[data-season=autumn]').getAttribute('aria-pressed') !== 'true') bad.push('autumn did not stay pressed'); await press('[data-season=spring]'); for (const id of ['cloudblossom', 'willow', 'mitten', 'nightcap', 'bushes']) { await press(`[data-plant=${id}]`); await p.waitForFunction('window.TREE > 5000', null, { timeout: 20000 }); await snap('6-' + id); }
