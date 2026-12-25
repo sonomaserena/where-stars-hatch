@@ -41,6 +41,7 @@ export function setUpTestRoom({ now, note, ownGarden, beforeLeaving, enter }) {
       row.className = 'row'; row.append(b); $('testroom-list').append(row);
     }
   }
+  for (const b of room.querySelectorAll('[data-place]')) b.onclick = () => { const age = ['egg', 'waking'].includes(choices.age) ? 'hatchling' : choices.age; choices = settle({ ...choices, age, place: b.dataset.place }).choices; $('testroom-go').click(); };      // straight there
   const open = () => {
     choices = now || cleanChoices(read('localStorage', LAST) || choicesFrom(ownGarden()));
     fill(); show(now ? note() : ''); $('testroom-leave').hidden = !now; room.hidden = false;

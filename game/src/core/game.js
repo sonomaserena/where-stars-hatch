@@ -8,7 +8,7 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, SPRUCE, NEST, WAYMARKS, dist, onWalkway, groundRise, upright } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE, COTTAGE_DOOR, DOORWAY, COTTAGE_FRAME, TREES, SPRUCE, NEST, WAYMARKS, dist, onWalkway, groundRise, upright } from './world.js';
 import { createBirdsong } from './hill.js';
 import { MOMENTS, strandsOf } from './nest.js';
 import { createButton } from './songbird.js';
@@ -50,7 +50,7 @@ const dockFwd = n => tangent(D.frame.f, n);              // toward the bench sid
 const facePond = n => v.mul(dockFwd(n), -1);
 // a hatchling's favourite spot (traits.js SPOTS): where it settles, and what it looks at while it's there
 export const FAVOURITE = {
-  step: { n: v.norm(place(COTTAGE_FRAME, 0.6, 0, 2.3)), view: v.norm(place(COTTAGE_FRAME, 0.6, 0, 6)) },
+  step: { n: COTTAGE.at(0.5, 4.42), view: COTTAGE.at(0.5, 9) },
   jetty: { n: at(0.95, -1.3), view: D.pond.centre, via: at(0.95, 0.8) },   // out along the planks, never across the water
   bench: { n: at(-0.3, 0.7), view: D.pond.centre },
   hilltop: { n: HILL.at(0.5, -0.55), view: HILL.at(0.5, -4) },
@@ -84,7 +84,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const doorStep = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, 2.0 / RADIUS)));
   // the test room can start a visit up the hill instead, a few steps in front of Mrs. Birdsong
   // or on the path to the dock, just before the Angler sees you coming
-  const uphill = start === 'hill' || start === 'nest', begins = start === 'nest' ? NEST.at(-1.2, 4.7) : uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : doorStep, faces = start === 'nest' ? NEST.n : uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : PLACES.dock;
+  const uphill = start === 'hill' || start === 'nest', begins = start === 'nest' ? NEST.at(-1.2, 4.7) : uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : start === 'doorstep' ? COTTAGE.at(0.35, 9.2) : doorStep, faces = start === 'nest' ? NEST.n : uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : start === 'doorstep' ? COTTAGE.n : PLACES.dock;
   const player = { w: walker(begins, tangent(v.sub(faces, begins), begins)), speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
@@ -93,7 +93,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
   const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
-  const cam = { heading: rotate(player.w.f, player.w.n, start === 'nest' ? -0.1 : uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
+  const cam = { heading: rotate(player.w.f, player.w.n, ['nest', 'doorstep'].includes(start) ? -0.1 : uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
   const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
     scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [],
@@ -466,7 +466,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     caption(GROWTH.stretch); emit('sound', { name: 'trill' });
     if (player.mode === 'free' && !player.auto) cam.override = 'cushion';
   }
-  const STEP_FOOT = () => v.norm(place(COTTAGE_FRAME, JAMB.stand[0], 0, 2.78));
+  const STEP_FOOT = () => COTTAGE.at(JAMB.stand[0], 5.4);
   function updateGrowing(dt, stepToward, slow) {
     const h = hatch, g = h.grow, t = (g.pt += dt), once = id => (g.said[id] ? false : (g.said[id] = true));
     const pose = (pitch, roll, ears, tall) => Object.assign(h.poseTo, { pitch, roll, ears, tall });
@@ -511,7 +511,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         break;
       case 'down':      // off the cushion
         turnToward(h.w, toward(h.w, APPROACH), dt * 8);
-        if (hop(APPROACH, 0, 0.5)) { next('tostep'); if (player.mode === 'free' && !player.auto) cam.override = 'measure'; }
+        if (hop(APPROACH, groundRise(APPROACH), 0.5)) { next('tostep'); if (player.mode === 'free' && !player.auto) cam.override = 'measure'; }
         break;
       case 'tostep':    // to the foot of the steps
         if (dist(h.w.n, STEP_FOOT()) > 0.12 && t < 4) stepToward(STEP_FOOT(), 1.3, dt);
@@ -536,7 +536,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         break;
       case 'off':       // and down again, to get on with the day
         turnToward(h.w, toYou, dt * 6);
-        if (hop(STEP_FOOT(), 0, 0.5)) {
+        if (hop(STEP_FOOT(), groundRise(STEP_FOOT()), 0.5)) {
           h.mode = 'follow'; h.grow = null; visit.scene = null;
           if (cam.override === 'cushion' || cam.override === 'measure') cam.override = null;
           if (visit.morning > 0) visit.dayAt = visit.time + 4;
@@ -547,6 +547,20 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
 
   // ---------- ending the evening ----------
+  // through the purple door (D-134). Once the rooms can be walked in, going in is just going in, and the evening ends upstairs at the beds
+  function goIn() {
+    if (hatch.mode === 'cushion') { tuck(); return; }
+    if (!rooms.open) return goInside();
+    player.auto = null; player.speed = 0; setPlayerClip('Idle'); emit('indoors', { with: COMES.includes(hatch.mode) });
+  }
+  const COMES = ['follow', 'bench', 'favourite', 'lead', 'quirk', 'hollow', 'apple'], rooms = { open: false };
+  /** Back out on the mat, facing the garden, with the little one beside you if it came in. */
+  function comeOut(together) {
+    player.w.n = DOORWAY; player.w.f = tangent(COTTAGE_FRAME.f, DOORWAY); player.lift = groundLift(DOORWAY); player.mode = 'free'; player.auto = null; player.speed = 0; setPlayerClip('Idle');
+    if (together) Object.assign(hatch, { mode: 'follow', asleep: false, jump: null, speed: 0, w: walker(COTTAGE.at(0.55, 4.3), COTTAGE_FRAME.f) });
+    cam.view = 'wander'; cam.override = null; cam.blend = 0; cam.heading = tangent(rotate(COTTAGE_FRAME.f, DOORWAY, Math.PI - 0.45), DOORWAY);      // from the garden, looking back at the open door as you come out of it
+    cam.lastPose = null; glide = null;
+  }
   function goInside() {
     if (hatch.mode === 'cushion') { tuck(); return; }
     garden.flags.eveningsEnded++;
@@ -585,7 +599,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'button') { if (button.flying) return; if (dist(player.w.n, button.n) < 2.4) greetButton(); else walkTo(button.st.at === 'hat' ? birdsong.talkSpot() : HILL.at(...(button.st.at === 'chair' ? [2.35, 0.0] : [1.55, -0.25])), 'button', 0.3); return; }
     if (id === 'birdsong' || id === 'telescope' && birdsong.telescopeTap() === 'talk') { if (near(birdsong.bird.n, 1.9)) { faceBird(); birdsong.talk(); } else walkTo(birdsong.talkSpot(), 'birdsong', 0.3); return; }
     if (id === 'telescope') { if (birdsong.telescopeTap() === 'look') lookThrough(); else caption(BIRDSONG_CAPPED); return; }
-    if (id === 'door') { if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); }
+    if (id === 'door') { if (near(DOORWAY, 0.6)) goIn(); else walkTo(near(DOORWAY, 3) ? DOORWAY : COTTAGE_DOOR, near(DOORWAY, 3) ? 'inside' : 'doorstep', 0.5); }
   }
   // a signpost or a ribbon (D-130): you turn to it, and say what's on it
   let reading = null;
@@ -655,7 +669,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const o = orchard.action(player.w.n, hatch.w.n); if (o) return grown() ? { ...o, label: budWord(o.label) } : o;
     if (frog.visible && near(at(D.lookSpot[0], D.lookSpot[1]), 1.1)) return { id: 'frog', label: 'Look at the frog' };
     if (near(benchFront(), 1.2)) return { id: 'bench', label: 'Sit' };
-    if (near(COTTAGE_DOOR, 1.7) && visit.beenOut) return { id: 'door', label: 'Go in for the night' };
+    if ((near(COTTAGE_DOOR, 1.5) || near(DOORWAY, 0.9)) && (rooms.open || visit.beenOut)) return { id: 'door', label: rooms.open ? 'Go inside' : 'Go in for the night' };
     return null;
   }
   function act(id) {
@@ -679,7 +693,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'closer:open') return openCloser();
     if (id === 'closer:preview') return !!garden.hatched && !opening;   // the founder's look at another family's budling: the little one needn't sit for it
     if (id === 'admire') return admire();
-    if (id === 'home') { if (opening) return; if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); return; }
+    if (id === 'sleep:night') return goInside();
+    if (id === 'home') { if (opening) return; tap('door'); return; }
     if (id === 'closer:close') return closeCloser();
     if (id.startsWith('bird:')) return birdsong.answer(id.slice(5));
     if (id.startsWith('ask:')) return answer(id.slice(4));
@@ -813,7 +828,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (d < a.arrive) {
         player.auto = null; player.speed = 0;
         if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown();
-        else if (a.then === 'pet') pet(); else if (a.then === 'inside') goInside(); else if (a.then === 'quirk') respondQuirk(); else if (a.then === 'tuck') tuck();
+        else if (a.then === 'pet') pet(); else if (a.then === 'inside') goIn(); else if (a.then === 'doorstep') walkTo(DOORWAY, 'inside', 0.5); else if (a.then === 'quirk') respondQuirk(); else if (a.then === 'tuck') tuck();
         else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece(); else if (a.then === 'button') greetButton();
         else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true); else if (a.then?.startsWith('waymark:')) readWaymark(a.then);
       } else {
@@ -836,7 +851,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       }
     } else if (input.dir && !onCard) { dir = tangent(input.dir, player.w.n); mag = 1;
     } else if (mag > 0.15) {
-      const h = tangent(cam.heading, player.w.n), right = v.cross(h, player.w.n);
+      const h = tangent(cam.tripod?.pos ? v.sub(cam.tripod.target, cam.tripod.pos) : cam.heading, player.w.n), right = v.cross(h, player.w.n);
       dir = v.norm(v.add(v.mul(h, iy), v.mul(right, ix)));
     }
     if (dir) {
@@ -909,6 +924,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     updateHatchling(dt, nearBench);
 
     // ---- camera ----
+    turnBy(dt);
     const goal = VIEWS[cam.view], k = Math.min(1, dt * 3.5);
     for (const key of ['distance', 'pitch', 'lift']) cam[key] += (goal[key] - cam[key]) * k;
     if (cam.view === 'closer') { const front = v.mul(player.w.f, -1), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, front, player.w.n) * k); }
@@ -993,7 +1009,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // close on the doorframe, the little one standing against it and the marks above its head
   function measurePose() {
     const fr = COTTAGE_FRAME;
-    return { pos: place(fr, -1.35, 1.0, 3.9), target: place(fr, -0.24, 0.72, 1.75), up: fr.u };   // far enough back for a phone held upright
+    return { pos: place(fr, -1.55, 1.25, 6.3), target: place(fr, -0.52, 0.90, 3.95), up: fr.u };   // far enough back for a phone held upright
   }
   // low over the water past the frog, with the bench beyond him
   function frogPose() {
@@ -1465,7 +1481,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     H.stage = stageOf(garden.hatched); H.glad = hatch.glad || 0;
     H.holding = orchard.carrying ? 'apple' : null;
     // its cushion by the door, the blanket, and the pencil marks on the doorframe (the new one once it's measured)
-    frame.cushion = garden.hatched ? { pos: surface(CUSHION.n), quat: basisQuat(CUSHION.n, CUSHION.out), blanket: visit.blanket } : null;
+    frame.cushion = garden.hatched ? { pos: surface(CUSHION.n, CUSHION.rise), quat: basisQuat(CUSHION.n, CUSHION.out), blanket: visit.blanket } : null;
     const marks = doorMarks(garden.hatched).map(m => (m.stage === 'budling' && wakesBigger && !visit.measured ? { ...m, reached: false, date: null } : m));
     const key = marks.map(m => m.stage + (m.reached ? 1 : 0)).join();
     frame.marksChanged = key !== frame.marksKey; frame.marksKey = key; frame.marks = marks;
@@ -1502,7 +1518,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     frame.focus = surface(player.w.n, 0);
     frame.halos = [
       { pos: surface(D.at(D.lantern[0] - 0.24, D.lantern[1]), D.lantern[2] - 0.12), size: 0.55 },
-      { pos: place(COTTAGE_FRAME, 0.72, 1.82, 1.74), size: 0.45 },
+      { pos: place(COTTAGE_FRAME, -1.3573, 0.4 + 1.48, 3.96), size: 0.45 },
     ];
     Object.assign(frame, birdsong.frame());
     frame.halos.push(frame.lamp, frame.haze);
@@ -1518,7 +1534,16 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     frame.hour = visit.hour;
   }
 
+  // a drag or a pinch is weighed a little, so the camera leans into a turn and comes to rest instead of twitching with the finger (D-134). While
+  // it's on its tripod it doesn't turn at all
+  const push = { x: 0, y: 0, z: 0 };
+  function turnBy(dt) {
+    if (Math.abs(push.x) + Math.abs(push.y) + Math.abs(push.z) < 1e-5) return; const k = 1 - Math.exp(-dt * (reducedMotion ? 30 : 9)), V = VIEWS[cam.view];
+    cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, push.x * k); V.pitch = clamp(V.pitch + push.y * k, 0.02, cam.view === 'planet' ? 1.5 : 1.25);
+    const lim = cam.view === 'planet' ? [RADIUS * 1.7, RADIUS * 5.7] : [1.2, 9]; V.distance = clamp(V.distance * Math.exp(push.z * k), lim[0], lim[1]); for (const a in push) push[a] *= 1 - k;
+  }
   return {
+    comeOut, get rooms() { return rooms; }, set tripod(on) { cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
     update, tap, act, targets, events, garden,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; },
@@ -1528,10 +1553,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     setView(name) { if (player.mode !== 'sitting') cam.view = cam.view === name ? 'wander' : name; return cam.view; },
     turnCamera(dx, dy) {
       if (player.mode === 'sitting' || onCard) return;
-      cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, dx);
-      VIEWS[cam.view].pitch = clamp(VIEWS[cam.view].pitch + dy, 0.02, cam.view === 'planet' ? 1.5 : 1.25);
+      if (!cam.tripod) { push.x += dx; push.y += dy; }
     },
-    zoom(f) { const lim = cam.view === 'planet' ? [RADIUS * 1.7, RADIUS * 5.7] : [1.2, 9]; VIEWS[cam.view].distance = clamp(VIEWS[cam.view].distance * f, lim[0], lim[1]); },
+    zoom(f) { if (!cam.tripod) push.z += Math.log(f); },
     // for the scripted performance test: walk toward a place at full push
     // (once at the dock, on round the jetty-side shore, where the path meets the pond, and up to the hill)
     testHeading: () => {

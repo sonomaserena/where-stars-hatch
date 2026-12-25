@@ -3,7 +3,7 @@
 import * as pc from 'playcanvas';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 import { TEXTILES, TEX_SNOW_OVERLAY, ALL_FILES, HAIR, HAIR_FILES, HAIR_DYES, SKIN_TONES, filesOf } from '../../game/src/look/textileRegistry.js';
-import { COTTAGE } from './cottage-cloths.js'; Object.assign(TEXTILES, COTTAGE);      // on trial, in this room only
+const COTTAGE = { MAT_WOOD_PLANKS: TEXTILES.MAT_WOOD_PLANKS }, PLANKS = Object.values(COTTAGE).flatMap(filesOf);      // fetched only when somebody opens Cloths or The Cottage
 import { createFelt, LOOK } from '../../game/src/look/felt.js';
 import { storybookRig } from '../../game/src/look/storybookRig.js';
 import { nature } from './nature.js';
@@ -27,7 +27,7 @@ const rig = storybookRig(pc, app, camera), felt = createFelt(pc, app), near = f 
 const load = (f, type, data) => new Promise((ok, no) => { const a = new pc.Asset(f, type, { url: near(f), filename: f.split('/').pop() }, data); a.on('load', () => ok(a.resource)); a.on('error', e => no(new Error(f + ': ' + e))); app.assets.add(a); app.assets.load(a); });
 app.start(); app.autoRender = false;
 
-const maps = {}, FIRST = ALL_FILES.filter(f => !HAIR_FILES.includes(f)); let got = 0;
+const maps = {}, FIRST = ALL_FILES.filter(f => !HAIR_FILES.includes(f) && !PLANKS.includes(f)); let got = 0;
 const unpack = async f => { const t = await load('pbr/' + f, 'texture'); t.addressU = t.addressV = pc.ADDRESS_REPEAT; t.anisotropy = 4; maps[f] = t; };
 const [dollFile, bookFile, face, knit] = await Promise.all([load('doll.glb', 'container'), load('recipe-book.glb', 'container'), load('doll-face.png', 'texture'), load('doll-knit.jpg', 'texture'), ...FIRST.map(async f => { await unpack(f); $('say').textContent = `Unpacking the cloth… ${++got} of ${FIRST.length}`; })]);
 felt.snowMaps(maps[TEX_SNOW_OVERLAY.normal], maps[TEX_SNOW_OVERLAY.roughness]);
@@ -101,7 +101,7 @@ const cushions = new pc.Entity('pincushions'), HUE = { MAT_FELT_BODY: '#e2a367',
 // the hair wools, fetched the first time anybody asks for them, so a phone that never looks never carries them
 let hairy = null; const fetchHair = () => hairy || (hairy = (async () => { $('say').textContent = 'Fetching the hair wools…'; $('say').hidden = false; await Promise.all(HAIR_FILES.map(unpack)); pin(HAIR); $('say').hidden = true; })().catch(e => { hairy = null; $('say').textContent = "The hair wools couldn't be fetched. Try again in a moment."; throw e; }));
 // and the cottage's planks, fetched only when somebody opens Cloths or The Cottage
-let stocked = null; const fetchCottage = () => stocked || (stocked = (async () => { $('say').textContent = "Fetching the cottage's planks…"; $('say').hidden = false; await Promise.all([hearth.ready(), ...Object.values(COTTAGE).flatMap(filesOf).map(unpack)]); pin(Object.keys(COTTAGE)); $('say').hidden = true; })().catch(e => { stocked = null; $('say').textContent = "The cottage's planks couldn't be fetched. Try again in a moment."; throw e; }));
+let stocked = null; const fetchCottage = () => stocked || (stocked = (async () => { $('say').textContent = "Fetching the cottage's planks…"; $('say').hidden = false; await Promise.all([hearth.ready(), ...PLANKS.map(unpack)]); pin(Object.keys(COTTAGE)); $('say').hidden = true; })().catch(e => { stocked = null; $('say').textContent = "The cottage's planks couldn't be fetched. Try again in a moment."; throw e; }));
 
 // ---------- rain: two still sheets of threads that take turns falling ----------
 const rain = new pc.Entity('rain'); { const pos = []; for (let i = 0; i < 260; i++) { const x = (Math.random() - 0.5) * 7, y = Math.random() * 5, z = (Math.random() - 0.5) * 6, l = 0.10 + Math.random() * 0.12; pos.push(x, y, z, x + 0.012, y + l, z); } const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.update(pc.PRIMITIVE_LINES); const w = new pc.StandardMaterial(); w.useLighting = false; w.useSkybox = false; w.diffuse = pc.Color.BLACK; w.emissive = new pc.Color(0.85, 0.88, 1); w.opacity = 0.3; w.blendType = pc.BLEND_NORMAL; w.depthWrite = false; w.update(); for (const y of [0, 5]) { const e = solid('threads', m, w, [0, y, 0], [0, 0, 0], rain); e.render.castShadows = false; } rain.enabled = false; app.root.addChild(rain); }

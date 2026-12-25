@@ -1,6 +1,6 @@
 // Walking on a sphere, the follow camera and tap picking. Engine-independent.
 import { v, rotate, tangent, signedAngle } from './math.js';
-import { RADIUS, OBSTACLES, onWalkway, dist, groundRise, upright } from './world.js';
+import { RADIUS, OBSTACLES, onWalkway, dist, groundRise, upright, inCottage } from './world.js';
 
 // a walker is a unit surface point n and a facing tangent f
 export const walker = (n, f) => ({ n: v.norm(n), f: tangent(f, v.norm(n)) });
@@ -39,7 +39,7 @@ export function cameraPose(w, cam) {
   const tgt = v.add(v.add(v.mul(w.n, RADIUS + groundRise(w.n)), v.mul(u, cam.lift)), cam.shift || [0, 0, 0]);
   const back = v.mul(h, -Math.cos(cam.pitch)), up = v.mul(u, Math.sin(cam.pitch));
   let pos = v.add(tgt, v.mul(v.add(back, up), cam.distance));
-  const blocked = p => { const n = v.norm(p), ht = v.len(p) - RADIUS; return OBSTACLES.some(([q, r, top]) => top && ht < top && dist(n, q) < r + 0.4); };
+  const blocked = p => { const n = v.norm(p), ht = v.len(p) - RADIUS; return inCottage(p, 0.35) || OBSTACLES.some(([q, r, top]) => top && ht < top && dist(n, q) < r + 0.4); };
   for (let i = 1; i <= 12 && blocked(pos); i++) {
     const a = Math.ceil(i / 2) * 0.26 * (i % 2 ? 1 : -1);
     const hb = v.mul(rotate(h, u, a), -Math.cos(cam.pitch));

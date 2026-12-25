@@ -5,7 +5,8 @@
 // whatever is over the horizon or behind you (render/meadow.js). Engine-free.
 import { v, rng, tangent, rotate } from './math.js';
 import { onStep } from './nest.js';
-import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, NEST, pathDistance, dist, frameAt } from './world.js';
+import { onSteps } from './cottageLot.js';
+import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, NEST, COTTAGE, pathDistance, dist, frameAt } from './world.js';
 
 const TAU = 2 * Math.PI, clamp = x => Math.min(1, Math.max(0, x)), lerp = (a, b, t) => a + (b - a) * t, blend = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -73,13 +74,14 @@ const closer = (p, q, m) => { const d = 2 * Math.sin(m / 2 / RADIUS); return (p[
 export function bare(p, room = 0) {
   if (pathDistance(p) < 0.56 + room) return true;
   if (NEST.near(p)) { const [x, z] = NEST.local(p); if (Math.hypot(x, z) < 2.14 + room || onStep(x, z, 0.06 + room) > 0) return true; }      // up to its walls and its doorstep, and no further
+  if (COTTAGE.near(p)) { const [x, z] = COTTAGE.local(p); if (Math.hypot(x, z) < 4.02 + room || onSteps(x, z, 0.28 + room)) return true; }
   return OBSTACLES.some(([q, r, tall, water]) => closer(p, q, (water ? r + 0.42 : r + 0.04) + room) && !(tall && NEST.near(q))) || rooms.some(([q, r]) => closer(p, q, r + room));
 }
 // call after buildDecor, which says where the trees and the furniture stand. Each kind: its shape close by, its shape further
 // off, its colour, and `spots`, 16 numbers for each one (a matrix, column by column), in patch order. `from[i]` is where patch i starts
 export function plantMeadow({ tufts = Math.round(15000 * (RADIUS / 7) ** 2) } = {}) {
   const r = rng(505), lists = {}, add = (kind, p, normal, turn, size, sink = 0.006) => {
-    const f = tangent(rotate(tangent(Math.abs(p[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], normal), normal, turn), normal), x = v.cross(normal, f), at = v.mul(p, RADIUS + NEST.rise(p) - sink);
+    const f = tangent(rotate(tangent(Math.abs(p[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], normal), normal, turn), normal), x = v.cross(normal, f), at = v.mul(p, RADIUS + NEST.rise(p) + COTTAGE.rise(p) - sink);
     (lists[kind] ??= []).push([patchOf.near(p), [...v.mul(x, size), 0, ...v.mul(normal, size), 0, ...v.mul(f, size), 0, ...at, 1]]);
   };
   const lean = (p, k) => v.norm(v.add(p, v.mul([r() - 0.5, r() - 0.5, r() - 0.5], k))), anywhere = () => { const z = r() * 2 - 1, a = r() * TAU, w = Math.sqrt(1 - z * z); return [w * Math.cos(a), z, w * Math.sin(a)]; };
@@ -94,7 +96,7 @@ export function plantMeadow({ tufts = Math.round(15000 * (RADIUS / 7) ** 2) } = 
   const cushionAt = (p, size) => add(['moss', 'moss2'][r() < 0.5 ? 0 : 1], p, p, r() * TAU, size, 0.004), beside = (n, far, a) => { const f = frameAt(n, a); return v.norm(v.add(f.o, v.mul(f.f, far))); };
   for (const t of TREES) { const a = r() * TAU, base = OBSTACLES.find(o => o[0] === t.n)?.[1] ?? 0.3; for (const [turn, size] of [[0, 0.15 + 0.06 * r()], [0.9 + r(), 0.09 + 0.05 * r()]]) { const p = beside(t.n, Math.max(0.2, base * 0.75) + size * 0.5, a + turn); if (pathDistance(p) > 0.66) cushionAt(p, size); } }
   for (let i = 0; i < 26; i++) { const p = beside(DOCK.pond.centre, 2.5 + r() * 0.12, i / 26 * TAU + r() * 0.15), size = 0.08 + 0.07 * r(); if (pathDistance(p) > 0.6 && !rooms.some(([q, k]) => dist(p, q) < k)) cushionAt(p, size); }
-  for (let i = 0; i < 12; i++) { const p = beside(PLACES.cottage, 1.78 + r() * 0.06, i / 12 * TAU + r() * 0.3), size = 0.09 + 0.07 * r(); if (pathDistance(p) > 1.0) cushionAt(p, size); }
+  for (let i = 0; i < 22; i++) { const a = i / 22 * TAU + r() * 0.2, m = 4.12 + r() * 0.10, p = COTTAGE.at(Math.sin(a) * m, Math.cos(a) * m), size = 0.10 + 0.08 * r(); if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) > 0.62) cushionAt(p, size); }
   const shapes = { tall: [tuft(3, 15, 0.175, 3), tuft(3, 15, 0.175, 2, 2)], middle: [tuft(8, 13, 0.13, 3), tuft(8, 13, 0.13, 2, 2)], short: [tuft(21, 10, 0.09, 2), tuft(21, 10, 0.09, 1, 2)], daisy: [daisy()], moss: [cushion(3, 90), cushion(3, 0, 12)], moss2: [cushion(17, 90), cushion(17, 0, 12)] };
   const colour = { daisy: '#fdfdfd', moss: '#949c45', moss2: '#949c45' };
   return Object.entries(shapes).map(([name, [near, far = near]]) => {

@@ -4,8 +4,7 @@
 import {
   ADDRESS_REPEAT, Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize,
-} from 'playcanvas';
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
 import { feltSkin } from './felt-skin.js';
@@ -16,6 +15,8 @@ import { groveStudio } from './grove.js';
 import { clothStudio } from './cloth.js';
 import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
+import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
+import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
 import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
@@ -129,6 +130,7 @@ export function createRenderer(canvas) {
   // Look Closer's stage (D-031): its own layer, which only the camera in stage mode draws, with its own
   // warm key light and a soft fill. The world stays where it is, unseen, while the stage is up.
   const stageLayer = new Layer({ name: 'Stage' });
+  honeyed({ ShaderChunks, SHADERLANGUAGE_GLSL }, app.graphicsDevice);      // before anything is drawn
   app.scene.layers.push(stageLayer);
   // The land (the ground, what grows on it, and the scenery) has a layer and a sun of its own, the same as the other sun but with the
   // trees' shade in it. People and little ones keep the light they were approved in, wherever they stand.
@@ -153,18 +155,12 @@ export function createRenderer(canvas) {
   app.root.addChild(stageKey); app.root.addChild(stageFill);
   const onStage = e => { for (const r of e.findComponents('render')) if (!r.layers.includes(stageLayer.id)) r.layers = [...r.layers, stageLayer.id]; };
 
-  // The cottage greybox (D-061): the inside is its own layer too, lit by a warm key, a soft fill and the
-  // hearth. While you are indoors the camera draws only this layer; the planet waits, unseen.
-  const roomLayer = new Layer({ name: 'Room' });
-  app.scene.layers.push(roomLayer);
-  const roomKey = new Entity('roomKey'), roomFill = new Entity('roomFill'), roomFire = new Entity('roomFire');
-  roomKey.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 0.9, castShadows: true, shadowResolution: 1024,
-    shadowDistance: 14, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [roomLayer.id] });
-  roomFill.addComponent('light', { type: 'directional', color: new Color(0.86, 0.88, 1), intensity: 0.4, castShadows: false, layers: [roomLayer.id] });
-  roomFire.addComponent('light', { type: 'omni', color: new Color(1, 0.7, 0.42), intensity: 0.7, range: 4, castShadows: false, layers: [roomLayer.id] });
-  roomKey.setEulerAngles(-62, 35, 0); roomFill.setEulerAngles(-25, 215, 0);
-  roomKey.enabled = roomFill.enabled = roomFire.enabled = false;
-  app.root.addChild(roomKey); app.root.addChild(roomFill); app.root.addChild(roomFire);
+  // Inside the cottage (D-134): a layer for what's seen in there (the house itself, you, the little one and the ground it stands on), with a sun
+  // of its own that's turned down. While you're in, the camera draws only this, and the garden isn't drawn at all.
+  const roomLayer = new Layer({ name: 'Room' }), roomKey = new Entity('roomKey'); app.scene.layers.push(roomLayer);
+  roomKey.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 0.7, castShadows: true, shadowResolution: 2048, shadowIntensity: 0.62,
+    shadowDistance: 24, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [roomLayer.id, shade.id] });
+  roomKey.setEulerAngles(46, -34, 0); roomKey.enabled = false; app.root.addChild(roomKey);
   let base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
   const felt = feltStudio(app, camera, FOV);
@@ -172,8 +168,8 @@ export function createRenderer(canvas) {
   const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
 
   // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
-  const fine = { ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SHADERLANGUAGE_GLSL, ShaderChunks, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
-  let cloth = null, nest = null, faraway = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile);
+  const fine = { ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SHADERLANGUAGE_GLSL, ShaderChunks, ShaderMaterial, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
+  let cloth = null, nest = null, house = null, faraway = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile);
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
@@ -270,6 +266,8 @@ export function createRenderer(canvas) {
     // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
     dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
+    // the cottage and its Starpost (ARC-001, D-134): the outside now, and the rooms when somebody hands over their file
+    async buildCottage(files, season, fetchFile) { const C = cloths(fetchFile); await C.need(COTTAGE_CLOTHS); C.season(season); const H = cottageStudio(app, camera, fine, C, { layer: home, shade, room: roomLayer, air: app.scene.layers.getLayerByName('World') }); await H.open(files, season); return house = H; },
     // the signposts and ribbons (D-130)
     async buildWaymarks(season, fetchFile) { const C = cloths(fetchFile); await C.need(WAYMARK_CLOTHS); C.season(season); return waymarkStudio(app, camera, fine, C, season, { layer: home, shade }); },
     // the view from far away (D-122), made the first time somebody looks
@@ -454,26 +452,24 @@ export function createRenderer(canvas) {
         felt.stage(on, light); staged = on;
         camera.camera.layers = on ? [stageLayer.id] : base;
         stageKey.enabled = stageFill.enabled = on; sun.enabled = landSun.enabled = !on && base === worldLayers;
-        roomKey.enabled = roomFill.enabled = roomFire.enabled = !on && base !== worldLayers;
+        roomKey.enabled = !on && base !== worldLayers;
         if (!on) return;
         const L = STAGE_LIGHT[light];
         stageKey.light.intensity = L.key; stageFill.light.intensity = L.fill;
         app.scene.ambientLight = new Color(L.ambient[0], L.ambient[1], L.ambient[2]);
       },
     },
-    // the cottage greybox's layer: add(handle) puts a node on it alone, include(entity) on it as well as
-    // in the world (the player's doll), show(on, hearth) switches the camera between room and world
+    // inside the cottage. include(entity): seen in there as well as outside. show(on): the camera goes in or out. light(evening): 0 by day, 1 at dusk
     room: {
-      add(node) { for (const r of node.entity.findComponents('render')) r.layers = [roomLayer.id]; },
-      include(entity) { for (const r of entity.findComponents('render')) if (!r.layers.includes(roomLayer.id)) r.layers = [...r.layers, roomLayer.id]; },
-      show(on, hearth = [0, 0, 0], ambient = [0.5, 0.47, 0.46]) {
-        base = on ? [roomLayer.id] : worldLayers;
-        camera.camera.layers = base;
-        roomKey.enabled = roomFill.enabled = roomFire.enabled = on; sun.enabled = landSun.enabled = !on;
-        roomFire.setPosition(hearth[0], hearth[1], hearth[2]); if (on) cloth?.indoors();
-        if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
+      include(entity) { for (const c of [...entity.findComponents('render'), ...entity.findComponents('light').filter(l => l.type !== 'directional')]) if (!c.layers.includes(roomLayer.id)) c.layers = [...c.layers, roomLayer.id]; },
+      show(on) { base = on ? [roomLayer.id] : worldLayers; if (!staged) camera.camera.layers = base; roomKey.enabled = on && !staged; sun.enabled = landSun.enabled = !on && !staged; },
+      light(evening) {
+        const L = mingle(INDOORS.day, INDOORS.evening, evening), e = roomKey.forward, amb = [0.60 - 0.08 * evening, 0.53 - 0.10 * evening, 0.49 - 0.06 * evening]; roomKey.light.color = new Color(...L.sun); roomKey.light.intensity = L.intensity; cloth?.indoors(evening);
+        felt.light({ dir: [e.x, e.y, e.z], color: L.sun.map(x => x ** 2.2), intensity: 0.95 - 0.2 * evening, ambient: [0.92, 0.82, 0.78], ambientIntensity: 0.5, glow: 0.3 + 0.7 * evening, lamps: house ? house.lamps : [] }); app.scene.ambientLight = new Color(...amb);
       },
     },
+    get house() { return house; },
+    halos: list => halos(fine, app, list, [app.scene.layers.getLayerByName('World').id]),
     start(step) { app.on('update', dt => step(dt)); },
     // draw what the camera sees now, at once, and keep the middle square of it as a small JPEG on a
     // backdrop (the canvas is see-through where the sky is). The frame on screen is drawn again before

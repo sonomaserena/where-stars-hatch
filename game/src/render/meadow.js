@@ -72,7 +72,7 @@ export function meadowStudio(app, camera, pc, layer) {
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   function ahead(p, size) { const d = p.map((x, i) => x - view.eye[i]), z = dot(d, view.f); return z > -size && Math.abs(dot(d, view.r)) - z * view.across < size * Math.hypot(1, view.across) && Math.abs(dot(d, view.u)) - z * view.up < size * Math.hypot(1, view.up); }
   return {
-    ground(d, season) { land = material('ground', { ground: 1, fuzz: 1, snow: 1 }); put('ground', [new MeshInstance(meshOf(d), land)]); this.season(season); },
+    ground(d, season) { land = material('ground', { ground: 1, fuzz: 1, snow: 1 }); this.earth = put('ground', [new MeshInstance(meshOf(d), land)]); this.season(season); },
     // the bumps arrive after the garden opens, and ease in
     bumps(texture) { if (!land) return; land.setParameter('uMoss', texture); let k = 0; const grow = dt => { k = Math.min(1, k + dt * 1.5); land.setParameter('uReady', k); if (k >= 1) app.off('update', grow); }; app.on('update', grow); },
     plant(list, season) {

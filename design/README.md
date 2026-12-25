@@ -7,6 +7,7 @@ The current creative and product design for Where Stars Hatch.
 - [Celestial Folkcraft — art direction and production integration](celestial-folkcraft.md): six founder-established signatures, typography exception, sixteen-chapter lookup and production workflow (D-050).
 - [Celestial Storybook English](celestial-storybook-english.md): the verbal identity, Phase 4A of the bible, founder-accepted with four amendments; every player-facing line follows it, and `game/test/voice.test.js` checks the hard rules (D-064).
 - [Game design](game-design.md): what the game is and how it plays, with each part marked as approved direction, exploratory, deferred or an open technical decision.
+- [The camera at home](camera-interior.md): the Diorama Stage indoors, and Photo mode (D-134).
 - [Cottage architecture and gameplay — ARC-001](cottage-spec.md): approved home, layout, domestic synastry, discovery, growth and production brief (D-027).
 - [The Living Rhythm](living-rhythm.md): approved botanical ecology, wildlife availability, resident routines and environmental production requirements (D-029).
 - [Starpost](starpost.md): approved correspondence, gifts, delivery and private social connection (D-030).

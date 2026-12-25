@@ -182,7 +182,7 @@ test('it settles in its favourite spot when you linger nearby, and comes back wh
     assert.ok(spot === 'bench' ? h.mode === 'bench' : dist(h.w.n, F.n) < 0.25, spot + ': it went to its spot, ' + dist(h.w.n, F.n));
     assert.equal(caps.filter(t => /has settled .*like it here best/.test(t)).length, 1, spot + ': said once');
     // you walk away: it follows again
-    for (let i = 0; i < 30 * 5; i++) g.update(1 / 30, { dir: v.norm(v.sub(g.debug.player.w.n, F.n[0] === g.debug.player.w.n[0] ? F.view : F.n)) });
+    for (let i = 0; i < 30 * 5; i++) g.update(1 / 30, { dir: v.norm(spot === 'step' ? v.sub(F.view, g.debug.player.w.n) : v.sub(g.debug.player.w.n, F.n[0] === g.debug.player.w.n[0] ? F.view : F.n)) });
     assert.equal(h.mode, 'follow', spot);
   }
 });

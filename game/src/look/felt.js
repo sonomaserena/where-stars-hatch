@@ -109,8 +109,14 @@ export function createFelt(pc, app, { round = false, flat = false } = {}) {
   // Raised strands back to full light, and the grooves as much darker as they had been lighter
   const flipped = from => swap(stock.get('aoPS'), 'dAo *= aoBase;', `dAo *= clamp(1.0 - (aoBase - ${f(from)}), 0.0, 1.0);`);
 
+  // melt: a cloth that can thin away to nothing in a fine stipple, by its own `uMelt` (1 whole, 0 gone). Only the cottage's roof wears it, and
+  // only from indoors, because a phone draws anything with holes in it slower
+  const melting = pieces.emissivePS.replace('void getEmission() {', `uniform float uMelt;
+void getEmission() {
+  if (uMelt < 1.0) { vec2 at = mod(floor(gl_FragCoord.xy), 4.0), half2 = mod(at, 2.0), top = floor(at / 2.0); float a = mod(half2.x * 2.0 + half2.y * 3.0, 4.0), b = mod(top.x * 2.0 + top.y * 3.0, 4.0); if ((a * 4.0 + b + 0.5) / 16.0 > uMelt) discard; }`);
+
   // stock: PlayCanvas's own shader with only the maps, for a phone that can't draw ours
-  function make(id, { maps, color = '#ffffff', uv = 1, unit = 1, tile, stock: plain = false, paint = null, vertexColor = false, hollows = false, fuzz = 1, grain = 1, snow = 1, fleck, capped = false } = {}) {
+  function make(id, { maps, color = '#ffffff', uv = 1, unit = 1, tile, stock: plain = false, paint = null, vertexColor = false, hollows = false, fuzz = 1, grain = 1, snow = 1, fleck, capped = false, melt = false } = {}) {
     const t = TEXTILES[id], m = new pc.StandardMaterial(), [normal, rough, ao] = filesOf(t).map(n => maps[n]), tiles = (tile || t.tile) * (uv === 0 && paint?.tiling ? paint.tiling.x : 1), tiling = () => new pc.Vec2(tiles, tiles);
     m.name = id; m.useMetalness = true; m.metalness = t.metalness || 0;
     m.normalMap = normal; m.normalMapUv = uv; m.normalMapTiling = tiling(); m.bumpiness = t.bump;
@@ -120,7 +126,7 @@ export function createFelt(pc, app, { round = false, flat = false } = {}) {
     if (paint) { m.diffuseMap = paint.map; m.diffuseMapUv = 0; if (paint.tiling) m.diffuseMapTiling = paint.tiling; if (paint.offset) m.diffuseMapOffset = paint.offset; }
     if (hollows) { m.aoVertexColor = true; m.aoVertexColorChannel = 'r'; m.aoIntensity = 1; m.occludeDirect = true; }       // the model brings its own grooves, dark in its vertex colours
     if (vertexColor) { m.diffuseVertexColor = true; m.vertexColorGamma = false; }
-    const own = plain ? new Map() : m.getShaderChunks(pc.SHADERLANGUAGE_GLSL); for (const k in pieces) own.set(k, pieces[k]);
+    const own = plain ? new Map() : m.getShaderChunks(pc.SHADERLANGUAGE_GLSL); for (const k in pieces) own.set(k, melt && k === 'emissivePS' ? melting : pieces[k]); if (melt) m.setParameter('uMelt', 1);
     if (t.aoFlip) own.set('aoPS', flipped(t.aoFlip));
     if (paint?.face) own.set('diffusePS', FACE);
     if (!plain) m.shaderChunksVersion = '2.24';

@@ -50,6 +50,10 @@ export const CHOICES = {
   sleepers: ['Who’s awake up there', [['', 'Whatever the night brings'], ['eye', 'The near planet opens an eye'], ['asleep', 'Everyone’s asleep']]],
   passing: ['Passing by', [['', 'Whatever the night brings'], ['nothing', 'Nobody'], ['post', 'The Starpost'], ['comet', 'The comet']]],
   nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening']]],
+  house: ['The cottage', [['', 'Whatever the hour brings'], ['day', 'Daylight'], ['twilight', 'Twilight, with the lamps lit'], ['arrival', 'The door standing open']]],
+  vines: ['What grows on the roof', [['', 'All of it'], ['bare', 'Nothing, to see the roof’s line']]],
+  mailbox: ['The Starpost', [['', 'Nothing in it'], ['waiting', 'Flag up, a letter waiting'], ['open', 'Its door open, and the letter in it']]],
+  cupboard: ['The little cupboard', [['', 'Shut'], ['open', 'Open']]],
   strands: ['Friends’ yarn in its roof', Array.from({ length: MOST_STRANDS + 1 }, (_, n) => [String(n), n ? n + (n > 1 ? ' strands' : ' strand') : 'None yet'])],
   evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
   angler: ['The Angler', [['', 'Whatever the moment brings'], ['fish', 'Watching the float'], ['lift', 'Lifting the rod tip'], ['room', 'Making room'], ['snag', 'Working the line off a button']]],
@@ -61,7 +65,7 @@ export const CHOICES = {
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
   habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
-  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['cottage', 'Inside the cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
+  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['doorstep', 'Outside the Cottage'], ['cottage', 'Inside the Cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
 };
 export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],
@@ -69,6 +73,7 @@ export const GROUPS = [
   ['You', ['tone']],
   ['The garden', ['season', 'weather', 'light', 'clock', 'moon']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing']],
+  ['The cottage', ['house', 'vines', 'mailbox', 'cupboard']],
   ['The Nest', ['nest', 'strands']],
   ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
 ];

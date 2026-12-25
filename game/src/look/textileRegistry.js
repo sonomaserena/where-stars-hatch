@@ -29,6 +29,8 @@ export const TEXTILES = {
   MAT_HAIR_CURLS_DEFINED:{ map: 'mat_hair_curls_defined',roughness: 0.91, mean: 0.702, bump: 1.40, sheen: 0.50, tile: 1.3, ao: 0.9, direct: true, hair: 'Defined curls', color: '#76523f' },
   MAT_HAIR_BRAIDS:       { map: 'mat_hair_braids',       roughness: 0.91, mean: 0.623, bump: 1.40, sheen: 0.50, tile: 0.5, ao: 1.2, direct: true, hair: 'Braids', color: '#76523f' },
   MAT_HAIR_LOCS_TWISTS:  { map: 'mat_hair_locs_twists',  roughness: 0.93, mean: 0.651, bump: 1.00, sheen: 0.50, tile: 2.4, ao: 1, aoFlip: 0.455, direct: true, hair: 'Locs and twists', color: '#76523f' },
+  // Honey planks, for the cottage's floors and its lavender door (ARC-001, D-134). The depth map arrived the right way up
+  MAT_WOOD_PLANKS:  { map: 'mat_wood_planks',  roughness: 0.76, mean: 0.284, bump: 1.00, sheen: 0.10, tile: 1.6, ao: 1.60, direct: true, crevice: 0.5, wet: 1, color: '#eca140' },
 };
 export const TEX_SNOW_OVERLAY = { normal: 'tex_snow_overlay_normal.jpg', roughness: 'tex_snow_overlay_roughness.jpg' };
 export const filesOf = t => [t.map + '_normal.jpg', t.map + '_roughness.jpg', ...(t.ao ? [t.map + '_ao.jpg'] : [])];

@@ -1,0 +1,26 @@
+{
+ "cottage": [
+  "cottage.bin",
+  "ed85a7b35e03db7ba1689342f52c99845d61adb9c62748b105e8877427902f55"
+ ],
+ "cottage-spring": [
+  "cottage-spring.bin",
+  "b17032eed732f2ae41cd5f9a7c4baab397d5aa9db50b5324eed00c7564c47bb7"
+ ],
+ "cottage-summer": [
+  "cottage-summer.bin",
+  "a3d82b45df6755a3b0a2df0c886c72c0faec455254b989af2153d9678599142c"
+ ],
+ "cottage-autumn": [
+  "cottage-autumn.bin",
+  "b6a02baf6dae1b374db1da31cf0ee367e134e19d712e1e4bb6054a96bdfbee09"
+ ],
+ "cottage-winter": [
+  "cottage-winter.bin",
+  "03514bd9d8b67a3276bda37fc0d40d7fe615760bfa791d91a71c417b29b17a79"
+ ],
+ "cottage-inside": [
+  "cottage-inside.bin",
+  "d23fb45501f5fbc05e0becd52142a45135a0585d9fe00d4a089c80bd1423695c"
+ ]
+}

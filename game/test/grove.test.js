@@ -60,7 +60,7 @@ test('the build ships exactly these files', () => {
 test('the Mitten Spruces keep their mittens on all winter, and the old one has its hollow, its lantern and the room to stand (D-121)', () => {
   buildDecor(); const old = TREES.filter(t => t.kind === 'nightcap'), young = TREES.filter(t => t.kind === 'mitten');
   assert.equal(old.length, 1); assert.equal(young.length, 3); assert.ok(TREES.length > 100 && TREES.length < 140); assert.ok(old[0].lit && old[0].n === SPRUCE.n);
-  assert.ok(dist(SPRUCE.n, PLACES.cottage) > 5 && pathDistance(SPRUCE.stand) < 0.6, 'you see it from the path'); assert.ok(young.every(t => t.high < SPRUCE.high * 0.8));
+  assert.ok(dist(SPRUCE.n, PLACES.cottage) > 5 && pathDistance(SPRUCE.stand) < 1.5, 'you see it from the path'); assert.ok(young.every(t => t.high < SPRUCE.high * 0.8));
   for (const t of TREES) if (t !== old[0]) assert.ok(dist(t.n, SPRUCE.n) > t.reach + 2.4, 'nothing grows into it: ' + t.kind);
   for (const id of ['mitten', 'nightcap']) { const c = packs.winter.grow(id, 1).colors; let felt = 0; for (let i = 3; i < c.length; i += 4) if (kindOf(c[i]) === KIND.felt) felt++; assert.ok(felt > 5000, id); }
   // the game sends the little one to where the model's hollow really is: bark all round, and nothing in the way of it

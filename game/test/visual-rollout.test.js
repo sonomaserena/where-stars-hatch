@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildDecor,buildPlanet,COTTAGE_FRAME,OBSTACLES,TREES } from '../src/core/world.js';
+import { FLOOR } from '../src/core/cottageLot.js';
 import { modelFor,creaturePose } from '../src/core/creatures.js';
 import { SEASONS } from '../src/core/seasons.mjs';
 import { expressions } from '../src/core/expressions.mjs';
@@ -25,7 +26,7 @@ test('four seasons preserve terrain topology, required routes and finite decorat
     const f=COTTAGE_FRAME;
     for(const mesh of [kit.cozy,kit.festive]) for(let i=0;i<mesh.positions.length;i+=3){
       const p=v.sub(mesh.positions.subarray(i,i+3),f.o);
-      assert.ok(Math.abs(v.dot(p,f.r))>0.65 || v.dot(p,f.f)<1.84 || v.dot(p,f.u)>1.7);
+      assert.ok(Math.abs(v.dot(p,f.r))>0.70 || v.dot(p,f.f)<3.95 || v.dot(p,f.u)>FLOOR+1.7);
     }
   }
 });

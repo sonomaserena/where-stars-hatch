@@ -1161,7 +1161,7 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 
 - **One copy.** The cloths, their shader, the storybook light and the packed Nest live in `game/src/look/`, and the look-dev room reads them from there. The lawn and the trees take their numbers from the same files and keep only what's theirs, such as the lawn's paler fuzz. `game/test/look.test.js` fails if a second copy turns up.
 - **The garden looks the same.** Every piece of shader the lawn, the trees and the room hand to the engine was compared before and after, and all of it was identical.
-- **The maps.** All 40 ship with the game from `assets/textures/pbr/`, each checked against its recorded checksum. A phone fetches only the ones a cloth asks for. So far that's one, for the ground.
+- **The maps.** All 40 (43 since D-134) ship with the game from `assets/textures/pbr/`, each checked against its recorded checksum. A phone fetches only the ones a cloth asks for. So far that's one, for the ground.
 - **The Nest is about a third of its old weight,** and a seventh of it far off. The numbers are in [the room's notes](../experiments/lookdev-room/README.md#the-nest). They're counts, not timings: nobody has measured its speed on a real phone.
 - **Publishing.** The room now touches `game/`, so `deploy.yml` skips the `lookdev-pbr` branch. The private game changes only when something reaches `main`.
 - **Next, step 2 (task m1b0qb):** the house, the doll and the light go into the garden for Serena to try. The planet is round and 7 m to its middle, and the house is 4.6 m across, so its foot has to be bent to the ground, as the trees' feet are ([D-117](#d-117--the-gardens-trees-accepted-with-shade-under-them)).
@@ -1268,3 +1268,18 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Keeping them:** save the ones that shaped the work beside that work in `experiments/`, named as helper pictures with the art they came from. The rest can go.
 - **Credits:** the ones the plan gives may be used without asking. Make only what the job needs and tell her what was spent. Buying credits or changing the plan still needs her OK.
 - **Unchanged:** a new or changed design still goes through a concept plan and her approval. No player's data or photographs go to the generator.
+
+## D-134 · Home: the cottage goes in the garden
+
+**December 25, 2026. Founder direction,** crosswalk task que5ib. Serena, of the finished cottage in the look-dev room: "Just checked it in dev room and you did fantastic!" She asked for the house, its rooms and the Starpost in the game, with a camera of their own indoors, a tripod, and warmer light.
+
+- **The same house.** The room and the garden share one drawing of it, `game/src/look/cottageHouse.js`. The garden gets it packed, made by `node tools/bake-cottage.mjs`. A test fails if the packs are older than what they were made from.
+- **It stands on level ground.** The planet is flattened under the house and eases back to its own curve about six metres out. The path, the spruce's clearing and the doorstep scenes moved to suit the bigger house.
+- **The door.** Go up to it and tap **Go inside**. The evening waits for you. It ends upstairs now, at the beds, with **Go to bed**.
+- **Indoors the garden isn't drawn,** except the ground under the house. Outdoors the furniture isn't.
+- **The camera** is in [camera-interior.md](camera-interior.md).
+- **The light.** Bright warm things, like the fire, melt toward honey instead of white. The lantern, the windows and the fairy lights each have a faint glow, drawn as one small extra layer, not a pass over the whole picture. The corners of the picture are very slightly darker. Indoors has its own light, led by the hearth.
+- **Planks are a permanent cloth.** The library has 43 maps.
+- **Weight,** the house alone, on a phone-sized screen: 154 thousand triangles outdoors and 262 thousand indoors with every room furnished. The look-dev room drew 414 and 477. These are counts, not timings.
+- **Replaced:** the plain walk-through rooms of D-061, and their code.
+- **Not in this pass:** blur, tilt-shift, film looks. They wait until Serena has had it on her iPhone and iPad.

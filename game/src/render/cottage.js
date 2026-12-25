@@ -1,0 +1,63 @@
+// Stands the player's cottage in the garden (ARC-001, D-134): the house Serena approved in the look-dev room, from the packed files and drawn by the
+// same code (look/cottageHouse.js). Where it stands and how the ground meets it is core/cottageLot.js. This decides how much of it to draw: a
+// lighter weight from across the garden, nothing over the horizon, and the rooms only once somebody's inside.
+import { cottageHouse, COTTAGE_CLOTHS } from '../look/cottageHouse.js';
+import { cottagePack } from '../look/cottagePack.js';
+import { COTTAGE, COTTAGE_FRAME, RADIUS, BULBS, upright } from '../core/world.js';
+import { INDOORS, halos } from '../look/storybookRig.js';
+import { PLAN, FLOOR } from '../core/cottageLot.js';
+import { v, basisQuat } from '../core/math.js';
+import { place } from '../core/mesh.js';
+
+export { COTTAGE_CLOTHS };
+const TOP = PLAN.high + FLOOR + 1.4;      // with its smoke
+// how much of the world, in metres from top to bottom, the picture takes in at the house: past each number the next lighter weight will do.
+// Bigger than the Nest's, because the house is
+const FAR = [6.5, 14, 30], weightAt = (metres, fov, was) => { const seen = 2 * metres * Math.tan(fov * Math.PI / 360), i = FAR.findIndex((f, i) => seen < f * (was > i ? 0.95 : 1.05)); return i < 0 ? FAR.length : i; };
+
+// the small warm lights with a halo (storybookRig.js), in the house's metres: the porch lantern and the two front windows, the fairy lights along the
+// eave, and indoors the fire, the lamp and the moons over the beds. Restrained: a miniature bulb in a dim room, never neon
+const AMBER = [1, 0.60, 0.24], on = (deg, y, r) => [Math.sin(deg * Math.PI / 180) * r, y, Math.cos(deg * Math.PI / 180) * r];
+const WARM = {
+  out: [{ at: PLAN.spec.lantern, size: 0.62, color: AMBER, strength: 0.42 }, { at: on(31, 1.46, 3.95), size: 1.25, color: AMBER, strength: 0.20 }, { at: on(-37.5, 1.42, 3.95), size: 1.0, color: AMBER, strength: 0.20 },
+    ...BULBS.map(p => ({ at: [p[0], p[1] - FLOOR, p[2]], size: 0.17, color: [1, 0.70, 0.34], strength: 0.42 }))],
+  in: [{ at: [0, 0.52, -2.55], size: 0.85, color: [1, 0.46, 0.14], strength: 0.38 }, { at: PLAN.spec.glows.lamp, size: 0.62, color: AMBER, strength: 0.34 }],
+};
+
+export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air }) {
+  const F = COTTAGE_FRAME, q = basisQuat(F.u, F.f), plot = new pc.Entity('the cottage’s plot'), middle = v.add(F.o, v.mul(F.u, 2.6)), breath = () => new Promise(r => setTimeout(r, 0)); plot.setPosition(...F.o); plot.setRotation(new pc.Quat(...q)); app.root.addChild(plot);
+  let inner = null, outer = null, house = null, pack = null, season = 'summer', key = '', level = 0, showing = true, furnishing = null, made = false;
+  const GLOW = new pc.Color(1, 0.76, 0.56);      // the hearth's bounce, off cream felt: warm, but the walls stay cream
+  const sited = o => ({ ...o, at: place(F, o.at[0], FLOOR + o.at[1], o.at[2]) });
+  // the Starpost is past the level ground, so it stands up from the planet more than from the house
+  const stand = () => {
+    const [x, , z] = PLAN.post, p = COTTAGE.at(x, z), up = upright(p), local = d => [v.dot(d, F.r), v.dot(d, F.u), v.dot(d, F.f)], a = PLAN.spec.mail.turn * Math.PI / 180, face = v.add(v.mul(F.r, Math.sin(a)), v.mul(F.f, Math.cos(a)));
+    const f = v.norm(v.sub(face, v.mul(up, v.dot(face, up)))), y = COTTAGE.local(p)[2]; return { at: [x, y - PLAN.up, z], turn: basisQuat(local(up), local(f)) };
+  };
+  async function container(bytes) { const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' })), asset = new pc.Asset('starpost', 'container', { url, filename: 'starpost.glb' }); app.assets.add(asset); await new Promise((ok, no) => { asset.ready(ok); asset.on('error', no); app.assets.load(asset); }); URL.revokeObjectURL(url); return asset.resource; }
+  return {
+    /** files: [cottage.bin, the season's own bin, the Starpost's glb and its picture]. Built with a breath between the pieces, so a phone isn't held up mid-walk */
+    async open([bytes, leaves, glb, jpg], when) {
+      season = when; pack = cottagePack(bytes); pack.season(season, leaves); await breath();
+      const [file, img] = await Promise.all([container(glb), createImageBitmap(new Blob([jpg], { type: 'image/jpeg' }))]), map = new pc.Texture(app.graphicsDevice, { width: img.width, height: img.height, format: pc.PIXELFORMAT_SRGBA8, mipmaps: true, anisotropy: 4 }); map.setSource(img);
+      const from = file.instantiateRenderEntity(), pieces = {}, at = {}; for (const r of from.findComponents('render')) { pieces[r.entity.name] = r.meshInstances[0].mesh; const p = r.entity.getLocalPosition(); at[r.entity.name] = [p.x, p.y, p.z]; }
+      house = cottageHouse({ pc, app, make: cloth.flat(), shapes: pack, sculpt: { pieces, at, picture: map, from, file }, parent: plot, shade, layers: [layer.id, room.id], air, tint: [1, 0.93, 0.93], post: stand() });
+      house.root.enabled = false; for (const _ of house.build()) await breath(); house.show({ season }); house.root.enabled = true; made = true; outer = halos(pc, app, WARM.out.map(sited), [air.id]);
+    },
+    /** The rooms, once. They're only drawn while somebody's inside, or a little of them past the open door */
+    furnish: bytes => furnishing ||= (async () => { pack.inside(bytes); await breath(); for (const _ of house.indoors()) await breath(); inner = halos(pc, app, WARM.in.map(sited), [room.id]); })(), get furnished() { return !!house?.furnished; },
+    /** hour: one of the plan's states. stage: null outdoors, or { roof: how much of it is there, 0 to 1 }. washroom, cupboard, mailbox, ajar: what's open */
+    step(dt, { hour = 'day', bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, stage = null, glow = 0, quiet = false }) {
+      if (!made) return;
+      const c = camera.getPosition(), eye = [c.x, c.y, c.z], cam = camera.camera, fov = cam.horizontalFov ? 360 / Math.PI * Math.atan(Math.tan(cam.fov * Math.PI / 360) / cam.aspectRatio) : cam.fov, high = v.len(eye);
+      const sight = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))) + Math.acos(RADIUS / (RADIUS + TOP)) + 5 / RADIUS, seen = !!stage || Math.acos(Math.min(1, v.dot(v.norm(eye), COTTAGE.n))) < sight; if (seen !== showing) { showing = seen; plot.enabled = seen; } if (!seen) return;
+      const roofless = !!stage && stage.roof <= 0.01, want = [hour, bare, waiting, mailbox, washroom, cupboard, ajar, !!stage, roofless].join(); if (want !== key) { key = want; house.show({ state: hour, season, opened: !!stage, bare, waiting, mailbox, washroom, cupboard, ajar, roofless }); }
+      house.fade(stage ? stage.roof : null); const next = stage ? 0 : weightAt(v.len(v.sub(eye, middle)), fov, level); if (next !== level) { level = next; house.weight(level); }
+      if (stage && house.furnished) { const G = house.parts, e = hour === 'twilight' ? 1 : 0, [day, dusk] = INDOORS.hearth; G.hearth.light.intensity = day + (dusk - day) * e; G.hearth.light.color = GLOW; G.fire.light.intensity = 1.5 + 0.5 * e; }      // the fire does more of the work once you're in
+      outer?.set(stage ? 0 : glow); inner?.set(stage ? 0.55 + 0.45 * glow : 0); house.step(dt, camera, false, quiet);
+    },
+    /** the lamps the little one's coat catches indoors */
+    lamps: [[0, 1.0, -2.2], PLAN.spec.glows.lamp].map(([x, y, z]) => place(F, x, FLOOR + y, z)),
+    get ready() { return made && house.ready; }, get level() { return level; }, get triangles() { return made && showing ? house.tris : 0; }, get house() { return house; },
+  };
+}

@@ -38,13 +38,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* game */
 #game{position:fixed;inset:0;display:none;touch-action:none;-webkit-user-select:none;user-select:none;background:var(--sky,linear-gradient(180deg,#9fb0e0,#c3cdee 40%,#ecdfe6 70%,#fbead6))}
 #game.on{display:block}
-/* the cottage greybox (D-061): a warm dark room round the cutaway, and the zone labels over it */
-#game.indoors{background:radial-gradient(ellipse 80% 60% at 50% 42%,#54425a 0%,#2f2840 64%,#211c31 100%)}
-#game.indoors :is(#stars,#cosmos,.views){visibility:hidden}
-#room-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
-#room-labels span{position:absolute;left:0;top:0;font:800 11.5px/1.1 Nunito,system-ui,sans-serif;color:#fff8ec;background:rgba(37,40,79,.66);padding:3px 7px;border-radius:9px;white-space:nowrap}
-#room-labels span[hidden]{display:none}
-#zones-btn.on{background:var(--ink);color:var(--paper2)}
+/* inside the cottage (D-134): the evening's own sky stays behind it, a little dimmer, so the rooms are the bright thing */
+#game.indoors #cosmos{opacity:.35}#game.indoors .views:not(.in),#game:not(.indoors) .views.in{display:none}
+/* a barely-there darkening toward the edges, like an old lens */
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 74% at 50% 48%,rgba(46,28,58,0) 58%,rgba(46,28,58,.13) 88%,rgba(46,28,58,.24) 100%)}#game:is(.spot,.far-up) #vignette{display:none}
+#fade.full{opacity:1;transition:opacity .4s}
+#photo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(calc(100% - 16px),460px);display:flex;flex-direction:column;gap:6px;z-index:3}#photo[hidden],#unclean[hidden]{display:none}
+#photo div{display:flex;gap:6px}#photo button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font:800 13.5px/1.1 inherit;font-family:inherit;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#photo button[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
+#game:not(.indoors) .snaps{display:none!important}
+#game.photo :is(#pocket,.top,#cards,#remark,#named,.views){visibility:hidden;pointer-events:none}#game.photo{--pocket:98px}#game.photo:not(.indoors){--pocket:48px}
+#game.clean :is(#pocket,.top,#cards,#remark,#named,#stick,.pad,#photo){visibility:hidden;pointer-events:none}
+#unclean{position:absolute;right:calc(env(safe-area-inset-right) + 6px);bottom:calc(env(safe-area-inset-bottom) + 6px);width:48px;height:48px;border:0;background:none;z-index:3;display:grid;place-items:center}#unclean i{width:10px;height:10px;border-radius:50%;background:rgba(255,248,236,.55);box-shadow:0 0 3px rgba(37,40,79,.4)}
 #stars{position:absolute;inset:0;opacity:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 28% 8%,#fff 60%,transparent 61%),radial-gradient(1.2px 1.2px at 47% 22%,#fff8e0 60%,transparent 61%),radial-gradient(1px 1px at 63% 12%,#fff 60%,transparent 61%),radial-gradient(1.6px 1.6px at 81% 26%,#ffeec8 60%,transparent 61%),radial-gradient(1px 1px at 91% 7%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 37% 34%,#fff 60%,transparent 61%),radial-gradient(1.2px 1.2px at 7% 40%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 72% 40%,#fff 60%,transparent 61%),radial-gradient(1.3px 1.3px at 55% 4%,#fff 60%,transparent 61%)}
 #cosmos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#game.spot #cosmos{visibility:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -330,6 +334,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 <div class="veil" id="testroom" hidden><div class="sheet" role="dialog" aria-label="Test room">
   <h2 class="name">Test room</h2>
   <p class="soft">Pick what you want to see and play it in a pretend garden. Your own garden stays just as you left it, and nothing in here is saved to it.</p>
+  <div class="row"><button type="button" data-place="doorstep">Outside the Cottage</button><button type="button" data-place="cottage">Inside the Cottage</button></div>
   <div class="row"><button type="button" id="testroom-own">Use my own hatchling’s looks</button></div>
   <div id="testroom-list"></div>
   <div class="foot"><p id="testroom-note" role="status" hidden></p>
@@ -350,14 +355,14 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="stars"></div>
   <canvas id="cosmos" role="img" aria-label="Garden sky"></canvas>
   <canvas id="scene"></canvas>
-  <div id="room-labels" hidden></div>
+  <div id="vignette" aria-hidden="true"></div>
   <div id="fade"></div>
   <div id="night" hidden aria-live="polite"><p class="name" id="night-text"></p></div>
   <div class="top">
     <button class="pill" id="menu-btn" aria-label="Garden menu">Garden</button>
     <button class="pill" id="testroom-btn" hidden>Test room</button>
     <span class="grow"></span>
-    <button class="pill on" id="zones-btn" hidden aria-label="Show or hide where each room's things will go">Zones</button>
+    <button class="pill" id="photo-btn" aria-label="Photo mode">Photo</button>
     <span class="pill" id="fps" hidden>– fps</span>
   </div>
   <!-- the pocket toolbar (D-033): the books and the door, always one tap away, in one place at the bottom -->
@@ -381,9 +386,16 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="stick" aria-label="Walk: drag in this circle"><div id="knob"></div></div>
   <div class="pad">
     <div class="views"><button data-view="closer">Closer</button><button data-view="planet">Planet</button></div>
+    <div class="views in"><button id="reset-view">Reset view</button></div>
     <button id="action" hidden></button>
   </div>
   <div id="error" hidden></div>
+  <!-- Photo mode, indoors and out (D-134): put the camera on its tripod, pick an angle, or clear everything off the picture -->
+  <div id="photo" role="group" aria-label="Photo mode" hidden>
+    <div class="snaps" role="group" aria-label="Angles"><button data-snap="full">Full Cutaway</button><button data-snap="hearth">Hearth</button><button data-snap="loft">Loft</button><button data-snap="low">Low Miniature</button></div>
+    <div class="tools"><button id="tripod-btn" aria-pressed="false">Tripod</button><button id="clean-btn">Clear the screen</button><button id="photo-done">Done</button></div>
+  </div>
+  <button id="unclean" hidden aria-label="Bring the controls back"><i></i></button>
 
   <div id="faraway" hidden>
     <div id="far-touch" role="img" aria-label="Your planet from far away, with its neighbours round it, all drifting gently."></div>

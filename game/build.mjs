@@ -85,6 +85,9 @@ const MAPS = {
   'mat_wicker_reed_roughness.jpg': '6c108b49efd2ced377262f836a76694b15b4989642d9d8a48fd7a75eca52e149',
   'mat_wood_painted_normal.jpg': '849c26f780a7df3415a529053dabb6c8e999ecf2518203888642ba6c5ffb66cb',
   'mat_wood_painted_roughness.jpg': 'e60c926b2c04925358aa9efe901e00ce9eea1136c87498b96d4ccb9bb89cf735',
+  'mat_wood_planks_ao.jpg': 'daa98392e366aabde7ad09d9fe666148e33aaac53eb6d27423e60ee007d6c910',
+  'mat_wood_planks_normal.jpg': '2499e2d4ec5460d5ee9b3d49d573fc6f0c13dd91052991a952a489c878f19f3d',
+  'mat_wood_planks_roughness.jpg': 'f7b22e2c04d77513b05fceddebeb3127bee6669a67fc2b48d697f11676056a30',
   'mat_yarn_braid_ao.jpg': '8aa311d7da17d431e983a707b64ec5bd66500526197894b87682965c1f6ecd79',
   'mat_yarn_braid_normal.jpg': 'd982c1751cc1020201c6e4558077fab0963fa50681170df2756e2aa756684609',
   'mat_yarn_braid_roughness.jpg': '5de6078933d27d143bcb35aedf08b953c7c15b7c528de0659adb7387e76cb7a2',
@@ -100,6 +103,9 @@ const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathnam
   'grove-winter': ['grove-winter.bin', '91b8da3da83dc46a35326c8ce512d95236d7f09e320137c1d01dee8af6bf585d'] } };
 // the Nest (D-126), baked by tools/bake-nest.mjs, and the doll's sewn face, which the cloth's shader reads as thread and blush. Hosted build only too
 const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname, files: { nest: ['nest.bin', '8010a23c74e3ecac09f705371c867c7df3a95977f562eeeaee7412720b337cbe'], 'nest-boulder': ['boulder.glb', '5914ebdc9a378dc596a037cb155aa9c894a9d00679c4ae74f33e32580132f3e5'], 'nest-scope': ['telescope.jpg', 'a20beff25e4723bf51dbc4968bad040bca179c2ced1909463707942cb5419bbf'] } };
+// the cottage (D-134), baked by tools/bake-cottage.mjs, which writes down what each file has to be, and its Starpost. Hosted build only too
+const COTTAGE = { dir: new URL('../assets/cottage/garden/', import.meta.url).pathname, files: JSON.parse(readFileSync(new URL('../assets/cottage/garden/files.json', import.meta.url))) };
+const STARPOST = { dir: new URL('../assets/starpost/', import.meta.url).pathname, files: { starpost: ['PRP-023-starpost-r01.glb', '12a896c1f8cd7dbb92b93290005a3664b4f154429751c64103f3a11eadf271c5'], 'starpost-paint': ['PRP-023-starpost-r01.jpg', '8034aca68c74a52a948ac2552ca9dd6a65ba3e602c9f86150c9b099a0ecbe29d'] } };
 const FACE = { dir: new URL('../assets/doll/', import.meta.url).pathname, files: { 'doll-face': ['doll-face.png', '4c1949c8c0a8809cdd7017de14db8187797a03ef22b904f66fac7cd72c74807d'] } };
 // the view from far away (D-122): everybody in it, the combed skies and the clouds, baked by tools/bake-faraway.mjs and bake-faraway-sky.cjs. Nothing
 // here is asked for until somebody looks from far away, except the clouds it opens from behind. Hosted build only too
@@ -176,7 +182,7 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, FACE, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FACE, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

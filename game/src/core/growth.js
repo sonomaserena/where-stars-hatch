@@ -3,7 +3,8 @@
 // morning or on the next visit. Its stage, the dates and the doorframe's pencil marks are kept with the
 // garden. Growth is never lost and never goes back. Engine-free.
 import { v, tangent, rotate, hex } from './math.js';
-import { RADIUS, DOCK, COTTAGE_FRAME, dist, NEST, OBSTACLES } from './world.js';
+import { RADIUS, DOCK, COTTAGE, COTTAGE_FRAME, dist, groundRise, NEST, OBSTACLES } from './world.js';
+import { FLOOR } from './cottageLot.js';
 import { place, MeshBuilder, box } from './mesh.js';
 
 export const STAGES = ['hatchling', 'budling', 'bloom'];
@@ -14,15 +15,16 @@ export const allPagesFound = g => !!g.hatched?.quirks?.length && g.hatched.quirk
 
 // ---------- the doorstep ----------
 // a point standing on the ground at x, z in the cottage's frame (x right, z out from the door, metres)
-const ground = (x, z) => v.norm(place(COTTAGE_FRAME, x, 0, z));
+const ground = COTTAGE.at;
 const fr = COTTAGE_FRAME;
-// its cushion: on the ground beside the cottage steps, left of the door as you face it, by the flowerpot
-export const CUSHION = { n: ground(-1.2, 2.4), out: null, top: 0.1, radius: 0.3 };
-CUSHION.out = tangent(v.sub(CUSHION.n, ground(-1.2 * 0.8, 2.4 * 0.8)), CUSHION.n);   // facing out, away from the wall
-export const APPROACH = ground(-1.45, 3.15);   // where it steps up onto the cushion from
-export const TUCK_SPOT = ground(-1.05, 3.45);  // where you stand to tuck it in
-// the doorframe: the left jamb, as you face the door, and the upper step it stands on to be measured
-export const JAMB = { x: -0.475, z: 1.665, step: 0.22, stand: [-0.13, 1.92] };   // it stands just inside the jamb, so the marks show beside its ears
+// its cushion: on the grass beside the cottage steps, left of the door as you face it, under the little round window
+export const CUSHION = { n: ground(-2.42, 4.38), out: null, rise: 0, top: 0, radius: 0.3 };
+CUSHION.rise = groundRise(CUSHION.n); CUSHION.top = CUSHION.rise + 0.1;
+CUSHION.out = tangent(v.sub(CUSHION.n, ground(-2.42 * 0.8, 4.38 * 0.8)), CUSHION.n);   // facing out, away from the wall
+export const APPROACH = ground(-2.5, 5.25);    // where it steps up onto the cushion from
+export const TUCK_SPOT = ground(-1.95, 5.55);  // where you stand to tuck it in
+// the doorframe: the left jamb, as you face the door, and the top step it stands on to be measured
+export const JAMB = { x: -0.775, z: 3.90, step: FLOOR, stand: [-0.47, 4.12] };   // it stands just inside the jamb, so the marks show beside its ears
 export const HATCHLING_HEIGHT = 0.62;          // metres (creatures.js FAMILIES[*].height)
 export function markHeight(stage) { return JAMB.step + HATCHLING_HEIGHT * STAGE_SCALE[stage]; }
 // where it stands on the step, and its world position and up there (the cottage is built in its own frame)
@@ -82,7 +84,7 @@ export function passes(p, q, c) {
 // the cottage: round it at a little distance, never through the walls
 const angleAt = n => { const d = v.sub(v.mul(n, RADIUS), fr.o); return Math.atan2(v.dot(d, fr.r), v.dot(d, fr.f)); };
 const ringPoint = (a, r) => ground(Math.sin(a) * r, Math.cos(a) * r);
-const COTTAGE_RING = 3.3, STEP = 0.7;
+const COTTAGE_RING = 5.7, STEP = 0.4;
 
 // Mrs. Birdsong's house: any part of the way that would go through it goes round it instead, the shorter way, and wide of its stones
 const NEST_CLEAR = 3.5, NEST_RING = 3.9;

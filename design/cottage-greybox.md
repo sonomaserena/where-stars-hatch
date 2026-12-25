@@ -1,5 +1,7 @@
 # ARC-001 cottage greybox: the first walkable blockout
 
+**Replaced December 25, 2026** by the finished cottage ([D-134](decisions.md#d-134--home-the-cottage-goes-in-the-garden)). Its code and the Zones button are gone, and this page is history.
+
 **Status:** built and published to the private test page on December 20, 2026 (D-061), at Serena's go-ahead ("start the greybox"). **Walked by Serena, and finished.** Her words, December 24, 2026: “already did this and came up with the cottage being bigger which is already in the plan”. Since D-062 the blueprint leads: this greybox was rebuilt to [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) on December 20, 2026.
 
 ## How to reach it
@@ -8,7 +10,7 @@ Go in for the night, then tap **Look around inside** on the goodnight card. The 
 
 ## What is built
 
-Code: [`game/src/core/cottage.js`](../game/src/core/cottage.js), drawn on its own layer by the renderer as Look Closer's stage is (D-031). Tests: [`game/test/cottage.test.js`](../game/test/cottage.test.js).
+Code: `game/src/core/cottage.js`, drawn on its own layer by the renderer as Look Closer's stage is (D-031). Tests: [`game/test/cottage.test.js`](../game/test/cottage.test.js).
 
 Rebuilt on December 20, 2026 to [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) (D-062), at Serena's request. The first build, at 6.0 m, showed the zones nearly touching and the fire under the loft. Those findings led to r02.
 

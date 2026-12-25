@@ -1,7 +1,7 @@
 // The approved cloths (src/look/), brought into the garden (D-126): fetched when something first wears them, lit by the garden's own sun, and
 // by the storybook light's two-coloured fill, cool from above and warm from below, turned down as the evening goes on. The player's doll is dressed here.
 import { createFelt } from '../look/felt.js';
-import { storybookRig, RIG } from '../look/storybookRig.js';
+import { storybookRig, RIG, INDOORS } from '../look/storybookRig.js';
 import { TEXTILES, TEX_SNOW_OVERLAY, SKIN_TONES, filesOf, assetOf } from '../look/textileRegistry.js';
 import { woolTile } from './felt.js';
 
@@ -34,7 +34,8 @@ export function clothStudio(app, camera, pc, sun, fetchFile) {
     light(glow) { const dusk = ease(0.3, 1, glow), night = ease(1, 1.18, glow); night > 0 ? rig.fill(RIG.dusk, RIG.night, night, 0.95 - 0.17 * night) : rig.fill(RIG, RIG.dusk, dusk, 1 - 0.05 * dusk); },
     /** The view from far away (faraway.js): the same cloths where up is up, and no season or rain on any of them while it's open. */
     flat() { if (!flat) { flat = createFelt(pc, app, { flat: true }); set(); } return (id, o) => flat.make(id, { maps, ...o }); }, plain(on) { bare = on; set(); },
-    indoors() { rig.fill(RIG, RIG.evening, 0.5, 1); },
+    /** The rooms' own fill (D-134): evening is 0 by day and 1 at dusk */
+    indoors(evening = 0) { rig.fill(INDOORS.day, INDOORS.evening, evening, 1); },
     /** The player's doll in the cloths Serena approved (D-111). Body, bones and movements stay as they are. Hands back a way to dye the skin. */
     async dress(doll, tone = DEEP) {
       const [, face] = await Promise.all([this.need(['MAT_FELT_BODY', 'MAT_KNIT_CHUNK', 'MAT_YARN_BRAID', 'MAT_FABRIC_WOVEN']), picture('doll-face', 'image/png', false)]), worn = new Map(); let skin = null;

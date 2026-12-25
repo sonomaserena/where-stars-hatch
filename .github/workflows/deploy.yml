@@ -18,6 +18,8 @@ on:
       - 'assets/trees/garden/**'
       - 'assets/sky/garden/**'
       - 'assets/nest/garden/**'
+      - 'assets/cottage/garden/**'
+      - 'assets/starpost/PRP-023-starpost-r01.*'
       - 'assets/textures/pbr/**'
       - 'assets/hatchlings/*.glb'
       - 'assets/budlings/*.glb'

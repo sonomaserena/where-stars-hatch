@@ -8,6 +8,8 @@ import { MeshBuilder, place, dirOf, subFrame, lathe, ball, ellipsoid, box, disc,
 import { SEASONS } from './seasons.mjs';
 import { SIZES } from './grove.js';
 import { SINK, EDGE, STEP, SLIPPERS, BOULDERS, ground, onStep } from './nest.js';
+import * as Lot from './cottageLot.js';
+const { PLAN } = Lot;
 
 export const RADIUS = 15;           // metres; the doll is 1.7 m tall. Sized for every place in the plan, not only the first four (D-129)
 // Gaits, as accepted in P3-04B: the walk runs ahead of its short stride; the jog plants its feet at 2 m/s.
@@ -50,20 +52,30 @@ const LEAVE = 4.5, ways = LOOP.slice(1).map((name, i) => {
 });
 
 export const dist = (p, q) => Math.acos(Math.min(1, v.dot(p, q))) * RADIUS;
-export function pathDistance(p) {
+// The way home from the orchard comes up behind the cottage. So its last few metres swing round the left side of the house to the front
+// path (D-134). `legs` is the path as it's drawn and walked. `ways` is as it was before the house was this size, straight through where the
+// house now stands: the wood was planted by that one, and every tree would move if it changed
+const HOME_BEND = (() => {
+  const home = ways[3], cut = home.points.findIndex(p => p[1] > Math.cos(7.5 / RADIUS)), q = home.points[cut], turn = Math.atan2(q[0], q[2]), far = Math.acos(q[1]) * RADIUS, ease = t => t * t * (3 - 2 * t);
+  const points = Array.from({ length: 49 }, (_, k) => { const t = k / 48, a = turn * (1 - t * (0.6 + 0.4 * ease(t))), r = (far + (6.7 - far) * ease(Math.min(1, t * 2.4))) / RADIUS; return [Math.sin(a) * Math.sin(r), Math.cos(r), Math.cos(a) * Math.sin(r)]; });
+  return { cut, points, parts: [4, 12, 20, 28, 36, 44].map(k => [points[k], 1.5 / RADIUS, k - 4]) };
+})();
+const legs = [...ways.slice(0, 3), { ...ways[3], points: ways[3].points.map((p, i, L) => L[Math.min(i, HOME_BEND.cut)]) }, HOME_BEND];
+export const pathDistance = (p, list = legs) => {
   let best = 4;                       // the shortest way so far, straight through the ground and squared
-  for (const { across, points, parts } of ways) {
-    const aside = Math.abs(v.dot(p, across)) - 2.8 / RADIUS; if (aside > 0 && aside * aside > best) continue;      // no part of this leg can be nearer
+  for (const { across, points, parts } of list) {
+    const aside = across ? Math.abs(v.dot(p, across)) - 2.8 / RADIUS : 0; if (aside > 0 && aside * aside > best) continue;      // no part of this leg can be nearer
     for (const [[mx, my, mz], wide, from] of parts) {
       const off = Math.sqrt((p[0] - mx) ** 2 + (p[1] - my) ** 2 + (p[2] - mz) ** 2) - wide; if (off > 0 && off * off > best) continue;
       for (let i = from + 1; i <= from + 8; i++) {
         const [ax, ay, az] = points[i - 1], [bx, by, bz] = points[i], dx = bx - ax, dy = by - ay, dz = bz - az, x = p[0] - ax, y = p[1] - ay, z = p[2] - az;
-        const t = Math.min(1, Math.max(0, (x * dx + y * dy + z * dz) / (dx * dx + dy * dy + dz * dz))), d = (x - t * dx) ** 2 + (y - t * dy) ** 2 + (z - t * dz) ** 2; if (d < best) best = d;
+        const t = Math.min(1, Math.max(0, (x * dx + y * dy + z * dz) / (dx * dx + dy * dy + dz * dz || 1))), d = (x - t * dx) ** 2 + (y - t * dy) ** 2 + (z - t * dz) ** 2; if (d < best) best = d;
       }
     }
   }
   return 2 * Math.asin(Math.sqrt(best) / 2) * RADIUS;
-}
+};
+const asPlanted = p => pathDistance(p, ways);
 const placeDistance = p => Math.min(...Object.values(PLACES).map(q => dist(p, q)));
 const inClearing = (p, room = 0) => Object.values(SITES).some(s => dist(p, s.n) < s.r + room);
 
@@ -106,9 +118,9 @@ export function buildPlanet() {
     for (const [a, b, c] of faces) { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
     faces = next;
   }
-  // the ground is cut finer along the path, so its edge stays smooth, and finer again round the Nest, where the ground has a shape of
-  // its own. The new points along the outside of each patch sit on the old edges, so no gap opens
-  for (const nearby of [p => pathDistance(p) < 1.3 || v.dot(p, NEST.n) > Math.cos((EDGE + 2.6) / RADIUS), p => pathDistance(p) < 0.85 || v.dot(p, NEST.n) > Math.cos((EDGE + 1.4) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
+  // the ground is cut finer along the path, so its edge stays smooth, and finer again round the two houses, where the ground has a shape
+  // of its own. The new points along the outside of each patch sit on the old edges, so no gap opens
+  for (const nearby of [p => pathDistance(p) < 1.3 || v.dot(p, NEST.n) > Math.cos((EDGE + 2.6) / RADIUS) || p[1] > Math.cos((Lot.EDGE + 1.6) / RADIUS), p => pathDistance(p) < 0.85 || p[1] > Math.cos((Lot.EDGE + 0.6) / RADIUS) && p[1] < Math.cos(3.4 / RADIUS) || v.dot(p, NEST.n) > Math.cos((EDGE + 1.4) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
     const close = verts.map(nearby), mids = new Map(), next = [], flat = new Map(), fine = f => f.some(i => close[i]), id = (a, b) => a < b ? a + '_' + b : b + '_' + a;
     const coarse = new Set(); for (const f of faces) if (!fine(f)) for (let i = 0; i < 3; i++) coarse.add(id(f[i], f[(i + 1) % 3]));
     const mid = (a, b) => { const key = id(a, b); if (!mids.has(key)) { mids.set(key, verts.length); const m = v.mul(v.add(verts[a], verts[b]), 0.5); verts.push(coarse.has(key) ? m : v.norm(m)); } return mids.get(key); };
@@ -116,12 +128,12 @@ export function buildPlanet() {
     faces = next;
   }
   // which way the ground faces where it isn't simply up
-  const slope = p => { const a = tangent(Math.abs(p[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], p), b = v.cross(p, a), e = 0.012, on = d => { const q = v.norm(v.add(p, d)); return v.mul(q, RADIUS + NEST.rise(q)); }; return v.norm(v.cross(v.sub(on(v.mul(a, e)), on(v.mul(a, -e))), v.sub(on(v.mul(b, e)), on(v.mul(b, -e))))); };
+  const slope = p => { const a = tangent(Math.abs(p[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], p), b = v.cross(p, a), e = 0.012, on = d => { const q = v.norm(v.add(p, d)); return v.mul(q, RADIUS + rise(q)); }; return v.norm(v.cross(v.sub(on(v.mul(a, e)), on(v.mul(a, -e))), v.sub(on(v.mul(b, e)), on(v.mul(b, -e))))); };
   const mb = new MeshBuilder();
   for (const at of verts) {
-    const p = v.norm(at), lift = NEST.rise(p), pd = pathDistance(p);
+    const p = v.norm(at), lift = rise(p), pd = pathDistance(p);
     const off = Math.min(1, Math.max(0, (pd - 0.38) / 0.22));
-    mb.vertex(v.mul(at, RADIUS + lift), NEST.near(p) ? slope(p) : p, mix(P.path, moss, off), off);
+    mb.vertex(v.mul(at, RADIUS + lift), NEST.near(p) || COTTAGE.near(p) ? slope(p) : p, mix(P.path, moss, off), off);
   }
   for (const [a, b, c] of faces) mb.tri(a, b, c);
   return mb.finish();
@@ -182,20 +194,30 @@ export const HILL = (() => {
 // The Nest (D-101, D-126), behind her chairs and to the left as you look through the telescope, so the telescope keeps its sky and you
 // see the house as you come up from the dock. Its door faces the other chair. `frame` stands on the house's own ground, let into the hill.
 // rise(p): how far the ground there is above the bare planet (below it, under the front of the house). x, z: a spot in the house's metres
-export const NEST = (() => {
-  const H = HILL.frame, away = rotate(H.f, H.u, -50 * Math.PI / 180), n = v.norm(rotate(H.u, v.norm(v.cross(H.u, away)), 5.6 / RADIUS)), f = tangent(v.sub(HILL.at(2.7, 1.2), n), n), r = v.cross(n, f), low = RADIUS - SINK;
-  const frame = { o: v.mul(n, low), r, u: n, f }, rim = Math.cos((EDGE + 0.5) / RADIUS), at = (x, z) => v.norm(place(frame, x, ground(x, z, Math.sqrt(RADIUS * RADIUS - x * x - z * z) - low), z));
-  const local = p => { let t = RADIUS, x, z, y; for (let i = 0; i < 12; i++) { x = t * v.dot(p, r); z = t * v.dot(p, f); y = ground(x, z, Math.sqrt(RADIUS * RADIUS - x * x - z * z) - low); t = (y + low) / v.dot(p, n); } return [x, z, y, t]; };
+// how a house's own flat metres lie on the round planet. shape(x, z, round): its ground, for a spot where the bare planet is `round` high
+const plot = (n, f, low, edge, shape) => {
+  const r = v.cross(n, f), frame = { o: v.mul(n, low), r, u: n, f }, rim = Math.cos((edge + 0.5) / RADIUS), round = (x, z) => Math.sqrt(RADIUS * RADIUS - x * x - z * z) - low, at = (x, z) => v.norm(place(frame, x, shape(x, z, round(x, z)), z));
+  const local = p => { let t = RADIUS, x, z, y; for (let i = 0; i < 12; i++) { x = t * v.dot(p, r); z = t * v.dot(p, f); y = shape(x, z, round(x, z)); t = (y + low) / v.dot(p, n); } return [x, z, y, t]; };
   return { n, frame, at, local, near: p => v.dot(p, n) > rim, rise: p => v.dot(p, n) > rim ? local(p)[3] - RADIUS : 0 };
+};
+export const NEST = (() => {
+  const H = HILL.frame, away = rotate(H.f, H.u, -50 * Math.PI / 180), n = v.norm(rotate(H.u, v.norm(v.cross(H.u, away)), 5.6 / RADIUS)), f = tangent(v.sub(HILL.at(2.7, 1.2), n), n);
+  return plot(n, f, RADIUS - SINK, EDGE, ground);
 })();
-/** How high the ground is under someone's feet, above the bare planet: the bank round the Nest, and its doorstep. */
+// The cottage (ARC-001, D-134), on the very top of the planet, looking down the path to the pond. Its ground is level from wall to wall
+export const COTTAGE = plot(PLACES.cottage, frameAt(PLACES.cottage, 0).f, RADIUS - Lot.SINK, Lot.EDGE, Lot.ground);
+/** How much higher or lower the ground is than the bare planet, under either house. */
+const rise = p => NEST.rise(p) + COTTAGE.rise(p);
+/** How high the ground is under someone's feet, above the bare planet: the bank round the Nest and its doorstep, and the cottage's plot and steps. */
 export function groundRise(p) {
+  if (COTTAGE.near(p)) { const [x, z, y, t] = COTTAGE.local(p); return t - RADIUS + Lot.standing(x, z, y) - y; }
   if (!NEST.near(p)) return 0;
   const [x, z, y, t] = NEST.local(p); return t - RADIUS + Math.max(0, STEP - y) * onStep(x, z);
 }
-/** Which way is up for someone standing here. Everywhere but the Nest it's straight out from the planet. Her house and doorstep are square to
+/** Which way is up for someone standing here. Everywhere but the two houses it's straight out from the planet. A house and its doorstep are square to
  *  one another, not to the planet, so people straighten up to match as they come near the door. By her chairs and the telescope nothing changes. */
 export function upright(p) {
+  if (v.dot(p, COTTAGE.n) > Math.cos(8.2 / RADIUS)) { const t = Math.min(1, Math.max(0, (8 - dist(p, COTTAGE.n)) / 2.6)); return t ? v.norm(v.lerp(p, COTTAGE.n, t * t * (3 - 2 * t))) : p; }
   if (!NEST.near(p)) return p;
   const [x, z] = NEST.local(p), t = Math.min(1, Math.max(0, (4.6 - Math.hypot(x, z)) / 1.7));
   return t ? v.norm(v.lerp(p, NEST.n, t * t * (3 - 2 * t))) : p;
@@ -218,8 +240,17 @@ export const ORCHARD = (() => {
   };
 })();
 export const dockPoint = (x, z) => DOCK.at(x, z);
-export const COTTAGE_DOOR = (() => { const fr = frameAt(PLACES.cottage, 0); return v.norm(place(fr, 0, 0, 2.6)); })();
-export const COTTAGE_FRAME = frameAt(PLACES.cottage, 0);
+/** The house's own metres: x to the right of the door as you look out of it, z straight out of it, y up from the ground at the door. */
+export const COTTAGE_FRAME = COTTAGE.frame;
+export const COTTAGE_DOOR = COTTAGE.at(0, 5.45);       // the foot of the steps
+// the fairy lights, tucked close under the front of the eave: the wire, and a bulb hanging at each point of it
+export const WIRE = Array.from({ length: 31 }, (_, i) => { const a = (i - 15) * 0.062, r = 4.50; return [r * Math.sin(a), Lot.FLOOR + 2.60 - 0.05 * Math.cos(i * Math.PI / 2), r * Math.cos(a)]; }), BULBS = WIRE.map(([x, y, z]) => [x, y - 0.038, z]);
+export const DOORWAY = COTTAGE.at(0, 4.22);            // on the mat, up at the purple door
+/** Whether a spot in the air is inside the house, or up under its roof. */
+export function inCottage(p, grow = 0) {
+  const d = v.sub(p, COTTAGE_FRAME.o), y = v.dot(d, COTTAGE_FRAME.u), r = Math.hypot(v.dot(d, COTTAGE_FRAME.r), v.dot(d, COTTAGE_FRAME.f)); if (y < -1 || r > 5 + grow) return false;
+  const roof = Lot.FLOOR + PLAN.eave + 0.25 + (5 - r) * 0.72 + grow; return y < roof && (r < 3.95 + grow || y > Lot.FLOOR + PLAN.eave - 0.35 - grow);
+}
 
 export const OBSTACLES = [];  // [unit point, radius in metres, camera height limit, is water, passable]
 // Trees: each has its own mesh so it can fade away when it would hide the player (D-017). You walk
@@ -239,7 +270,7 @@ export const DECOR_COUNTS = {};
 export const SPRUCE = (() => {
   const n = (() => { const home = ways[3]; return v.norm(v.add(home.on(0.662), v.mul(home.across, 4.32 / RADIUS))); })(), turn = 5.759, high = 4.3, fr = frameAt(n, turn), a = -10 / 180 * Math.PI, front = v.add(v.mul(fr.r, Math.sin(a)), v.mul(fr.f, Math.cos(a)));
   const out = (m, side = 0) => v.norm(v.add(fr.o, v.add(v.mul(front, m), v.mul(v.cross(n, front), side))));
-  return { n, turn, high, front, out, den: out(0.46), mouth: out(1.3), stand: out(4.6) };
+  return { n, turn, high, front, out, den: out(0.46), mouth: out(1.3), stand: out(3.6) };
 })();
 // the ground in front of it, from its foot to the path, which nothing grows over
 const byTheSpruce = p => dist(p, SPRUCE.n) < 1.9 || [1, 1.8, 2.6, 3.4, 4.2].some(m => dist(p, SPRUCE.out(m)) < 1.0);
@@ -251,12 +282,28 @@ function makeRoomForTheNest() {
   const infront = p => { if (dist(p, NEST.n) > 9) return false; const [x, z] = NEST.local(p); return z > 2 && Math.abs(x) < 3.4; }, clear = (p, far) => dist(p, NEST.n) > far && !infront(p) && placeDistance(p) > 2.6, free = (from, ok) => { for (let m = 0.4; m < 30; m *= 1.05) for (let i = 0; i < 40; i++) { const f = frameAt(from, i / 40 * Math.PI * 2), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (ok(p)) return p; } return null; };
   for (const t of TREES) {
     if (dist(t.n, NEST.n) >= 5 && !infront(t.n)) continue;
-    const base = OBSTACLES.find(o => o[0] === t.n), p = free(t.n, p => clear(p, 5) && placeDistance(p) > 4 && !inClearing(p, 0.6) && dist(p, SPRUCE.n) > SIZES[t.kind].reach * SIZES[t.kind].least + 2.5 && pathDistance(p) > 1.9 && TREES.every(q => q === t || dist(q.n, p) > 2.3) && OBSTACLES.every(([q, r, , , soft]) => soft || dist(q, p) > r + 1.4) && BUSHES.every(b => dist(b.n, p) > 0.9));
+    const base = OBSTACLES.find(o => o[0] === t.n), p = free(t.n, p => clear(p, 5) && placeDistance(p) > 4 && !inClearing(p, 0.6) && dist(p, SPRUCE.n) > SIZES[t.kind].reach * SIZES[t.kind].least + 2.5 && asPlanted(p) > 1.9 && TREES.every(q => q === t || dist(q.n, p) > 2.3) && OBSTACLES.every(([q, r, , , soft]) => soft || dist(q, p) > r + 1.4) && BUSHES.every(b => dist(b.n, p) > 0.9));
     if (!p) throw new Error('nowhere for a tree to go'); const K = SIZES[t.kind], next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, p))), high = Math.max(K.least, Math.min(t.high, next * 0.62 / K.reach, (dist(p, SPRUCE.n) - 2.45) / K.reach));
     Object.assign(t, { n: p, high, crown: K.crown * high, reach: K.reach * high }); base[0] = p;
   }
-  for (const b of BUSHES) { if (dist(b.n, NEST.n) >= 5 && !infront(b.n)) continue; const p = free(b.n, p => clear(p, 5) && pathDistance(p) > 1 && !inClearing(p, -0.4) && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
+  for (const b of BUSHES) { if (dist(b.n, NEST.n) >= 5 && !infront(b.n)) continue; const p = free(b.n, p => clear(p, 5) && asPlanted(p) > 1 && !inClearing(p, -0.4) && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
   OBSTACLES.push([NEST.n, 2.5, 3.6], [NEST.at(0, -0.95), 2.9, 3.6], [NEST.at(SLIPPERS[0], SLIPPERS[1]), SLIPPERS[2]], ...BOULDERS.map(([x, z, k]) => [NEST.at(x, z), 0.42 * k]));
+}
+
+// The same for the cottage, now that it's the size she drew it (D-134). Whatever grew under its eaves, on the new bit of path or in front of the
+// door moves to the nearest free ground. Then the house: up the steps to the door, but not through the walls, the flowerpot or the Starpost
+function makeRoomForTheCottage() {
+  const clear = (p, far, side) => { const [x, z] = [v.dot(p, COTTAGE_FRAME.r) * RADIUS, v.dot(p, COTTAGE_FRAME.f) * RADIUS], m = dist(p, COTTAGE.n); return m > far && !(p[1] > 0 && z > 3 && m < 12.5 && Math.abs(x) < side) && dist(p, NEST.n) > 5 && Object.values(PLACES).every(q => dist(p, q) > 4); };
+  const free = (from, ok) => { for (let m = 0.4; m < 30; m *= 1.05) for (let i = 0; i < 40; i++) { const f = frameAt(from, i / 40 * Math.PI * 2), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (ok(p)) return p; } return null; };
+  const roomy = t => clear(t.n, 5.2 + t.reach, 1.7 + t.reach) && (dist(t.n, COTTAGE.n) > 12 || pathDistance(t.n) > t.reach + 0.3);
+  for (const t of TREES) {
+    if (t.kind === 'nightcap' || t.kind === 'willow' || t.kind === 'apple' || dist(t.n, COTTAGE.n) > 14 || roomy(t)) continue; const K = SIZES[t.kind], base = OBSTACLES.find(o => o[0] === t.n);
+    const p = free(t.n, p => clear(p, 5.2 + K.reach * K.least, 1.7 + K.reach * K.least) && !inClearing(p, 0.6) && dist(p, SPRUCE.n) > K.reach * K.least + 2.5 && pathDistance(p) > 1.9 && TREES.every(q => q === t || dist(q.n, p) > 2.3) && OBSTACLES.every(([q, r, , , soft]) => soft || dist(q, p) > r + 1.4) && BUSHES.every(b => dist(b.n, p) > 0.9));
+    if (!p) throw new Error('nowhere for a tree to go'); const next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, p))), high = Math.max(K.least, Math.min(t.high, next * 0.62 / K.reach, (dist(p, SPRUCE.n) - 2.45) / K.reach, (dist(p, COTTAGE.n) - 5.2) / K.reach, (pathDistance(p) - 0.3) / K.reach));
+    Object.assign(t, { n: p, high, crown: K.crown * high, reach: K.reach * high }); if (base) base[0] = p;
+  }
+  for (const b of BUSHES) { if (dist(b.n, COTTAGE.n) > 14 || clear(b.n, 6.1, 3.3) && pathDistance(b.n) > 1) continue; const p = free(b.n, p => clear(p, 6.1, 3.3) && pathDistance(p) > 1 && !byTheSpruce(p) && !inClearing(p, -0.4) && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
+  OBSTACLES[OBSTACLES.findIndex(o => o[0] === PLACES.cottage)] = [COTTAGE.n, 3.85]; OBSTACLES.push([COTTAGE.at(PLAN.pot[0], PLAN.pot[2]), 0.12], [COTTAGE.at(PLAN.post[0], PLAN.post[2]), 0.14]);
 }
 
 // The waymarks (LM-03, D-130): a signpost where the paths part at each place, and ribbon posts between, so there's always one in sight. They're
@@ -270,20 +317,20 @@ const wayLong = ways.map(w => w.points.slice(1).reduce((s, p, i) => s + dist(w.p
 const along = (leg, m) => ways[leg].on(m < 0 ? 1 + m / wayLong[leg] : m / wayLong[leg]);
 function standWaymarks() {
   WAYMARKS.length = 0;
-  const free = p => { const d = pathDistance(p); return d > 1.15 && d < 1.95 && !inClearing(p, 0.3) && !byTheSpruce(p) && dist(p, NEST.n) > 4.6 && dist(p, COTTAGE_DOOR) > 1.7 && OBSTACLES.every(([q, r, , water]) => dist(p, q) > r + (water ? 0.9 : 0.75)) && TREES.every(t => dist(p, t.n) > t.reach + 0.55) && BUSHES.every(b => dist(p, b.n) > 1.05); };
+  const free = p => { const d = pathDistance(p); return d > 1.15 && d < 1.95 && !inClearing(p, 0.3) && !byTheSpruce(p) && dist(p, NEST.n) > 4.6 && dist(p, COTTAGE.n) > 5.9 && dist(p, COTTAGE_DOOR) > 1.5 && dist(p, COTTAGE.at(PLAN.post[0], PLAN.post[2])) > 1.2 && OBSTACLES.every(([q, r, , water]) => dist(p, q) > r + (water ? 0.9 : 0.75)) && TREES.every(t => dist(p, t.n) > t.reach + 0.55) && BUSHES.every(b => dist(p, b.n) > 1.05); };
   // and no tree or bush between it and where you'd be standing to read it
   const seenFrom = (p, from) => { const to = tangent(from, p); return [0.9, 1.7, 2.5, 3.3].every(m => { const q = v.norm(v.add(p, v.mul(to, m / RADIUS))); return m > dist(p, from) || TREES.every(t => dist(q, t.n) > t.reach * 0.85 + 0.2) && BUSHES.every(b => dist(q, b.n) > 0.7); }); };
   const facing = (n, to) => { const f = tangent(to, n); return { o: v.mul(n, RADIUS), r: v.cross(n, f), u: n, f }; };
   LOOP.slice(0, 4).forEach((name, i) => {
-    const P = PLACES[name], ahead = i, back = (i + 3) % 4, ends = [along(ahead, 4), along(back, -4)]; let best = null;
-    for (let m = name === 'cottage' ? 4.6 : 2; m < 7; m += 0.3) for (let k = 0; k < 72; k++) { const f = frameAt(P, k / 36 * Math.PI), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (!free(p) || !seenFrom(p, P)) continue; const s = dist(p, ends[0]) + dist(p, ends[1]) + 0.4 * m; if (!best || s < best.s) best = { s, p }; }
+    const P = PLACES[name], ahead = i, back = (i + 3) % 4, ends = name === 'cottage' ? [HOME_BEND.points[48], HOME_BEND.points[40]] : [along(ahead, 4), along(back, -4)]; let best = null;
+    for (let m = name === 'cottage' ? 6 : 2; m < (name === 'cottage' ? 10 : 7); m += 0.3) for (let k = 0; k < 72; k++) { const f = frameAt(P, k / 36 * Math.PI), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (!free(p) || !seenFrom(p, P)) continue; const s = dist(p, ends[0]) + dist(p, ends[1]) + 0.4 * m; if (!best || s < best.s) best = { s, p }; }
     if (!best) throw new Error('nowhere for the signpost at the ' + name);
     // it stands square between the two ways, with its face to the place
-    const n = best.p, d1 = tangent(along(ahead, 8), n), d2 = tangent(along(back, -8), n), sq = v.cross(n, v.norm(v.sub(d1, d2))), frame = facing(n, v.add(n, v.mul(sq, v.dot(sq, tangent(P, n)) < 0 ? -1 : 1))), across = (i + 2) % 4, on = wayLong[ahead] + wayLong[(i + 1) % 4] <= wayLong[back] + wayLong[(i + 2) % 4];
+    const n = best.p, d1 = tangent(along(ahead, name === 'cottage' ? 15 : 8), n), d2 = tangent(name === 'cottage' ? HOME_BEND.points[20] : along(back, -8), n), sq = v.cross(n, v.norm(v.sub(d1, d2))), frame = facing(n, v.add(n, v.mul(sq, v.dot(sq, tangent(P, n)) < 0 ? -1 : 1))), across = (i + 2) % 4, on = wayLong[ahead] + wayLong[(i + 1) % 4] <= wayLong[back] + wayLong[(i + 2) % 4];
     const boards = BOARDS.filter(to => to !== name).map(to => { const j = LOOP.indexOf(to), forward = j === (i + 1) % 4 || j === across && on, d = forward ? d1 : d2, x = v.dot(d, frame.r), z = v.dot(d, frame.f); return { to, side: x < 0 ? -1 : 1, tilt: Math.max(-0.55, Math.min(0.55, Math.atan2(z, Math.abs(x)))) }; });
     WAYMARKS.push({ kind: 'sign', at: name, n, frame, boards });
   });
-  ways.forEach((w, leg) => { for (const t of wayLong[leg] > 26 ? [0.34, 0.66] : [leg ? 0.58 : 0.42]) {
+  ways.forEach((w, leg) => { for (const t of wayLong[leg] > 26 ? [0.34, 0.66] : [leg ? 0.58 : 0.62]) {
     let best = null; for (let m = -4; m <= 4; m += 0.25) for (const side of [1, -1]) for (const a of [1.2, 1.45, 1.7]) {
       const q = w.on(t + m / wayLong[leg]), p = v.norm(v.add(q, v.mul(w.across, side * a / RADIUS))); if (!free(p)) continue; const F = facing(p, q), s = Math.abs(m) + a; if (best && s >= best.s) continue;
       // room to stand and look at it, from one side or the other
@@ -305,71 +352,42 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   const tree = (kind, n, turn, high, lit = false) => { const t = { n, crown: SIZES[kind].crown * high, reach: SIZES[kind].reach * high, kind, turn, high, lit }; TREES.push(t); return t; };
   const seats = new MeshBuilder(), cozy = new MeshBuilder(), festive = new MeshBuilder(), motes = new MeshBuilder();
 
-  // cottage at the north pole: stone plinth, round cream walls, a curved rose roof, plum door,
-  // three round windows (which glow), a chimney, and the pair's star on the door
+  // The cottage (ARC-001). The house itself is packed (look/cottageHouse.js, render/cottage.js). This is a plain one the same size, in a mesh of
+  // its own, until that comes, or for a page that hasn't got it. Then what Serena can hang on the house, and what's in the air round it
+  const plainHouse = new MeshBuilder();
   {
-    const fr = COTTAGE_FRAME;
-    lathe(mb, fr, [[1.72, -0.3], [1.72, 0.32], [1.62, 0.4]], P.stone, 36);
-    lathe(mb, fr, [[1.6, 0.38], [1.6, 2.5]], P.wall, 36);
-    lathe(mb, fr, [[1.55, 2.46], [2.1, 2.3], [1.85, 2.72], [1.45, 3.3], [1.0, 3.95], [0.55, 4.6], [0.22, 5.15], [0.02, 5.45]], season === 'winter' ? mix(P.roof, P.frost, 0.82) : P.roof, 36);
-    lathe(mb, fr, [[0.24, 3.4], [0.24, 4.75], [0.3, 4.8], [0.3, 4.95], [0.001, 4.95]], P.brick, 12, [0.75, 0, -0.55]);
-    box(mb, fr, [0, 1.3, 1.56], [0.52, 0.98, 0.1], P.timber);
-    box(mb, fr, [0, 1.26, 1.6], [0.43, 0.9, 0.1], P.door);
-    // two stone steps down from the door; the planet falls away about 40 cm over their depth,
-    // so each block reaches down into the ground instead of standing on the flat frame
-    box(mb, fr, [0, -0.115, 1.88], [0.6, 0.335, 0.22], P.stone);
-    box(mb, fr, [0, -0.305, 2.26], [0.64, 0.245, 0.16], P.stone);
-    ball(mb, fr, 0.28, 1.25, 1.72, 0.05, P.brass, 8);
-    // two little stars on the door, in two colours: the pair's emblem, kept simple for now
-    for (const [x, y, c] of [[-0.1, 1.75, hex('#e8bd77')], [0.1, 1.62, hex('#a99bc9')]]) ellipsoid(mb, fr, [x, y, 1.71], [0.06, 0.06, 0.015], c, 10);
-    box(mb, fr, [0.72, 2.0, 1.55], [0.05, 0.05, 0.22], P.timber);
-    ball(glow, fr, 0.72, 1.82, 1.74, 0.13, P.lantern, 12);
-    for (const hd of [1.05, -1.05, 2.4]) {
-      const fw = { o: fr.o, u: fr.u, f: rotate(fr.f, fr.u, hd), r: null }; fw.r = v.cross(fw.u, fw.f);
-      lathe(mb, fw, [[0.36, 0], [0.36, 0.16], [0.001, 0.16]], P.timber, 24, [0, 1.55, 1.5], [[1, 0, 0], Math.PI / 2]);
-      lathe(glow, fw, [[0.27, 0], [0.27, 0.2], [0.001, 0.2]], P.window, 24, [0, 1.55, 1.5], [[1, 0, 0], Math.PI / 2]);
+    const fr = COTTAGE_FRAME, F = Lot.FLOOR, W = PLAN.front, mb = plainHouse;
+    lathe(mb, fr, [[W + 0.30, -0.2], [W + 0.30, F + 0.1], [W + 0.05, F + 0.3]], P.stone, 40);
+    lathe(mb, fr, [[W - 0.05, F], [W + 0.08, F + 1.2], [W - 0.2, F + PLAN.eave + 0.1]], P.wall, 40);
+    lathe(mb, fr, [[W - 0.4, F + PLAN.eave], [4.75, F + PLAN.eave - 0.25], [4.5, F + 3.35], [3.2, F + 3.95], [1.9, F + 4.75], [0.8, F + 5.45], [0.02, F + PLAN.high]], season === 'winter' ? mix(P.roof, P.frost, 0.82) : P.roof, 40);
+    lathe(mb, fr, [[0.5, F + 3.4], [0.5, F + 5.7], [0.62, F + 5.75], [0.62, F + 6.0], [0.001, F + 6.0]], P.brick, 12, [2.06, 0, -1.16]);
+    lathe(mb, fr, [[1.8, -0.2], [1.8, F - 0.2], [0.01, F - 0.2]], P.stone, 28, [0, 0, 3.45], null, [1, 1, 0.9]); lathe(mb, fr, [[1.58, 0], [1.58, F], [0.01, F]], P.stone, 28, [0, 0, 3.45], null, [1, 1, 0.77]);
+    box(mb, fr, [0, F + 1.0, W], [0.78, 1.02, 0.1], P.timber); box(mb, fr, [0, F + 0.96, W + 0.06], [0.66, 0.95, 0.08], P.door);
+    for (const [deg, up, r] of [[31, 1.46, 0.66], [-37.5, 1.42, 0.46], [-84, 1.58, 0.42]]) { const fw = { o: fr.o, u: fr.u, f: rotate(fr.f, fr.u, deg * Math.PI / 180), r: null }; fw.r = v.cross(fw.u, fw.f); lathe(mb, fw, [[r, 0], [r, 0.2], [0.001, 0.2]], P.window, 24, [0, F + up, W - 0.1], [[1, 0, 0], Math.PI / 2]); }
+  }
+  {
+    const fr = COTTAGE_FRAME, F = Lot.FLOOR, W = PLAN.front;
+    // cozy: warm bulbs on a brass wire along the front eave, over the door and both windows
+    tube(cozy, fr, WIRE, 0.010, P.brass, 5); BULBS.forEach(([x, y, z], i) => ball(cozy, fr, x, y, z, 0.034, i % 3 ? P.lantern : P.cream, 8));
+    // festive: a wreath round the star on the door, and a little fir in a pot across the porch from the daisies, with two parcels
+    const ring = Array.from({ length: 21 }, (_, i) => [0.33 * Math.cos(i * Math.PI / 10), F + 1.52 + 0.33 * Math.sin(i * Math.PI / 10), W + 0.05]);
+    tube(festive, fr, ring, 0.065, P.fir, 8); for (const i of [1, 4, 8, 12, 16, 19]) ball(festive, fr, ring[i][0], ring[i][1], W + 0.105, 0.036, i % 2 ? P.gold : P.apple, 8);
+    const pot = subFrame(fr, -1.13, F, 4.0);
+    lathe(festive, pot, [[0.12, 0], [0.18, 0.23], [0.16, 0.26]], P.brick, 10);
+    for (const [y, r] of [[0.20, 0.30], [0.43, 0.24], [0.63, 0.17]]) {
+      lathe(festive, pot, [[0.06, y], [r, y + 0.04], [0.01, y + 0.37]], P.fir, 12);
+      for (let i = 0; i < 5; i++) { const angle = i * Math.PI * 2 / 5 + y * 4; ball(festive, pot, Math.cos(angle) * r * 0.88, y + 0.09, Math.sin(angle) * r * 0.88, 0.033, i % 2 ? P.apple : P.gold, 6); }
     }
-    // Static eave bulbs hang above the door. Wreath opening and bell silhouettes stay clear.
-    const strand = Array.from({length:13}, (_,i) => {
-      const a = (i-6)*0.12;
-      return [2.06*Math.sin(a),2.34-0.08*Math.cos(a*4),2.06*Math.cos(a)];
-    });
-    tube(cozy,fr,strand,0.016,P.brass,5);
-    strand.forEach(([x,y,z],i) => ball(cozy,fr,x,y-0.042,z,0.045,i%3?P.lantern:P.cream,8));
-    const ring = Array.from({length:17},(_,i) => [0.19*Math.cos(i*Math.PI/8),1.96+0.19*Math.sin(i*Math.PI/8),1.75]);
-    tube(festive,fr,ring,0.047,P.fir,8);
-    for (const i of [2,6,10,14]) ball(festive,fr,ring[i][0],ring[i][1],1.80,0.037,P.apple,8);
-    // A potted holiday fir, outside the left door jamb and its steps. All ornaments
-    // ride the same static batch. Build the seasonal layer independently of this pot.
-    const pot = groundFrame(fr, -1.42, 1.68);
-    lathe(festive,pot,[[0.12,0],[0.18,0.23],[0.16,0.26]],P.brick,10);
-    for (const [y,r] of [[0.20,0.30],[0.43,0.24],[0.63,0.17]]) {
-      lathe(festive,pot,[[0.06,y],[r,y+0.04],[0.01,y+0.37]],P.fir,12);
-      for (let i=0;i<5;i++) {
-        const angle=i*Math.PI*2/5+y*4;
-        ball(festive,pot,Math.cos(angle)*r*0.88,y+0.09,Math.sin(angle)*r*0.88,0.033,i%2?P.apple:P.gold,6);
-      }
-    }
-    for (const [x,z] of [[-0.24,0.18],[0.20,0.12]]) {
-      box(festive,pot,[x,0.08,z],[0.09,0.08,0.075],P.lavender);
-      box(festive,pot,[x,0.08,z],[0.023,0.081,0.076],P.gold);
-    }
+    for (const [x, z] of [[-0.24, 0.18], [0.20, 0.12]]) { box(festive, pot, [x, 0.08, z], [0.09, 0.08, 0.075], P.lavender); box(festive, pot, [x, 0.08, z], [0.023, 0.081, 0.076], P.gold); }
     // A small ambient patch on either side of the cottage, kept clear of the approach.
     const air = rng(316);
-    for(let i=0;i<30;i++) {
-      const x=(i%2 ? 1 : -1)*(1.15+air()*1.5), y=0.45+air()*1.7, z=1.6+air()*1.6;
-      const radius=season==='winter'?0.021:season==='summer'?0.018:0.042;
-      const color=season==='winter'?P.frost:season==='summer'?P.lantern:season==='spring'?P.blossom:P.gold;
-      ellipsoid(motes,fr,[x,y,z],[radius,radius*(season==='autumn'?0.4:0.75),radius*0.7],color,6);
+    for (let i = 0; i < 30; i++) {
+      const x = (i % 2 ? 1 : -1) * (2.3 + air() * 2.2), y = 0.45 + air() * 1.9, z = 4.6 + air() * 1.6;
+      const radius = season === 'winter' ? 0.021 : season === 'summer' ? 0.018 : 0.042, color = season === 'winter' ? P.frost : season === 'summer' ? P.lantern : season === 'spring' ? P.blossom : P.gold;
+      ellipsoid(motes, fr, [x, y, z], [radius, radius * (season === 'autumn' ? 0.4 : 0.75), radius * 0.7], color, 6);
     }
-    // pots beside the door
-    for (const x of [-0.85, 0.85]) {
-      const g = groundFrame(fr, x, 1.95);   // on the ground itself, which has dropped ~30 cm here
-      lathe(mb, g, [[0.001, -0.04], [0.16, -0.04], [0.2, 0.26], [0.18, 0.28], [0.001, 0.24]], P.brick, 12);
-      ball(mb, g, 0, 0.38, 0, 0.17, P.leaf2, 10);
-      for (let k = 0; k < 4; k++) ball(mb, g, (rand() - 0.5) * 0.22, 0.46 + rand() * 0.08, (rand() - 0.5) * 0.2, 0.045, hex(SEASONS[season].planter), 8);
-    }
-    OBSTACLES.push([PLACES.cottage, 2.0, 5.6]);
+    for (let k = 0; k < 24; k++) rand();      // what the old cottage's two flowerpots drew, so nothing planted after them moves
+    OBSTACLES.push([PLACES.cottage, 2.0, 5.6]);      // the old house's footprint, while the wood is planted. makeRoomForTheCottage puts the real one in its place
   }
 
   // the dock: a round pond, a plank jetty, a long bench, reeds, lily pads and one pink lily.
@@ -557,7 +575,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   let guard = 0;
   while (trees.length < Math.round(34 * ROOMIER * 0.72) && guard++ < 90000) {
     const p = randomPoint();
-    if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
+    if (grove(p) < -0.05 || asPlanted(p) < 1.9 || placeDistance(p) < 4.0) continue;
     if (dist(p, SPRUCE.n) < 5.4 || inClearing(p, 0.6) || trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
     const turn = rand() * 6.28, kind = rand(), s = 0.85 + rand() * 0.35, other = rand();
     spots.push({ p, turn, kind, other }); OBSTACLES.push([p, 0.35 * s, 0, false, true]);
@@ -566,37 +584,37 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   // Which tree stands where, and how tall: as tall as there's room for, up to its sheet's own proportions beside a doll. So the ones
   // by the path are young, and the old ones are deep in the wood. Lanterns hang in a few you walk past, never two side by side
   for (const { p, turn, kind, other } of spots) {
-    const next = Math.min(...[...trees, ...ORCHARD.treeInfo.map(t => t.n), TREES[0].n].filter(q => q !== p).map(q => dist(p, q))), way = pathDistance(p), room = Math.min(next * 0.62, way - 0.45);
+    const next = Math.min(...[...trees, ...ORCHARD.treeInfo.map(t => t.n), TREES[0].n].filter(q => q !== p).map(q => dist(p, q))), way = asPlanted(p), room = Math.min(next * 0.62, way - 0.45);
     const name = kind < 0.45 ? (room > 1.5 ? 'whispering' : 'woodland') : kind < 0.7 ? 'cloudblossom' : other < 0.5 ? 'moonleaf' : 'woodland', K = SIZES[name];
     tree(name, p, turn, Math.min(K.tall, Math.max(K.least, room / K.reach)), way < 3.4 && !TREES.some(t => t.lit && dist(t.n, p) < 8));
   }
   guard = 0;
   while (bushSpots.length < Math.round(46 * ROOMIER * 0.85) && guard++ < 90000) {
     const p = randomPoint();
-    if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || byTheSpruce(p) || inClearing(p, -0.4) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
+    if (asPlanted(p) < 1.0 || placeDistance(p) < 2.6 || byTheSpruce(p) || inClearing(p, -0.4) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
     const turn = rand() * 6.28, pick = rand(), kind = ['moonshrub', 'berry', 'garden'][Math.floor(pick * 3)];
     BUSHES.push({ n: p, kind, turn, high: SIZES[kind].least + (SIZES[kind].tall - SIZES[kind].least) * (pick * 3 % 1) });
     bushSpots.push(p);
   }
-  let patches = 0; guard = 0;
+  let patches = 0; guard = 0;      // any that would come up where the house and its new bit of path are is left out
   while (patches < Math.round(26 * RADIUS / 7) && guard++ < 90000) {
-    const p = randomPoint(), pd = pathDistance(p);
+    const p = randomPoint(), pd = asPlanted(p);
     if (pd < 0.7 || pd > 1.3 || placeDistance(p) < 2.4 || byTheSpruce(p) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.3)) continue;
-    const fr = frameAt(p, rand() * 6.28), col = P.flowers[(rand() * P.flowers.length) | 0];
+    const fr = frameAt(p, rand() * 6.28), to = dist(p, COTTAGE.n) < 6.4 || pathDistance(p) < 0.7 ? new MeshBuilder() : mb, col = P.flowers[(rand() * P.flowers.length) | 0];
     for (let k = 0; k < 6; k++) {
       const x = (rand() - 0.5) * 0.7, z = (rand() - 0.5) * 0.7, h = 0.22 + rand() * 0.12;
-      lathe(mb, fr, [[0.012, 0], [0.01, h]], P.moss, 4, [x, 0, z]);
-      ball(mb, fr, x, h + 0.03, z, 0.055, col, 8);
+      lathe(to, fr, [[0.012, 0], [0.01, h]], P.moss, 4, [x, 0, z]);
+      ball(to, fr, x, h + 0.03, z, 0.055, col, 8);
     }
     patches++;
   }
   // The Mitten Spruces come last. Three young ones take the places of trees already standing: the nearest to the cottage, to the pond and to the hill
-  for (const at of [PLACES.cottage, DOCK.pond.centre, PLACES.hill]) { const t = TREES.filter(t => t.kind !== 'mitten' && t.kind !== 'willow' && t.kind !== 'apple' && !t.lit && pathDistance(t.n) > 2.9).sort((a, b) => dist(a.n, at) - dist(b.n, at))[0], K = SIZES.mitten, next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, t.n))), high = Math.min(K.tall, Math.max(K.least, Math.min(next * 0.62, pathDistance(t.n) - 0.9) / K.reach)); Object.assign(t, { kind: 'mitten', high, crown: K.crown * high, reach: K.reach * high, lit: false }); }
+  for (const at of [PLACES.cottage, DOCK.pond.centre, PLACES.hill]) { const t = TREES.filter(t => t.kind !== 'mitten' && t.kind !== 'willow' && t.kind !== 'apple' && !t.lit && asPlanted(t.n) > 2.9).sort((a, b) => dist(a.n, at) - dist(b.n, at))[0], K = SIZES.mitten, next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, t.n))), high = Math.min(K.tall, Math.max(K.least, Math.min(next * 0.62, asPlanted(t.n) - 0.9) / K.reach)); Object.assign(t, { kind: 'mitten', high, crown: K.crown * high, reach: K.reach * high, lit: false }); }
   OBSTACLES.push([SPRUCE.n, 0.78, 0, false, true]);
   TREES.push({ n: SPRUCE.n, kind: 'nightcap', turn: SPRUCE.turn, high: SPRUCE.high, crown: SIZES.nightcap.crown * SPRUCE.high, reach: SIZES.nightcap.reach * SPRUCE.high, lit: true, front: SPRUCE.front });
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
-  makeRoomForTheNest(); standWaymarks();
+  makeRoomForTheNest(); makeRoomForTheCottage(); standWaymarks();
   // plain round stand-ins, for a page that has no trees of its own or hasn't got them yet
   const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2, mitten: P.fir, nightcap: P.fir };
   const roundTree = t => {
@@ -609,7 +627,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   const treeMeshes = TREES.map(roundTree), hedge = new MeshBuilder();
   for (const b of BUSHES) { const fr = frameAt(b.n, b.turn), c = b.kind === 'moonshrub' ? P.moss : P.leaf2; ball(hedge, fr, 0, 0.3, 0, 0.36, c, 14); ball(hedge, fr, 0.33, 0.22, 0.1, 0.26, mix(c, P.grass2, 0.3), 12); }
   DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
-  return { seats: seats.finish(), lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes, bushes: hedge.finish(), cozy: cozy.finish(), festive: festive.finish(), motes: motes.finish() };
+  return { cottage: plainHouse.finish(), seats: seats.finish(), lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes, bushes: hedge.finish(), cozy: cozy.finish(), festive: festive.finish(), motes: motes.finish() };
 }
 
 export { place, dirOf, subFrame, disc };

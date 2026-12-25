@@ -21,7 +21,7 @@ test('the lawn and the trees keep the room’s numbers, and only their own light
   assert.deepEqual([LAWN.bump, LAWN.mottle], [TEXTILES.MAT_MOSS_TERRAIN.bump, TEXTILES.MAT_MOSS_TERRAIN.mottle]); for (const s of [NOISE, WRAPPED]) assert.ok(s.length > 50);
 });
 test('every map in the library ships from the one folder', () => {
-  const build = text('game/build.mjs'); assert.equal(ALL_FILES.length, 40); assert.equal(new Set(ALL_FILES.map(assetOf)).size, 40);
+  const build = text('game/build.mjs'); assert.equal(ALL_FILES.length, 43); assert.equal(new Set(ALL_FILES.map(assetOf)).size, 43);
   for (const f of ALL_FILES) { assert.ok(existsSync(new URL('assets/textures/pbr/' + f, HOME)), f); assert.match(build, new RegExp(`'${f.replace('.', '\\.')}': '[0-9a-f]{64}'`)); }
 });
 test('trying something in the room never publishes the game', () => {

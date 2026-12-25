@@ -1,6 +1,8 @@
 # ARC-001 — The Hearth Between Two Stars
 ## Cottage architectural and gameplay specification
 
+**In the game since December 25, 2026** ([D-134](decisions.md#d-134--home-the-cottage-goes-in-the-garden)). What's still missing is in the [build plan](build-plan.md), Phase 3.
+
 **Status:** Founder-approved required creative and functional direction, December 10, 2026 (D-027). All recommendations and additional considerations in the cottage review are required scope, including later features; player participation, invitation, sharing, display preferences and quiet rest remain voluntary. This is the architectural/creative brief preceding the Concept Engine's revisioned sheet plans, not an approved image-generation plan, measured blueprint, accepted artwork or authorization to implement game code. Sequence the work with the existing visual rollout.
 
 ## 1. Identity and scale

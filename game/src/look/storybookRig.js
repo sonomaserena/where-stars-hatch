@@ -40,3 +40,37 @@ export function storybookRig(pc, app, camera, { sun = null } = {}) {
   const fill = (from, to = from, k = 0, dim = 1) => { const f = (from.fill + (to.fill - from.fill) * k) * dim; scope('uSkyLight').setValue(lin(mix(rgb(from.sky), rgb(to.sky), k)).map(x => x * f)); scope('uGroundLight').setValue(lin(mix(rgb(from.ground), rgb(to.ground), k)).map(x => x * f)); };
   mood(0); return { sun, mood, fill, against };
 }
+
+// ---------- lamplight (D-134): warm brightness that melts instead of bleaching, and a soft halo round a small bulb ----------
+// The film curve turns anything bright enough to white. This keeps a little of a warm light's own colour as it gets there, so a flame or a lit
+// window goes to honey. Only what's bright and already warm: daylight, snow, skies and cream walls come out as they did
+export const HONEY = { from: 0.88, warm: [0.60, 0.92], keep: 0.5 };
+export function honeyed(pc, device) {
+  const chunks = pc.ShaderChunks.get(device, pc.SHADERLANGUAGE_GLSL), k = 'tonemappingAcesPS', stock = chunks.get(k), f = x => x.toFixed(3); if (!stock.includes('vec3 toneMap(vec3 color)')) throw new Error('PlayCanvas changed its film curve'); if (stock.includes('filmCurve')) return;
+  chunks.set(k, stock.replace('vec3 toneMap(vec3 color)', 'vec3 filmCurve(vec3 color)') + `
+vec3 toneMap(vec3 color) {
+	vec3 c = filmCurve(color); float most = max(color.r, max(color.g, color.b)), top = max(c.r, max(c.g, c.b));
+	float warm = smoothstep(${f(HONEY.warm[0])}, ${f(HONEY.warm[1])}, (color.r - color.b) / max(most, 0.0001)), hot = smoothstep(${f(HONEY.from)}, 1.0, top);
+	return mix(c, min(top, 1.0) * color / max(most, 0.0001), warm * hot * ${f(HONEY.keep)});
+}
+`);
+}
+/** Halos for small warm lights, all in one drawing. list: [{ at: [x, y, z], size, color: [r, g, b], strength }]. It stands in for bloom, which would
+ *  mean drawing the whole picture again: each is a faint round glow turned to the camera, a miniature bulb's, never neon. */
+export function halos(pc, app, list, layers) {
+  const mesh = new pc.Mesh(app.graphicsDevice), P = [], N = [], C = [], U = [], I = [], m = new pc.ShaderMaterial({ uniqueName: 'warm halos', attributes: { aPosition: pc.SEMANTIC_POSITION, aSize: pc.SEMANTIC_NORMAL, aColor: pc.SEMANTIC_COLOR, aAt: pc.SEMANTIC_TEXCOORD0 },
+    vertexGLSL: `attribute vec3 aPosition, aSize; attribute vec4 aColor; attribute vec2 aAt; uniform mat4 matrix_viewProjection;
+uniform mat4 matrix_view;
+varying vec2 vAt; varying vec4 vColor;
+void main() { vec3 r = vec3(matrix_view[0][0], matrix_view[1][0], matrix_view[2][0]), u = vec3(matrix_view[0][1], matrix_view[1][1], matrix_view[2][1]), f = vec3(matrix_view[0][2], matrix_view[1][2], matrix_view[2][2]); vAt = aAt; vColor = aColor;
+  gl_Position = matrix_viewProjection * vec4(aPosition + (r * aAt.x + u * aAt.y + f * aSize.y) * aSize.x, 1.0); }`,
+    fragmentGLSL: `varying vec2 vAt; varying vec4 vColor; uniform float uHalo; void main() { float d = max(0.0, 1.0 - length(vAt)); gl_FragColor = vec4(vColor.rgb * d * d * d * uHalo * vColor.a, 0.0); }` });
+  m.blendType = pc.BLEND_ADDITIVE; m.depthWrite = false; m.cull = pc.CULLFACE_NONE; m.setParameter('uHalo', 0);
+  for (const { at, size, color, strength = 1 } of list) { const n = P.length / 3; for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(...at); N.push(size, 0.12, 0); C.push(...color, strength); U.push(x, y); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); }
+  mesh.setPositions(P); mesh.setNormals(N); mesh.setColors(C); mesh.setUvs(0, U); mesh.setIndices(I); mesh.update();
+  const e = new pc.Entity('warm halos'), mi = new pc.MeshInstance(mesh, m); mi.cull = false; e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false, layers }); app.root.addChild(e); let was = -1;
+  return { entity: e, set(k) { if (Math.abs(k - was) > 0.004) { was = k; m.setParameter('uHalo', k); e.enabled = k > 0.01; } }, remove() { e.destroy(); } };
+}
+/** Indoors (D-134): the sun turned down and softened, and the fire's bounce coming up off the boards. evening: 0 by day, 1 at dusk */
+export const INDOORS = { day: { sun: '#FFE9CC', intensity: 0.72, sky: '#ECE4EA', ground: '#E3C9B4', fill: 0.62 }, evening: { sun: '#E6B6C0', intensity: 0.30, sky: '#B9A0C4', ground: '#CF9C82', fill: 0.56 }, hearth: [1.0, 1.35] };
+export const mingle = (a, b, k) => ({ sun: mix(rgb(a.sun), rgb(b.sun), k), intensity: a.intensity + (b.intensity - a.intensity) * k });

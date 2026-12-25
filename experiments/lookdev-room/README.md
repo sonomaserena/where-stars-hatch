@@ -7,7 +7,7 @@ The cloth and the light are the game's own files now, in `game/src/look/`, and t
 - `game/src/look/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
 - Stone and clay, from crosswalk task qwfaqc (December 24, 2026), for the Nest and the paths. Serena hasn't judged them yet.
-- Planks, for the cottage's floors and door, from crosswalk tasks x9tmvf and ik2p4b (December 25, 2026): `cottage-cloths.js`, in this room only until the cottage passes on Serena's phone. The first lines of that file say what to change when it does.
+- Planks, for the cottage's floors and door, from crosswalk tasks x9tmvf and ik2p4b (December 25, 2026). In the game's own library since D-134.
 - `game/src/look/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added. `round: true` is for the planet, where up is away from its middle.
 - `game/src/look/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening. The garden keeps its own sun and hands it over (`sun`).
 - `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
