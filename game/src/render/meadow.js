@@ -1,7 +1,7 @@
 // Draws the ground, grass, moss and daisies (D-112) in the felt Serena approved in the look-dev room (D-111). The numbers for the
 // look are the room's own, read from the same files (look/felt.js, and MAT_MOSS_TERRAIN in look/textileRegistry.js). Only what's set
 // here is the garden's, for its own light. The planet is round, so "up" is away from its middle, and the ground's bumps are laid from three sides.
-import { inSight, PATCHES } from '../core/meadow.js';
+import { inSight, share, PATCHES } from '../core/meadow.js';
 import { LOOK as FELT, NOISE, WRAPPED } from '../look/felt.js';
 import { TEXTILES } from '../look/textileRegistry.js';
 
@@ -93,7 +93,7 @@ export function meadowStudio(app, camera, pc, layer) {
       last = view; inSight(eye, ahead, seen); if (seen.every((x, i) => x === was[i])) return; was.set(seen); drawn = 0;
       for (const k of kinds) for (const [part, want] of [[k.near, 2], [k.far, 1]]) {
         if (!part) continue; let n = 0;
-        for (let i = 0; i < PATCHES; i++) if (seen[i] && (seen[i] === want || !k.far)) { const from = k.from[i], to = k.from[i + 1]; if (to > from) { part.room.set(k.spots.subarray(from * 16, to * 16), n * 16); n += to - from; } }
+        for (let i = 0; i < PATCHES; i++) if (seen[i] && ((seen[i] === 2 ? 2 : 1) === want || !k.far)) { const from = k.from[i], to = from + share(k, i, seen[i]); if (to > from) { part.room.set(k.spots.subarray(from * 16, to * 16), n * 16); n += to - from; } }
         part.mi.visible = n > 0; part.mi.instancingCount = n; if (n) part.buffer.unlock(0, n * 64); drawn += n * part.size;
       }
     },

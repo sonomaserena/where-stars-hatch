@@ -58,7 +58,7 @@ The planet's size, movement, camera, layout and technical construction are open 
 
 **Walking pace: approved direction (founder, December 4, 2026).** Moving around the planet should feel brisk and light, like the earlier Astral Bloom prototype the founder prefers. There, the character covered about two body heights a second and a lap of the planet took about 22 seconds. A slow amble that makes the planet feel big and tiring is wrong for this game. The planet's size and the exact speed remain design decisions, but they are judged against that feel. The character needs a jog or skipping run made for that pace, not a sped-up walk.
 
-**Longer walks (founder, December 25, 2026).** Enjoying the walk is part of the cozy, so the planet is half again as wide and its paths bend. The pace stays brisk ([D-127](decisions.md#d-127--a-bigger-planet-with-walks-worth-taking)).
+**Longer walks (founder, December 25, 2026).** Enjoying the walk is part of the cozy, so the planet is a little over twice as wide as it first was, and its paths bend. The pace stays brisk ([D-127](decisions.md#d-127--a-bigger-planet-with-walks-worth-taking), [D-129](decisions.md#d-129--a-planet-with-room-for-every-place)).
 
 ### The backbone loop
 
@@ -74,7 +74,7 @@ This scene is the first thing to make playable, because it holds the whole game 
 
 ### More places
 
-**Approved direction; placement open.** As the community grows, new destinations join the loop. Working names: **Moon Garden** (beside the cottage), **Lanternwood** (moths and luminous plants), **Bramble's Workshop**, **Little Bakery**, **Whispering Grove**, **Mushroom Hollow**, **Far Meadow** (clouds, butterflies, picnics), **the Wandering Path** (chance meetings) and **Moonmirror Clearing** (night-time contemplation). Where each sits on the planet, and whether the planet grows to fit them, is decided by testing route spacing on the real globe.
+**Approved direction; placement open.** As the community grows, new destinations join the loop. Working names: **Moon Garden** (beside the cottage), **Lanternwood** (moths and luminous plants), **Bramble's Workshop**, **Little Bakery**, **Whispering Grove**, **Mushroom Hollow**, **Far Meadow** (clouds, butterflies, picnics), **the Wandering Path** (chance meetings) and **Moonmirror Clearing** (night-time contemplation). The planet is now sized to hold them all, and each has a clearing waiting for it, except the Moon Garden, which goes beside the cottage, and the Wandering Path, which is a path ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)). A clearing can still move when its place is built.
 
 Settled rulings for these places:
 

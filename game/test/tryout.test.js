@@ -6,6 +6,7 @@ import { validate } from '../src/core/save.js';
 import { createGame } from '../src/core/game.js';
 import { stageOf } from '../src/core/growth.js';
 import { moonTonight, season } from '../src/core/sky.js';
+import { RADIUS } from '../src/core/world.js';
 
 test('the animal, colors, marks and ears always come out as chosen', () => {
   let s = 7; const rnd = () => (s = s * 48271 % 2147483647) / 2147483647;
@@ -52,5 +53,5 @@ test('a visit can start up the hill, facing Mrs. Birdsong', () => {
   const garden = tryoutGarden(cleanChoices({ evening: 'pause', place: 'hill' })).garden, g = createGame({ garden, start: 'hill' });
   g.update(1 / 60, {});
   const n = g.player.w.n, b = g.frame.birdsong, L = Math.hypot(...b.pos), to = b.pos.map((x, i) => x / L - n[i]);
-  assert.ok(b.show && Math.hypot(...to) * 7 < 3.5); assert.ok(to.reduce((s, x, i) => s + x * g.player.w.f[i], 0) > 0);
+  assert.ok(b.show && Math.hypot(...to) * RADIUS < 3.5); assert.ok(to.reduce((s, x, i) => s + x * g.player.w.f[i], 0) > 0);
 });

@@ -51,7 +51,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 
 | Step | What | Where it stands |
 | --- | --- | --- |
-| 1.1 | [The round planet](game-design.md#the-backbone-loop), with the cottage, dock, hill and orchard | **Done.** Made half again as wide, with bending paths, for longer walks ([D-127](decisions.md#d-127--a-bigger-planet-with-walks-worth-taking)). It's in the private game and waiting for Serena to walk it. Scenery is still simple shapes. Its real look is 4.1 |
+| 1.1 | [The round planet](game-design.md#the-backbone-loop), with the cottage, dock, hill and orchard | **Done.** Made larger twice, with bending paths, for longer walks and room for every place in the plan ([D-127](decisions.md#d-127--a-bigger-planet-with-walks-worth-taking), [D-129](decisions.md#d-129--a-planet-with-room-for-every-place)). It's in the private game and waiting for Serena to walk it. Scenery is still simple shapes. Its real look is 4.1 |
 | 1.2 | [The first evening at the dock](game-design.md#the-first-evening-at-the-dock), and later evenings | **Done** |
 | 1.3 | Two births and [Our Chart](game-design.md#our-chart), wheel and list | **Done.** Saving and sharing a picture of the chart is 7.6 |
 | 1.4 | [The egg and the hatching](game-design.md#the-egg-and-the-hatching) | **Done.** Making it more fun is 8.4 |
@@ -148,7 +148,7 @@ The rest of the village, one person at a time, each with somewhere to be.
 | --- | --- | --- |
 | 6.1 | [The map](game-design.md#the-map), clickable. It comes first here, because this is when there are more places to find | **Planned.** Serena is happy for it to wait. The Cartographer brings the illustrated version when they arrive |
 | 6.2 | [The other eleven residents](game-design.md#the-wider-cast), each with a body, a page and their own way of looking back | **Partly built.** Five first sculpts. See **On the clock** |
-| 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Planned** |
+| 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Planned.** Their clearings are kept open on the planet ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)) |
 | 6.4 | The Moon Garden's planting | **Planned.** With the Gardener |
 | 6.5 | [Questions worth asking](game-design.md#conversational-curiosity) for everyone | **Partly built.** The Angler and Mrs. Birdsong have theirs |
 | 6.6 | [Things to follow and find](game-design.md#curiosity-in-the-world), and village traditions | **Planned** |

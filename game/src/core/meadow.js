@@ -65,14 +65,15 @@ function cushion(seed, sprigs, N = 22) {
 // ---------- where things grow ----------
 export const PATCHES = Math.round(220 * (RADIUS / 7) ** 2);      // each one about as big as a rug
 const patchOf = (() => { const g = Math.PI * (3 - Math.sqrt(5)), at = Array.from({ length: PATCHES }, (_, i) => { const y = 1 - (i + 0.5) / PATCHES * 2, r = Math.sqrt(1 - y * y); return [Math.cos(i * g) * r, y, Math.sin(i * g) * r]; });
-  return { at, near(p) { let best = 0, d = -2; for (let i = 0; i < PATCHES; i++) { const k = v.dot(p, at[i]); if (k > d) { d = k; best = i; } } return best; } }; })();
+  return { at, near(p) { let best = 0, d = -2; const mid = (1 - p[1]) / 2 * PATCHES, reach = 2 * Math.sqrt(PATCHES) + 2; for (let i = Math.max(0, Math.floor(mid - reach)); i < Math.min(PATCHES, mid + reach); i++) { const k = v.dot(p, at[i]); if (k > d) { d = k; best = i; } } return best; } }; })();
 // somewhere a person, a chair or a thing already is. The ground under it stays bare
 const rooms = [[HILL.frame, [...[HILL.eyepiece, HILL.herSpot, HILL.talkSpot, HILL.chair, HILL.otherChair].map(p => [...p, 0.42]), [0.7, 0.95, 0.35]]],
   [DOCK.frame, [[DOCK.bench.x - 0.5, 1.2, 0.8], [DOCK.bench.x + 0.5, 1.2, 0.8], [DOCK.jetty.x, 0.95, 0.75], [DOCK.lantern[0], DOCK.lantern[1], 0.25]]]].flatMap(([fr, list]) => list.map(([x, z, r]) => [v.norm(v.add(fr.o, v.add(v.mul(fr.r, x), v.mul(fr.f, z)))), r])).concat([[1.0, 0.5], [1.6, 0.42], [2.2, 0.36], [2.8, 0.32]].map(([m, r]) => [SPRUCE.out(m), r]));   // and the way little feet have worn to the hollow
+const closer = (p, q, m) => { const d = 2 * Math.sin(m / 2 / RADIUS); return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2 < d * d; };      // nearer than m metres, worked out the quick way
 export function bare(p, room = 0) {
   if (pathDistance(p) < 0.56 + room) return true;
   if (NEST.near(p)) { const [x, z] = NEST.local(p); if (Math.hypot(x, z) < 2.14 + room || onStep(x, z, 0.06 + room) > 0) return true; }      // up to its walls and its doorstep, and no further
-  return OBSTACLES.some(([q, r, tall, water]) => !(tall && NEST.near(q)) && dist(p, q) < (water ? r + 0.42 : r + 0.04) + room) || rooms.some(([q, r]) => dist(p, q) < r + room);
+  return OBSTACLES.some(([q, r, tall, water]) => closer(p, q, (water ? r + 0.42 : r + 0.04) + room) && !(tall && NEST.near(q))) || rooms.some(([q, r]) => closer(p, q, r + room));
 }
 // call after buildDecor, which says where the trees and the furniture stand. Each kind: its shape close by, its shape further
 // off, its colour, and `spots`, 16 numbers for each one (a matrix, column by column), in patch order. `from[i]` is where patch i starts
@@ -102,10 +103,12 @@ export function plantMeadow({ tufts = Math.round(15000 * (RADIUS / 7) ** 2) } = 
     return { name, near, far, spots, from, color: colour[name] || '#93b152', leafy: name !== 'daisy' };
   });
 }
-// Which patches can be seen from here: 0 no, 1 far off, 2 close by. ahead(point, radius) says whether something is in the picture
+// Which patches can be seen from here: 0 no, 1 far off, 2 close by, 3 so far that half its tufts will do. ahead(point, radius) says whether something is in the picture
 const SPREAD = Math.acos(1 - 2 / PATCHES) * 1.45, TALL = Math.acos(RADIUS / (RADIUS + 0.2));
+// how many of a patch's tufts to draw. They were scattered in no order, so the first half is spread over all of it
+export const share = (k, i, seen) => (seen === 3 && k.leafy ? Math.ceil((k.from[i + 1] - k.from[i]) / 2) : k.from[i + 1] - k.from[i]);
 export function inSight(eye, ahead, out = new Uint8Array(PATCHES), close = 4.6) {
   const up = v.norm(eye), rim = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS + 0.01, v.len(eye)))) + TALL + SPREAD, cos = Math.cos(Math.min(Math.PI, rim));
-  for (let i = 0; i < PATCHES; i++) { const p = patchOf.at[i], at = v.mul(p, RADIUS); out[i] = v.dot(p, up) < cos || !ahead(at, SPREAD * RADIUS + 0.2) ? 0 : v.len(v.sub(at, eye)) < close + SPREAD * RADIUS ? 2 : 1; }
+  for (let i = 0; i < PATCHES; i++) { const p = patchOf.at[i], at = v.mul(p, RADIUS); out[i] = v.dot(p, up) < cos || !ahead(at, SPREAD * RADIUS + 0.2) ? 0 : (d => (d < close + SPREAD * RADIUS ? 2 : d > 11 ? 3 : 1))(v.len(v.sub(at, eye))); }
   return out;
 }

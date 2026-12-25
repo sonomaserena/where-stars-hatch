@@ -1195,3 +1195,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **In the Test room,** The garden has Weather: whatever the day brings, dry, or rain and snow. Asking to see Mrs. Birdsong keeps the day dry, unless you pick rain. With motion turned down it hangs still in the air.
 - **No sound yet.** Rain has to be a real recording ([D-057](#d-057--authentic-recordings-for-sounds-of-the-world)), and there isn't one chosen.
 - **Not in yet:** puddles, wet paths, rings on the pond, sheltering, and the Angler's rail that drips. **Not measured:** its speed on a real phone.
+
+## D-129 · A planet with room for every place
+
+**December 25, 2026.** Serena asked whether the planet was big enough for everything in the plan, and said to make another pass if it wasn't. It wasn't. At [D-127](#d-127--a-bigger-planet-with-walks-worth-taking)'s size, thirteen places at the sizes on their approved sheets would cover more than half the ground, with a step or two between one and the next.
+
+- **The planet is now 15 m** from its middle to the ground, where it was 10.5. That's twice the ground again. The pace is the same. Cottage to dock is 10 seconds, dock to hill 16, hill to orchard 16, orchard to cottage 11.
+- **Nine clearings are kept** for the bakery, the workshop, Lanternwood, Whispering Grove, Far Meadow, Mushroom Hollow, Moonmirror Clearing, Nettle's gate and the railway (`SITES` in `game/src/core/world.js`). No tree or path crosses one, and a test keeps it so. Until its place is built, each is open grass with nothing to do in it. Five are near the path. The other four are out on the grass, to be come upon. Any of them can move when its place is built.
+- **The Moon Garden** has open ground beside the cottage, though nothing holds it yet. The Wandering Path will be a path.
+- **When the real cottage goes in,** at 7.5 m across, the nearest tree will probably need to move.
+- **The planting:** 118 trees and 180 bushes. The woods are a little thinner for their size than before, and the farthest grass is drawn with half its tufts.
+- **What the phone draws:** the busiest spot measured on the paths draws about a fifth more than the busiest before. The view of the whole planet draws about 45% more. That view gets its own pass later, with an overlay. [Pictures from the paths and the clearings](look-check/2026-12-25-room-for-every-place.jpg).
+- **Not measured:** its speed on a real phone.

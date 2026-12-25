@@ -40,7 +40,7 @@ test('she wears the mend facing out for one evening, the next knitting one after
 });
 
 test('coming near while she knits, you see her turn the cuff over', () => {
-  const { garden } = tryoutGarden(cleanChoices({ evening: 'pause', place: 'hill' })), g = createGame({ garden, start: 'hill' }), seen = new Set();
-  for (let i = 0; i < 60 * 12; i++) { g.update(1 / 60, {}); const a = g.frame.birdsong.act; if (a) seen.add(a.gesture || a.face); }
-  assert.ok(seen.has('mend'), [...seen].join()); assert.equal(g.frame.birdsong.act, null);
+  const { garden } = tryoutGarden(cleanChoices({ evening: 'pause', place: 'hill' })), g = createGame({ garden, start: 'hill' }), seen = new Set(); let over = false;
+  for (let i = 0; i < 60 * 12; i++) { g.update(1 / 60, {}); const a = g.frame.birdsong.act; if (a) seen.add(a.gesture || a.face); over ||= seen.has('mend') && !a; }
+  assert.ok(seen.has('mend'), [...seen].join()); assert.ok(over, 'and then it’s over');
 });

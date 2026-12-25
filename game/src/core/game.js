@@ -41,7 +41,7 @@ const VIEWS = {
   wander: { distance: 4.2, pitch: 0.38, lift: 1.0 },
   closer: { distance: 2.3, pitch: 0.1, lift: 1.1 },
   look: { distance: 2.1, pitch: 0.42, lift: 0.7 },
-  planet: { distance: 39.0, pitch: 1.05, lift: 0 },
+  planet: { distance: RADIUS * 3.7, pitch: 1.05, lift: 0 },
 };
 const D = DOCK;
 const at = (x, z) => D.at(x, z);
@@ -1519,7 +1519,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, dx);
       VIEWS[cam.view].pitch = clamp(VIEWS[cam.view].pitch + dy, 0.02, cam.view === 'planet' ? 1.5 : 1.25);
     },
-    zoom(f) { const lim = cam.view === 'planet' ? [18, 60] : [1.2, 9]; VIEWS[cam.view].distance = clamp(VIEWS[cam.view].distance * f, lim[0], lim[1]); },
+    zoom(f) { const lim = cam.view === 'planet' ? [RADIUS * 1.7, RADIUS * 5.7] : [1.2, 9]; VIEWS[cam.view].distance = clamp(VIEWS[cam.view].distance * f, lim[0], lim[1]); },
     // for the scripted performance test: walk toward a place at full push
     // (once at the dock, on round the jetty-side shore, where the path meets the pond, and up to the hill)
     testHeading: () => {

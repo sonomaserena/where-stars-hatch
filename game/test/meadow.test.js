@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPlanet, buildDecor, pathDistance, dist, OBSTACLES, TREES, RADIUS, NEST, groundRise } from '../src/core/world.js';
+import { buildPlanet, buildDecor, pathDistance, dist, OBSTACLES, TREES, RADIUS, NEST, groundRise, SITES, PLACES } from '../src/core/world.js';
 import { onStep } from '../src/core/nest.js';
-import { plantMeadow, inSight, PATCHES } from '../src/core/meadow.js';
+import { plantMeadow, inSight, share, PATCHES } from '../src/core/meadow.js';
 import { v } from '../src/core/math.js';
 
 buildDecor({ season: 'summer' });
@@ -32,8 +32,8 @@ test('it grows in the same places in every season', () => {
 });
 test('patches account for everything, and a phone is only handed what is in sight', () => {
   for (const k of kinds) { assert.equal(k.from[PATCHES], k.spots.length / 16); assert.equal(k.spots.length % 16, 0); }
-  const count = seen => kinds.reduce((sum, k) => { for (let i = 0; i < PATCHES; i++) if (seen[i]) sum += (k.from[i + 1] - k.from[i]) * (seen[i] === 2 ? k.near : k.far).indices.length / 3; return sum; }, 0);
-  const eye = [2.3, 9.7, 2.8], ahead = v.norm([-0.7, -0.5, -0.5]), seen = inSight(eye, (p, r) => { const d = v.sub(p, eye), z = v.dot(d, ahead); return z > -r && Math.hypot(...v.sub(d, v.mul(ahead, z))) < Math.max(0, z) * 0.62 + r * 1.2; });
+  const count = seen => kinds.reduce((sum, k) => { for (let i = 0; i < PATCHES; i++) if (seen[i]) sum += share(k, i, seen[i]) * (seen[i] === 2 ? k.near : k.far).indices.length / 3; return sum; }, 0);
+  const eye = v.mul(v.norm([2.3, 9.7, 2.8]), RADIUS + 3.36), ahead = v.norm([-0.7, -0.5, -0.5]), seen = inSight(eye, (p, r) => { const d = v.sub(p, eye), z = v.dot(d, ahead); return z > -r && Math.hypot(...v.sub(d, v.mul(ahead, z))) < Math.max(0, z) * 0.62 + r * 1.2; });
   assert.ok(count(seen) > 5000 && count(seen) < 140000, 'triangles in view: ' + count(seen));
   assert.ok(inSight(eye, () => true).some(s => s === 0), 'the far side of the planet is left out');
 });
@@ -44,4 +44,12 @@ test('the path keeps its own colour, and the ground says where it is', () => {
 test('the ground picture is the approved one, hosted, and the garden can open without it', () => {
   assert.match(readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'), /'mat_moss_terrain_normal\.jpg': '258be705/);
   assert.match(readFileSync(new URL('../src/app/main.js', import.meta.url), 'utf8'), /mossReady\.then/);
+});
+
+test('every place still to come has its clearing, with room to walk between (D-129)', () => {
+  const all = [...Object.values(SITES), { n: PLACES.cottage, r: 6 }, { n: PLACES.dock, r: 3 }, { n: PLACES.hill, r: 3.6 }, { n: NEST.n, r: 3.6 }, { n: PLACES.orchard, r: 4 }];
+  for (const [name, s] of Object.entries(SITES)) {
+    for (const o of all) if (o.n !== s.n) assert.ok(dist(s.n, o.n) - s.r - o.r > 3, name + ' is too near something: ' + (dist(s.n, o.n) - s.r - o.r));
+    for (const t of TREES) assert.ok(dist(t.n, s.n) > s.r, 'a tree in ' + name); assert.ok(pathDistance(s.n) > s.r + 0.8, 'the path runs through ' + name);
+  }
 });

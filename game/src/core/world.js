@@ -9,7 +9,7 @@ import { SEASONS } from './seasons.mjs';
 import { SIZES } from './grove.js';
 import { SINK, EDGE, STEP, SLIPPERS, BOULDERS, ground, onStep } from './nest.js';
 
-export const RADIUS = 10.5;         // metres; the doll is 1.7 m tall. It was 7 until Serena asked for longer walks (D-127)
+export const RADIUS = 15;           // metres; the doll is 1.7 m tall. Sized for every place in the plan, not only the first four (D-129)
 // Gaits, as accepted in P3-04B: the walk runs ahead of its short stride; the jog plants its feet at 2 m/s.
 export const WALK_RATE = 2.8;
 export const WALK_SPEED = 0.32 / 1.375 * WALK_RATE * 1.55;
@@ -23,31 +23,49 @@ export const PLACES = {
   orchard: fromLatLon(8, 235),
 };
 const LOOP = ['cottage', 'dock', 'hill', 'orchard', 'cottage'];
+// Room kept for the places still to come (D-129), each as wide as its approved sheet makes it, `r` metres from its middle to its edge.
+// Until one is built its spot is an open clearing. The Moon Garden goes beside the cottage, and the Wandering Path is a path
+export const SITES = {
+  bakery: { n: v.norm([0.5276, 0.6283, 0.5718]), r: 3.8 },
+  workshop: { n: v.norm([-0.0334, -0.2787, -0.9598]), r: 3.8 },
+  lanternwood: { n: v.norm([0.1087, -0.8373, 0.5359]), r: 4.6 },
+  whisperingGrove: { n: v.norm([0.8391, -0.2357, 0.4903]), r: 4.4 },
+  farMeadow: { n: v.norm([-0.5077, -0.7882, -0.3477]), r: 5 },
+  mushroomHollow: { n: v.norm([0.9079, 0.3875, -0.1597]), r: 3.4 },
+  moonmirror: { n: v.norm([-0.7295, -0.3918, 0.5607]), r: 3.6 },
+  nettlesGate: { n: v.norm([0.4208, 0.4044, -0.8121]), r: 3.4 },
+  railway: { n: v.norm([-0.8107, 0.4612, 0.3607]), r: 3.6 },
+};
 // how much more ground there is than on the 7 m planet everything was first planted on
 const ROOMIER = (RADIUS / 7) ** 2;
 // The path (D-127): straight as you leave a place and as you arrive, and bending between, so what's ahead comes into view a little at a
 // time. The two long legs wander one way and then the other. `ways` holds each leg as short straight steps
 const LEAVE = 4.5, ways = LOOP.slice(1).map((name, i) => {
   const a = PLACES[LOOP[i]], b = PLACES[name], across = v.norm(v.cross(a, b)), ang = Math.acos(v.dot(a, b)), long = ang * RADIUS, on = t => {
-    const s = t * long, u = Math.min(1, Math.max(0, (s - LEAVE) / (long - 2 * LEAVE))), off = long > 18 ? 1.7 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u) : 1.2 * Math.sin(Math.PI * u) ** 2;
+    const s = t * long, u = Math.min(1, Math.max(0, (s - LEAVE) / (long - 2 * LEAVE))), off = long > 26 ? 2.6 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u) : 1.2 * Math.sin(Math.PI * u) ** 2;
     return v.norm(v.add(rotate(a, across, t * ang), v.mul(across, off / RADIUS)));
   };
-  return { across, on, points: Array.from({ length: 29 }, (_, k) => on(k / 28)) };
+  const points = Array.from({ length: 49 }, (_, k) => on(k / 48)), wide = 4 * long / 48 / RADIUS * 1.15;
+  return { across, on, points, parts: [4, 12, 20, 28, 36, 44].map(k => [points[k], wide, k - 4]) };      // in six stretches, so a far one can be passed over
 });
 
 export const dist = (p, q) => Math.acos(Math.min(1, v.dot(p, q))) * RADIUS;
 export function pathDistance(p) {
   let best = 4;                       // the shortest way so far, straight through the ground and squared
-  for (const { across, points } of ways) {
-    const aside = Math.abs(v.dot(p, across)) - 1.9 / RADIUS; if (aside > 0 && aside * aside > best) continue;      // no part of this leg can be nearer
-    for (let i = 1; i < points.length; i++) {
-      const [ax, ay, az] = points[i - 1], [bx, by, bz] = points[i], dx = bx - ax, dy = by - ay, dz = bz - az, x = p[0] - ax, y = p[1] - ay, z = p[2] - az;
-      const t = Math.min(1, Math.max(0, (x * dx + y * dy + z * dz) / (dx * dx + dy * dy + dz * dz))), d = (x - t * dx) ** 2 + (y - t * dy) ** 2 + (z - t * dz) ** 2; if (d < best) best = d;
+  for (const { across, points, parts } of ways) {
+    const aside = Math.abs(v.dot(p, across)) - 2.8 / RADIUS; if (aside > 0 && aside * aside > best) continue;      // no part of this leg can be nearer
+    for (const [[mx, my, mz], wide, from] of parts) {
+      const off = Math.sqrt((p[0] - mx) ** 2 + (p[1] - my) ** 2 + (p[2] - mz) ** 2) - wide; if (off > 0 && off * off > best) continue;
+      for (let i = from + 1; i <= from + 8; i++) {
+        const [ax, ay, az] = points[i - 1], [bx, by, bz] = points[i], dx = bx - ax, dy = by - ay, dz = bz - az, x = p[0] - ax, y = p[1] - ay, z = p[2] - az;
+        const t = Math.min(1, Math.max(0, (x * dx + y * dy + z * dz) / (dx * dx + dy * dy + dz * dz))), d = (x - t * dx) ** 2 + (y - t * dy) ** 2 + (z - t * dz) ** 2; if (d < best) best = d;
+      }
     }
   }
   return 2 * Math.asin(Math.sqrt(best) / 2) * RADIUS;
 }
 const placeDistance = p => Math.min(...Object.values(PLACES).map(q => dist(p, q)));
+const inClearing = (p, room = 0) => Object.values(SITES).some(s => dist(p, s.n) < s.r + room);
 
 // a frame standing on the planet at unit point n, turned by heading
 export function frameAt(n, heading = 0) {
@@ -90,7 +108,7 @@ export function buildPlanet() {
   }
   // the ground is cut finer along the path, so its edge stays smooth, and finer again round the Nest, where the ground has a shape of
   // its own. The new points along the outside of each patch sit on the old edges, so no gap opens
-  for (const nearby of [p => pathDistance(p) < 0.95 || v.dot(p, NEST.n) > Math.cos((EDGE + 1.6) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
+  for (const nearby of [p => pathDistance(p) < 1.3 || v.dot(p, NEST.n) > Math.cos((EDGE + 2.6) / RADIUS), p => pathDistance(p) < 0.85 || v.dot(p, NEST.n) > Math.cos((EDGE + 1.4) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
     const close = verts.map(nearby), mids = new Map(), next = [], flat = new Map(), fine = f => f.some(i => close[i]), id = (a, b) => a < b ? a + '_' + b : b + '_' + a;
     const coarse = new Set(); for (const f of faces) if (!fine(f)) for (let i = 0; i < 3; i++) coarse.add(id(f[i], f[(i + 1) % 3]));
     const mid = (a, b) => { const key = id(a, b); if (!mids.has(key)) { mids.set(key, verts.length); const m = v.mul(v.add(verts[a], verts[b]), 0.5); verts.push(coarse.has(key) ? m : v.norm(m)); } return mids.get(key); };
@@ -233,11 +251,11 @@ function makeRoomForTheNest() {
   const infront = p => { if (dist(p, NEST.n) > 9) return false; const [x, z] = NEST.local(p); return z > 2 && Math.abs(x) < 3.4; }, clear = (p, far) => dist(p, NEST.n) > far && !infront(p) && placeDistance(p) > 2.6, free = (from, ok) => { for (let m = 0.4; m < 30; m *= 1.05) for (let i = 0; i < 40; i++) { const f = frameAt(from, i / 40 * Math.PI * 2), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (ok(p)) return p; } return null; };
   for (const t of TREES) {
     if (dist(t.n, NEST.n) >= 5 && !infront(t.n)) continue;
-    const base = OBSTACLES.find(o => o[0] === t.n), p = free(t.n, p => clear(p, 5) && placeDistance(p) > 4 && dist(p, SPRUCE.n) > SIZES[t.kind].reach * SIZES[t.kind].least + 2.5 && pathDistance(p) > 1.9 && TREES.every(q => q === t || dist(q.n, p) > 2.3) && OBSTACLES.every(([q, r, , , soft]) => soft || dist(q, p) > r + 1.4) && BUSHES.every(b => dist(b.n, p) > 0.9));
+    const base = OBSTACLES.find(o => o[0] === t.n), p = free(t.n, p => clear(p, 5) && placeDistance(p) > 4 && !inClearing(p, 0.6) && dist(p, SPRUCE.n) > SIZES[t.kind].reach * SIZES[t.kind].least + 2.5 && pathDistance(p) > 1.9 && TREES.every(q => q === t || dist(q.n, p) > 2.3) && OBSTACLES.every(([q, r, , , soft]) => soft || dist(q, p) > r + 1.4) && BUSHES.every(b => dist(b.n, p) > 0.9));
     if (!p) throw new Error('nowhere for a tree to go'); const K = SIZES[t.kind], next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, p))), high = Math.max(K.least, Math.min(t.high, next * 0.62 / K.reach, (dist(p, SPRUCE.n) - 2.45) / K.reach));
     Object.assign(t, { n: p, high, crown: K.crown * high, reach: K.reach * high }); base[0] = p;
   }
-  for (const b of BUSHES) { if (dist(b.n, NEST.n) >= 5 && !infront(b.n)) continue; const p = free(b.n, p => clear(p, 5) && pathDistance(p) > 1 && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
+  for (const b of BUSHES) { if (dist(b.n, NEST.n) >= 5 && !infront(b.n)) continue; const p = free(b.n, p => clear(p, 5) && pathDistance(p) > 1 && !inClearing(p, -0.4) && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
   OBSTACLES.push([NEST.n, 2.5, 3.6], [NEST.at(0, -0.95), 2.9, 3.6], [NEST.at(SLIPPERS[0], SLIPPERS[1]), SLIPPERS[2]], ...BOULDERS.map(([x, z, k]) => [NEST.at(x, z), 0.42 * k]));
 }
 
@@ -502,10 +520,10 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   const grove = p => Math.sin(p[0] * 2.3 + 1.1) * Math.cos(p[1] * 2.1 - p[2] * 1.7);
   const trees = [], spots = [], bushSpots = [];
   let guard = 0;
-  while (trees.length < Math.round(34 * ROOMIER * 0.85) && guard++ < 40000) {
+  while (trees.length < Math.round(34 * ROOMIER * 0.72) && guard++ < 90000) {
     const p = randomPoint();
     if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
-    if (dist(p, SPRUCE.n) < 5.4 || trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
+    if (dist(p, SPRUCE.n) < 5.4 || inClearing(p, 0.6) || trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
     const turn = rand() * 6.28, kind = rand(), s = 0.85 + rand() * 0.35, other = rand();
     spots.push({ p, turn, kind, other }); OBSTACLES.push([p, 0.35 * s, 0, false, true]);
     trees.push(p);
@@ -518,15 +536,15 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
     tree(name, p, turn, Math.min(K.tall, Math.max(K.least, room / K.reach)), way < 3.4 && !TREES.some(t => t.lit && dist(t.n, p) < 8));
   }
   guard = 0;
-  while (bushSpots.length < Math.round(46 * ROOMIER) && guard++ < 40000) {
+  while (bushSpots.length < Math.round(46 * ROOMIER * 0.85) && guard++ < 90000) {
     const p = randomPoint();
-    if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || byTheSpruce(p) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
+    if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || byTheSpruce(p) || inClearing(p, -0.4) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
     const turn = rand() * 6.28, pick = rand(), kind = ['moonshrub', 'berry', 'garden'][Math.floor(pick * 3)];
     BUSHES.push({ n: p, kind, turn, high: SIZES[kind].least + (SIZES[kind].tall - SIZES[kind].least) * (pick * 3 % 1) });
     bushSpots.push(p);
   }
   let patches = 0; guard = 0;
-  while (patches < Math.round(26 * ROOMIER) && guard++ < 40000) {
+  while (patches < Math.round(26 * RADIUS / 7) && guard++ < 90000) {
     const p = randomPoint(), pd = pathDistance(p);
     if (pd < 0.7 || pd > 1.3 || placeDistance(p) < 2.4 || byTheSpruce(p) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.3)) continue;
     const fr = frameAt(p, rand() * 6.28), col = P.flowers[(rand() * P.flowers.length) | 0];

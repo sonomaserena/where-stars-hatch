@@ -8,7 +8,7 @@ import { createGame } from '../src/core/game.js';
 import { newGarden, validate, migrate } from '../src/core/save.js';
 import { quirksOf } from '../src/core/quirks.js';
 import { stageOf, grow, doorMarks, doorMarksMesh, homeRoute, passes, CUSHION, STAGE_SCALE, markHeight, allPagesFound, pondRing } from '../src/core/growth.js';
-import { dist, DOCK, HILL, ORCHARD, PLACES, COTTAGE_FRAME, onWalkway, buildDecor, NEST } from '../src/core/world.js';
+import { RADIUS, dist, DOCK, HILL, ORCHARD, PLACES, COTTAGE_FRAME, onWalkway, buildDecor, NEST } from '../src/core/world.js';
 import { place } from '../src/core/mesh.js';
 import { v } from '../src/core/math.js';
 import { skyAt } from '../src/core/sky.js';
@@ -39,7 +39,7 @@ function awake(g) {
 const run = (g, s, input = {}, each) => { const ev = []; for (let i = 0; i < s * 30; i++) { if (each) each(); g.update(1 / 30, input); ev.push(...g.events.splice(0)); } return ev; };
 const captions = ev => ev.filter(e => e.type === 'caption').map(e => e.text);
 // you walk along a step behind it
-const behind = (g, h, m = 1.1) => () => g.debug.teleport(v.norm(v.add(h.w.n, v.mul(h.w.f, -m / 7))));
+const behind = (g, h, m = 1.1) => () => g.debug.teleport(v.norm(v.add(h.w.n, v.mul(h.w.f, -m / RADIUS))));
 
 test('the route home goes round the pond and the cottage, never through them, from anywhere on the planet', () => {
   const starts = [
@@ -102,7 +102,7 @@ test('the last page: sleepy, home to its cushion, tucked in, and the morning it 
   assert.deepEqual(g.frame.action, { id: 'tuck', label: 'Tuck it in' });
   assert.equal(stageOf(garden.hatched), 'hatchling', 'still a hatchling until it has slept');
   // tuck it in: you step up to the cushion first
-  g.debug.teleport(v.norm(v.add(CUSHION.n, v.mul(CUSHION.out, 2.2 / 7))));
+  g.debug.teleport(v.norm(v.add(CUSHION.n, v.mul(CUSHION.out, 2.2 / RADIUS))));
   g.act('tuck');
   ev = run(g, 6);
   assert.equal(h.mode, 'tucked');

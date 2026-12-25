@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame } from '../src/core/game.js';
 import { newGarden, migrate } from '../src/core/save.js';
-import { HILL, PLACES, dist } from '../src/core/world.js';
+import { RADIUS, HILL, PLACES, dist } from '../src/core/world.js';
 import { BIRDSONG } from '../src/core/content.js';
 import { telescopeTarget, moonAge } from '../src/core/sky.js';
 
@@ -141,7 +141,7 @@ test('once the frog is found, a lamp on the hill draws you on', () => {
   g.debug.setHour(18.5);
   const evs = run(g, 4);
   assert.ok(evs.some(e => e.type === 'hint' && /lamp has come on up the hill/.test(e.text)));
-  assert.ok(g.frame.halos.some(h => dist(PLACES.hill, h.pos.map(x => x / 7)) < 3), 'the hill lamp glows');
+  assert.ok(g.frame.halos.some(h => dist(PLACES.hill, h.pos.map(x => x / RADIUS)) < 3), 'the hill lamp glows');
   assert.ok(texts(evs).some(t => /hops a little way along the path/.test(t)), 'the hatchling leads the way');
   run(g, 8);
   assert.equal(g.debug.hatch.mode, 'lead', 'it waits along the path');

@@ -600,7 +600,7 @@ function step(dt) {
 let stillFor = 0, stoodAt = null;
 function expecting(f, dt) {
   const P = parts; stillFor = stoodAt && v.len(v.sub(stoodAt, f.player.pos)) < 0.004 ? stillFor + dt : 0; stoodAt = f.player.pos;
-  if (P.callHer && !game.opening && (v.dot(v.norm(f.player.pos), PLACES.hill) > Math.cos(18 / RADIUS) || !P.due.angler && stillFor > 1.5)) { P.callHer(); P.callHer = null; }
+  if (P.callHer && !game.opening && (v.dot(v.norm(f.player.pos), PLACES.hill) > Math.cos(22 / RADIUS) || !P.due.angler && stillFor > 1.5)) { P.callHer(); P.callHer = null; }
   for (const [who, near] of [['angler', f.angler.show], ['birdsong', f.birdsong.show]]) if (P.due[who] && near && (P.waited[who] += dt) > 6) P.due[who] = false;
 }
 function draw(f, dt = 1 / 60) {
