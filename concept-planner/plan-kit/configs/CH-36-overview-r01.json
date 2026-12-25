@@ -106,7 +106,7 @@
  "text": {
   "lineup.header.title": "CH-36 — The Passing Folk",
   "lineup.header.kicker": "ON THEIR WAY SOMEWHERE · R01",
-  "lineup.footer.status": "CH-36 overview r01 · sizes provisional.",
+  "lineup.footer.status": "CH-36 overview r01 · approved plan · sizes provisional.",
   "lineup.sidebar.collection-text": "The people who come and go. No names, and nothing they need from you.",
   "lineup.sidebar.shared-text": "Four doll patterns, undyed wool, a plain sewn face.",
   "lineup.sidebar.differences-text": "The hat, the hair, and whatever they're carrying.",
@@ -137,7 +137,7 @@
   "states": "One whole figure each, one nod, and six small moments in spring, autumn, rain and early morning.",
   "clearances": "Cargo stays clear of the face and the ground. Hands visibly hold it. The rug, ladder and lamp are whole in frame.",
   "variation": "Hats with hair, clothes, tones and cargo swap freely between the four patterns. No figure is a recurring character.",
-  "sourceStatus": "First art for the passing folk (D-131). Plan awaiting the founder's approval. Nothing generated or spent, no game change.",
+  "sourceStatus": "First art for the passing folk (D-131). Plan approved by the founder on 2026-12-25. Nothing generated or spent, no game change.",
   "sourceCommit": "23e0e34",
   "references": [
    "concept-art/characters/COL-024-overview-r01.png",

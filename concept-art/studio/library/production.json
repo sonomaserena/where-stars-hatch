@@ -14,7 +14,7 @@
   },
   "plans": {
    "count": 237,
-   "sha256": "e50783d98eb5844927948623ad6aed1198b070625f86b37b1ee13fb424cebe11"
+   "sha256": "09f81de0100055a6965beabf9d1dd480e3b895207bd1321cc64c82a1fd9bcbb0"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -4420,8 +4420,8 @@
     {
      "id": "CH-36-overview-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": "2026-12-25",
+     "status": "approved",
+     "statusDate": null,
      "path": "concept-art/engine/plans/CH-36-overview-r01.md",
      "review": null
     }
@@ -5156,7 +5156,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 33
+   "info": 34
   },
   "issues": [
    {
@@ -5382,6 +5382,13 @@
     "subject": "CH-35-expressions",
     "text": "Plan CH-35-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-36-overview",
+    "text": "Plan CH-36-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

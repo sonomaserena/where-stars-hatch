@@ -1,6 +1,6 @@
 # CH-36 — The Passing Folk | Overview r01
 
-- Status: `awaiting-approval` (2026-12-25). Drafted by Claude Code at the founder's request ("Yes, write the plan for the passing folk sheet"). She was told she would approve it before anything is drawn, so the standing pre-approval of plans isn't used here. Nothing is generated until she approves this revision.
+- Status: `approved` by the founder on 2026-12-25: "Yes I approve the passing folk plan". The approved text is commit `0a8d06e`. Drafted by Claude Code the same day at her request ("Yes, write the plan for the passing folk sheet"). Plan approval is not artwork acceptance, fit validation or authorization to spend.
 - Assignment: `CH-36-overview`, group sheet, required; category people; Studio family `collection-lineup@1`, both pages.
 - Intended output: one two-page Studio concept; proposed destination `concept-art/characters/CH-36-overview-r01.png` and `-page-2.png`.
 - Previous revision: none.
@@ -128,4 +128,4 @@ Eight unnamed passers-by on a tiny storybook planet, handmade felt and yarn doll
 
 ## Handoff
 
-Awaiting the founder's approval of this revision. After it, record her words in the Status line, run the plan kit again, and paint from the references above. The residents, the player, the axolotl and the signpost don't change. No artwork made, nothing spent, no change to the game.
+Approved and ready to paint from the references above. Show the founder the finished pages, and file them only on her approval. The residents, the player, the axolotl and the signpost don't change. No artwork made, nothing spent, no change to the game.

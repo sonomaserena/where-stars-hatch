@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-36-overview-r01",
-  "planSha256": "a2a88b319bc7e4c6506125f571ac18a7a19b921b6e3e0780e43f66a2ac6a80b2",
+  "planSha256": "4dcd2e41f67d6c4ae6f7675f8bc559d85d4c672001671fd4c99751817ab11e4e",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {
@@ -105,7 +105,7 @@
   "text": {
     "lineup.header.title": "CH-36 — The Passing Folk",
     "lineup.header.kicker": "ON THEIR WAY SOMEWHERE · R01",
-    "lineup.footer.status": "CH-36 overview r01 · sizes provisional.",
+    "lineup.footer.status": "CH-36 overview r01 · approved plan · sizes provisional.",
     "lineup.sidebar.collection-text": "The people who come and go. No names, and nothing they need from you.",
     "lineup.sidebar.shared-text": "Four doll patterns, undyed wool, a plain sewn face.",
     "lineup.sidebar.differences-text": "The hat, the hair, and whatever they're carrying.",

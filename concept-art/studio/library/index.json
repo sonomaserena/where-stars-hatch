@@ -54919,8 +54919,8 @@
    "revision": 1,
    "category": "people",
    "title": "The passing folk — overview",
-   "status": "awaiting-approval",
-   "statusDate": "2026-12-25",
+   "status": "approved",
+   "statusDate": null,
    "markdown": "concept-art/engine/plans/CH-36-overview-r01.md",
    "json": "concept-art/engine/plans/CH-36-overview-r01.json",
    "references": [
@@ -54973,13 +54973,13 @@
      "commit": "23e0e344a289d415f997fd0817193b36afa63cc1"
     }
    ],
-   "brief": "CH-36-r01 · The passing folk — overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/characters/COL-024-overview-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/wardrobe/CH-10-identity-turnaround-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/wardrobe/CH-10-player-base-and-skin-tones.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/wardrobe/CH-15-collection-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/characters/CH-02-identity-turnaround-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/places/LM-03-supplement-r01-page-2.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/companions/CH-07-hatchling-turnaround-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\ndesign/game-design.md@23e0e344a289d415f997fd0817193b36afa63cc1\ndesign/doll-skin.md@23e0e344a289d415f997fd0817193b36afa63cc1\ndesign/decisions.md@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/engine/coverage.json@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/studio/templates/collection-lineup.layout.json@23e0e344a289d415f997fd0817193b36afa63cc1\nFront, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.\nidentity: Unnamed passers-by, handmade felt and yarn dolls kin to the approved player: large head, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes, one stitched mouth line, soft blush. Four body patterns: long, round, little, small child. Undyed sheep-coloured clothes with one small faded dyed thing each. Plainer and quieter than any resident. Celestial Folkcraft felt, wool and wood in warm soft light. Gentle, quietly funny. No text.\nmaterials: Loose handmade felt skin, spun-yarn hair, undyed knitted wool and felt clothes, stitched boots, honey wood, wicker, clay, worn leather-look felt.\nscale: Heights beside the player at 1: Long 1.15, Round 0.95, Little 0.80, Small 0.65. Drawn proportions, not measured.\nstates: One whole figure each, one nod, and six small moments in spring, autumn, rain and early morning.\nclearances: Cargo stays clear of the face and the ground. Hands visibly hold it. The rug, ladder and lamp are whole in frame.\nvariation: Hats with hair, clothes, tones and cargo swap freely between the four patterns. No figure is a recurring character.\nsourceStatus: First art for the passing folk (D-131). Plan awaiting the founder's approval. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "brief": "CH-36-r01 · The passing folk — overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/characters/COL-024-overview-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/wardrobe/CH-10-identity-turnaround-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/wardrobe/CH-10-player-base-and-skin-tones.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/wardrobe/CH-15-collection-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/characters/CH-02-identity-turnaround-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/places/LM-03-supplement-r01-page-2.png@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/companions/CH-07-hatchling-turnaround-r01.png@23e0e344a289d415f997fd0817193b36afa63cc1\ndesign/game-design.md@23e0e344a289d415f997fd0817193b36afa63cc1\ndesign/doll-skin.md@23e0e344a289d415f997fd0817193b36afa63cc1\ndesign/decisions.md@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/engine/coverage.json@23e0e344a289d415f997fd0817193b36afa63cc1\nconcept-art/studio/templates/collection-lineup.layout.json@23e0e344a289d415f997fd0817193b36afa63cc1\nFront, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.\nidentity: Unnamed passers-by, handmade felt and yarn dolls kin to the approved player: large head, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes, one stitched mouth line, soft blush. Four body patterns: long, round, little, small child. Undyed sheep-coloured clothes with one small faded dyed thing each. Plainer and quieter than any resident. Celestial Folkcraft felt, wool and wood in warm soft light. Gentle, quietly funny. No text.\nmaterials: Loose handmade felt skin, spun-yarn hair, undyed knitted wool and felt clothes, stitched boots, honey wood, wicker, clay, worn leather-look felt.\nscale: Heights beside the player at 1: Long 1.15, Round 0.95, Little 0.80, Small 0.65. Drawn proportions, not measured.\nstates: One whole figure each, one nod, and six small moments in spring, autumn, rain and early morning.\nclearances: Cargo stays clear of the face and the ground. Hands visibly hold it. The rug, ladder and lamp are whole in frame.\nvariation: Hats with hair, clothes, tones and cargo swap freely between the four patterns. No figure is a recurring character.\nsourceStatus: First art for the passing folk (D-131). Plan approved by the founder on 2026-12-25. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
    "briefError": null,
    "purpose": "overview",
    "assignment": "CH-36-overview",
    "sha256": {
-    "json": "374a9cc331d7d9872ec5432f1910601514a71f1840f2cf4256e7a9a32b9abd13",
-    "markdown": "a2a88b319bc7e4c6506125f571ac18a7a19b921b6e3e0780e43f66a2ac6a80b2"
+    "json": "9f05de547de7fa7886079397ec0b2fdff08623d54af76b6185e4256fa02b4c7e",
+    "markdown": "4dcd2e41f67d6c4ae6f7675f8bc559d85d4c672001671fd4c99751817ab11e4e"
    },
    "spec": {
     "identity": "Unnamed passers-by, handmade felt and yarn dolls kin to the approved player: large head, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes, one stitched mouth line, soft blush. Four body patterns: long, round, little, small child. Undyed sheep-coloured clothes with one small faded dyed thing each. Plainer and quieter than any resident. Celestial Folkcraft felt, wool and wood in warm soft light. Gentle, quietly funny. No text.",
@@ -54988,7 +54988,7 @@
     "states": "One whole figure each, one nod, and six small moments in spring, autumn, rain and early morning.",
     "clearances": "Cargo stays clear of the face and the ground. Hands visibly hold it. The rug, ladder and lamp are whole in frame.",
     "variation": "Hats with hair, clothes, tones and cargo swap freely between the four patterns. No figure is a recurring character.",
-    "sourceStatus": "First art for the passing folk (D-131). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+    "sourceStatus": "First art for the passing folk (D-131). Plan approved by the founder on 2026-12-25. Nothing generated or spent, no game change."
    },
    "palette": [
     {
@@ -55034,13 +55034,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/CH-36-overview-r01.guide.json",
-    "sha256": "83e4ceef774837416de59517a72d2c921c15fb545ccc289da14854574fc25ee6",
+    "sha256": "27b85080f00d3c313d56390af9baaf1e8062d7f1ccd7f544ea0db8264e6653b3",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "CH-36-overview-r01",
-     "planSha256": "a2a88b319bc7e4c6506125f571ac18a7a19b921b6e3e0780e43f66a2ac6a80b2",
+     "planSha256": "4dcd2e41f67d6c4ae6f7675f8bc559d85d4c672001671fd4c99751817ab11e4e",
      "family": "collection-lineup@1",
      "author": "Claude Code",
      "layout": {
@@ -55143,7 +55143,7 @@
      "text": {
       "lineup.header.title": "CH-36 — The Passing Folk",
       "lineup.header.kicker": "ON THEIR WAY SOMEWHERE · R01",
-      "lineup.footer.status": "CH-36 overview r01 · sizes provisional.",
+      "lineup.footer.status": "CH-36 overview r01 · approved plan · sizes provisional.",
       "lineup.sidebar.collection-text": "The people who come and go. No names, and nothing they need from you.",
       "lineup.sidebar.shared-text": "Four doll patterns, undyed wool, a plain sewn face.",
       "lineup.sidebar.differences-text": "The hat, the hair, and whatever they're carrying.",
