@@ -9,7 +9,7 @@ import { SEASONS } from './seasons.mjs';
 import { SIZES } from './grove.js';
 import { SINK, EDGE, STEP, SLIPPERS, BOULDERS, ground, onStep } from './nest.js';
 
-export const RADIUS = 7;            // metres; the doll is 1.7 m tall
+export const RADIUS = 10.5;         // metres; the doll is 1.7 m tall. It was 7 until Serena asked for longer walks (D-127)
 // Gaits, as accepted in P3-04B: the walk runs ahead of its short stride; the jog plants its feet at 2 m/s.
 export const WALK_RATE = 2.8;
 export const WALK_SPEED = 0.32 / 1.375 * WALK_RATE * 1.55;
@@ -23,19 +23,29 @@ export const PLACES = {
   orchard: fromLatLon(8, 235),
 };
 const LOOP = ['cottage', 'dock', 'hill', 'orchard', 'cottage'];
+// how much more ground there is than on the 7 m planet everything was first planted on
+const ROOMIER = (RADIUS / 7) ** 2;
+// The path (D-127): straight as you leave a place and as you arrive, and bending between, so what's ahead comes into view a little at a
+// time. The two long legs wander one way and then the other. `ways` holds each leg as short straight steps
+const LEAVE = 4.5, ways = LOOP.slice(1).map((name, i) => {
+  const a = PLACES[LOOP[i]], b = PLACES[name], across = v.norm(v.cross(a, b)), ang = Math.acos(v.dot(a, b)), long = ang * RADIUS, on = t => {
+    const s = t * long, u = Math.min(1, Math.max(0, (s - LEAVE) / (long - 2 * LEAVE))), off = long > 18 ? 1.7 * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u) : 1.2 * Math.sin(Math.PI * u) ** 2;
+    return v.norm(v.add(rotate(a, across, t * ang), v.mul(across, off / RADIUS)));
+  };
+  return { across, on, points: Array.from({ length: 29 }, (_, k) => on(k / 28)) };
+});
 
 export const dist = (p, q) => Math.acos(Math.min(1, v.dot(p, q))) * RADIUS;
-function arcDistance(p, a, b) {
-  const nrm = v.norm(v.cross(a, b)), proj = tangent(p, nrm);
-  const ang = Math.acos(Math.min(1, Math.max(-1, v.dot(a, b))));
-  const ta = Math.acos(Math.min(1, Math.max(-1, v.dot(a, proj)))), tb = Math.acos(Math.min(1, Math.max(-1, v.dot(b, proj))));
-  if (Math.abs(ta + tb - ang) < 1e-3) return Math.asin(Math.min(1, Math.abs(v.dot(p, nrm))));
-  return Math.min(Math.acos(Math.min(1, v.dot(p, a))), Math.acos(Math.min(1, v.dot(p, b))));
-}
 export function pathDistance(p) {
-  let d = Infinity;
-  for (let i = 0; i < LOOP.length - 1; i++) d = Math.min(d, arcDistance(p, PLACES[LOOP[i]], PLACES[LOOP[i + 1]]));
-  return d * RADIUS;
+  let best = 4;                       // the shortest way so far, straight through the ground and squared
+  for (const { across, points } of ways) {
+    const aside = Math.abs(v.dot(p, across)) - 1.9 / RADIUS; if (aside > 0 && aside * aside > best) continue;      // no part of this leg can be nearer
+    for (let i = 1; i < points.length; i++) {
+      const [ax, ay, az] = points[i - 1], [bx, by, bz] = points[i], dx = bx - ax, dy = by - ay, dz = bz - az, x = p[0] - ax, y = p[1] - ay, z = p[2] - az;
+      const t = Math.min(1, Math.max(0, (x * dx + y * dy + z * dz) / (dx * dx + dy * dy + dz * dz))), d = (x - t * dx) ** 2 + (y - t * dy) ** 2 + (z - t * dz) ** 2; if (d < best) best = d;
+    }
+  }
+  return 2 * Math.asin(Math.sqrt(best) / 2) * RADIUS;
 }
 const placeDistance = p => Math.min(...Object.values(PLACES).map(q => dist(p, q)));
 
@@ -78,10 +88,10 @@ export function buildPlanet() {
     for (const [a, b, c] of faces) { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
     faces = next;
   }
-  // round the Nest the ground has a shape of its own, so it's cut finer there. The new points along the outside of that patch
-  // sit on the old edges, so no gap opens
-  {
-    const mids = new Map(), next = [], flat = new Map(), fine = f => f.some(i => v.dot(verts[i], NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)), id = (a, b) => a < b ? a + '_' + b : b + '_' + a;
+  // the ground is cut finer along the path, so its edge stays smooth, and finer again round the Nest, where the ground has a shape of
+  // its own. The new points along the outside of each patch sit on the old edges, so no gap opens
+  for (const nearby of [p => pathDistance(p) < 0.95 || v.dot(p, NEST.n) > Math.cos((EDGE + 1.6) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
+    const close = verts.map(nearby), mids = new Map(), next = [], flat = new Map(), fine = f => f.some(i => close[i]), id = (a, b) => a < b ? a + '_' + b : b + '_' + a;
     const coarse = new Set(); for (const f of faces) if (!fine(f)) for (let i = 0; i < 3; i++) coarse.add(id(f[i], f[(i + 1) % 3]));
     const mid = (a, b) => { const key = id(a, b); if (!mids.has(key)) { mids.set(key, verts.length); const m = v.mul(v.add(verts[a], verts[b]), 0.5); verts.push(coarse.has(key) ? m : v.norm(m)); } return mids.get(key); };
     for (const f of faces) { if (!fine(f)) { next.push(f); continue; } const [a, b, c] = f, ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
@@ -209,12 +219,12 @@ export const DECOR_COUNTS = {};
 // path: `front` is the way it faces (the model's own hollow is ten degrees off its middle), and out(m) is so many metres from the trunk's
 // middle that way. A little one curls up at `den`, and goes in by `mouth`.
 export const SPRUCE = (() => {
-  const n = v.norm([0.0209, 0.7221, -0.6915]), turn = 5.759, high = 4.3, fr = frameAt(n, turn), a = -10 / 180 * Math.PI, front = v.add(v.mul(fr.r, Math.sin(a)), v.mul(fr.f, Math.cos(a)));
+  const n = (() => { const home = ways[3]; return v.norm(v.add(home.on(0.662), v.mul(home.across, 4.32 / RADIUS))); })(), turn = 5.759, high = 4.3, fr = frameAt(n, turn), a = -10 / 180 * Math.PI, front = v.add(v.mul(fr.r, Math.sin(a)), v.mul(fr.f, Math.cos(a)));
   const out = (m, side = 0) => v.norm(v.add(fr.o, v.add(v.mul(front, m), v.mul(v.cross(n, front), side))));
   return { n, turn, high, front, out, den: out(0.46), mouth: out(1.3), stand: out(4.6) };
 })();
-// where a young one stands now, in place of a woodland tree: one near the cottage, one by the pond and one below the hill
-const YOUNG = [16, 30, 32], OLD = 34;
+// the ground in front of it, from its foot to the path, which nothing grows over
+const byTheSpruce = p => dist(p, SPRUCE.n) < 1.9 || [1, 1.8, 2.6, 3.4, 4.2].some(m => dist(p, SPRUCE.out(m)) < 1.0);
 
 // Last of all, whatever grew where the Nest stands moves to the nearest free ground, and nothing else in the garden stirs. Then the house
 // itself: you can come up onto the doorstep, but not through the walls or up the bank to the eaves
@@ -492,10 +502,10 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   const grove = p => Math.sin(p[0] * 2.3 + 1.1) * Math.cos(p[1] * 2.1 - p[2] * 1.7);
   const trees = [], spots = [], bushSpots = [];
   let guard = 0;
-  while (trees.length < 34 && guard++ < 20000) {
+  while (trees.length < Math.round(34 * ROOMIER * 0.85) && guard++ < 40000) {
     const p = randomPoint();
     if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
-    if (trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
+    if (dist(p, SPRUCE.n) < 5.4 || trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
     const turn = rand() * 6.28, kind = rand(), s = 0.85 + rand() * 0.35, other = rand();
     spots.push({ p, turn, kind, other }); OBSTACLES.push([p, 0.35 * s, 0, false, true]);
     trees.push(p);
@@ -505,20 +515,20 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   for (const { p, turn, kind, other } of spots) {
     const next = Math.min(...[...trees, ...ORCHARD.treeInfo.map(t => t.n), TREES[0].n].filter(q => q !== p).map(q => dist(p, q))), way = pathDistance(p), room = Math.min(next * 0.62, way - 0.45);
     const name = kind < 0.45 ? (room > 1.5 ? 'whispering' : 'woodland') : kind < 0.7 ? 'cloudblossom' : other < 0.5 ? 'moonleaf' : 'woodland', K = SIZES[name];
-    tree(name, p, turn, Math.min(K.tall, Math.max(K.least, room / K.reach)), way < 3.4 && !TREES.some(t => t.lit && dist(t.n, p) < 5));
+    tree(name, p, turn, Math.min(K.tall, Math.max(K.least, room / K.reach)), way < 3.4 && !TREES.some(t => t.lit && dist(t.n, p) < 8));
   }
   guard = 0;
-  while (bushSpots.length < 46 && guard++ < 20000) {
+  while (bushSpots.length < Math.round(46 * ROOMIER) && guard++ < 40000) {
     const p = randomPoint();
-    if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
+    if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || byTheSpruce(p) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
     const turn = rand() * 6.28, pick = rand(), kind = ['moonshrub', 'berry', 'garden'][Math.floor(pick * 3)];
     BUSHES.push({ n: p, kind, turn, high: SIZES[kind].least + (SIZES[kind].tall - SIZES[kind].least) * (pick * 3 % 1) });
     bushSpots.push(p);
   }
   let patches = 0; guard = 0;
-  while (patches < 26 && guard++ < 20000) {
+  while (patches < Math.round(26 * ROOMIER) && guard++ < 40000) {
     const p = randomPoint(), pd = pathDistance(p);
-    if (pd < 0.7 || pd > 1.3 || placeDistance(p) < 2.4 || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.3)) continue;
+    if (pd < 0.7 || pd > 1.3 || placeDistance(p) < 2.4 || byTheSpruce(p) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.3)) continue;
     const fr = frameAt(p, rand() * 6.28), col = P.flowers[(rand() * P.flowers.length) | 0];
     for (let k = 0; k < 6; k++) {
       const x = (rand() - 0.5) * 0.7, z = (rand() - 0.5) * 0.7, h = 0.22 + rand() * 0.12;
@@ -527,10 +537,10 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
     }
     patches++;
   }
-  // The Mitten Spruces come last, in the places of trees already standing, so nothing else in the garden moves for them
-  for (const i of YOUNG) { const t = TREES[i], K = SIZES.mitten, next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, t.n))), high = Math.min(K.tall, Math.max(K.least, Math.min(next * 0.62, pathDistance(t.n) - 0.45) / K.reach)); Object.assign(t, { kind: 'mitten', high, crown: K.crown * high, reach: K.reach * high, lit: false }); }
-  OBSTACLES.splice(OBSTACLES.findIndex(o => o[0] === TREES[OLD].n), 1, [SPRUCE.n, 0.78, 0, false, true]);
-  TREES[OLD] = { n: SPRUCE.n, kind: 'nightcap', turn: SPRUCE.turn, high: SPRUCE.high, crown: SIZES.nightcap.crown * SPRUCE.high, reach: SIZES.nightcap.reach * SPRUCE.high, lit: true, front: SPRUCE.front };
+  // The Mitten Spruces come last. Three young ones take the places of trees already standing: the nearest to the cottage, to the pond and to the hill
+  for (const at of [PLACES.cottage, DOCK.pond.centre, PLACES.hill]) { const t = TREES.filter(t => t.kind !== 'mitten' && t.kind !== 'willow' && t.kind !== 'apple' && !t.lit && pathDistance(t.n) > 2.9).sort((a, b) => dist(a.n, at) - dist(b.n, at))[0], K = SIZES.mitten, next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, t.n))), high = Math.min(K.tall, Math.max(K.least, Math.min(next * 0.62, pathDistance(t.n) - 0.9) / K.reach)); Object.assign(t, { kind: 'mitten', high, crown: K.crown * high, reach: K.reach * high, lit: false }); }
+  OBSTACLES.push([SPRUCE.n, 0.78, 0, false, true]);
+  TREES.push({ n: SPRUCE.n, kind: 'nightcap', turn: SPRUCE.turn, high: SPRUCE.high, crown: SIZES.nightcap.crown * SPRUCE.high, reach: SIZES.nightcap.reach * SPRUCE.high, lit: true, front: SPRUCE.front });
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
   makeRoomForTheNest();

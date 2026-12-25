@@ -87,7 +87,7 @@ const COTTAGE_RING = 3.3, STEP = 0.7;
 // Mrs. Birdsong's house: any part of the way that would go through it goes round it instead, the shorter way, and wide of its stones
 const NEST_CLEAR = 3.5, NEST_RING = 3.9;
 function roundTheNest(from, route) {
-  const out = [], angle = p => { const [x, z] = NEST.local(p); return Math.atan2(x, z); };
+  const out = [], angle = p => Math.atan2(v.dot(p, NEST.frame.r), v.dot(p, NEST.frame.f));     // it works from the far side of the planet too
   let p = from;
   for (const q of route) {
     if (passes(p, q, NEST.n) < Math.min(NEST_CLEAR, dist(p, NEST.n) - 0.05, dist(q, NEST.n) - 0.05)) {

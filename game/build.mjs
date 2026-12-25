@@ -94,10 +94,10 @@ const MAPS = {
 // fetches only the ones a cloth asks for: so far, the bumps in the planet's ground (D-112). Hosted build only too
 const CLOTH = { dir: new URL('../assets/textures/pbr/', import.meta.url).pathname, files: Object.fromEntries(ALL_FILES.map(f => [assetOf(f), [f, MAPS[f]]])) };
 // the trees and bushes, one file a season, and a visit asks for one (D-115). Baked by tools/bake-trees.mjs. Hosted build only too
-const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathname, files: { 'grove-spring': ['grove-spring.bin', '5cdf67ee59738a1cfba75b6276004e9f232bd75dd8c1845feb8dd12751064ec4'],
-  'grove-summer': ['grove-summer.bin', 'cbfee9ebcdc5a5eeaf19a4ac5311a6c3daee634ef769fc7225202fff89d42be1'],
-  'grove-autumn': ['grove-autumn.bin', '3ddb915ad94ba3c6bd27646a8bcf0433312369b28bb0f91b74308aea92200524'],
-  'grove-winter': ['grove-winter.bin', 'c0016227d49454b8f36c629032863c9f3ac9e653c578a733e1062e29e4880003'] } };
+const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathname, files: { 'grove-spring': ['grove-spring.bin', '10064f495769983d591214c31a0209de9d33d8eebc8eaa29a32923b634e75b7a'],
+  'grove-summer': ['grove-summer.bin', 'f3af2c536b5b9ed5401820e1f1d57deb0d76e6fc69acf527e72f6367a069c9eb'],
+  'grove-autumn': ['grove-autumn.bin', '3b50a3eb983018cda01aa786287132bd87ffb758d212bd665744c372f66fb4ae'],
+  'grove-winter': ['grove-winter.bin', 'bd2fa3867b807fa9492744a27c14af0e3c32aeb782d12396a7c6596ded84213d'] } };
 // the Nest (D-126), baked by tools/bake-nest.mjs, and the doll's sewn face, which the cloth's shader reads as thread and blush. Hosted build only too
 const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname, files: { nest: ['nest.bin', '8010a23c74e3ecac09f705371c867c7df3a95977f562eeeaee7412720b337cbe'], 'nest-boulder': ['boulder.glb', '5914ebdc9a378dc596a037cb155aa9c894a9d00679c4ae74f33e32580132f3e5'], 'nest-scope': ['telescope.jpg', 'a20beff25e4723bf51dbc4968bad040bca179c2ced1909463707942cb5419bbf'] } };
 const FACE = { dir: new URL('../assets/doll/', import.meta.url).pathname, files: { 'doll-face': ['doll-face.png', '4c1949c8c0a8809cdd7017de14db8187797a03ef22b904f66fac7cd72c74807d'] } };

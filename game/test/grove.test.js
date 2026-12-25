@@ -49,7 +49,7 @@ test('they stand where the plain ones stood, the same in every season, with the 
   assert.equal(TREES[0].kind, 'willow'); assert.deepEqual(new Set(TREES.map(t => t.kind)), new Set(TREE)); assert.equal(TREES.filter(t => t.kind === 'apple').length, 4); assert.ok(ORCHARD.treeInfo.every(t => t.kind === 'apple'));
   assert.equal(new Set(BUSHES.map(b => b.kind)).size, 3);
   for (const t of TREES) { const K = SIZES[t.kind]; assert.ok(t.high >= K.least - 1e-9 && t.high <= K.tall + 1e-9); assert.ok(pathDistance(t.n) > 1.4); }
-  const lit = TREES.filter(t => t.lit); assert.ok(lit.length >= 3 && lit.length <= 8, lit.length + ' with lanterns'); for (const t of lit) assert.ok(packs.winter.lamps(t.kind).length && packs.winter.lights(t.kind), t.kind);
+  const lit = TREES.filter(t => t.lit); assert.ok(lit.length >= 3 && lit.length <= 10, lit.length + ' with lanterns'); for (const t of lit) assert.ok(packs.winter.lamps(t.kind).length && packs.winter.lights(t.kind), t.kind);
 });
 
 test('the build ships exactly these files', () => {
@@ -59,7 +59,7 @@ test('the build ships exactly these files', () => {
 
 test('the Mitten Spruces keep their mittens on all winter, and the old one has its hollow, its lantern and the room to stand (D-121)', () => {
   buildDecor(); const old = TREES.filter(t => t.kind === 'nightcap'), young = TREES.filter(t => t.kind === 'mitten');
-  assert.equal(old.length, 1); assert.equal(young.length, 3); assert.equal(TREES.length, 37); assert.ok(old[0].lit && old[0].n === SPRUCE.n);
+  assert.equal(old.length, 1); assert.equal(young.length, 3); assert.ok(TREES.length > 60 && TREES.length < 80); assert.ok(old[0].lit && old[0].n === SPRUCE.n);
   assert.ok(dist(SPRUCE.n, PLACES.cottage) > 5 && pathDistance(SPRUCE.stand) < 0.6, 'you see it from the path'); assert.ok(young.every(t => t.high < SPRUCE.high * 0.8));
   for (const t of TREES) if (t !== old[0]) assert.ok(dist(t.n, SPRUCE.n) > t.reach + 2.4, 'nothing grows into it: ' + t.kind);
   for (const id of ['mitten', 'nightcap']) { const c = packs.winter.grow(id, 1).colors; let felt = 0; for (let i = 3; i < c.length; i += 4) if (kindOf(c[i]) === KIND.felt) felt++; assert.ok(felt > 5000, id); }

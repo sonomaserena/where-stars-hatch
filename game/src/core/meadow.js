@@ -63,7 +63,7 @@ function cushion(seed, sprigs, N = 22) {
 }
 
 // ---------- where things grow ----------
-export const PATCHES = 220;
+export const PATCHES = Math.round(220 * (RADIUS / 7) ** 2);      // each one about as big as a rug
 const patchOf = (() => { const g = Math.PI * (3 - Math.sqrt(5)), at = Array.from({ length: PATCHES }, (_, i) => { const y = 1 - (i + 0.5) / PATCHES * 2, r = Math.sqrt(1 - y * y); return [Math.cos(i * g) * r, y, Math.sin(i * g) * r]; });
   return { at, near(p) { let best = 0, d = -2; for (let i = 0; i < PATCHES; i++) { const k = v.dot(p, at[i]); if (k > d) { d = k; best = i; } } return best; } }; })();
 // somewhere a person, a chair or a thing already is. The ground under it stays bare
@@ -76,14 +76,14 @@ export function bare(p, room = 0) {
 }
 // call after buildDecor, which says where the trees and the furniture stand. Each kind: its shape close by, its shape further
 // off, its colour, and `spots`, 16 numbers for each one (a matrix, column by column), in patch order. `from[i]` is where patch i starts
-export function plantMeadow({ tufts = 15000 } = {}) {
+export function plantMeadow({ tufts = Math.round(15000 * (RADIUS / 7) ** 2) } = {}) {
   const r = rng(505), lists = {}, add = (kind, p, normal, turn, size, sink = 0.006) => {
     const f = tangent(rotate(tangent(Math.abs(p[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], normal), normal, turn), normal), x = v.cross(normal, f), at = v.mul(p, RADIUS + NEST.rise(p) - sink);
     (lists[kind] ??= []).push([patchOf.near(p), [...v.mul(x, size), 0, ...v.mul(normal, size), 0, ...v.mul(f, size), 0, ...at, 1]]);
   };
   const lean = (p, k) => v.norm(v.add(p, v.mul([r() - 0.5, r() - 0.5, r() - 0.5], k))), anywhere = () => { const z = r() * 2 - 1, a = r() * TAU, w = Math.sqrt(1 - z * z); return [w * Math.cos(a), z, w * Math.sin(a)]; };
-  for (let made = 0, i = 0; i < 90000 && made < tufts; i++) {
-    const p = anywhere(), here = noise(p, 6.6) * 0.65 + noise(p, 18) * 0.35;                    // clumps a stride or two across, with bare ground between
+  for (let made = 0, i = 0; i < tufts * 6 && made < tufts; i++) {
+    const p = anywhere(), here = noise(p, 0.943 * RADIUS) * 0.65 + noise(p, 2.571 * RADIUS) * 0.35;                    // clumps a stride or two across, with bare ground between
     if (here < (r() < 0.12 ? 0.28 : 0.39 + 0.07 * r()) || bare(p)) continue;
     const edge = pathDistance(p) - 0.56, kind = here > 0.56 && edge > 0.35 ? 'tall' : here > 0.47 && edge > 0.10 ? 'middle' : 'short';   // it gets shorter toward the path, so little ones stay in sight
     add(kind, p, lean(p, 0.2), r() * TAU, 0.8 + 0.5 * r()); made++;

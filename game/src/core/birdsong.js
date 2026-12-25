@@ -4,6 +4,7 @@
 // test compares them). Everything is measured from where she stands: x to her left, y up, z the way she faces.
 import { v, smooth, hex, mix, quatMul, quatAxis, quatFromY } from './math.js';
 import { MeshBuilder, LOCAL, tube, ball, box, ellipsoid } from './mesh.js';
+import { RADIUS } from './world.js';
 
 const ramp = (t, a, b) => smooth((t - a) / (b - a)), bump = (t, a, b, c, d) => ramp(t, a, b) * (1 - ramp(t, c, d)), TAU = Math.PI * 2, X = [1, 0, 0], Y = [0, 1, 0];
 export const turned = (q, p) => { const u = [q[0], q[1], q[2]], c = v.mul(v.cross(u, p), 2); return v.add(p, v.add(v.mul(c, q[3]), v.cross(u, c))); };
@@ -101,7 +102,9 @@ export function leafMesh() { const mb = new MeshBuilder(); box(mb, LOCAL, [-0.07
 // a brass knob on a soft cable from the telescope's mount to where a hand can reach it, from where she stands to look
 export const KNOB = [0.20, 1.06, 0.335];
 export function knobMesh() {
-  const mb = new MeshBuilder(), way = [[0.03, 1.314, 0.968], [0.11, 1.30, 0.955], [0.20, 1.19, 0.875], [0.25, 1.07, 0.74], [0.262, 1.01, 0.58], [0.235, 1.0, 0.43], [0.20, 1.045, 0.345]], at = i => way[Math.max(0, Math.min(way.length - 1, i))], pts = [];
+  // the mount end, in her own metres (the telescope leans away from her a little, as the ground curves), and the rest hanging from it to her hand
+  const lean = Math.atan(1.08 / RADIUS), high = (RADIUS + 1.365) * Math.cos(lean) + 0.31 * Math.sin(lean) - RADIUS, far = (RADIUS + 1.365) * Math.sin(lean) - 0.31 * Math.cos(lean);
+  const mb = new MeshBuilder(), way = [[0.03, 0, 0, 1], [0.11, -0.014, -0.013, 1], [0.20, -0.124, -0.093, 0.8], [0.25, -0.244, -0.228, 0.5], [0.262, -0.304, -0.388, 0.25], [0.235, -0.314, -0.538, 0.05], [0.20, -0.269, -0.623, 0]].map(([x, y, z, k]) => [x, 1.314 + y + (high - 1.314) * k, 0.968 + z + (far - 0.968) * k]), at = i => way[Math.max(0, Math.min(way.length - 1, i))], pts = [];
   for (let i = 0; i < way.length - 1; i++) for (let j = 0; j < 5; j++) { const t = j / 5, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; pts.push([0, 1, 2].map(n => 0.5 * (2 * b[n] + (c[n] - a[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t ** 3))); }
   pts.push(way[way.length - 1]); tube(mb, LOCAL, pts, 0.0085, C.brass2, 7); ball(mb, LOCAL, ...way[0], 0.022, C.brass, 10); ball(mb, LOCAL, ...KNOB, 0.030, C.brass, 14);
   for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; ellipsoid(mb, LOCAL, v.add(KNOB, [Math.cos(a) * 0.029, 0, Math.sin(a) * 0.029]), [0.0055, 0.017, 0.0055], C.brass2, 6); }

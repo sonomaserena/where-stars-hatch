@@ -38,7 +38,7 @@ test('on the doorstep you stand as straight as the door, and by her chairs as yo
   let was = null; for (let z = 5; z > 2.6; z -= 0.05) { const up = upright(NEST.at(0.3, z)); if (was) assert.ok(v.dot(up, was) > 0.998, 'no lurch on the way: ' + z); was = up; }
 });
 test('nothing stands in it, or between her chairs and her door', () => {
-  for (const season of ['spring', 'winter']) { buildDecor({ season }); assert.equal(TREES.length, 37);
+  for (const season of ['spring', 'winter']) { buildDecor({ season }); assert.ok(TREES.length > 60 && TREES.length < 80);
     for (const t of [...TREES, ...BUSHES]) { assert.ok(dist(t.n, NEST.n) > 4.95); if (dist(t.n, NEST.n) < 9) { const [x, z] = NEST.local(t.n); assert.ok(!(z > 2 && Math.abs(x) < 3.4), 'in front of the door'); } }
     for (const t of TREES) if (t.n !== SPRUCE.n) assert.ok(pathDistance(t.n) > 1);
     for (const [x, z, k] of BOULDERS) assert.ok(pathDistance(NEST.at(x, z)) > 0.42 * k + 0.5, 'a stone on the path'); }

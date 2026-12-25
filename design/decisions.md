@@ -1172,3 +1172,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 **December 25: the doll's body was missing on Serena's iPhone.** Only her hair showed. Preparing the doll for the cloths added points to the body, sweater and trousers, but not to the lists that say how each point moves for a blink, a smile or a seat. Safari won't draw a piece whose lists run short. The browser used for checking does, so it wasn't caught. The lists are complete in the doll's file, and `game/test/nest.test.js` now counts them.
 
 **December 25: the sculpted telescope, and the doll's trousers.** Her telescope on the hill is the one sculpted from her sheet. Its tube is a piece of its own and tips on the fork as she turns the knob, and the knob's cable comes from the mount. The garden gives brass nothing to mirror, so the gold comes from the painting. The trousers no longer poke through the sweater: the waist was wider than the sweater over it, so it's taken in where it can't be seen, with the body and legs inside (`h-doll-dressed-r04.glb`). Serena hasn't seen either yet.
+
+## D-127 · A bigger planet, with walks worth taking
+
+**December 25, 2026.** Serena said it felt off for everything to be a few steps away: "Part of the cozy should be enjoying walking to a destination." She asked for the change to go straight into the game, with no Test room choice.
+
+- **The planet is half again as wide:** 10.5 m from its middle to the ground, where it was 7. That's 2.25 times the ground. Everyone moves at the same brisk pace, so it's the places that are further apart, not the walking that's slower. Cottage to dock is 7 seconds, dock to hill 11, hill to orchard 11, orchard to cottage 8.
+- **The paths bend.** Each leaves a place straight, then wanders, so what's ahead comes into view a little at a time. The two long ones wander one way and then the other.
+- **The planting grew with the ground:** 71 trees, 104 bushes, more flowers by the path, and grass as thick as before. The old Mitten Spruce still stands by the last stretch home, with its clearing.
+- **There's room** for the places still to come.
+- **What the phone draws:** about the same as before on three of the four walks and a little more on the way to the dock. The view of the whole planet draws about 40% more. [Pictures from the walks](look-check/2026-12-25-bigger-planet.jpg).
+- **The little one:** the way home round the Nest is worked out from anywhere on the planet. It no longer sets off for the hill while you're walking over to sit down, and one who loves the jetty goes there when you stand at its end.
+- **Not measured:** its speed on a real phone.

@@ -7,6 +7,7 @@ import { buildEgg } from '../src/core/egg.js';
 import { createGame } from '../src/core/game.js';
 import { pathDistance, COTTAGE_DOOR, dist, buildDecor, TREES } from '../src/core/world.js';
 import { newGarden, forMirror } from '../src/core/save.js';
+import { v } from '../src/core/math.js';
 import { traits, profileOf, SPOTS } from '../src/core/traits.js';
 import { FAVOURITE } from '../src/core/game.js';
 
@@ -181,7 +182,7 @@ test('it settles in its favourite spot when you linger nearby, and comes back wh
     assert.ok(spot === 'bench' ? h.mode === 'bench' : dist(h.w.n, F.n) < 0.25, spot + ': it went to its spot, ' + dist(h.w.n, F.n));
     assert.equal(caps.filter(t => /has settled .*like it here best/.test(t)).length, 1, spot + ': said once');
     // you walk away: it follows again
-    for (let i = 0; i < 30 * 4; i++) g.update(1 / 30, { x: 0, y: 1 });
+    for (let i = 0; i < 30 * 5; i++) g.update(1 / 30, { dir: v.norm(v.sub(g.debug.player.w.n, F.n[0] === g.debug.player.w.n[0] ? F.view : F.n)) });
     assert.equal(h.mode, 'follow', spot);
   }
 });

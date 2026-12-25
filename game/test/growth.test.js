@@ -56,7 +56,7 @@ test('the route home goes round the pond and the cottage, never through them, fr
     h.mode = 'homeward'; h.home = null;
     let t = 0, worst = Infinity;
     const pond = DOCK.pond.centre;
-    for (; t < 200 && h.mode === 'homeward'; t += 1 / 30) {
+    for (; t < 300 && h.mode === 'homeward'; t += 1 / 30) {
       behind(g, h)();
       g.update(1 / 30, {});
       g.events.splice(0);
