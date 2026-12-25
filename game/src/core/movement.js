@@ -55,6 +55,13 @@ export function screenRay(pose, fovDeg, aspect, x, y) {
   const d = v.norm(v.add(f, v.add(v.mul(r, (x * 2 - 1) * t * aspect), v.mul(u, (1 - y * 2) * t))));
   return { o: pose.pos, d };
 }
+// and the other way about: where a point falls on the screen (0..1 from the top left), or null behind the camera
+export function project(pose, fovDeg, aspect, p) {
+  const f = v.norm(v.sub(pose.target, pose.pos)), r = v.norm(v.cross(f, pose.up)), u = v.cross(r, f), d = v.sub(p, pose.pos);
+  const z = v.dot(d, f); if (z < 0.1) return null;
+  const t = Math.tan(fovDeg * Math.PI / 360);
+  return [(v.dot(d, r) / (z * t * aspect) + 1) / 2, (1 - v.dot(d, u) / (z * t)) / 2];
+}
 // nearest target sphere hit by the ray, with a little forgiveness for fingers
 export function pick(ray, targets, slack = 0.12) {
   let best = null, bt = Infinity;
