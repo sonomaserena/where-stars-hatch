@@ -1,4 +1,4 @@
-// The planet from far away (D-122): who's about tonight, how the two stars are standing, and how the view turns. It's a picture laid over the
+// The planet from far away (D-122): who's about tonight, how the two stars are standing, and where you look from. It's a picture laid over the
 // garden and not a place in it: it's told the season, tonight's Moon and what the two charts say, and it never touches the planet you
 // walk on. Everything is in the painting's own pixels, 768 across and 1536 down ("From far away", SKY-003). Engine-free.
 import { synastry, elements } from './chart.js';
@@ -37,21 +37,18 @@ export function passing(t) { const x = t - PASS.first; if (x < 0) return null; c
 export const eyeOpen = t => { const k = (t - 11) % 38; return t > 11 && k < 7; };
 
 // ---------- how you look at it ----------
-export const VIEW = { tall: 1536 / 262, wide: 768 / 262, fov: 28, yaw: 0.60, pitch: 0.35, near: 2.4 };
-const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), HALF = Math.tan(VIEW.fov * Math.PI / 360);
+// It's a moving picture and not something to handle (Serena, December 25, 2026): everybody in it moves by themselves, and a finger never moves it
+export const VIEW = { tall: 1536 / 262, wide: 768 / 262, fov: 28 };
+const HALF = Math.tan(VIEW.fov * Math.PI / 360);
 export function createLook() {
-  const now = { yaw: 0, pitch: 0, zoom: 1, x: 0, y: 0 }, to = { ...now }; let aspect = 0.5;
+  let zoom = 1, aspect = 0.5;
   // the whole painting always fits: a narrow phone sees a little more above and below, and a wide screen more to either side
-  const tall = () => Math.max(VIEW.tall, VIEW.wide / aspect), hold = () => { const room = 1 - 1 / to.zoom; to.x = clamp(to.x, -VIEW.wide / 2 * room, VIEW.wide / 2 * room); to.y = clamp(to.y, -VIEW.tall / 2 * room, VIEW.tall / 2 * room); };
+  const tall = () => Math.max(VIEW.tall, VIEW.wide / aspect);
   return {
-    get state() { return { ...now }; }, resize(a) { aspect = a > 0 ? a : aspect; },
-    reset(from = 1) { Object.assign(to, { yaw: 0, pitch: 0, zoom: 1, x: 0, y: 0 }); Object.assign(now, to, { zoom: from }); },
-    turn(dx, dy) { to.yaw = clamp(to.yaw - dx, -VIEW.yaw, VIEW.yaw); to.pitch = clamp(to.pitch + dy, -VIEW.pitch, VIEW.pitch); },
-    // closer or further by k, keeping what's between the fingers where it is. x, y: where they are, from -1 to 1 across and up the screen
-    zoom(k, x = 0, y = 0) { const was = to.zoom; to.zoom = clamp(was * k, 1, VIEW.near); const h = tall() / 2 * (1 / was - 1 / to.zoom); to.x += x * h * aspect; to.y += y * h; hold(); },
-    slide(dx, dy) { const h = tall() / 2 / to.zoom; to.x -= dx * h * aspect; to.y -= dy * h; hold(); },
-    step(dt, still = false) { const k = still ? 1 : 1 - Math.exp(-dt * 5); for (const n in now) now[n] += (to[n] - now[n]) * k; },
-    /** Where to stand and what to look at, in painting units, with the middle of the painting at nothing. */
-    camera() { const far = tall() / 2 / HALF / now.zoom, c = Math.cos(now.pitch); return { at: [now.x + Math.sin(now.yaw) * c * far, now.y + Math.sin(now.pitch) * far, Math.cos(now.yaw) * c * far], to: [now.x, now.y, 0], far, yaw: now.yaw, pitch: now.pitch }; },
+    resize(a) { aspect = a > 0 ? a : aspect; },
+    /** from: how near to start, so it settles back a little as the cloud parts. */
+    reset(from = 1) { zoom = from; }, step(dt) { zoom += (1 - zoom) * (1 - Math.exp(-dt * 5)); },
+    /** How far off to stand, in painting units, looking straight at the middle. */
+    get far() { return tall() / 2 / HALF / zoom; },
   };
 }

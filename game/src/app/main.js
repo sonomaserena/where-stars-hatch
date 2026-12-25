@@ -199,7 +199,7 @@ async function begin(g) {
   if (HOST === 'web') {
     far = createFaraway({ R, fetchFile, season: SEASON, date: visitDate, moon: moonTonight(visitDate), about: () => ({ charts: garden.charts, colours: garden.hatched?.elements }), ask: TRY ? { neighbour: TRY.neighbour, mood: TRY.pair, sleep: TRY.sleepers, passing: TRY.passing } : {}, reduced, audio,
       going: () => { dropStick(); dropOffer(); hideRemark(); }, back: () => { dropStick(); stamp = 0; audio.mode(game.opening ? 'lullaby' : 'garden'); },
-      fail: err => { console.error(err); errors.push('From far away: ' + (err.message || err)); showCaption('The clouds won’t part just now. Try again in a little while.'); } });
+      fail: (err, say = 'The clouds won’t part just now. Try again in a little while.') => { console.error(err); errors.push('From far away: ' + (err.message || err)); showCaption(say); } });
     second.then(() => setTimeout(far.gather, 3000)).catch(() => {});
   }
   mark('dollReady');

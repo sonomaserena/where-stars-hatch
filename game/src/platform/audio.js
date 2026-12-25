@@ -25,7 +25,7 @@ const LOUD = 1.3;      // the music's own level. At 0.9 most of the garden's sat
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
 
 export function createAudio() {
-  let ctx = null, master, farBus, musicBus, sfxBus, voiceBus, ambBus, delay, started = false;
+  let ctx = null, master, farBus, radioBus, nextSnore = 0, musicBus, sfxBus, voiceBus, ambBus, delay, started = false;
   const amb = {}, curves = fadeCurves(64);
   const on = { music: true, sounds: true, voices: true };
   let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0, wanted = false, seen = [-1, 0];
@@ -45,6 +45,8 @@ export function createAudio() {
     for (const b of [musicBus, sfxBus, voiceBus, ambBus]) b.connect(comp);
     musicBus.gain.value = 0;
     farBus = ctx.createGain(); farBus.gain.value = 0; farBus.connect(musicBus);
+    // a very small speaker, a long way off: only the middle of a note gets through
+    radioBus = ctx.createGain(); radioBus.gain.value = 1; const thin = ctx.createBiquadFilter(); thin.type = 'bandpass'; thin.frequency.value = 1150; thin.Q.value = 1.6; radioBus.connect(thin); thin.connect(farBus);
     // a soft echo for the plucked notes
     delay = ctx.createDelay(2); delay.delayTime.value = 0.62;
     const fb = ctx.createGain(); fb.gain.value = 0.32; const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1800;
@@ -175,6 +177,17 @@ export function createAudio() {
       for (const [m, gain] of [[c[0] - 12, 0.05], [c[0], 0.034], [c[0] + 0.045, 0.034], [c[1], 0.012]]) voice(hz(m), { type: 'sine', attack: 5, hold: len - 5, release: 6, gain, bus: farBus, cutoff: 600 });
       for (const m of c.slice(2)) voice(hz(m + 12), { type: 'sine', attack: 6, hold: len - 8, release: 6, gain: 0.011, bus: farBus, cutoff: 1500 });
       nextChord = now + len;
+      // on every other chord the Moon's station has its radio on: the garden's own lullaby, the two bars that belong to that chord. It's a tune
+      // played small, and never a pretend recording of a real radio (D-057)
+      if (chord % 2) { const k = (chord - 1) % 4; let at = 6; for (const [m, beats] of [...LULLABY[k], ...LULLABY[k + 4]]) { for (const [d, type] of [[0, 'triangle'], [0.07, 'sawtooth']]) voice(hz(m + d), { type, attack: 0.05, hold: beats * 0.55, release: 0.9, gain: type === 'triangle' ? 0.05 : 0.014, bus: radioBus, cutoff: 2400, when: at, toDelay: 0.25 }); at += beats * 1.15; } }
+    }
+    // somebody out there is snoring: in, a little wait, and out again with the ghost of a whistle. No microphone could catch a planet, so it's built here
+    if (now >= nextSnore) {
+      const f = 150 + Math.random() * 25;
+      voice(f, { type: 'triangle', attack: 1.1, hold: 0.2, release: 0.5, gain: 0.035, bus: farBus, cutoff: 520, glide: f * 1.35 });
+      voice(f * 1.3, { type: 'triangle', attack: 0.5, hold: 0.3, release: 1.6, gain: 0.03, bus: farBus, cutoff: 460, when: 2.3, glide: f * 0.8 });
+      voice(740, { type: 'sine', attack: 0.7, release: 1.1, gain: 0.006, bus: farBus, when: 2.7, glide: 560 });
+      nextSnore = now + 8.5 + Math.random() * 3;
     }
     if (now >= nextPluck) {
       const root = CHORDS[(chord + 3) % CHORDS.length][0] + 24, step = PENT[(Math.random() * PENT.length) | 0];
@@ -243,7 +256,7 @@ export function createAudio() {
     },
     night(k) { night = Math.max(0, Math.min(1, k)); },
     // 'lullaby' (title, births, egg), 'garden' (the evening's pads and plucks) or 'faraway' (the same tune from a long way up)
-    mode(m) { if (m === mode) return; mode = m; if (ctx) { farBus.gain.cancelScheduledValues(t0()); farBus.gain.setTargetAtTime(m === 'faraway' ? 1 : 0, t0(), m === 'faraway' ? 1.5 : 0.8); nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); } },
+    mode(m) { if (m === mode) return; mode = m; if (ctx) { farBus.gain.cancelScheduledValues(t0()); farBus.gain.setTargetAtTime(m === 'faraway' ? 1 : 0, t0(), m === 'faraway' ? 1.5 : 0.8); nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); nextSnore = t0() + 9; } },
     play(name, opts = {}) {
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {

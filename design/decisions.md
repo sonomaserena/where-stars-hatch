@@ -1128,6 +1128,10 @@ Button keeps his one small question, without a card, because he doesn't speak. T
   - **How it's kept apart:** it has its own camera, light and layer, and the evening waits underneath. The garden looks the same before and after. `game/src/core/faraway.js` says who's out, `render/faraway.js` draws them and `app/faraway.js` parts the clouds.
   - **Lighter copies** of the approved shapes are in `assets/sky/garden/`, about 605,000 triangles on an ordinary night. `game/tools/bake-faraway.mjs` and `bake-faraway-sky.cjs` make them from the look-dev room's own shapes, and both read the same cloths. After a change, run the first one again with `list`.
   - **Decided for her:** about one night in six everybody's asleep. The Starpost comes by on about one night in three, and the comet on one in seven. The nearest planet changes every night, so all eight have had a turn in eight nights.
+- **Accepted, with one change.** Serena played it on her iPhone the same day: "Looks good! And it seems to run smooth, a slight lag when opening." The change: "It should be more like a moving image you can appreciate not something you can interact with." So turning and pinching are gone, and everybody still moves by themselves. The scene is now put together only once the cloud has closed, which should ease the lag.
+  - **The camera button** takes the view without its buttons and holds it up to look at. *Save or share* opens the phone's own share sheet.
+  - **The faraway music** now has the Moon's station playing the garden's lullaby through a tiny speaker, and a planet snoring. Both are built in code: one is a tune, and no microphone could catch the other (D-057). Crickets are real, so they wait for a real recording.
+  - **Dropped:** the close-up of Mrs. Birdsong looking back from her telescope. "Skip the Mrs. Birdsong thing I don't feel it's needed."
 - **Faces** go on the planets, the Moon and the pair's two stars. The rest of the stars stay plain, so the sky doesn't stare.
 - **The mock-ups** ([page](../experiments/little-universe/README.md)) sit in Serena's own screenshots. She saw them the same day: "I definitely see your vision in the mock ups and agree about the sky!" **The one change:** the combed wool is a shade quieter behind the house. It's made when the view is built, and the mock-ups stay as they are, at her word. They're still pictures drawn in Blender, not the game, so nothing is known about speed on a phone.
 
@@ -1220,13 +1224,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 **December 25, 2026.** Serena got lost on the bigger planet, liked that it could happen, and said yes to signposts. They're the Wandering Path's own, from its approved sheet ([LM-03](../concept-art/engine/plans/LM-03-supplement-r01.md)).
 
 - **Four signposts,** one where the paths part at the cottage, the dock, the hill and the orchard. Each has a board for each of the other three places, pointing the way you'd walk. For the place across the planet, that's the shorter way round.
-- **Pictures, never words:** a fish for the dock, an apple for the orchard and a round house with a curl of smoke for home. The sheet has no picture for the hill, so it has Mrs. Birdsong's telescope and a small star. **That one is an addition, and Serena hasn't seen it yet.**
+- **Pictures, never words:** a fish for the dock, an apple for the orchard and a round house with a curl of smoke for home. The sheet has no picture for the hill, so it has Mrs. Birdsong's telescope and a small star. That one is an addition, and Serena passed it with the rest.
 - **Six ribbon posts** between them, one on each short path and two on each long one. Wherever you stand on the path, at least one signpost or ribbon is near enough to show over the curve of the planet. A tree can still be in the way.
 - **Tap one** and the doll walks over, the view comes round to the front for a few seconds, and a line says what's there.
 - **They stand on free ground.** No tree or bush moved for them, and each has room in front for you to look at it.
 - **Made here,** in the wood, brass, knit and felt already in the garden. No Meshy credits were spent. Snow settles on them in winter. The ribbon's tails lift in the air, and hang still when motion is turned down.
 - **Not made yet,** from the same sheet: the lantern posts, stepping stones, stacked stones, lunch sign, seats and footprints in the snow. By night the signposts have only the garden's own light.
-- [Beside the sheet](look-check/2026-12-25-signposts-beside-their-sheet.jpg). Checked in a browser set to refuse what an iPhone refuses. **Not yet seen on Serena's phone.**
+- [Beside the sheet](look-check/2026-12-25-signposts-beside-their-sheet.jpg). Checked in a browser set to refuse what an iPhone refuses. Serena checked them on her phone on December 25, 2026: "those are good to go too."
 
 ## D-131 · The passing folk and four gatherings
 

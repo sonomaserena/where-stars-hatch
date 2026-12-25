@@ -122,9 +122,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #game:is(.talking,.spot,.indoors) #remark{visibility:hidden}
 /* from far away (D-122): cloud slides over the garden and parts on the planet. The garden waits underneath */
 #faraway{position:absolute;inset:0;z-index:6;overflow:hidden}
-#far-touch{position:absolute;inset:0;touch-action:none;cursor:grab;outline:none}#far-touch:focus-visible{box-shadow:inset 0 0 0 3px #cdb6f5}
+#far-touch{position:absolute;inset:0;touch-action:none}
 #far-back{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);min-height:44px;padding:8px 18px;opacity:0;visibility:hidden;transition:opacity .6s 1.4s,visibility 0s 1.4s}
-#faraway.seen #far-back{opacity:1;visibility:visible}
+#far-camera{position:absolute;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 14px);width:50px;height:50px;padding:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .6s 1.4s,visibility 0s 1.4s}
+#far-camera svg{width:28px;height:28px;fill:none;stroke:#6e528e;stroke-width:1.65;stroke-linejoin:round}
+#faraway.seen :is(#far-back,#far-camera){opacity:1;visibility:visible}
+#faraway:has(#far-print:not([hidden])) :is(#far-back,#far-camera){visibility:hidden;transition:none}
+#far-print{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(23,18,63,.72)}#far-print[hidden]{display:none}
+#far-print img{min-height:0;max-width:86%;max-height:calc(100% - 74px);border:8px solid #fff8ec;border-radius:10px;box-shadow:0 10px 30px rgba(10,8,30,.5);transform:rotate(-1.2deg);animation:rise .35s ease-out;-webkit-touch-callout:default}
+#far-print .row{display:flex;gap:10px}#far-print .pill{min-height:48px;padding:8px 20px}
 .far-clouds{position:absolute;inset:0;pointer-events:none}
 .far-clouds::before{content:"";position:absolute;inset:0;background:#dccdeb;opacity:0;transition:opacity 1.1s ease-in}
 .far-clouds img{position:absolute;top:-7%;height:114%;width:max(60vh,78vw);max-width:none;transition:transform 2.6s cubic-bezier(.45,.05,.35,1)}
@@ -380,9 +386,14 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="error" hidden></div>
 
   <div id="faraway" hidden>
-    <div id="far-touch" role="img" tabindex="0" aria-label="Your planet from far away, with its neighbours round it. Drag to look round it. Pinch or scroll to come closer."></div>
+    <div id="far-touch" role="img" aria-label="Your planet from far away, with its neighbours round it, all drifting gently."></div>
     <button class="pill" id="far-back">Back down</button>
+    <button class="pill" id="far-camera" aria-label="Take a picture"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11h5l2-4h8l2 4h5v14H5z" fill="#f8d6b4"/><circle cx="16" cy="17.5" r="4.6" fill="#e4d5f6"/></svg></button>
     <div class="far-clouds" aria-hidden="true"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+    <div id="far-print" role="dialog" aria-label="Your picture" hidden>
+      <img id="far-print-img" alt="The picture you just took of your planet">
+      <div class="row"><button class="pill" id="far-save">Save or share</button><button class="pill" id="far-close">Close</button></div>
+    </div>
     <p id="far-word" class="name" role="status">Up through the clouds…</p>
   </div>
 

@@ -1,4 +1,4 @@
-// The planet from far away (D-122): who's out on which night, how the stars stand, how it turns, and the packed files it's hung from.
+// The planet from far away (D-122): who's out on which night, how the stars stand, where you look from, and the packed files it's hung from.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -38,10 +38,9 @@ test('what passes crosses once, takes its time in the middle, and leaves a long 
   assert.equal(passing(0), null); assert.ok(passing(PASS.first + 0.1) < -0.9); assert.ok(Math.abs(passing(PASS.first + PASS.long / 2)) < 0.01); assert.equal(passing(PASS.first + PASS.long + 1), null); let last = -2; for (let t = PASS.first; t < PASS.first + PASS.long; t += 0.5) { const p = passing(t); assert.ok(p >= last); last = p; }
   assert.equal(eyeOpen(3), false); assert.equal(eyeOpen(13), true); assert.equal(eyeOpen(30), false);
 });
-test('the view turns a little way, never past its edges, and coming closer keeps to the painting', () => {
-  const L = createLook(); L.resize(0.46); L.reset(); for (let i = 0; i < 99; i++) L.turn(-1, 1); L.step(9); assert.ok(Math.abs(L.state.yaw) <= VIEW.yaw + 1e-9 && L.state.pitch <= VIEW.pitch + 1e-9);
-  const c = L.camera(); assert.ok(Math.abs(Math.hypot(...c.at.map((x, i) => x - c.to[i])) - c.far) < 1e-9); L.reset(); const far = L.camera().far; L.zoom(99, 1, 1); L.step(9); assert.ok(L.camera().far < far / 2); assert.ok(L.state.x <= VIEW.wide / 2 && L.state.y <= VIEW.tall / 2);
-  L.reset(); L.step(1); assert.ok(2 * L.camera().far * Math.tan(VIEW.fov * Math.PI / 360) * 0.46 >= VIEW.wide - 1e-9, 'a narrow phone still sees its whole width');
+test('the whole painting always fits, it settles as the cloud parts, and there is nothing to turn it with', () => {
+  const L = createLook(), half = Math.tan(VIEW.fov * Math.PI / 360); for (const a of [0.42, 0.5, 0.75, 1.8]) { L.resize(a); L.reset(1.16); const near = L.far; L.step(9); assert.ok(L.far > near); assert.ok(2 * L.far * half >= VIEW.tall - 1e-9 && 2 * L.far * half * a >= VIEW.wide - 1e-9, a); }
+  assert.deepEqual(Object.keys(L).sort(), ['far', 'reset', 'resize', 'step']); const app = readFileSync(new URL('../src/app/faraway.js', import.meta.url), 'utf8'); assert.ok(!/pointer(down|move)|wheel/.test(app));
 });
 test('every packed file is the one on the list, opens, and stays inside a phone’s budget', () => {
   for (const [k, [file, sha]] of Object.entries(LIST)) { const b = readFileSync(new URL(file, dir)); assert.equal(createHash('sha256').update(b).digest('hex'), sha, k); assert.ok(b.length < 25 * 1024 * 1024); }

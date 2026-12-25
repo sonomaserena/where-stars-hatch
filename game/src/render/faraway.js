@@ -44,7 +44,7 @@ export function farawayStudio(app, camera, pc, cloth) {
     const pic = await createImageBitmap(new Blob([bytes], { type: 'image/webp' })), c = document.createElement('canvas'); c.width = pic.width; c.height = pic.height; c.getContext('2d').drawImage(pic, 0, 0); pic.close?.();
     const t = new pc.Texture(device, { width: c.width, height: c.height, format: pc.PIXELFORMAT_SRGBA8, mipmaps: true, anisotropy: 4, addressU: pc.ADDRESS_MIRRORED_REPEAT, addressV: pc.ADDRESS_MIRRORED_REPEAT }); t.setSource(c); s.picture = t;
     const m = s.wool = new pc.StandardMaterial(); Object.assign(m, { diffuse: new pc.Color(0, 0, 0), specular: new pc.Color(0, 0, 0), useLighting: false, useSkybox: false, useFog: false, useTonemap: false, emissive: late ? new pc.Color(0.42, 0.45, 0.56) : new pc.Color(1, 1, 1), emissiveMap: t }); m.update();
-    const h = E(E(s.e), [0, 0, -BACK], s0), [x0, y0, x1, y1] = SKY, u0 = -TILES, u1 = 1 + TILES, X = u => x0 + (x1 - x0) * u, Y = v => y0 + (y1 - y0) * v, q = new pc.Mesh(device);
+    const h = E(s.e, [0, 0, -BACK], s0), [x0, y0, x1, y1] = SKY, u0 = -TILES, u1 = 1 + TILES, X = u => x0 + (x1 - x0) * u, Y = v => y0 + (y1 - y0) * v, q = new pc.Mesh(device);
     q.setPositions([X(u0), Y(u0), 0, X(u1), Y(u0), 0, X(u1), Y(u1), 0, X(u0), Y(u1), 0]); q.setNormals([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]); q.setUvs(0, [u0, 1 - u0, u1, 1 - u0, u1, 1 - u1, u0, 1 - u1]); q.setIndices([0, 1, 2, 0, 2, 3]); q.update(); draw(new pc.MeshInstance(q, m), h, false, false); return h;
   }
   function drop() { const s = scene; scene = null; if (!s) return; s.dropped = true; s.e.destroy(); for (const b of s.buffers) b.destroy(); s.picture?.destroy(); s.wool?.destroy(); }
@@ -74,11 +74,13 @@ export function farawayStudio(app, camera, pc, cloth) {
         const L = scene?.plan.asleep ? LATE : DAY; before = { exposure: app.scene.exposure }; app.scene.exposure = RIG.exposure; sun.light.color = new pc.Color(...rgb(L.sun)); sun.light.intensity = L.intensity; scope('uSkyLight').setValue(glow(L.sky, L.fill)); scope('uGroundLight').setValue(glow(L.ground, L.fill)); cloth.plain(true); turn = 0;
       } else { app.scene.exposure = before.exposure; cloth.plain(false); before = null; }
     },
-    look({ at: a, to, far, yaw, pitch }) {
-      // the wool is so far off that it turns with you, and only slides a little. On a wide screen it's stretched, so its edges never show
-      if (scene?.sky) { const h = scene.sky, half = (far + BACK) * Math.tan(VIEW.fov * RAD / 2), k = Math.max(s0, (half * app.graphicsDevice.width / Math.max(1, app.graphicsDevice.height) + 0.5) / SKY[2], (half + 0.3) / SKY[3]); h.parent.setLocalPosition(to[0] * 0.6, to[1] * 0.6, 0); h.parent.setLocalEulerAngles(-pitch / RAD, yaw / RAD, 0); h.setLocalPosition(-yaw * 0.7, pitch * 0.4, -BACK); h.setLocalScale(k, k, k); }
-      eye.setPosition(a[0] * K, a[1] * K, a[2] * K + AWAY); eye.lookAt(to[0] * K, to[1] * K, to[2] * K + AWAY); sun.light.shadowDistance = far * K + 2.6;
+    /** far: how far off to stand. The wool is stretched on a wide screen, so its edges never show. */
+    look(far) {
+      if (scene?.sky) { const half = (far + BACK) * Math.tan(VIEW.fov * RAD / 2), k = Math.max(s0, (half * app.graphicsDevice.width / Math.max(1, app.graphicsDevice.height) + 0.1) / SKY[2], (half + 0.1) / SKY[3]); scene.sky.setLocalScale(k, k, k); }
+      eye.setPosition(0, 0, far * K + AWAY); sun.light.shadowDistance = far * K + 2.6;
     },
+    /** What's on the screen right now with no buttons over it, as a JPEG. It has to be copied in the same breath as it's drawn. */
+    picture: () => new Promise((done, no) => app.once('frameend', () => { try { const from = device.canvas, c = document.createElement('canvas'); c.width = from.width; c.height = from.height; c.getContext('2d').drawImage(from, 0, 0); c.toBlob(b => b ? done(b) : no(new Error('no picture')), 'image/jpeg', 0.92); } catch (err) { no(err); } })),
     /** What moves, as in the room: everything breathes, bobs or sways in its own time. still: faces and company stay, and the drifting stops. */
     live(dt, still) {
       const s = scene; if (!s) return; const t = s.t += still ? 0 : dt;
