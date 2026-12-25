@@ -144,7 +144,7 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 
 - **The dormers** are little bays now, hollowed out from indoors to the windows that were already outside (`BAY`, `hollow`). **The cupboard** (FUR-018) opens on its tall side: a rail, two bare hangers and a low shelf, as on its First visit picture. FUR-018 draws the stair climbing the other way, so the cupboard is its mirror image.
 - **Where the rooms leave the blueprint, and why:** the blueprint's house is taller than the one Serena approved, and its stair would have come out with 1.05 m over it. So the loft floor is at 2.30 m, not 2.50, and its edge is 23 cm nearer the front. The stair has 14 rises and arrives farther in. The rafters are slimmer indoors and the ring beam higher. The hearth is dead centre, between the two dormers, as the sheet's picture has it and its plan doesn't (172 degrees). Its opening is 1.44 m wide, not 1.6, and its mantel runs from 1.36 to 1.63 m, not at 2.30, so the loft doesn't hide it. The washroom runs from 118 to 148 degrees, not 158, to leave the hearth room. The rail follows the roof down at each end.
-- **The furniture (h2hd7k):** both floors, after `ARC-001-furnished-r01.png` and its pages, COL-014, 015, 016, 032, 033 and 034, FUR-001, 002, 012, 015 and 018, and PRP-010, 013 and 014. About 84,000 triangles, all made in code: no Meshy credits, no new textures, no painted maps. `PLACES` says where each thing stands. Everything that shares a cloth is one drawing, so the lot costs about a dozen. With only the door open you get what a caller would see. Shut up, the house draws none of it. The fire is lit day and night. The lamp, moons, candle and fairy lights come up at twilight. The clock ticks and the goldfish swims, and both stop when motion is turned down.
+- **The furniture (h2hd7k):** both floors, after `ARC-001-furnished-r01.png` and its pages, COL-014, 015, 016, 032, 033 and 034, FUR-001, 002, 012, 015 and 018, and PRP-010, 013 and 014. About 92,000 triangles, all made in code but the armchairs and the growth bed: no new textures, no painted maps. `PLACES` says where each thing stands. Everything that shares a cloth is one drawing, so the lot costs about a dozen. With only the door open you get what a caller would see. Shut up, the house draws none of it. The fire is lit day and night. The lamp, moons, candle and fairy lights come up at twilight. The clock ticks and the goldfish swims, and both stop when motion is turned down.
 - **Room to move among it,** which `check.mjs` tests: nothing is in the wall, the roof, the stair or anything else, and both doors swing clear of it all. The loft’s path is about 75 cm wide between the quilts and the rail. The tightest spot downstairs is 52 cm between the table and the kitchen counter.
 - **Where the furniture leaves the sheets, and why:**
   - The big painting shows the beds feet first. FUR-001 and the plan lay them along the wall with their feet together, so that's how they are.
@@ -154,9 +154,9 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
   - The hearth is centred, so the clock, plate racks, knitting basket and counter have each moved a few degrees along the wall. The armchairs are 10 cm farther apart than drawn, to walk between them.
   - The washroom is narrower than the plan's, so the tub stands on the other side of the washstand, with the stool beside it. From the room you see the washstand through the open door, and the tub only from above.
   - The cabinet and the keepsake chest are painted on their backs too, because the open front shows those.
-- **The first round of fixes (t9s30m), all in code:** the tub, washbasin, teacups, candle dish and mixing bowl were drawn inside out, so you saw through them; they have bottoms now. The door arch's stones stop inside the wall, and the front door has a honey frame indoors, as the entry painting has. The dining chairs have a real round hole through the crest. The walls the rooms see are a paler cream felt of their own (`wall(…, 'in')`), and `TREES` gives each piece its own shade of honey wood. The loft's rail has about half as many posts, and stouter ones. From outside, nothing changes.
+- **The first round of fixes (t9s30m), all in code:** the tub, washbasin, teacups, candle dish and mixing bowl were drawn inside out, so you saw through them; they have bottoms now. The door arch's stones stop inside the wall, and the front door has a honey frame indoors, as the entry painting has. Behind the door the wall opens out wider and flatter (`INNER`), because an arched door can't swing in through an arched tunnel. It clears the frame by 4 cm, and `check.mjs` tests it. The dining chairs have a real round hole through the crest. The walls the rooms see are a paler cream felt of their own (`wall(…, 'in')`), and `TREES` gives each piece its own shade of honey wood. The loft's rail has about half as many posts, and stouter ones. From outside, nothing changes.
+- **The armchair and the growth bed (t9s30m):** FUR-004 and FUR-002, sculpted in Meshy for 60 credits, then thinned, re-dyed and re-corded by `soft.py` into `cottage-soft.js`. The chair is 5,540 triangles, used twice, and the bed is 6,819. No picture maps: they wear the room's own felt. The cushion and the willow basket are made in code, because Meshy's went lumpy and thorny once thinned. The throw is a separate piece, to tuck over whoever sleeps there. The originals and [their record](../../assets/cottage-soft/asset-record.json) are in `assets/cottage-soft/`.
 - **Left out:** the plan also has a letter board, a framed certificate, height marks and a log basket. The task didn't ask for them.
-- **Better from Meshy, one day:** the armchair and the cookstove. They're the two pieces where softness or fine casting would show most.
 - **Short of the sheets, inside:** the chimney outside doesn't stand over the hearth inside. That's how the big cutaway paints it too, so it stays. The inside of the hearth isn't as dark as painted. The views out of the windows are flat pictures.
 - **Weight,** in triangles and separate drawings for one picture, grass and shadow included:
 
@@ -167,12 +167,12 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 | Spring | 400,000 in 50 |
 | Autumn | 401,000 in 50 |
 | Summer twilight | 415,000 in 60 |
-| Summer, front open, furnished | 469,000 in 57 |
-| Winter, front open, furnished | 412,000 in 57 |
-| Summer twilight, front open, furnished | 470,000 in 67 |
-| Summer, roof lifted, furnished | 573,000 in 71 |
-| Summer, front open, doll in the loft | 673,000 in 71 |
-| Summer, arrival, the door open | 532,000 in 70 |
+| Summer, front open, furnished | 477,000 in 57 |
+| Winter, front open, furnished | 420,000 in 57 |
+| Summer twilight, front open, furnished | 477,000 in 67 |
+| Summer, roof lifted, furnished | 580,000 in 71 |
+| Summer, front open, doll in the loft | 681,000 in 71 |
+| Summer, arrival, the door open | 538,000 in 70 |
 | Summer, with both of them on the steps | 1,047,000 in 101 |
 
   The furnished rooms were to stay under about 580,000 in 70, and do, but for one drawing with the roof lifted. To get there, the lifted roof's stitches are simpler, since they're seen from farther off. The doll is most of the extra where there is one. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.

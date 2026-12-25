@@ -6,7 +6,7 @@
 // where ARC-012 puts it leaves 1.05 m to stand in. So the loft is at LOFT.deck, its edge is a hand's width nearer the middle,
 // and the stair's last flight climbs on toward the middle of the room, into a notch in the loft, before it arrives. WALK is every spot a
 // 1.7 m doll has to stand on, and check.mjs measures the room over each one.
-import { SIZE, OPENINGS, RING, wallAt, overhead, draw } from './cottage.js';
+import { SIZE, OPENINGS, RING, wallAt, overhead, INNER, draw } from './cottage.js';
 import { smooth } from './nest.js';
 const { TAU, RAD, mix, clamp, ease, add, sub, dot, norm, cross, lerp, lin, hash, noise, seeded, fresh, grid, sweep, ball, lathe, HERE, to, inside, bar, round, outline, stone, casing, star, planks, grained, at, flat, Q, HONEY, STONE, BRASS, GOLD, IRON, ROSE } = draw;
 
@@ -180,7 +180,7 @@ export function washDoor() { const o = fresh(); planks(o, { ...HERE, o: [0.012, 
   bar(o, [0.98, 1.02, 1.06].map(y => [DOOR.w - 0.11, y, 0.036]), 0.022, 0.012, IRON, { first: [1, 0, 0] }); sweep(o, draw.along([[DOOR.w - 0.11, 1.0, 0.05], [DOOR.w - 0.17, 1.0, 0.056], [DOOR.w - 0.22, 0.995, 0.05]], 0.011), { around: 6, colour: () => IRON, caps: IRON }); for (const y of [0.35, 1.42]) bar(o, [0.02, 0.17, 0.32].map(x => [x, y, 0.024]), 0.020, 0.010, IRON, { first: [0, 1, 0] }); return smooth(o); }
 
 // ---------- trim. A picture rail all the way round, a skirting, and honey wood lining every window's depth ----------
-const RAIL = 2.065, GAPS = [[-4.4, 4.4], [OPENINGS[1].at - 14, OPENINGS[1].at + 14], [276 - 9.5, 276 + 9.5], [WASH.from - 1, HEARTH.at + 21]], FEET = [[-12, 12], [FROM - 0.5, TURN], [WASH.from - 0.5, WASH.to + 0.5], [HEARTH.at - 19, HEARTH.at + 21]];
+const RAIL = 2.065, GAPS = [[-14.2, 14.2], [OPENINGS[1].at - 14, OPENINGS[1].at + 14], [276 - 9.5, 276 + 9.5], [WASH.from - 1, HEARTH.at + 21]], FEET = [[-14.2, 14.2], [FROM - 0.5, TURN], [WASH.from - 0.5, WASH.to + 0.5], [HEARTH.at - 19, HEARTH.at + 21]];
 const spans = (from, to_, gaps) => { let L = [[from, to_]]; for (const [a, b] of gaps) L = L.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, a], [b, y]].filter(([p, q]) => q - p > 2)); return L; };
 /** front: the part on the wall that comes away. Otherwise everything that stays. */
 export function trim(front) {
@@ -189,7 +189,7 @@ export function trim(front) {
   for (const q of OPENINGS) if (q.id !== 'door' && !!q.front === front) { const F = flat(q.id), P = outline(q, 0.005, 48), z = [-0.10, -SIZE.thick - 0.10]; grid(o, P.length - 1, 1, (j, i) => ({ p: to(F, [...P[j], z[i]]), uv: [i * 0.25, j * 0.06], c: calm(i * 0.25, j * 0.3, s).map(v => v * mix(1.30, 1.45, i)) }), m => sub(to(F, [0, q.kind === 'round' ? 0 : q.h / 2, 0]), m)); s++;
     const low = q.kind === 'round' ? -q.w / 2 - 0.10 : -0.10, w = q.kind === 'round' ? q.w * 0.42 : q.w / 2 + 0.16; bar(o, [-1, -0.4, 0.4, 1].map(x => to(F, [x * w, low, -SIZE.thick - 0.13])), 0.120, 0.030, deep(1.04, s++), { first: F.y }); }
   // round the front door, the same honey frame the entry painting has, and wood to fill the wall's edge behind it
-  if (front) { const F = flat('door'), q = Q('door'), z = -SIZE.thick; casing(o, F, { ...q, w: q.w + 0.10, h: q.h + 0.05 }, 0.066, 0.10, 650, z - 0.02); const A = outline(q, 0.015, 48), B = outline(q, 0.11, 48); grid(o, 48, 1, (j, i) => ({ p: to(F, [...(i ? B : A)[Math.min(j, A.length - 1)], z - 0.055]), uv: [j * 0.06, i * 0.1], c: HONEY[1].map(v => v * 0.75) }), () => F.z.map(v => -v)); }
+  if (front) { const F = flat('door'), z = -SIZE.thick; casing(o, F, INNER, 0.066, 0.10, 650, z - 0.04); const A = outline(INNER, 0.015, 48), B = outline(INNER, 0.11, 48); grid(o, 48, 1, (j, i) => ({ p: to(F, [...(i ? B : A)[Math.min(j, A.length - 1)], z - 0.055]), uv: [j * 0.06, i * 0.1], c: HONEY[1].map(v => v * 0.75) }), () => F.z.map(v => -v)); }
   if (!front) { const F = washroom(); casing(o, F, { kind: 'arch', w: DOOR.w, h: DOOR.h }, 0.042, 0.055, 640, 0.005); }
   return smooth(o);
 }

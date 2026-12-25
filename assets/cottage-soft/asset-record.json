@@ -1,0 +1,106 @@
+{
+  "assetId": "FUR-004-armchair-and-FUR-002-growth-bed",
+  "sourceRevision": "concept-art/places/COL-014-overview-r01.png sha256 adadaa01aea953bffe3a810b5d0712df03899d187602bf8f9321f48a1361a7c9; concept-art/places/FUR-002-growth-bed-r01.png sha256 46151250104db4eee2da3225a1e9e037933e6a2132262c612f82dbd70082c034 (approved concept art)",
+  "route": "Hybrid: one Meshy sculpt each, thinned, re-dyed and re-corded by experiments/lookdev-room/soft.py. The cushion, the willow basket and the throw are made in code (cottage-things.js).",
+  "intent": {
+    "requiredGaps": [
+      "open floor under the chair, between its four feet",
+      "seat clear between the arms",
+      "bed hollow inside its rim"
+    ],
+    "allowedConnections": [
+      "cushion resting on the seat",
+      "throw resting on the bed's rim",
+      "cord sewn to the chair"
+    ],
+    "movingParts": [
+      "the throw, kept apart so it can be tucked over a sleeping companion"
+    ],
+    "rangeOfMotion": [
+      "none yet"
+    ],
+    "targetCamera": "The open cottage from the path, and close up",
+    "budgetBasis": "Task t9s30m: the furnished cottage near 580,000 triangles and 70 drawings. The chair is 5,540 and is used twice. The bed is 6,819."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 25, 2026. The bed was sculpted without its throw, so nothing that moves was ever joined.",
+      "evidence": [
+        "concept-art/places/COL-014-overview-r01.png",
+        "concept-art/places/FUR-002-growth-bed-r01.png",
+        "assets/cottage-soft/reference/armchair.jpg",
+        "assets/cottage-soft/reference/growth-bed.jpg",
+        "experiments/lookdev-room/cut_soft.py"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "The feet stand apart, the seat is open between the arms, and the bed is hollow. Faces nobody can see were dropped, so neither is one closed surface. check.mjs tests that they clear the walls and everything round them.",
+      "evidence": [
+        "experiments/lookdev-room/soft.py",
+        "experiments/lookdev-room/cottage-soft.js",
+        "experiments/lookdev-room/check.mjs",
+        "assets/cottage-soft/beside-the-art.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "not-applicable",
+      "note": "Furniture that stands still. The throw will need this gate when a companion sleeps under it."
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "Drawn in the look-dev room, whose buttons pass on a phone-sized page in a desktop browser. Not timed on a real phone. Not in the game. Serena said yes to putting them in the house on December 25, 2026, from the picture beside the art; she hasn't seen them on the page yet.",
+      "evidence": [
+        "assets/cottage-soft/beside-the-art.jpg",
+        "experiments/lookdev-room/phone.cjs"
+      ]
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/cottage-soft/meshy/armchair-01a2ae44-13d2/model.glb.xz",
+      "sha256": "0885f0ae7f5aa9d9940d064d1395ac48aa2ef15dab870324f3604533830fcaf4"
+    },
+    "secondMaster": {
+      "path": "assets/cottage-soft/meshy/growth-bed-01a2ae44-19e2/model.glb.xz",
+      "sha256": "5c9b94867a76d11c8900e192d2f5ea2fcf5e96b548ff7bd20691806e007579ac"
+    },
+    "runtime": {
+      "path": "experiments/lookdev-room/cottage-soft.js",
+      "sha256": "fa933655f20c8d781c37776a867c805b0a6470a9cca1110627f080988c14cca0"
+    }
+  },
+  "checkpoints": [],
+  "failures": [
+    "The sculpted willow went to thorns once thinned for a phone, so the basket is woven in code on the sculpt's outline.",
+    "The sculpted cushion went lumpy, so it's sewn in code: twelve segments and a button.",
+    "The sculpted cord frayed. It was ironed flat and new cord laid along the same lines, and round the back as COL-014 paints it."
+  ],
+  "measurements": {
+    "credits": 60,
+    "elapsedMinutes": null,
+    "repairAttempts": 3
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "concept-art/places/COL-014-overview-r01.png and FUR-002-growth-bed-r01.png",
+    "materialRecipes": [
+      "the room's own wool felt, rose and cream dyes",
+      "the room's honey wood for the feet and the willow",
+      "cream knit for the throw"
+    ],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {
+      "shade": "soft shade per point, from soft.py"
+    },
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "look-dev room: daylight, twilight, arrival",
+    "comparisonEvidence": [
+      "assets/cottage-soft/beside-the-art.jpg"
+    ],
+    "deviceMeasurements": null
+  }
+}

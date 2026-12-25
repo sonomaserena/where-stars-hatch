@@ -1,0 +1,24 @@
+{
+ "id": "01a2ae44-19e2-737c-aa56-c61b02bd439b",
+ "type": "image-to-3d",
+ "prop": "growth bed",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 30,
+ "date": "2026-12-25",
+ "input": {
+  "ai_model": "latest (meshy-7.5 that day)",
+  "texture_model": "meshy-7",
+  "should_remesh": false,
+  "enable_pbr": false,
+  "images": [
+   "assets/cottage-soft/reference/growth-bed.jpg"
+  ]
+ },
+ "output": {
+  "file": "assets/cottage-soft/meshy/growth-bed-01a2ae44-19e2/model.glb.xz",
+  "triangles": 4254330,
+  "unpackedBytes": 132866672,
+  "unpackedSha256": "7ad21c464ab01dbb12d2ac26673f914a2df0d870192a286fefa812e0b3928541"
+ }
+}
