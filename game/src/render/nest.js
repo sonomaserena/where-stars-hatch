@@ -29,11 +29,11 @@ function glowPicture(g, n, shadow) {
 
 const FORK = [0.055, 1.36, 0.31];      // where the telescope's tube is held, in its own metres
 // cloth: render/cloth.js. layer: the one the house is drawn in, with the land's sun on it. shade: the layer that throws shadows and is never drawn.
-// air: the everyday layer, where smoke and rain go so they pass in front of people as well
+// air: the everyday layer, where smoke goes so it passes in front of people as well
 export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
   const device = app.graphicsDevice, make = cloth.make, root = new pc.Entity('the Nest'), house = new pc.Entity('house'), F = NEST.frame, q = basisQuat(F.u, F.f), turn = new pc.Quat(q[0], q[1], q[2], q[3]);
   root.setPosition(...F.o); root.setRotation(turn); app.root.addChild(root); root.addChild(house); house.setLocalPosition(0, STEP, 0);
-  const tiers = [], chairs = [], wanted = [], smoke = [], ends = [], C = {}, middle = v.add(F.o, v.mul(F.u, 1.9)); let pack, season = 'summer', now = null, level = 3, seen = true, strands = 0, open = 0, sheets = null, lastGlow = -1, wet = null, showing = true;
+  const tiers = [], chairs = [], wanted = [], smoke = [], ends = [], C = {}, middle = v.add(F.o, v.mul(F.u, 1.9)); let pack, season = 'summer', now = null, level = 3, seen = true, strands = 0, open = 0, lastGlow = -1, wet = null, showing = true;
   const E = (name, parent = house, at = [0, 0, 0], deg = 0) => { const e = new pc.Entity(name); e.setLocalPosition(...at); e.setLocalEulerAngles(0, deg, 0); parent.addChild(e); return e; };
   const meshOf = d => { const m = new pc.Mesh(device); m.setPositions(d.positions); m.setNormals(d.normals); m.setUvs(0, d.uvs); m.setUvs(1, d.uvs); m.setColors32(d.colors); m.setIndices(d.indices); m.update(); return m; };
   const draw = (mi, parent, on = layer, casts = false) => { const e = new pc.Entity(); e.addComponent('render', { meshInstances: [mi], castShadows: casts, receiveShadows: !casts, layers: [on.id] }); parent.addChild(e); return e; };
@@ -109,25 +109,17 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
     C.breath = airy({ emissive: new pc.Color(0.8, 0.82, 0.92), opacity: 0.5, opacityMapChannel: 'a', opacityMap: picture(64, (g, n) => { const l = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); l.addColorStop(0, 'rgba(255,255,255,.55)'); l.addColorStop(0.5, 'rgba(255,255,255,.22)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, n, n); }) }); C.smoke = E('smoke');
     for (let i = 0; i < 22; i++) { const e = new pc.Entity('puff'); e.addComponent('render', { type: 'plane', material: C.breath, castShadows: false, receiveShadows: false, layers: [air.id] }); C.smoke.addChild(e); smoke.push({ e, t: i / 22 }); }
   }
-  // rain in threads, or snow in little pats, over the top of the hill: two still sheets that take turns falling
-  function weather() {
-    const cold = season === 'winter', r = seeded(9), pos = [], idx = [], N = cold ? 1100 : 1300, high = cold ? 6 : 5, box = () => [(r() - 0.5) * 17, r() * high, r() * 13 - 4];
-    for (let i = 0; i < N; i++) { const [x, y, z] = box(); if (!cold) { const l = 0.10 + r() * 0.12; pos.push(x, y, z, x + 0.012, y + l, z); continue; } const s = 0.009 + 0.011 * r() ** 2, f = pos.length / 3; for (let j = 0; j < 12; j++) { const up = j ? j === 11 ? -1 : j < 6 ? 0.447 : -0.447 : 1, a = (j - 1) % 5 * 1.2566 + (j > 5 ? 0.628 : 0), w = Math.sqrt(1 - up * up); pos.push(x + Math.cos(a) * w * s, y + up * s, z + Math.sin(a) * w * s); } for (let k = 0; k < 5; k++) { const a = 1 + k, b = 1 + (k + 1) % 5, c = 6 + k, e = 6 + (k + 1) % 5; for (const t of [[0, b, a], [a, b, c], [b, e, c], [11, c, e]]) idx.push(...t.map(q => f + q)); } }
-    const m = new pc.Mesh(device); m.setPositions(pos); if (cold) m.setIndices(idx); m.update(cold ? pc.PRIMITIVE_TRIANGLES : pc.PRIMITIVE_LINES); const mat = airy({ emissive: cold ? new pc.Color(0.97, 0.97, 1) : new pc.Color(0.85, 0.88, 1), opacity: cold ? 0.95 : 0.3 }), e = E('weather', root, [0, -0.6, 0]);
-    sheets = { e, high, rate: cold ? 0.34 : 5.5, two: [0, high].map(y => { const s = draw(new pc.MeshInstance(m, mat), e, air); s.render.receiveShadows = false; s.setLocalPosition(0, y, 0); return s; }) };
-  }
   function set(name, n, quiet) {
     const s = MOMENTS[name] || MOMENTS.out, key = name + n; if (key === now) return; const first = now === null; now = key; strands = n; C.state = s; C.strands.show(); if (first || quiet) open = s.open ? 1 : 0;
     for (const k in C.panes) C.panes[k].e.enabled = k === (!s.lit ? 'linen' : s.shadow ? 'reading' : 'lit'); C.glow.enabled = !!s.lit; C.spill.enabled = !!s.open; C.smoke.enabled = !!s.smoke; C.boots.enabled = !!s.boots;
-    if (s.weather && !sheets) weather(); if (sheets) sheets.e.enabled = !!s.weather; const damp = s.weather && season !== 'winter' ? 1 : 0; if (damp !== wet) { wet = damp; cloth.wet(damp); }
   }
   let made = false;
   return {
     /** bytes, stone and brass: nest.bin, boulder.glb and telescope.jpg, in assets/nest/garden. The cloths have to be here already (CLOTHS) */
     async open(bytes, stone, brass, when) { season = when; await build(bytes, stone, brass); made = true; }, get ready() { return made && !wanted.length; },
     /** moment: one of core/nest.js's MOMENTS. strands: how many have been given. glow: how bright the garden's lamps are, which says how late it is */
-    step(dt, { moment = 'out', strands: n = 0, glow = 0.25, tilt = 0, quiet = false }) {
-      if (!made) return; set(moment, n, quiet); C.tip.setLocalEulerAngles(-tilt / RAD, tilt * 2 / RAD, 0);
+    step(dt, { moment = 'out', strands: n = 0, glow = 0.25, tilt = 0, damp = 0, quiet = false }) {
+      if (!made) return; set(moment, n, quiet); const soaked = damp > 0.5 && season !== 'winter' ? 1 : 0; if (soaked !== wet) { wet = soaked; cloth.wet(soaked); } C.tip.setLocalEulerAngles(-tilt / RAD, tilt * 2 / RAD, 0);
       const c = camera.getPosition(), eye = [c.x, c.y, c.z], far = v.len(v.sub(eye, middle)), high = v.len(eye), down = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))), under = down + Math.acos(RADIUS / (RADIUS + TOP + 0.2)) + 0.36, cam = camera.camera, fov = cam.horizontalFov ? 2 / RAD * Math.atan(Math.tan(cam.fov * RAD / 2) / cam.aspectRatio) : cam.fov;      // over the horizon, nothing of it is drawn
       for (const c of chairs) { const see = dist(v.norm(eye), c.n) < (down + 0.62) * RADIUS; if (c.e.enabled !== see) c.e.enabled = see; const k = see ? weightAt(v.len(v.sub(eye, c.at)), fov, c.level) : c.level; if (k !== c.level) { c.level = k; for (const t of c.ts) t.set(k); } }
       if (wanted.length) { const [t, k] = wanted.shift(); t.build(k); }
@@ -135,7 +127,6 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
       const next = weightAt(far, fov, level); if (next !== level) { level = next; wanted.splice(0, wanted.length, ...wanted.filter(([t]) => chairs.some(c => c.ts.includes(t)))); for (const t of tiers) t.set(level); }
       const s = C.state, late = ease(0.6, 1.15, glow); if (Math.abs(late - lastGlow) > 0.01) { lastGlow = late; C.glow.light.intensity = mix(0.35, 0.60, late); C.breath.emissive = new pc.Color(mix(0.72, 0.42, late), mix(0.75, 0.46, late), mix(0.84, 0.66, late)); C.breath.update(); }
       const want = s.open ? 1 : 0; open = quiet ? want : open + Math.max(-dt * 0.8, Math.min(dt * 0.8, want - open)); C.hinge.setLocalEulerAngles(0, 97 * ease(0, 0.8, open), 0); C.inside.enabled = open > 0.01; C.drape.setLocalScale(mix(0.22, 1, ease(0.55, 1, open)), 1, 1);
-      if (sheets?.e.enabled && !quiet) for (const [i, e] of sheets.two.entries()) { let y = e.getLocalPosition().y - dt * sheets.rate; if (y < -sheets.high) y += sheets.high * 2; e.setLocalPosition(sheets.rate < 1 ? Math.sin(y * 1.1 + i) * 0.12 : 0, y, 0); }
       // smoke climbs slowly and wanders. With motion turned down it hangs still
       if (C.smoke.enabled) { const r = camera.getRotation(); for (const p of smoke) { if (!quiet) p.t = (p.t + dt / 11) % 1; const t = p.t, k = 0.15 + 0.34 * t, a = 7.5 * t; p.e.setLocalPosition(SMOKE[0] + 0.17 * ease(0, 0.4, t) * Math.sin(a) + 0.22 * t * t, SMOKE[1] - 0.06 + 1.35 * t, SMOKE[2]); p.e.setLocalScale(k, k, k); p.e.setRotation(r); p.e.rotateLocal(90, 0, 0); p.e.render.meshInstances[0].setParameter('material_opacity', 0.52 * ease(0, 0.10, t) * (1 - ease(0.35, 1, t))); } }
     },

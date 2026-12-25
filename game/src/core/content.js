@@ -288,6 +288,9 @@ export const HINTS = {
 
 // Growing up (design 5, "Budling"). Like its other lines, these say what it does, never what it feels,
 // and nothing explains the wing buds.
+// a wet day (D-128). It's Mrs. Birdsong who's in
+export const WEATHER = { rain: 'It’s raining. There’s a window lit up on the hill.', snow: 'It’s snowing. There’s a window lit up on the hill.', rainOver: 'The rain has stopped.', snowOver: 'The snow has stopped.' };
+
 export const GROWTH = {
   sleepy: n => `${n} yawns, so wide its ears go back. It blinks at you slowly, then looks towards home.`,
   waits: 'It sits down on the path to wait for you, eyes half shut.',

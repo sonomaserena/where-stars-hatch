@@ -21,7 +21,8 @@ import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, mixSky, MORNING, WET, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { TRIP, homeward } from './felt-frog.js';
-import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH } from './content.js';
+import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER } from './content.js';
+import { createWeather } from './weather.js';
 import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
 import { quirksOf } from './quirks.js';
 import { FEELS, feeling } from './feelings.js';
@@ -57,7 +58,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', stroll }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', weather: heldWeather = 'dry', stroll }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -152,9 +153,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   if (garden.hatched?.growth?.sleepy && !garden.hatched.growth.tucked && stageOf(garden.hatched) === 'hatchling') visit.sleepyAt = 12;
   // Mrs. Birdsong's evening on the hill (hill.js); the game's clock is tonight's real date for her telescope
-  let wet = 0;
+  const weather = createWeather({ date: new Date(now), visits: heldNest ? 0 : garden.visits, held: heldNest ? '' : heldWeather });
   // at home is the Test room's word for now; every ordinary evening she's out, and the house is dark (nest.js)
-  const birdsong = createBirdsong({ garden, visit, emit, rand, stroll, hold: heldTalk, home: MOMENTS[heldNest]?.home ? heldNest : '', now: () => now + visit.time * 1000 });
+  const birdsong = createBirdsong({ garden, visit, emit, rand, stroll, hold: heldTalk, home: MOMENTS[heldNest]?.home ? heldNest : weather.wet ? 'reading' : '', now: () => now + visit.time * 1000 });
   // Button, who rides on her hat and does as he pleases (songbird.js)
   const button = createButton({ garden, visit, emit, rand, season, birdsong, reducedMotion, hold: heldButton });
   // the orchard on the path home, in the real season (D-023)
@@ -761,8 +762,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (visit.dayAt != null && visit.time > visit.dayAt) { if (!visit.saidDay) { visit.saidDay = true; caption(GROWTH.day); } visit.morning = Math.max(0, visit.morning - dt / 10); }
     if (visit.morning <= 0) visit.hour = Math.min(EVENING.hold, visit.hour + rate * dt);
     visit.blanket += ((visit.blanketTo || 0) - visit.blanket) * Math.min(1, dt * 3);
-    if (heldNest) wet = MOMENTS[birdsong.home]?.weather ? 1 : Math.max(0, wet - dt / 8);      // it clears as she comes out
-    const sky = mixSky(mixSky(skyAt(visit.hour), MORNING, smooth(visit.morning)), WET, smooth(wet) * 0.85);
+    weather.update(dt, visit.hour, heldNest ? !!MOMENTS[birdsong.home]?.weather : null);      // it clears as she comes out
+    if (weather.wet && !visit.saidWet && weather.falling && visit.time > 14) { visit.saidWet = true; caption(WEATHER[season === 'winter' ? 'snow' : 'rain']); }
+    if (visit.saidWet && !weather.falling && !visit.saidDry) { visit.saidDry = true; caption(WEATHER[season === 'winter' ? 'snowOver' : 'rainOver']); }
+    const sky = mixSky(mixSky(skyAt(visit.hour), MORNING, smooth(visit.morning)), WET, smooth(weather.damp) * 0.85);
 
     // the frog sits on the lily from dusk, croaking now and then
     const wasVisible = frog.visible;
@@ -1495,7 +1498,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const wide = cam.view === 'planet';
     frame.angler.show = wide || dist(player.w.n, PLACES.dock) < 9;
     frame.birdsong.show = !birdsong.home && (wide || dist(player.w.n, PLACES.hill) < 9);
-    frame.nest = { moment: birdsong.home || !MOMENTS[heldNest]?.home ? heldNest || 'out' : 'out', strands: strandsOf(garden) };
+    frame.weather = { fall: weather.fall, damp: weather.damp, n: player.w.n, show: cam.view !== 'planet' };
+    frame.nest = { moment: heldNest ? (birdsong.home || !MOMENTS[heldNest]?.home ? heldNest : 'out') : birdsong.home || 'out', strands: strandsOf(garden) };
     frame.button = button.frame(); frame.button.show = frame.birdsong.show;
     frame.orchard = orchard.frame(); frame.player.holding = orchard.held ? 'apple' : null;
     frame.action = action();

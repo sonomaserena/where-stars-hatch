@@ -14,6 +14,7 @@ import { actor } from './acting.js';
 import { meadowStudio } from './meadow.js';
 import { groveStudio } from './grove.js';
 import { clothStudio } from './cloth.js';
+import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
@@ -165,7 +166,7 @@ export function createRenderer(canvas) {
   let base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
   const felt = feltStudio(app, camera, FOV);
-  const growing = { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
+  const growing = { BLEND_NORMAL, StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
   const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
 
   // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
@@ -267,6 +268,8 @@ export function createRenderer(canvas) {
     // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
     dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
+    // rain and snow, round the player (D-128)
+    weather: weatherStudio(app, growing, app.scene.layers.getLayerByName('World')),
     // plain stand-in trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
     addTrees(list, at = [], hedge = null) {
       const mat = material('lit');

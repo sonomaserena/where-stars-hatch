@@ -270,7 +270,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = familyOf(garden);
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog, talk: TRY.talk, nest: TRY.nest } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -667,7 +667,8 @@ function draw(f, dt = 1 / 60) {
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const c = window.__wsh.debugCam || f.camera;  // a fixed camera for local layout checks only
   R.setCamera(c.pos, c.target, c.up);
-  const s = f.sky; P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, quiet: reduced() });
+  const s = f.sky; P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
+  if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
   skyCss(s);
   ambientPatch.show(!reduced() && (SEASON !== 'summer' || s.stars > 0.25));

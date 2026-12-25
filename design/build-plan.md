@@ -114,7 +114,7 @@ The world stops being a stage set. Weather, seasons, animals and plants carry on
 | 4.2 | Flowers, fungi and woodland plants | **Partly built.** The Moonbell and Cosmos models are approved as art. Neither is in the garden |
 | 4.3 | Four seasons, and a night of its own for each | **Partly built.** Colours, simple decorations and summer fireflies change with the date. The real pieces and the special nights don't exist |
 | 4.4 | [Light and sky](game-design.md#light-sky-and-sound): the pair's own stars, meteors, the dawn rim | **Partly built.** Dusk, night, the real Moon and a first starry sky are in. The Little Universe view, one of the [three ways to look](game-design.md#three-ways-to-look), gets its finish in 4.16 |
-| 4.5 | Weather, then puddles | **Planned** |
+| 4.5 | Weather, then puddles | **Partly built.** Rain and snow fall over the whole planet, about one day in four, and clear at dusk ([D-128](decisions.md#d-128--rain-and-snow)). Still to come: puddles, the sound, sheltering under the trees and porches, and the Angler's rainy-day ways |
 | 4.6 | Sixteen kinds of wildlife | **Partly built.** The frog and simple fireflies |
 | 4.7 | [Residents with days of their own](game-design.md#a-world-that-goes-on-without-you) | **Partly built.** Mrs. Birdsong's evening and the Angler's snag nights |
 | 4.8 | Real recorded sounds for each place | **Planned.** Outdoors, sounds are still made in code |

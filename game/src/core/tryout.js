@@ -43,6 +43,7 @@ export const CHOICES = {
   light: ['Light', [['afternoon', 'Late afternoon'], ['sunset', 'Sunset'], ['dusk', 'Dusk'], ['night', 'Night'], ['morning', 'Morning']]],
   clock: ['Time', [['hold', 'Hold the light still'], ['pass', 'Let the evening pass']]],
   moon: ['Moon', [['half', 'Half Moon'], ['crescent', 'Crescent'], ['full', 'Full Moon'], ['none', 'No Moon']]],
+  weather: ['Weather', [['', 'Whatever the day brings'], ['dry', 'Dry'], ['wet', 'Rain, or snow in winter']]],
   nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening']]],
   strands: ['Friends’ yarn in its roof', Array.from({ length: MOST_STRANDS + 1 }, (_, n) => [String(n), n ? n + (n > 1 ? ' strands' : ' strand') : 'None yet'])],
   evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
@@ -61,7 +62,7 @@ export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
   ['You', ['tone']],
-  ['The garden', ['season', 'light', 'clock', 'moon']],
+  ['The garden', ['season', 'weather', 'light', 'clock', 'moon']],
   ['The Nest', ['nest', 'strands']],
   ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
 ];

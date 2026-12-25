@@ -1184,3 +1184,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **What the phone draws:** about the same as before on three of the four walks and a little more on the way to the dock. The view of the whole planet draws about 40% more. [Pictures from the walks](look-check/2026-12-25-bigger-planet.jpg).
 - **The little one:** the way home round the Nest is worked out from anywhere on the planet. It no longer sets off for the hill while you're walking over to sit down, and one who loves the jetty goes there when you stand at its end.
 - **Not measured:** its speed on a real phone.
+
+## D-128 · Rain and snow
+
+**December 25, 2026.** The first half of the weather (build plan 4.5).
+
+- **About one day in four is wet,** the same day for everybody. In winter it snows. A new garden's first few visits are always dry.
+- **It falls everywhere on the planet.** It's already coming down when you arrive, under a grey light, and it clears at dusk.
+- **Mrs. Birdsong reads in the Nest** while it falls, with her window lit and her boots on the step, and walks out to her chair when it stops ([D-101](#d-101--the-nest-and-where-the-angler-goes)). [Pictures](look-check/2026-12-25-rain-and-snow.jpg).
+- **In the Test room,** The garden has Weather: whatever the day brings, dry, or rain and snow. Asking to see Mrs. Birdsong keeps the day dry, unless you pick rain. With motion turned down it hangs still in the air.
+- **No sound yet.** Rain has to be a real recording ([D-057](#d-057--authentic-recordings-for-sounds-of-the-world)), and there isn't one chosen.
+- **Not in yet:** puddles, wet paths, rings on the pond, sheltering, and the Angler's rail that drips. **Not measured:** its speed on a real phone.
