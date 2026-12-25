@@ -68,7 +68,9 @@ export function loft() {
 // ---------- the stair ----------
 // a rail's line over the steps: along the lower run's open side, round the turn, and up either side of the upper flight
 const nose = i => i < LOWER ? STEPS[i].P[0] : STEPS[i].P[0], up = t => RISE * (8 + t / GO);
-export const CUPBOARD = { from: 70, to: 80 };
+export const CUPBOARD = { from: 70, to: 80, w: 0.23 };
+// how high it is at x across it: it comes down with the stair, toward the foot
+const under = x => 0.46 + 0.34 * (CUPBOARD.w - x) / 2 / CUPBOARD.w;
 export function stair() {
   const o = fresh(); let s = 300;
   STEPS.forEach((q, i) => {
@@ -87,26 +89,42 @@ export function stair() {
   for (let i = 0; i < LOWER * 2; i++) { const u = (i + 0.7) / (LOWER * 2), p = ring(mix(FROM, TURN, u), IN + 0.045), y = STEPS[Math.min(LOWER - 1, Math.floor(u * LOWER))].y; post(o, p[0], p[1], y, RISE * (1 + u * LOWER) + H - y - 0.02, 0.027, 1, i); }
   for (const [w, q] of [[-1, front], [1, back]]) { const line = t => { const [x, z] = beside(t, w * (WIDE / 2 - 0.035)); return [x, up(t) + RISE * 0.6 + H, z]; }, end = w < 0 ? [NEAR[0] - 0.05, LOFT.deck + LOFT.rail - 0.02, LOFT.edge - 0.03] : [FAR[0] + 0.045, LOFT.deck + LOFT.rail - 0.02, FAR[1] - 0.035]; hand([line(0.0), line(LONG * 0.35), line(LONG * 0.7), lerp(line(LONG), end, 0.6), end], s++); for (let i = 0; i < 10; i++) { const t = (i + 0.5) / 10 * LONG, [x, z] = beside(t, w * (WIDE / 2 - 0.035)), y = STEPS[8 + Math.floor(i / 2)].y; post(o, x, z, y, line(t)[1] - y - 0.02, 0.026, 1, i); } }
   { const w = [inner(2) - 0.05, -0.37], a = [...back]; hand([[a[0], RISE * 8 + H, a[1]], [w[0], RISE * 8 + H, w[1]]], s++); for (const p of dots([a[0], 0, a[1]], [w[0], 0, w[1]], 0.16)) post(o, p[0], p[2], RISE * 8, H - 0.02, 0.026); }
-  // the cupboard in its low end (FUR-018): planks cut to the slope, a wooden turn latch
-  { const F = nook(), w = 0.23, slope = x => 0.500 + 0.62 * (x + w); for (let b = 0; b < 4; b++) grid(o, 6, 6, (j, i) => { const v = [0, 0.05, 0.13, 0.5, 0.87, 0.95, 1][i], x = mix(-w, w, (b + v) / 4), y = mix(0.035, slope(x), j / 6), g = 1 - ease(0, 0.10, Math.min(v, 1 - v)); return { p: to(F, [x, y, 0.030 - 0.010 * g]), uv: [y, x], c: grained(y + b * 3, x * 30, b).map(c => c * mix(1.02, 0.45, g)) }; }, () => F.z);
-    const e = [[-w, 0.035], [w, 0.035], [w, slope(w)], [-w, slope(-w)]]; e.forEach((p, i) => { const q = e[(i + 1) % 4]; rod(o, [p, lerp([...p, 0], [...q, 0], 0.5), q].map(v => to(F, [v[0], v[1], 0.016])), 0.022, 0.020, s++, 0.86); }); rod(o, [[-0.205, 0.30, 0.045], [-0.15, 0.30, 0.050], [-0.105, 0.30, 0.045]].map(p => to(F, p)), 0.012, 0.015, s++, 0.7); }
+  // the cupboard in its low end (FUR-018): its frame, and inside, honey boards, a low shelf, and a rail with two bare hangers
+  { const F = nook(), w = CUPBOARD.w, D0 = -0.46, e = [[-w - 0.015, 0.012], [w + 0.015, 0.012], [w + 0.015, under(w) + 0.018], [-w - 0.015, under(-w) + 0.018]]; e.forEach((p, i) => { const q = e[(i + 1) % 4]; rod(o, [p, lerp([...p, 0], [...q, 0], 0.5), q].map(v => to(F, [v[0], v[1], 0.006])), 0.022, 0.020, s++, 0.86); });
+    const wall = (rows, cols, at, out, k) => grid(o, rows, cols, (j, i) => { const [x, y, z] = at(i / cols, j / rows); return { p: to(F, [x, y, z]), uv: [y + x, z], c: calm(x * 2 + z, y * 5, s).map(c => c * k * mix(0.62, 1, ease(D0, 0, z))) }; }, () => out);
+    for (const k of [-1, 1]) wall(3, 4, (u, v) => [k * w, mix(0.012, under(k * w), v), mix(D0, 0, u)], F.x.map(v => -v * k), 0.80); wall(4, 6, (u, v) => { const x = mix(-w, w, u); return [x, mix(0.012, under(x), v), D0]; }, F.z, 1.0); wall(3, 4, (u, v) => { const x = mix(-w, w, v); return [x, under(x), mix(D0, 0, u)]; }, [0, -1, 0], 0.55); wall(3, 4, (u, v) => [mix(-w, w, v), 0.014, mix(D0, 0, u)], [0, 1, 0], 0.9);
+    bar(o, [-w, 0, w].map(x => to(F, [x, 0.145, D0 / 2 - 0.02])), 0.185, 0.012, deep(1.05, s++), { first: F.y }); const y = 0.60; rod(o, [-w, -0.08, 0.055].map(x => to(F, [x, y, -0.20])), 0.010, 0.010, s++, 1.1);
+    for (const [x, t] of [[-0.155, 0.35], [-0.035, 0.12]]) { const G = { o: to(F, [x, y, -0.20]), x: norm(add(F.x.map(v => v * Math.cos(t)), F.z, Math.sin(t))), y: F.y, z: norm(add(F.z.map(v => v * Math.cos(t)), F.x, -Math.sin(t))) }; sweep(o, draw.along(draw.curve([[-0.012, 0.006, 0], [0, 0.017, 0], [0.012, 0.006, 0], [0.004, -0.016, 0], [0, -0.034, 0]], 10).map(p => to(G, p)), 0.0035), { around: 5, colour: () => BRASS }); rod(o, [[-0.056, -0.066, 0], [-0.03, -0.044, 0], [0, -0.034, 0], [0.03, -0.044, 0], [0.056, -0.066, 0]].map(p => to(G, p)), 0.006, 0.008, s++, 1.15); } }
   return smooth(o);
 }
 const nook = () => { const d = (CUPBOARD.from + CUPBOARD.to) / 2, p = ring(d, IN + 0.02), a = d * RAD; return { o: [p[0], 0, p[1]], x: [-Math.cos(a), 0, Math.sin(a)], y: [0, 1, 0], z: [-Math.sin(a), 0, -Math.cos(a)] }; };
-const GLASS = [0.0, 0.345];
-/** The round mirror on the cupboard, its painted rim of flowers, and every bit of metal indoors. */
-export function metal() {
-  const o = fresh(), F = inside(nook(), GLASS[0], GLASS[1], 0.034), R = 0.200, pale = lin('#d9dee3'), ringOf = (r, a, b, z, dye, n = 32) => sweep(o, [...Array(n + 1)].map((_, i) => { const t = i / n * TAU, d = [Math.cos(t), Math.sin(t)]; return { p: to(F, [d[0] * r, d[1] * r, z]), s: add(F.x.map(v => v * d[0]), F.y, d[1]), u: F.z, a, b }; }), { around: 7, colour: () => dye });
+const GLASS = [-0.018, 0.335], LEAF = { ...HERE, o: [CUPBOARD.w, 0, 0] };
+export const NOOK_HINGE = { ...nook(), at: to(nook(), [-CUPBOARD.w, 0, 0.014]), swing: -142 };      // hung on its tall side, it opens out into the room
+/** The cupboard's door, from its hinge: planks cut to the slope of the stair, a wooden turn latch, and the mirror's back boards. */
+export function nookDoor() {
+  const o = fresh(), F = LEAF, w = CUPBOARD.w - 0.006, high = x => under(x) - 0.010, y0 = 0.030; for (let b = 0; b < 4; b++) grid(o, 6, 6, (j, i) => { const v = [0, 0.05, 0.13, 0.5, 0.87, 0.95, 1][i], x = mix(-w, w, (b + v) / 4), y = mix(y0, high(x), j / 6), g = 1 - ease(0, 0.10, Math.min(v, 1 - v)); return { p: to(F, [x, y, 0.016 - 0.008 * g]), uv: [y, x], c: grained(y + b * 3, x * 30, b).map(c => c * mix(1.02, 0.45, g)) }; }, () => F.z);
+  grid(o, 4, 4, (j, i) => { const x = mix(-w, w, i / 4), y = mix(y0, high(x), j / 4); return { p: to(F, [x, y, -0.012]), uv: [y, x], c: calm(y, x * 20, 9).map(c => c * 0.9) }; }, () => F.z.map(v => -v)); const E = [[-w, y0], [w, y0], [w, high(w)], [-w, high(-w)], [-w, y0]]; for (let i = 0; i < 4; i++) grid(o, 1, 2, (j, n) => { const p = lerp([...E[i], 0], [...E[i + 1], 0], n / 2); return { p: to(F, [p[0], p[1], j ? 0.010 : -0.012]), uv: [n * 0.2, j * 0.03], c: HONEY[1].map(c => c * 0.8) }; }, () => { const d = sub([...E[i + 1], 0], [...E[i], 0]); return to({ ...F, o: [0, 0, 0] }, [d[1], -d[0], 0]); });
+  for (const y of [0.12, 0.42]) bar(o, [-w + 0.03, 0, w - 0.03].map(x => to(F, [x, y, -0.020])), 0.010, 0.026, deep(0.95, 330 + y), { first: F.y });
+  rod(o, [[0.215, 0.27, 0.030], [0.180, 0.27, 0.036], [0.145, 0.27, 0.030]].map(p => to(F, p)), 0.012, 0.014, 335, 0.7); return smooth(o);
+}
+/** What shines on it: the round mirror, its painted rim of flowers, two hinges and the knob. */
+export function nookMirror() {
+  const o = fresh(), F = inside(LEAF, GLASS[0], GLASS[1], 0.020), R = 0.200, pale = lin('#d9dee3'), ringOf = (r, a, b, z, dye, n = 32) => sweep(o, [...Array(n + 1)].map((_, i) => { const t = i / n * TAU, d = [Math.cos(t), Math.sin(t)]; return { p: to(F, [d[0] * r, d[1] * r, z]), s: add(F.x.map(v => v * d[0]), F.y, d[1]), u: F.z, a, b }; }), { around: 7, colour: () => dye });
   grid(o, 3, 32, (j, i) => { const r = R * 0.86 * j / 3, t = i / 32 * TAU; return { p: to(F, [Math.cos(t) * r, Math.sin(t) * r, 0.006]), uv: [Math.cos(t) * r, Math.sin(t) * r], c: pale.map(v => v * mix(1.05, 0.72, j / 3) * (0.94 + 0.12 * ease(-0.1, 0.1, Math.sin(t + 0.8) * r))) }; }, () => F.z); ringOf(R * 0.93, 0.024, 0.017, 0.008, lin('#e9c9a6'));
   for (let i = 0; i < 12; i++) { const t = i / 12 * TAU, c = [Math.cos(t) * R * 0.93, Math.sin(t) * R * 0.93, 0.026], dye = [ROSE, lin('#a99bc9'), lin('#d49a9c')][i % 3]; for (let k = 0; k < 5; k++) { const a = k / 5 * TAU + i; ball(o, to(F, [c[0] + Math.cos(a) * 0.012, c[1] + Math.sin(a) * 0.012, c[2]]), 0.0085, dye, 3); } ball(o, to(F, add(c, [0, 0, 0.004])), 0.006, GOLD, 3); }
-  ball(o, to(nook(), [-0.165, 0.42, 0.058]), 0.019, BRASS, 5);
+  ball(o, to(LEAF, [0.195, 0.19, 0.034]), 0.015, BRASS, 5); for (const y of [0.13, 0.62]) bar(o, [y - 0.03, y, y + 0.03].map(v => [0.006, v, 0.014]), 0.008, 0.008, BRASS, { first: [1, 0, 0] }); return smooth(o);
+}
+/** Every bit of metal indoors that stays put. */
+export function metal() {
+  const o = fresh();
   // the iron fireback, arched, at the back of the inglenook
   { const F = breast(), z = -HEARTH.deep + 0.085, q = { kind: 'arch', w: 0.92, h: 0.86 }, E = [...outline(q, 0, 32), [0.3, 0], [0, 0], [-0.3, 0], outline(q, 0, 32)[0]], k = lin('#5c4a42'); grid(o, 2, E.length - 1, (j, i) => { const v = [0, 0.86, 1][j]; return { p: to(F, [E[i][0] * v, 0.10 + mix(0.36, E[i][1], v), z + [0.02, 0.02, 0][j]]), uv: [E[i][0] * v, E[i][1] * v], c: k.map(c => c * [1, 1.1, 0.7][j]) }; }, () => F.z); star(o, inside(F, 0, 0.56, z + 0.018), 0.13, k.map(v => v * 1.5), 0.018); }
   return smooth(o);
 }
 
 // ---------- the hearth ----------
-export const HEARTH = { at: 172, r: 2.76, deep: 0.60, open: 1.50, pier: 0.22, high: 1.80, lintel: 0.24, flue: 0.64, slab: [1.20, 1.00] };
+// dead centre between the dormers, as ARC-001-interior-r01 paints it (its plan says 172 degrees)
+export const HEARTH = { at: 180, r: 2.76, deep: 0.56, open: 1.44, pier: 0.34, high: 1.36, lintel: 0.27, flue: 0.64, slab: [2.16, 0.72] };
 const breast = () => { const a = HEARTH.at * RAD; return { o: round(HEARTH.at, HEARTH.r, 0), x: [-Math.cos(a), 0, Math.sin(a)], y: [0, 1, 0], z: [-Math.sin(a), 0, -Math.cos(a)] }; };
 const sideways = (F, x, z, k) => ({ o: to(F, [x, 0, z]), x: F.z.map(v => -v * k), y: F.y, z: F.x.map(v => v * k) });
 /** The fieldstone inglenook under the loft, the slab in front of it, and the breast going up through the deck to the roof. */
@@ -114,12 +132,14 @@ export function hearth() {
   const o = fresh(), F = breast(), r = seeded(19), { open, pier, high, deep: DP, flue, slab: [sw, sd] } = HEARTH; let seed = 900; const w = open / 2, dark = lin('#8a6a55');
   const lay = (F, x0, x1, y0, y1, z, size, opt = {}) => { let y = y0, row = 0; while (y < y1 - 0.05) { const h = Math.min(size * (0.86 + 0.3 * r()), y1 - y < size * 1.4 ? y1 - y : 9), lim = opt.top ? opt.top : null; let x = x0 - (row % 2) * size * 0.5 * r(); while (x < x1 - 0.03) { let l = size * (0.95 + 0.75 * r()); if (x1 - x - l < size * 0.5) l = x1 - x; const a = Math.max(x, x0), b = Math.min(x1, x + l), m = (a + b) / 2, t = lim ? Math.min(h, lim(m) - y) : h; if (b - a > 0.05 && t > 0.09) stone(o, inside(F, m, y + t / 2, z, 0.10 * (r() - 0.5)), [(b - a) / 2 * 1.10, t / 2 * 1.12, opt.fat || 0.10], { seed: seed++, fat: 0.48 + 0.16 * r(), rough: 0.07, n: opt.n || 3, dye: opt.dye && opt.dye() }); x += l; } y += h; row++; } };
   // piers: their fronts, the cheeks you see inside, and the outer side that faces the kitchen
-  for (const s of [-1, 1]) { lay(F, s > 0 ? w : -w - pier, s > 0 ? w + pier : -w, 0, high + 0.05, -0.09, 0.25, { fat: 0.12 }); lay(sideways(F, s * (w + 0.02), -DP / 2 - 0.02, -s), -DP / 2 + 0.05, DP / 2 - 0.06, 0, high + 0.05, -0.05, 0.27, { fat: 0.09, dye: () => STONE[Math.floor(r() * STONE.length)].map(v => v * 0.74) }); }
-  lay(sideways(F, -w - pier + 0.02, -DP / 2 - 0.02, -1), -DP / 2 - 0.05, DP / 2 - 0.06, 0, high + HEARTH.lintel + 0.06, -0.05, 0.27, { fat: 0.09 });
-  lay(F, -w, w, 0, high + 0.05, -DP - 0.02, 0.27, { fat: 0.09, n: 3, dye: () => STONE[Math.floor(r() * STONE.length)].map(v => v * 0.52) });
+  for (const s of [-1, 1]) { lay(F, s > 0 ? w : -w - pier, s > 0 ? w + pier : -w, 0, high + 0.08, -0.09, 0.25, { fat: 0.12 }); lay(sideways(F, s * (w + 0.02), -DP / 2 - 0.02, -s), -DP / 2 + 0.05, DP / 2 - 0.06, 0, high + 0.05, -0.05, 0.27, { fat: 0.09, dye: () => STONE[Math.floor(r() * STONE.length)].map(v => v * 0.74) }); }
+  for (const s of [-1, 1]) lay(sideways(F, s * (w + pier - 0.02), -DP / 2 - 0.02, s), -DP / 2 - 0.05, DP / 2 - 0.06, 0, high + HEARTH.lintel - 0.03, -0.05, 0.27, { fat: 0.09 });
+  lay(F, -w, w, 0, high + 0.05, -DP - 0.02, 0.27, { fat: 0.09, n: 3, dye: () => STONE[Math.floor(r() * STONE.length)].map(v => v * 0.34) });
+  // the hood: it draws in from the mantel to the width of the breast, and goes up into the loft
+  { const y0 = high + HEARTH.lintel - 0.02, y1 = LOFT.under + 0.04, n = 2, step = (y1 - y0) / n; for (let k = 0; k < n; k++) { const x = mix(w + pier - 0.06, flue + 0.02, (k + 0.6) / n); lay(F, -x, x, y0 + step * k, y0 + step * (k + 1), -0.10, step * 0.99, { fat: 0.11 }); for (const s of [-1, 1]) lay(sideways(F, s * (x - 0.02), -DP / 2 - 0.06, s), -DP / 2, DP / 2 - 0.02, y0 + step * k, y0 + step * (k + 1), -0.04, step * 0.99, { fat: 0.09 }); } }
   // a dark plane behind every stone, so no light shows between them
-  const block = (x0, x1, y0, y1, z0, z1, k) => { const C = [[x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]], c = [(x0 + x1) / 2, (z0 + z1) / 2]; for (let i = 0; i < 4; i++) grid(o, 1, 1, (j, n) => ({ p: to(F, [C[i + n][0], j ? y1 : y0, C[i + n][1]]), uv: [n, j], c: dark.map(v => v * k) }), () => sub(to(F, [(C[i][0] + C[i + 1][0]) / 2, 0, (C[i][1] + C[i + 1][1]) / 2]), to(F, [c[0], 0, c[1]]))); }, W = w + pier, lid = high + HEARTH.lintel + 0.05;
-  for (const s of [-1, 1]) block(Math.min(s * (w + 0.05), s * (W - 0.05)), Math.max(s * (w + 0.05), s * (W - 0.05)), 0, lid, -DP - 0.10, -0.10, 0.34); block(-w - 0.06, w + 0.06, 0, lid, -DP - 0.20, -DP - 0.05, 0.30);
+  const block = (x0, x1, y0, y1, z0, z1, k) => { const C = [[x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]], c = [(x0 + x1) / 2, (z0 + z1) / 2]; for (let i = 0; i < 4; i++) grid(o, 1, 1, (j, n) => ({ p: to(F, [C[i + n][0], j ? y1 : y0, C[i + n][1]]), uv: [n, j], c: dark.map(v => v * k) }), () => sub(to(F, [(C[i][0] + C[i + 1][0]) / 2, 0, (C[i][1] + C[i + 1][1]) / 2]), to(F, [c[0], 0, c[1]]))); }, W = w + pier, lid = high + HEARTH.lintel - 0.05;
+  for (const s of [-1, 1]) block(Math.min(s * (w + 0.05), s * (W - 0.05)), Math.max(s * (w + 0.05), s * (W - 0.05)), 0, lid, -DP - 0.10, -0.10, 0.34); block(-w - 0.06, w + 0.06, 0, lid, -DP - 0.20, -DP - 0.05, 0.20); block(-flue, flue, high + 0.1, LOFT.under + 0.05, -DP, -0.16, 0.4); grid(o, 1, 1, (j, i) => ({ p: to(F, [(i * 2 - 1) * W, high + HEARTH.lintel - 0.03, -DP * j]), uv: [i, j], c: dark }), () => [0, 1, 0]);
   grid(o, 1, 1, (j, i) => ({ p: to(F, [(i * 2 - 1) * w, high + 0.05, -DP * j]), uv: [i, j], c: dark.map(v => v * 0.25) }), () => [0, -1, 0]); grid(o, 1, 6, (j, i) => ({ p: to(F, [(i / 3 - 1) * w, 0.022, -DP * j - 0.02]), uv: [i * 0.3, j * 0.6], c: dark.map(v => v * mix(1.0, 0.55, j)) }), () => [0, 1, 0]);
   // one worn slab, a finger above the floor
   stone(o, { o: to(F, [0, 0.012, sd / 2 - 0.10]), x: F.x, y: F.z, z: [0, 1, 0] }, [sw / 2 * 1.04, sd / 2 * 1.04, 0.050], { seed: 77, fat: 0.30, n: 9, rough: 0.012, dye: STONE[4] });
@@ -130,7 +150,7 @@ export function hearth() {
 }
 /** The honey beam over the fire, thick as a man's thigh, and the collar where the breast comes through the boards. */
 export function lintel() {
-  const o = fresh(), F = breast(), W = HEARTH.open / 2 + HEARTH.pier + 0.05, y = HEARTH.high + HEARTH.lintel / 2; bar(o, [...Array(7)].map((_, i) => to(F, [mix(-W, W, i / 6), y + 0.012 * Math.sin(i * 1.7), 0.005])), 0.150, HEARTH.lintel / 2, deep(0.92, 411), { around: 14, square: 0.42 });
+  const o = fresh(), F = breast(), W = HEARTH.open / 2 + HEARTH.pier + 0.09, y = HEARTH.high + HEARTH.lintel / 2; bar(o, [...Array(7)].map((_, i) => to(F, [mix(-W, W, i / 6), y + 0.012 * Math.sin(i * 1.7), 0.055])), 0.190, HEARTH.lintel / 2, deep(0.92, 411), { around: 14, square: 0.42 });
   const f = HEARTH.flue + 0.07; for (const [a, b] of [[[-f, 0.12], [f, 0.12]], [[-f, 0.12], [-f, -0.5]], [[f, 0.12], [f, -0.5]]]) rod(o, [a, lerp([...a, 0], [...b, 0], 0.5), b].map(p => to(F, [p[0], LOFT.deck + 0.012, p[1]])), 0.035, 0.020, 420 + a[0]);
   return smooth(o);
 }
@@ -150,7 +170,8 @@ export function plaster() {
     const W = path.length; for (let j = 0; j < M; j++) for (let i = 0; i < W - 1; i++) { const d = (path[i][0] + path[i + 1][0]) / 2, R = Math.min(path[i][1], path[i + 1][1]) === r && path[i][1] === path[i + 1][1] ? r : 9, y = (rows(j) + rows(j + 1)) / 2 * below(...pt(i)); if (doorway(d, R, y)) continue; const a = f + j * W + i, b = a + W; if (side) o.idx.push(a, a + 1, b, a + 1, b + 1, b); else o.idx.push(a, b, a + 1, a + 1, b, b + 1); } }
   // under the stair: one smooth face, sloping with the steps, and the end that closes it
   const n = 26, low = d => RISE * ((d - FROM) / (TURN - FROM) * LOWER + 1) - 0.05, face = (d, R, y, k) => { const p = round(d, R, y); return { p, uv: [d * RAD * R, y], c: [k, k * 0.985, k * 0.95] }; };
-  grid(o, 6, n, (j, i) => { const d = mix(FROM + 0.4, TURN, i / n), q = STEPS[Math.min(LOWER - 1, Math.floor((d - FROM) / (TURN - FROM) * LOWER * 0.9999))].y - 0.03; return face(d, IN + 0.02, q * j / 6, mix(0.82, 1, j / 6)); }, m => [-m[0], 0, -m[2]]);
+  { const top = d => STEPS[Math.min(LOWER - 1, Math.floor((d - FROM) / (TURN - FROM) * LOWER * 0.9999))].y - 0.03, mid = (CUPBOARD.from + CUPBOARD.to) / 2, side = Math.asin((CUPBOARD.w + 0.01) / (IN + 0.02)) / RAD, foot = d => under((IN + 0.02) * Math.sin((mid - d) * RAD)) + 0.01;
+    for (const [a, b, low, c] of [[FROM + 0.4, mid - side, () => 0, 12], [mid - side, mid + side, foot, 10], [mid + side, TURN, () => 0, 8]]) grid(o, 6, c, (j, i) => { const d = mix(a, b, i / c), y = mix(Math.min(low(d), top(d)), top(d), j / 6); return face(d, IN + 0.02, y, mix(0.82, 1, clamp(y / 0.6))); }, m => [-m[0], 0, -m[2]]); }
   grid(o, 4, 3, (j, i) => { const d = TURN - 1.5, p = round(d, mix(IN + 0.02, inner(0.8), i / 3), low(d) * j / 4 * 0.95); return { p, uv: [i * 0.28, j * 0.28], c: [0.80, 0.785, 0.75] }; }, () => [0, 0, -1]);
   return smooth(o);
 }

@@ -117,7 +117,7 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 
 ## The Cottage
 
-The player's own house, under **The Cottage**. The outside is from crosswalk tasks ik2p4b, h0rjjg and vq6job, built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She accepted the outside as it stands at `e6dcd39`: "It's good to go!"** The Starpost and the empty rooms came next, from b031mf, and **she hasn't seen those yet**. The outside follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. `cottage-inside.js` holds the rooms. It's all made in code except the Starpost.
+The player's own house, under **The Cottage**. The outside is from crosswalk tasks ik2p4b, h0rjjg and vq6job, built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She accepted the outside as it stands at `e6dcd39`: "It's good to go!"** The Starpost and the empty rooms came next, from b031mf. She looked at them as they stood at `6501ebd`, said "it looks fine", and OK'd three fixes: the hearth, the dormers and the cupboard. **She hasn't seen those three yet.** The outside follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. `cottage-inside.js` holds the rooms. It's all made in code except the Starpost.
 
 - **It comes apart in three,** as on page 1: the roof (shingles, rafters, chimney, dormers) lifts, the front wall (door, two windows, window box, lantern) goes away, and the rest stays.
 - **What moves, and what it needs:** the door turns 90 degrees inward on its right edge and clears the frame and threshold. The window box and the Starpost come off by themselves. `JOINTS`, `BOX`, `LANTERN` and `POST` hold the numbers, and `check.mjs` tests the door, the lift and the three groups.
@@ -129,7 +129,7 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 - **Dyes:** the rose and the cream are dyed deeper and warmer than their swatches, so they come out near them in this light.
 - **Short of the sheet:** no [pair's emblem](../../design/game-design.md#the-pairs-emblem) on the door, only the sheet's two stars. The painted wool is still softer and hairier, because the loose fibres here are printed on, not raised. The painted chimney has smaller, rounder stones. The view through the glass is a flat picture.
 - **The Starpost (b031mf):** PRP-023, sculpted in Meshy from Serena's sheet as a box, a door and a flag, then hinged, thinned and repainted by `mailbox.py`. 11,242 triangles, 85 cm to the roof's peak. The door swings 110 degrees and the flag 90, both clear of the box (`mailbox_clear.py`). **Mail waiting** raises the flag and puts a letter in the slot. **Open the mailbox** opens the door. At twilight a small warm light catches the brass star. The stones, moss, felt edge and letter are made in code. The five sculpts cost 120 Meshy credits and two of them were rejected; all are kept in `assets/starpost/`, with [its record](../../assets/starpost/asset-record.json).
-- **The rooms (b031mf):** the loft, stair, hearth, washroom, windows from inside and ceiling, with no furniture, after `ARC-001-interior-r01.png` and `ARC-012-stair-clearance-r01.png`. **Open the front** also takes away the front quarter of the roof, as the sheet does, or the loft can't be seen. **Up in the loft** stands the doll at the rail. **Washroom door** swings it. The rooms are drawn only when something is open. It doesn't snow on them.
+- **The rooms (b031mf):** the loft, stair, hearth, washroom, windows from inside and ceiling, with no furniture, after `ARC-001-interior-r01.png` and `ARC-012-stair-clearance-r01.png`. **Open the front** also takes away the front quarter of the roof, as the sheet does, or the loft can't be seen. **Up in the loft** stands the doll at the rail. **Washroom door** and **Mirror cupboard** swing those. The rooms are drawn only when something is open. It doesn't snow on them.
 - **Room to stand,** from the step to the underside of the rafters, for the 1.7 m doll (`headroom()`, and `check.mjs` fails if any of it drops below 1.77):
 
 | Where | Headroom |
@@ -142,23 +142,24 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 | Along the rail, 0.8 m either side | 2.01 m |
 | Along the rail, 1.2 m to the left | 1.78 m |
 
-- **Where the rooms leave the blueprint, and why:** the blueprint's house is taller than the one Serena approved, and its stair would have come out with 1.05 m over it. So the loft floor is at 2.30 m, not 2.50, and its edge is 23 cm nearer the front. The stair has 14 rises and arrives farther in. The rafters are slimmer indoors and the ring beam higher. The hearth's opening is 1.5 m wide with its lintel from 1.80 to 2.04 m, not 1.6 and 2.30. The washroom runs from 118 to 148 degrees, not 158, to leave the hearth its right side. The rail follows the roof down at each end.
-- **Short of the sheets, inside:** the dormers are arched lights lying in the slope, not deep little bays. The chimney outside doesn't stand over the hearth inside (the outside is locked). The cupboard under the stair has its round mirror but doesn't open. The views out of the windows are flat pictures.
+- **The dormers** are little bays now, hollowed out from indoors to the windows that were already outside (`BAY`, `hollow`). **The cupboard** (FUR-018) opens on its tall side: a rail, two bare hangers and a low shelf, as on its First visit picture. FUR-018 draws the stair climbing the other way, so the cupboard is its mirror image.
+- **Where the rooms leave the blueprint, and why:** the blueprint's house is taller than the one Serena approved, and its stair would have come out with 1.05 m over it. So the loft floor is at 2.30 m, not 2.50, and its edge is 23 cm nearer the front. The stair has 14 rises and arrives farther in. The rafters are slimmer indoors and the ring beam higher. The hearth is dead centre, between the two dormers, as the sheet's picture has it and its plan doesn't (172 degrees). Its opening is 1.44 m wide, not 1.6, and its mantel runs from 1.36 to 1.63 m, not at 2.30, so the loft doesn't hide it. The washroom runs from 118 to 148 degrees, not 158, to leave the hearth room. The rail follows the roof down at each end.
+- **Short of the sheets, inside:** the chimney outside doesn't stand over the hearth inside. That's how the big cutaway paints it too, so it stays. The inside of the hearth isn't as dark as painted. The views out of the windows are flat pictures.
 - **Weight,** in triangles and separate drawings for one picture, grass and shadow included:
 
 | What you're looking at | Weight |
 | --- | --- |
-| Summer | 435,000 in 50 |
-| Winter | 354,000 in 50 |
-| Spring | 421,000 in 50 |
-| Autumn | 422,000 in 50 |
-| Summer twilight | 436,000 in 60 |
-| Summer, front open | 392,000 in 45 |
-| Winter, front open | 357,000 in 45 |
-| Summer, roof lifted | 508,000 in 59 |
-| Summer, front open, doll in the loft | 596,000 in 59 |
-| Summer, arrival, the door open | 515,000 in 63 |
-| Summer, with both of them on the steps | 1,068,000 in 101 |
+| Summer | 437,000 in 50 |
+| Winter | 356,000 in 50 |
+| Spring | 423,000 in 50 |
+| Autumn | 424,000 in 50 |
+| Summer twilight | 438,000 in 60 |
+| Summer, front open | 396,000 in 47 |
+| Winter, front open | 339,000 in 47 |
+| Summer, roof lifted | 512,000 in 61 |
+| Summer, front open, doll in the loft | 600,000 in 61 |
+| Summer, arrival, the door open | 519,000 in 65 |
+| Summer, with both of them on the steps | 1,070,000 in 101 |
 
   The task asked for about 500,000 in 55. The lifted roof and the open door are just over, and twilight is over on drawings: ten of its sixty are the smoke and the stars. The doll is most of the extra where there is one. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
 

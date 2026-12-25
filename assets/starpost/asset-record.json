@@ -54,7 +54,7 @@
     },
     "runtime": {
       "status": "pending",
-      "note": "Drawn in the look-dev room, and its buttons pass on a phone-sized page in a desktop browser. Not tried on a real phone, and Serena hasn't seen it. Not in the game.",
+      "note": "Drawn in the look-dev room, and its buttons pass on a phone-sized page in a desktop browser. Serena looked at it in the look-dev room on December 25, 2026: \"it looks fine\". Frame rate on a phone not measured. Not in the game.",
       "evidence": [
         "assets/starpost/beside-the-sheet.jpg",
         "experiments/lookdev-room/phone.cjs"
