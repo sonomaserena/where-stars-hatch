@@ -513,7 +513,7 @@ Trees and roofs that block the view fade selectively, the camera adjusts modestl
 
 ### The planet from far away
 
-**Approved direction (D-122, Serena, December 24, 2026).** Her idea: from far off the planet looked lonely, so give it company. Nothing out here can be tapped. It's somewhere to look, take a picture or record a little film. The [two mock-ups](../experiments/little-universe/README.md) show it on her own phone screen, and she agrees with the vision in them.
+**Approved direction (D-122, Serena, December 24, 2026), in the private game since December 25.** What's still missing is in the [build plan](build-plan.md), 4.16. Her idea: from far off the planet looked lonely, so give it company. Nothing out here can be tapped. It's somewhere to look, take a picture or record a little film. The [two mock-ups](../experiments/little-universe/README.md) show it on her own phone screen, and she agrees with the vision in them.
 
 - **It's an overlay, and it never touches the planet you play on** (Serena, December 25, 2026). The handmade planet and its sky are a separate little model, shown while you're looking from far away and put away when you come back. The sky, stars, weather, trees and places you play among stay as they are. The only things it reads from the game are the season, tonight's Moon and the pair's two stars.
 - **Getting there.** The garden slips behind a band of cloud. When the cloud parts you're in space, whatever the hour, looking at a handmade version of your world. Coming back, you hear the frogs and crickets before the cloud clears.

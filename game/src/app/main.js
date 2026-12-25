@@ -24,6 +24,7 @@ import { JOURNAL, BOND, GROWTH, ANGLER, BUTTON, BIRDSONG } from '../core/content
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
 import { gardenLayers, SEASONS } from '../core/seasons.mjs';
+import { createFaraway } from './faraway.js';
 import { clockText, season, moonTonight } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { createCottage, buildCottage, LABELS, project, toWorld } from '../core/cottage.js';
@@ -194,6 +195,13 @@ async function begin(g) {
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile)).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
+  // the view from far away, laid over the garden (D-122). Its clouds come once everybody's in, and the rest when somebody looks
+  if (HOST === 'web') {
+    far = createFaraway({ R, fetchFile, season: SEASON, date: visitDate, moon: moonTonight(visitDate), about: () => ({ charts: garden.charts, colours: garden.hatched?.elements }), ask: TRY ? { neighbour: TRY.neighbour, mood: TRY.pair, sleep: TRY.sleepers, passing: TRY.passing } : {}, reduced, audio,
+      going: () => { dropStick(); dropOffer(); hideRemark(); }, back: () => { dropStick(); stamp = 0; audio.mode(game.opening ? 'lullaby' : 'garden'); },
+      fail: err => { console.error(err); errors.push('From far away: ' + (err.message || err)); showCaption('The clouds won’t part just now. Try again in a little while.'); } });
+    second.then(() => setTimeout(far.gather, 3000)).catch(() => {});
+  }
   mark('dollReady');
   // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
   // a stand-in for a page without his own model
@@ -574,7 +582,7 @@ function showMeet(e) {
 const input = { x: 0, y: 0 }, keys = new Set(); let dropStick = () => {};
 let seenFirst; const pictured = new Promise(r => { seenFirst = r; });   // the first picture is on the screen
 const frames = []; let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
-let test = null, lastTest = null, savePending = 0;
+let test = null, lastTest = null, lastFar = null, farShapes = 0, far = null, savePending = 0;
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
   clock += dt;
@@ -587,6 +595,7 @@ function step(dt) {
   if (keys.size) { ix = (keys.has('d') || keys.has('arrowright')) - (keys.has('a') || keys.has('arrowleft')); iy = (keys.has('w') || keys.has('arrowup')) - (keys.has('s') || keys.has('arrowdown')); }
   const inp = { x: ix, y: iy };
   if (test) test.tick(dt, inp);
+  if (far?.up) { far.tick(real); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits under the view from far away (D-122)
   if (spot.open) { spotTick(real); return; }   // Look Closer pauses the evening; only its stage draws
   if (indoors) { drawRoom(cottage.update(dt, inp)); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits outside (D-061)
   if (heldLight) game.visit.hour = HOUR[TRY.light];
@@ -1334,6 +1343,7 @@ function bindInput() {
 
   $('action').onclick = () => { const id = $('action').dataset.id; if (id) { if (indoors) roomAct(id); else game.act(id); } };
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
+    if (far && b.dataset.view === 'planet') return far.open();
     const view = game.setView(b.dataset.view);
     for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === view);
   };
@@ -1437,16 +1447,19 @@ function stats(list) {
 const line = (label, r) => r ? `${label}: ${r.frames} frames over ${Math.round(r.seconds)} s, average ${r.fps.toFixed(1)} fps, typical frame ${r.median.toFixed(1)} ms, slowest 5% ${r.p95.toFixed(1)} ms, worst ${r.worst.toFixed(1)} ms, ${(r.slow * 100).toFixed(1)}% of frames slower than 30 fps` : label + ': not run yet';
 function startTest() {
   if (test) return;
-  const start = frames.length; let t = 0;
-  // 0–12 s jog toward the dock, 12–20 s the camera circles, 20–25 s close-up, 25–30 s whole planet
+  const start = frames.length; let t = 0, from = 0, since = 0;
+  // 0–12 s jog toward the dock, 12–20 s the camera circles, 20–25 s close-up, then five seconds from far away, counted by themselves
   test = {
     tick(dt, inp) {
       t += dt;
       if (t < 12) inp.dir = game.testHeading();
       else if (t < 20) game.turnCamera(dt * Math.PI * 2 / 8, 0);
       if (t >= 20 && t < 25 && game.camera.view !== 'closer') game.setView('closer');
-      if (t >= 25 && game.camera.view !== 'planet') game.setView('planet');
-      if (t >= 30) { game.setView('planet'); lastTest = stats(frames.slice(start)); test = null; showResults(); }
+      if (t < 25) return;
+      if (!from) { lastTest = stats(frames.slice(start)); from = frames.length; if (far) far.open({ clouds: false }); else game.setView('planet'); }
+      if (far && !far.up && far.state !== 'shut') return;      // still fetching
+      if (!since) { since = t + 0.6; from = 0.5; } if (t < since) return; if (from === 0.5) from = frames.length;
+      if (t >= since + 5) { lastFar = stats(frames.slice(from)); farShapes = far?.view?.triangles || 0; test = null; if (far?.up) far.close({ clouds: false }); showResults(); }
     },
   };
 }
@@ -1464,7 +1477,7 @@ function showResults() {
     'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
     line('Free play', stats(frames)),
-    line('30-second test', lastTest),
+    line('The garden, 25 seconds', lastTest), line('From far away, 5 seconds', lastFar) + (farShapes ? ', ' + farShapes + ' triangles' : ''),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
     'The hill: ' + (vis.birdsong ? 'Mrs. Birdsong ' + (vis.birdsong.metBirdsong ? 'met' : 'not met') + ', ' + (game.birdsong.occ === 'knit' ? 'knitting' : 'reading') + ' night, now ' + game.birdsong.bird.state + ', telescope ' + (vis.birdsong.looked ? 'looked through' : 'not looked through') + (vis.birdsong.asked.length ? ', asked: ' + vis.birdsong.asked.join(', ') : '') + (vis.birdsong.chartAsked ? ', chart question ' + vis.birdsong.chartAsked + '× (last: ' + vis.birdsong.lastContact + ')' : '') + ' · heard so far: ' + (Object.keys(garden.birdsong?.heard || {}).join(', ') || 'nothing yet') : 'not reached'),
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
@@ -1509,7 +1522,7 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
@@ -1522,6 +1535,7 @@ setUpTestRoom({
     // after the evening's own first hint has had its turn
     if (TRY.habit && ['hatchling', 'budling'].includes(TRY.age)) setTimeout(showHabit, 7000);
     if (TRY.place === 'cottage' && !['egg', 'waking'].includes(TRY.age)) enterCottage();
+    if (TRY.place === 'faraway') setTimeout(() => far?.open(), 600);
     if (TRY.place === 'closer' && !['egg', 'waking'].includes(TRY.age)) setTimeout(openCloser, 600);   // once a frame has set the light
   },
 });

@@ -120,6 +120,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #remark{position:absolute;left:0;top:0;max-width:min(220px,56vw);padding:6px 12px;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;line-height:1.35;outline:1.5px dashed #d9bfae;outline-offset:-4px;box-shadow:0 3px 10px rgba(37,40,79,.25);opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
 #remark.on{opacity:1}
 #game:is(.talking,.spot,.indoors) #remark{visibility:hidden}
+/* from far away (D-122): cloud slides over the garden and parts on the planet. The garden waits underneath */
+#faraway{position:absolute;inset:0;z-index:6;overflow:hidden}
+#far-touch{position:absolute;inset:0;touch-action:none;cursor:grab;outline:none}#far-touch:focus-visible{box-shadow:inset 0 0 0 3px #cdb6f5}
+#far-back{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);min-height:44px;padding:8px 18px;opacity:0;visibility:hidden;transition:opacity .6s 1.4s,visibility 0s 1.4s}
+#faraway.seen #far-back{opacity:1;visibility:visible}
+.far-clouds{position:absolute;inset:0;pointer-events:none}
+.far-clouds::before{content:"";position:absolute;inset:0;background:#dccdeb;opacity:0;transition:opacity 1.1s ease-in}
+.far-clouds img{position:absolute;top:-7%;height:114%;width:max(60vh,78vw);max-width:none;transition:transform 2.6s cubic-bezier(.45,.05,.35,1)}
+.far-clouds img:nth-child(-n+2){left:0;transform:translateX(-104%)}.far-clouds img:nth-child(n+3){right:0;transform:translateX(104%)}
+#faraway.shut .far-clouds::before{opacity:1;transition:opacity .5s .85s}
+#faraway.shut .far-clouds img{transition:transform 1.4s cubic-bezier(.3,.1,.3,1)}
+#faraway.shut .far-clouds img:nth-child(1){transform:translateX(calc(50vw - 62%))}#faraway.shut .far-clouds img:nth-child(2){transform:translateX(calc(50vw - 70%))}
+#faraway.shut .far-clouds img:nth-child(3){transform:translateX(calc(62% - 50vw))}#faraway.shut .far-clouds img:nth-child(4){transform:translateX(calc(70% - 50vw))}
+#faraway.still .far-clouds img{display:none}#faraway.still .far-clouds::before{transition:opacity .7s}
+#far-word{position:absolute;left:0;right:0;top:46%;margin:0;text-align:center;font-size:19px;color:#5b3f8a;opacity:0;transition:opacity .5s;pointer-events:none}#far-word.on{opacity:1}
+.top{transition:opacity .25s}
+#game.far :is(#stick,.pad,#pocket,.top,#cards,#remark,#named){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
+#game.far-up{background:#17123f}#game.far-up :is(#stars,#cosmos,#fade){visibility:hidden}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* sheets: journal, garden menu, results */
 /* Look Closer: a sheet in the lower part of the screen, the little one framed above it */
@@ -360,6 +378,13 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <button id="action" hidden></button>
   </div>
   <div id="error" hidden></div>
+
+  <div id="faraway" hidden>
+    <div id="far-touch" role="img" tabindex="0" aria-label="Your planet from far away, with its neighbours round it. Drag to look round it. Pinch or scroll to come closer."></div>
+    <button class="pill" id="far-back">Back down</button>
+    <div class="far-clouds" aria-hidden="true"><img alt=""><img alt=""><img alt=""><img alt=""></div>
+    <p id="far-word" class="name" role="status">Up through the clouds…</p>
+  </div>
 
   <div id="spotlight" hidden role="dialog" aria-modal="true" aria-labelledby="spot-name">
     <div class="spot-stage" id="spot-stage" role="img" tabindex="0" aria-label="Your hatchling on its rug. Drag to turn it round. Pinch, scroll or use the views to come closer.">

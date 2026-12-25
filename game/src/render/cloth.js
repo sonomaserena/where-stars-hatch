@@ -15,7 +15,7 @@ export const DEEP = SKIN_TONES.at(-1)[1];      // the doll's own tone, until pla
 
 // fetchFile(key): one of the hosted game's files, as bytes
 export function clothStudio(app, camera, pc, sun, fetchFile) {
-  const felt = createFelt(pc, app, { round: true }), rig = storybookRig(pc, app, camera, { sun }), maps = {}, coming = {}; let basics = null, season = 'summer', wet = 0;
+  const felt = createFelt(pc, app, { round: true }), rig = storybookRig(pc, app, camera, { sun }), maps = {}, coming = {}; let flat = null, bare = false, basics = null, season = 'summer', wet = 0;
   async function picture(key, type = 'image/jpeg', wrap = true) {
     const bytes = await fetchFile(key), url = URL.createObjectURL(new Blob([bytes], { type })), asset = new pc.Asset(key, 'texture', { url, filename: key + (type === 'image/png' ? '.png' : '.jpg') }); app.assets.add(asset);
     await new Promise((ok, no) => { asset.ready(ok); asset.on('error', no); app.assets.load(asset); }); URL.revokeObjectURL(url);
@@ -24,7 +24,7 @@ export function clothStudio(app, camera, pc, sun, fetchFile) {
   const map = file => coming[file] ||= picture(assetOf(file)).then(t => maps[file] = t).catch(e => { delete coming[file]; throw e; });
   // the snow and the tile of matted wool, which every cloth reads
   const start = () => basics ||= Promise.all([map(TEX_SNOW_OVERLAY.normal), map(TEX_SNOW_OVERLAY.roughness)]).then(([n, r]) => { felt.snowMaps(n, r); felt.wool(new pc.Texture(app.graphicsDevice, { name: 'matted wool', width: 1024, height: 1024, format: pc.PIXELFORMAT_RGBA8, mipmaps: true, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_REPEAT, anisotropy: 4, levels: [woolTile(1024)] })); }).catch(e => { basics = null; throw e; });
-  const set = () => felt.set({ ...SEASONS[season], wet });
+  const set = () => felt.set(bare ? { season: [1, 1, 1], snow: 0, wet: 0 } : { ...SEASONS[season], wet });
   return {
     /** Fetch what these cloths are made of. */
     need: ids => Promise.all([start(), ...new Set(ids.flatMap(id => filesOf(TEXTILES[id])).map(map))]),
@@ -32,6 +32,8 @@ export function clothStudio(app, camera, pc, sun, fetchFile) {
     season(s) { season = SEASONS[s] ? s : 'summer'; set(); }, wet(k) { if (k !== wet) { wet = k; set(); } },
     /** The fill for this moment. glow is how bright the garden's lamps are, which says how late it is: 0.25 in the afternoon, 1 at dusk, 1.15 and up at night */
     light(glow) { const dusk = ease(0.3, 1, glow), night = ease(1, 1.18, glow); night > 0 ? rig.fill(RIG.dusk, RIG.night, night, 0.95 - 0.17 * night) : rig.fill(RIG, RIG.dusk, dusk, 1 - 0.05 * dusk); },
+    /** The view from far away (faraway.js): the same cloths where up is up, and no season or rain on any of them while it's open. */
+    flat() { if (!flat) { flat = createFelt(pc, app, { flat: true }); set(); } return (id, o) => flat.make(id, { maps, ...o }); }, plain(on) { bare = on; set(); },
     indoors() { rig.fill(RIG, RIG.evening, 0.5, 1); },
     /** The player's doll in the cloths Serena approved (D-111). Body, bones and movements stay as they are. Hands back a way to dye the skin. */
     async dress(doll, tone = DEEP) {

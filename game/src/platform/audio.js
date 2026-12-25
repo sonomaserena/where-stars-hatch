@@ -25,7 +25,7 @@ const LOUD = 1.3;      // the music's own level. At 0.9 most of the garden's sat
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
 
 export function createAudio() {
-  let ctx = null, master, musicBus, sfxBus, voiceBus, ambBus, delay, started = false;
+  let ctx = null, master, farBus, musicBus, sfxBus, voiceBus, ambBus, delay, started = false;
   const amb = {}, curves = fadeCurves(64);
   const on = { music: true, sounds: true, voices: true };
   let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0, wanted = false, seen = [-1, 0];
@@ -44,6 +44,7 @@ export function createAudio() {
     musicBus = ctx.createGain(); sfxBus = ctx.createGain(); voiceBus = ctx.createGain(); ambBus = ctx.createGain();
     for (const b of [musicBus, sfxBus, voiceBus, ambBus]) b.connect(comp);
     musicBus.gain.value = 0;
+    farBus = ctx.createGain(); farBus.gain.value = 0; farBus.connect(musicBus);
     // a soft echo for the plucked notes
     delay = ctx.createDelay(2); delay.delayTime.value = 0.62;
     const fb = ctx.createGain(); fb.gain.value = 0.32; const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1800;
@@ -143,6 +144,7 @@ export function createAudio() {
     if (!ctx || !on.music) return;
     const now = t0();
     if (mode === 'lullaby') return lullaby(now);
+    if (mode === 'faraway') return faraway(now);
     if (now >= nextChord) {
       const c = CHORDS[chord % CHORDS.length]; chord++;
       const len = 9;
@@ -162,6 +164,22 @@ export function createAudio() {
       const root = CHORDS[(chord + 3) % CHORDS.length][0] + 12, step = PENT[(Math.random() * PENT.length) | 0];
       voice(hz(root + step + (Math.random() < 0.3 ? 12 : 0)), { type: 'sine', attack: 0.008, release: 2.4, gain: 0.07, bus: musicBus, cutoff: 2600 - night * 900, toDelay: 0.6 });
       nextPluck = now + 1.8 + Math.random() * (3 + night * 3);
+    }
+  }
+
+  // from far away (D-122): the garden's own four chords and notes, half as fast and with fewer of them, over a low hum that beats very slowly.
+  // The hum's upper note is the part a phone's speaker can carry
+  function faraway(now) {
+    if (now >= nextChord) {
+      const c = CHORDS[chord % CHORDS.length], len = 18; chord++;
+      for (const [m, gain] of [[c[0] - 12, 0.05], [c[0], 0.034], [c[0] + 0.045, 0.034], [c[1], 0.012]]) voice(hz(m), { type: 'sine', attack: 5, hold: len - 5, release: 6, gain, bus: farBus, cutoff: 600 });
+      for (const m of c.slice(2)) voice(hz(m + 12), { type: 'sine', attack: 6, hold: len - 8, release: 6, gain: 0.011, bus: farBus, cutoff: 1500 });
+      nextChord = now + len;
+    }
+    if (now >= nextPluck) {
+      const root = CHORDS[(chord + 3) % CHORDS.length][0] + 24, step = PENT[(Math.random() * PENT.length) | 0];
+      voice(hz(root + step), { type: 'sine', attack: 0.02, release: 4.5, gain: 0.05, bus: farBus, cutoff: 2000, toDelay: 0.7 });
+      nextPluck = now + 4.5 + Math.random() * 5;
     }
   }
 
@@ -224,8 +242,8 @@ export function createAudio() {
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? LOUD : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
     night(k) { night = Math.max(0, Math.min(1, k)); },
-    // 'lullaby' (title, births, egg) or 'garden' (the evening's pads and plucks)
-    mode(m) { if (m === mode) return; mode = m; if (ctx) { nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); } },
+    // 'lullaby' (title, births, egg), 'garden' (the evening's pads and plucks) or 'faraway' (the same tune from a long way up)
+    mode(m) { if (m === mode) return; mode = m; if (ctx) { farBus.gain.cancelScheduledValues(t0()); farBus.gain.setTargetAtTime(m === 'faraway' ? 1 : 0, t0(), m === 'faraway' ? 1.5 : 0.8); nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); } },
     play(name, opts = {}) {
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {

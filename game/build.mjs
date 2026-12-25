@@ -101,6 +101,9 @@ const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathnam
 // the Nest (D-126), baked by tools/bake-nest.mjs, and the doll's sewn face, which the cloth's shader reads as thread and blush. Hosted build only too
 const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname, files: { nest: ['nest.bin', '8010a23c74e3ecac09f705371c867c7df3a95977f562eeeaee7412720b337cbe'], 'nest-boulder': ['boulder.glb', '5914ebdc9a378dc596a037cb155aa9c894a9d00679c4ae74f33e32580132f3e5'], 'nest-scope': ['telescope.jpg', 'a20beff25e4723bf51dbc4968bad040bca179c2ced1909463707942cb5419bbf'] } };
 const FACE = { dir: new URL('../assets/doll/', import.meta.url).pathname, files: { 'doll-face': ['doll-face.png', '4c1949c8c0a8809cdd7017de14db8187797a03ef22b904f66fac7cd72c74807d'] } };
+// the view from far away (D-122): everybody in it, the combed skies and the clouds, baked by tools/bake-faraway.mjs and bake-faraway-sky.cjs. Nothing
+// here is asked for until somebody looks from far away, except the clouds it opens from behind. Hosted build only too
+const FARAWAY = { dir: new URL('../assets/sky/garden/', import.meta.url).pathname, files: JSON.parse(readFileSync(new URL('../assets/sky/garden/files.json', import.meta.url))) };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
@@ -173,7 +176,7 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, FACE].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, FACE, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

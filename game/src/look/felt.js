@@ -97,11 +97,12 @@ const ROUND = [
 ];
 const swap = (text, a, b) => { if (!text.includes(a)) throw new Error('PlayCanvas changed a shader piece: ' + a); return text.replace(a, b); };
 
-export function createFelt(pc, app, { round = false } = {}) {
+// flat: up is up, as in the room, but beside a garden whose own light has to stay as it is
+export function createFelt(pc, app, { round = false, flat = false } = {}) {
   const device = app.graphicsDevice, stock = pc.ShaderChunks.get(device, pc.SHADERLANGUAGE_GLSL), made = new Set();
   const world = (name, value) => device.scope.resolve(name).setValue(value);
   const pieces = {
-    litUserDeclarationPS: PS_DECLARE, emissivePS: round ? ROUND.reduce((t, [a, b]) => swap(t, a, b), SURFACE) : SURFACE, ...(round ? { ambientPS: hemisphere(true) } : {}), lightDiffuseLambertPS: WRAPPED,
+    litUserDeclarationPS: PS_DECLARE, emissivePS: round ? ROUND.reduce((t, [a, b]) => swap(t, a, b), SURFACE) : SURFACE, ...(round || flat ? { ambientPS: hemisphere(round) } : {}), lightDiffuseLambertPS: WRAPPED,
     combinePS: swap(stock.get('combinePS'), 'vec3 combineColor', FINISH + '\nvec3 combineColor').replace(/return ret;/, 'return folkFinish(ret);'),
     glossPS: swap(stock.get('glossPS'), 'dGlossiness = 1.0 - dGlossiness;', 'dGlossiness = clamp(1.0 - dGlossiness, 0.01, 1.0);'),
   };

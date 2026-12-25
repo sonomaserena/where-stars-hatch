@@ -2,6 +2,7 @@
 // comet, the post ship, the combed-wool galaxy, one eye open, everybody asleep, the Moon's phases and the cloud parting.
 // Shapes only, like planets.js and company.js. Every scene is laid out in its painting's own pixels, 576 across, so a number
 // here can be checked against the sheet. Nothing the player sees ever says why the two stars are standing the way they are.
+import { moonlight, nightDye } from '../../game/src/look/farPack.js';
 import { HANDS, fresh, smooth, PLANETS } from './planets.js';
 import { TOOLS, star, moon, astronaut, stars } from './company.js';
 import { little, hilltop, HER } from './little.js';
@@ -134,7 +135,7 @@ function sleeper(line) {
 // Two banks of loose wool, each combed onto cloth in two layers: soft curls, biggest at the back, with the light from the gap
 // along their edges. The far layer lies a little behind and moves a little less
 const GAP = [[[0, 262], [100, 232], [200, 196], [290, 208], [400, 250], [500, 236], [600, 188], [700, 120], [800, 84], [900, 66], [1000, 84], [1100, 140], [1200, 176], [1300, 206], [1400, 250], [1500, 262], [1650, 285], [1760, 300]], [[0, 342], [100, 344], [200, 386], [300, 334], [400, 338], [500, 398], [600, 412], [700, 396], [800, 470], [900, 486], [1000, 480], [1100, 424], [1200, 366], [1300, 352], [1400, 344], [1500, 318], [1650, 300], [1760, 292]]];
-function banks(u, cy) {
+export function banks(u, cy) {
   const P = place(u, cy), at = (T, y) => { let i = 0; while (i < T.length - 2 && T[i + 1][0] < y) i++; const [a, b] = [T[i], T[i + 1]]; return mix(a[1], b[1], clamp((y - a[0]) / (b[0] - a[0]))); }, white = lin('#f3e2ec'), lilac = lin('#b798dc'), deep = lin('#8468bd'), peach = lin('#ffb49c'), gold = lin('#ffe3b4');
   return [0, 1].flatMap(side => [1, 0].map(far => { const s = side ? 1 : -1, T = GAP[side], wide = 1040, in0 = side ? 230 : 360, x0 = side ? in0 : in0 - wide, box = [x0, -140, x0 + wide, 1868];
     const draw = (g, W, H) => { const r = seeded(far ? 29 + side : 17 + side), curls = []; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(W / wide, 0, 0, H / 2008, -x0 * W / wide, 140 * H / 2008); g.lineCap = 'round';
@@ -152,9 +153,9 @@ function banks(u, cy) {
 // lit: how much of her is lit, 0 to 1. waxing: growing. Her wool is dyed for it: night-blue on the side the sun isn't, light on the
 // other, soft where they meet. She keeps her face all month, and the station at the top keeps its lamps on
 export function phased(lit, waxing = true) {
-  const f = Math.acos(clamp(1 - lit * 1) * 2 - 1), a = waxing ? f : -f, sun = [Math.sin(a), 0, -Math.cos(a)], k = p => ease(-0.17, 0.21, dot(norm(p), sun)), NIGHT = [0.150, 0.150, 0.270], G = moon(), g = G[0], near = o => { for (let i = 0; i < o.pos.length; i += 3) if (Math.hypot(o.pos[i], o.pos[i + 1], o.pos[i + 2]) > 1.13) return false; return true; };
-  for (const { o } of g.pieces) if (near(o)) for (let i = 0; i < o.pos.length / 3; i++) { const t = k(o.pos.slice(i * 3, i * 3 + 3)); for (let j = 0; j < 3; j++) o.col[i * 4 + j] *= mix(NIGHT[j], 1, t); }
-  const lots = []; for (const l of g.lots) { const parts = [[], [], [], []]; for (let i = 0; i < l.many.length; i += 16) { const p = l.many.slice(i + 12, i + 15); parts[size(p) > 1.13 ? 3 : Math.min(3, Math.floor(k(p) * 3.999))].push(...l.many.slice(i, i + 16)); } parts.forEach((many, i) => { if (!many.length) return; const c = lin(l.dye), t = [0, 0.33, 0.67, 1][i], hex = '#' + c.map((v, j) => Math.round(255 * (v * mix(NIGHT[j], 1, t)) ** (1 / 2.2)).toString(16).padStart(2, '0')).join(''); lots.push({ ...l, dye: hex, many }); }); } g.lots = lots; return G;
+  const { shade, night } = moonlight(lit, waxing), G = moon(), g = G[0], near = o => { for (let i = 0; i < o.pos.length; i += 3) if (Math.hypot(o.pos[i], o.pos[i + 1], o.pos[i + 2]) > 1.13) return false; return true; };
+  for (const { o } of g.pieces) if (near(o)) for (let i = 0; i < o.pos.length / 3; i++) { const t = shade(o.pos.slice(i * 3, i * 3 + 3)); for (let j = 0; j < 3; j++) o.col[i * 4 + j] *= mix(night[j], 1, t); }
+  const lots = []; for (const l of g.lots) { const parts = [[], [], [], []]; for (let i = 0; i < l.many.length; i += 16) { const p = l.many.slice(i + 12, i + 15); parts[size(p) > 1.13 ? 3 : Math.min(3, Math.floor(shade(p) * 3.999))].push(...l.many.slice(i, i + 16)); } parts.forEach((many, i) => { if (many.length) lots.push({ ...l, dye: nightDye(l.dye, [0, 0.33, 0.67, 1][i]), many }); }); } g.lots = lots; return G;
 }
 export const PHASES = { tonight: 'Tonight', new: 'New Moon', young: 'Thin and growing', first: 'Half, growing', most: 'Nearly full', full: 'Full Moon', past: 'Just past full', last: 'Half, shrinking', old: 'Thin and shrinking' };
 export const PHASE = { new: [0, true], young: [0.16, true], first: [0.5, true], most: [0.84, true], full: [1, true], past: [0.84, false], last: [0.5, false], old: [0.16, false] };
@@ -172,9 +173,10 @@ const lander = (P, u, [mx, my], mr, [ax, ay], ar, line, n) => { const [body, was
 const planted = (at, k, s, o) => { const G = little(s.season, s.grove, o); Object.assign(G[0], { at, size: k }); return G; };
 // the sky over the phone: violet wool with a warm pink run through it, and dark and quiet behind the house
 const HOME = { u: 262, cy: 768, cx: 384 }, atHome = (x, y, z = 0) => [(x - 384) / 262, (768 - y) / 262, z];
-function homeSky() {
+// two: the pair's own colours, for the game. The pink is combed out of the one and the peach out of the other, along the same bands
+export function homeSky(two = null) {
   const c = C({ a: '#2a2064', b: '#543694', v: '#8750aa', r: '#cc6ea4', p: '#f09aa8' }), K = 96;
-  return [wool({ ...HOME, tall: 1940, across: 1500, n: 78000, seed: 83, long: 165, wide: 1.1, colour: (x0, y) => { const x = x0 + K, q = Math.abs(y - 760) / 760, h = wisp(x, y, -0.42, 360, 66, 5), t = wisp(x, y, -0.42, 420, 46, 8), hush = glowing(x, y, [330, 620, 250, 210]), low = ease(1000, 1500, y); let k = blend(c.a, c.b, clamp(h * 1.5 - 0.15)); k = blend(k, c.v, clamp(ease(0.42, 0.85, t) * (0.75 + 0.5 * low))); k = blend(k, c.r, clamp(ease(0.54, 0.88, t) * (0.35 + 0.60 * q + 0.55 * low) * (0.5 + 0.9 * Math.abs(x - 384) / 384))); k = blend(k, c.p, ease(0.72, 0.98, t) * 0.7 * low); return blend(k, lin('#17123f'), 0.92 * clamp(hush * 1.35)); }, flow: (x, y) => -0.42 + 0.30 * Math.sin(y * 0.0065 + x * 0.004) }),
+  return [wool({ ...HOME, tall: 1940, across: 1500, n: 78000, seed: 83, long: 165, wide: 1.1, colour: (x0, y) => { const x = x0 + K, q = Math.abs(y - 760) / 760, h = wisp(x, y, -0.42, 360, 66, 5), t = wisp(x, y, -0.42, 420, 46, 8), hush = glowing(x, y, [330, 620, 250, 210]), low = ease(1000, 1500, y); let k = blend(c.a, c.b, clamp(h * 1.5 - 0.15)); k = blend(k, c.v, clamp(ease(0.42, 0.85, t) * (0.75 + 0.5 * low))); if (two) { const [m, n] = two, side = ease(0.42, 0.58, wisp(x, y, -0.42, 620, 150, 12)); c.r = blend(m[0], n[0], side); c.p = blend(m[1], n[1], side); } k = blend(k, c.r, clamp(ease(0.54, 0.88, t) * (0.35 + 0.60 * q + 0.55 * low) * (0.5 + 0.9 * Math.abs(x - 384) / 384))); k = blend(k, c.p, ease(0.72, 0.98, t) * 0.7 * low); return blend(k, lin('#17123f'), 0.92 * clamp(hush * 1.35)); }, flow: (x, y) => -0.42 + 0.30 * Math.sin(y * 0.0065 + x * 0.004) }),
     sewn(HOME.u, HOME.cy, [[94, 45, 8, 9], [128, 87, 8, 10], [379, 32, 8, 9], [383, 138, 8, 11], [465, 225, 8, 7], [724, 70, 8, 8], [739, 375, 8, 9], [612, 633, 8, 9], [43, 605, 8, 9], [48, 323, 8, 7], [185, 452, 8, 7], [54, 430, 8, 7], [172, 1391, 8, 8], [561, 1411, 8, 8], [83, 1278, 6, 7], [101, 453, 4, 5], [118, 636, 4, 5], [245, 482, 4, 4], [178, 543, 4, 4], [708, 733, 6, 6], [44, 860, 6, 6], [235, 1428, 4, 5], [452, 1342, 4, 5], [628, 1346, 4, 5], [676, 1384, 4, 5], [30, 1215, 6, 6], [492, 182, 6, 6], [568, 555, 4, 4], [22, 1500, 4, 5], [300, 1322, 4, 5], [700, 1290, 4, 5]].map(([x, y, a, l]) => [x - K, y, a, l]).concat(scattered(88, 26, () => false).filter(([x]) => x < -K || x > 768 - K)))];
 }
 // season: the one it was painted in, and it can be asked for in any other

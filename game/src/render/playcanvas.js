@@ -4,7 +4,7 @@
 import {
   ADDRESS_REPEAT, Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize,
 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
@@ -16,6 +16,7 @@ import { groveStudio } from './grove.js';
 import { clothStudio } from './cloth.js';
 import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
+import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
@@ -171,8 +172,8 @@ export function createRenderer(canvas) {
   const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
 
   // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
-  const fine = { ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SHADERLANGUAGE_GLSL, ShaderChunks, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
-  let cloth = null, nest = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile);
+  const fine = { ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SHADERLANGUAGE_GLSL, ShaderChunks, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
+  let cloth = null, nest = null, faraway = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile);
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
@@ -271,6 +272,8 @@ export function createRenderer(canvas) {
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
     // the signposts and ribbons (D-130)
     async buildWaymarks(season, fetchFile) { const C = cloths(fetchFile); await C.need(WAYMARK_CLOTHS); C.season(season); return waymarkStudio(app, camera, fine, C, season, { layer: home, shade }); },
+    // the view from far away (D-122), made the first time somebody looks
+    faraway: fetchFile => faraway ||= farawayStudio(app, camera, fine, cloths(fetchFile)),
     // rain and snow, round the player (D-128)
     weather: weatherStudio(app, growing, app.scene.layers.getLayerByName('World')),
     // plain stand-in trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)

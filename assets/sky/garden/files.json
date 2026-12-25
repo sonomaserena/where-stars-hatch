@@ -1,0 +1,158 @@
+{
+ "far-astronaut-asleep": [
+  "astronaut-asleep.bin",
+  "164bc9355ce1e5792d8d49fa9b87382bb3ee5764c2cdd0e0270554d50c46e4d6"
+ ],
+ "far-astronaut": [
+  "astronaut.bin",
+  "3d486350b9d20a72618c9d3b67091f68cbff958986535eb8bb9f164914d1db77"
+ ],
+ "cloud-0": [
+  "cloud-0.webp",
+  "3c39fd311989f21d5757d4a8244645d9e3824f496c23058e00e87304802a70e7"
+ ],
+ "cloud-1": [
+  "cloud-1.webp",
+  "c4ea6144126952274871346d886db006f90007c551e092ee2411b71d874d73d6"
+ ],
+ "cloud-2": [
+  "cloud-2.webp",
+  "c99489a79c776f1dd41d82a34840d11be3fcfb05578af16cbd12cadff4e95f48"
+ ],
+ "cloud-3": [
+  "cloud-3.webp",
+  "cdb7269ba6646d370581a864240afdb7404b28436fdbc353bd73502a149069d1"
+ ],
+ "far-comet": [
+  "comet.bin",
+  "d4cf8eee92b646535244941f778a0762f3cc468444ad11ea56383bcb6e9692c8"
+ ],
+ "far-home-autumn": [
+  "home-autumn.bin",
+  "eb80834bca0976e4e2c9faf52814ef406f4dfe29fe7af9066b6f85570ce7c4fe"
+ ],
+ "far-home-spring": [
+  "home-spring.bin",
+  "c40d323b6fd6a0087a682ed1e792262badaa77e5500e40d50f3785b18f65a7ef"
+ ],
+ "far-home-summer": [
+  "home-summer.bin",
+  "957b551a6fcbe66511b96156f2cdc12f78c88c39b93ad2c3f732d1e25d38211b"
+ ],
+ "far-home-winter": [
+  "home-winter.bin",
+  "13e1fbc7b7b4bbf99b5bef943b1702f589ae476902c2317f4685a1d420806a42"
+ ],
+ "far-jupiter": [
+  "jupiter.bin",
+  "85b925041445dfa1bc654752ac93b873acc609392e2c13d9dc024d559ff4e7c6"
+ ],
+ "far-mars": [
+  "mars.bin",
+  "0c6047b5b6ca97c0f7f9f88d089f9afbc532cc646dd0f1bd6626bd6f8cd842f5"
+ ],
+ "far-mercury": [
+  "mercury.bin",
+  "a9e1a16657a5125b7959f7d8fcb0b576334bd9b2aa7b5af70037d78db05b2126"
+ ],
+ "far-moon-asleep": [
+  "moon-asleep.bin",
+  "e30d614d70fdc8cf389a8d4231d0b545f8a7fc9157d023170bd734095db08a63"
+ ],
+ "far-moon": [
+  "moon.bin",
+  "7ca5e5a5fb05cefd298cbb49aa066beb92e8de5d501995e2176db032f120821b"
+ ],
+ "far-neptune": [
+  "neptune.bin",
+  "2204e9c60464cf4aa91a1bcec59142e7c189883b7337003949e533358101972f"
+ ],
+ "far-pluto": [
+  "pluto.bin",
+  "5c05be5af4104ab6c13bf815f8b7a10fb5bb4f6a0eda99d9cc59722991e48251"
+ ],
+ "far-post": [
+  "post.bin",
+  "7f2313b6ad3f377054192fe9ba53234e5ecf25c0a6c3b1d28da30b8ad4b893c7"
+ ],
+ "far-saturn": [
+  "saturn.bin",
+  "cbf4c38045ced7dd94c0c9d0942ea8d3310bfe4b2d3fff5488d723f31174627c"
+ ],
+ "far-sewn": [
+  "sewn.bin",
+  "dcc6941881b3014dffc64db51ce16347ba87decd71ca4eaca8c702f4c5ef0fe6"
+ ],
+ "sky-air-air": [
+  "sky-air-air.webp",
+  "4a71916b269e04a866e17b3b5172f2ef8732380fa26f83c630b58d03396597f3"
+ ],
+ "sky-air-water": [
+  "sky-air-water.webp",
+  "08d1d2f947a261269818645dd8008f66ea0252459feba60d1c51c452c6a3557e"
+ ],
+ "sky-earth-air": [
+  "sky-earth-air.webp",
+  "eb05d8dcc21a911b2f1b3b35539d9245f4522bbc57f773fed949ca12f3888421"
+ ],
+ "sky-earth-earth": [
+  "sky-earth-earth.webp",
+  "c325c991edb006f0a51db393d2c48a69c4a225286a286754bd0198e4dc921089"
+ ],
+ "sky-earth-water": [
+  "sky-earth-water.webp",
+  "1f1ab4de3ac6357fe353485a3b4356512d905aef6f23a62e10919699a7e6c2e7"
+ ],
+ "sky-fire-air": [
+  "sky-fire-air.webp",
+  "49ae9404deefea7e20fdecd8e2d6afd29d4788d089034beb4878a6607ccaa261"
+ ],
+ "sky-fire-earth": [
+  "sky-fire-earth.webp",
+  "f69c60f2c1735ac89982026ab43da6e87acc17d0447da1392d77f17ca3262247"
+ ],
+ "sky-fire-fire": [
+  "sky-fire-fire.webp",
+  "06ef1291a74c3c9bed1ed15b6fa3f7a9bb3f6bd291e992fae5551e215063e615"
+ ],
+ "sky-fire-water": [
+  "sky-fire-water.webp",
+  "90399c19b5450b1c4aedbbb8746f291e57a2782915f27a25ed0a287e563e8ed4"
+ ],
+ "sky-water-water": [
+  "sky-water-water.webp",
+  "3d2f7ec563eed72102bb89b349594b931e6cd5f4a783b80d8ef071973554cc66"
+ ],
+ "far-stars-across": [
+  "stars-across.bin",
+  "a2be2cb16d911f36a39b1852c3bea3ef05b21dd93e903c3ca72fb4df58248f7b"
+ ],
+ "far-stars-asleep": [
+  "stars-asleep.bin",
+  "baa8057db4e2362055df5c015e1cfb96a440089263486485f32efa8d39f56909"
+ ],
+ "far-stars-back": [
+  "stars-back.bin",
+  "21c56d6abcbf3672d89af50eefcb1c48aa9a9ca0e0fd3aa05b41c43730ef9576"
+ ],
+ "far-stars-easy": [
+  "stars-easy.bin",
+  "4b09e3e6a794eb6699850dca2d70297be923b654365ff1a19e62f82bd6babf08"
+ ],
+ "far-stars-leaning": [
+  "stars-leaning.bin",
+  "25bdefbb32799546f9c4940940cc0a085927e192fa8d8bdc7294c35ec19aef8d"
+ ],
+ "far-stars-turns": [
+  "stars-turns.bin",
+  "701620c94367cf769ae6ee72ef50a545ce6c828ae9bb0e86d7e1cca00e24cabd"
+ ],
+ "far-uranus": [
+  "uranus.bin",
+  "40cc3237893b4a4533bb09db2f8d249c4fa9f79ac7dae0d0ca48b291fbff0a62"
+ ],
+ "far-venus": [
+  "venus.bin",
+  "b42223d4381f69d0e3f1880b0c28afc24ae53a394a75465f231bf6db7f03ac5a"
+ ]
+}
