@@ -4,7 +4,7 @@
 import {
   ADDRESS_REPEAT, Application, Asset, BoundingBox, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0 } from 'playcanvas';
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
 import { feltSkin } from './felt-skin.js';
@@ -21,6 +21,7 @@ import { createMaking } from '../core/making.js';
 import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
 import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
+import { lensStudio } from './lens.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -37,6 +38,7 @@ export function createRenderer(canvas) {
   // ready, a few frames later. Not before the first picture, which should have everything in it
   const device = app.graphicsDevice, making = createMaking(), useShader = device.setShader.bind(device); let aside = false;
   device.setShader = shader => { if (shader.ready || shader.failed) making.done(shader); else if (aside) making.add(shader); useShader(shader, aside); };
+  const straight = fn => { const was = aside; aside = false; try { fn(); } finally { aside = was; } };
   const allMade = () => making.all(s => s.ready || s.failed || s.impl?.isLinked(device));
   app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
   app.setCanvasResolution(RESOLUTION_AUTO);
@@ -128,7 +130,7 @@ export function createRenderer(canvas) {
     return {
       // p: where it is; tall: how big one of the model's units is in the world
       at(p, tall) {
-        const c = camera.getPosition(), far = Math.hypot(c.x - p[0], c.y - p[1], c.z - p[2]) / (tall * 1.9);
+        const c = camera.getPosition(), far = Math.hypot(c.x - p[0], c.y - p[1], c.z - p[2]) / (tall * 1.9) * Math.tan(camera.camera.fov * Math.PI / 360) / Math.tan(FOV * Math.PI / 360);      // a narrower lens brings it nearer
         const step = k => NAP.layers.find(([d]) => far < d * k)?.[1] ?? 0;
         if (step(1.06) !== shown && step(0.94) !== shown) show(step(1));   // a little give, so it never flickers at an edge
       },
@@ -151,14 +153,14 @@ export function createRenderer(canvas) {
   // key and fill are bright enough that a coat shows its own colours: any dimmer and peach felt reads as
   // terracotta (founder, December 22, 2026). Night is a little lower and cooler.
   const STAGE_LIGHT = {
-    day: { key: 1.5, fill: 0.6, ambient: [0.8, 0.78, 0.76] },
-    night: { key: 1.35, fill: 0.55, ambient: [0.6, 0.61, 0.72] },
+    day: { key: 0.75, fill: 0.6, ambient: [0.8, 0.78, 0.76] },
+    night: { key: 0.68, fill: 0.55, ambient: [0.6, 0.61, 0.72] },
   };
   const stageKey = new Entity('stageKey'), stageFill = new Entity('stageFill');
   stageKey.addComponent('light', { type: 'directional', color: new Color(1, 0.94, 0.86), intensity: STAGE_LIGHT.day.key, castShadows: true, shadowResolution: 1024,
     shadowDistance: 4, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [stageLayer.id] });
   stageFill.addComponent('light', { type: 'directional', color: new Color(0.92, 0.93, 1), intensity: STAGE_LIGHT.day.fill, castShadows: false, layers: [stageLayer.id] });
-  stageKey.setEulerAngles(-58, 28, 0); stageFill.setEulerAngles(-20, 200, 0);
+  stageKey.setEulerAngles(48.7, -45, 0);      // felt.js's STAGE_KEY, for knitting, straw and the rug stageFill.setEulerAngles(-20, 200, 0);
   stageKey.enabled = stageFill.enabled = false;
   app.root.addChild(stageKey); app.root.addChild(stageFill);
   const onStage = e => { for (const r of e.findComponents('render')) if (!r.layers.includes(stageLayer.id)) r.layers = [...r.layers, stageLayer.id]; };
@@ -173,7 +175,7 @@ export function createRenderer(canvas) {
   roomKey.setEulerAngles(46, -34, 0); roomKey.enabled = false; app.root.addChild(roomKey);
   let stamp = null, base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
-  const felt = feltStudio(app, camera, FOV);
+  const felt = feltStudio(app, camera), lens = lensStudio({ RenderPassShaderQuad, ShaderUtils, RenderTarget, Texture, SEMANTIC_POSITION, PIXELFORMAT_RGBA8, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, ADDRESS_CLAMP_TO_EDGE }, app, camera, straight), level = new Vec2(), corner = new Vec3(), bone = new Mat4();
   const growing = { BLEND_NORMAL, StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
   const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
 
@@ -253,7 +255,7 @@ export function createRenderer(canvas) {
       vertexGLSL: 'attribute vec3 aPosition; void main(void) { gl_Position = vec4(aPosition.xy, 1.0, 1.0); }', fragmentGLSL: 'void main(void) { gl_FragColor = vec4(1.0); }' });
     m.redWrite = m.greenWrite = m.blueWrite = m.depthWrite = false; m.depthFunc = FUNC_GREATER; m.cull = CULLFACE_NONE; m.blendType = BLEND_NORMAL; m.blendState = new BlendState(false, 0, 1, 0, 0, 1, 0, false, false, false, true); m.update();
     const sheet = new Mesh(app.graphicsDevice); sheet.setPositions([-1, -1, 0, 3, -1, 0, -1, 3, 0]); sheet.setIndices([0, 1, 2]); sheet.update(PRIMITIVE_TRIANGLES);
-    const mi = new MeshInstance(sheet, m), e = new Entity('solidify'); mi.cull = false;
+    const mi = new MeshInstance(sheet, m), e = new Entity('solidify'); mi.cull = false; mi.unmeasured = true;
     e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false, layers: [layer.id] }); return e;
   }
   const blobOf = (bytes, type) => URL.createObjectURL(new Blob([bytes], { type }));
@@ -262,7 +264,7 @@ export function createRenderer(canvas) {
   let dolls = [];
 
   return {
-    name: 'PlayCanvas', version, fov: FOV,
+    name: 'PlayCanvas', version, wide: FOV, get fov() { return camera.camera.fov; }, lens,
     addStatic(d, kind) {
       const mat = material(kind), e = new Entity(kind);
       e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow', ...(kind === 'lit' && { layers: [land.id] }) });
@@ -445,7 +447,8 @@ export function createRenderer(canvas) {
         entity: holder,
       };
     },
-    setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); meadow.look(); grove.look(); },
+    // fov: the lens, 50 unless somebody says. shift: how far off the middle of the screen the picture's own middle sits, without bending it
+    setCamera(p, t, up, fov = FOV, shift = null) { const c = camera.camera; if (c.fov !== fov) c.fov = fov; if (shift || level.x || level.y) c.projectionOffset = level.set(shift ? -shift[0] : 0, shift ? -shift[1] : 0); camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); meadow.look(); grove.look(); },
     // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
     setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow, lamps }) {
       felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps }); grove.light({ ...meadow.light({ color }), glow, bounce: [0, 1, 2].map(k => color[k] * intensity * 0.14 + ambient[k] * ambientIntensity * 0.5) });
@@ -504,12 +507,24 @@ export function createRenderer(canvas) {
     // backdrop (the canvas is see-through where the sky is). The frame on screen is drawn again before
     // the page shows it, so nothing flickers.
     snapshot(size, backdrop) {
-      app.render();
+      const wake = lens.rest(); app.render(); wake();
       const c = app.graphicsDevice.canvas, s = Math.min(c.width, c.height), out = document.createElement('canvas');
       out.width = out.height = size;
       const g = out.getContext('2d'); backdrop(g, size);
       g.drawImage(c, (c.width - s) / 2, (c.height - s) / 2, s, s, 0, 0, size, size);
       return out.toDataURL('image/jpeg', 0.84);
+    },
+    /** The screen's own picture, drawn onto g with its x, y in the corner. For when the lens can't be used */
+    copy(g, x = 0, y = 0) { const wake = lens.rest(); app.render(); wake(); g.drawImage(device.canvas, -x, -y); },
+    get limit() { return Math.min(device.maxTextureSize, device.maxRenderBufferSize || device.maxTextureSize); },
+    /** Where somebody is, as [height, distance from their middle] for the corners of everything they're made of. floor: where they're standing */
+    outline(handle, floor) {
+      const out = handle.outline?.(floor) || [], put = (box, m) => { for (let i = 0; i < 8; i++) { const c = box.center, h = box.halfExtents; corner.set(c.x + (i & 1 ? h.x : -h.x), c.y + (i & 2 ? h.y : -h.y), c.z + (i & 4 ? h.z : -h.z)); m.transformPoint(corner, corner); out.push([corner.y - floor[1], Math.hypot(corner.x - floor[0], corner.z - floor[2])]); } };
+      for (const r of handle.entity.findComponents('render')) { if (!r.enabled || !r.entity.enabled) continue; for (const mi of r.meshInstances) {
+        if (mi.reach) { put(mi.reach.box, mi.reach.place()); continue; } if (mi.unmeasured) continue; const S = mi.skinInstance; if (!S) { put(mi.mesh.aabb, mi.node.getWorldTransform()); continue; }
+        if (!mi.mesh.boneAabb) mi.mesh._initBoneAabbs(mi.morphInstance?.morph._targets || null); mi.mesh.boneAabb.forEach((box, i) => { if (mi.mesh.boneUsed[i] && S.bones?.[i]) { put(box, bone.mul2(S.bones[i].getWorldTransform(), S.skin.inverseBindPose[i])); } });
+      } }
+      return out;
     },
     /** For checks: what each layer's shadows are made of, heaviest first */
     casters() { return app.scene.layers.layerList.filter(l => l.shadowCasters?.length).map(l => { const by = {}; let all = 0; for (const m of l.shadowCasters) { let n = m.node, name = ''; while (n && !name) { name = (n.name || '').replace(/\d+$/, ''); if (/^(Untitled|render|)$/.test(name)) name = ''; n = n.parent; } const k = m.mesh.primitive[0].count / 3 * (m.instancingCount || 1); by[name] = (by[name] || 0) + k; all += k; } return [l.name, l.shadowCasters.length, Math.round(all), Object.entries(by).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([k, v]) => k + ' ' + Math.round(v)).join(', ')]; }); },

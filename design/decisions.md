@@ -1300,3 +1300,16 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Corrected the same day.** Serena found the Angler, Mrs. Birdsong and Button missing. They wait out of sight until everything's ready to draw, and the unseen run-through of the rooms left things on that list that never came off it. Now the browser is asked directly, and nobody waits longer than four seconds (`src/core/making.js`).
 - **Passing remarks are back.** The lines a neighbour says as you go by float beside their head. They had shown a red error instead since D-134, because the function that finds the spot (`project`, now in `src/core/movement.js`) went out with the old cottage.
 - **Approved, December 25, 2026.** Serena: "Everything seems worked out they are back in game and I checked the cottage again and it's fine too." This is the first pass, and she's ready to leave it there. She likes that **Go inside** walks the doll all the way home, so keep it. A second pass comes from her through Gemini. Don't start it before then.
+
+## D-136 · A portrait studio, and a proper camera
+
+**December 25, 2026. Founder direction,** the cottage's second pass (crosswalk task i05892). How it all works: [camera-interior.md](camera-interior.md#photo-mode-in-and-out).
+
+- **Look Closer is a portrait studio.** It measures whoever's there, so nothing is cropped by accident, and goes from all of them to a few stitches through a 32° lens. The light comes from one side. Parchment and indigo swap with a button.
+- **Photo mode** gained a portrait lens, Focus with tap to focus, four films with one Strength slider, and a shutter.
+- **Exposure lock came with the tripod** and has no button. Only the hour changes the light, so holding the hour is the lock.
+- **Stills stop at 2048 pixels on iPhone and iPad,** and step down to 1536, then the screen's own size, then a plain copy of the screen. The live picture in Photo mode has the same cap.
+- **Quiet on purpose.** No sharpening and no bloom. A film at full strength can't move any colour very far, and a test holds it to that.
+- **None of it runs in ordinary play.** Side by side with the build before it, the garden made exactly the same drawing calls.
+- **Goodnight puts the camera away.** The note used to open underneath Photo mode's buttons.
+- **Not known yet:** how fast Focus runs on her iPhone and iPad, and whether Safari takes the largest still. Both were only tried on a test machine, where refusals were staged and it stepped down properly.

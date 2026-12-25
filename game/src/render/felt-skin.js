@@ -100,7 +100,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
     return { vb: new VertexBuffer(gd, f, count, { data: out.buffer }), at: Object.fromEntries(streams.map(([name], i) => [name, A[first + i]])) };
   }
   function shape(streams, count, ix) { const { vb, at } = buffer(streams, count), mesh = new Mesh(gd); mesh.vertexBuffer = vb; mesh.indexBuffer[0] = new IndexBuffer(gd, INDEXFORMAT_UINT16, ix.length, BUFFER_STATIC, new Uint16Array(ix).buffer); mesh.primitive[0] = { type: PRIMITIVE_TRIANGLES, base: 0, baseVertex: 0, count: ix.length, indexed: true }; mesh.aabb = new BoundingBox(new Vec3(0, 1, 0), new Vec3(1.2, 1.4, 1.2)); return { mesh, at }; }
-  const made = [], draw = (name, mesh, m) => { const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.cull = false; e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); entity.addChild(e); made.push(e); return mi; };
+  const made = [], draw = (name, mesh, m) => { const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.unmeasured = true; mi.cull = false; e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); entity.addChild(e); made.push(e); return mi; };
   const NB = used.length;
   const coat = shape([['aPos', F, 3], ['aNor', G, 3], ['aCol', seen, 4, 1], ['aJ', J8, 4], ['aW', W8, 4, 1]], n, idx); draw('felt skin', coat.mesh, cloth('coat' + NB, COAT_VS(NB), COAT_FS, coat.at));
 
@@ -122,6 +122,8 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
     const g = grow({ pos: h.pos, nor: h.nor, col: h.col, jnt: j, wgt: w, idx: h.idx, eyes: [], smile: null, grows: h.wool }, h.strands || (h.season === 'spring' ? 5200 : 1700));
     const e = buffer([['iP', g.root, 3], ['iN', g.way, 4, 1], ['iT', g.lie, 4, 1], ['iC', g.tone, 4, 1], ['iS', g.shape, 4], ['iJ', g.bone, 4], ['iW', g.hold, 4, 1]], g.count, 1);
     const f = draw('Hat wool ' + h.season, strand.mesh, cloth('hatwool' + NB, ownPale(WOOL_VS(NB)).replace('vec3 c=lit(', PALE('iC.rgb') + 'vec3 c=lit('), WOOL_FS, { ...strand.at, ...e.at }, { blend: true })); f.setInstancing(e.vb); furs.push({ mi: f, count: g.count });
+    const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i < c * 3; i++) { const k = i % 3; lo[k] = Math.min(lo[k], h.pos[i]); hi[k] = Math.max(hi[k], h.pos[i]); }
+    mi.reach = { box: { center: new Vec3(...lo.map((x, k) => (x + hi[k]) / 2)), halfExtents: new Vec3(...lo.map((x, k) => (hi[k] - x) / 2)) }, place: () => { const u = used[headBone]; return tmp.mul2(u.node.getWorldTransform(), u.ibp).mul(u.back); } };
     worn[h.season] = made.slice(-2); for (const x of worn[h.season]) x.enabled = false;
   }
 
@@ -152,7 +154,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
     const s = world.getScale().x, up = entity.up, d = light.dir, k = d[0] * up.x + d[1] * up.y + d[2] * up.z; let side = [d[0] - up.x * k, d[1] - up.y * k, d[2] - up.z * k]; const l = Math.hypot(...side) || 1; side = side.map(x => x / l * 0.51);
     const eyeAt = camera.getPosition(), h = entity.findByName('Head').getPosition(), far = eyeAt.distance(h), px = 2 * far * Math.tan(camera.camera.fov * Math.PI / 360) / Math.max(1, gd.height), size = s * K;
     const want = clamp(size * 2.6 / px / 620, 0.14, 1); if (Math.abs(want - thick) > 0.04) { thick = want; for (const f of furs) f.mi.instancingCount = Math.round(f.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
-    set('uB[0]', list); set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); const m = light.sky.reduce((a, x) => a + Math.min(1, x), 0) / 3; set('uSky', light.sky.map((x, i) => m ** DUSK.dim * (Math.min(1, x) / Math.max(m, 0.01) * (1 - DUSK.warm) + LAMPLIT[i] * DUSK.warm))); set('uLamp', light.lamp);
+    set('uB[0]', list); set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', light.held || [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); const m = light.sky.reduce((a, x) => a + Math.min(1, x), 0) / 3; set('uSky', light.sky.map((x, i) => m ** DUSK.dim * (Math.min(1, x) / Math.max(m, 0.01) * (1 - DUSK.warm) + LAMPLIT[i] * DUSK.warm))); set('uLamp', light.lamp);
   }
   step();
   return { step, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };

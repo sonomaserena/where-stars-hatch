@@ -52,7 +52,7 @@ export function createStage(fov = 50) {
     leave() { if (nook && !tripod) { frame = nook = null; want.yaw = clamp(S.yaw.x, -0.5, 0.5); want.pitch = HOME.pitch; want.zoom = 0.5; } },
     /** The tripod: the camera keeps still whatever you do. settle: let it finish getting to where it was going first */
     hold(on, settle = false) { tripod = on ? { wait: settle ? 1.6 : 0 } : null; },
-    get held() { return !!tripod; }, get nook() { return nook; }, get want() { return want; }, get yaw() { return S.yaw.x; }, get roof() { return roof; },
+    get held() { return !!tripod; }, get nook() { return nook; }, /** looking closely at one place, such as the hearth */ get close() { return !!frame && frame.fit[0] < 7; }, get want() { return want; }, get yaw() { return S.yaw.x; }, get roof() { return roof; },
     /** who: { x, y, z, floor: 'ground' | 'stair' | 'loft' }. Gives { pos, target, roof } in the house's metres */
     step(dt, who, shape, quiet = false) {
       aspect = shape; if (tripod && last && !fresh) { if (tripod.wait > 0) tripod.wait -= dt; else return last; }

@@ -26,6 +26,9 @@ import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
 import { gardenLayers, SEASONS } from '../core/seasons.mjs';
 import { createFaraway } from './faraway.js';
+import { createPhoto, take } from './photo.js';
+import { createPrint } from './print.js';
+import { LENS, rings, around, studio, focusOn } from '../core/lens.js';
 import { clockText, season, moonTonight } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { createRooms } from '../core/rooms.js';
@@ -58,7 +61,7 @@ const store = TRY ? createStore(null) : ownStore;
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
 let loaded = TRY ? { data: pretend.garden, status: 'pretend' } : store.load();
 let garden = loaded.data;
-const audio = createAudio();
+const audio = createAudio(), print = createPrint({ card: $('print'), img: $('print-img'), save: $('print-save'), close: $('print-close') }); let photo = null;
 // the account copy: each new build gets fresh page storage, so the garden is also kept with the player's
 // account and the newer of the two is played. The title waits for it (a few seconds at most).
 let mirror = createMirror(null), started = false, mirrorHeld = false;
@@ -434,7 +437,7 @@ function takePortrait(stage) {
   try {
     const S = standIn(stage), floor = [SPOT.at[0], SPOT.at[1] + 0.042, SPOT.at[2]];
     R.stage.show(true);
-    const half = 0.44 * STAGE_SCALE.budling, tan = Math.tan(R.fov * Math.PI / 360) * Math.min(1, R.aspect), d = half / tan;
+    const half = 0.44 * STAGE_SCALE.budling, tan = Math.tan(R.wide * Math.PI / 360) * Math.min(1, R.aspect), d = half / tan;
     const centre = [floor[0], floor[1] + 0.33 * STAGE_SCALE.budling, floor[2]];
     R.setCamera([centre[0], centre[1] + d * 0.12, centre[2] + d], centre, [0, 1, 0]);
     // the budling turned further, so one of its buds shows; both framed alike, so the bigger one looks bigger
@@ -624,6 +627,7 @@ function expecting(f, dt) {
 }
 const ABED = [['UpperArm.L', [0, 0, 1], 28], ['UpperArm.R', [0, 0, 1], -28], ['Head', [0, 1, 0], 22]];
 function draw(f, dt = 1 / 60) {
+  if (photo) f = photo.light(f, dt);
   const P = parts;
   P.player.set(f.player.pos, f.player.quat);
   P.player.play(f.player.clip, f.player.rate); if (f.player.lids) P.player.lids(f.player.lids);
@@ -686,8 +690,8 @@ function draw(f, dt = 1 / 60) {
   });
   P.flies.forEach((n, i) => { const x = f.fireflies[i]; n.show(!!x); if (x) { n.set(x.pos); n.brightness(x.bright * 1.6); } });
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
-  const c = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera;  // a fixed camera for local layout checks only
-  R.setCamera(c.pos, c.target, c.up);
+  const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
+  R.setCamera(c.pos, c.target, c.up, c.fov);
   if (!indoors) P.waymarks?.step(dt, reduced());
   P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), bare: TRY?.vines === 'bare', waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
@@ -780,7 +784,7 @@ addEventListener('pointerdown', e => { if (closerOffer && !closerOffer.contains(
 // parchment by day and indigo at night. Drag turns it, a pinch or the views go from full body to face,
 // and its field notes sit beside it. The stage stands well away from the planet, on its own layer.
 const SPOT = { at: [0, 40, 0] };
-const spot = { open: false, who: '', yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0 };
+const spot = { open: false, who: '', yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0, lift: 0, tLift: 0, rings: null, seen: null, look: 0, part: null, cloth: null, dark: false, frame: null };
 // Button, on her hat, at one of his spots or in the air between them. Only the picture knows where her hat is just now:
 // he stands level on it whichever way she bows, and turns with her.
 // the pond frog on its lily, a little forward of the flower so its hind feet clear the petals
@@ -845,16 +849,30 @@ function openCloser(who = '') {
   if (who === 'angler' ? !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
   spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'angler' ? 'The Angler on a felt rug. Drag to turn them round.' : who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
   closerOffer?.remove(); closerOffer = null;
-  const night = Math.min(1, Math.max(0, lastFrame?.sky?.stars ?? 0));
-  const [c0, c1, c2] = [['#fff7e6', '#4c4a84'], ['#f3e7cf', '#2f2d5a'], ['#e3d2b6', '#201e42']].map(([d, n]) => mixHex(d, n, night));
-  $('game').style.setProperty('--spotbg', `radial-gradient(ellipse 70% 46% at 50% ${innerWidth > innerHeight ? 50 : 30}%,${c0} 0%,${c1} 58%,${c2} 100%)`);
-  $('game').classList.add('spot');
-  R.stage.show(true, night > 0.5 ? 'night' : 'day');
-  Object.assign(spot, { open: true, wiggle: 0, eyes: 1, blinkAt: 2 });
+  R.lens.look(null); $('game').classList.add('spot');
+  hangCloth(spot.cloth ?? ((lastFrame?.sky?.stars ?? 0) > 0.5 ? 'night' : 'day'));
+  Object.assign(spot, { open: true, wiggle: 0, eyes: 1, blinkAt: 2, rings: null, seen: null, look: 0, part: null });
   spotView('full', true);
   renderNotes();
   $('spotlight').hidden = false; $('closer-body').scrollTop = 0; $('spot-stage').focus({ preventScroll: true });
   audio.play(who || 'trill');
+}
+// the studio's backdrop: parchment or indigo. It starts as whichever suits the hour, and the button swaps it
+const CLOTHS = { day: ['#fff7e6', '#f3e7cf', '#e3d2b6'], night: ['#4c4a84', '#2f2d5a', '#201e42'] };
+function hangCloth(which) {
+  const [a, b, c] = CLOTHS[which]; spot.dark = which === 'night'; R.stage.show(true, which);
+  $('game').style.setProperty('--spotbg', `radial-gradient(ellipse 70% 46% at 50% ${innerWidth > innerHeight ? 50 : 30}%,${a} 0%,${b} 58%,${c} 100%)`); $('spot-cloth').setAttribute('aria-label', spot.dark ? 'Change to the parchment backdrop' : 'Change to the indigo backdrop'); $('spotlight').classList.toggle('dark', spot.dark);
+}
+function paintCloth(g, w, h) {
+  g.save(); g.scale(w, h); const r = g.createRadialGradient(0.5, 0.45, 0, 0.5, 0.45, 0.78), [a, b, c] = CLOTHS[spot.dark ? 'night' : 'day']; r.addColorStop(0, a); r.addColorStop(0.58, b); r.addColorStop(1, c); g.fillStyle = r; g.fillRect(0, 0, 1, 1); g.restore();
+}
+// a portrait to keep, four by five, from the same side and as close as you've gone. What's behind them goes a little soft
+async function sitting() {
+  if (spot.busy || print.up || !spot.frame) return; spot.busy = true; audio.play('tap');
+  try {
+    const { floor, face } = spot.frame, C = studio({ who: spot.rings, face, part: [0.02, 0.03, 0.98, 0.97], aspect: 0.8, zoom: spot.zoom, lift: spot.lift }), H = Math.round(R.stats().height * 0.6);
+    R.setCamera(v.add(C.pos, floor), v.add(C.target, floor), C.up, C.fov, C.shift); const s = await take(R, { focus: focusOn(C.away - face.out * 0.5, C.fov, 0.26), paint: paintCloth, sky: 'cloth ' + spot.dark, stage: true, part: spot.part }, [Math.round(H * 0.8), H]); spot.last = s; print.show(s.blob);
+  } catch (err) { console.error(err); showCaption('The picture didn’t come out. Try once more.'); } finally { spot.busy = false; }
 }
 function closeCloser() {
   if (!spot.open) return;
@@ -865,16 +883,16 @@ function closeCloser() {
   stamp = 0;   // the evening picks up where it paused, without a jump
 }
 function spotView(v, instant) {
-  spot.tYaw = v === 'back' ? Math.PI : 0; spot.tZoom = v === 'face' ? 1 : 0;
+  spot.tYaw = v === 'back' ? Math.PI : 0; spot.tZoom = v === 'face' ? 1 : 0; spot.tLift = 0;
   if (v !== 'back') spot.tYaw = Math.round(spot.yaw / (2 * Math.PI)) * 2 * Math.PI;   // the short way round to the front
   if (v === 'back') spot.tYaw = Math.round((spot.yaw - Math.PI) / (2 * Math.PI)) * 2 * Math.PI + Math.PI;
-  if (instant || reduced()) { spot.yaw = spot.tYaw; spot.zoom = spot.tZoom; }
+  if (instant || reduced()) { spot.yaw = spot.tYaw; spot.zoom = spot.tZoom; spot.lift = 0; }
   for (const b of document.querySelectorAll('[data-spot]')) b.classList.toggle('on', b.dataset.spot === v);
 }
 function spotTick(dt) {
   dt = Math.min(dt, 0.1);
   const still = reduced(), k = still ? 1 : Math.min(1, dt * 6), P = parts;
-  spot.t += dt; spot.yaw += (spot.tYaw - spot.yaw) * k; spot.zoom += (spot.tZoom - spot.zoom) * k;
+  spot.t += dt; spot.yaw += (spot.tYaw - spot.yaw) * k; spot.zoom += (spot.tZoom - spot.zoom) * k; spot.lift += (spot.tLift - spot.lift) * k;
   if (spot.who === 'button') return buttonStage(dt);
   if (spot.who === 'birdsong') return birdsongStage(dt);
   if (spot.who === 'angler') return anglerStage(dt);
@@ -895,32 +913,32 @@ function spotTick(dt) {
   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
   for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
-  const z = spot.zoom; spotCamera((1.85 - z * 0.8) * (0.3 + S * 0.7), (0.3 + z * 0.08) * S, floor);
+  spotCamera({ at: 0.365 * S, tall: 0.52 * S, out: 0.2 * S }, floor, [P.creature], dt);
 }
-// from the whole of someone to their face, framed in the stage's part of the screen. D: how far off. ch: how high up them to look
-function spotCamera(D, ch, floor) {
-  const aspect = R.aspect, wide = aspect > 1;
-  const fit = wide ? 1 : Math.max(1, 0.62 / aspect);   // a narrow phone stands a little further back
-  const dist = D * fit, centre = [floor[0], floor[1] + ch, floor[2]], tan = Math.tan(R.fov * Math.PI / 360);
-  const pos = [centre[0], centre[1] + dist * 0.16, centre[2] + dist];
-  const target = wide ? [centre[0] + dist * 0.42 * tan * aspect, centre[1], centre[2]] : [centre[0], centre[1] - dist * 0.47 * tan, centre[2]];
-  R.setCamera(pos, target, [0, 1, 0]);
+// The portrait studio (D-136): from all of someone, ears, wings and tail, to their face and on to the stitching. who: everything that has to be in
+// the picture. It's measured as they are now, and only ever grows while the page is open, so a wave or a flicked ear can't be cut off
+function spotCamera(face, floor, who, dt) {
+  if ((spot.look -= dt) <= 0) { spot.look = 0.3; spot.seen = around(spot.seen, rings(who.flatMap(h => R.outline(h, floor)))); }
+  if (!spot.seen) return; const e = spot.rings && !reduced() ? 1 - Math.exp(-dt * 4) : 1, S = spot.seen, was = spot.rings || S, mix = (a, b) => a + (b - a) * e; spot.rings = { lo: mix(was.lo, S.lo), hi: mix(was.hi, S.hi), out: S.out.map((x, i) => mix(was.out[i], x)) };
+  if (!spot.part || spot.partFor !== innerWidth + 'x' + innerHeight) { const g = $('game').getBoundingClientRect(), b = $('spot-stage').getBoundingClientRect(); spot.partFor = innerWidth + 'x' + innerHeight; spot.part = [(b.left - g.left + 8) / g.width, (b.top - g.top + 32) / g.height, (b.right - g.left - 8) / g.width, (b.bottom - g.top - 60) / g.height]; }
+  spot.tLift = Math.min(S.hi - face.at, Math.max(S.lo - face.at, spot.tLift));
+  const C = studio({ who: spot.rings, face, part: spot.part, aspect: R.aspect, zoom: spot.zoom, lift: spot.lift }); spot.frame = { floor, face, ...C }; R.setCamera(v.add(C.pos, floor), v.add(C.target, floor), C.up, C.fov, C.shift);
 }
 // Button on the same rug, twice life size so he fills it. Tap him and he shakes himself out, or looks to see if you saw
 const BIG = 2.1;
 function buttonStage(dt) {
-  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), z = spot.zoom;
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced();
   P.creature?.show(false); P.pebble.show(false);
   const a = spot.t - (spot.tapped ?? -9), base = idleBird(still ? 0 : spot.t), p = a < 1.7 && !still ? (spot.taps % 2 ? shiver(a) : betweenBird(base, BIRD.see[1], Math.min(1, a / 0.2, Math.max(0, (1.7 - a) / 0.4)))) : base;
   const { turns, chest, more } = rig(P.buttonX, p); more.shade = true; P.button.pose(turns, chest, more);
   P.button.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]), [BIG, BIG, BIG]); P.button.show(true);
-  spotCamera(1.75 - z * 0.75, 0.29 + z * 0.10, floor);
+  spotCamera({ at: 0.39, tall: 0.44, out: 0.18 }, floor, [P.button], dt);
 }
 // Mrs. Birdsong on the same rug, a third of her size so the stage's light and view fit her, with Button if he's on her hat.
 // Tap her: she laughs, looks at you over her glasses, or turns her cuff over to show you the back
 const SMALL = 0.32, SHOWS = [{ face: 'laugh', s: 2.2 }, { gesture: 'listen', s: 6 }, { gesture: 'mend', s: 6.4 }], OWN = [{ clip: 'Greeting', face: 'glad' }, SHOWS[0], { clip: 'Hat' }, SHOWS[1], SHOWS[2]];
 function birdsongStage(dt) {
-  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), z = spot.zoom, a = spot.t - (spot.tapped ?? -9), list = P.moves ? OWN : SHOWS, S = list[(spot.taps || 0) % list.length], own = S.clip && !still, long = S.clip ? P.bird.durations[S.clip] : S.s, busy = a < long;
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), a = spot.t - (spot.tapped ?? -9), list = P.moves ? OWN : SHOWS, S = list[(spot.taps || 0) % list.length], own = S.clip && !still, long = S.clip ? P.bird.durations[S.clip] : S.s, busy = a < long;
   P.creature?.show(false); P.pebble?.show(false); P.knitting.show(false); P.book.show(false); for (const k in P.lap) P.lap[k].show(false); P.bird.show(true); P.bird.size(SMALL);
   if (busy && own) P.bird.play(S.clip, 1, a / long, 0.25); else P.bird.play('Idle', still ? 0 : 1, null, P.moves ? 0.3 : 0);
   P.bird.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
@@ -929,17 +947,17 @@ function birdsongStage(dt) {
     const on = game.button.now() === 'hat' || game.button.st.at === 'hat' && !game.button.flying; P.button.show(on);
     if (on) { const { pos, ahead } = P.bird.crown(perch()), { turns, chest, more } = rig(P.buttonX, idleBird(still ? 0 : spot.t)); more.shade = true; P.button.pose(turns, chest, more); P.button.set([pos[0], pos[1] + STITCH(SEASON) * SMALL, pos[2]], basisQuat([0, 1, 0], tangent(ahead, [0, 1, 0])), [SMALL, SMALL, SMALL]); }
   }
-  spotCamera(1.72 - z * 0.8, 0.33 + z * 0.14, floor);
+  spotCamera({ at: 0.47, tall: 0.45, out: 0.12 }, floor, P.button?.entity.enabled ? [P.bird, P.button] : [P.bird], dt);
 }
 // The Angler on the same rug, up on his feet for once. Tap him and he touches his hat brim, or waves
 const NODS = ['Brim', 'Greeting'];
 function anglerStage(dt) {
-  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), z = spot.zoom, him = P.angler, a = spot.t - (spot.tapped ?? -9), nod = NODS[(spot.taps || 0) % NODS.length], busy = a < him.durations[nod];
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), him = P.angler, a = spot.t - (spot.tapped ?? -9), nod = NODS[(spot.taps || 0) % NODS.length], busy = a < him.durations[nod];
   P.creature?.show(false); P.button?.show(false); P.pebble?.show(false); him.show(true); him.size(SMALL);
   if (busy && !still) him.play(nod, 1, a / him.durations[nod], 0.25); else him.play('Idle', still ? 0 : 1, null, 0.4);
   him.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
   him.live(dt, { lively: !still, act: birdPose({ face: busy ? 'glad' : 'neutral', t: spot.t }, { lively: !still }) });
-  spotCamera(1.72 - z * 0.8, 0.28 + z * 0.19, floor);
+  spotCamera({ at: 0.40, tall: 0.40, out: 0.12 }, floor, [him], dt);
 }
 function anglerNotes() {
   const N = ANGLER.notes, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
@@ -1057,6 +1075,8 @@ function bindCloser() {
   box.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.close != null) return closeCloser();
+    if (b.id === 'spot-camera') return sitting();
+    if (b.id === 'spot-cloth') { spot.cloth = spot.dark ? 'day' : 'night'; return hangCloth(spot.cloth); }
     if (b.dataset.spot) return spotView(b.dataset.spot);
     if (b.dataset.name === 'save') return keepName($('spot-rename').value.trim().replace(/\s+/g, ' ').slice(0, 24), $('spot-pronouns').value.trim().slice(0, 24));
     if (b.dataset.name === 'reset') return keepName('', $('spot-pronouns').value.trim().slice(0, 24));
@@ -1064,8 +1084,8 @@ function bindCloser() {
     else if (b.dataset.point) openChart(garden, { point: b.dataset.point.split(':') });
     else if (b.dataset.aspect != null) openChart(garden, { aspect: +b.dataset.aspect });
   });
-  addEventListener('keydown', e => { if (spot.open && e.key === 'Escape' && $('chart').hidden) closeCloser(); });
-  // drag to turn it, pinch or scroll to come closer; a tap without a drag gets a happy wiggle
+  addEventListener('keydown', e => { if (e.key === 'Escape' && print.putAway()) return; if (spot.open && e.key === 'Escape' && $('chart').hidden) closeCloser(); });
+  // drag to turn it, pinch or scroll to come closer, and once you're close, drag up or down to look over the rest of it; a tap without a drag gets a happy wiggle
   const d2 = () => { const [a, b] = [...spot.pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   stage.addEventListener('pointerdown', e => {
     if (e.target.closest('button')) return;
@@ -1074,12 +1094,12 @@ function bindCloser() {
   });
   stage.addEventListener('pointermove', e => {
     const p = spot.pointers.get(e.pointerId); if (!p) return;
-    const dx = e.clientX - p.x; spot.moved += Math.abs(dx) + Math.abs(e.clientY - p.y);
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; spot.moved += Math.abs(dx) + Math.abs(dy);
     spot.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (spot.pointers.size === 2) { const d = d2(); if (spot.pinch) spot.tZoom = Math.min(1, Math.max(0, spot.tZoom + (d - spot.pinch) / 220)); spot.pinch = d; }
-    else if (spot.moved > 6) spot.tYaw += dx * 0.012;
+    if (spot.pointers.size === 2) { const d = d2(); if (spot.pinch) spot.tZoom = Math.min(2, Math.max(0, spot.tZoom + (d - spot.pinch) / 200)); spot.pinch = d; }
+    else if (spot.moved > 6) { const near = Math.min(1, spot.zoom); spot.tYaw += dx * 0.012 * (spot.zoom > 1 ? 1 - 0.55 * (spot.zoom - 1) : 1); if (spot.frame) spot.tLift += dy * near * 2 * spot.frame.away * Math.tan(LENS.portrait * Math.PI / 360) / innerHeight; }
     for (const b of document.querySelectorAll('[data-spot]')) b.classList.remove('on');
-    if (reduced()) { spot.yaw = spot.tYaw; spot.zoom = spot.tZoom; }
+    if (reduced()) { spot.yaw = spot.tYaw; spot.zoom = spot.tZoom; spot.lift = spot.tLift; }
   });
   const up = e => {
     if (!spot.pointers.has(e.pointerId)) return;
@@ -1087,10 +1107,10 @@ function bindCloser() {
     if (e.type === 'pointerup' && spot.moved < 6 && !spot.pointers.size) { spot.wiggle = 1; spot.earT = [0.01, 0.2]; spot.eyes = 0.2; spot.taps = (spot.taps || 0) + 1; spot.tapped = spot.t; audio.play(spot.who || 'trill'); }
   };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-  stage.addEventListener('wheel', e => { e.preventDefault(); spot.tZoom = Math.min(1, Math.max(0, spot.tZoom - Math.sign(e.deltaY) * 0.12)); if (reduced()) spot.zoom = spot.tZoom; }, { passive: false });
+  stage.addEventListener('wheel', e => { e.preventDefault(); spot.tZoom = Math.min(2, Math.max(0, spot.tZoom - Math.sign(e.deltaY) * 0.12)); if (reduced()) spot.zoom = spot.tZoom; }, { passive: false });
   stage.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') spot.tYaw -= 0.3; else if (e.key === 'ArrowRight') spot.tYaw += 0.3;
-    else if (e.key === '+' || e.key === '=') spot.tZoom = Math.min(1, spot.tZoom + 0.2); else if (e.key === '-') spot.tZoom = Math.max(0, spot.tZoom - 0.2); else return;
+    else if (e.key === '+' || e.key === '=') spot.tZoom = Math.min(2, spot.tZoom + 0.2); else if (e.key === '-') spot.tZoom = Math.max(0, spot.tZoom - 0.2); else return;
     e.preventDefault(); if (reduced()) { spot.yaw = spot.tYaw; spot.zoom = spot.tZoom; }
   });
 }
@@ -1124,7 +1144,7 @@ function showRemark(e) {
 function hideRemark() { remark = null; $('remark')?.classList.remove('on'); }
 function remarkAt(who) {
   const f = lastFrame, p = who === 'angler' ? f?.angler : f?.birdsong; if (!p?.show) return null;
-  const n = v.norm(p.pos), q = project(f.camera, R.fov, R.aspect, v.add(p.pos, v.mul(n, who === 'angler' || p.clip === 'Sit' ? 1.05 : 1.4)));
+  const n = v.norm(p.pos), q = project(f.camera, R.wide, R.aspect, v.add(p.pos, v.mul(n, who === 'angler' || p.clip === 'Sit' ? 1.05 : 1.4)));
   return q && q[0] > -0.05 && q[0] < 1.05 && q[1] > 0 && q[1] < 0.75 ? q : null;
 }
 function placeRemark() {
@@ -1153,6 +1173,7 @@ function showDiscovery(e) {
 // down to a word you can tap to have it back
 function showEnd(e) { speech.forget(); speech.close(); audio.ambience('hearth', true); audio.ambience('clock', true); goodnight(e); }
 function goodnight(e, folded = false) {
+  photo?.set(false);
   const el = $('goodnight'), kept = writeSave(), W = EVENING_END; el.hidden = false; el.classList.toggle('folded', folded);
   el.innerHTML = folded ? `<button data-open>${esc(W.again)}</button><button data-up>${esc(indoors ? W.up : W.out)}</button>`
     : `<div class="who name">${esc(e.title)}</div><p>${esc(e.lines.at(-1))} ${esc(TRY ? W.pretend : kept.ok ? W.saved : lastSaveNote)}</p><div class="row">${indoors ? `<button data-rest>${esc(W.rest)}</button><button data-up>${esc(W.up)}</button>` : `<button data-up>${esc(W.out)}</button>`}<button data-title>${esc(W.go)}</button></div>`;
@@ -1185,7 +1206,7 @@ async function enterCottage({ with: together = true } = {}) {
     $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260); speech.forget(); speech.close(); hintCard?.remove();
     rooms.enter({ with_: together && !!garden.hatched, still: reduced() }); indoors = true; roomT = game.visit.time;
     indoorFolk(); R.room.show(true); pace.fresh();
-    $('game').classList.add('indoors'); $('home-btn').querySelector('span').textContent = 'Go outside'; $('caption').classList.remove('on'); if (game.tripod) setTripod(false);
+    $('game').classList.add('indoors'); $('home-btn').querySelector('span').textContent = 'Go outside'; $('caption').classList.remove('on'); if (game.tripod) photo.hold(false);
     audio.ambience('hearth', true); audio.ambience('clock', true);
     for (const t = performance.now(); performance.now() - t < 1500;) { await blink(50); if (R.made && parts.cottage.ready && performance.now() - t > 90) break; }      // until there's nothing left to pop in
   } catch (err) { console.error(err); showHint('The door’s stuck. Give it a moment and try again.'); }
@@ -1194,27 +1215,17 @@ async function enterCottage({ with: together = true } = {}) {
 async function leaveCottage() {
   if (moving || !indoors) return; moving = true; dropStick();
   $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260);
-  indoors = false; noGoodnight(); $('game').classList.remove('abed'); R.room.show(false); pace.fresh(); game.comeOut(rooms.pet.on); setTripod(false);
+  indoors = false; noGoodnight(); $('game').classList.remove('abed'); R.room.show(false); pace.fresh(); game.comeOut(rooms.pet.on); photo.hold(false);
   $('game').classList.remove('indoors'); $('home-btn').querySelector('span').textContent = 'Go inside'; audio.ambience('hearth', false); audio.ambience('clock', false);
   await blink(60); $('fade').classList.remove('full', 'on'); setTimeout(() => $('fade').classList.remove('warm'), 700); moving = false;
 }
 function roomAct(id) { const then = rooms.act(id); if (then === 'out') leaveCottage(); }
 function roomStep(dt, inp) {
   room = rooms.update(dt, moving || $('fade').classList.contains('on') ? {} : inp, R.aspect); roomT += dt; if (rooms.leaving) { rooms.leaving = false; leaveCottage(); return; }
-  const B = room.bed, down = !!B && !rooms.walker.bed?.out; if (down !== abed) { abed = down; $('game').classList.toggle('abed', down); if (down) { dropStick(); setPhoto(false); } else noGoodnight(); } if (B?.settled && $('goodnight').hidden && !moving) goodnight(game.bedtime());
+  const B = room.bed, down = !!B && !rooms.walker.bed?.out; if (down !== abed) { abed = down; $('game').classList.toggle('abed', down); if (down) { dropStick(); photo.set(false); } else noGoodnight(); } if (B?.settled && $('goodnight').hidden && !moving) goodnight(game.bedtime());
   const o = lastFrame || game.frame, gone = { ...o.angler, show: false }, p = room.pet, t = roomT;
   draw({ ...o, player: { ...o.player, ...room.player, holding: null }, camera: room.camera, action: room.action, angler: gone, birdsong: { ...o.birdsong, show: false }, frog: { ...o.frog, visible: false, ripples: [] }, halos: o.halos.map(h => ({ ...h, size: 0 })), fireflies: [], treesChanged: false, marksChanged: false, weather: null,
     hatchling: { ...o.hatchling, hidden: !p, t, asleep: p?.nap > 0.5, holding: null, mode: 'follow', eyes: p?.nap ? 1 - p.nap : t % 4.3 < 0.13 ? 0.15 : 1, scale: p?.nap === 1 && !reduced() ? [1.12, 0.8, 1.12].map((x, i) => x + (i === 1 ? -1 : 1) * 0.025 * Math.sin(t * 1.6)) : p?.nap ? [1 + 0.12 * p.nap, 1 - 0.2 * p.nap, 1 + 0.12 * p.nap] : [1, 1, 1], wiggle: 0, stretch: 0, cheer: null, rock: null, ears: p?.moving ? [Math.sin(t * 9) * 0.12, Math.sin(t * 9 + 1) * 0.12] : [0, 0], ...(p || {}) } }, dt);
-}
-
-// ---------- Photo mode (D-134): the tripod, the angles, and a clear screen ----------
-function setPhoto(on) { $('photo').hidden = !on; $('game').classList.toggle('photo', on); if (!on) { setClean(false); setTripod(false); } }
-function setClean(on) { $('game').classList.toggle('clean', on); $('unclean').hidden = !on; }
-function setTripod(on) { $('tripod-btn').setAttribute('aria-pressed', on); rooms.cam.hold(on && indoors); if (game) game.tripod = on && !indoors ? { ...(lastFrame?.camera || game.camera.lastPose) } : null; }
-function bindPhoto() {
-  $('photo-btn').onclick = () => setPhoto(true); $('photo-done').onclick = () => setPhoto(false); $('clean-btn').onclick = () => setClean(true); $('unclean').onclick = () => setClean(false);
-  $('tripod-btn').onclick = () => setTripod($('tripod-btn').getAttribute('aria-pressed') !== 'true'); $('reset-view').onclick = () => { rooms.cam.reset(); setTripod(false); };
-  for (const b of document.querySelectorAll('[data-snap]')) b.onclick = () => rooms.cam.snap(b.dataset.snap);
 }
 
 // ---------- the telescope's eyepiece: the real sky tonight, drawn as a round view ----------
@@ -1365,7 +1376,7 @@ function bindInput() {
   $('journal-btn').onclick = openJournal;
   $('bond-btn').onclick = openBond;
   $('home-btn').onclick = () => { if (indoors) leaveCottage(); else game.act('home'); };
-  bindPhoto();
+  photo = createPhoto({ R, rooms, game: () => game, indoors: () => indoors, reduced, audio, print, say: showCaption });
   $('bond').addEventListener('click', e => { const b = e.target.closest('[data-aspect]'); if (b && garden.charts && garden.birth) openChart(garden, { aspect: +b.dataset.aspect }); });
   pocketState();
   $('chart-btn').onclick = () => openChart(garden);
@@ -1420,11 +1431,12 @@ function showHabit() {
     'the hilltop': 'go up to the hilltop and pause there', 'the dock bench': 'go to the dock bench and let it hop up beside the Angler', 'the pond’s edge': 'pause by the pond’s edge', 'the orchard': 'pause in the orchard' };
   showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
 }
-function rayAt(x, y) { const c = $('scene').getBoundingClientRect(); return screenRay(indoors ? room.camera : game.tripod || game.frame.camera, R.fov, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height); }
+function rayAt(x, y) { const c = $('scene').getBoundingClientRect(), p = photo?.state.pose; return screenRay(p || (indoors ? room.camera : game.tripod || game.frame.camera), p?.fov || R.wide, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height); }
 const pickAt = (x, y) => (indoors ? null : pick(rayAt(x, y), game.targets()));
 let tapped = null;
 function tapAt(x, y) {
   if (speech.open) { speech.turn(); return; }
+  if (photo.focusing) { photo.point(x / innerWidth, y / innerHeight); return; }
   // indoors one tap walks somewhere or sits you down, and two look closely at a thing, so the first waits a moment to see if there's a second
   if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
   const hit = pickAt(x, y); if (hit) game.tap(hit.id);
@@ -1540,7 +1552,7 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, setPhoto, setTripod, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };

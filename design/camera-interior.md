@@ -1,6 +1,6 @@
 # The camera at home: the Diorama Stage
 
-**Founder direction, December 25, 2026** (crosswalk task que5ib, [D-134](decisions.md#d-134--home-the-cottage-goes-in-the-garden)). Built the same day. Serena hasn't tried it on her phone yet, and nobody has timed it on one.
+**Founder direction, December 25, 2026** (crosswalk task que5ib, [D-134](decisions.md#d-134--home-the-cottage-goes-in-the-garden)). Built the same day, and approved on her iPhone. The portrait lens, focus, films and stills came with the second pass ([D-136](decisions.md#d-136--a-portrait-studio-and-a-proper-camera)). She hasn't tried those yet, and nobody has timed them on a phone.
 
 Outdoors the camera walks behind you round a planet. Indoors that would be all walls and the back of your own head. So when you go in, the planet camera lets go, and you're looking into a doll's house with its front taken away.
 
@@ -27,10 +27,23 @@ The planet camera walks as it always has. It has the same slack for a trembling 
 - **Clear the screen** takes every button off the picture. A small pale dot in the corner brings them back.
 - **Indoors,** one tap goes to Full Cutaway, Hearth, Loft or Low Miniature.
 
-## Saved for a second pass
+- **Portrait** swaps the 50° lens for a 32° one, so a face close to keeps its own shape. The camera doesn't move. It only turns, and never past the edges of the wide picture, so no wall can get in the way.
+- **Focus** keeps you sharp and lets everything behind and in front go gently soft. Tap your hatchling, a neighbour, Button or anything else and the focus goes there. It follows whoever you tapped as they walk. While Focus is on, tapping doesn't send you anywhere. The Hearth and Loft angles start with the hearth or the loft sharp. From far back, as in Full Cutaway, the blur is kept up on purpose, so the house still looks like a dollhouse.
+- **Film** has four looks and one **Strength** slider, which starts at 70%. Storybook is on when Photo mode opens. Hearthlight is honey and amber. Starlight turns the shadows lavender and leaves the lamps warm. Stop-Motion Film is a little faded, with a very fine grain. At 0 the film's off.
+- **The light holds still on the tripod.** The game has no automatic brightness to lock. What changes outdoors is the hour, so on the tripod the sky and sun stay as they were, and catch up over a second and a half afterwards.
+- **The round button takes a picture.** It's drawn again larger than the screen, then held up with **Save or share**.
 
-Tilt-shift and close-up blur, and film looks. Serena wants this first pass running well on iPhone and iPad before either begins.
+**How big a picture is.** On iPhone and iPad, 2048 pixels on the long side at most. If the phone refuses, it tries 1536, then the screen's own size, then a plain copy of the screen. Everything borrowed for it is given back straight away. A computer may go to 3072.
+
+**Outside Photo mode none of this runs.** The garden is drawn straight to the screen, with the same number of drawing calls as before.
+
+## Look Closer: a portrait studio
+
+- **Everybody fits.** The page measures who's on the rug, ears, wings, tail, hat and all, and stands back far enough that they fit whichever way they're turned. If they wave or stretch, it makes room. This works for every age, because it measures rather than being told.
+- **Closer.** Pinch from all of them, to the face, to a few stitches. Close up, dragging up or down looks over the rest of them. The lens is the same 32°.
+- **Light** comes from the front left, low enough to catch fibres and stitches. The colours of the coats are the approved ones.
+- **Two small round buttons.** One swaps parchment for indigo. It opens on whichever suits the hour. The other takes a four-by-five portrait without the page around it, with the rug going slightly soft behind.
 
 ## Where it lives
 
-The camera is `game/src/core/stage.js`, where you can walk is `game/src/core/rooms.js`, and the drawing is `game/src/render/cottage.js`. Tests: `stage.test.js`, `rooms.test.js` and `cottage.test.js`.
+The camera is `game/src/core/stage.js`, where you can walk is `game/src/core/rooms.js`, and the drawing is `game/src/render/cottage.js`. Photo mode is `game/src/app/photo.js`. Its lens, films, focus and picture sizes, and Look Closer's framing, are `game/src/core/lens.js`, and `game/src/render/lens.js` draws them. Tests: `stage.test.js`, `rooms.test.js`, `cottage.test.js` and `lens.test.js`.

@@ -139,8 +139,10 @@ export const film = x => Math.max(0, Math.min(1, (x * (2.51 * x + 0.03)) / (x * 
 export const white = ({ color, intensity, ambient, ambientIntensity }) => [0, 1, 2].map(i => film(color[i] * intensity * 0.65 + ambient[i] * ambientIntensity ** 2.2));
 export const DAY = 0.885, KEEP = 0.82;   // KEEP: how much of the garden's dimming she takes, so she still reads as pink at night
 export const STAGE = { day: [1, 1, 1], night: [0.86, 0.84, 0.94] };
+// and its key light: from the front and one side, low enough for fibres and stitches to catch it, as you'd sit a doll by a window (D-136)
+export const STAGE_KEY = [-0.53, 0.66, 0.53];
 
-export function feltStudio(app, camera, fov) {
+export function feltStudio(app, camera) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8];
   const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, quad = null; const tiles = {}, strandOf = {};
   const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }), bear: bearCloth({ VERT, skin, air }), fox: foxCloth({ VERT, skin, air }), button: buttonCloth({ VERT, skin, air }), frog: frogCloth({ VERT, skin, air }) };
@@ -177,9 +179,9 @@ export function feltStudio(app, camera, fov) {
     stage(on, light) { stage = on ? STAGE[light] : null; },
     // the same light for a person's felt skin (felt-skin.js) standing at p
     at(p) {
-      if (stage) return { sky: stage, dir: [-0.3, 0.86, 0.5], lamp: [0, 0, 0, 0] };
+      if (stage) return { sky: stage, dir: STAGE_KEY, held: STAGE_KEY, lamp: [0, 0, 0, 0] };
       let lamp = [0, 0, 0, 0], best = 9; for (const [x, y, z] of world.lamps) { const f = Math.hypot(x - p.x, y - p.y, z - p.z); if (f < best) { best = f; lamp = [x, y, z, Math.max(0, world.glow - 0.3)]; } }
-      return { sky: world.sky, dir: world.sun, lamp };
+      return { sky: world.sky, dir: world.sun, held: null, lamp };
     },
     // A kind can bring its own cloth (P.cloth), and a cloth can leave out loose wool or yarn: a small animal is only its coat.
     build(fit) {
@@ -192,7 +194,7 @@ export function feltStudio(app, camera, fov) {
       const holder = new Entity('creature'), inner = new Entity('fit'); holder.addChild(inner); app.root.addChild(holder);
       inner.setLocalScale(fit.scale, fit.scale, fit.scale); inner.setLocalPosition(0, fit.floor, 0);
       const draw = (name, mesh, m, parent = inner, back = 0) => {
-        const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.cull = false;
+        const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.cull = false; mi.unmeasured = true;
         mi.calculateSortDistance = (d, eye, ahead) => { const p = holder.getPosition(); return (p.x - eye.x) * ahead.x + (p.y - eye.y) * ahead.y + (p.z - eye.z) * ahead.z + back; };
         e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); parent.addChild(e); return { e, mi };
       };
@@ -218,13 +220,13 @@ export function feltStudio(app, camera, fov) {
           // asleep, the game flattens every companion; she lies down instead, so she keeps her shape
           const even = (s[0] + s[1]) / 1.92, S = s.map(x => x + (even - x) * asleep);
           holder.setPosition(p[0], p[1], p[2]); holder.setRotation(r[0], r[1], r[2], r[3]); holder.setLocalScale(S[0], S[1], S[2]);
-          const eye = camera.getPosition(), far = Math.hypot(eye.x - p[0], eye.y - p[1], eye.z - p[2]), px = 2 * far * Math.tan(fov * Math.PI / 360) / Math.max(1, gd.height), size = fit.scale * S[1];
+          const eye = camera.getPosition(), far = Math.hypot(eye.x - p[0], eye.y - p[1], eye.z - p[2]), px = 2 * far * Math.tan(camera.camera.fov * Math.PI / 360) / Math.max(1, gd.height), size = fit.scale * S[1];
           // thinner from far off, each fibre drawn a little wider so she never looks shorn
           const want = Math.max(0.14, Math.min(1, size * 2.6 / px / 620)); if (fur && Math.abs(want - thick) > 0.04) { thick = want; fur.mi.instancingCount = Math.round(W.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
-          const up = holder.up, sun = stage ? [-0.3, 0.86, 0.5] : world.sun, d = sun[0] * up.x + sun[1] * up.y + sun[2] * up.z;
+          const up = holder.up, sun = world.sun, d = sun[0] * up.x + sun[1] * up.y + sun[2] * up.z;
           let side = [sun[0] - up.x * d, sun[1] - up.y * d, sun[2] - up.z * d]; const l = Math.hypot(...side) || 1; side = side.map(x => x / l * 0.51);
           let lamp = [0, 0, 0, 0]; if (!stage) { let best = 9; for (const [x, y, z] of world.lamps) { const f = Math.hypot(x - p[0], y - p[1], z - p[2]); if (f < best) { best = f; lamp = [x, y, z, Math.max(0, world.glow - 0.3)]; } } }
-          set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); set('uSky', stage || world.sky); set('uLamp', lamp);
+          set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', stage ? STAGE_KEY : [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); set('uSky', stage || world.sky); set('uLamp', lamp);
         },
         attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) { if (!(bone in index)) return false; ride(bone, P.rides).addChild(node.entity); node.local(p, r, [1, 1, 1]); return true; },
         pose(turns, chest, more = {}) {
@@ -239,6 +241,13 @@ export function feltStudio(app, camera, fov) {
           asleep = more.asleep || 0; set('uB[0]', list); wear(more);
         },
         show(on) { holder.enabled = on; },
+        /** Where their coat is right now, as [height above the floor, distance from their middle]. One point in nine, and the longest wool */
+        outline(floor) {
+          const m = inner.getWorldTransform(), S = fit.scale * holder.getLocalScale().y, out = [], a = pv; for (let k = 0; k < c.zone.length; k += 9) {
+            let x = 0, y = 0, z = 0, all = 0; const X = c.pos[k * 3], Y0 = c.pos[k * 3 + 1], Z = c.pos[k * 3 + 2]; for (let j = 0; j < 4; j++) { const w = c.wgt[k * 4 + j]; if (!w) continue; const o = c.jnt[k * 4 + j] * 16; all += w; x += w * (list[o] * X + list[o + 4] * Y0 + list[o + 8] * Z + list[o + 12]); y += w * (list[o + 1] * X + list[o + 5] * Y0 + list[o + 9] * Z + list[o + 13]); z += w * (list[o + 2] * X + list[o + 6] * Y0 + list[o + 10] * Z + list[o + 14]); }
+            if (!all) continue; m.transformPoint(a.set(x / all, y / all, z / all), a); out.push([a.y - floor[1], Math.hypot(a.x - floor[0], a.z - floor[2]) + 0.02 * S]);
+          } return out;
+        },
         entity: holder,
       };
       holder.once('destroy', () => each?.vb.destroy());

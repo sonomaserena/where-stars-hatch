@@ -1,6 +1,7 @@
 // The Planet button (D-122): cloud slides across the garden, and parts again on the planet from far away. It's laid over the garden, which waits
 // underneath exactly as it was, like the evening behind Look Closer. core/faraway.js says who's out tonight and render/faraway.js draws them.
 import { tonight, filesFor, createLook } from '../core/faraway.js';
+import { createPrint } from './print.js';
 
 const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms)), CLOUDS = ['cloud-0', 'cloud-1', 'cloud-2', 'cloud-3'], SHUT = 1500, OPEN = 2600;
 export function createFaraway({ R, fetchFile, season, date, moon, about, ask, reduced, audio, going, back, fail }) {
@@ -31,19 +32,12 @@ export function createFaraway({ R, fetchFile, season, date, moon, about, ask, re
     if (cloudy) { audio.play('croak', { gain: 0.7 }); await wait(reduced() ? 200 : 1100); }      // you hear the frog before the cloud clears
     game.classList.remove('far'); box.classList.remove('shut'); if (cloudy) await wait(OPEN * 0.6); state = 'shut'; if (cloudy) await wait(OPEN * 0.4); if (state === 'shut') box.hidden = true;
   }
-  // the camera button: the picture without its buttons, held up to look at. Saving goes through the phone's own share sheet, which has Save Image in it
-  const card = $('far-print'), print = $('far-print-img'); let kept = null;
-  const putAway = () => { if (card.hidden) return false; card.hidden = true; URL.revokeObjectURL(print.src); print.removeAttribute('src'); kept = null; return true; };
+  // the camera button: the picture without its buttons, held up to look at
+  const print = createPrint({ card: $('far-print'), img: $('far-print-img'), save: $('far-save'), close: $('far-close') }), putAway = print.putAway;
   $('far-camera').onclick = async () => {
-    if (state !== 'up' || !card.hidden) return; audio.play('tap');
-    try { const b = await view.picture(); if (state !== 'up') return; kept = new File([b], 'where-stars-hatch.jpg', { type: 'image/jpeg' }); print.src = URL.createObjectURL(b); card.hidden = false; $('far-save').focus({ preventScroll: true }); } catch (err) { fail(err, 'The picture didn’t come out. Try once more.'); }
+    if (state !== 'up' || print.up) return; audio.play('tap');
+    try { const b = await view.picture(); if (state === 'up') print.show(b); } catch (err) { fail(err, 'The picture didn’t come out. Try once more.'); }
   };
-  $('far-save').onclick = async () => {
-    if (!kept) return;
-    if (navigator.canShare?.({ files: [kept] })) { try { await navigator.share({ files: [kept] }); putAway(); } catch (err) { if (err.name !== 'AbortError') console.error(err); } return; }
-    const a = document.createElement('a'); a.href = print.src; a.download = kept.name; a.click();
-  };
-  $('far-close').onclick = putAway;
   addEventListener('keydown', e => { if (state === 'up' && e.key === 'Escape' && !putAway()) close(); });
   $('far-back').onclick = () => close();
   return {
