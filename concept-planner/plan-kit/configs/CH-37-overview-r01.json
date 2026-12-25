@@ -1,0 +1,236 @@
+{
+ "plan": "CH-37-overview-r01",
+ "family": "illustration-master@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "details": 4,
+   "light": 2,
+   "more": 4,
+   "materials": 8
+  },
+  "hiddenSections": [
+   "values"
+  ],
+  "hiddenPages": []
+ },
+ "from": "CH-37 overview plan §4",
+ "consistency": "A tiny round storybook planet, always visibly curved, where everything is handmade from felt, yarn, wood and paper. Plain passing folk in undyed sheep colours carrying odd things, and a few brighter approved neighbours who match their own sheets exactly. Large heads, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes. Celestial Folkcraft warm soft light. Gentle, generous, quietly funny. No text.",
+ "references": [
+  {
+   "id": "folk",
+   "path": "concept-art/characters/CH-36-overview-r01.png",
+   "role": "Approved passing folk. They are the crowd: same dolls, undyed clothes, plain faces and cargo.",
+   "required": true
+  },
+  {
+   "id": "col024",
+   "path": "concept-art/characters/COL-024-overview-r01.png",
+   "role": "The approved residents and player at one scale. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "mallow",
+   "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "role": "Approved Mallow. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "juniper",
+   "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+   "role": "Approved Juniper. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "bramble",
+   "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "role": "Approved Bramble. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "nettle",
+   "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+   "role": "Approved Nettle. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "button",
+   "path": "concept-art/characters/CH-03-delivery-motion-r01.png",
+   "role": "Approved Button, his size, perch and flight. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "quiet",
+   "path": "concept-art/places/LM-10-quiet-places.png",
+   "role": "Approved Far Meadow with its shade tree, and Nettle's garden gate. Match the places exactly.",
+   "required": true
+  },
+  {
+   "id": "bakery",
+   "path": "concept-art/places/LM-06-little-bakery.png",
+   "role": "Approved Little Bakery with half-door, awning and thatch. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "cottage",
+   "path": "concept-art/places/ARC-001-exterior-r01.png",
+   "role": "Approved cottage exterior. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "lantern",
+   "path": "concept-art/places/COL-019-overview-r01.png",
+   "role": "Approved brass star lantern. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "holiday",
+   "path": "concept-art/environment/COL-028-overview-r01.png",
+   "role": "Muted holiday mood only: warm, steady, low light. Copy no decorations.",
+   "required": false
+  },
+  {
+   "id": "axolotl",
+   "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "role": "Accepted axolotl hatchling. Match exactly. No wings.",
+   "required": true
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "folk",
+    "col024"
+   ],
+   "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+   "match": "master.master.master"
+  }
+ },
+ "panels": {
+  "master.master.master": {
+   "references": [
+    "folk",
+    "col024",
+    "mallow",
+    "juniper",
+    "bramble",
+    "quiet",
+    "axolotl"
+   ]
+  },
+  "master.reflow.reflow": {
+   "references": [
+    "folk",
+    "lantern",
+    "button",
+    "holiday"
+   ]
+  },
+  "master.details.detail-1": {
+   "references": [
+    "mallow"
+   ]
+  },
+  "master.details.detail-2": {
+   "references": [
+    "bakery"
+   ]
+  },
+  "master.details.detail-3": {
+   "references": [
+    "lantern",
+    "cottage"
+   ]
+  },
+  "master.details.detail-4": {
+   "references": [
+    "nettle"
+   ]
+  },
+  "master.light.light-1": {
+   "references": [
+    "bakery",
+    "folk"
+   ]
+  },
+  "master.light.light-2": {
+   "references": [
+    "folk"
+   ]
+  },
+  "more.more.study-1": {
+   "references": [
+    "col024",
+    "folk",
+    "axolotl",
+    "cottage"
+   ]
+  },
+  "more.more.study-2": {
+   "references": [
+    "bakery",
+    "folk",
+    "mallow",
+    "juniper"
+   ]
+  },
+  "more.more.study-3": {
+   "references": [
+    "cottage",
+    "col024",
+    "axolotl"
+   ]
+  },
+  "more.more.study-4": {
+   "references": [
+    "quiet",
+    "bramble",
+    "nettle",
+    "button"
+   ]
+  }
+ },
+ "text": {
+  "master.header.title": "CH-37 — The Four Gatherings",
+  "master.header.kicker": "COME IF YOU LIKE · R01",
+  "master.footer.status": "CH-37 overview r01 · approved plan · sizes provisional.",
+  "master.sidebar.scene-text": "The planet has company. There's a chair if you want it.",
+  "master.sidebar.hierarchy-text": "The place first, then the neighbours, then the crowd in quiet wool.",
+  "master.sidebar.layers-text": "Most of any crowd can hide behind the curve of the planet.",
+  "master.sidebar.sources-text": "CH-37 r01 · source 6d0ca13 · CH-36, COL-024, LM-06, LM-10, COL-019 · D-131.",
+  "more.more-notes.text": "Free, every year, for about a week each. The neighbours who are about come. Walk past if you'd rather."
+ },
+ "groups": {},
+ "brief": {
+  "code": "CH-37",
+  "revision": 1,
+  "category": "people",
+  "title": "The four gatherings — overview",
+  "materials": "Felt, spun yarn, undyed wool, honey wood, stone, brass lanterns, cream paper, rose felt hearts, felted snow.",
+  "scale": "Everyone at the heights on COL-024 and CH-36. The planet is small enough to see curving.",
+  "states": "Summer afternoon, autumn sunrise and morning, snowy night, pink dusk and thaw at the end of winter.",
+  "clearances": "Button's beak and feet follow his own sheet. Nettle's gate stays shut. Lanterns hang clear of coats and hair.",
+  "variation": "Any neighbour can be away. The passing folk change every year. Only Mallow is needed, for the Long Lunch and First Pastries.",
+  "sourceStatus": "First art for the four gatherings (D-131). Plan pre-approved. Nothing generated or spent, no game change.",
+  "sourceCommit": "6d0ca13",
+  "references": [
+   "concept-art/characters/CH-36-overview-r01.png",
+   "concept-art/characters/COL-024-overview-r01.png",
+   "concept-art/characters/CH-22-identity-turnaround-r01.png",
+   "concept-art/characters/CH-20-identity-turnaround-r01.png",
+   "concept-art/characters/CH-21-identity-turnaround-r01.png",
+   "concept-art/characters/CH-26-identity-turnaround-r01.png",
+   "concept-art/characters/CH-03-delivery-motion-r01.png",
+   "concept-art/places/LM-10-quiet-places.png",
+   "concept-art/places/LM-06-little-bakery.png",
+   "concept-art/places/ARC-001-exterior-r01.png",
+   "concept-art/places/COL-019-overview-r01.png",
+   "concept-art/environment/COL-028-overview-r01.png",
+   "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+   "design/game-design.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/illustration-master.layout.json"
+  ]
+ }
+}

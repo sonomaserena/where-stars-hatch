@@ -55529,6 +55529,513 @@
    }
   },
   {
+   "id": "CH-37-overview-r01",
+   "code": "CH-37",
+   "revision": 1,
+   "category": "people",
+   "title": "The four gatherings — overview",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/CH-37-overview-r01.md",
+   "json": "concept-art/engine/plans/CH-37-overview-r01.json",
+   "references": [
+    {
+     "path": "concept-art/characters/CH-36-overview-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/characters/COL-024-overview-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/characters/CH-03-delivery-motion-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/places/LM-10-quiet-places.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/places/LM-06-little-bakery.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/places/ARC-001-exterior-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/places/COL-019-overview-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/environment/COL-028-overview-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+     "path": "concept-art/studio/templates/illustration-master.layout.json",
+     "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    }
+   ],
+   "brief": "CH-37-r01 · The four gatherings — overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/characters/CH-36-overview-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/characters/COL-024-overview-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/characters/CH-22-identity-turnaround-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/characters/CH-20-identity-turnaround-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/characters/CH-21-identity-turnaround-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/characters/CH-26-identity-turnaround-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/characters/CH-03-delivery-motion-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/places/LM-10-quiet-places.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/places/LM-06-little-bakery.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/places/ARC-001-exterior-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/places/COL-019-overview-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/environment/COL-028-overview-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/companions/CH-07-hatchling-turnaround-r01.png@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\ndesign/game-design.md@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\ndesign/decisions.md@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/engine/coverage.json@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nconcept-art/studio/templates/illustration-master.layout.json@6d0ca13d4f85290a0c515dc9927e424278c5a9e4\nFront, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.\nidentity: A tiny round storybook planet, always visibly curved, where everything is handmade from felt, yarn, wood and paper. Plain passing folk in undyed sheep colours carrying odd things, and a few brighter approved neighbours who match their own sheets exactly. Large heads, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes. Celestial Folkcraft warm soft light. Gentle, generous, quietly funny. No text.\nmaterials: Felt, spun yarn, undyed wool, honey wood, stone, brass lanterns, cream paper, rose felt hearts, felted snow.\nscale: Everyone at the heights on COL-024 and CH-36. The planet is small enough to see curving.\nstates: Summer afternoon, autumn sunrise and morning, snowy night, pink dusk and thaw at the end of winter.\nclearances: Button's beak and feet follow his own sheet. Nettle's gate stays shut. Lanterns hang clear of coats and hair.\nvariation: Any neighbour can be away. The passing folk change every year. Only Mallow is needed, for the Long Lunch and First Pastries.\nsourceStatus: First art for the four gatherings (D-131). Plan pre-approved. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "overview",
+   "assignment": "CH-37-overview",
+   "sha256": {
+    "json": "267577100ec26e3d17799852605de2e044e99c874373cabba89cd5a01c4f2573",
+    "markdown": "646b3840280818b2b8e3f7b8e8d2bd03c51a469358081621c5d41ed6c45d7699"
+   },
+   "spec": {
+    "identity": "A tiny round storybook planet, always visibly curved, where everything is handmade from felt, yarn, wood and paper. Plain passing folk in undyed sheep colours carrying odd things, and a few brighter approved neighbours who match their own sheets exactly. Large heads, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes. Celestial Folkcraft warm soft light. Gentle, generous, quietly funny. No text.",
+    "materials": "Felt, spun yarn, undyed wool, honey wood, stone, brass lanterns, cream paper, rose felt hearts, felted snow.",
+    "scale": "Everyone at the heights on COL-024 and CH-36. The planet is small enough to see curving.",
+    "states": "Summer afternoon, autumn sunrise and morning, snowy night, pink dusk and thaw at the end of winter.",
+    "clearances": "Button's beak and feet follow his own sheet. Nettle's gate stays shut. Lanterns hang clear of coats and hair.",
+    "variation": "Any neighbour can be away. The passing folk change every year. Only Mallow is needed, for the Long Lunch and First Pastries.",
+    "sourceStatus": "First art for the four gatherings (D-131). Plan pre-approved. Nothing generated or spent, no game change."
+   },
+   "palette": [
+    {
+     "name": "Meadow gold",
+     "hex": "#EEC44B",
+     "basis": "Sampled from Far Meadow on LM-10; not final"
+    },
+    {
+     "name": "Oat wool",
+     "hex": "#D8BE94",
+     "basis": "The passing folk's palette on CH-36; not final"
+    },
+    {
+     "name": "Mallow's pink",
+     "hex": "#F8C4A2",
+     "basis": "Sampled from the bandana on CH-22 in its warm light; not final"
+    },
+    {
+     "name": "Thatch gold",
+     "hex": "#FAB430",
+     "basis": "Sampled from the bakery roof on LM-06; not final"
+    },
+    {
+     "name": "Lilac snow",
+     "hex": "#E1C9E2",
+     "basis": "Sampled from the winter meadow on LM-10's supplement; not final"
+    },
+    {
+     "name": "Twilight indigo",
+     "hex": "#34365F",
+     "basis": "The game design's palette; not final"
+    },
+    {
+     "name": "Lantern amber",
+     "hex": "#E8BD77",
+     "basis": "The game design's honey amber; not final"
+    },
+    {
+     "name": "Heart rose",
+     "hex": "#B98A83",
+     "basis": "The faded rose on CH-36; not final"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-37-overview-r01.guide.json",
+    "sha256": "6026c3d5eb00a0b4e10b8c4671fc3043c5b07a90a4491a75bc0887761dd429c3",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-37-overview-r01",
+     "planSha256": "646b3840280818b2b8e3f7b8e8d2bd03c51a469358081621c5d41ed6c45d7699",
+     "family": "illustration-master@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "details": 4,
+       "light": 2,
+       "more": 4,
+       "materials": 8
+      },
+      "hiddenSections": [
+       "values"
+      ],
+      "hiddenPages": []
+     },
+     "consistency": "A tiny round storybook planet, always visibly curved, where everything is handmade from felt, yarn, wood and paper. Plain passing folk in undyed sheep colours carrying odd things, and a few brighter approved neighbours who match their own sheets exactly. Large heads, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes. Celestial Folkcraft warm soft light. Gentle, generous, quietly funny. No text.",
+     "swatches": {
+      "master.materials.swatch-1": {
+       "name": "Meadow gold",
+       "hex": "#EEC44B",
+       "valueSource": "Sampled from Far Meadow on LM-10; not final"
+      },
+      "master.materials.swatch-2": {
+       "name": "Oat wool",
+       "hex": "#D8BE94",
+       "valueSource": "The passing folk's palette on CH-36; not final"
+      },
+      "master.materials.swatch-3": {
+       "name": "Mallow's pink",
+       "hex": "#F8C4A2",
+       "valueSource": "Sampled from the bandana on CH-22 in its warm light; not final"
+      },
+      "master.materials.swatch-4": {
+       "name": "Thatch gold",
+       "hex": "#FAB430",
+       "valueSource": "Sampled from the bakery roof on LM-06; not final"
+      },
+      "master.materials.swatch-5": {
+       "name": "Lilac snow",
+       "hex": "#E1C9E2",
+       "valueSource": "Sampled from the winter meadow on LM-10's supplement; not final"
+      },
+      "master.materials.swatch-6": {
+       "name": "Twilight indigo",
+       "hex": "#34365F",
+       "valueSource": "The game design's palette; not final"
+      },
+      "master.materials.swatch-7": {
+       "name": "Lantern amber",
+       "hex": "#E8BD77",
+       "valueSource": "The game design's honey amber; not final"
+      },
+      "master.materials.swatch-8": {
+       "name": "Heart rose",
+       "hex": "#B98A83",
+       "valueSource": "The faded rose on CH-36; not final"
+      }
+     },
+     "references": [
+      {
+       "id": "folk",
+       "path": "concept-art/characters/CH-36-overview-r01.png",
+       "role": "Approved passing folk. They are the crowd: same dolls, undyed clothes, plain faces and cargo.",
+       "required": true
+      },
+      {
+       "id": "col024",
+       "path": "concept-art/characters/COL-024-overview-r01.png",
+       "role": "The approved residents and player at one scale. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "mallow",
+       "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+       "role": "Approved Mallow. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "juniper",
+       "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+       "role": "Approved Juniper. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "bramble",
+       "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+       "role": "Approved Bramble. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "nettle",
+       "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+       "role": "Approved Nettle. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "button",
+       "path": "concept-art/characters/CH-03-delivery-motion-r01.png",
+       "role": "Approved Button, his size, perch and flight. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "quiet",
+       "path": "concept-art/places/LM-10-quiet-places.png",
+       "role": "Approved Far Meadow with its shade tree, and Nettle's garden gate. Match the places exactly.",
+       "required": true
+      },
+      {
+       "id": "bakery",
+       "path": "concept-art/places/LM-06-little-bakery.png",
+       "role": "Approved Little Bakery with half-door, awning and thatch. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "cottage",
+       "path": "concept-art/places/ARC-001-exterior-r01.png",
+       "role": "Approved cottage exterior. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "lantern",
+       "path": "concept-art/places/COL-019-overview-r01.png",
+       "role": "Approved brass star lantern. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "holiday",
+       "path": "concept-art/environment/COL-028-overview-r01.png",
+       "role": "Muted holiday mood only: warm, steady, low light. Copy no decorations.",
+       "required": false
+      },
+      {
+       "id": "axolotl",
+       "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+       "role": "Accepted axolotl hatchling. Match exactly. No wings.",
+       "required": true
+      }
+     ],
+     "text": {
+      "master.header.title": "CH-37 — The Four Gatherings",
+      "master.header.kicker": "COME IF YOU LIKE · R01",
+      "master.footer.status": "CH-37 overview r01 · approved plan · sizes provisional.",
+      "master.sidebar.scene-text": "The planet has company. There's a chair if you want it.",
+      "master.sidebar.hierarchy-text": "The place first, then the neighbours, then the crowd in quiet wool.",
+      "master.sidebar.layers-text": "Most of any crowd can hide behind the curve of the planet.",
+      "master.sidebar.sources-text": "CH-37 r01 · source 6d0ca13 · CH-36, COL-024, LM-06, LM-10, COL-019 · D-131.",
+      "more.more-notes.text": "Free, every year, for about a week each. The neighbours who are about come. Walk past if you'd rather."
+     },
+     "groups": {},
+     "panels": {
+      "master.master.master": {
+       "mode": "generate",
+       "label": "The Long Lunch",
+       "required": true,
+       "subject": "A wide view of one very long wooden table with a cream cloth in golden Far Meadow, late on a summer afternoon, running from the front of the picture away over the curve of the small round planet so that the table bends down out of sight and the farthest guests show only as the tops of hats; along it a mix of plain passing folk in undyed wool and a few bright neighbours, copper-haired Juniper mid-story with one arm flung wide, broad Bramble in a brown flat cap listening, the player and the pink axolotl hatchling on the near bench, an empty chair beside them; a cello case sitting up in a chair of its own, a white goose at a place with a plate, an old ladder leaning on the big shade tree; at the left Mallow in pink bandana and cream apron at a small round stone grill, turned half away and studying it closely, thin smoke rising straight up.",
+       "purpose": "The Long Lunch",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "folk",
+        "col024",
+        "mallow",
+        "juniper",
+        "bramble",
+        "quiet",
+        "axolotl"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio."
+      },
+      "master.reflow.reflow": {
+       "mode": "generate",
+       "label": "The carol walk",
+       "required": true,
+       "subject": "A tall snowy night, a line of about nine passing folk in their own undyed coats and hats winding down a hillside path toward us, each holding a small brass star lantern, the last ones just coming up over the curve of the planet as lights and hats, the nearest three singing with small round open mouths, warm pools of lantern light on lilac snow, deep indigo sky with a few stars, and at the very back Button the small russet bird flying hard to keep up with his beak wide open.",
+       "purpose": "The carol walk",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "folk",
+        "lantern",
+        "button",
+        "holiday"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "master.details.detail-1": {
+       "mode": "generate",
+       "label": "What Mallow is making",
+       "required": true,
+       "subject": "A close view down onto the round stone grill, neat rows of corn, halved peaches and vegetable skewers, and in the middle, given plenty of room, one mysterious lumpy parcel wrapped in a leaf and tied with string with a faint pink steam coming off it, Mallow's flour-dusted felt hand holding wooden tongs a little way back.",
+       "purpose": "What Mallow is making",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "mallow"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "master.details.detail-2": {
+       "mode": "generate",
+       "label": "The sensible one",
+       "required": true,
+       "subject": "Two small apple pastries side by side on a wooden board, one plain, golden and tidy with a neat lattice, the other the same shape but with a sprig of something green, a dusting of pink pepper and a proud lean to one side.",
+       "purpose": "The sensible one",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "bakery"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "master.details.detail-3": {
+       "mode": "generate",
+       "label": "One spare",
+       "required": true,
+       "subject": "A single lit brass star lantern hanging by its ring on the cottage's snowy wooden garden gate at night, nobody near it, its star shapes thrown on the snow, a line of footprints passing by outside the gate.",
+       "purpose": "One spare",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "lantern",
+        "cottage"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "master.details.detail-4": {
+       "mode": "generate",
+       "label": "Not signed",
+       "required": true,
+       "subject": "One small folded cream paper note held shut by a rose felt heart sewn on with three uneven stitches, a tiny embroidered plum earmuff in the lower corner to show who it's for, resting on moss beside the first snowdrops.",
+       "purpose": "Not signed",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "nettle"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "master.light.light-1": {
+       "mode": "generate",
+       "label": "First tray out",
+       "required": true,
+       "subject": "The Little Bakery just before sunrise in autumn, blue-grey outside and deep gold inside the open half-door, steam rolling off a tray of apple pastries on the sill, russet leaves on the thatch, and one passing person already waiting on the step, asleep on their feet with their chin in their scarf.",
+       "purpose": "First tray out",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "bakery",
+        "folk"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "master.light.light-2": {
+       "mode": "generate",
+       "label": "One each",
+       "required": true,
+       "subject": "Pink dusk at the end of winter, the little old passing person in a cream headscarf has stopped on the path to read a small folded note held close, pleased and surprised, while in the basket on their arm the white goose holds a second note in its beak and looks at us as though we might take it.",
+       "purpose": "One each",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "folk"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "more.more.study-1": {
+       "mode": "generate",
+       "label": "Smoke over the hill",
+       "required": true,
+       "subject": "Summer, seen from behind the player and the pink axolotl hatchling on a grassy path by the cottage garden, both looking up at one thin straight ribbon of smoke rising from beyond the curve of the small planet, nothing else to see over there yet, and a passing person strolling that way with a kitchen chair under one arm.",
+       "purpose": "Smoke over the hill",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "col024",
+        "folk",
+        "axolotl",
+        "cottage"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "more.more.study-2": {
+       "mode": "generate",
+       "label": "The queue",
+       "required": true,
+       "subject": "Autumn at the Little Bakery on a planet small enough to see curving away on both sides, a cheerful queue of plain passing folk leading from the half-door off over the right-hand edge and coming back over the left-hand edge, so its last person is arriving right beside its first; the person at the front, holding a warm pastry, turns and is surprised to find the end of the queue at their elbow; Mallow peeps over the half-door with a tray, eyes just above the sill, and Juniper hurries along the line with an armful of apples, dropping one.",
+       "purpose": "The queue",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "bakery",
+        "folk",
+        "mallow",
+        "juniper"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "more.more.study-3": {
+       "mode": "generate",
+       "label": "Before you hear them",
+       "required": true,
+       "subject": "A still snowy night outside the cottage, the player in a warm coat and the axolotl hatchling in the open doorway with gold light behind them, both looking toward the dark hill where a short row of tiny warm lights has just come up over the edge of the planet, nobody visible yet, one snowflake landing on the hatchling's nose.",
+       "purpose": "Before you hear them",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "cottage",
+        "col024",
+        "axolotl"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      },
+      "more.more.study-4": {
+       "mode": "generate",
+       "label": "The wrong address",
+       "required": true,
+       "subject": "The last snow melting at Nettle's sage-green garden gate, which is shut, broad Bramble in flat cap and ochre apron on the path and small Nettle in olive coat and plum earmuffs behind the gate, each shyly holding out a little folded note with a rose felt heart to swap with the other across the top of it, neither quite looking up, both a bit pink, while Button the russet bird stands very upright on the gatepost between them, extremely satisfied with his work.",
+       "purpose": "The wrong address",
+       "from": "CH-37 overview plan §4",
+       "references": [
+        "quiet",
+        "bramble",
+        "nettle",
+        "button"
+       ],
+       "exclude": "Words, letters, numbers, signatures, capes, matching costumes, couples, religious symbols, bright red and green, flashing lights, mushrooms as food, Mrs. Birdsong, crowds of identical figures, plastic gloss, photorealism, heavy bloom. Labels come from Studio.",
+       "match": [
+        "master.master.master"
+       ]
+      }
+     },
+     "open": [
+      "what the carol walk is for someone who has turned \"Festive decorations\" off. The lanterns, coats and snow here have nothing Christmassy on them, so the same walk could stay on as a winter one. Serena decides when it's built.",
+      "where the carol music comes from.",
+      "how many people the phone can draw at once. A crowd in these pictures isn't a promise. The table and the queue are designed so most of it can be hidden behind the curve.",
+      "whether the spare lantern is how you join the walk.",
+      "the residents drawn here are examples. Whoever is about on the day comes, and the game must work if Juniper or Bramble is away. The Long Lunch and First Pastries do need Mallow."
+     ]
+    }
+   }
+  },
+  {
    "id": "COL-001-overview-r01",
    "code": "COL-001",
    "revision": 1,
@@ -97450,7 +97957,7 @@
   "people": {
    "category": "Player and residents",
    "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.",
-   "required": "player; residents by character ID; CH-36 the passing folk (D-131)"
+   "required": "player; residents by character ID; CH-36 the passing folk and CH-37 the four gatherings (D-131)"
   },
   "companion": {
    "category": "Companion lineage",
@@ -97637,7 +98144,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "3893b23b7e8f2ba650efe8f4f8c4e6d3db1967b66995f088c8cb888b0554e7b7",
+  "sha256": "fa827afeb7c1a5ae81002cbd14eb07936c49e4fd7ca2131d496af41a38ec11ae",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -98608,6 +99115,15 @@
     "identityStatus": "reserved",
     "specification": "design/game-design.md",
     "note": "Unnamed people who come and go (D-131). Four doll patterns with swappable hats, hair, colours and cargo. Not residents and not part of COL-024."
+   },
+   {
+    "id": "CH-37",
+    "name": "The four gatherings",
+    "category": "people",
+    "kind": "family",
+    "identityStatus": "reserved",
+    "specification": "design/game-design.md",
+    "note": "The Long Lunch, First Pastries, the carol walk and Paper Hearts (D-131). Free yearly gatherings: the neighbours who are about, with the passing folk as the crowd."
    },
    {
     "id": "CH-04",
@@ -105246,6 +105762,24 @@
     ],
     "specification": "design/game-design.md",
     "note": "First art for the passing folk: eight examples from four patterns, how the parts swap, and six small moments."
+   },
+   {
+    "id": "CH-37-overview",
+    "code": "CH-37",
+    "purpose": "overview",
+    "category": "people",
+    "subjects": [
+     "CH-37"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "planPaths": [
+     "concept-art/engine/plans/CH-37-overview-r01.md"
+    ],
+    "specification": "design/game-design.md",
+    "note": "All four gatherings, three pictures each: the heart of it, how you find out, and one small thing to notice."
    },
    {
     "id": "PRP-024-starpost-system",

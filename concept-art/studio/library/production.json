@@ -4,17 +4,17 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "3893b23b7e8f2ba650efe8f4f8c4e6d3db1967b66995f088c8cb888b0554e7b7",
+   "sha256": "fa827afeb7c1a5ae81002cbd14eb07936c49e4fd7ca2131d496af41a38ec11ae",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
   "coverage": {
    "path": "concept-art/engine/coverage.json",
-   "sha256": "44f81dbf9ab04f11738e123240530dcac08bbdab7cbb4a7beabe1e3172ea1421"
+   "sha256": "06e9c124db534fbbff7935694e2d622b65e4c78b31fe219aa1ee44646d65099c"
   },
   "plans": {
-   "count": 239,
-   "sha256": "5030c5c64fbd023c625afb67e3e3a0e2e5b7ab0aeccc1e41730b8197dd7432e1"
+   "count": 240,
+   "sha256": "a3d4341391e28a07d4f67799c8ddeb154cd87ff08ad1de9bbf0370ea802ec704"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -54,7 +54,7 @@
   "people": {
    "category": "Player and residents",
    "referenceIndex": "CH-01–03, CH-10, CH-17–27",
-   "required": "player; residents by character ID; CH-36 the passing folk (D-131)",
+   "required": "player; residents by character ID; CH-36 the passing folk and CH-37 the four gatherings (D-131)",
    "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.",
    "status": "reference indexed; production coverage open"
   },
@@ -4471,6 +4471,23 @@
    "dependsOn": [],
    "layout": "collection-lineup@1"
   },
+  "CH-37-overview": {
+   "plans": [
+    {
+     "id": "CH-37-overview-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-37-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
+  },
   "PRP-024-starpost-system": {
    "plans": [
     {
@@ -5195,7 +5212,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 35
+   "info": 36
   },
   "issues": [
    {
@@ -5421,6 +5438,13 @@
     "subject": "CH-35-expressions",
     "text": "Plan CH-35-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-37-overview",
+    "text": "Plan CH-37-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

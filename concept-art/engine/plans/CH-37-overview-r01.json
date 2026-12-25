@@ -1,0 +1,83 @@
+{
+  "code": "CH-37",
+  "revision": 1,
+  "category": "people",
+  "title": "The four gatherings — overview",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-36-overview-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/characters/COL-024-overview-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/characters/CH-03-delivery-motion-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/places/LM-10-quiet-places.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/places/LM-06-little-bakery.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/places/COL-019-overview-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/environment/COL-028-overview-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    },
+    {
+      "path": "concept-art/studio/templates/illustration-master.layout.json",
+      "commit": "6d0ca13d4f85290a0c515dc9927e424278c5a9e4"
+    }
+  ],
+  "identity": "A tiny round storybook planet, always visibly curved, where everything is handmade from felt, yarn, wood and paper. Plain passing folk in undyed sheep colours carrying odd things, and a few brighter approved neighbours who match their own sheets exactly. Large heads, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes. Celestial Folkcraft warm soft light. Gentle, generous, quietly funny. No text.",
+  "materials": "Felt, spun yarn, undyed wool, honey wood, stone, brass lanterns, cream paper, rose felt hearts, felted snow.",
+  "scale": "Everyone at the heights on COL-024 and CH-36. The planet is small enough to see curving.",
+  "states": "Summer afternoon, autumn sunrise and morning, snowy night, pink dusk and thaw at the end of winter.",
+  "clearances": "Button's beak and feet follow his own sheet. Nettle's gate stays shut. Lanterns hang clear of coats and hair.",
+  "variation": "Any neighbour can be away. The passing folk change every year. Only Mallow is needed, for the Long Lunch and First Pastries.",
+  "sourceStatus": "First art for the four gatherings (D-131). Plan pre-approved. Nothing generated or spent, no game change."
+}
