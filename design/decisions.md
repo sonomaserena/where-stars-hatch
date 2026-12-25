@@ -1168,3 +1168,5 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **The little ones walk round it.** The way home used to run through the house, so a sleepy one could get stuck behind it.
 - **Not in yet:** going inside, the sculpted telescope (the hill's own one turns and is looked through, so its parts have to be separated first), and the title screen's bookshelf, which hasn't been built. The two stand-in dolls keep their plain paint.
 - **Not measured:** its speed on a real phone. It draws fewer triangles as you walk away, and none when it's behind the planet.
+
+**December 25: the doll's body was missing on Serena's iPhone.** Only her hair showed. Preparing the doll for the cloths added points to the body, sweater and trousers, but not to the lists that say how each point moves for a blink, a smile or a seat. Safari won't draw a piece whose lists run short. The browser used for checking does, so it wasn't caught. The lists are complete in `h-doll-dressed-r03.glb`, and `game/test/nest.test.js` now counts them.

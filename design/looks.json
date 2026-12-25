@@ -57,8 +57,8 @@
     },
     {
       "id": "player",
-      "model": "assets/doll/h-doll-dressed-r01.glb",
-      "sha256": "613c1b4e3a6e53f35e8466946b7e305448ea2d444b5e5dcdce66d69e953620b4",
+      "model": "assets/doll/h-doll-dressed-r03.glb",
+      "sha256": "30daf21402f05ccefc20c1d0a467c9ff4b4978f7fadf8f0d749bd511e775c662",
       "target": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
       "state": "unchecked",
       "note": "The shared test doll, in the look-dev room's felt, knit and denim since D-126. The skin tones were matched to the sheet there. Waiting for Serena's word on it in the garden."

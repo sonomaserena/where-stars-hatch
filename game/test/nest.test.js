@@ -76,6 +76,10 @@ test('every moment, every strand and every skin tone can be picked in the Test r
 });
 test('the dressed doll is the same doll: every triangle and every movement', () => {
   const read = f => new Uint8Array(readFileSync(new URL('../../assets/doll/' + f, import.meta.url))), json = b => JSON.parse(new TextDecoder().decode(b.subarray(20, 20 + new DataView(b.buffer, b.byteOffset).getUint32(12, true))));
-  const now = read('h-doll-dressed-r01.glb'), was = read('h-doll-slim-half-light-packed.glb');
+  const now = read('h-doll-dressed-r03.glb'), was = read('h-doll-slim-half-light-packed.glb');
   assert.equal(dollTriangles(now), dollTriangles(was)); assert.deepEqual(json(now).animations.map(a => a.name), json(was).animations.map(a => a.name));
+  // the blink, the smile and the seat say how far each point moves. One point short, and Safari draws none of the body
+  const g = json(now), count = i => g.accessors[i].count; let lists = 0;
+  for (const m of g.meshes) for (const p of m.primitives) for (const t of p.targets || []) { lists++; assert.equal(count(t.POSITION), count(p.attributes.POSITION), m.name + ': a movement misses some of the points'); }
+  assert.equal(lists, 30, 'five bending pieces, six lists each');
 });

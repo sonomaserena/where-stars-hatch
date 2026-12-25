@@ -15,7 +15,7 @@ import { ALL_FILES, assetOf } from './src/look/textileRegistry.js';
 
 // The player's doll, made by tools/dress-doll.mjs from the packed doll (D-063) with even cloth coordinates (D-126). Its walk is already in place.
 // Its geometry is already compressed, so it skips the byte-plane shuffle.
-const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-dressed-r01.glb', sha: '613c1b4e3a6e53f35e8466946b7e305448ea2d444b5e5dcdce66d69e953620b4', shuffle: false };
+const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-dressed-r03.glb', sha: '30daf21402f05ccefc20c1d0a467c9ff4b4978f7fadf8f0d749bd511e775c662', shuffle: false };
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
 // the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
