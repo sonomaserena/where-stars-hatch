@@ -92,7 +92,7 @@ The cottage becomes a real place to live, inside and out. All of it is in the [c
 | Step | What | Where it stands |
 | --- | --- | --- |
 | 3.1 | The plain walk-through blockout | **Done.** Serena walked it, and that's where the bigger cottage came from: 7 metres across inside ([D-062](decisions.md#d-062--the-cottage-is-sized-for-its-furniture-and-the-blueprint-leads)). 3.2 and 3.3 are built to that blueprint |
-| 3.2 | [The cottage](game-design.md#the-cottage) outside: rose roof, painted shutters, vines and [the pair's emblem](game-design.md#the-pairs-emblem) on the door | **Partly built.** The outside is in the [look-dev room](../experiments/lookdev-room/README.md#the-cottage), on its branch, in four seasons. Serena liked the first round on her phone and asked for a second, which is there for her to see. It has no emblem yet, and the garden still has the simple stand-in |
+| 3.2 | [The cottage](game-design.md#the-cottage) outside: rose roof, painted shutters, vines and [the pair's emblem](game-design.md#the-pairs-emblem) on the door | **Partly built.** The outside is in the [look-dev room](../experiments/lookdev-room/README.md#the-cottage), on its branch, in four seasons. Serena has seen two rounds and asked for a third, which is there for her to see. It has no emblem yet, and the garden still has the simple stand-in |
 | 3.3 | Inside: kitchen, hearth, loft, two beds and the companion's corner, with the cutaway camera | **Planned** |
 | 3.4 | The charts in the furniture: twelve corners, two points of view, the Mercury letter | **Planned** |
 | 3.5 | [Little Moments of Discovery](game-design.md#little-moments-of-discovery) | **Planned** |

@@ -117,26 +117,27 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 
 ## The Cottage
 
-The outside of the player's own house, under **The Cottage**, from crosswalk tasks ik2p4b and h0rjjg. Built December 25, 2026. Serena looked at the first round on her iPhone the same day, liked the build, the door, the snow and the sizes, and asked for the changes under **Second round**. **She hasn't seen those yet.** It follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. It's all made in code.
+The outside of the player's own house, under **The Cottage**, from crosswalk tasks ik2p4b, h0rjjg and vq6job. Built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She hasn't seen the third yet.** It follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. It's all made in code.
 
 - **It comes apart in three,** as on page 1: the roof (shingles, rafters, chimney, dormers) lifts, the front wall (door, two windows, window box, lantern) goes away, and the rest stays. There's a floor inside and nothing else.
 - **What moves, and what it needs:** the door turns 90 degrees inward on its right edge and clears the frame and threshold. The window box and the Starpost come off by themselves. `JOINTS`, `BOX`, `LANTERN` and `POST` hold the numbers, and `check.mjs` tests the door, the lift and the three groups.
 - **Hours:** Daylight, Twilight (lit windows, lantern, chimney smoke, somebody small in the round window) and Arrival (the door open). **On the steps** puts the doll and Mrs. Birdsong there to judge sizes by.
-- **Second round (h0rjjg):** the house is 22 cm lower, with walls that lean in, so the eave rests on the door's arch as painted. The rim's shingles are the size of the ones above it, and each has its own rose. The two front windows are wider and turned a little toward the path (`turn`), which is why the round one looks round from there. The lantern is stouter and always lit. The stones are different sizes and colours, with rust, mauve and ochre wool in each, and the cream wall has more loose fibre.
-- **Sizes:** 7 m across inside at the floor and a door 2.2 m tall, both from the blueprint. The painting is much squatter than the blueprint's house, so the painting won on height: the eave is at 3.18 m, not 3.4, and the shingles stop at 5.8 m, not 7.25 (`SIZE`). **For the inside:** the walls lean in, so it's about 6.1 m across at the top of the wall. Check the loft and tall furniture against that. The door is 1.3 m wide, between the painting's and the blueprint's.
+- **Second round (h0rjjg):** the house is 22 cm lower, with walls that lean in, so the eave rests on the door's arch as painted (the third round changed both). The rim's shingles are the size of the ones above it, and each has its own rose. The two front windows are wider and turned a little toward the path (`turn`), which is why the round one looks round from there. The lantern is stouter and always lit. The stones are different sizes and colours, and the cream wall has more loose fibre.
+- **Third round (vq6job):** measured against the painting on a grid. The wall is a barrel now, fullest at 1.15 m and tucked in under the eave (`wallAt`). The roof is lower and reaches farther out. The round window is bigger, and the arched window and door are shorter and wider. The stones are sandstone, tan, ochre and quiet terracotta, packed closer, and each step is one flat slab with shallow seams. **The painting's stones are rosier than that:** Serena asked for the pink and mauve to go, so her word leads (D-075). The wall is darker under the eave, and that shade leaves when the roof lifts (`G.walls`). The windows and lantern glow amber by day. **Without the vines** hides whatever grows or falls on the roof, to see its line.
+- **Sizes:** 7 m across inside at the floor, from the blueprint. The painting is much squatter than the blueprint's house, so the painting won on height: the eave is at 3.04 m, not 3.4, the shingles stop at 5.55 m, not 7.25, and the door is 1.94 m tall and 1.33 m wide, not 2.2 m tall (`SIZE`). **For the inside:** it's about 7.2 m across at the fullest and 6.5 m at the top of the wall. The roof is lower than in the second round, so check the loft's headroom.
 - **Moved a little:** the stained window sits 9 degrees farther back than drawn, so it doesn't crowd the shutters from the path. The two dormers moved to stay hidden from the front and clear of the chimney.
 - **Dyes:** the rose and the cream are dyed deeper and warmer than their swatches, so they come out near them in this light.
-- **Short of the sheet:** no [pair's emblem](../../design/game-design.md#the-pairs-emblem) on the door, only the sheet's two stars. The painted wool is still softer and hairier, because the loose fibres here are printed on, not raised. The painted step tops are paler and smoother at the edge. The view through the glass is a flat picture.
+- **Short of the sheet:** no [pair's emblem](../../design/game-design.md#the-pairs-emblem) on the door, only the sheet's two stars. The painted wool is still softer and hairier, because the loose fibres here are printed on, not raised. The painted chimney has smaller, rounder stones. The view through the glass is a flat picture.
 - **Weight,** in triangles and separate drawings for one picture, grass and shadow included:
 
 | What you're looking at | Weight |
 | --- | --- |
-| Summer | 414,000 in 44 |
-| Winter | 333,000 in 44 |
-| Spring | 399,000 in 44 |
-| Autumn | 400,000 in 44 |
-| Summer twilight | 414,000 in 54 |
-| Summer, with both of them on the steps | 1,046,000 in 105 |
+| Summer | 417,000 in 44 |
+| Winter | 336,000 in 44 |
+| Spring | 403,000 in 44 |
+| Autumn | 403,000 in 44 |
+| Summer twilight | 418,000 in 54 |
+| Summer, with both of them on the steps | 1,051,000 in 105 |
 
   Twilight's ten extra drawings are the smoke and the stars. On the steps, the extra is the two people. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
 
