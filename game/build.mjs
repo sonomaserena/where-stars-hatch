@@ -15,7 +15,7 @@ import { ALL_FILES, assetOf } from './src/look/textileRegistry.js';
 
 // The player's doll, made by tools/dress-doll.mjs from the packed doll (D-063) with even cloth coordinates (D-126). Its walk is already in place.
 // Its geometry is already compressed, so it skips the byte-plane shuffle.
-const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-dressed-r03.glb', sha: '30daf21402f05ccefc20c1d0a467c9ff4b4978f7fadf8f0d749bd511e775c662', shuffle: false };
+const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-dressed-r04.glb', sha: 'a602a452a860c7903d92ca29ddf6c0aa57c5776763c8bb117599cec654fcc473', shuffle: false };
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
 // the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
@@ -99,7 +99,7 @@ const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathnam
   'grove-autumn': ['grove-autumn.bin', '3ddb915ad94ba3c6bd27646a8bcf0433312369b28bb0f91b74308aea92200524'],
   'grove-winter': ['grove-winter.bin', 'c0016227d49454b8f36c629032863c9f3ac9e653c578a733e1062e29e4880003'] } };
 // the Nest (D-126), baked by tools/bake-nest.mjs, and the doll's sewn face, which the cloth's shader reads as thread and blush. Hosted build only too
-const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname, files: { nest: ['nest.bin', '845f93356df51c0b5629205cce3c5cbb66a409b0d63ee1a5742103ccf8a21f04'], 'nest-boulder': ['boulder.glb', '5914ebdc9a378dc596a037cb155aa9c894a9d00679c4ae74f33e32580132f3e5'] } };
+const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname, files: { nest: ['nest.bin', '8010a23c74e3ecac09f705371c867c7df3a95977f562eeeaee7412720b337cbe'], 'nest-boulder': ['boulder.glb', '5914ebdc9a378dc596a037cb155aa9c894a9d00679c4ae74f33e32580132f3e5'], 'nest-scope': ['telescope.jpg', 'a20beff25e4723bf51dbc4968bad040bca179c2ced1909463707942cb5419bbf'] } };
 const FACE = { dir: new URL('../assets/doll/', import.meta.url).pathname, files: { 'doll-face': ['doll-face.png', '4c1949c8c0a8809cdd7017de14db8187797a03ef22b904f66fac7cd72c74807d'] } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file

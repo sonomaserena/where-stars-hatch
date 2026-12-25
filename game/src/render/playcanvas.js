@@ -266,7 +266,7 @@ export function createRenderer(canvas) {
     plantGrove(pack, halo) { grove.plant(pack, () => ({ mesh: meshOf(halo), material: material('halo') })); return grove; },
     // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
     dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
-    async buildNest([bytes, stone], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, season); return nest = N; },
+    async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
     // plain stand-in trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
     addTrees(list, at = [], hedge = null) {
       const mat = material('lit');

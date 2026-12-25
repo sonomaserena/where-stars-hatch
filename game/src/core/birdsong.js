@@ -101,7 +101,7 @@ export function leafMesh() { const mb = new MeshBuilder(); box(mb, LOCAL, [-0.07
 // a brass knob on a soft cable from the telescope's mount to where a hand can reach it, from where she stands to look
 export const KNOB = [0.20, 1.06, 0.335];
 export function knobMesh() {
-  const mb = new MeshBuilder(), way = [[0.045, 1.645, 1.075], [0.115, 1.56, 1.03], [0.20, 1.36, 0.92], [0.255, 1.15, 0.745], [0.265, 1.02, 0.56], [0.235, 1.0, 0.43], [0.20, 1.045, 0.345]], at = i => way[Math.max(0, Math.min(way.length - 1, i))], pts = [];
+  const mb = new MeshBuilder(), way = [[0.03, 1.314, 0.968], [0.11, 1.30, 0.955], [0.20, 1.19, 0.875], [0.25, 1.07, 0.74], [0.262, 1.01, 0.58], [0.235, 1.0, 0.43], [0.20, 1.045, 0.345]], at = i => way[Math.max(0, Math.min(way.length - 1, i))], pts = [];
   for (let i = 0; i < way.length - 1; i++) for (let j = 0; j < 5; j++) { const t = j / 5, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; pts.push([0, 1, 2].map(n => 0.5 * (2 * b[n] + (c[n] - a[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t ** 3))); }
   pts.push(way[way.length - 1]); tube(mb, LOCAL, pts, 0.0085, C.brass2, 7); ball(mb, LOCAL, ...way[0], 0.022, C.brass, 10); ball(mb, LOCAL, ...KNOB, 0.030, C.brass, 14);
   for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; ellipsoid(mb, LOCAL, v.add(KNOB, [Math.cos(a) * 0.029, 0, Math.sin(a) * 0.029]), [0.0055, 0.017, 0.0055], C.brass2, 6); }

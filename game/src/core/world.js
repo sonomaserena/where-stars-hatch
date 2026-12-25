@@ -376,8 +376,8 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   {
     const H = HILL, fr = H.frame, gf = (x, z, h = 0) => groundFrame(fr, x, z, h);
     const tf = gf(H.telescope[0], H.telescope[1]), top = H.pivot - 0.06;
-    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; tube(mb, tf, [[Math.cos(a) * 0.42, -0.05, Math.sin(a) * 0.42], [Math.cos(a) * 0.2, top * 0.55, Math.sin(a) * 0.2], [0, top, 0]], 0.028, P.timber, 5); }
-    lathe(mb, tf, [[0.001, top - 0.02], [0.07, top - 0.02], [0.07, top + 0.05], [0.001, top + 0.05]], P.brass, 10);
+    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; tube(seats, tf, [[Math.cos(a) * 0.42, -0.05, Math.sin(a) * 0.42], [Math.cos(a) * 0.2, top * 0.55, Math.sin(a) * 0.2], [0, top, 0]], 0.028, P.timber, 5); }
+    lathe(seats, tf, [[0.001, top - 0.02], [0.07, top - 0.02], [0.07, top + 0.05], [0.001, top + 0.05]], P.brass, 10);
     // chairs: a seat on four legs and a back, facing the view (-z); seats are where a sitter's feet stand
     // deep: how much further back the seat goes, for a big sweater. These are plain stand-ins, in a mesh of their own, until the sculpted armchairs come (render/nest.js)
     const chair = (x, z, c, deep = 0, front = 0) => {

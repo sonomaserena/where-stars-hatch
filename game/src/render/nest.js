@@ -27,6 +27,7 @@ function glowPicture(g, n, shadow) {
   for (let x = 0; x < n; x++) { const u = (x / n - 0.5) * 0.98, f = Math.sin(u * 36 + 0.8 * Math.sin(u * 9)) * 0.5 + 0.5; g.fillStyle = `rgba(120,62,12,${(0.26 * (1 - f)).toFixed(3)})`; g.fillRect(x, 0, 1, n); } g.fillStyle = 'rgba(130,74,20,.10)'; for (let k = 0; k < n; k += 4) { g.fillRect(k, 0, 1, n); g.fillRect(0, k, n, 1); }
 }
 
+const FORK = [0.055, 1.36, 0.31];      // where the telescope's tube is held, in its own metres
 // cloth: render/cloth.js. layer: the one the house is drawn in, with the land's sun on it. shade: the layer that throws shadows and is never drawn.
 // air: the everyday layer, where smoke and rain go so they pass in front of people as well
 export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
@@ -64,7 +65,7 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
   }
 
   // built in steps, with a breath between them, so a phone isn't held up in the middle of somebody's walk
-  async function build(bytes, stone) {
+  async function build(bytes, stone, brass) {
     pack = openNest(bytes); const breath = () => new Promise(r => setTimeout(r, 0)), P = {};
     for (const [k, n, f] of [['wood', 512, streaks], ['yarn', 1024, wool], ['wall', 1024, specks], ['stone', 512, grit], ['linen', 512, gauze]]) { P[k] = picture(n, f, true); await breath(); }
     Object.assign(C, {
@@ -94,7 +95,13 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
       const one = asset.resource.instantiateRenderEntity(), mi = one.findComponents('render')[0].meshInstances[0], own = mi.node.getWorldTransform().clone(), M = new pc.Mat4(), Q = new pc.Quat(), many = []; for (const [x, z, k, t] of BOULDERS) { Q.setFromEulerAngles(0, t, 0); M.setTRS(new pc.Vec3(x, floor(x, z) - 0.03 * k, z), Q, new pc.Vec3(k, k, k)); many.push(...M.mul(own).data); }
       const all = () => { const m = new pc.MeshInstance(mi.mesh, make('MAT_FELT_BODY', { color: '#dcf4e4', fleck: 0, fuzz: 0.4, capped: true, snow: 1, paint: { map: mi.material.diffuseMap } })); m.setInstancing(new pc.VertexBuffer(device, pc.VertexFormat.getDefaultInstancingFormat(device), BOULDERS.length, { data: new Float32Array(many).buffer })); m.cull = false; return m; }; draw(all(), root); draw(all(), root, shade, true); one.destroy(); }
     // her armchairs, out on the hill. They have a weight of their own and stay when the house is over the horizon
-    for (const [id, back, [x, y, z]] of ARMCHAIRS) { const at = groundFrame(HILL.frame, HILL[id][0], HILL[id][1] + back), q = basisQuat(at.u, v.mul(at.f, -1)), e = new pc.Entity(id); app.root.addChild(e); e.setPosition(...at.o); e.setRotation(q[0], q[1], q[2], q[3]); e.setLocalScale(x, y, z); const t = part('chair', C.wood, e); tiers.splice(tiers.indexOf(t), 1); chairs.push({ e, t, at: v.add(at.o, v.mul(at.u, 0.4)), n: at.u, level: 3 }); await breath(); }
+    for (const [id, back, [x, y, z]] of ARMCHAIRS) { const at = groundFrame(HILL.frame, HILL[id][0], HILL[id][1] + back), q = basisQuat(at.u, v.mul(at.f, -1)), e = new pc.Entity(id); app.root.addChild(e); e.setPosition(...at.o); e.setRotation(q[0], q[1], q[2], q[3]); e.setLocalScale(x, y, z); const t = part('chair', C.wood, e); tiers.splice(tiers.indexOf(t), 1); chairs.push({ e, ts: [t], at: v.add(at.o, v.mul(at.u, 0.4)), n: at.u, level: 3 }); await breath(); }
+    // her telescope, painted from her own sheet. Its tube tips about the fork as she turns the knob
+    { const at = groundFrame(HILL.frame, ...HILL.telescope), q = basisQuat(at.u, at.f), e = new pc.Entity('telescope'), img = await createImageBitmap(new Blob([brass], { type: 'image/jpeg' })), map = new pc.Texture(device, { width: img.width, height: img.height, format: pc.PIXELFORMAT_SRGBA8, mipmaps: true, anisotropy: 4 }); map.setSource(img);
+      app.root.addChild(e); e.setPosition(...at.o); e.setRotation(q[0], q[1], q[2], q[3]); C.tip = E('tube', e, FORK); const metal = make('MAT_METAL_MUTED', { color: '#fdfdfd', tile: 2, snow: 0, paint: { map } }); metal.metalness = 0.12; metal.diffuse = new pc.Color(1.32, 1.35, 1.45); metal.update();   // the garden has nothing for brass to mirror, so real metal goes brown. The gold is in the painting
+      const wood = make('MAT_WOOD_PAINTED', { color: '#fdfdfd', tile: 1.8, capped: true, snow: 0.5, paint: { map } }); wood.diffuse = new pc.Color(1.18, 1.19, 1.28); wood.update();
+      const ts = [part('scopeWood', wood, e), part('scopeBrass', metal, e), part('scopeTube', metal, E('held', C.tip, FORK.map(x => -x)))];
+      for (const t of ts) tiers.splice(tiers.indexOf(t), 1); chairs.push({ e, ts, at: v.add(at.o, v.mul(at.u, 1)), n: at.u, level: 3 }); await breath(); }
     C.boots = E('boots'); part('boot', C.boot, C.boots); part('bootStitches', C.strand, C.boots, plain); part('bootWool', C.felt, C.boots, plain);
     // Strands go in one at a time, in the order they're given, and nothing here takes one out. It's one piece with every strand in it, and only the first few are drawn
     C.strands = piece(far => { const d = pack.strands(far); ends[far] = d.ends; return d; }, C.strand, house, plain); C.strands.onshow = far => { const mi = C.strands.lods[far]?.render.meshInstances[0]; if (mi) mi.mesh.primitive[0].count = strands ? ends[far][strands - 1] : 0; C.strands.e.enabled = strands > 0; };
@@ -116,16 +123,16 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
   }
   let made = false;
   return {
-    /** bytes and stone: nest.bin and boulder.glb, in assets/nest/garden. The cloths have to be here already (CLOTHS) */
-    async open(bytes, stone, when) { season = when; await build(bytes, stone); made = true; }, get ready() { return made && !wanted.length; },
+    /** bytes, stone and brass: nest.bin, boulder.glb and telescope.jpg, in assets/nest/garden. The cloths have to be here already (CLOTHS) */
+    async open(bytes, stone, brass, when) { season = when; await build(bytes, stone, brass); made = true; }, get ready() { return made && !wanted.length; },
     /** moment: one of core/nest.js's MOMENTS. strands: how many have been given. glow: how bright the garden's lamps are, which says how late it is */
-    step(dt, { moment = 'out', strands: n = 0, glow = 0.25, quiet = false }) {
-      if (!made) return; set(moment, n, quiet);
+    step(dt, { moment = 'out', strands: n = 0, glow = 0.25, tilt = 0, quiet = false }) {
+      if (!made) return; set(moment, n, quiet); C.tip.setLocalEulerAngles(-tilt / RAD, tilt * 2 / RAD, 0);
       const c = camera.getPosition(), eye = [c.x, c.y, c.z], far = v.len(v.sub(eye, middle)), high = v.len(eye), down = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))), under = down + Math.acos(RADIUS / (RADIUS + TOP + 0.2)) + 0.36, cam = camera.camera, fov = cam.horizontalFov ? 2 / RAD * Math.atan(Math.tan(cam.fov * RAD / 2) / cam.aspectRatio) : cam.fov;      // over the horizon, nothing of it is drawn
-      for (const c of chairs) { const see = dist(v.norm(eye), c.n) < (down + 0.62) * RADIUS; if (c.e.enabled !== see) c.e.enabled = see; const k = see ? weightAt(v.len(v.sub(eye, c.at)), fov, c.level) : c.level; if (k !== c.level) { c.level = k; c.t.set(k); } }
+      for (const c of chairs) { const see = dist(v.norm(eye), c.n) < (down + 0.62) * RADIUS; if (c.e.enabled !== see) c.e.enabled = see; const k = see ? weightAt(v.len(v.sub(eye, c.at)), fov, c.level) : c.level; if (k !== c.level) { c.level = k; for (const t of c.ts) t.set(k); } }
       if (wanted.length) { const [t, k] = wanted.shift(); t.build(k); }
       const inSight = dist(v.norm(eye), NEST.n) < under * RADIUS; if (inSight !== showing) { showing = inSight; root.enabled = inSight; } if (!inSight) return;
-      const next = weightAt(far, fov, level); if (next !== level) { level = next; wanted.splice(0, wanted.length, ...wanted.filter(([t]) => chairs.some(c => c.t === t))); for (const t of tiers) t.set(level); }
+      const next = weightAt(far, fov, level); if (next !== level) { level = next; wanted.splice(0, wanted.length, ...wanted.filter(([t]) => chairs.some(c => c.ts.includes(t)))); for (const t of tiers) t.set(level); }
       const s = C.state, late = ease(0.6, 1.15, glow); if (Math.abs(late - lastGlow) > 0.01) { lastGlow = late; C.glow.light.intensity = mix(0.35, 0.60, late); C.breath.emissive = new pc.Color(mix(0.72, 0.42, late), mix(0.75, 0.46, late), mix(0.84, 0.66, late)); C.breath.update(); }
       const want = s.open ? 1 : 0; open = quiet ? want : open + Math.max(-dt * 0.8, Math.min(dt * 0.8, want - open)); C.hinge.setLocalEulerAngles(0, 97 * ease(0, 0.8, open), 0); C.inside.enabled = open > 0.01; C.drape.setLocalScale(mix(0.22, 1, ease(0.55, 1, open)), 1, 1);
       if (sheets?.e.enabled && !quiet) for (const [i, e] of sheets.two.entries()) { let y = e.getLocalPosition().y - dt * sheets.rate; if (y < -sheets.high) y += sheets.high * 2; e.setLocalPosition(sheets.rate < 1 ? Math.sin(y * 1.1 + i) * 0.12 : 0, y, 0); }

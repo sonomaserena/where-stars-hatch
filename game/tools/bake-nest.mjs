@@ -97,7 +97,12 @@ part('tin', [N.pipe()]); part('stone', [step.stone]); part('door', [N.doorLeaf()
 part('hers', [N.herYarn(), ...all(slipper.Stitches, STAND.slipper)], { loose: [1.5, 0.9, 1.5, 0.45], plain: true, seams: true }); part('snow', [N.roofSnow(), N.rimSnow(), N.pipeSnow()], { loose: 2.2 });
 part('slipper', all(slipper.Felt, STAND.slipper), { seams: true, loose: [0.9, 0.55, 1.8, 1.8], worth: { form: 14 } }); part('slipperWool', all(slipper.Wool, STAND.slipper), { drop: [2, 3], loose: STRAY[0] / STRAY[1] });
 part('boot', all(boot.Felt, STAND.boot), { seams: true, loose: [0.9, 0.55, 1.8, 1.8], worth: { form: 14 } }); part('bootStitches', all(boot.Stitches, STAND.boot), { drop: [3], plain: true, seams: true, loose: [1.5, 1, 1.5, 1.5] }); part('bootWool', all(boot.Wool, STAND.boot), { drop: [2, 3], floor: 900, loose: STRAY[0] / STRAY[1] });
-part('chair', [onUv1(chair.Wood)]); part('scopeWood', [scope.Wood]); part('scopeBrass', [scope.Brass]);
+part('chair', [onUv1(chair.Wood)]); part('scopeWood', [scope.Wood]);
+// the telescope's tube tips as she turns the knob, so everything above its fork is a piece of its own
+{ const m = scope.Brass, up = new Map(), key = i => [0, 1, 2].map(j => Math.round(m.pos[i * 3 + j] * 5e3)).join(), top = k => { while (up.has(k) && up.get(k) !== k) k = up.get(k); return k; }, low = new Map();
+  for (let t = 0; t < m.idx.length; t += 3) { const a = top(key(m.idx[t])); for (const i of [m.idx[t + 1], m.idx[t + 2]]) { const b = top(key(i)); if (b !== a) up.set(b, a); } }
+  for (const i of m.idx) { const k = top(key(i)); low.set(k, Math.min(low.get(k) ?? 9, m.pos[i * 3 + 1])); }
+  const half = tube => ({ ...m, idx: Array.from({ length: m.idx.length / 3 }, (_, t) => [...m.idx.slice(t * 3, t * 3 + 3)]).filter(t => low.get(top(key(t[0]))) > 1.32 === tube).flat() }); part('scopeBrass', [half(false)]); part('scopeTube', [half(true)]); }
 
 // What throws the shadow: the whole house as one plain shape with no colour or cloth, so it's one drawing and not thirteen. The
 // parts that come and go (her boots, the chairs, the telescope, the door, the leaves) throw their own

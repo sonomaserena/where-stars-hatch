@@ -246,7 +246,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
     const dir = v.norm(v.add(v.mul(tf.u, Math.cos(H.tubeTilt + bird.tilt)), v.mul(rotate(tf.f, tf.u, bird.tilt * 2), -Math.sin(H.tubeTilt + bird.tilt))));
     return {
       birdsong: { pos: surface(bird.n, groundRise(bird.n)), quat: q, clip: bird.clip, rate: bird.clip === 'Walk' ? stroll.rate : 1, held: bird.state === 'quiet' ? (occ === 'knit' ? 'knit' : 'book') : null, act, cuffOut: cuffOut(), atScope: bird.state === 'scope' },
-      telescope: { pos: pivot, quat: quatFromY(dir) },
+      telescope: { pos: pivot, quat: quatFromY(dir), tilt: bird.tilt },
       lamp: { pos: place(tf, H.lamp[0] + 0.28, H.lamp[2] - 0.13, H.lamp[1]), size: 0.9 },
       // the lamp's light in the evening haze above the hill: tall enough to show over the planet's curve
       // from the shore past the jetty. Lit at dusk once the frog is found (or she's been met before).
