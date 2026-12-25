@@ -44,15 +44,20 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
       house = cottageHouse({ pc, app, make: cloth.flat(), shapes: pack, sculpt: { pieces, at, picture: map, from, file }, parent: plot, shade, layers: [layer.id, room.id], air, tint: [1, 0.93, 0.93], post: stand() });
       house.root.enabled = false; for (const _ of house.build()) await breath(); house.show({ season }); house.root.enabled = true; made = true; outer = halos(pc, app, WARM.out.map(sited), [air.id]);
     },
+    /** Everything the rooms need that the garden doesn't, made ahead of anybody going in (D-135). draw(look, set): draws them out of sight */
+    async rehearse(draw) {
+      const at = (x, y, z) => place(F, x, FLOOR + y, z), wide = { pos: at(0, 3.4, 9.6), target: at(0, 1.6, 0), up: F.u }, set = on => { house.show(on ? { state: 'twilight', season, opened: true } : { state: key.split(',')[0] || 'day', season }); house.fade(on ? 1 : null); if (on) house.tuck(1); else { house.tuck(0); key = ''; } inner.set(on ? 0.5 : 0); plot.enabled = on || showing; };
+      for (let i = 0; i < 3; i++) { draw(wide, set); await new Promise(r => setTimeout(r, 400)); }
+    },
     /** The rooms, once. They're only drawn while somebody's inside, or a little of them past the open door */
     furnish: bytes => furnishing ||= (async () => { pack.inside(bytes); await breath(); for (const _ of house.indoors()) await breath(); inner = halos(pc, app, WARM.in.map(sited), [room.id]); })(), get furnished() { return !!house?.furnished; },
     /** hour: one of the plan's states. stage: null outdoors, or { roof: how much of it is there, 0 to 1 }. washroom, cupboard, mailbox, ajar: what's open */
-    step(dt, { hour = 'day', bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, stage = null, glow = 0, quiet = false }) {
+    step(dt, { hour = 'day', bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, stage = null, glow = 0, quiet = false, bed = 0, breath = 0 }) {
       if (!made) return;
       const c = camera.getPosition(), eye = [c.x, c.y, c.z], cam = camera.camera, fov = cam.horizontalFov ? 360 / Math.PI * Math.atan(Math.tan(cam.fov * Math.PI / 360) / cam.aspectRatio) : cam.fov, high = v.len(eye);
       const sight = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))) + Math.acos(RADIUS / (RADIUS + TOP)) + 5 / RADIUS, seen = !!stage || Math.acos(Math.min(1, v.dot(v.norm(eye), COTTAGE.n))) < sight; if (seen !== showing) { showing = seen; plot.enabled = seen; } if (!seen) return;
       const roofless = !!stage && stage.roof <= 0.01, want = [hour, bare, waiting, mailbox, washroom, cupboard, ajar, !!stage, roofless].join(); if (want !== key) { key = want; house.show({ state: hour, season, opened: !!stage, bare, waiting, mailbox, washroom, cupboard, ajar, roofless }); }
-      house.fade(stage ? stage.roof : null); const next = stage ? 0 : weightAt(v.len(v.sub(eye, middle)), fov, level); if (next !== level) { level = next; house.weight(level); }
+      house.fade(stage ? stage.roof : null); const next = Math.min(stage ? 1 : 3, weightAt(v.len(v.sub(eye, middle)), fov, level)); house.tuck(stage ? bed : 0, breath); if (next !== level) { level = next; house.weight(level); }
       if (stage && house.furnished) { const G = house.parts, e = hour === 'twilight' ? 1 : 0, [day, dusk] = INDOORS.hearth; G.hearth.light.intensity = day + (dusk - day) * e; G.hearth.light.color = GLOW; G.fire.light.intensity = 1.5 + 0.5 * e; }      // the fire does more of the work once you're in
       outer?.set(stage ? 0 : glow); inner?.set(stage ? 0.55 + 0.45 * glow : 0); house.step(dt, camera, false, quiet);
     },

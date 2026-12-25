@@ -13,12 +13,16 @@ export const NOOKS = {
   hearth: { name: 'Hearth', at: [0, 0.95, -1.5], yaw: 7, pitch: 13, fit: [2.9, 2.3] },
   kitchen: { name: 'Kitchen', at: [-1.80, 0.95, -1.75], yaw: 26, pitch: 15, fit: [2.5, 2.1] },
   desk: { name: 'Reading Desk', at: [-2.85, 0.95, 0.15], yaw: 44, pitch: 13, fit: [2.0, 1.9] },
-  companion: { name: 'Companion Nook', at: [1.85, 0.42, 1.55], yaw: -20, pitch: 24, fit: [2.3, 2.0] },
+  companion: { name: 'Companion Nook', at: [1.45, 0.42, 1.92], yaw: -16, pitch: 24, fit: [2.3, 2.0] },
   washroom: { name: 'Washroom', at: [1.95, 0.95, -2.10], yaw: -43, pitch: 7, fit: [1.0, 2.0] },
   loft: { name: 'Loft', at: [0, 2.95, -1.7], yaw: 0, pitch: 15, fit: [4.7, 2.0] },
 };
 // sat by the fire: from over the far chair, so you and the stove are both in it. side: which chair, -1 left, 1 right
 export const fireside = side => ({ name: 'Hearth', at: [0.12 * side, 0.88, -1.05], yaw: -27 * side, pitch: 19, fit: [3.3, 2.5] });
+// tucked up in bed: from the foot of it, looking back to the pillow and the moon in the window, with the little one asleep nearest you
+export const BEDTIME = { name: 'Bedtime', at: [-0.97, 2.60, -1.85], yaw: 70, pitch: 32, fit: [1.25, 2.0], most: 2.72 };
+// and from the same place, looking across at you while you're sitting on the edge of it
+export const SETTLING = { ...BEDTIME, at: [-1.05, 3.12, -1.62], pitch: 13 };
 // and the four angles Photo mode can go straight to
 export const SNAPS = { full: { name: 'Full Cutaway', at: [0, 0.8, 0.3], yaw: 0, pitch: 50, fit: [8.0, 7.4], out: true }, hearth: { ...NOOKS.hearth }, loft: { ...NOOKS.loft }, low: { name: 'Low Miniature', at: [0, 1.75, 0], yaw: 22, pitch: 5, fit: [7.9, 5.4] } };
 /** A weighted spring: gets there without ever passing it. soft: about how many seconds that takes. */
@@ -57,7 +61,7 @@ export function createStage(fov = 50) {
       const room = clamp(S.far.x * 0.055, 0.22, 0.8), dx = who.x - mid[0], dz = who.z - mid[2], d = Math.hypot(dx, dz); if (d > room) { mid[0] += dx * (1 - room / d); mid[2] += dz * (1 - room / d); } if (Math.abs(who.y - mid[1]) > 0.12) mid[1] += (who.y - mid[1]) - Math.sign(who.y - mid[1]) * 0.12;
       if ((pinched -= dt) <= 0 && !frame) { const s = STOPS.reduce((a, b) => Math.abs(b - want.zoom) < Math.abs(a - want.zoom) ? b : a); want.zoom += (s - want.zoom) * (1 - Math.exp(-dt * 6)); }
       let at, yaw, pitch, away;
-      if (frame) { at = frame.at; yaw = frame.yaw * RAD; pitch = frame.pitch * RAD; away = fit(...frame.fit) + (frame.fit[0] > 7 ? 2.6 : 0.35); }
+      if (frame) { at = frame.at; yaw = frame.yaw * RAD; pitch = frame.pitch * RAD; away = Math.min(frame.most || Infinity, fit(...frame.fit) + (frame.fit[0] > 7 ? 2.6 : 0.35)); }      // most: any further back and there's a beam in the way
       else { const all = ease(0.5, 1, want.zoom), high = who.floor !== 'ground' ? 0.5 : 0; at = [mix(mid[0], 0, all), mix(mid[1] + 0.85, 1.95 + high * 0.6, all), mix(mid[2], 0, all)]; const [a, b] = reach(at[0], at[2]); yaw = clamp(want.yaw, a, b); pitch = want.pitch; away = far(want.zoom);
         // up in the loft it rides up with you and comes in on the beds, unless you've pulled right out
         if (who.floor === 'loft' && want.zoom <= 1.05) { const near = fit(5.0, 3.2) + 1.9; at = [mix(mid[0], mid[0] * 0.4, all), mix(at[1], 2.85, all), mix(at[2], -1.0, all)]; away = Math.min(away, near); } }

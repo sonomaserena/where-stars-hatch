@@ -563,12 +563,15 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function goInside() {
     if (hatch.mode === 'cushion') { tuck(); return; }
-    garden.flags.eveningsEnded++;
-    visit.ended = true;
-    emit('save');
-    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether, metBirdsong: birdsong.night.metBirdsong, looked: birdsong.night.looked, apple: orchard.st.given > 0,
-      tucked: hatch.mode === 'tucked', grew: visit.measured }) });
+    emit('end', bedtime());
   }
+  /** What the Goodnight note says. Nothing's decided by reading it: the garden is saved as you play, whether you go to bed or not (D-135) */
+  function bedtime() {
+    return { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether, metBirdsong: birdsong.night.metBirdsong, looked: birdsong.night.looked, apple: orchard.st.given > 0,
+      tucked: hatch.mode === 'tucked', grew: visit.measured }) };
+  }
+  /** The evening's over, because you've chosen to go */
+  function turnIn() { if (!visit.ended) { garden.flags.eveningsEnded++; visit.ended = true; } emit('save'); }
 
   // ---------- what can be tapped ----------
   function targets() {
@@ -1543,7 +1546,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const lim = cam.view === 'planet' ? [RADIUS * 1.7, RADIUS * 5.7] : [1.2, 9]; V.distance = clamp(V.distance * Math.exp(push.z * k), lim[0], lim[1]); for (const a in push) push[a] *= 1 - k;
   }
   return {
-    comeOut, get rooms() { return rooms; }, set tripod(on) { cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
+    comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
     update, tap, act, targets, events, garden,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; },

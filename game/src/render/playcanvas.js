@@ -2,7 +2,7 @@
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
 // statistics. Changing engines means rewriting this file and nothing in src/core.
 import {
-  ADDRESS_REPEAT, Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
+  ADDRESS_REPEAT, Application, Asset, BoundingBox, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
@@ -16,6 +16,7 @@ import { clothStudio } from './cloth.js';
 import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
 import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
+import { COTTAGE_FRAME } from '../core/world.js';
 import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
 import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
@@ -25,11 +26,17 @@ import { MeshoptDecoder } from 'meshoptimizer/decoder';
 meshoptInitialize({ decoder: MeshoptDecoder });
 
 export const FOV = 50;
+const LIDS = 'Blink | both lids';
 const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is all the sun gone
 
 export function createRenderer(canvas) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
-  app.graphicsDevice.maxPixelRatio = Math.min(devicePixelRatio || 1, 2);
+  const finest = Math.min(devicePixelRatio || 1, 2); app.graphicsDevice.maxPixelRatio = finest; app.maxDeltaTime = 0.25;
+  // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
+  // ready, a few frames later. Not before the first picture, which should have everything in it
+  const device = app.graphicsDevice, making = new Set(), useShader = device.setShader.bind(device); let aside = false;
+  device.setShader = shader => { if (shader.ready || shader.failed) making.delete(shader); else if (aside) making.add(shader); useShader(shader, aside); };
+  const allMade = () => { for (const s of making) if (s.ready || s.failed) making.delete(s); return !making.size; };
   app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
   app.setCanvasResolution(RESOLUTION_AUTO);
   addEventListener('resize', () => app.resizeCanvas());
@@ -134,8 +141,8 @@ export function createRenderer(canvas) {
   app.scene.layers.push(stageLayer);
   // The land (the ground, what grows on it, and the scenery) has a layer and a sun of its own, the same as the other sun but with the
   // trees' shade in it. People and little ones keep the light they were approved in, wherever they stand.
-  const land = new Layer({ name: 'Land' }), shade = new Layer({ name: 'tree shade' }), landSun = new Entity('land sun'), home = new Layer({ name: 'the Nest' }); app.scene.layers.insert(home, 0); app.scene.layers.insert(land, 0); app.scene.layers.push(shade); camera.camera.layers = [land.id, home.id, ...camera.camera.layers];      // the Nest has a layer to itself so its window lights nothing else, which would slow all the grass
-  landSun.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 1.1, castShadows: true, shadowResolution: 2048, shadowDistance: 14, shadowIntensity: SHADE, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [land.id, home.id, shade.id] }); app.root.addChild(landSun);
+  const land = new Layer({ name: 'Land' }), shade = new Layer({ name: 'tree shade' }), landSun = new Entity('land sun'), home = new Layer({ name: 'the Nest' }); app.scene.layers.insert(home, 0); app.scene.layers.insert(land, 0); app.scene.layers.push(shade); const eaves = new Layer({ name: 'the cottage’s shade' }); app.scene.layers.push(eaves); camera.camera.layers = [land.id, home.id, ...camera.camera.layers];      // the Nest has a layer to itself so its window lights nothing else, which would slow all the grass
+  landSun.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 1.1, castShadows: true, shadowResolution: 2048, shadowDistance: 14, shadowIntensity: SHADE, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [land.id, home.id, shade.id, eaves.id] }); app.root.addChild(landSun);
   // whatever throws a shadow in another layer throws it on the land too: a layer nobody draws, that lends the land's sun the other's list
   const alsoShades = other => { const echo = new Layer({ name: other.name + ', on the land' }); Object.defineProperty(echo, 'shadowCasters', { get: () => other.shadowCasters }); app.scene.layers.push(echo); landSun.light.layers = [...landSun.light.layers, echo.id]; };
   alsoShades(app.scene.layers.getLayerByName('World'));
@@ -158,10 +165,12 @@ export function createRenderer(canvas) {
   // Inside the cottage (D-134): a layer for what's seen in there (the house itself, you, the little one and the ground it stands on), with a sun
   // of its own that's turned down. While you're in, the camera draws only this, and the garden isn't drawn at all.
   const roomLayer = new Layer({ name: 'Room' }), roomKey = new Entity('roomKey'); app.scene.layers.push(roomLayer);
-  roomKey.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 0.7, castShadows: true, shadowResolution: 2048, shadowIntensity: 0.62,
-    shadowDistance: 24, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [roomLayer.id, shade.id] });
+  roomKey.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 0.7, castShadows: true, shadowResolution: 1024, shadowIntensity: 0.62,
+    shadowDistance: 24, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [roomLayer.id, eaves.id] });
+  // its shadows are of the house and whoever's in it, and nothing else. They used to take in every tree in the garden (Serena's phone, December 25, 2026)
+  { const [x, y, z] = COTTAGE_FRAME.o.map((q, i) => q + 2.4 * COTTAGE_FRAME.u[i]); roomKey.light.shadowBounds = new BoundingBox(new Vec3(x, y, z), new Vec3(4.5, 4.5, 4.5)); }
   roomKey.setEulerAngles(46, -34, 0); roomKey.enabled = false; app.root.addChild(roomKey);
-  let base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
+  let stamp = null, base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
   const felt = feltStudio(app, camera, FOV);
   const growing = { BLEND_NORMAL, StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
@@ -174,7 +183,7 @@ export function createRenderer(canvas) {
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
     let current = '', rot = new Quat();
-    const boneCache = {}, tq = new Quat(), hq = new Quat();
+    const boneCache = {}, tq = new Quat(), hq = new Quat(), hv = new Vec3(); let lidded = null;
     return {
       clips: Object.keys(durations), durations,
       play(name, rate = 1, phase = null, fade = 0.25) {
@@ -192,6 +201,10 @@ export function createRenderer(canvas) {
           b.setLocalRotation(k >= 1 ? tq : hq.slerp(b.getLocalRotation(), tq, k));
         }
       },
+      // turn a bone from wherever the clip has put it: axis [x, y, z], degrees, how much
+      bend(name, axis, deg, k = 1) { const b = boneCache[name] ??= e.findByName(name); if (b && k) b.setLocalRotation(b.getLocalRotation().clone().mul(tq.setFromAxisAngle(hv.set(...axis), deg * k))); },
+      // close the eyes, 0 to 1, over whatever the clip has them doing
+      lids(k) { lidded ??= e.findComponents('render').flatMap(r => r.meshInstances).map(mi => mi.morphInstance).filter(Boolean); for (const m of lidded) m.setWeight(LIDS, k); },
       get state() { return { clip: e.anim.baseLayer.activeState, time: e.anim.baseLayer.activeStateCurrentTime, current, enabled: holder.enabled }; },
       set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
       size(k) { holder.setLocalScale(k, k, k); },
@@ -267,7 +280,7 @@ export function createRenderer(canvas) {
     dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
     // the cottage and its Starpost (ARC-001, D-134): the outside now, and the rooms when somebody hands over their file
-    async buildCottage(files, season, fetchFile) { const C = cloths(fetchFile); await C.need(COTTAGE_CLOTHS); C.season(season); const H = cottageStudio(app, camera, fine, C, { layer: home, shade, room: roomLayer, air: app.scene.layers.getLayerByName('World') }); await H.open(files, season); return house = H; },
+    async buildCottage(files, season, fetchFile) { const C = cloths(fetchFile); await C.need(COTTAGE_CLOTHS); C.season(season); const H = cottageStudio(app, camera, fine, C, { layer: home, shade: eaves, room: roomLayer, air: app.scene.layers.getLayerByName('World') }); await H.open(files, season); return house = H; },
     // the signposts and ribbons (D-130)
     async buildWaymarks(season, fetchFile) { const C = cloths(fetchFile); await C.need(WAYMARK_CLOTHS); C.season(season); return waymarkStudio(app, camera, fine, C, season, { layer: home, shade }); },
     // the view from far away (D-122), made the first time somebody looks
@@ -385,7 +398,7 @@ export function createRenderer(canvas) {
         const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), culled = left.filter(mi => mi.cull), ink = [...new Set(left.map(mi => mi.material))].map(m => [m, m.redWrite, m.greenWrite, m.blueWrite, m.alphaWrite, m.depthWrite]);
         const inked = on => { for (const [m, r, g, b, a, d] of ink) { m.redWrite = on && r; m.greenWrite = on && g; m.blueWrite = on && b; m.alphaWrite = on && a; m.depthWrite = on && d; } }; inked(false);
         for (const mi of left) mi.visible = false; for (const mi of culled) mi.cull = false; warming = true; doll.show(true);
-        const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length) return; app.off('prerender', more); app.once('postrender', () => { inked(true); for (const mi of culled) mi.cull = true; warming = false; }); };
+        const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length || !allMade()) return; app.off('prerender', more); app.once('postrender', () => { inked(true); for (const mi of culled) mi.cull = true; warming = false; }); };
         app.on('prerender', more);
       };
       // a spot measured from her head bone, and which way her face is turned: where Button stands
@@ -463,6 +476,13 @@ export function createRenderer(canvas) {
     room: {
       include(entity) { for (const c of [...entity.findComponents('render'), ...entity.findComponents('light').filter(l => l.type !== 'directional')]) if (!c.layers.includes(roomLayer.id)) c.layers = [...c.layers, roomLayer.id]; },
       show(on) { base = on ? [roomLayer.id] : worldLayers; if (!staged) camera.camera.layers = base; roomKey.enabled = on && !staged; sun.enabled = landSun.enabled = !on && !staged; },
+      /** Draws the rooms once where nobody can see, a postage stamp of them, so everything they need is on its way before the door opens */
+      rehearse(shape, set) {
+        const was = { layers: camera.camera.layers, base, target: camera.camera.renderTarget, pos: camera.getPosition().clone(), rot: camera.getRotation().clone(), ambient: app.scene.ambientLight.clone() };
+        stamp ||= (t => new RenderTarget({ colorBuffer: t, depth: true }))(new Texture(device, { width: 32, height: 32, format: PIXELFORMAT_RGBA8, mipmaps: false }));
+        this.show(true); camera.camera.renderTarget = stamp; camera.setPosition(...shape.pos); camera.lookAt(new Vec3(...shape.target), new Vec3(...shape.up)); set(true); app.render();
+        set(false); this.show(false); camera.camera.renderTarget = was.target; camera.setPosition(was.pos); camera.setRotation(was.rot); app.scene.ambientLight = was.ambient;
+      },
       light(evening) {
         const L = mingle(INDOORS.day, INDOORS.evening, evening), e = roomKey.forward, amb = [0.60 - 0.08 * evening, 0.53 - 0.10 * evening, 0.49 - 0.06 * evening]; roomKey.light.color = new Color(...L.sun); roomKey.light.intensity = L.intensity; cloth?.indoors(evening);
         felt.light({ dir: [e.x, e.y, e.z], color: L.sun.map(x => x ** 2.2), intensity: 0.95 - 0.2 * evening, ambient: [0.92, 0.82, 0.78], ambientIntensity: 0.5, glow: 0.3 + 0.7 * evening, lamps: house ? house.lamps : [] }); app.scene.ambientLight = new Color(...amb);
@@ -470,7 +490,14 @@ export function createRenderer(canvas) {
     },
     get house() { return house; },
     halos: list => halos(fine, app, list, [app.scene.layers.getLayerByName('World').id]),
-    start(step) { app.on('update', dt => step(dt)); },
+    start(step) {
+      // the trees stand still, so the shade under them is drawn every other frame
+      let turn = 0; app.on('update', dt => { if (landSun.enabled) landSun.light.shadowUpdateMode = turn++ & 1 ? SHADOWUPDATE_NONE : SHADOWUPDATE_THISFRAME; step(dt); });
+    },
+    /** How finely to draw, 1 the finest this phone was given (core/pace.js) */
+    fine(k) { device.maxPixelRatio = finest * k; app.resizeCanvas(); },
+    /** From now on, make shaders off to one side */
+    aside() { aside = true; }, get made() { return allMade(); },
     // draw what the camera sees now, at once, and keep the middle square of it as a small JPEG on a
     // backdrop (the canvas is see-through where the sky is). The frame on screen is drawn again before
     // the page shows it, so nothing flickers.
@@ -482,6 +509,8 @@ export function createRenderer(canvas) {
       g.drawImage(c, (c.width - s) / 2, (c.height - s) / 2, s, s, 0, 0, size, size);
       return out.toDataURL('image/jpeg', 0.84);
     },
+    /** For checks: what each layer's shadows are made of, heaviest first */
+    casters() { return app.scene.layers.layerList.filter(l => l.shadowCasters?.length).map(l => { const by = {}; let all = 0; for (const m of l.shadowCasters) { let n = m.node, name = ''; while (n && !name) { name = (n.name || '').replace(/\d+$/, ''); if (/^(Untitled|render|)$/.test(name)) name = ''; n = n.parent; } const k = m.mesh.primitive[0].count / 3 * (m.instancingCount || 1); by[name] = (by[name] || 0) + k; all += k; } return [l.name, l.shadowCasters.length, Math.round(all), Object.entries(by).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([k, v]) => k + ' ' + Math.round(v)).join(', ')]; }); },
     stats() { return { drawCalls: app.stats?.drawCalls?.total, width: app.graphicsDevice.width, height: app.graphicsDevice.height }; },
     get aspect() { return app.graphicsDevice.width / Math.max(1, app.graphicsDevice.height); },
   };

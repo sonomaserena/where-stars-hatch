@@ -26,7 +26,7 @@ export function cottageShapes() {
     deck: () => C.merge(In.deck(), Th.hatch()), loft: () => { const stays = C.merge(In.loft(), In.stair(), In.lintel(), In.trim(false)), all = C.merge(stays, In.trim(true)); return ends(all, stays.idx.length, all.idx.length); }, hearth: In.hearth,
     plaster: () => { const stays = C.merge(In.plaster(), C.wall(C.SIZE.arc, 360 - C.SIZE.arc, false, 'in')), all = C.merge(stays, C.wall(-C.SIZE.arc - 0.4, C.SIZE.arc + 0.4, false, 'in')); return ends(all, stays.idx.length, all.idx.length); },
     glass: () => { const stays = In.lookingOut(['stained', 'kitchen', 'washroom']), all = C.merge(stays, In.lookingOut(['companion', 'arched'])); return ends(all, stays.idx.length, all.idx.length); }, skylight: () => C.skylights(false),
-    washDoor: In.washDoor, nookDoor: In.nookDoor, nookMirror: In.nookMirror, medallion: () => C.merge(In.medallion(), In.hook()), moons: Th.moons, fish: () => Th.single('fish', 'wool'), pendulum: () => Th.single('pendulum', 'brass'), under, blocks: Th.blocks,
+    washDoor: In.washDoor, nookDoor: In.nookDoor, nookMirror: In.nookMirror, medallion: () => C.merge(In.medallion(), In.hook()), moons: Th.moons, fish: () => Th.single('fish', 'wool'), pendulum: () => Th.single('pendulum', 'brass'), tuck: Th.tuck, under, blocks: Th.blocks,
   };
   // the furniture, by cloth: what a caller at the door sees, then what's there with the front wall away, then all of it
   for (const k of Th.CLOTHS) parts['things-' + k] = () => { const { lots, runs } = things(); if (k !== 'brass') return ends(lots[k], ...runs[k]); const base = C.merge(In.metal(), C.potStar()); return ends(C.merge(base, lots.brass), ...runs.brass.map(n => n + base.idx.length)); };
@@ -34,7 +34,7 @@ export function cottageShapes() {
   const { at, z, swing } = In.WASH_HINGE, nook = In.NOOK_HINGE;
   return {
     names: Object.keys(parts), part: name => { const m = parts[name]?.(); return m?.idx?.length ? m : null; }, many: name => name === 'stitches' ? rose().sew : C.cutStitches(rose().sew),
-    spec: { up: C.SIZE.step, joints: C.JOINTS, states: C.STATES, roundAt: C.SIZE.roundAt, lantern: C.lanternAt, smoke: C.smokeFrom, mail: MAIL, post: C.POST, wash: { at, z, swing }, nook: { at: nook.at, z: nook.z, swing: nook.swing }, glows: Th.GLOWS, swing: { at: Th.SWING.at, z: Th.SWING.z }, fish: Th.FISH,
+    spec: { up: C.SIZE.step, joints: C.JOINTS, states: C.STATES, roundAt: C.SIZE.roundAt, lantern: C.lanternAt, smoke: C.smokeFrom, mail: MAIL, post: C.POST, wash: { at, z, swing }, nook: { at: nook.at, z: nook.z, swing: nook.swing }, glows: Th.GLOWS, swing: { at: Th.SWING.at, z: Th.SWING.z }, fish: Th.FISH, bed: Th.TUCK,
       growth: { spring: ['base', 'front', 'roof'], summer: ['base', 'front', 'roof'], autumn: ['base', 'front', 'roof'], winter: ['base', 'front', 'roof'] } },
   };
 }

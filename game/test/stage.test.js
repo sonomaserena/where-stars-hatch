@@ -1,6 +1,7 @@
 // The Diorama Stage: the camera indoors (D-134, design/camera-interior.md)
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { BEDTIME, SETTLING } from '../src/core/stage.js';
 import { createStage, lead, reach, spring, LIMIT, NOOKS, SNAPS } from '../src/core/stage.js';
 
 const RAD = Math.PI / 180, at = (x = 0, z = 1.5, y = 0, floor = 'ground') => ({ x, y, z, floor });
@@ -64,4 +65,11 @@ test('on its tripod nothing you do moves it, but a new angle does', () => {
   const s = start(), a = run(s, at(), 2).pos; s.hold(true); s.turn(0.4, 0.2); s.zoom(0.5); s.look('kitchen');
   assert.deepEqual(run(s, at(2, -1), 3).pos, a);
   s.snap('hearth'); assert.ok(s.held); const b = run(s, at(), 3).pos; assert.ok(apart(a, b) > 1); assert.deepEqual(run(s, at(-2, 1), 2).pos, b);
+});
+
+test('bedtime keeps clear of the beams on every shape of screen (D-135)', () => {
+  for (const [id, F] of [['bed', BEDTIME], ['sit', SETTLING]]) for (const aspect of [0.42, 0.5, 0.562, 0.7, 1.3, 2.1]) {
+    const cam = start(); cam.look(id, F); const p = run(cam, at(-0.8, -1.5, 2.3, 'loft'), 10, aspect);
+    const far = apart(p.pos, p.target); assert.ok(far > 2.3 && far < 2.75, `${id} at ${aspect}: ${far}`);
+  }
 });

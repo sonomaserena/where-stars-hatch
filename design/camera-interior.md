@@ -13,6 +13,7 @@ Outdoors the camera walks behind you round a planet. Indoors that would be all w
 - **Pinching** settles on Miniature Close-Up, Cozy Mid or Dollhouse Wide.
 - **Hands.** On a touch screen the left half walks, with the stick or by tapping the floor. The right half looks. **Reset view** puts it all back.
 - **Six bookmarks:** Hearth, Kitchen, Reading Desk, Companion Nook, Washroom, Loft. Double-tap the thing, or use the button when you're standing by it. Walk off, tap the button or double-tap again to pull back. Sitting down by the fire has a picture of its own, taken over the other chair, so your head isn't in front of the stove.
+- **Bedtime** has two pictures: level with you while you sit on the edge of the bed, then from the foot of it, looking back to the pillow and the moon in the window (`SETTLING` and `BEDTIME` in `game/src/core/stage.js`, [D-135](decisions.md#d-135--a-lighter-cottage-a-clear-way-to-the-stairs-and-a-real-bedtime)).
 
 ## Outdoors
 

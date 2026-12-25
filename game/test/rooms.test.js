@@ -1,7 +1,7 @@
 // Living in the cottage (D-134): where you can walk, the stairs, the chairs, the little one coming too, and the way out
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRooms, toWorld, groundOK, loftOK, route, DOOR, STAIRS, SPOTS, BEDSIDE } from '../src/core/rooms.js';
+import { createRooms, toWorld, groundOK, loftOK, route, DOOR, STAIRS, SPOTS, BEDSIDE, BED } from '../src/core/rooms.js';
 import { createGame } from '../src/core/game.js';
 import { cleanChoices, tryoutGarden } from '../src/core/tryout.js';
 
@@ -21,7 +21,30 @@ test('you can’t be walked through a wall or the furniture', () => {
 test('up the stairs to the loft, and the little one comes too', () => {
   const r = inside(); r.act('room:stairs'); step(r, 20);
   assert.equal(r.walker.floor, 'loft'); assert.ok(r.walker.y > 2.2); assert.ok(r.pet.on && r.pet.y > 2, 'the little one: ' + r.pet.y);
-  assert.equal(r.act('room:bed'), 'bed');
+});
+
+test('bed is somewhere you go, and get up from, with nothing decided for you (D-135)', () => {
+  const r = inside(); r.act('room:bed'); let f = step(r, 14);
+  assert.ok(f.bed.settled && f.bed.quilt === 1); assert.equal(f.player.lids, 1); assert.equal(f.player.lying, 1); assert.equal(f.pet.nap, 1); assert.equal(f.player.clip, 'Idle');
+  assert.equal(r.tapFloor({}), false); assert.deepEqual(r.targets(), []); assert.equal(r.action().id, 'room:up');
+  r.act('room:up'); f = step(r, BED.up + 1.5); assert.equal(f.bed, null); assert.equal(r.walker.floor, 'loft'); assert.ok(loftOK(r.walker.x, r.walker.z)); assert.equal(f.player.lids, 0); assert.ok(r.pet.nap === 0 && Math.abs(r.pet.y - r.walker.y) < 0.05);
+  r.act('room:bed'); step(r, 8); step(r, BED.up + 0.5, { x: 0, y: 1 }); assert.equal(r.walker.bed, null, 'walking off gets you up as well');
+  const q = inside(); q.act('room:stairs'); step(q, 9); q.calm(true); q.act('room:bed'); f = step(q, 9); assert.ok(f.bed.settled, 'with less motion you’re simply there');
+  // and on the way in nothing jumps
+  const s = inside(); s.act('room:bed'); let last = null; for (let i = 0; i < 600; i++) { const { pos } = s.update(1 / 60, {}, 0.56).player; if (last) assert.ok(Math.hypot(...pos.map((p, k) => p - last[k])) < 0.06, 'a jump at ' + i); last = pos; }
+});
+
+test('the stairs are easy to get to: there’s room beside the little one’s bed, and you needn’t be exact (D-135)', () => {
+  const room = (x, z) => { let k = 0; while (k < 1 && groundOK(x - k, z)) k += 0.02; return k; }; assert.ok(room(1.9, 1.55) > 0.7, 'the way past: ' + room(1.9, 1.55));
+  // with the stick held roughly the right way, from here and there on the floor
+  for (const [x, z, sx, sy] of [[1.6, 1.5, 1, 0], [1.6, 1.5, 0.9, 0.25], [1.6, 1.5, 0.9, -0.3], [1.2, 1.7, 1, 0], [1.2, 1.7, 0.9, -0.3], [1.5, 1.2, 0.9, -0.3], [1.75, 1.42, 1, 0]]) {
+    const r = inside({ with_: false }); Object.assign(r.walker, { x, z }); let t = 0; while (r.walker.floor === 'ground' && t < 1.5) { r.update(1 / 60, { x: sx, y: sy }, 0.56); t += 1 / 60; } assert.equal(r.walker.floor, 'stair', [x, z, sx, sy].join(' '));
+  }
+});
+
+test('a slow picture never slows your feet (D-135)', () => {
+  const gone = fps => { const r = inside({ with_: false }), z = r.walker.z; for (let i = 0; i < fps; i++) r.update(1 / fps, { x: 0, y: 1 }, 1.4); return z - r.walker.z; }, quick = gone(60);
+  for (const fps of [30, 12, 5]) assert.ok(Math.abs(gone(fps) - quick) < 0.2, fps + ' a second: ' + gone(fps) + ' against ' + quick);
 });
 
 test('sitting by the fire shows the hearth, and getting up gives the room back', () => {

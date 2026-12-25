@@ -42,7 +42,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #game.indoors #cosmos{opacity:.35}#game.indoors .views:not(.in),#game:not(.indoors) .views.in{display:none}
 /* a barely-there darkening toward the edges, like an old lens */
 #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 74% at 50% 48%,rgba(46,28,58,0) 58%,rgba(46,28,58,.13) 88%,rgba(46,28,58,.24) 100%)}#game:is(.spot,.far-up) #vignette{display:none}
-#fade.full{opacity:1;transition:opacity .4s}
+#fade.full{opacity:1;transition:opacity .25s}#fade.warm{background:radial-gradient(ellipse 95% 75% at 50% 58%,#f7cf97,#c98560 48%,#6d4550)}
+/* going to bed (D-135): the picture to itself, and one small note at the bottom of it */
+#game.abed :is(#pocket,#stick,.pad,#cards,#photo-btn){opacity:0;visibility:hidden;pointer-events:none}
+#goodnight{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(calc(100% - 28px),350px);padding:8px 11px 9px;border-radius:18px;background:rgba(255,248,236,.93);color:var(--ink);box-shadow:0 4px 14px rgba(37,40,79,.22);z-index:3;animation:rise .5s ease-out}#goodnight[hidden]{display:none}
+#goodnight .who{font-size:16px;color:var(--rose)}#goodnight p{margin:1px 0 0;font-size:14.5px;line-height:1.3}
+#goodnight .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}#goodnight button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:13px;background:var(--paper2);color:var(--ink);font-size:13.5px;font-weight:800;line-height:1.1;font-family:inherit;box-shadow:inset 0 0 0 1.5px rgba(74,63,92,.35);touch-action:manipulation}
+#goodnight.folded{width:auto;display:flex;gap:8px;padding:0;background:none;box-shadow:none}#goodnight.folded button{background:rgba(255,248,236,.85);padding:4px 18px}
 #photo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(calc(100% - 16px),460px);display:flex;flex-direction:column;gap:6px;z-index:3}#photo[hidden],#unclean[hidden]{display:none}
 #photo div{display:flex;gap:6px}#photo button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font:800 13.5px/1.1 inherit;font-family:inherit;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#photo button[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
 #game:not(.indoors) .snaps{display:none!important}
@@ -294,7 +300,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 @keyframes fallA{0%{transform:translate(-150px,-96px);opacity:0}8%{opacity:1}40%{transform:translate(-78px,-34px)}62%{transform:translate(-22px,-26px)}74%{transform:translate(0,0);opacity:1}82%,100%{transform:translate(0,0);opacity:0}}
 @keyframes fallB{0%{transform:translate(140px,-100px);opacity:0}8%{opacity:1}40%{transform:translate(70px,-62px)}62%{transform:translate(24px,-8px)}74%{transform:translate(0,0);opacity:1}82%,100%{transform:translate(0,0);opacity:0}}
 @keyframes meetGlow{0%,72%{opacity:0;transform:scale(.3)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
-@media (prefers-reduced-motion:reduce){.card,.talk,#speech-next .on{animation:none!important}#stick,.pad,#pocket,#remark{transition:none!important}#night,#fade,#caption,#title .bar i,#named{transition:none}#named circle,#named line{animation:none;opacity:.95}#named line{opacity:.42}
+@media (prefers-reduced-motion:reduce){.card,.talk,#goodnight,#speech-next .on{animation:none!important}#stick,.pad,#pocket,#remark{transition:none!important}#night,#fade,#caption,#title .bar i,#named{transition:none}#named circle,#named line{animation:none;opacity:.95}#named line{opacity:.42}
   #title .fall,#title .meet{animation:none}#title .fall.a{transform:translate(-9px,-4px)}#title .fall.b{transform:translate(9px,-2px)}#title .meet{opacity:0}}
 </style>
 </head>
@@ -389,6 +395,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <div class="views in"><button id="reset-view">Reset view</button></div>
     <button id="action" hidden></button>
   </div>
+  <div id="goodnight" role="group" aria-label="Goodnight" aria-live="polite" hidden></div>
   <div id="error" hidden></div>
   <!-- Photo mode, indoors and out (D-134): put the camera on its tripod, pick an angle, or clear everything off the picture -->
   <div id="photo" role="group" aria-label="Photo mode" hidden>

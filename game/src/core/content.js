@@ -354,6 +354,7 @@ export const ORCHARD_TEXT = {
 
 export const EVENING_END = {
   title: 'Goodnight',
+  saved: 'Your garden’s saved.', pretend: 'This garden’s pretend, so nothing’s kept.', rest: 'Rest longer', up: 'Get up', out: 'Stay out a little longer', go: 'Save, then the title', again: 'Goodnight',
   lines: (s) => [
     s.frogFound ? 'The pond frog is in your field journal.' : 'The frog will be on its lily again at dusk.',
     s.satTogether ? 'You watched the light go from the Angler’s bench.' : 'The Angler’s bench has room, when you want it.',

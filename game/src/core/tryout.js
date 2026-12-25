@@ -65,7 +65,7 @@ export const CHOICES = {
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
   habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
-  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['doorstep', 'Outside the Cottage'], ['cottage', 'Inside the Cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
+  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['doorstep', 'Outside the Cottage'], ['cottage', 'Inside the Cottage'], ['bed', 'Going to bed in the Cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
 };
 export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],

@@ -1283,3 +1283,17 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Weight,** the house alone, on a phone-sized screen: 154 thousand triangles outdoors and 262 thousand indoors with every room furnished. The look-dev room drew 414 and 477. These are counts, not timings.
 - **Replaced:** the plain walk-through rooms of D-061, and their code.
 - **Not in this pass:** blur, tilt-shift, film looks. They wait until Serena has had it on her iPhone and iPad.
+
+## D-135 · A lighter cottage, a clear way to the stairs, and a real bedtime
+
+**December 25, 2026. Founder direction,** from Serena's playtest on her iPhone. "The cottage is beautiful, and I can clearly hear both the fireplace and the clock." The rest was slow, or in the way.
+
+- **It was both the speed and the drawing.** Indoors the phone was still drawing every tree in the garden, about 845 thousand triangles, into the room's shadow each frame, though none of them could show. The house now has a shade of its own. A frame indoors went from about 1.4 million triangles in 328 pieces to 650 thousand in 75. In the garden the shade under the trees is drawn every other frame. These are counts on a test machine. **How fast it runs on her phone hasn't been measured.**
+- **A slow frame no longer means slow feet.** Below ten frames a second, the game used to run in slow motion. Now you cover the same ground.
+- **Indoors everybody's brisker** (`PACE_IN` in `src/core/rooms.js`), and across the floor to something you've tapped, the doll trots. Door to loft takes 6.6 seconds, where it took 11.9.
+- **If a phone still struggles,** the picture is drawn a little less finely, and only while that helps (`src/core/pace.js`).
+- **Going in.** The rooms download straight after the house, before the neighbours, and are run through once out of sight. If they aren't ready when you reach the door, you wait on the step with a line to read. The purple screen is a short warm fade.
+- **The way to the stairs.** The little one's bed turned toward the door and stands under the round window. There's about 55 centimetres between it and the bottom step, where there were 15, and the step catches you from further off.
+- **Bedtime.** Serena: "I'd love to see the doll physically climb into bed and settle beneath the quilt." They sit on the edge, tuck their legs in, lie back, and the quilt comes up. The little one curls up on the knit between the beds. The camera looks from the foot of the bed to the pillow and the moon.
+- **The Goodnight note** is small and nothing behind it dims. Rest longer, get up, or save and go to the title. The evening only ends if you choose the title.
+- **Going to bed never was what saved the garden,** and isn't now. It saves as you play, and when you put the phone away.

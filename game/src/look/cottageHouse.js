@@ -106,6 +106,7 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
     const W = { wood: timber, wool: both(make('MAT_FELT_BODY', { ...V, tile: 5, fuzz: 0.35, grain: 1.2, fleck: 0.6, capped: true, snow: 0 })), knit: both(make('MAT_KNIT_CHUNK', { ...V, tile: 5, capped: true, snow: 0 })), woven: both(make('MAT_FABRIC_WOVEN', { ...V, tile: 9, capped: true, snow: 0 })), reed: both(make('MAT_WICKER_REED', { ...V, tile: 6, capped: true, snow: 0 })), iron: metal({}, 0.25, 0.72), brass: M.brass, glaze: both(glaze), glass: sea, fire: G.ember = glow(1, 0), lamp: G.lamplit = glow(0.5) };
     G.things = []; for (const k of THINGS) { G.things.push(put('things-' + k, W[k], e)); yield; }
     put('moons', W.lamp, up); G.fish = put('fish', W.wool, e); G.swing = E('pendulum', e, S.swing.at); G.swing.setLocalEulerAngles(0, Math.atan2(S.swing.z[0], S.swing.z[2]) / RAD, 0); G.bob = put('pendulum', M.brass, G.swing); yield;
+    if (S.bed) { G.over = E('over the sleeper', e, S.bed.at); G.over.setLocalEulerAngles(0, Math.atan2(S.bed.z[0], S.bed.z[2]) / RAD, 0); put('tuck', W.wool, G.over); G.over.enabled = false; }
     // what stands on a floor darkens it a little underneath
     { const soft = picture(128, 128, (g, n) => { const d = g.createImageData(n, n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const f = v => Math.max(0, Math.abs(v / (n - 1) * 2 - 1) - 0.40) / 0.60, k = Math.hypot(f(x), f(y)), i = (y * n + x) * 4; d.data[i + 3] = 255 * ease(1, 0, k); } g.putImageData(d, 0, 0); }), dark = new pc.StandardMaterial(); Object.assign(dark, { useLighting: false, diffuse: pc.Color.BLACK, emissive: new pc.Color(0.16, 0.075, 0.04), opacityMap: soft, opacityMapChannel: 'a', opacity: 0.42, blendType: pc.BLEND_NORMAL, depthWrite: false }); dark.update(); G.under = put('under', dark, e); G.under.each((mi, o) => { o.render.receiveShadows = false; }); }
     unseen('blocks', e);
@@ -151,6 +152,8 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
       // smoke climbs slowly and wanders. With motion turned down it hangs still
       if (G.smoke.enabled) { const q = camera.getRotation(), [x, y, z] = S.smoke; for (const p of smoke) { if (!quiet && !snap) p.t = (p.t + dt / 12) % 1; const t = p.t, k = 0.30 + 0.62 * t, a = 6.5 * t; p.e.setLocalPosition(x + 0.24 * ease(0, 0.4, t) * Math.sin(a) + 0.35 * t * t, y - 0.05 + 1.7 * t, z); p.e.setLocalScale(k, k, k); p.e.setRotation(q); p.e.rotateLocal(90, 0, 0); p.e.render.meshInstances[0].setParameter('material_opacity', 0.60 * ease(0, 0.10, t) * (1 - ease(0.35, 1, t))); } }
     },
+    /** Somebody in bed: how far the quilt's over them, 0 to 1, and how far through a breath they are, -1 to 1 */
+    tuck(k, breath = 0) { if (!G.over) return; const on = k > 0.01; if (G.over.enabled !== on) G.over.enabled = on; if (on) { const s = k * (1 + 0.012 * breath); G.over.setLocalScale(1, s, 1); G.over.setLocalPosition(S.bed.at[0], S.bed.at[1] + 0.40 * (1 - s) + 0.004, S.bed.at[2]); } },
     get opened() { return open; },
   };
 }
