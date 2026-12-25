@@ -1,7 +1,7 @@
 {
   "folder": "Textile Library",
-  "file_count": 51,
-  "total_size_mb": 12.09,
+  "file_count": 43,
+  "total_size_mb": 10.64,
   "notes": "Normals are OpenGL (NormalGL). mat_yarn_braid_ao and mat_wicker_reed_ao derived from source displacement (ambientCG packs ship no AO map); mat_knit_chunk_ao is source AO.",
   "files": [
     {
@@ -339,78 +339,6 @@
       "normal_opengl": null,
       "ao_type": null,
       "source": "https://ambientcg.com/view?id=Plaster001",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_fieldstone_round_normal.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 363567,
-      "normal_opengl": true,
-      "ao_type": null,
-      "source": "https://ambientcg.com/view?id=Rocks004",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_fieldstone_round_roughness.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 215049,
-      "normal_opengl": null,
-      "ao_type": null,
-      "source": "https://ambientcg.com/view?id=Rocks004",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_fieldstone_round_ao.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 70047,
-      "normal_opengl": null,
-      "ao_type": "displacement-derived, raised bright/grooves dark",
-      "source": "https://ambientcg.com/view?id=Rocks004",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_cast_iron_normal.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 124716,
-      "normal_opengl": true,
-      "ao_type": null,
-      "source": "https://ambientcg.com/view?id=MetalPlates013",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_cast_iron_roughness.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 267316,
-      "normal_opengl": null,
-      "ao_type": null,
-      "source": "https://ambientcg.com/view?id=MetalPlates013",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_shingle_round_normal.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 138739,
-      "normal_opengl": true,
-      "ao_type": null,
-      "source": "https://ambientcg.com/view?id=RoofingTiles012A",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_shingle_round_roughness.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 186146,
-      "normal_opengl": null,
-      "ao_type": null,
-      "source": "https://ambientcg.com/view?id=RoofingTiles012A",
-      "license": "CC0"
-    },
-    {
-      "filename": "mat_shingle_round_ao.jpg",
-      "resolution": "1024x1024",
-      "size_bytes": 86174,
-      "normal_opengl": null,
-      "ao_type": "displacement-derived, raised bright/grooves dark",
-      "source": "https://ambientcg.com/view?id=RoofingTiles012A",
       "license": "CC0"
     },
     {

@@ -10,7 +10,7 @@ label{display:grid;grid-template-columns:1fr auto;padding:0 16px;gap:2px 10px;fo
 button{flex:none;font:inherit;color:inherit;min-height:44px;padding:0 15px;border-radius:22px;border:1.5px dashed #b98aa6;background:#f7efe5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button[aria-pressed=true]{background:#7a4a66;border:1.5px solid #7a4a66;color:#fff3e6}button:focus-visible,input:focus-visible{outline:3px solid #7a4a66;outline-offset:2px}
 .tone{width:44px;padding:0;border:2px solid #fff8ec}.tone[aria-pressed=true]{border:3px solid #5a3346;box-shadow:0 0 0 2px #fff8ec inset}
-#nest{display:grid;gap:10px;min-width:0}#say{position:fixed;left:24px;right:24px;top:40%;text-align:center;margin:0 auto;width:fit-content;padding:8px 18px;border-radius:18px;background:#f7efe6e0}
+#nest,#cottage{display:grid;gap:10px;min-width:0}#say{position:fixed;left:24px;right:24px;top:40%;text-align:center;margin:0 auto;width:fit-content;padding:8px 18px;border-radius:18px;background:#f7efe6e0}
 @media(min-width:760px){#hud{left:50%;right:auto;width:560px;margin-left:-280px}}
 </style></head><body><canvas id="c" aria-label="A felt doll among handmade things. Drag to turn, pinch to look closer."></canvas><p id="say" role="status">Unpacking the cloth…</p>
 <div id="hud">
@@ -24,10 +24,11 @@ button[aria-pressed=true]{background:#7a4a66;border:1.5px solid #7a4a66;color:#f
 <p id="way" hidden></p>
 </div>
 <div id="nest" hidden><div class="row" id="moments" role="group" aria-label="What's happening at the Nest"></div><div class="row" role="group" aria-label="The roof and who is standing by"><button id="strandNew">A new friend's roof</button><button id="strandAdd">Add a strand</button><button id="strandAll">A well-loved roof</button><button id="beside">Beside the door</button></div></div>
+<div id="cottage" hidden><div class="row" id="hours" role="group" aria-label="The time of day at the cottage"></div><div class="row" role="group" aria-label="Who is on the steps, and how the cottage comes apart"><button id="stoop">On the steps</button><button id="lifted">Lift the roof</button><button id="opened">Open the front</button></div></div>
 <div class="row" id="plants" role="group" aria-label="Tree or bush" hidden></div>
 <div class="row" id="worlds" role="group" aria-label="Planet" hidden></div>
 <div class="row" id="heavens" role="group" aria-label="What's happening in the sky" hidden></div>
 <div class="row" id="phases" role="group" aria-label="The Moon's phase" hidden></div>
-<div class="row" role="group" aria-label="What to look at"><button id="drawer" aria-expanded="false" aria-controls="panel">Adjust</button><button data-view="things">Everything</button><button data-view="trees">Trees and bushes</button><button data-view="nest">The Nest</button><button data-view="sky">The sky</button><button data-view="doll">Doll</button><button data-view="cloths">Cloths</button><button data-view="birdsong">With Mrs. Birdsong</button><button id="face">Closer</button><button id="reset">Reset</button></div>
+<div class="row" role="group" aria-label="What to look at"><button id="drawer" aria-expanded="false" aria-controls="panel">Adjust</button><button data-view="things">Everything</button><button data-view="trees">Trees and bushes</button><button data-view="cottage">The Cottage</button><button data-view="nest">The Nest</button><button data-view="sky">The sky</button><button data-view="doll">Doll</button><button data-view="cloths">Cloths</button><button data-view="birdsong">With Mrs. Birdsong</button><button id="face">Closer</button><button id="reset">Reset</button></div>
 </div>
 <script>/*TEST*/</script><script type="module" src="b.js"></script></body></html>

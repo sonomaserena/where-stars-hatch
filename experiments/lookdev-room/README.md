@@ -7,7 +7,7 @@ The cloth and the light are the game's own files now, in `game/src/look/`, and t
 - `game/src/look/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
 - Stone and clay, from crosswalk task qwfaqc (December 24, 2026), for the Nest and the paths. Serena hasn't judged them yet.
-- Fieldstone, cast iron, roof tile and planks, for the cottage (ARC-001) and its stove (FUR-015), from crosswalk task x9tmvf (December 25, 2026): `cottage-cloths.js`, on trial in this room only. **Serena hasn't judged them yet.** The first lines of that file say what to change when she says yes.
+- Planks, for the cottage's floors and door, from crosswalk tasks x9tmvf and ik2p4b (December 25, 2026): `cottage-cloths.js`, in this room only until the cottage passes on Serena's phone. The first lines of that file say what to change when it does.
 - `game/src/look/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added. `round: true` is for the planet, where up is away from its middle.
 - `game/src/look/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening. The garden keeps its own sun and hands it over (`sun`).
 - `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
@@ -115,6 +115,30 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
   Most of what's left when she's out is Mrs. Birdsong herself. The room's own grass is in these numbers, and the garden has its own. `node weigh.cjs '[{"view":"nest","moment":"house","season":"summer"}]'` measures any view, and `EACH=12` lists the heaviest things in it. These are counts. It hasn't been timed on a real phone.
 - **What changed to the eye:** set beside the approved pictures at a phone's sharpness, nothing we could find from the front in each season, or close up by the slippers. Far off, each lavender, clover and seed head becomes a few fat beads, and the roof keeps a quarter of its loose fibres, each thicker.
 
+## The Cottage
+
+The outside of the player's own house, under **The Cottage**, from crosswalk task ik2p4b. Built December 25, 2026. **Serena hasn't seen it yet.** It follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. It's all made in code.
+
+- **It comes apart in three,** as on page 1: the roof (shingles, rafters, chimney, dormers) lifts, the front wall (door, two windows, window box, lantern) goes away, and the rest stays. There's a floor inside and nothing else.
+- **What moves, and what it needs:** the door turns 90 degrees inward on its right edge and clears the frame and threshold. The window box and the Starpost come off by themselves. `JOINTS`, `BOX`, `LANTERN` and `POST` hold the numbers, and `check.mjs` tests the door, the lift and the three groups.
+- **Hours:** Daylight, Twilight (lit windows, lantern, chimney smoke, somebody small in the round window) and Arrival (the door open). **On the steps** puts the doll and Mrs. Birdsong there to judge sizes by.
+- **Sizes:** 7 m across inside, the eave at 3.4 m and the door 2.2 m tall, all from the blueprint. The blueprint's roof is 7.25 m tall and the painting's is much lower, so the painting won: 6.02 m to the top of the shingles (`SIZE.apex`). The door is 1.3 m wide, between the painting's and the blueprint's.
+- **Moved a little:** the stained window sits 9 degrees farther back than drawn, so it doesn't crowd the shutters from the path. The two dormers moved to stay hidden from the front and clear of the chimney.
+- **Dyes:** the rose and the cream are dyed deeper and warmer than their swatches, so they come out near them in this light.
+- **Short of the sheet:** no [pair's emblem](../../design/game-design.md#the-pairs-emblem) on the door, only the sheet's two stars. The felt is smoother than the painted wool, most of all on the stones. The painted chimney stands taller and has smaller stones, and the painted windows are a little bigger. The view through the glass is a flat picture.
+- **Weight,** in triangles and separate drawings for one picture, grass and shadow included:
+
+| What you're looking at | Weight |
+| --- | --- |
+| Summer | 392,000 in 44 |
+| Winter | 312,000 in 44 |
+| Spring | 378,000 in 44 |
+| Autumn | 379,000 in 44 |
+| Summer twilight | 393,000 in 54 |
+| Summer, with both of them on the steps | 1,025,000 in 105 |
+
+  Twilight's ten extra drawings are the smoke and the stars. On the steps, the extra is the two people. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
+
 ## Where it departs from the task, and why
 
 - `mat_yarn_braid_ao.jpg`, `mat_wicker_reed_ao.jpg` and `mat_hair_locs_twists_ao.jpg` arrived inside out, with raised strands dark. The shader turns them over. The files are untouched.
@@ -133,12 +157,8 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 - The stone's depth map arrived the right way up, so it isn't turned over: heights worked out from its normal map agree with it (+0.47), where the braid and wicker disagree (-0.93, -0.95).
 - No numbers were given for the stone and clay. Theirs are set by eye, with no sheen, so they get no fuzz.
 - No bump or tiling was given for the metal, so those two are guesses (0.30 and 4).
-- **The cottage's four** aren't in the registry the task names. That file is the game's now, and the task says to leave `game/` alone. The game's build also holds a checksum for every map in it.
-- Their three depth maps arrived the right way up, so none is turned over. Heights worked out from each normal map agree with them: fieldstone +1.00, roof tile +0.99, planks +0.78. The braid and wicker, which are inside out, score -0.98 the same way.
-- Their colours, roughness and the iron's metalness are the task's. Bump, tiling, fuzz and depth are set by eye.
-- **The roof tile isn't round.** `mat_shingle_round` is ambientCG's RoofingTiles012A: square-cut pantiles in straight columns. ARC-001 has fat, scalloped felt shingles, staggered, with a stitched edge. Model the shingles, and dress them in this colour with the felt.
-- **The fieldstone is a rubble wall,** flatter and more broken than the plump stones on ARC-001. Those want modelling too.
-- **The cast iron is riveted sheet metal** (MetalPlates013), and FUR-015's stove has no seams, so it's pressed nearly flat. One faint seam still shows on the ball. It also comes out darker and less brown than the painted stove.
+- **The cottage's planks** aren't in the registry yet. That file is the game's, and `game/` waits until the cottage has passed on Serena's phone. Their depth map arrived the right way up, so it isn't turned over: heights worked out from the normal map agree with it (+0.78).
+- **Three more came with the planks and were turned down** (December 25, 2026). The roof tile was square-cut pantiles in straight columns, the fieldstone a flat rubble wall, and the cast iron riveted sheet metal. The cottage's shingles and stones are modelled in felt instead. The Mars stove (FUR-015) will use the muted metal, dyed `#4A3F3C`, at a roughness near 0.72 and a metalness near 0.25.
 
 ## What to look at
 
@@ -152,7 +172,7 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 
 ## Running it
 
-`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong`, `trees`, `sky`, `heavens`, `planet`, `faraway`, `nest` and `moments` press the buttons at iPhone size.
+`npm ci` in `game/`, then `bash build.sh`. `node check.mjs` checks the library against its numbers and files. `node shots.cjs OUT '[{"name":"a","view":"doll"}]'` takes pictures. `node phone.cjs OUT drawer`, `hair`, `cloths`, `birdsong`, `trees`, `sky`, `heavens`, `planet`, `faraway`, `nest`, `moments` and `cottage` press the buttons at iPhone size.
 
 **December 24, 2026, on Serena's iPhone:** the first build drew the doll's hair and nothing else. Every part with bones was missing, shadow included, while Mrs. Birdsong was fine. It couldn't be reproduced here, so the cause isn't proven. Later that day Serena confirmed that the whole body shows, and that the knit is good. The two things that set the doll apart from models known to draw on that phone were taken out: a shader hook in the step that bends the body, and 32-bit triangle lists. The page now also looks to see whether the body is really on screen. If not, it tries the game's own doll file, then PlayCanvas's plain shader, and says so at the bottom of the drawer. `?way=1` and `?way=2` show those two on purpose. Once, in a run that switched to the second, the skin came out redder and blotchier; nine more runs didn't repeat it.
 
