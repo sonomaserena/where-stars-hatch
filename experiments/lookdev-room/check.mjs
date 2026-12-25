@@ -1,7 +1,9 @@
 // The library against its spec and its files. node check.mjs
-import assert from 'node:assert/strict'; import { readdirSync, readFileSync } from 'node:fs'; import { TEXTILES as T, ALL_FILES, HAIR, SKIN_TONES } from '../../game/src/look/textileRegistry.js'; import { LOOK } from '../../game/src/look/felt.js'; import { RIG } from '../../game/src/look/storybookRig.js';
-const dir = new URL('../../assets/textures/pbr/', import.meta.url);
+import assert from 'node:assert/strict'; import { readdirSync, readFileSync } from 'node:fs'; import { TEXTILES as T, ALL_FILES as DRAWER, HAIR, SKIN_TONES, filesOf } from '../../game/src/look/textileRegistry.js'; import { COTTAGE as C } from './cottage-cloths.js'; import { LOOK } from '../../game/src/look/felt.js'; import { RIG } from '../../game/src/look/storybookRig.js';
+const dir = new URL('../../assets/textures/pbr/', import.meta.url), ALL_FILES = [...DRAWER, ...Object.values(C).flatMap(filesOf)];
 assert.deepEqual([...ALL_FILES].sort(), readdirSync(dir).filter(f => f.endsWith('.jpg')).sort(), 'every map is used once, by its exact name');
+// the cottage's four, on trial (x9tmvf): the sheets' colours, matte, no fuzz on the iron, snow on the roof, and no depth map turned over
+assert.ok(Object.keys(C).every(id => !T[id]), 'on trial means not in the game yet'); assert.deepEqual(Object.values(C).map(t => [t.color, t.roughness, t.metalness || 0, !!t.sheen, !!t.fleck, !!t.snow, !!t.ao, !!t.aoFlip]), [['#a07d77', .90, 0, true, true, false, true, false], ['#4a3f3c', .72, .30, false, false, false, false, false], ['#c96872', .90, 0, true, true, true, true, false], ['#eca140', .76, 0, true, false, false, true, false]]);
 const row = (id, ...n) => assert.deepEqual([T[id].roughness, T[id].bump, T[id].sheen, T[id].tile], n, id);
 row('MAT_FELT_BODY', .92, .35, .75, 4); row('MAT_KNIT_CHUNK', .88, 1.5, .65, 3); row('MAT_YARN_BRAID', .90, 1, .70, 3); row('MAT_FABRIC_WOVEN', .85, .45, .35, 8); row('MAT_LEATHER_MATTE', .72, .40, .20, 4); row('MAT_WOOD_PAINTED', .78, .80, .10, 2); row('MAT_WICKER_REED', .86, .90, .25, 5); row('MAT_MOSS_TERRAIN', .95, .95, .80, 10);
 assert.deepEqual([T.MAT_METAL_MUTED.metalness, T.MAT_METAL_MUTED.roughness, T.MAT_METAL_MUTED.sheen], [.65, .60, 0]);

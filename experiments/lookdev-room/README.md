@@ -7,6 +7,7 @@ The cloth and the light are the game's own files now, in `game/src/look/`, and t
 - `game/src/look/textileRegistry.js`: the cloths and the snow, each tied to its maps by exact filename, with the numbers from the task.
 - Four hair wools, from crosswalk task hwb4f1, fetched only when somebody opens **Cloths** or picks one under **Hair wool**.
 - Stone and clay, from crosswalk task qwfaqc (December 24, 2026), for the Nest and the paths. Serena hasn't judged them yet.
+- Fieldstone, cast iron, roof tile and planks, for the cottage (ARC-001) and its stove (FUR-015), from crosswalk task x9tmvf (December 25, 2026): `cottage-cloths.js`, on trial in this room only. **Serena hasn't judged them yet.** The first lines of that file say what to change when she says yes.
 - `game/src/look/felt.js`: PlayCanvas's own material and sheen, with fuzz, soft light, warm shade, fine fibres, dye, snow, season and rain added. `round: true` is for the planet, where up is away from its middle.
 - `game/src/look/storybookRig.js`: the golden sun, the sky and ground light, the haze, and the rainy evening. The garden keeps its own sun and hands it over (`sun`).
 - `paint.py`: redraws the doll's face and sweater pictures into `paint/`, from crosswalk task xz5tri. Run it again if the doll's model changes.
@@ -132,6 +133,12 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 - The stone's depth map arrived the right way up, so it isn't turned over: heights worked out from its normal map agree with it (+0.47), where the braid and wicker disagree (-0.93, -0.95).
 - No numbers were given for the stone and clay. Theirs are set by eye, with no sheen, so they get no fuzz.
 - No bump or tiling was given for the metal, so those two are guesses (0.30 and 4).
+- **The cottage's four** aren't in the registry the task names. That file is the game's now, and the task says to leave `game/` alone. The game's build also holds a checksum for every map in it.
+- Their three depth maps arrived the right way up, so none is turned over. Heights worked out from each normal map agree with them: fieldstone +1.00, roof tile +0.99, planks +0.78. The braid and wicker, which are inside out, score -0.98 the same way.
+- Their colours, roughness and the iron's metalness are the task's. Bump, tiling, fuzz and depth are set by eye.
+- **The roof tile isn't round.** `mat_shingle_round` is ambientCG's RoofingTiles012A: square-cut pantiles in straight columns. ARC-001 has fat, scalloped felt shingles, staggered, with a stitched edge. Model the shingles, and dress them in this colour with the felt.
+- **The fieldstone is a rubble wall,** flatter and more broken than the plump stones on ARC-001. Those want modelling too.
+- **The cast iron is riveted sheet metal** (MetalPlates013), and FUR-015's stove has no seams, so it's pressed nearly flat. One faint seam still shows on the ball. It also comes out darker and less brown than the painted stove.
 
 ## What to look at
 
