@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "PRP-024-neighbours-r01",
-  "planSha256": "789659c8cd201f91961143928945845414b6f44eb86952723f720404c47987d6",
+  "planSha256": "b9aba53d8f96bf09088b59b0f8e6746dd6571fc3b111b3df490a9e114383b403",
   "family": "system-study@1",
   "author": "Claude Code",
   "layout": {

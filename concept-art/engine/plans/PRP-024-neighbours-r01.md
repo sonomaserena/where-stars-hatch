@@ -108,6 +108,29 @@ Two pages. System page counts: `cases` 6, `comparison` 2, `materials` 8. Conditi
 
 Seven warm storybook paintings about an old-fashioned way to call your neighbours on a tiny felt planet. The first is wide: a doll in a lavender jumper holds a dented tin cup to one ear, and rose yarn runs dead straight over the curve of the grass to grandmotherly Mrs. Birdsong, in her chair with the other cup, already talking. Then six smaller ones: an indigo cloth address book with round felt portraits in stitched hoops; a view over treetops to the Angler fishing off a little dock; two empty portraits, one with knitting left on a chair and one with a straw hat on a peg; Mrs. Birdsong chatting to her teapot with the cup forgotten at her elbow; two small blank cards tucked with a letter under a red ribbon; and a honey-coloured bear hatchling with its muzzle in a tin cup, about to knock it off the table. Match the approved book and characters exactly. Felt, yarn, tin, parchment and honey wood in soft Celestial Folkcraft light. Fond and quietly funny. No telephones, text or letters.
 
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 25, 2026.** Asked "Do you approve all three sheets, both pages of each, so I can file them as finished art?", Serena answered "You did wonderfully yes I approve all 3 sheets both pages".
+- Claude Code painted 7 pictures with ElevenLabs, with the founder's go-ahead, from this plan and the approved sheets, and drew the 8 diagrams ([drawing script](../../../studio-agent/jobs/PRP-024-neighbours-r01.drawings.mjs), [Studio job](../../../studio-agent/jobs/PRP-024-neighbours-r01.job.json)). Claude Code was the only reviewer before the founder saw it.
+- No painting needed correcting.
+- About 3,020 ElevenLabs credits in all, corrections included.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `PRP-024-neighbours-agent-20261225-092842`.
+
+Approved output:
+
+- `concept-art/places/PRP-024-neighbours-r01.png` (someone picks up, one neighbour's page and six moments): 7154417 bytes, SHA-256 `65c82e20fef9e5eb42c510c9488d4cdeb79d5f91cd2d7c3f7f9cf68a0941d1d3`.
+- `concept-art/places/PRP-024-neighbours-r01-page-2.png` (how the view, the call and the book behave): 2695883 bytes, SHA-256 `168733a7d720d043b691c31bcb870f7f48492ab4039cabd611722a7ecce4c9d2`.
+
+**Read these with the pictures.**
+
+- The small lines of speech and the lines about a neighbour's day are there to show the layout. They aren't final words, and the founder was told so before approving.
+- The other player's face in the diagram is a plain stand-in, not a design.
+- The bear's cup in "Calling home" has a handle, and the others don't. The cups are plain, without handles.
+- The strand is one thickness of rose yarn from cup to cup. Its colour is still proposed.
+- Where a neighbour, the book, the bear or the hearth strays from its own sheet, that sheet is right.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.
+
 ## Handoff
 
-Approved and ready to paint from the references above. Show the founder the finished pages, and file them only on her approval. The accepted book and Starpost sheets don't change. No artwork made, nothing spent, no change to the game.
+Painted, approved and filed. Next is building it in the game (build plan 6.8), once the camera can keep hold of someone (2.4) and neighbours have days of their own (4.7). The accepted book and Starpost sheets don't change. No change to the game.

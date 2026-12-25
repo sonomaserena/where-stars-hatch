@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "SKY-003-overview-r01",
-  "planSha256": "9fbefc5e5fe2591151c63bd053279806f22236282d3b600e625f3a4cb923dd59",
+  "planSha256": "477cf00a118bd2f3994a51833922053c1b5ff7b35714cf66bbadf39b7a714b99",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {

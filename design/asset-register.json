@@ -5830,9 +5830,13 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/SKY-003-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/SKY-003-overview-r01.png",
+        "concept-art/environment/SKY-003-overview-r01-page-2.png"
       ],
       "specification": "design/game-design.md",
       "note": "The company in the sky at one glance, and how the two stars behave. Follows the two Little Universe mock-ups."
@@ -7400,9 +7404,13 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/PRP-024-neighbours-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-024-neighbours-r01.png",
+        "concept-art/places/PRP-024-neighbours-r01-page-2.png"
       ],
       "specification": "design/game-design.md",
       "note": "The book as the neighbours' phone book (D-123): portraits, tin cups on yarn, seeing where they are, and what shows when they're away. Adds to the accepted book sheet."
@@ -7627,9 +7635,13 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-37-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/characters/CH-37-overview-r01.png",
+        "concept-art/characters/CH-37-overview-r01-page-2.png"
       ],
       "specification": "design/game-design.md",
       "note": "All four gatherings, three pictures each: the heart of it, how you find out, and one small thing to notice."

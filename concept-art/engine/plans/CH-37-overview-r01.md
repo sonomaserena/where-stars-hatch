@@ -120,6 +120,28 @@ Two pages, master and further studies, with counts `details` 4, `light` 2, `more
 
 Four yearly gatherings on a tiny round storybook planet where everything is handmade from felt, yarn, wood and paper, in warm Celestial Folkcraft light. A summer lunch at a table so long it bends over the curve of the planet, with plain wool-dressed strangers, a few bright neighbours, a cello in its own chair, a goose with a plate and a shy baker in a pink bandana at the grill. An autumn queue for apple pastries that runs right round the planet and back to the bakery door. A snowy night procession of singers with small brass star lanterns, first seen as a row of lights on the horizon, with one little russet bird flapping at the back. The last snow of winter, and unsigned paper notes held shut with felt hearts, two of them delivered to the wrong neighbours and being shyly swapped over a shut garden gate. Tall scenes should read on a phone. Gentle, funny, generous, unhurried. No text, letters or numbers.
 
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 25, 2026.** Asked "Do you approve all three sheets, both pages of each, so I can file them as finished art?", Serena answered "You did wonderfully yes I approve all 3 sheets both pages".
+- Claude Code painted 12 pictures with ElevenLabs, with the founder's go-ahead, from this plan and the approved sheets ([Studio job](../../../studio-agent/jobs/CH-37-overview-r01.job.json)). Claude Code was the only reviewer before the founder saw it.
+- Two pictures were corrected. In "The queue", the last person wore Mallow's bandana and apron, and is now an old person in a grey flat cap with an umbrella. In "Smoke over the hill", the smoke curled into a question mark, and is now a straight fading ribbon.
+- About 6,630 ElevenLabs credits in all, corrections included.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `CH-37-overview-agent-20261225-092842`.
+
+Approved output:
+
+- `concept-art/characters/CH-37-overview-r01.png` (the Long Lunch, the carol walk and six small pictures): 10342811 bytes, SHA-256 `e9358c8a72a06894af690db6236385f8fc85d22898581f00fa97ead24269fb3e`.
+- `concept-art/characters/CH-37-overview-r01-page-2.png` (four further studies): 10376747 bytes, SHA-256 `0d9a20e0ac8a9302b2444e74e30998d17b8f44100c0228830c739012bf27f099`.
+
+**Read these with the pictures.**
+
+- Where a neighbour, the player, the axolotl, the bakery, the cottage or the gate strays from its own sheet, that sheet is right.
+- The crowd is made from the four patterns on [CH-36](CH-36-overview-r01.md). Nobody in it is a character who will be back.
+- One carol singer's brown coat flares a little like a cape. It is a coat.
+- The number of guests is for the picture. How many can be out at once is still to be tried on the phone (build plan 6.10).
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.
+
 ## Handoff
 
-Saved with its brief and guide, approved and pushed. It's ready to paint once Serena gives the go-ahead for the credits. The residents, the places and the passing folk don't change. No artwork made, nothing spent, no change to the game.
+Painted, approved and filed. The gatherings need the passing folk first (build plan 6.10), then this sheet leads 6.11. No change to the game.

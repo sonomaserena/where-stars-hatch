@@ -11100,6 +11100,178 @@
    "duplicates": [],
    "dhash": "33d8c8cad89c2303",
    "similar": []
+  },
+  {
+   "path": "concept-art/characters/CH-37-overview-r01.png",
+   "folder": "characters",
+   "code": "CH-37",
+   "title": "Overview R01",
+   "bytes": 10342811,
+   "sha256": "e9358c8a72a06894af690db6236385f8fc85d22898581f00fa97ead24269fb3e",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/e9358c8a72a06894.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "CH-37-overview-agent-20261225-092842-master@2x.png"
+   },
+   "plans": [
+    "CH-37-overview-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "CH-37-overview"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "71c3c3cacae0c2d2",
+   "similar": []
+  },
+  {
+   "path": "concept-art/characters/CH-37-overview-r01-page-2.png",
+   "folder": "characters",
+   "code": "CH-37",
+   "title": "Overview R01 Page 2",
+   "bytes": 10376747,
+   "sha256": "0d9a20e0ac8a9302b2444e74e30998d17b8f44100c0228830c739012bf27f099",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/0d9a20e0ac8a9302.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "CH-37-overview-agent-20261225-092842-more@2x.png"
+   },
+   "plans": [
+    "CH-37-overview-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "CH-37-overview"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "339879288c5a1303",
+   "similar": []
+  },
+  {
+   "path": "concept-art/environment/SKY-003-overview-r01.png",
+   "folder": "environment",
+   "code": "SKY-003",
+   "title": "Overview R01",
+   "bytes": 6085919,
+   "sha256": "faf0db105ecc0327b51bee229d5ca86d6b6af7052045b329de66425b764a18fd",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/faf0db105ecc0327.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "SKY-003-overview-agent-20261225-092842-lineup@2x.png"
+   },
+   "plans": [
+    "SKY-003-overview-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "SKY-003-overview"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "710d520edf5ff1f3",
+   "similar": []
+  },
+  {
+   "path": "concept-art/environment/SKY-003-overview-r01-page-2.png",
+   "folder": "environment",
+   "code": "SKY-003",
+   "title": "Overview R01 Page 2",
+   "bytes": 8289358,
+   "sha256": "4cb1d0bd1df5f90af56ef250e49d4cfc3c45aae1fae31026a5fb9262f2240585",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/4cb1d0bd1df5f90a.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "SKY-003-overview-agent-20261225-092842-members@2x.png"
+   },
+   "plans": [
+    "SKY-003-overview-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "SKY-003-overview"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "715292da5252a513",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-024-neighbours-r01.png",
+   "folder": "places",
+   "code": "PRP-024",
+   "title": "Neighbours R01",
+   "bytes": 7154417,
+   "sha256": "65c82e20fef9e5eb42c510c9488d4cdeb79d5f91cd2d7c3f7f9cf68a0941d1d3",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/65c82e20fef9e5eb.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-024-neighbours-agent-20261225-092842-system@2x.png"
+   },
+   "plans": [
+    "PRP-024-book-and-interface-r01",
+    "PRP-024-neighbours-r01",
+    "PRP-024-starpost-system-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-024-neighbours"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "75dadae2edeed5c5",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-024-neighbours-r01-page-2.png",
+   "folder": "places",
+   "code": "PRP-024",
+   "title": "Neighbours R01 Page 2",
+   "bytes": 2695883,
+   "sha256": "168733a7d720d043b691c31bcb870f7f48492ab4039cabd611722a7ecce4c9d2",
+   "width": 3072,
+   "height": 2048,
+   "thumb": "library/thumbs/168733a7d720d043.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-024-neighbours-agent-20261225-092842-conditions@2x.png"
+   },
+   "plans": [
+    "PRP-024-book-and-interface-r01",
+    "PRP-024-neighbours-r01",
+    "PRP-024-starpost-system-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-024-neighbours"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "5136324256350b31",
+   "similar": []
   }
  ],
  "plans": [
@@ -55614,7 +55786,7 @@
    "assignment": "CH-37-overview",
    "sha256": {
     "json": "267577100ec26e3d17799852605de2e044e99c874373cabba89cd5a01c4f2573",
-    "markdown": "646b3840280818b2b8e3f7b8e8d2bd03c51a469358081621c5d41ed6c45d7699"
+    "markdown": "a5c1dce85460d3497777e5c6fa6a2705fecce5b80b9c56ac35784954a8493af1"
    },
    "spec": {
     "identity": "A tiny round storybook planet, always visibly curved, where everything is handmade from felt, yarn, wood and paper. Plain passing folk in undyed sheep colours carrying odd things, and a few brighter approved neighbours who match their own sheets exactly. Large heads, mitten hands, stitched boots, spun-yarn hair, small dark sewn eyes. Celestial Folkcraft warm soft light. Gentle, generous, quietly funny. No text.",
@@ -55669,13 +55841,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/CH-37-overview-r01.guide.json",
-    "sha256": "6026c3d5eb00a0b4e10b8c4671fc3043c5b07a90a4491a75bc0887761dd429c3",
+    "sha256": "5389eed0f8527fe44c207864436083b9740b2f0192b86e169b2b8a390fdb253b",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "CH-37-overview-r01",
-     "planSha256": "646b3840280818b2b8e3f7b8e8d2bd03c51a469358081621c5d41ed6c45d7699",
+     "planSha256": "a5c1dce85460d3497777e5c6fa6a2705fecce5b80b9c56ac35784954a8493af1",
      "family": "illustration-master@1",
      "author": "Claude Code",
      "layout": {
@@ -85642,7 +85814,7 @@
    "assignment": "PRP-024-neighbours",
    "sha256": {
     "json": "ad475d5dfa216280f2b5dd0ea205b5eaf9446440177a873968ff89ad72d74cac",
-    "markdown": "789659c8cd201f91961143928945845414b6f44eb86952723f720404c47987d6"
+    "markdown": "b9aba53d8f96bf09088b59b0f8e6746dd6571fc3b111b3df490a9e114383b403"
    },
    "spec": {
     "identity": "The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.",
@@ -85697,13 +85869,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/PRP-024-neighbours-r01.guide.json",
-    "sha256": "be2cffe98894b734c3e823ade0c46f972113bb5a3234e6fb9b1f081b29a19361",
+    "sha256": "8603641ac4c10844a751c3fda1064e822c6979b94db08850fee7fb58c96acabf",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "PRP-024-neighbours-r01",
-     "planSha256": "789659c8cd201f91961143928945845414b6f44eb86952723f720404c47987d6",
+     "planSha256": "b9aba53d8f96bf09088b59b0f8e6746dd6571fc3b111b3df490a9e114383b403",
      "family": "system-study@1",
      "author": "Claude Code",
      "layout": {
@@ -86863,7 +87035,7 @@
    "assignment": "SKY-003-overview",
    "sha256": {
     "json": "22e5a1610c4dd174652fa5a09ae6cfc5cc1ca837681720cc2556db089b277091",
-    "markdown": "9fbefc5e5fe2591151c63bd053279806f22236282d3b600e625f3a4cb923dd59"
+    "markdown": "477cf00a118bd2f3994a51833922053c1b5ff7b35714cf66bbadf39b7a714b99"
    },
    "spec": {
     "identity": "Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.",
@@ -86918,13 +87090,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/SKY-003-overview-r01.guide.json",
-    "sha256": "f21726c17dfe0d2c048a6a13f3b9d535946a4c7e004035d1a65be561853f831d",
+    "sha256": "b4500be504ecd1f9b3e0f69f1e7ea11d0c2048fe9f3ff89d2028b928b094105b",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "SKY-003-overview-r01",
-     "planSha256": "9fbefc5e5fe2591151c63bd053279806f22236282d3b600e625f3a4cb923dd59",
+     "planSha256": "477cf00a118bd2f3994a51833922053c1b5ff7b35714cf66bbadf39b7a714b99",
      "family": "collection-lineup@1",
      "author": "Claude Code",
      "layout": {
@@ -98144,7 +98316,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "fa827afeb7c1a5ae81002cbd14eb07936c49e4fd7ca2131d496af41a38ec11ae",
+  "sha256": "f9259e00609a9c3acb645b38f3c325b2df728d9e4ae9a16adaaf32816ee57ac1",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -103977,9 +104149,13 @@
     "approach": "group",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "planPaths": [
      "concept-art/engine/plans/SKY-003-overview-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/environment/SKY-003-overview-r01.png",
+     "concept-art/environment/SKY-003-overview-r01-page-2.png"
     ],
     "specification": "design/game-design.md",
     "note": "The company in the sky at one glance, and how the two stars behave. Follows the two Little Universe mock-ups."
@@ -105547,9 +105723,13 @@
     "approach": "system",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "planPaths": [
      "concept-art/engine/plans/PRP-024-neighbours-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/places/PRP-024-neighbours-r01.png",
+     "concept-art/places/PRP-024-neighbours-r01-page-2.png"
     ],
     "specification": "design/game-design.md",
     "note": "The book as the neighbours' phone book (D-123): portraits, tin cups on yarn, seeing where they are, and what shows when they're away. Adds to the accepted book sheet."
@@ -105774,9 +105954,13 @@
     "approach": "group",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "planPaths": [
      "concept-art/engine/plans/CH-37-overview-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/characters/CH-37-overview-r01.png",
+     "concept-art/characters/CH-37-overview-r01-page-2.png"
     ],
     "specification": "design/game-design.md",
     "note": "All four gatherings, three pictures each: the heart of it, how you find out, and one small thing to notice."
@@ -106475,6 +106659,26 @@
     }
    },
    {
+    "assignment": "CH-37-overview",
+    "project": "CH-37-overview-agent-20261225-092842",
+    "plan": "concept-art/engine/plans/CH-37-overview-r01.md",
+    "date": "2026-12-25",
+    "panels": {
+     "master.details.detail-1": "9fd21c59e408b91befb7|0,0,880,1600|cover|center|1|0,0|0|",
+     "master.details.detail-2": "ce3edad670abb30d39a0|0,0,880,1600|cover|center|1|0,0|0|",
+     "master.details.detail-3": "8535ff322ebf7bd46c7c|0,0,880,1600|cover|center|1|0,0|0|",
+     "master.details.detail-4": "89a44c542c84af257cea|0,0,880,1600|cover|center|1|0,0|0|",
+     "master.light.light-1": "3f37d45c6fc48edfe034|0,0,912,1600|cover|center|1|0,0|0|",
+     "master.light.light-2": "e12a0b7d47c363d7e0f3|0,0,912,1600|cover|center|1|0,0|0|",
+     "master.master.master": "b4e605254accdfb60937|0,0,2736,1536|cover|center|1|0,0|0|",
+     "master.reflow.reflow": "fa6ae529f1a9741ed658|0,0,1088,1920|cover|center|1|0,0|0|",
+     "more.more.study-1": "550320b2c99d1390c37d|0,0,1088,1856|cover|center|1|0,0|0|",
+     "more.more.study-2": "56d7f48d994b65b3cd3c|0,0,1088,1856|cover|center|1|0,0|0|",
+     "more.more.study-3": "9db2a4860bb0a85bbefb|0,0,1088,1856|cover|center|1|0,0|0|",
+     "more.more.study-4": "4966a752d53a73de8dec|0,0,1088,1856|cover|center|1|0,0|0|"
+    }
+   },
+   {
     "assignment": "COL-024-overview",
     "project": "COL-024-overview-agent-20261224-101559",
     "plan": "concept-art/engine/plans/COL-024-overview-r01.md",
@@ -106796,6 +107000,62 @@
      "variations.variations.variant-4": "5ed3b4ed07e4ddd09f97|0,0,880,2000|cover|center|1|0,0|0|",
      "variations.variations.variant-5": "487d84b7e4c544c45b03|0,0,880,2000|cover|center|1|0,0|0|",
      "variations.variations.variant-6": "a1382d10986691442ada|1062,0,451,1024|cover|center|1|0,0|0|"
+    }
+   },
+   {
+    "assignment": "PRP-024-neighbours",
+    "project": "PRP-024-neighbours-agent-20261225-092842",
+    "plan": "concept-art/engine/plans/PRP-024-neighbours-r01.md",
+    "date": "2026-12-25",
+    "panels": {
+     "conditions.conditions.condition-1": "1e27189e56767b57bbdf|0,0,1240,2250|contain|center|1|0,0|0|",
+     "conditions.conditions.condition-2": "1c8bd209b59d4a9cf34b|0,0,1240,2250|contain|center|1|0,0|0|",
+     "conditions.conditions.condition-3": "df63d46e8b257fa030cf|0,0,1240,2250|contain|center|1|0,0|0|",
+     "conditions.conditions.condition-4": "c7946371bb62eb169abf|0,0,1240,2250|contain|center|1|0,0|0|",
+     "conditions.conditions.condition-5": "b77dee1453ea4bef6a18|0,0,1240,2250|contain|center|1|0,0|0|",
+     "system.cases.case-1": "e43a8c41ade7ff220638|0,0,832,960|cover|center|1|0,0|0|",
+     "system.cases.case-2": "a40e986f04d4d339d456|0,0,832,960|cover|center|1|0,0|0|",
+     "system.cases.case-3": "a359c9963ee385ece005|0,0,832,960|cover|center|1|0,0|0|",
+     "system.cases.case-4": "81921f7fc90bd8e5a5ed|0,0,832,960|cover|center|1|0,0|0|",
+     "system.cases.case-5": "e89ff5042c7c011d51b7|0,0,832,960|cover|center|1|0,0|0|",
+     "system.cases.case-6": "6d1a8bf1e6ca017b6a7b|0,0,832,960|cover|center|1|0,0|0|",
+     "system.comparison.compare-1": "6c97712402fca4bc48d1|0,0,1600,1400|contain|center|1|0,0|0|",
+     "system.comparison.compare-2": "a732fc61382a5b281942|0,0,1600,1400|contain|center|1|0,0|0|",
+     "system.diagram.diagram": "25555a68f3ec491f6f61|0,0,2880,1720|contain|center|1|0,0|0|",
+     "system.overview.overview": "9b8d650001fd654bc871|0,0,2128,848|cover|center|1|0,0|0|"
+    }
+   },
+   {
+    "assignment": "SKY-003-overview",
+    "project": "SKY-003-overview-agent-20261225-092842",
+    "plan": "concept-art/engine/plans/SKY-003-overview-r01.md",
+    "date": "2026-12-25",
+    "panels": {
+     "lineup.details.detail-1": "fcd61fdee09b2da1e670|0,0,832,976|cover|center|1|0,0|0|",
+     "lineup.details.detail-2": "cebf74154542f84cd6de|0,0,832,976|cover|center|1|0,0|0|",
+     "lineup.details.detail-3": "d87d4901b2bbb30f9c26|0,0,832,976|cover|center|1|0,0|0|",
+     "lineup.details.detail-4": "278f35d9b915a5421279|0,0,832,976|cover|center|1|0,0|0|",
+     "lineup.distance.distance": "0a2c1860eea55a3f2e15|0,0,1278,908|contain|center|1|0,0|0|",
+     "lineup.lineup.member-1": "52be059eeb472f94f371|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-10": "5d905611ea40c9a0dda4|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-2": "f59962f70a44b557c5ff|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-3": "01728e46d462158b94e5|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-4": "08409ac6a88c7b45d6e4|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-5": "da26d16253e33c31d33b|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-6": "1271e0b590e155f5cc8b|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-7": "fd1cb54002273ceb33ce|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-8": "3b576ea134537caf091b|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.lineup.member-9": "618774d14b91b8128b9e|0,0,640,1744|cover|center|1|0,0|0|",
+     "lineup.scale.with-resident": "c43568041229db84398c|0,0,1216,864|cover|center|1|0,0|0|",
+     "lineup.silhouettes.silhouettes": "eca6f67ba52a3c79c790|0,0,2272,752|contain|center|1|0,0|0|",
+     "members.members.close-1": "9401b896b56f58b8fa50|0,0,576,1728|cover|center|1|0,0|0|",
+     "members.members.close-2": "cf27c9edbd54287db956|0,0,576,1728|cover|center|1|0,0|0|",
+     "members.members.close-3": "befe39212a00497e3ba0|0,0,576,1728|cover|center|1|0,0|0|",
+     "members.members.close-4": "49e0721a9f992e1dee70|0,0,576,1728|cover|center|1|0,0|0|",
+     "members.members.close-5": "80f4e26fbd0f63594b11|0,0,576,1728|cover|center|1|0,0|0|",
+     "members.members.close-6": "eb1c95b6eaefdd642374|0,0,576,1728|cover|center|1|0,0|0|",
+     "members.members.close-7": "91dd944d31fc537fa1ef|0,0,576,1728|cover|center|1|0,0|0|",
+     "members.members.close-8": "cdf0fec3ce88f47ab43e|0,0,576,1728|cover|center|1|0,0|0|"
     }
    }
   ]

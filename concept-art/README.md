@@ -273,3 +273,11 @@ Ten founder-accepted Pilcrow pages close the existing 214 required assignments. 
 ## The Passing Folk — December 25, 2026
 
 - CH-36 The Passing Folk r01: [Eight people at one scale](characters/CH-36-overview-r01.png) · [Six small moments](characters/CH-36-overview-r01-page-2.png) · [Plan and review](engine/plans/CH-36-overview-r01.md). Unnamed people who come and go (D-131). They are examples of how the parts go together, not characters who will be back. Approved concept art, not yet tried in the game.
+
+## The four gatherings, the company in the sky and the book's neighbours — December 25, 2026
+
+- CH-37 The Four Gatherings r01: [The Long Lunch and the carol walk](characters/CH-37-overview-r01.png) · [Four further studies](characters/CH-37-overview-r01-page-2.png) · [Plan and review](engine/plans/CH-37-overview-r01.md). Free yearly gatherings (D-131), with the passing folk as the crowd.
+- SKY-003 The Company in the Sky r01: [Ten neighbours](environment/SKY-003-overview-r01.png) · [What the two stars are up to](environment/SKY-003-overview-r01-page-2.png) · [Plan and review](engine/plans/SKY-003-overview-r01.md). Who you see around the planet from far away (D-122).
+- PRP-024 The Correspondence Book, neighbours r01: [Hold the cup to your ear](places/PRP-024-neighbours-r01.png) · [Good manners](places/PRP-024-neighbours-r01-page-2.png) · [Plan and review](engine/plans/PRP-024-neighbours-r01.md). Adds portraits, calling and finding (D-123) to the accepted book, which doesn't change.
+
+All three are approved concept art, not yet tried in the game.

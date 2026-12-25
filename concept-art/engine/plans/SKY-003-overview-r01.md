@@ -121,6 +121,28 @@ Two pages, lineup and members, with counts `lineup` 10, `details` 4, `materials`
 
 A sleepy company of handmade neighbours in a violet wool sky, each made from something out of a sewing basket. Fuzzy apricot felt Saturn wears a crocheted lace doily. Jupiter is a huge wound ball of plum and cream yarn. Uranus is a pale sea-green pom-pom asleep on its side. Neptune is needled blue felt, Mars a rust corduroy pincushion with two pins, Venus quilted cream satin, Mercury a dented grey button, and Pluto a tan bead with a sewn heart. The white felt Moon has a small domed station and a washing line. A little astronaut lounges on a coral yarn tether. Two stuffed stars, butter yellow and lavender, are the only stars with faces. Match the two approved mock-ups closely. Paint each one whole on plain parchment. Then paint the tall view a player sees, with the sky dim behind the cottage, and Mrs. Birdsong at a fat brass telescope pointed straight at us. Paint four close studies and eight tall scenes: the five moods of the two stars, the cloud parting, a night when everyone's asleep, and a comet hurrying past Venus. Warm Celestial Folkcraft light, soft, funny and very calm. No text or letters.
 
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 25, 2026.** Asked "Do you approve all three sheets, both pages of each, so I can file them as finished art?", Serena answered "You did wonderfully yes I approve all 3 sheets both pages".
+- Claude Code painted 24 pictures with ElevenLabs, with the founder's go-ahead, from this plan, the two approved mock-ups and the approved sheets. The ten figures were set whole on one parchment colour, and the outlines drawn from them ([lineup script](../../../studio-agent/jobs/SKY-003-overview-r01.lineup.py), [Studio job](../../../studio-agent/jobs/SKY-003-overview-r01.job.json)). Claude Code was the only reviewer before the founder saw it.
+- Two faces that looked worried were repainted once each: the lavender star in "Taking turns" and the comet in "A visitor". Venus was painted gold, so the lineup script softens the satin towards cream. The founder was told all of this before approving.
+- About 8,750 ElevenLabs credits in all, corrections included.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `SKY-003-overview-agent-20261225-092842`.
+
+Approved output:
+
+- `concept-art/environment/SKY-003-overview-r01.png` (the ten neighbours, their outlines and the view on a phone): 6085919 bytes, SHA-256 `faf0db105ecc0327b51bee229d5ca86d6b6af7052045b329de66425b764a18fd`.
+- `concept-art/environment/SKY-003-overview-r01-page-2.png` (the two stars' five moods and three nights): 8289358 bytes, SHA-256 `4cb1d0bd1df5f90af56ef250e49d4cfc3c45aae1fae31026a5fb9262f2240585`.
+
+**Read these with the pictures.**
+
+- The lineup decides each neighbour's colour and cloth. In "On your phone", Neptune is a pale periwinkle, and the deep blue one is right.
+- The cottage has a pointed roof in the views of the whole planet and a low round one beside the telescope. [ARC-001](../../places/ARC-001-exterior-r01.png) decides the cottage, not these.
+- Sizes in the outlines are taken from the phone view. Jupiter, Venus, Uranus, Mercury and Pluto aren't in that view, so theirs are by eye.
+- In the outlines, the Moon's round edge and Saturn's lace are tidied, because both are nearly the colour of the paper.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.
+
 ## Handoff
 
-Approved and ready to paint from the references above. Show the founder the finished pages, and file them only on her approval. The two mock-ups aren't in the Studio's library, so attach both files by hand. They stay as they are. No artwork made, nothing spent, no change to the game.
+Painted, approved and filed. Next is building it in the game (build plan 4.16), where the sky stays quiet behind the house. The two mock-ups stay as they are. No change to the game.
