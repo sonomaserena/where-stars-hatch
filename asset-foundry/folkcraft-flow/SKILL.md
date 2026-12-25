@@ -56,6 +56,8 @@ Read this before making choices the sheet doesn't settle.
 
 Same flow, different craft. Not everything should be fluffy.
 
+**Look in the spice drawer first.** Every cloth tested in the look-dev room is there to use again, so check [what's already in it](../../experiments/lookdev-room/README.md#the-spice-drawer) before making a new material or spending credits.
+
 | Kind | Made of | How far it's proven |
 | --- | --- | --- |
 | Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on all four Hatchlings. Share `fresh()`, `needle()` and `spline()` from `game/src/core/felt.js`, and the studio in `game/src/render/felt.js`, where each kind brings its own cloth. Start a new one from the bear's two files, `felt-bear.js` in `core` and `render` (the bunny's for one that hops, the fox's for one with two colours of felt). The drawn face's patches are shared, in `render/felt-face.js`. |

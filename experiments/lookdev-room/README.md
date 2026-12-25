@@ -15,6 +15,19 @@ The cloth and the light are the game's own files now, in `game/src/look/`, and t
 
 In the room: the test doll, Mallow's recipe book, a stump with moss, a wicker basket of yarn, and a ball for every cloth. To add a cloth, put its maps in `assets/textures/pbr/` and a line in the registry (with a `color` for its ball); the **Cloths** view makes room for it. The Angler's tackle box stood in for a cottage until the Nest was built. **With Mrs. Birdsong** stands her beside the doll from the game's own files and locked numbers. **Her own light** switches to the studio light she was approved in, though the shadows on the ground are drawn a little differently.
 
+## The spice drawer
+
+This is Serena's way of putting what the room is for (December 25, 2026): "every fabric we add and test is akin to when you buy ingredients for meals and end up creating a spice drawer to reuse overtime."
+
+You buy a jar for one dish, and it's still there for the next. The Nest was the big shop. The signposts and ribbons came straight after it and needed no new cloth at all: the ribbon is its chunky knit, the stitching its yarn braid, and the posts, pegs and leaves its painted wood, brass and felt. Only the shapes, the colours and the carved pictures were new, and no Meshy credits were spent ([D-130](../../design/decisions.md#d-130--signposts-and-ribbons-on-the-paths)). Of the pictures, Serena said she couldn't tell "what's concept art and what's the game".
+
+So before making a new material, or spending credits on one:
+
+- **Look in the drawer.** The jars are in `game/src/look/textileRegistry.js`, and the **Cloths** view here shows each one on a ball. Colour, scale, fuzz and snow can all change, so one jar makes many flavours. The signposts' walnut and the ribbon's teal are only colours on cloths the Nest had already brought in.
+- **Cook from it.** `game/src/render/waymarks.js` is the short recipe to copy, and `game/src/render/nest.js` the long one.
+- **Taste against the sheet.** A familiar jar can still be wrong for the dish. The first signposts were too orange and the ribbon too minty until they were set beside the art.
+- **Buy a jar only when nothing in there will do.** Test it in this room, let Serena see it, and put it in the drawer for whoever cooks next.
+
 ## Which sheets the nature and book follow
 
 - **Stump:** NAT-005 on `concept-art/environment/COL-006-overview-r01.png`, with the bark of T04 and T05 (`T04-species-turnaround-r01.png`, `T05-species-turnaround-r01.png`). Its cap of snow is from LM-07.
