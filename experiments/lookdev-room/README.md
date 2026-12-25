@@ -52,7 +52,7 @@ So before making a new material, or spending credits on one:
 
 ## The planets
 
-**Planets** shows the eight sleepers of [SKY-003](../../concept-art/environment/SKY-003-overview-r01.png) ([D-122](../../design/decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)): Saturn, Jupiter, Uranus, Neptune, Mars, Venus, Mercury and Pluto, all together or one at a time. **Serena approved the eight as they are on December 25, 2026:** "I think they [look] great as they are!" Leave them alone. The Moon, the astronaut and the two stars came next, and **Serena approved those three as they are the same day:** "I approve all three, make the rest of the sky next." Leave them alone too. The rest of the sky is under [The rest of the sky](#the-rest-of-the-sky), and **it waits for Serena's eye.** Nothing here is in the game.
+**Planets** shows the eight sleepers of [SKY-003](../../concept-art/environment/SKY-003-overview-r01.png) ([D-122](../../design/decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)): Saturn, Jupiter, Uranus, Neptune, Mars, Venus, Mercury and Pluto, all together or one at a time. **Serena approved the eight as they are on December 25, 2026:** "I think they [look] great as they are!" Leave them alone. The Moon, the astronaut and the two stars came next, and **Serena approved those three as they are the same day:** "I approve all three, make the rest of the sky next." Leave them alone too. The rest of the sky is under [The rest of the sky](#the-rest-of-the-sky), and the planet itself under [The little handmade planet](#the-little-handmade-planet). **Both wait for Serena's eye.** Nothing here is in the game.
 
 - `planets.js` makes the shapes and `planets-in-room.js` dresses them. No new textures were fetched. Everything comes from the drawer except three small things made here: the twist of a strand, Venus's satin (fine threads over small crinkles), and the pearl on two pins.
 - **What's really there, not painted on:** every strand of Jupiter, the crochet in Saturn's ring with daylight through it, Uranus's 11,000 tufts, Mars's ribs, Venus's quilting, the stitches round Mercury's craters, and the loose wool on the felt.
@@ -64,14 +64,26 @@ So before making a new material, or spending credits on one:
 
 ### The rest of the sky
 
-**The sky** has a second row of buttons with twelve moments, each measured off its own painting on the sheet: the two stars' five moods, everyone asleep, the comet hurrying past Venus, the post ship, the galaxy, one eye open, the Moon's phases and the cloud parting. The Moon has nine nights to try, and *Tonight* is her real one.
+**The sky** has a second row of buttons with fifteen moments, three of them for [the little planet](#the-little-handmade-planet). The other twelve are each measured off its own painting on the sheet: the two stars' five moods, everyone asleep, the comet hurrying past Venus, the post ship, the galaxy, one eye open, the Moon's phases and the cloud parting. The Moon has nine nights to try, and *Tonight* is her real one.
 
 - `moments.js` makes the shapes. `planets-in-room.js` hangs one moment at a time and moves it. With reduced motion everything stays as painted: the faces stay, and the drifting stops.
 - **The wool behind everything** is combed on the spot, tens of thousands of see-through hairs on a canvas, so nothing is fetched. It takes a second or more to appear, and the page says "Combing the wool…" while it does.
 - **The approved ones haven't changed.** Saturn and Venus can now be made with one eye that opens, and the Moon with hers shut, but only for these moments.
 - **Still short of the sheet:** the wool sky lies flatter, with softer locks. The stars' stitches stand out from the edge instead of hugging it. The clouds have smaller curls and a paler gold rim. Venus's satin is yellower. The comet's tail falls in many strands where the painting gathers it into one rope. The post ship's felt is smoother and its puffs are closer to snowballs.
-- **Left out:** in *The cloud parts* only Saturn is behind the clouds. The handmade planet with its cottage and telescope is its own piece of work and isn't made. The faraway music isn't either.
+- **Left out:** the faraway music isn't made.
 - **Weight:** 260,000 to 1,110,000 triangles before shadow, and 2,120,000 in 96 drawings with everyone asleep. The game needs lighter ones. It hasn't been tried on a real iPhone.
+
+### The little handmade planet
+
+**An overlay, and nothing else** (Serena, December 25, 2026, in [D-122](../../design/decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)). This planet and its sky are for the view from far away. They never touch the planet you play on, or its sky.
+
+Under **The sky**: *Your own planet*, *From far away* with everybody in it, and *Somebody looking back*. It's also in *The cloud parts* and at the foot of *Everyone's asleep*, in moonlit snow with one window lit. Choose any of the four seasons in these five. **It waits for Serena's eye.**
+
+- `little.js` makes the planet, and the hill with the telescope. The trees and bushes are the garden's own `grove` files, only read. No new textures and no credits.
+- **Somebody looking back** has the real Mrs. Birdsong, unchanged, with her own movement at the telescope. The hill was built round her.
+- **Where two sheets overrule the big painting:** the cottage has the low, round roof of its own sheet (ARC-001), not the tall pointed one. Neptune is deep blue and Mars rust red, as in the approved lineup. The Angler has his own hat ribbon and coat (CH-01).
+- **Still short of the paintings:** the bushes have fewer flowers, and the blossom and leaves are smaller and flatter. The telescope is smooth brass, not hammered, with plain wooden legs and a flatter lens. The grass is shorter on the hill. The pink wool lies in straighter bands. Mrs. Birdsong doesn't wave, wink or laugh, because she has no movement for that at the telescope.
+- **Weight,** without shadow: the planet alone 1,960,000 triangles in 48 drawings, everybody 2,500,000 in 149, the hill 1,840,000 in 73. That's for looking. In the game it's drawn instead of the garden, never on top of it, and needs lighter ones.
 
 ## The Nest
 

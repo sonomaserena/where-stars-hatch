@@ -1123,6 +1123,7 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **What it is** is in the game design: [the planet from far away](game-design.md#the-planet-from-far-away), [carrying them](game-design.md#carrying-them) and [at home without you](game-design.md#at-home-without-you).
 - **Where it goes:** 4.16, 2.16 and 3.12 in the [build plan](build-plan.md).
 - **Changed by this:** the Little Universe view was the live planet itself. Now it's a handmade version of it. The garden music also changes out there, which is the one exception to D-032's "keep it continuous".
+- **Overlay only.** Serena, December 25, 2026: "the planet view was meant to be an overlay so the real sky and stuff shouldn't have reflected on the real planet". The playing view and the faraway view don't connect, which keeps the sky the same while you play and saves building anything twice. Nothing from the look-dev sky goes into the garden's own sky or onto the real planet.
 - **Faces** go on the planets, the Moon and the pair's two stars. The rest of the stars stay plain, so the sky doesn't stare.
 - **The mock-ups** ([page](../experiments/little-universe/README.md)) sit in Serena's own screenshots. She saw them the same day: "I definitely see your vision in the mock ups and agree about the sky!" **The one change:** the combed wool is a shade quieter behind the house. It's made when the view is built, and the mock-ups stay as they are, at her word. They're still pictures drawn in Blender, not the game, so nothing is known about speed on a phone.
 
