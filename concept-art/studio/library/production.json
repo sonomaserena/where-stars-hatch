@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "9a41f340785230a062caa0acd977e482c9d56008bbd2b2040a1409dc691bf3e5",
+   "sha256": "3893b23b7e8f2ba650efe8f4f8c4e6d3db1967b66995f088c8cb888b0554e7b7",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,12 +14,12 @@
   },
   "plans": {
    "count": 239,
-   "sha256": "a6f54bb14bcff5e751f613f6a54c45597b87d2a2fb3037d06578d071f75dac80"
+   "sha256": "5030c5c64fbd023c625afb67e3e3a0e2e5b7ab0aeccc1e41730b8197dd7432e1"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "b9bd83465a15ba4ca0fb1724819ebc2c9c3a57dfc6ccc3a61457b219346fc829",
-   "files": 376
+   "sha256": "abaaf8ca81c906a49eb18891e2805af93f4a504c2cfcf80df9acf4546021ece3",
+   "files": 378
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
@@ -4457,10 +4457,15 @@
      "status": "approved",
      "statusDate": null,
      "path": "concept-art/engine/plans/CH-36-overview-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved, december 25, 2026",
+      "agent": null
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/characters/CH-36-overview-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -5190,7 +5195,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 36
+   "info": 35
   },
   "issues": [
    {
@@ -5416,13 +5421,6 @@
     "subject": "CH-35-expressions",
     "text": "Plan CH-35-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "CH-36-overview",
-    "text": "Plan CH-36-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

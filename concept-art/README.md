@@ -269,3 +269,7 @@ Ten founder-accepted Pilcrow pages close the existing 214 required assignments. 
 ## Mitten Spruce — December 24, 2026
 
 - T07 species turnaround r01: [Approved single-page evergreen study](environment/T07-species-turnaround-r01.png) · [Plan and review](engine/plans/T07-species-turnaround-r01.md). One evergreen species (D-115), deep pine in all seasons, subtle russet tips in autumn, wool snow removable. Original accepted art leads; planned hollow, mount and overlay details not demonstrated remain production checks. COL-001/COL-026 and all other tree artwork remain unchanged. Not built or tested in the game.
+
+## The Passing Folk — December 25, 2026
+
+- CH-36 The Passing Folk r01: [Eight people at one scale](characters/CH-36-overview-r01.png) · [Six small moments](characters/CH-36-overview-r01-page-2.png) · [Plan and review](engine/plans/CH-36-overview-r01.md). Unnamed people who come and go (D-131). They are examples of how the parts go together, not characters who will be back. Approved concept art, not yet tried in the game.

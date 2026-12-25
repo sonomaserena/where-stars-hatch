@@ -44,6 +44,35 @@
    }
   },
   {
+   "assignment": "CH-36-overview",
+   "project": "CH-36-overview-agent-20261225-085649",
+   "plan": "concept-art/engine/plans/CH-36-overview-r01.md",
+   "date": "2026-12-25",
+   "panels": {
+    "lineup.details.detail-1": "1df76d3e1352c58dfa98|0,28,832,984|cover|center|1|0,0|0|",
+    "lineup.details.detail-2": "50c166b87861d0cd0397|0,28,832,984|cover|center|1|0,0|0|",
+    "lineup.details.detail-3": "64cc944385cc94e197cf|0,28,832,984|cover|center|1|0,0|0|",
+    "lineup.details.detail-4": "f42609fadabbc7c27629|0,28,832,984|cover|center|1|0,0|0|",
+    "lineup.distance.distance": "758a19a407089440b957|47,0,1441,1024|cover|center|1|0,0|0|",
+    "lineup.lineup.member-1": "021c2159932ebd5a20f9|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.lineup.member-2": "5334665b375e350bdd24|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.lineup.member-3": "b6f73e792899b06b0597|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.lineup.member-4": "7d1e507c3b6ba13db7dd|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.lineup.member-5": "27bba54e58587ea34242|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.lineup.member-6": "221836526fd89016908c|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.lineup.member-7": "5f7fd1309b596d630f42|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.lineup.member-8": "b5b4d95ad3e37e6cf448|0,0,720,1526|cover|center|1|0,0|0|",
+    "lineup.scale.with-resident": "c0ac218cb3a71c0ce475|47,0,1441,1024|cover|center|1|0,0|0|",
+    "lineup.silhouettes.silhouettes": "4d8867172a0274005ee8|0,0,2272,752|contain|center|1|0,0|0|",
+    "members.members.close-1": "d36892e3b3bc381bfc77|0,0,848,1920|cover|center|1|0,0|0|",
+    "members.members.close-2": "5010a7e2c7bb6633671f|0,0,848,1920|cover|center|1|0,0|0|",
+    "members.members.close-3": "2dddcf7fe7ceb721a3d3|0,0,848,1920|cover|center|1|0,0|0|",
+    "members.members.close-4": "25b47b9816c32796a3e2|0,0,848,1920|cover|center|1|0,0|0|",
+    "members.members.close-5": "bf90dc3d140b9a43f7d8|0,0,848,1920|cover|center|1|0,0|0|",
+    "members.members.close-6": "33d6eead8c7f92ceba7d|0,0,848,1920|cover|center|1|0,0|0|"
+   }
+  },
+  {
    "assignment": "COL-024-overview",
    "project": "COL-024-overview-agent-20261224-101559",
    "plan": "concept-art/engine/plans/COL-024-overview-r01.md",

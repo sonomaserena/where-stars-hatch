@@ -126,6 +126,29 @@ Two pages, lineup and members, with counts `lineup` 8, `details` 4, `materials` 
 
 Eight unnamed passers-by on a tiny storybook planet, handmade felt and yarn dolls with large heads, mitten hands, stitched boots, spun-yarn hair, small sewn dark eyes and one stitched line of a mouth. They're cut from four body patterns: long, round, little and a small child. Their clothes are undyed sheep colours, cream, oat, fawn, brown and grey, with one small faded coloured thing each. Each carries one odd object with a clear outline: an old ladder with a yarn-mended rung, a tower of hatboxes, a goose in a basket, a cello case, a long rolled rug across a wooden wheelchair, an enormous turnip, a potted tree, a standing lamp. All eight skin tones, very light to deep, in the same soft loose felt. Paint each one whole on plain parchment. Then paint them small on a grassy path with the brighter Mrs. Birdsong on the hill, and one of them nodding as they pass behind her. Paint four close studies: the same body dressed two ways, three hats with hair sewn in, one plain face, and the mended rung. Paint six tall scenes: an upside-down map at a signpost, two strangers under one umbrella, the ladder in spring, the same ladder on somebody else in autumn, hats and hatboxes coming up over the horizon, and the goose nose to nose with a pink axolotl hatchling. Warm Celestial Folkcraft light, gentle and quietly funny. No text or letters.
 
+## Generation and review record
+
+- **Founder artistic verdict: approved, December 25, 2026.** Asked "Do you approve the Passing Folk sheet, both pages, so I can file it as the approved look?", she answered "Yes I approve the passing folk sheet, both pages". She approved the ladder person first, on their own, the same day.
+- Claude Code painted 20 pictures with ElevenLabs, with her go-ahead, from this plan and her approved sheets. The outlines were drawn from the finished figures and the approved player and Mrs. Birdsong sheets. The eight people were set at one scale on one parchment colour ([lineup script](../../../studio-agent/jobs/CH-36-overview-r01.lineup.py), [Studio job](../../../studio-agent/jobs/CH-36-overview-r01.job.json)). Claude Code was the only reviewer before she saw it.
+- Five pictures were corrected once each. The ladder person's skin was made deeper and their ladder lifted off the ground. The hatbox person was made lighter, in the lineup and in "Same pattern twice". Pale crack-like threads came off the wheelchair user's face. On the path, the ladder person was turned round to walk the other way.
+- About 10,770 ElevenLabs credits in all, corrections included.
+- The editable sheet, with every picture at full size, is in the Studio's shared Projects as `CH-36-overview-agent-20261225-085649`.
+
+Approved output:
+
+- `concept-art/characters/CH-36-overview-r01.png` (eight people at one scale): 6592232 bytes, SHA-256 `7fd7b9a3923e1fea9423328180ae16545bb932f9c4cfe4f50f3fdf71bb14a7f8`.
+- `concept-art/characters/CH-36-overview-r01-page-2.png` (six small moments): 9031745 bytes, SHA-256 `72803b0a019030e8a99a364879b9167c89be5fcf9d6238b47c0aac5183b9179c`.
+
+**Read these with the pictures.**
+
+- The goose is the weakest outline. It faces us, so from far off it is only a small bump above the basket. She was told before she approved. In the game, turn its head sideways when it is far away.
+- The [skin tone chart](../../wardrobe/CH-10-player-base-and-skin-tones.png) decides the eight tones, not these paintings. Measured on the forehead, the lamp person came out nearly as dark as the wheelchair user, and the tree person a touch darker than the cello person, who should be the darker of the two.
+- Heights come from pictures made one at a time, and the wheelchair user's seated height is by eye.
+- The ladder has a different number of rungs from picture to picture. It is one ladder. The ladder person's own picture is the one to build from.
+- Where Mrs. Birdsong, the axolotl or the signpost strays from its own sheet, that sheet is right.
+
+This is concept art. Its sizes, its models and how it runs in the game are all still to be tested.
+
 ## Handoff
 
-Approved and ready to paint from the references above. Show the founder the finished pages, and file them only on her approval. The residents, the player, the axolotl and the signpost don't change. No artwork made, nothing spent, no change to the game.
+Painted, approved and filed. Next is a trial in the game of how many can be out at once on the founder's phone (build plan 6.10). The four gatherings' sheet uses these people as its crowd. No change to the game.
