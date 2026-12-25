@@ -154,6 +154,7 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
   - The hearth is centred, so the clock, plate racks, knitting basket and counter have each moved a few degrees along the wall. The armchairs are 10 cm farther apart than drawn, to walk between them.
   - The washroom is narrower than the plan's, so the tub stands on the other side of the washstand, with the stool beside it. From the room you see the washstand through the open door, and the tub only from above.
   - The cabinet and the keepsake chest are painted on their backs too, because the open front shows those.
+- **The first round of fixes (t9s30m), all in code:** the tub, washbasin, teacups, candle dish and mixing bowl were drawn inside out, so you saw through them; they have bottoms now. The door arch's stones stop inside the wall, and the front door has a honey frame indoors, as the entry painting has. The dining chairs have a real round hole through the crest. The walls the rooms see are a paler cream felt of their own (`wall(…, 'in')`), and `TREES` gives each piece its own shade of honey wood. The loft's rail has about half as many posts, and stouter ones. From outside, nothing changes.
 - **Left out:** the plan also has a letter board, a framed certificate, height marks and a log basket. The task didn't ask for them.
 - **Better from Meshy, one day:** the armchair and the cookstove. They're the two pieces where softness or fine casting would show most.
 - **Short of the sheets, inside:** the chimney outside doesn't stand over the hearth inside. That's how the big cutaway paints it too, so it stays. The inside of the hearth isn't as dark as painted. The views out of the windows are flat pictures.
@@ -161,18 +162,18 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 
 | What you're looking at | Weight |
 | --- | --- |
-| Summer | 437,000 in 50 |
-| Winter | 356,000 in 50 |
-| Spring | 423,000 in 50 |
-| Autumn | 424,000 in 50 |
-| Summer twilight | 438,000 in 60 |
-| Summer, front open, furnished | 473,000 in 57 |
-| Winter, front open, furnished | 417,000 in 57 |
-| Summer twilight, front open, furnished | 474,000 in 67 |
-| Summer, roof lifted, furnished | 576,000 in 71 |
-| Summer, front open, doll in the loft | 677,000 in 71 |
-| Summer, arrival, the door open | 536,000 in 70 |
-| Summer, with both of them on the steps | 1,070,000 in 101 |
+| Summer | 414,000 in 50 |
+| Winter | 334,000 in 50 |
+| Spring | 400,000 in 50 |
+| Autumn | 401,000 in 50 |
+| Summer twilight | 415,000 in 60 |
+| Summer, front open, furnished | 469,000 in 57 |
+| Winter, front open, furnished | 412,000 in 57 |
+| Summer twilight, front open, furnished | 470,000 in 67 |
+| Summer, roof lifted, furnished | 573,000 in 71 |
+| Summer, front open, doll in the loft | 673,000 in 71 |
+| Summer, arrival, the door open | 532,000 in 70 |
+| Summer, with both of them on the steps | 1,047,000 in 101 |
 
   The furnished rooms were to stay under about 580,000 in 70, and do, but for one drawing with the roof lifted. To get there, the lifted roof's stitches are simpler, since they're seen from farther off. The doll is most of the extra where there is one. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
 

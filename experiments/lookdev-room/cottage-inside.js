@@ -59,7 +59,7 @@ export function loft() {
   for (let x = -3.0; x < 3.1; x += 0.5) { const z0 = edgeAt(x) - 0.05, z1 = -Math.sqrt(Math.max(0, inner(2.2) ** 2 - x * x)); if (z0 - z1 > 0.3) rod(o, [z0, mix(z0, z1, 0.5), z1].map(z => [x, LOFT.under + 0.072, z]), 0.052, 0.072, s++, BEAM * 0.9); }
   // the two curved brackets that hold the edge at the wall. No posts
   for (const k of [-1, 1]) for (const z of [LOFT.edge]) { const A = [...Array(9)].map((_, i) => { const t = i / 8 * Math.PI / 2, y = mix(1.36, 2.10, Math.sin(t)); return [k * (X - 0.70 * (1 - Math.cos(t)) ** 0.9), y, z]; }); rod(o, A, 0.060, 0.075, s++, BEAM); rod(o, [[k * (X + 0.02), 1.26, z], [k * (X + 0.02), 1.70, z], [k * (X - 0.02), 2.1, z]], 0.060, 0.05, s++, BEAM); }
-  const top = (x, z) => Math.min(LOFT.deck + LOFT.rail, overhead(x, z) - 0.10), run = (A, B, gap = 0.155) => { const a = [A[0], 0, A[1]], b = [B[0], 0, B[1]], n = Math.max(2, Math.round(Math.hypot(B[0] - A[0], B[1] - A[1]) / 0.3)), l = [...Array(n + 1)].map((_, i) => lerp(a, b, i / n)); rod(o, l.map(p => [p[0], top(p[0], p[2]), p[2]]), 0.042, 0.032, s++, 1.05); rod(o, l.map(p => [p[0], LOFT.deck + 0.075, p[2]]), 0.026, 0.020, s++); for (const p of dots(a, b, gap)) post(o, p[0], p[2], LOFT.deck + 0.09, top(p[0], p[2]) - LOFT.deck - 0.11, 0.029); };
+  const top = (x, z) => Math.min(LOFT.deck + LOFT.rail, overhead(x, z) - 0.10), run = (A, B, gap = 0.29) => { const a = [A[0], 0, A[1]], b = [B[0], 0, B[1]], n = Math.max(2, Math.round(Math.hypot(B[0] - A[0], B[1] - A[1]) / 0.3)), l = [...Array(n + 1)].map((_, i) => lerp(a, b, i / n)); rod(o, l.map(p => [p[0], top(p[0], p[2]), p[2]]), 0.042, 0.032, s++, 1.05); rod(o, l.map(p => [p[0], LOFT.deck + 0.075, p[2]]), 0.026, 0.020, s++); for (const p of dots(a, b, gap)) post(o, p[0], p[2], LOFT.deck + 0.09, top(p[0], p[2]) - LOFT.deck - 0.11, 0.040); };
   const e = 0.03, l = [-X + 0.10, LOFT.edge - e], n = [NEAR[0] - 0.05, LOFT.edge - e], f = [FAR[0] + 0.045, FAR[1] - 0.035], b = [BACK[0] + 0.02, LOFT.edge - e - 0.01], r = [X - 0.10, LOFT.edge - e]; run(l, n); run(f, b); run(b, r);
   for (const [q, h] of [[n, 1.0], [f, 1.0], [b, 1.0], [[-2.42, l[1]], 1.0]]) newel(o, q[0], q[1], LOFT.deck - 0.02, Math.min(h, top(q[0], q[1]) - LOFT.deck) + 0.05);
   return smooth(o);
@@ -180,7 +180,7 @@ export function washDoor() { const o = fresh(); planks(o, { ...HERE, o: [0.012, 
   bar(o, [0.98, 1.02, 1.06].map(y => [DOOR.w - 0.11, y, 0.036]), 0.022, 0.012, IRON, { first: [1, 0, 0] }); sweep(o, draw.along([[DOOR.w - 0.11, 1.0, 0.05], [DOOR.w - 0.17, 1.0, 0.056], [DOOR.w - 0.22, 0.995, 0.05]], 0.011), { around: 6, colour: () => IRON, caps: IRON }); for (const y of [0.35, 1.42]) bar(o, [0.02, 0.17, 0.32].map(x => [x, y, 0.024]), 0.020, 0.010, IRON, { first: [0, 1, 0] }); return smooth(o); }
 
 // ---------- trim. A picture rail all the way round, a skirting, and honey wood lining every window's depth ----------
-const RAIL = 2.065, GAPS = [[-13, 13], [OPENINGS[1].at - 14, OPENINGS[1].at + 14], [276 - 9.5, 276 + 9.5], [WASH.from - 1, HEARTH.at + 21]], FEET = [[-12, 12], [FROM - 0.5, TURN], [WASH.from - 0.5, WASH.to + 0.5], [HEARTH.at - 19, HEARTH.at + 21]];
+const RAIL = 2.065, GAPS = [[-4.4, 4.4], [OPENINGS[1].at - 14, OPENINGS[1].at + 14], [276 - 9.5, 276 + 9.5], [WASH.from - 1, HEARTH.at + 21]], FEET = [[-12, 12], [FROM - 0.5, TURN], [WASH.from - 0.5, WASH.to + 0.5], [HEARTH.at - 19, HEARTH.at + 21]];
 const spans = (from, to_, gaps) => { let L = [[from, to_]]; for (const [a, b] of gaps) L = L.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, a], [b, y]].filter(([p, q]) => q - p > 2)); return L; };
 /** front: the part on the wall that comes away. Otherwise everything that stays. */
 export function trim(front) {
@@ -188,6 +188,8 @@ export function trim(front) {
   for (const [x, y] of spans(a, b, GAPS)) { wallArc(o, RAIL, x, y, 0.026, 0.034, s++); wallArc(o, RAIL + 0.036, x, y, 0.040, 0.012, s++, 0.026); } for (const [x, y] of spans(a, b, FEET)) wallArc(o, 0.045, x, y, 0.026, 0.075, s++, 0.014);
   for (const q of OPENINGS) if (q.id !== 'door' && !!q.front === front) { const F = flat(q.id), P = outline(q, 0.005, 48), z = [-0.10, -SIZE.thick - 0.10]; grid(o, P.length - 1, 1, (j, i) => ({ p: to(F, [...P[j], z[i]]), uv: [i * 0.25, j * 0.06], c: calm(i * 0.25, j * 0.3, s).map(v => v * mix(1.30, 1.45, i)) }), m => sub(to(F, [0, q.kind === 'round' ? 0 : q.h / 2, 0]), m)); s++;
     const low = q.kind === 'round' ? -q.w / 2 - 0.10 : -0.10, w = q.kind === 'round' ? q.w * 0.42 : q.w / 2 + 0.16; bar(o, [-1, -0.4, 0.4, 1].map(x => to(F, [x * w, low, -SIZE.thick - 0.13])), 0.120, 0.030, deep(1.04, s++), { first: F.y }); }
+  // round the front door, the same honey frame the entry painting has, and wood to fill the wall's edge behind it
+  if (front) { const F = flat('door'), q = Q('door'), z = -SIZE.thick; casing(o, F, { ...q, w: q.w + 0.10, h: q.h + 0.05 }, 0.066, 0.10, 650, z - 0.02); const A = outline(q, 0.015, 48), B = outline(q, 0.11, 48); grid(o, 48, 1, (j, i) => ({ p: to(F, [...(i ? B : A)[Math.min(j, A.length - 1)], z - 0.055]), uv: [j * 0.06, i * 0.1], c: HONEY[1].map(v => v * 0.75) }), () => F.z.map(v => -v)); }
   if (!front) { const F = washroom(); casing(o, F, { kind: 'arch', w: DOOR.w, h: DOOR.h }, 0.042, 0.055, 640, 0.005); }
   return smooth(o);
 }
