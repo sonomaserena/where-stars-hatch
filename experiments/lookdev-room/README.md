@@ -52,7 +52,7 @@ So before making a new material, or spending credits on one:
 
 ## The planets
 
-**Planets** shows the eight sleepers of [SKY-003](../../concept-art/environment/SKY-003-overview-r01.png) ([D-122](../../design/decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)): Saturn, Jupiter, Uranus, Neptune, Mars, Venus, Mercury and Pluto, all together or one at a time. **Serena approved the eight as they are on December 25, 2026:** "I think they [look] great as they are!" Leave them alone. The Moon, the astronaut and the two stars came after that, at Serena's word, and **they wait for Serena's eye.** Nothing here is in the game.
+**Planets** shows the eight sleepers of [SKY-003](../../concept-art/environment/SKY-003-overview-r01.png) ([D-122](../../design/decisions.md#d-122--company-for-the-planet-carrying-and-staying-home)): Saturn, Jupiter, Uranus, Neptune, Mars, Venus, Mercury and Pluto, all together or one at a time. **Serena approved the eight as they are on December 25, 2026:** "I think they [look] great as they are!" Leave them alone. The Moon, the astronaut and the two stars came next, and **Serena approved those three as they are the same day:** "I approve all three, make the rest of the sky next." Leave them alone too. The rest of the sky is under [The rest of the sky](#the-rest-of-the-sky), and **it waits for Serena's eye.** Nothing here is in the game.
 
 - `planets.js` makes the shapes and `planets-in-room.js` dresses them. No new textures were fetched. Everything comes from the drawer except three small things made here: the twist of a strand, Venus's satin (fine threads over small crinkles), and the pearl on two pins.
 - **What's really there, not painted on:** every strand of Jupiter, the crochet in Saturn's ring with daylight through it, Uranus's 11,000 tufts, Mars's ribs, Venus's quilting, the stitches round Mercury's craters, and the loose wool on the felt.
@@ -60,8 +60,18 @@ So before making a new material, or spending credits on one:
 - **Where the eight differ from the sheet, and were approved anyway:** Venus's pleats are fewer and stiffer under the button. Mars's ribs are cleaner than worn corduroy. Neptune's foam is smoother, and the wave crests are less frayed. Saturn's lace is a little plainer.
 - **The Moon, the astronaut and the two stars** are in `company.js`, measured off their own paintings. The socks and the jumper are knitted stitch by stitch, the blanket stitches go over the stars' edges and out behind, and the washing swings by itself.
 - **Those three, still short of the sheet:** the felt is smoother, most of all on the station's cap, the suit and the stars. The Moon's wool lies in finer, straighter hairs. The stars have only a paler middle, not a light inside. The boots have no stitched cuff or sole.
-- **Not made:** the five moods of the two stars and their sleeping versions, the Moon's phases, the comet, the post ship and the wool galaxy.
 - **Weight:** one planet close up is 375,000 to 835,000 triangles, and all eight are 2,080,000 in 65 drawings, before shadow. The Moon is 780,000, the astronaut 500,000 and the two stars 590,000. Everybody together is 3,240,000 in 139. That's for looking. The game needs lighter ones, which they can be, because in its sky they're small.
+
+### The rest of the sky
+
+**The sky** has a second row of buttons with twelve moments, each measured off its own painting on the sheet: the two stars' five moods, everyone asleep, the comet hurrying past Venus, the post ship, the galaxy, one eye open, the Moon's phases and the cloud parting. The Moon has nine nights to try, and *Tonight* is her real one.
+
+- `moments.js` makes the shapes. `planets-in-room.js` hangs one moment at a time and moves it. With reduced motion everything stays as painted: the faces stay, and the drifting stops.
+- **The wool behind everything** is combed on the spot, tens of thousands of see-through hairs on a canvas, so nothing is fetched. It takes a second or more to appear, and the page says "Combing the wool…" while it does.
+- **The approved ones haven't changed.** Saturn and Venus can now be made with one eye that opens, and the Moon with hers shut, but only for these moments.
+- **Still short of the sheet:** the wool sky lies flatter, with softer locks. The stars' stitches stand out from the edge instead of hugging it. The clouds have smaller curls and a paler gold rim. Venus's satin is yellower. The comet's tail falls in many strands where the painting gathers it into one rope. The post ship's felt is smoother and its puffs are closer to snowballs.
+- **Left out:** in *The cloud parts* only Saturn is behind the clouds. The handmade planet with its cottage and telescope is its own piece of work and isn't made. The faraway music isn't either.
+- **Weight:** 260,000 to 1,110,000 triangles before shadow, and 2,120,000 in 96 drawings with everyone asleep. The game needs lighter ones. It hasn't been tried on a real iPhone.
 
 ## The Nest
 

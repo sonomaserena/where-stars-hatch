@@ -60,11 +60,17 @@ const BROWN = lin('#6d4030'), DUSK = lin('#5b3a4e');
 // where the painting's (x, y) lands on a planet. R: how far out its surface is in that direction
 const onto = (R = () => 1) => (x, y, h = 0) => { const k = Math.min(0.999, Math.hypot(x, y)) / (Math.hypot(x, y) || 1), d = [x * k, y * k, Math.sqrt(Math.max(0, 1 - (x * k) ** 2 - (y * k) ** 2))]; return d.map(v => v * (R(d) + h)); };
 // Asleep: two curves of thread, a small mouth, pink cheeks. at: the middle of the face. Everything else is how far from it
-function face(parts, at, { eyes = 0.34, eyeY = 0, lid = 0.13, dip = 0.055, mouth = [0, -0.17], smile = 0.065, curl = 0.035, cheeks = 0.47, cheekY = -0.13, cheek = 0.12, pink = '#e8807f', roll = 0, middle = [0, 0], thread = 0.0145, ink = BROWN, lashes = 0, brows = false, soft = false } = {}) {
-  const put = (x, y, h) => { const c = Math.cos(roll), s = Math.sin(roll); return at(middle[0] + x * c - y * s, middle[1] + x * s + y * c, h); }, up = p => p, line = (P, w = thread) => cord(parts.thread, curve(P.map(([x, y]) => put(x, y, w * 0.55)), 16), w, ink, { around: 7, twist: w * 7, up, taper: w * 1.6 });
+function face(parts, at, { eyes = 0.34, eyeY = 0, lid = 0.13, dip = 0.055, mouth = [0, -0.17], smile = 0.065, curl = 0.035, cheeks = 0.47, cheekY = -0.13, cheek = 0.12, pink = '#e8807f', roll = 0, middle = [0, 0], thread = 0.0145, ink = BROWN, lashes = 0, brows = false, soft = false, sly = false } = {}) {
+  const put = (x, y, h) => { const c = Math.cos(roll), s = Math.sin(roll); return at(middle[0] + x * c - y * s, middle[1] + x * s + y * c, h); }, up = p => p, line = (P, w = thread, to = parts.thread) => cord(to, curve(P.map(([x, y]) => put(x, y, w * 0.55)), 16), w, ink, { around: 7, twist: w * 7, up, taper: w * 1.6 });
   const bow = (x, y, w, d) => [-1, -0.62, 0, 0.62, 1].map(t => [x + t * w, y - d * (1 - t * t) + d * 0.35]);
-  for (const s of [-1, 1]) { line(bow(s * eyes, eyeY, lid, dip)); for (let i = 0; i < lashes; i++) { const t = mix(-0.75, 0.75, i / (lashes - 1)), x = s * eyes + t * lid, y = eyeY - dip * (1 - t * t) + dip * 0.35; line([[x, y], [x + t * 0.022 + s * 0.004, y - 0.022], [x + t * 0.040 + s * 0.008, y - 0.045]], thread * 0.72); } if (brows) line([[s * 0.29, eyeY + 0.215], [s * 0.22, eyeY + 0.18], [s * 0.155, eyeY + 0.135]]); }
-  if (smile) line(bow(mouth[0], mouth[1], smile, curl));
+  for (const s of [-1, 1]) { const to = s > 0 && parts.lid || parts.thread; line(bow(s * eyes, eyeY, lid, dip), thread, to); for (let i = 0; i < lashes; i++) { const t = mix(-0.75, 0.75, i / (lashes - 1)), x = s * eyes + t * lid, y = eyeY - dip * (1 - t * t) + dip * 0.35; line([[x, y], [x + t * 0.022 + s * 0.004, y - 0.022], [x + t * 0.040 + s * 0.008, y - 0.045]], thread * 0.72, to); } if (brows) line([[s * 0.29, eyeY + 0.215], [s * 0.22, eyeY + 0.18], [s * 0.155, eyeY + 0.135]]); }
+  if (smile) line(bow(mouth[0], mouth[1], smile, curl), thread, sly && parts.lid || parts.thread);
+  if (parts.lid) { const [x, y] = [eyes, eyeY + 0.01], C = Math.cos(-roll), S = Math.sin(-roll), disc = (o, f, h, c, c2, N = 8) => sheet(o, N, 26, (j, i) => { const q = j / N, a = i / 26 * TAU, [u, v] = f(Math.cos(a) * q, Math.sin(a) * q); return { p: put(u, v, h * Math.sqrt(Math.max(0, 1 - q ** 4)) + 0.003), uv: [u, v], c: blend(c, c2, q ** 3) }; }, m => m), glint = (u, v, w) => bead(parts.shine, put(x + u * C - v * S, y + u * S + v * C, 0.046), [w, w, w * 0.5], [1, 1, 1], 7);
+    parts.eyeAt = put(x, y, 0);
+    if (sly) { const top = t => 0.088 * Math.sqrt(1 - t * t) * (1 - 0.25 * t), low = t => -0.030 * Math.sqrt(1 - t * t);      // Venus: one long lid lifted, looking down her nose at whoever it is
+      disc(parts.eye, (a, b) => { const l = Math.min(0.999, Math.hypot(a, b)), t = a; return [x + lid * t, y - 0.02 + (b > 0 ? top(t) : -low(t)) * b / Math.max(0.05, Math.sqrt(1 - t * t))]; }, 0.018, lin('#fdeedd'), lin('#efd6bb')); disc(parts.eye, (a, b) => [x - 0.092 + 0.060 * a, y + 0.012 + 0.060 * b], 0.030, lin('#33202c'), lin('#4a2c30')); glint(-0.110, 0.032, 0.015);
+      line([-1.04, -0.7, -0.3, 0.1, 0.5, 0.85, 1.12].map(t => [x + lid * t, y - 0.02 + (Math.abs(t) < 1 ? top(t) : t < 0 ? 0 : -0.012)]), thread * 0.95, parts.lash); line([[mouth[0] - 0.055, mouth[1] + 0.02], [mouth[0], mouth[1] + 0.022], [mouth[0] + 0.055, mouth[1] + 0.02]], thread, parts.lash);
+    } else { disc(parts.eye, (a, b) => [x + 0.092 * a, y + 0.095 * b], 0.034, lin('#4a2c22'), lin('#6e4430')); glint(0.032, 0.036, 0.020); if (!brows) line([[x - 0.045, y + 0.165], [x + 0.01, y + 0.180], [x + 0.06, y + 0.165], [x + 0.10, y + 0.120]], thread * 0.85, parts.lash); } }
   // a cheek is a pat of pink felt, thin at its edge. soft: it's rubbed into the cloth instead, by whoever colours the planet
   if (!soft) for (const s of [-1, 1]) { const N = 10, c = lin(pink); sheet(parts.cheeks, N, 26, (j, i) => { const r = j / N, a = i / 26 * TAU, q = [s * cheeks + Math.cos(a) * cheek * r, cheekY + Math.sin(a) * cheek * r]; return { p: put(...q, 0.022 * Math.sqrt(Math.max(0, 1 - r ** 3)) - 0.004), uv: q, c: blend(c, c.map(x => x * 1.25), 0.4 * (1 - r)) }; }, m => m); }
   return [-1, 1].map(s => { const q = put(s * cheeks, cheekY); return [q[0], q[1], cheek]; });
@@ -75,14 +81,16 @@ function coat(many, n, r, surface, long, rise = 1, keep = () => true) { for (let
 const blush = spots => d => d[2] < 0 ? 0 : Math.max(...spots.map(([x, y, w]) => Math.exp(-((Math.hypot(d[0] - x, d[1] - y) / w) ** 3))));
 function rouge(r, at, spots, n = 420) { const many = []; for (const [x, y, w] of spots) for (let i = 0; i < n; i++) { const q = w * 1.18 * r() ** 0.62, a = r() * TAU, k = 0.045 + 0.05 * r(), p = at(x + Math.cos(a) * q, y + Math.sin(a) * q, 0.001); stand(many, p, norm(add(norm(p), [r() - 0.5, r() - 0.5, r() - 0.5], 0.3)), r() * TAU, [0.085, k, k]); } return many; }
 const bare = (cheeks, keep = () => true) => d => keep(d) && !(d[2] > 0 && cheeks.some(([x, y, w]) => Math.hypot(d[0] - x, d[1] - y) < w * 1.05));
-const start = () => ({ thread: fresh(), cheeks: fresh() });
+// awake: the same sleeper with one eye that can open. Its shut lid is kept apart from the rest of the thread, and the open eye is
+// made as well, so whoever shows them can swap the two. Left out, the planet is exactly the one Serena approved
+const start = awake => ({ thread: fresh(), cheeks: fresh(), ...(awake ? { lid: fresh(), eye: fresh(), shine: fresh(), lash: fresh() } : {}) });
 const stitches = (many, P, long, up = p => p, thin = 0.62) => { for (let i = 0; i < P.length - 1; i++) { const m = add(P[i], P[i + 1]).map(x => x / 2), y = norm(up(m)), z = norm(sub(P[i + 1], P[i])), x = cross(y, z), y2 = cross(z, x); many.push(...x.map(v => v * long * thin), 0, ...y2.map(v => v * long * thin), 0, ...z.map(v => v * long), 0, ...m, 1); } };
 const evenly = (P, step) => { const out = [P[0]]; let need = step; for (let i = 1; i < P.length; i++) { let a = P[i - 1], l = size(sub(P[i], a)); while (l >= need) { a = add(a, norm(sub(P[i], a)), need); out.push(a); l = size(sub(P[i], a)); need = step; } need -= l; } return out; };
 const loop = (n, f) => Array.from({ length: n + 1 }, (_, i) => f((i % n) / n * TAU));
 
 // ---------- the eight ----------
-export function saturn() {
-  const p = start(), r = seeded(3), R = d => 1 + 0.018 * lumps(d, 2.2) + 0.012 * lumps(d, 6), warm = lin('#f48a2e'), deep = lin('#de6c1e'), pale = lin('#f9a452'), rose = lin('#f2776c');
+export function saturn(awake) {
+  const p = start(awake), r = seeded(3), R = d => 1 + 0.018 * lumps(d, 2.2) + 0.012 * lumps(d, 6), warm = lin('#f48a2e'), deep = lin('#de6c1e'), pale = lin('#f9a452'), rose = lin('#f2776c');
   const at = onto(R), cheeks = face(p, at, { middle: [0.09, 0.37], eyes: 0.335, cheeks: 0.50, cheekY: -0.11, cheek: 0.115, mouth: [0, -0.15], smile: 0.10, curl: 0.05, lid: 0.145, dip: 0.07, soft: true }), rub = blush(cheeks); p.rouge = rouge(r, at, cheeks);
   p.felt = ball(fresh(), 56, d => d.map(v => v * R(d)), d => blend(blend(blend(warm, deep, clamp(0.5 - 0.7 * d[1]) * 0.5), pale, clamp(lumps(d, 5) * 1.6 + 0.12)), rose, 0.75 * rub(d)));
   p.bands = fresh(); for (const [f, c, w] of [[47, '#fbdcc0', 0.029], [38, '#f08a5e', 0.029], [-37, '#f6cfa8', 0.026], [-52, '#f3b98a', 0.023]]) cord(p.bands, loop(150, a => { const y = Math.sin(f * RAD + 0.012 * Math.sin(a * 3 + f)), w = Math.sqrt(1 - y * y), d = [Math.sin(a) * w, y, Math.cos(a) * w]; return d.map(v => v * (R(d) + 0.008)); }), w, lin(c), { around: 7, twist: 0.13, closed: true });
@@ -93,8 +101,8 @@ export function saturn() {
   const shells = 46; for (let i = 0; i < shells; i++) { const a = i / shells * TAU, h = TAU / shells / 2, arch = (from, high, spread, n = 9) => Array.from({ length: n + 1 }, (_, k) => { const t = k / n * Math.PI; return flat(from + high * Math.sin(t), a - Math.cos(t) * h * spread, 0.010 * Math.sin(t)); }); ply(arch(1.545, 0.095, 0.98), 0.0145); ply(arch(1.60, 0.115, 0.90), 0.0155); for (const s of [-0.55, 0, 0.55]) ply([flat(1.545, a + s * h * 0.8), flat(1.545 + 0.085 * Math.cos(s * 1.1), a + s * h * 0.75, 0.008)], 0.0105); bead(p.lace, flat(1.735, a, 0.004), [0.018, 0.014, 0.018], cream, 4); }
   p.fuzz = coat([], 11000, r, R, 0.085, 1, bare(cheeks)); p.halo = coat([], 5000, r, R, 0.075, 1.5, bare(cheeks)); smooth(p.felt); return p;
 }
-export function jupiter() {
-  const p = start(), r = seeded(17), plum = '#96566e', wine = '#824859', tan = '#c1937a', lav = '#a48dcb', pale = '#bda9d8', W = 0.0365;
+export function jupiter(awake) {
+  const p = start(awake), r = seeded(17), plum = '#96566e', wine = '#824859', tan = '#c1937a', lav = '#a48dcb', pale = '#bda9d8', W = 0.0365;
   p.under = ball(fresh(), 16, d => d.map(v => v * 0.975), () => lin('#6e4a60'));
   p.yarn = fresh(); const order = [plum, pale, lav, plum, wine, tan, tan, tan, plum, wine, plum, wine, lav, pale, lav, pale, tan, tan, tan, plum, wine, plum, lav, pale, lav, tan, plum, lav, pale, wine, plum];     // from the top, as painted
   let tilt = [0, 0], left = 0, lift = 0; const ROWS = 38; Array.from({ length: ROWS }, (_, i) => order[Math.floor(i / ROWS * order.length)]).forEach((c, i) => { if (left-- <= 0) { left = 2 + Math.floor(r() * 3); tilt = [(r() - 0.5) * 0.050, (r() - 0.5) * 0.075]; lift = 0.012 * r(); } const f = 1.50 - i / (ROWS - 1) * 3.0, y = Math.sin(f), w = Math.cos(f), n = Math.max(24, Math.round(170 * Math.sqrt(w))), low = lin(c), wob = r() * TAU, own = [tilt[0] + (r() - 0.5) * 0.02, tilt[1] + (r() - 0.5) * 0.02];
@@ -111,16 +119,16 @@ export function jupiter() {
   p.rouge = rouge(r, onto(() => 1.066), pats.map(([x, y, w]) => [x, y, w * 0.72]), 420); p.fuzz = coat([], 5000, r, () => 1.030, 0.055, 1.6); return p;
 }
 const FACE_U = { middle: [0.0, 0.02], roll: Math.PI / 2, eyes: 0.325, eyeY: -0.13, lid: 0.155, dip: 0.095, mouth: [0, -0.31], smile: 0.085, curl: 0.06, cheeks: 0.46, cheekY: -0.36, cheek: 0.125, soft: true, thread: 0.0175 };
-export function uranus() {
-  const p = start(), r = seeded(29), n = 11000, GOLD = Math.PI * (3 - Math.sqrt(5)), R = d => 1 + 0.030 * lumps(d, 3) + 0.02 * lumps(d, 8);
+export function uranus(awake) {
+  const p = start(awake), r = seeded(29), n = 11000, GOLD = Math.PI * (3 - Math.sqrt(5)), R = d => 1 + 0.030 * lumps(d, 3) + 0.02 * lumps(d, 8);
   p.under = ball(fresh(), 14, d => d.map(v => v * 0.90), () => lin('#8cc4ae'));
   p.tufts = []; p.pinks = []; p.rosy = []; const cheeks = face(p, onto(d => R(d) + 0.006), FACE_U); for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + 0.5) / n, a = i * GOLD + 0.25 * r(), w = Math.sqrt(1 - y * y), d = [Math.cos(a) * w, y, Math.sin(a) * w], h = d[2] > 0 ? Math.min(...cheeks.map(([x, y, w]) => Math.hypot(d[0] - x, d[1] - y) / w)) : 9, lean = norm(add(d, [r() - 0.5, r() - 0.5, r() - 0.5], h < 1.6 ? 0.22 : 0.55)), k = 0.0175 + 0.007 * r(); stand(h < 0.95 ? p.pinks : h < 1.14 ? p.rosy : p.tufts, d.map(v => v * 0.85 * R(d)), lean, r() * TAU, [k, 0.140 + 0.050 * r(), k]); }
   p.rouge = rouge(r, onto(d => R(d) + 0.002), cheeks, 500);
   p.ring = fresh(); cord(p.ring, loop(150, a => turnZ(turnY([0, Math.cos(a) * 1.34, Math.sin(a) * 1.34], -13 * RAD), 2 * RAD)), 0.0205, lin('#f3efe9'), { around: 7, twist: 0.13, closed: true });
   p.fuzz = coat([], 7000, r, d => R(d) - 0.01, 0.060, 2.0, bare(cheeks)); return p;
 }
-export function neptune() {
-  const p = start(), r = seeded(41), R = d => 1 + 0.018 * lumps(d, 2.4) + 0.010 * lumps(d, 7), deep = lin('#1c62aa'), dark = lin('#154c8a'), up = lin('#2a74bc'), rose = lin('#e57a83');
+export function neptune(awake) {
+  const p = start(awake), r = seeded(41), R = d => 1 + 0.018 * lumps(d, 2.4) + 0.010 * lumps(d, 7), deep = lin('#1c62aa'), dark = lin('#154c8a'), up = lin('#2a74bc'), rose = lin('#e57a83');
   const at = onto(R), cheeks = face(p, at, { middle: [0.0, 0.115], roll: -0.05, eyes: 0.365, lid: 0.165, dip: 0.075, cheeks: 0.565, cheekY: -0.185, cheek: 0.125, smile: 0, soft: true, thread: 0.0165, ink: lin('#4c3038') }), rub = blush(cheeks); p.rouge = rouge(r, at, cheeks, 900);
   p.felt = ball(fresh(), 56, d => d.map(v => v * R(d)), d => blend(blend(blend(deep, dark, clamp(0.35 - 0.6 * d[1])), up, clamp(lumps(d, 5) * 1.5)), rose, 0.85 * rub(d)));
   const sky = lin('#6caae0'), mid = lin('#4a8fd2'), foam = lin('#b3d6ea'), lots = { sky: [], mid: [] };
@@ -139,8 +147,8 @@ export function neptune() {
     p.froth = []; for (let i = 0; i < 3200; i++) { const j = Math.floor(60 * r() ** 1.5), { q, s, u, w } = S[j], a = r() * TAU, d = add(s.map(x => x * Math.cos(a)), u, Math.sin(a)), t = norm(sub(C[Math.min(60, j + 1)], C[Math.max(0, j - 1)])); stand(p.froth, add(q, d, w * 0.96), norm(add(d, t, 0.3)), r() * TAU, [0.10, 0.055, 0.06 + 0.06 * r()]); } }
   p.wool = lots; p.fuzz = coat([], 11000, r, R, 0.085, 1, bare(cheeks)); p.halo = coat([], 4000, r, R, 0.070, 1.5, bare(cheeks)); smooth(p.felt); return p;
 }
-export function mars() {
-  const p = start(), r = seeded(53), RIBS = 41, tip = p => turnZ(turnX(p, 0.16), -0.10), back = p => turnX(turnZ(p, 0.10), -0.16), rust = lin('#bd4324'), dark = lin('#782612'), hot = lin('#cd562c');
+export function mars(awake) {
+  const p = start(awake), r = seeded(53), RIBS = 41, tip = p => turnZ(turnX(p, 0.16), -0.10), back = p => turnX(turnZ(p, 0.10), -0.16), rust = lin('#bd4324'), dark = lin('#782612'), hot = lin('#cd562c');
   // corduroy: the ribs are really there, and they waver the way a sewn cloth does
   const rib = (f, a) => { const t = (f / Math.PI + 0.5) * RIBS + 0.45 * Math.sin(a * 2 + 1) * Math.cos(f) + 0.2 * Math.sin(a * 5 + f * 3); return Math.abs(Math.sin(t * Math.PI)) ** 0.7; }, base = d => 1 + 0.02 * lumps(d, 2), R = (d, f, a) => base(d) - 0.024 * (1 - rib(f, a));
   p.cord = ringed(fresh(), RIBS * 6, 110, (d, f, a) => tip(d.map(v => v * R(d, f, a))), (d, f, a) => { const h = rib(f, a), k = 0.86 + 0.28 * noise([a * 26, f * 34, 3]); return blend(dark, blend(rust, hot, 0.5 * h * h), ease(0.05, 0.75, h)).map(x => x * k); });
@@ -150,8 +158,8 @@ export function mars() {
   p.pins = fresh(); p.pearls = fresh(); for (const [a, b] of [[[0.17, 0.90, 0.30], [0.225, 1.33, 0.34]], [[0.32, 0.83, 0.38], [0.52, 1.17, 0.46]]]) { cord(p.pins, [a, add(a, sub(b, a), 0.5), b], 0.0125, lin('#c99a4e'), { around: 8, twist: 1 }); bead(p.pearls, b, 0.066, lin('#f8ebdf'), 14); }
   p.fuzz = []; for (let i = 0; i < 11000; i++) { const f = Math.asin(r() * 2 - 1), a = r() * TAU; if (rib(f, a) < 0.55) continue; const d = [Math.cos(f) * Math.sin(a), Math.sin(f), Math.cos(f) * Math.cos(a)]; stand(p.fuzz, tip(d.map(v => v * (R(d, f, a) - 0.004))), tip(norm(add(d, [r() - 0.5, r() - 0.5, r() - 0.5], 0.8))), r() * TAU, [0.06, 0.09, 0.03 + 0.025 * r()]); } return p;
 }
-export function venus() {
-  const p = start(), N = 11, HIGH = 62 * RAD, cream = lin('#fdd388'), glow = lin('#ffe7b2'), seam = lin('#c99248');
+export function venus(awake) {
+  const p = start(awake), N = 11, HIGH = 62 * RAD, cream = lin('#fdd388'), glow = lin('#ffe7b2'), seam = lin('#c99248');
   // Diamonds on a ball: two families of lines, spaced so they stay square, until the cloth is gathered up under its button
   const tall = f => Math.log(Math.tan(Math.PI / 4 + Math.max(-1.45, Math.min(f, 1.45)) / 2)), lines = (f, a) => [a * N / TAU + 0.5 + tall(f) * N / TAU, a * N / TAU + 0.5 - tall(f) * N / TAU], near = x => Math.abs(x - Math.round(x)) * 2;
   const puff = x => 1 - (1 - x) ** 3.2, quilt = (f, a) => { const [u, v] = lines(f, a); return puff(near(u)) * puff(near(v)); }, gather = (f, a) => 0.5 + 0.5 * Math.sin(a * 21 + 1.7 * Math.sin(a * 3) + 0.9 * Math.sin(a * 7 + 1));
@@ -159,13 +167,13 @@ export function venus() {
   const up = f => ease(40 * RAD, 60 * RAD, f), R = (f, a) => { const g = up(f), crease = 0.016 * (wrinkle(f, a, 8) - 0.5) + 0.010 * (wrinkle(f, a, 21) - 0.5); return 0.955 + mix(0.042 * quilt(f, a), 0.058 * gather(f, a) * (1 - 0.35 * ease(75 * RAD, 90 * RAD, f)), g) + crease * (0.3 + quilt(f, a)) + 0.045 * ease(66 * RAD, 88 * RAD, f); };
   const pink = lin('#ee7c60'), rub = d => Math.max(...[-1, 1].map(s => { const c = [s * 0.48 + 0.005, -0.085]; return d[2] > 0 ? Math.exp(-((((d[0] - c[0]) ** 2 + (d[1] - c[1]) ** 2) / 0.0190) ** 1.6)) : 0; }));
   p.satin = ringed(fresh(), 210, 300, (d, f, a) => d.map(v => v * R(f, a)), (d, f, a) => { const g = up(f), h = mix(quilt(f, a), gather(f, a), g); return blend(blend(seam, blend(cream, glow, 0.5 * h), ease(0.0, 0.30, h)), pink, 0.95 * rub(d)); });
-  const at = onto(d => R(Math.asin(clamp(d[1] * 0.5 + 0.5) * 2 - 1), Math.atan2(d[0], d[2])) * 0.15 + 1.012 * 0.85); face(p, at, { middle: [0, 0.195], eyes: 0.38, lid: 0.185, dip: 0.085, lashes: 6, mouth: [0.01, -0.215], smile: 0.115, curl: 0.075, soft: true, thread: 0.0150, ink: lin('#5a3417') });
+  const at = onto(d => R(Math.asin(clamp(d[1] * 0.5 + 0.5) * 2 - 1), Math.atan2(d[0], d[2])) * 0.15 + 1.012 * 0.85); face(p, at, { middle: [0, 0.195], eyes: 0.38, lid: 0.185, dip: 0.085, lashes: 6, sly: true, mouth: [0.01, -0.215], smile: 0.115, curl: 0.075, soft: true, thread: 0.0150, ink: lin('#5a3417') });
   // small stitches down in every seam
   p.seams = []; for (const s of [1, -1]) for (let n = 0; n < N; n++) { const P = []; for (let i = 0; i <= 220; i++) { const f = mix(-66 * RAD, 49 * RAD, i / 220), a = ((n + 0.5) / N) * TAU - s * tall(f), d = [Math.cos(f) * Math.sin(a), Math.sin(f), Math.cos(f) * Math.cos(a)]; P.push(d.map(v => v * (0.955 + 0.006))); } stitches(p.seams, evenly(P, 0.040), 0.026); }
   p.button = fresh(); bead(p.button, [0, 1.075, 0], [0.190, 0.135, 0.190], cream, 18); return p;
 }
-export function mercury() {
-  const p = start(), r = seeded(67), grey = lin('#a59992'), dark = lin('#6f645f'), pale = lin('#b9ada5'), rose = lin('#e58f90'), pits = [[-0.39, 0.56, 0.135], [0.50, 0.43, 0.068], [-0.69, -0.10, 0.066], [-0.17, -0.54, 0.060], [0.40, -0.42, 0.125]], nick = [0.60, 0.80];
+export function mercury(awake) {
+  const p = start(awake), r = seeded(67), grey = lin('#a59992'), dark = lin('#6f645f'), pale = lin('#b9ada5'), rose = lin('#e58f90'), pits = [[-0.39, 0.56, 0.135], [0.50, 0.43, 0.068], [-0.69, -0.10, 0.066], [-0.17, -0.54, 0.060], [0.40, -0.42, 0.125]], nick = [0.60, 0.80];
   // a coat button rather than a ball: a cushion with a rolled rim, one dent in its edge
   const edge = a => { const d = Math.hypot(Math.cos(a) - nick[0], Math.sin(a) - nick[1]); return 1 - 0.15 * Math.exp(-((d / 0.13) ** 2)) + 0.012 * (noise([Math.cos(a) * 3 + 5, Math.sin(a) * 3 + 5, 1]) - 0.5); };
   const high = (x, y, q) => { let h = 0.26 * Math.sqrt(Math.max(0, 1 - q ** 2.6)) + 0.075 * Math.exp(-(((q - 0.90) / 0.055) ** 2)) - 0.030 * Math.exp(-(((q - 0.80) / 0.035) ** 2)); for (const [a, b, w] of pits) { const d = Math.hypot(x - a, y - b) / w; h += 0.036 * Math.exp(-(((d - 1) / 0.28) ** 2)) - 0.050 * (1 - ease(0.45, 0.95, d)); } return h + 0.012 * (noise([x * 4 + 9, y * 4 + 9, 3]) - 0.5); };
@@ -174,8 +182,8 @@ export function mercury() {
   p.seams = []; for (const [x, y, w] of pits) { const n = Math.round(w * 52) + 3; for (let i = 0; i < n; i++) { const a = i / n * TAU, c = Math.cos(a), s = Math.sin(a), k = 0.062 * Math.min(1, w / 0.10 * 0.5 + 0.5); stitches(p.seams, [at(x + c * (w - k / 2), y + s * (w - k / 2), 0.024), at(x + c * (w + k / 2), y + s * (w + k / 2), 0.020)], k * 1.15, () => [0, 0, 1], 1.0); } }
   p.fuzz = []; for (let i = 0; i < 6500; i++) { const q = Math.sqrt(r()), a = r() * TAU, x = Math.cos(a) * q, y = Math.sin(a) * q; if ([...cheeks, ...pits].some(([m, n, w]) => Math.hypot(x - m, y - n) < w * 1.12)) continue; const e = edge(a), rim = ease(0.86, 1, q); stand(p.fuzz, [x * e, y * e, high(x, y, q) - 0.004], norm([(r() - 0.5) * 0.35 + Math.cos(a) * rim * 1.2, (r() - 0.5) * 0.35 + Math.sin(a) * rim * 1.2, 1]), r() * TAU, [0.11, 0.09, 0.08 + 0.07 * r()]); } return p;
 }
-export function pluto() {
-  const p = start(), r = seeded(71), R = d => 1 + 0.04 * lumps(d, 2) + 0.016 * lumps(d, 6), tan = lin('#c58d61'), deep = lin('#a26a42'), pale = lin('#d8a87e'), rose = lin('#eb9184'), at = onto(R);
+export function pluto(awake) {
+  const p = start(awake), r = seeded(71), R = d => 1 + 0.04 * lumps(d, 2) + 0.016 * lumps(d, 6), tan = lin('#c58d61'), deep = lin('#a26a42'), pale = lin('#d8a87e'), rose = lin('#eb9184'), at = onto(R);
   const cheeks = face(p, at, { middle: [-0.13, 0.40], roll: 0.29, eyes: 0.34, lid: 0.135, dip: 0.062, mouth: [0.02, -0.14], smile: 0.10, curl: 0.05, cheeks: 0.50, cheekY: -0.155, cheek: 0.13, soft: true, thread: 0.0180 }), rub = blush(cheeks); p.rouge = rouge(r, at, cheeks);
   p.felt = ball(fresh(), 44, d => d.map(v => v * R(d)), d => blend(blend(blend(tan, deep, clamp(0.4 - 0.7 * d[1]) * 0.7), pale, clamp(lumps(d, 5) * 1.5)), rose, 0.8 * rub(d)));
   const heart = (t, k) => { const x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t), c = Math.cos(0.38), s = Math.sin(0.38), X = x / 16 * 0.57 * k, Y = Math.max(-0.40, (y + 2.5) / 16 * 0.52) * k; return [0.28 + X * c - Y * s, -0.36 + X * s + Y * c]; };
