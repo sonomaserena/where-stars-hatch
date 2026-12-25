@@ -11,3 +11,5 @@ Made December 25, 2026 with Meshy 7.5 and Meshy 7 colour, for 60 credits from th
 | --- | --- | --- | --- |
 | Armchair (FUR-004) | `01a2ae44-13d2-707f-82fd-8f13d7154b90` | 2,202,484 | `d26d58d3f3a702e6eb5348b4c91439e3e586d1d9b25882a613f2541f53adee13` |
 | Growth bed (FUR-002) | `01a2ae44-19e2-737c-aa56-c61b02bd439b` | 4,254,330 | `7ad21c464ab01dbb12d2ac26673f914a2df0d870192a286fefa812e0b3928541` |
+
+`in-the-room.patch` puts both in the cottage (`git apply` it at the root). It waits there until Serena says yes; delete it once applied.
