@@ -8,7 +8,7 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, SPRUCE, NEST, dist, onWalkway, groundRise, upright } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, SPRUCE, NEST, WAYMARKS, dist, onWalkway, groundRise, upright } from './world.js';
 import { createBirdsong } from './hill.js';
 import { MOMENTS, strandsOf } from './nest.js';
 import { createButton } from './songbird.js';
@@ -21,7 +21,7 @@ import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, mixSky, MORNING, WET, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { TRIP, homeward } from './felt-frog.js';
-import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER } from './content.js';
+import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER, WAYMARK_LINES } from './content.js';
 import { createWeather } from './weather.js';
 import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
 import { quirksOf } from './quirks.js';
@@ -567,6 +567,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
     ];
     list.push(...birdsong.targets(), ...(birdsong.home ? [] : [button.target()]), ...orchard.targets());
+    WAYMARKS.forEach((w, i) => { if (dist(w.n, player.w.n) < 16) list.push({ id: 'waymark:' + i, centre: surface(w.n, w.kind === 'sign' ? 1.3 : 0.7), radius: w.kind === 'sign' ? 0.55 : 0.4 }); });
     return player.mode === 'sitting' ? list.filter(t => t.id !== 'bench') : list;
   }
   function tap(id) {
@@ -579,12 +580,22 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
     if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] - 0.42, angler.seat[1] - 0.6), 'talk', 0.3); return; }
     if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
+    if (id.startsWith('waymark:')) { const w = WAYMARKS[+id.slice(8)]; if (near(w.n, 2.4) || player.mode === 'sitting') readWaymark(id); else walkTo(waymarkSpot(w, 1.25, 0.95 * (w.look || 1)), id, 0.3); return; }
     if (id === 'bench') { sit(); return; }
     if (id === 'button') { if (button.flying) return; if (dist(player.w.n, button.n) < 2.4) greetButton(); else walkTo(button.st.at === 'hat' ? birdsong.talkSpot() : HILL.at(...(button.st.at === 'chair' ? [2.35, 0.0] : [1.55, -0.25])), 'button', 0.3); return; }
     if (id === 'birdsong' || id === 'telescope' && birdsong.telescopeTap() === 'talk') { if (near(birdsong.bird.n, 1.9)) { faceBird(); birdsong.talk(); } else walkTo(birdsong.talkSpot(), 'birdsong', 0.3); return; }
     if (id === 'telescope') { if (birdsong.telescopeTap() === 'look') lookThrough(); else caption(BIRDSONG_CAPPED); return; }
     if (id === 'door') { if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); }
   }
+  // a signpost or a ribbon (D-130): you turn to it, and say what's on it
+  let reading = null;
+  const waymarkSpot = (w, out, side) => v.norm(v.add(w.n, v.add(v.mul(w.frame.f, out / RADIUS), v.mul(w.frame.r, side / RADIUS))));
+  function readWaymark(id) {
+    const w = WAYMARKS[+id.slice(8)]; caption(WAYMARK_LINES[w.at || 'ribbon']);
+    if (player.mode === 'free') { player.w.f = toward(player.w, w.n); reading = { w, until: visit.time + 4.5 }; cam.override = 'waymark'; }
+  }
+  // from in front, a little to one side, so you aren't standing in your own way
+  const waymarkPose = () => { const { w } = reading, sign = w.kind === 'sign', k = w.look || 1; return { pos: surface(waymarkSpot(w, sign ? 3.1 : 2.4, (sign ? -0.35 : -0.45) * k), sign ? 1.75 : 1.25), target: surface(waymarkSpot(w, 0, 0.12 * k), sign ? 1.12 : 0.62), up: w.n }; };
   // ---------- the orchard ----------
   // while a tree is being shaken, the camera steps back down the avenue to see the whole tree, you and
   // the little one, and that tree stays solid instead of fading (the founder couldn't see the shake, D-023)
@@ -804,7 +815,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown();
         else if (a.then === 'pet') pet(); else if (a.then === 'inside') goInside(); else if (a.then === 'quirk') respondQuirk(); else if (a.then === 'tuck') tuck();
         else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece(); else if (a.then === 'button') greetButton();
-        else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true);
+        else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true); else if (a.then?.startsWith('waymark:')) readWaymark(a.then);
       } else {
         // the jetty is reached from its land end (two waypoints); elsewhere head straight for the
         // point, and if the pond or the bench is in the way and no progress is made, veer round it
@@ -830,7 +841,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     if (dir) {
       if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
-      if (['frog', 'shake', 'admire', 'cushion', 'measure', 'talk', 'button', 'hollow'].includes(cam.override)) cam.override = null;
+      if (['frog', 'shake', 'admire', 'cushion', 'measure', 'talk', 'button', 'hollow', 'waymark'].includes(cam.override)) cam.override = null;
       birdsong.hush(); angler.toldUntil = -1; greetT = 0;
       player.tucking = false;
       turnToward(player.w, dir, dt * 7);
@@ -911,6 +922,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       cam.heading = rotate(h, player.w.n, turn * Math.min(1, dt * 2.2));
     }
     if (cam.override === 'shake' && visit.time > shakeView.until) cam.override = null;
+    if (cam.override === 'waymark' && visit.time > reading.until) cam.override = null;
     // someone talking: round to one side of them, their face above the speech card and you off to the other side (D-089)
     if (greetT > 0) greetT -= dt;
     const greeting = greetT > 0 && player.mode === 'free' && !player.auto && cam.view === 'wander' && !button.flying;
@@ -923,7 +935,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once

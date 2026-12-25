@@ -60,6 +60,8 @@ The planet's size, movement, camera, layout and technical construction are open 
 
 **Longer walks (founder, December 25, 2026).** Enjoying the walk is part of the cozy, so the planet is a little over twice as wide as it first was, and its paths bend. The pace stays brisk ([D-127](decisions.md#d-127--a-bigger-planet-with-walks-worth-taking), [D-129](decisions.md#d-129--a-planet-with-room-for-every-place)).
 
+**Finding your way.** Getting a little lost is allowed. Signposts carved with pictures stand where the paths part, and knitted ribbons between them tell you the path carries on ([D-130](decisions.md#d-130--signposts-and-ribbons-on-the-paths)).
+
 ### The backbone loop
 
 The first four places form a loop: **cottage, fishing dock, stargazing hill, orchard, and home again.** The dock lantern appears as the player nears the pond. The telescope's silhouette draws them uphill. The orchard's rows make a recognisable way back.

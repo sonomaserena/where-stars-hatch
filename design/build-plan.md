@@ -148,12 +148,13 @@ The rest of the village, one person at a time, each with somewhere to be.
 | --- | --- | --- |
 | 6.1 | [The map](game-design.md#the-map), clickable. It comes first here, because this is when there are more places to find | **Planned.** Serena is happy for it to wait. The Cartographer brings the illustrated version when they arrive |
 | 6.2 | [The other eleven residents](game-design.md#the-wider-cast), each with a body, a page and their own way of looking back | **Partly built.** Five first sculpts. See **On the clock** |
-| 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Planned.** Their clearings are kept open on the planet. It's easy to get lost now, so the Wandering Path's signposts and lanterns are needed, not decoration ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)) |
+| 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Planned.** Their clearings are kept open on the planet. The Wandering Path is started, in 6.9 ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)) |
 | 6.4 | The Moon Garden's planting | **Planned.** With the Gardener |
 | 6.5 | [Questions worth asking](game-design.md#conversational-curiosity) for everyone | **Partly built.** The Angler and Mrs. Birdsong have theirs |
 | 6.6 | [Things to follow and find](game-design.md#curiosity-in-the-world), and village traditions | **Planned** |
 | 6.7 | The journal's second layer: the rainbow snail, the whispering tree, the music box | **Idea** |
 | 6.8 | [The Correspondence Book](game-design.md#the-correspondence-book): everyone's portrait, calling them on a strand of yarn, and seeing where they are ([D-123](decisions.md#d-123--the-correspondence-book-calls-and-finds-people)) | **Planned.** Needs the camera that keeps hold of someone, 2.4, and neighbours with days of their own, 4.7. The ideas are approved. The book is drawn and approved too, but the new parts still need drawing. Its letters and parcels come with 7.1 |
+| 6.9 | [The Wandering Path](game-design.md#more-places): signposts, ribbons and lanterns, so you can find your way ([D-130](decisions.md#d-130--signposts-and-ribbons-on-the-paths)) | **Partly built.** Four signposts and six ribbon posts are in the garden, waiting for Serena to see them. The hill's picture, a telescope, is new and needs her word. Lantern posts, stepping stones, seats and the rest of the sheet are still to make |
 
 ## Phase 7 · Letters and company
 

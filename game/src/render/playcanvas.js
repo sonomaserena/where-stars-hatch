@@ -16,6 +16,7 @@ import { groveStudio } from './grove.js';
 import { clothStudio } from './cloth.js';
 import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
+import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -268,6 +269,8 @@ export function createRenderer(canvas) {
     // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
     dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
+    // the signposts and ribbons (D-130)
+    async buildWaymarks(season, fetchFile) { const C = cloths(fetchFile); await C.need(WAYMARK_CLOTHS); C.season(season); return waymarkStudio(app, camera, fine, C, season, { layer: home, shade }); },
     // rain and snow, round the player (D-128)
     weather: weatherStudio(app, growing, app.scene.layers.getLayerByName('World')),
     // plain stand-in trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)

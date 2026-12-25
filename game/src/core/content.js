@@ -291,6 +291,13 @@ export const HINTS = {
 // a wet day (D-128). It's Mrs. Birdsong who's in
 export const WEATHER = { rain: 'It’s raining. There’s a window lit up on the hill.', snow: 'It’s snowing. There’s a window lit up on the hill.', rainOver: 'The rain has stopped.', snowOver: 'The snow has stopped.' };
 
+// the waymarks (LM-03, D-130): what you make of one when you stop to look. The boards themselves never have words
+export const WAYMARK_LINES = {
+  cottage: 'A fish for the dock, a telescope for the hill, and an apple for the orchard.', dock: 'A telescope for the hill, an apple for the orchard, and a house for home.',
+  hill: 'A fish for the dock, an apple for the orchard, and a house for home.', orchard: 'A fish for the dock, a telescope for the hill, and a house for home.',
+  ribbon: 'A knitted ribbon, tied in a good firm knot. The path carries on past here.',
+};
+
 export const GROWTH = {
   sleepy: n => `${n} yawns, so wide its ears go back. It blinks at you slowly, then looks towards home.`,
   waits: 'It sits down on the path to wait for you, eyes half shut.',

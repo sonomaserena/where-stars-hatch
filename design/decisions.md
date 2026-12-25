@@ -1209,3 +1209,16 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Accepted on Serena's phone, December 25, 2026:** "Everything runs smoothly and looks good." No lag at the Nest either. No frame rate was measured.
 - **Getting lost.** She went in circles for a while before she found Mrs. Birdsong, and said it's "not a bad thing": it shows the world is bigger, and makes the paths we add later "make more sense for being needed than just accessory." So the Wandering Path's signposts, ribbons and lanterns ([LM-03](../concept-art/engine/plans/LM-03-supplement-r01.md)) have a job to do.
 - **The path in snow.** Part of it was a fault: snow had buried the path so well that it couldn't be seen. It now lies thinner where people walk ([before, above, and after](look-check/2026-12-25-path-in-snow.jpg)).
+
+## D-130 · Signposts and ribbons on the paths
+
+**December 25, 2026.** Serena got lost on the bigger planet, liked that it could happen, and said yes to signposts. They're the Wandering Path's own, from its approved sheet ([LM-03](../concept-art/engine/plans/LM-03-supplement-r01.md)).
+
+- **Four signposts,** one where the paths part at the cottage, the dock, the hill and the orchard. Each has a board for each of the other three places, pointing the way you'd walk. For the place across the planet, that's the shorter way round.
+- **Pictures, never words:** a fish for the dock, an apple for the orchard and a round house with a curl of smoke for home. The sheet has no picture for the hill, so it has Mrs. Birdsong's telescope and a small star. **That one is an addition, and Serena hasn't seen it yet.**
+- **Six ribbon posts** between them, one on each short path and two on each long one. Wherever you stand on the path, at least one signpost or ribbon is near enough to show over the curve of the planet. A tree can still be in the way.
+- **Tap one** and the doll walks over, the view comes round to the front for a few seconds, and a line says what's there.
+- **They stand on free ground.** No tree or bush moved for them, and each has room in front for you to look at it.
+- **Made here,** in the wood, brass, knit and felt already in the garden. No Meshy credits were spent. Snow settles on them in winter. The ribbon's tails lift in the air, and hang still when motion is turned down.
+- **Not made yet,** from the same sheet: the lantern posts, stepping stones, stacked stones, lunch sign, seats and footprints in the snow. By night the signposts have only the garden's own light.
+- [Beside the sheet](look-check/2026-12-25-signposts-beside-their-sheet.jpg). Checked in a browser set to refuse what an iPhone refuses. **Not yet seen on Serena's phone.**

@@ -4,7 +4,7 @@ import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
 import { plantMeadow } from '../core/meadow.js';
 import { openGrove } from '../core/grove.js';
-import { NEST, RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
+import { NEST, WAYMARKS, RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
@@ -192,6 +192,8 @@ async function begin(g) {
   // the player's clothes and skin, in the cloths Serena approved. Until they come, or on the single-page build, the plain painted ones
   if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile, TRY ? toneOf(TRY.tone) : undefined)).then(dye => { parts.dye = dye; mark('dollDressed'); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile)).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
+  // the signposts and ribbons, in the same cloths, once the people are in (D-130)
+  if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
   mark('dollReady');
   // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
   // a stand-in for a page without his own model
@@ -667,6 +669,7 @@ function draw(f, dt = 1 / 60) {
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const c = window.__wsh.debugCam || f.camera;  // a fixed camera for local layout checks only
   R.setCamera(c.pos, c.target, c.up);
+  P.waymarks?.step(dt, reduced());
   const s = f.sky; P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });

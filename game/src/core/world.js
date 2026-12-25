@@ -259,6 +259,41 @@ function makeRoomForTheNest() {
   OBSTACLES.push([NEST.n, 2.5, 3.6], [NEST.at(0, -0.95), 2.9, 3.6], [NEST.at(SLIPPERS[0], SLIPPERS[1]), SLIPPERS[2]], ...BOULDERS.map(([x, z, k]) => [NEST.at(x, z), 0.42 * k]));
 }
 
+// The waymarks (LM-03, D-130): a signpost where the paths part at each place, and ribbon posts between, so there's always one in sight. They're
+// stood on free ground once everything has grown, so nothing moves for them. A board points along the way you'd walk, and to the
+// place it doesn't have a path to, the shorter way round.
+//   { kind: 'sign', at: the place, n, frame, boards: [{ to, side: 1 or -1, tilt }] }     { kind: 'ribbon', n, frame, look: which side to look from }
+export const WAYMARKS = [];
+const BOARDS = ['dock', 'hill', 'orchard', 'cottage'];      // from the top down, and home is always the lowest
+const wayLong = ways.map(w => w.points.slice(1).reduce((s, p, i) => s + dist(w.points[i], p), 0));
+/** So many metres along a leg of the path, from its start, or from its end if m is negative. */
+const along = (leg, m) => ways[leg].on(m < 0 ? 1 + m / wayLong[leg] : m / wayLong[leg]);
+function standWaymarks() {
+  WAYMARKS.length = 0;
+  const free = p => { const d = pathDistance(p); return d > 1.15 && d < 1.95 && !inClearing(p, 0.3) && !byTheSpruce(p) && dist(p, NEST.n) > 4.6 && dist(p, COTTAGE_DOOR) > 1.7 && OBSTACLES.every(([q, r, , water]) => dist(p, q) > r + (water ? 0.9 : 0.75)) && TREES.every(t => dist(p, t.n) > t.reach + 0.55) && BUSHES.every(b => dist(p, b.n) > 1.05); };
+  // and no tree or bush between it and where you'd be standing to read it
+  const seenFrom = (p, from) => { const to = tangent(from, p); return [0.9, 1.7, 2.5, 3.3].every(m => { const q = v.norm(v.add(p, v.mul(to, m / RADIUS))); return m > dist(p, from) || TREES.every(t => dist(q, t.n) > t.reach * 0.85 + 0.2) && BUSHES.every(b => dist(q, b.n) > 0.7); }); };
+  const facing = (n, to) => { const f = tangent(to, n); return { o: v.mul(n, RADIUS), r: v.cross(n, f), u: n, f }; };
+  LOOP.slice(0, 4).forEach((name, i) => {
+    const P = PLACES[name], ahead = i, back = (i + 3) % 4, ends = [along(ahead, 4), along(back, -4)]; let best = null;
+    for (let m = name === 'cottage' ? 4.6 : 2; m < 7; m += 0.3) for (let k = 0; k < 72; k++) { const f = frameAt(P, k / 36 * Math.PI), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (!free(p) || !seenFrom(p, P)) continue; const s = dist(p, ends[0]) + dist(p, ends[1]) + 0.4 * m; if (!best || s < best.s) best = { s, p }; }
+    if (!best) throw new Error('nowhere for the signpost at the ' + name);
+    // it stands square between the two ways, with its face to the place
+    const n = best.p, d1 = tangent(along(ahead, 8), n), d2 = tangent(along(back, -8), n), sq = v.cross(n, v.norm(v.sub(d1, d2))), frame = facing(n, v.add(n, v.mul(sq, v.dot(sq, tangent(P, n)) < 0 ? -1 : 1))), across = (i + 2) % 4, on = wayLong[ahead] + wayLong[(i + 1) % 4] <= wayLong[back] + wayLong[(i + 2) % 4];
+    const boards = BOARDS.filter(to => to !== name).map(to => { const j = LOOP.indexOf(to), forward = j === (i + 1) % 4 || j === across && on, d = forward ? d1 : d2, x = v.dot(d, frame.r), z = v.dot(d, frame.f); return { to, side: x < 0 ? -1 : 1, tilt: Math.max(-0.55, Math.min(0.55, Math.atan2(z, Math.abs(x)))) }; });
+    WAYMARKS.push({ kind: 'sign', at: name, n, frame, boards });
+  });
+  ways.forEach((w, leg) => { for (const t of wayLong[leg] > 26 ? [0.34, 0.66] : [leg ? 0.58 : 0.42]) {
+    let best = null; for (let m = -4; m <= 4; m += 0.25) for (const side of [1, -1]) for (const a of [1.2, 1.45, 1.7]) {
+      const q = w.on(t + m / wayLong[leg]), p = v.norm(v.add(q, v.mul(w.across, side * a / RADIUS))); if (!free(p)) continue; const F = facing(p, q), s = Math.abs(m) + a; if (best && s >= best.s) continue;
+      // room to stand and look at it, from one side or the other
+      const look = [1, -1].find(k => { const eye = v.norm(v.add(p, v.add(v.mul(F.f, 2.4 / RADIUS), v.mul(F.r, -0.45 * k / RADIUS)))); return TREES.every(t => dist(eye, t.n) > t.reach + 0.2) && BUSHES.every(b => dist(eye, b.n) > 0.8); }); if (look) best = { s, p, q, look };
+    }
+    if (!best) throw new Error('nowhere for a ribbon'); WAYMARKS.push({ kind: 'ribbon', leg, look: best.look, n: best.p, frame: facing(best.p, best.q) });
+  } });
+  for (const w of WAYMARKS) OBSTACLES.push([w.n, 0.14]);
+}
+
 // The scenery as three meshes: lit (ordinary materials), glow (lanterns and windows, which light up
 // toward dusk) and water (the pond, drawn with a soft sheen).
 // seatFront: where the seat of Mrs. Birdsong's chair starts, behind the place her heels stand (her second body needs it further back)
@@ -561,7 +596,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   TREES.push({ n: SPRUCE.n, kind: 'nightcap', turn: SPRUCE.turn, high: SPRUCE.high, crown: SIZES.nightcap.crown * SPRUCE.high, reach: SIZES.nightcap.reach * SPRUCE.high, lit: true, front: SPRUCE.front });
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
-  makeRoomForTheNest();
+  makeRoomForTheNest(); standWaymarks();
   // plain round stand-ins, for a page that has no trees of its own or hasn't got them yet
   const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2, mitten: P.fir, nightcap: P.fir };
   const roundTree = t => {
