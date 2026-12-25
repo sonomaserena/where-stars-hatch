@@ -14,7 +14,7 @@
   },
   "plans": {
    "count": 239,
-   "sha256": "3c6d0682e026381dc46e08febf6a0369bb4d287262a061ee1a483d121ba52b0f"
+   "sha256": "a6f54bb14bcff5e751f613f6a54c45597b87d2a2fb3037d06578d071f75dac80"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -2849,8 +2849,8 @@
     {
      "id": "SKY-003-overview-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": "2026-12-25",
+     "status": "approved",
+     "statusDate": null,
      "path": "concept-art/engine/plans/SKY-003-overview-r01.md",
      "review": null
     }
@@ -4264,8 +4264,8 @@
     {
      "id": "PRP-024-neighbours-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": "2026-12-25",
+     "status": "approved",
+     "statusDate": null,
      "path": "concept-art/engine/plans/PRP-024-neighbours-r01.md",
      "review": null
     }
@@ -5190,7 +5190,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 34
+   "info": 36
   },
   "issues": [
    {
@@ -5430,6 +5430,20 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (superseded) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "PRP-024-neighbours",
+    "text": "Plan PRP-024-neighbours-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "SKY-003-overview",
+    "text": "Plan SKY-003-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

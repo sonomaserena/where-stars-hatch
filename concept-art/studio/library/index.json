@@ -85003,8 +85003,8 @@
    "revision": 1,
    "category": "prop",
    "title": "The Correspondence Book — neighbours",
-   "status": "awaiting-approval",
-   "statusDate": "2026-12-25",
+   "status": "approved",
+   "statusDate": null,
    "markdown": "concept-art/engine/plans/PRP-024-neighbours-r01.md",
    "json": "concept-art/engine/plans/PRP-024-neighbours-r01.json",
    "references": [
@@ -85073,13 +85073,13 @@
      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
     }
    ],
-   "brief": "PRP-024-r01 · The Correspondence Book — neighbours\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/PRP-024-book-and-interface-r01-page-1.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/COL-046-overview-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-02-mrs-birdsong.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-01-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-19-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-24-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/wardrobe/CH-10-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/companions/CH-05-hatchling-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-001-interior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-018-exterior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/LM-10-quiet-places.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/game-design.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/starpost.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/decisions.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/engine/coverage.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/studio/templates/system-study.layout.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nTurnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.\nidentity: The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.\nmaterials: Indigo cloth, parchment, red ribbon, brass, felt portraits in stitched hoops, dented tin, rose yarn, honey wood.\nscale: The cup fits a doll's mitten. Portraits are thumb-sized on the page and large on a neighbour's own page. Proportions only.\nstates: Here, busy, away; yarn slack and tight; portrait full and empty; message playing; away slip; calling home.\nclearances: The strand never crosses a face. The speech card stays in the bottom third. Buttons stay clear of the phone's edges.\nvariation: One page for each neighbour met, in the same pattern. Stationery and message change with the person. A real person's page has letters and gifts only.\nsourceStatus: Direction approved by the founder (D-123). Plan awaiting the founder's approval. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "brief": "PRP-024-r01 · The Correspondence Book — neighbours\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/PRP-024-book-and-interface-r01-page-1.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/COL-046-overview-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-02-mrs-birdsong.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-01-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-19-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-24-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/wardrobe/CH-10-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/companions/CH-05-hatchling-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-001-interior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-018-exterior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/LM-10-quiet-places.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/game-design.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/starpost.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/decisions.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/engine/coverage.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/studio/templates/system-study.layout.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nTurnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.\nidentity: The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.\nmaterials: Indigo cloth, parchment, red ribbon, brass, felt portraits in stitched hoops, dented tin, rose yarn, honey wood.\nscale: The cup fits a doll's mitten. Portraits are thumb-sized on the page and large on a neighbour's own page. Proportions only.\nstates: Here, busy, away; yarn slack and tight; portrait full and empty; message playing; away slip; calling home.\nclearances: The strand never crosses a face. The speech card stays in the bottom third. Buttons stay clear of the phone's edges.\nvariation: One page for each neighbour met, in the same pattern. Stationery and message change with the person. A real person's page has letters and gifts only.\nsourceStatus: Direction approved by the founder (D-123). Plan approved by the founder on 2026-12-25. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
    "briefError": null,
    "purpose": "neighbours",
    "assignment": "PRP-024-neighbours",
    "sha256": {
-    "json": "875e1388f40bd8124e89f389bfa7bc4e3b9df8d03dd4850e3923cd11b9825b66",
-    "markdown": "2249defef10f7ede06f67a9dc5d3cf9fe04e6f9f67f254ba74785640c2126de5"
+    "json": "ad475d5dfa216280f2b5dd0ea205b5eaf9446440177a873968ff89ad72d74cac",
+    "markdown": "789659c8cd201f91961143928945845414b6f44eb86952723f720404c47987d6"
    },
    "spec": {
     "identity": "The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.",
@@ -85088,7 +85088,7 @@
     "states": "Here, busy, away; yarn slack and tight; portrait full and empty; message playing; away slip; calling home.",
     "clearances": "The strand never crosses a face. The speech card stays in the bottom third. Buttons stay clear of the phone's edges.",
     "variation": "One page for each neighbour met, in the same pattern. Stationery and message change with the person. A real person's page has letters and gifts only.",
-    "sourceStatus": "Direction approved by the founder (D-123). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+    "sourceStatus": "Direction approved by the founder (D-123). Plan approved by the founder on 2026-12-25. Nothing generated or spent, no game change."
    },
    "palette": [
     {
@@ -85134,13 +85134,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/PRP-024-neighbours-r01.guide.json",
-    "sha256": "4755a9c74559ed78818500d6a4e65b4a09c416aae110180a058f11c7d791c130",
+    "sha256": "be2cffe98894b734c3e823ade0c46f972113bb5a3234e6fb9b1f081b29a19361",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "PRP-024-neighbours-r01",
-     "planSha256": "2249defef10f7ede06f67a9dc5d3cf9fe04e6f9f67f254ba74785640c2126de5",
+     "planSha256": "789659c8cd201f91961143928945845414b6f44eb86952723f720404c47987d6",
      "family": "system-study@1",
      "author": "Claude Code",
      "layout": {
@@ -85267,7 +85267,7 @@
      "text": {
       "system.header.title": "PRP-024 — The Correspondence Book: Neighbours",
       "system.header.kicker": "HOLD THE CUP TO YOUR EAR · R01",
-      "system.footer.status": "PRP-024 neighbours r01 · layout provisional.",
+      "system.footer.status": "PRP-024 neighbours r01 · approved plan · layout provisional.",
       "system.sidebar.system-text": "The book's Contacts, grown into the neighbours' phone book.",
       "system.sidebar.rules-text": "It never says when they'll be back, and never shows whether a real person is about.",
       "system.sidebar.read-text": "Tight yarn means someone's there. An empty portrait means they're away.",
@@ -86256,8 +86256,8 @@
    "revision": 1,
    "category": "cosmos",
    "title": "The company in the sky — overview",
-   "status": "awaiting-approval",
-   "statusDate": "2026-12-25",
+   "status": "approved",
+   "statusDate": null,
    "markdown": "concept-art/engine/plans/SKY-003-overview-r01.md",
    "json": "concept-art/engine/plans/SKY-003-overview-r01.json",
    "references": [
@@ -86294,13 +86294,13 @@
      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
     }
    ],
-   "brief": "SKY-003-r01 · The company in the sky — overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nexperiments/little-universe/morning.jpg@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nexperiments/little-universe/night.jpg@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-02-mrs-birdsong.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-001-exterior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/game-design.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/decisions.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/engine/coverage.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/studio/templates/collection-lineup.layout.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nFixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.\nidentity: Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.\nmaterials: Fuzzy and needled felt, wound yarn, crocheted lace, wool pom-pom, rust corduroy, quilted satin, combed unspun wool, brass.\nscale: Picture sizes only. Jupiter largest, Mercury and Pluto smallest. Telescope nearly as tall as the cottage. Settled on the phone.\nstates: Dozing, one eye open, five moods for the two stars, the cloud parting, everyone asleep, a comet passing.\nclearances: Nothing crosses the cottage outline. The sky behind the house is dim and plain. The tether never tangles with the washing.\nvariation: One big neighbour, one or two small ones and the Moon at a time, changing by night. Star and galaxy colours follow the pair. The Moon keeps the real phase.\nsourceStatus: Mock-ups agreed by the founder (D-122). Plan awaiting the founder's approval. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "brief": "SKY-003-r01 · The company in the sky — overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nexperiments/little-universe/morning.jpg@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nexperiments/little-universe/night.jpg@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-02-mrs-birdsong.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-001-exterior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/game-design.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/decisions.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/engine/coverage.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/studio/templates/collection-lineup.layout.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nFixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.\nidentity: Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.\nmaterials: Fuzzy and needled felt, wound yarn, crocheted lace, wool pom-pom, rust corduroy, quilted satin, combed unspun wool, brass.\nscale: Picture sizes only. Jupiter largest, Mercury and Pluto smallest. Telescope nearly as tall as the cottage. Settled on the phone.\nstates: Dozing, one eye open, five moods for the two stars, the cloud parting, everyone asleep, a comet passing.\nclearances: Nothing crosses the cottage outline. The sky behind the house is dim and plain. The tether never tangles with the washing.\nvariation: One big neighbour, one or two small ones and the Moon at a time, changing by night. Star and galaxy colours follow the pair. The Moon keeps the real phase.\nsourceStatus: Mock-ups agreed by the founder (D-122). Plan approved by the founder on 2026-12-25. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
    "briefError": null,
    "purpose": "overview",
    "assignment": "SKY-003-overview",
    "sha256": {
-    "json": "ef5590d38d95378831261347600ab3298c057ebb054cafa51d456bdb8c73fbf8",
-    "markdown": "fb362cea444c57c11a9b42877f64e3778df2c7d18b0b94bcf6d33530ef7bd358"
+    "json": "22e5a1610c4dd174652fa5a09ae6cfc5cc1ca837681720cc2556db089b277091",
+    "markdown": "9fbefc5e5fe2591151c63bd053279806f22236282d3b600e625f3a4cb923dd59"
    },
    "spec": {
     "identity": "Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.",
@@ -86309,7 +86309,7 @@
     "states": "Dozing, one eye open, five moods for the two stars, the cloud parting, everyone asleep, a comet passing.",
     "clearances": "Nothing crosses the cottage outline. The sky behind the house is dim and plain. The tether never tangles with the washing.",
     "variation": "One big neighbour, one or two small ones and the Moon at a time, changing by night. Star and galaxy colours follow the pair. The Moon keeps the real phase.",
-    "sourceStatus": "Mock-ups agreed by the founder (D-122). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+    "sourceStatus": "Mock-ups agreed by the founder (D-122). Plan approved by the founder on 2026-12-25. Nothing generated or spent, no game change."
    },
    "palette": [
     {
@@ -86355,13 +86355,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/SKY-003-overview-r01.guide.json",
-    "sha256": "ee2f8104fd38d91a5db20094f7e9457dd1a7beb034574c0deee6ae2decebc7c8",
+    "sha256": "f21726c17dfe0d2c048a6a13f3b9d535946a4c7e004035d1a65be561853f831d",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "SKY-003-overview-r01",
-     "planSha256": "fb362cea444c57c11a9b42877f64e3778df2c7d18b0b94bcf6d33530ef7bd358",
+     "planSha256": "9fbefc5e5fe2591151c63bd053279806f22236282d3b600e625f3a4cb923dd59",
      "family": "collection-lineup@1",
      "author": "Claude Code",
      "layout": {
@@ -86446,7 +86446,7 @@
      "text": {
       "lineup.header.title": "SKY-003 — The Company in the Sky",
       "lineup.header.kicker": "MOSTLY ASLEEP · R01",
-      "lineup.footer.status": "SKY-003 overview r01 · sizes provisional.",
+      "lineup.footer.status": "SKY-003 overview r01 · approved plan · sizes provisional.",
       "lineup.sidebar.collection-text": "The neighbours you see when you look at your planet from far away.",
       "lineup.sidebar.shared-text": "All out of one sewing basket. Most of them doze.",
       "lineup.sidebar.differences-text": "One cloth and one outline each, so they're known when small.",

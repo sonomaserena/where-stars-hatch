@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "SKY-003-overview-r01",
-  "planSha256": "fb362cea444c57c11a9b42877f64e3778df2c7d18b0b94bcf6d33530ef7bd358",
+  "planSha256": "9fbefc5e5fe2591151c63bd053279806f22236282d3b600e625f3a4cb923dd59",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {
@@ -87,7 +87,7 @@
   "text": {
     "lineup.header.title": "SKY-003 — The Company in the Sky",
     "lineup.header.kicker": "MOSTLY ASLEEP · R01",
-    "lineup.footer.status": "SKY-003 overview r01 · sizes provisional.",
+    "lineup.footer.status": "SKY-003 overview r01 · approved plan · sizes provisional.",
     "lineup.sidebar.collection-text": "The neighbours you see when you look at your planet from far away.",
     "lineup.sidebar.shared-text": "All out of one sewing basket. Most of them doze.",
     "lineup.sidebar.differences-text": "One cloth and one outline each, so they're known when small.",

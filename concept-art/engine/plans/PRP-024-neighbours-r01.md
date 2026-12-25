@@ -1,6 +1,6 @@
 # PRP-024 — The Correspondence Book | Neighbours r01
 
-- Status: `awaiting-approval` (2026-12-25). Drafted by Claude Code after the founder asked to "do the rest of the concept sheet plans first". Nothing is generated until she approves this revision.
+- Status: `approved` by the founder on 2026-12-25: "Yes I approve both plans". The approved text is commit `63b9e26`. Drafted by Claude Code the same day after she asked to "do the rest of the concept sheet plans first". Plan approval is not artwork acceptance, fit validation or authorization to spend.
 - Assignment: `PRP-024-neighbours`, system sheet, required; category prop; Studio family `system-study@1`, both pages.
 - Intended output: one two-page Studio concept; proposed destination `concept-art/places/PRP-024-neighbours-r01.png` and `-page-2.png`.
 - Previous revision: none. It adds to the accepted [book and interface](PRP-024-book-and-interface-r01.md) and [Starpost](PRP-024-starpost-system-r01.md) sheets and redraws neither.
@@ -110,4 +110,4 @@ Seven warm storybook paintings about an old-fashioned way to call your neighbour
 
 ## Handoff
 
-Awaiting the founder's approval of this revision. After it, record her words in the Status line, run the plan kit again, and paint from the references above. The accepted book and Starpost sheets don't change. No artwork made, nothing spent, no change to the game.
+Approved and ready to paint from the references above. Show the founder the finished pages, and file them only on her approval. The accepted book and Starpost sheets don't change. No artwork made, nothing spent, no change to the game.

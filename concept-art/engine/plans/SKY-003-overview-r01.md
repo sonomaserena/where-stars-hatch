@@ -1,6 +1,6 @@
 # SKY-003 — The Company in the Sky | Overview r01
 
-- Status: `awaiting-approval` (2026-12-25). Drafted by Claude Code after the founder asked to "do the rest of the concept sheet plans first". Nothing is generated until she approves this revision.
+- Status: `approved` by the founder on 2026-12-25: "Yes I approve both plans". The approved text is commit `63b9e26`. Drafted by Claude Code the same day after she asked to "do the rest of the concept sheet plans first". Plan approval is not artwork acceptance, fit validation or authorization to spend.
 - Assignment: `SKY-003-overview`, group sheet, required; category cosmos; Studio family `collection-lineup@1`, both pages.
 - Intended output: one two-page Studio concept; proposed destination `concept-art/environment/SKY-003-overview-r01.png` and `-page-2.png`.
 - Previous revision: none.
@@ -123,4 +123,4 @@ A sleepy company of handmade neighbours in a violet wool sky, each made from som
 
 ## Handoff
 
-Awaiting the founder's approval of this revision. After it, record her words in the Status line, run the plan kit again, and paint from the references above. The two mock-ups aren't in the Studio's library, so attach both files by hand. They stay as they are. No artwork made, nothing spent, no change to the game.
+Approved and ready to paint from the references above. Show the founder the finished pages, and file them only on her approval. The two mock-ups aren't in the Studio's library, so attach both files by hand. They stay as they are. No artwork made, nothing spent, no change to the game.
