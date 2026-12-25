@@ -1423,6 +1423,15 @@
       ]
     },
     {
+      "id": "SKY-003",
+      "name": "The company in the sky",
+      "category": "cosmos",
+      "kind": "family",
+      "identityStatus": "reserved",
+      "specification": "design/game-design.md",
+      "note": "Who you see around the planet from far away (D-122): the planets, the Moon and its station, the astronaut, the Starpost ship, a comet and the pair's two stars. Nothing here can be tapped."
+    },
+    {
       "id": "ARC-012",
       "name": "Loft staircase and railing",
       "category": "architecture",
@@ -5802,6 +5811,24 @@
       "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Unknown-time plain sky means unknown chart time, not stopping real day/night or hiding valid astronomy; text 'no sun/moon time tell' is symbolic layer only. Ring and ground inlay are enormous compared with subtle Wander goal, use restrained optional sky overlay and preserve canonical existing cottage/ground. Shared scene adds heart plaques which could imply romance; do not require hearts or romantic framing for all connections. Shows solo vs shared rather than two distinct synthetic derived pair profiles or expansive Little Universe framing; retain those production checks. No astrological inference, prediction or score from art, no raw birth data. Concept art only; runtime/production validation remain open."
     },
     {
+      "id": "SKY-003-overview",
+      "code": "SKY-003",
+      "purpose": "overview",
+      "category": "cosmos",
+      "subjects": [
+        "SKY-003"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/SKY-003-overview-r01.md"
+      ],
+      "specification": "design/game-design.md",
+      "note": "The company in the sky at one glance, and how the two stars behave. Follows the two Little Universe mock-ups."
+    },
+    {
       "id": "ARC-001-blueprint",
       "code": "ARC-001",
       "purpose": "blueprint",
@@ -7352,6 +7379,24 @@
         "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
         "concept-art/places/PRP-024-book-and-interface-r01-page-2.png"
       ]
+    },
+    {
+      "id": "PRP-024-neighbours",
+      "code": "PRP-024",
+      "purpose": "neighbours",
+      "category": "prop",
+      "subjects": [
+        "PRP-024"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-024-neighbours-r01.md"
+      ],
+      "specification": "design/game-design.md",
+      "note": "The book as the neighbours' phone book (D-123): portraits, tin cups on yarn, seeing where they are, and what shows when they're away. Adds to the accepted book sheet."
     },
     {
       "id": "PRP-029-fold-and-flight",

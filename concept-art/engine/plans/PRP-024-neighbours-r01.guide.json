@@ -1,0 +1,357 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "PRP-024-neighbours-r01",
+  "planSha256": "2249defef10f7ede06f67a9dc5d3cf9fe04e6f9f67f254ba74785640c2126de5",
+  "family": "system-study@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "cases": 6,
+      "comparison": 2,
+      "materials": 8,
+      "conditions": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.",
+  "swatches": {
+    "system.materials.swatch-1": {
+      "name": "Indigo cloth",
+      "hex": "#2B3A5E",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-2": {
+      "name": "Parchment",
+      "hex": "#F5E6CC",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-3": {
+      "name": "Brass",
+      "hex": "#C9A84B",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-4": {
+      "name": "Ribbon red",
+      "hex": "#C96A4E",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-5": {
+      "name": "Rose yarn",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014, accepted; proposed for the strand"
+    },
+    "system.materials.swatch-6": {
+      "name": "Tin",
+      "hex": "#AEB1AE",
+      "valueSource": "Chosen by eye; not final"
+    },
+    "system.materials.swatch-7": {
+      "name": "Sage linen",
+      "hex": "#7A8B5A",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-8": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001, approved"
+    }
+  },
+  "references": [
+    {
+      "id": "book",
+      "path": "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+      "role": "Accepted indigo book. Match the cover, pages and ribbon. Ignore the animal contacts, the phone and the tablet.",
+      "required": true
+    },
+    {
+      "id": "stationery",
+      "path": "concept-art/places/COL-046-overview-r01.png",
+      "role": "Accepted stationery papers. Style only. Ignore all lettering.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Approved Mrs. Birdsong. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "angler",
+      "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "role": "Approved Angler and their straw hat with a teal ribbon. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "mothkeeper",
+      "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+      "role": "Approved Mothkeeper, for the portrait.",
+      "required": true
+    },
+    {
+      "id": "peregrine",
+      "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+      "role": "Approved Peregrine, for the portrait.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Approved player doll. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "bear",
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "role": "Accepted bear hatchling. Match exactly. No wings.",
+      "required": true
+    },
+    {
+      "id": "hearth",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Approved cottage hearth.",
+      "required": true
+    },
+    {
+      "id": "nest",
+      "path": "concept-art/places/ARC-018-exterior-r01.png",
+      "role": "The Nest, Mrs. Birdsong's house.",
+      "required": true
+    },
+    {
+      "id": "gate",
+      "path": "concept-art/places/LM-10-quiet-places.png",
+      "role": "Nettle's garden gate.",
+      "required": false
+    }
+  ],
+  "text": {
+    "system.header.title": "PRP-024 — The Correspondence Book: Neighbours",
+    "system.header.kicker": "HOLD THE CUP TO YOUR EAR · R01",
+    "system.footer.status": "PRP-024 neighbours r01 · layout provisional.",
+    "system.sidebar.system-text": "The book's Contacts, grown into the neighbours' phone book.",
+    "system.sidebar.rules-text": "It never says when they'll be back, and never shows whether a real person is about.",
+    "system.sidebar.read-text": "Tight yarn means someone's there. An empty portrait means they're away.",
+    "system.sidebar.sources-text": "PRP-024 neighbours r01 · source 0a43ce3 · PRP-024, COL-046, CH-01, CH-02, CH-19, CH-24 · D-123, D-122, D-030.",
+    "system.cases.note": "What you see, and what you don't",
+    "conditions.production-notes.text": "Every call is written ahead. A message you leave is answered later by letter. Nobody is moved by being looked at."
+  },
+  "groups": {},
+  "panels": {
+    "system.overview.overview": {
+      "mode": "generate",
+      "label": "Someone picks up",
+      "required": true,
+      "subject": "A wide late-afternoon view across the curve of the small grassy planet: at the left the player in their lavender jumper stands by the path with a dented tin cup held to one ear, smiling; a strand of rose yarn runs from the cup, pulled perfectly straight, just above the grass and daisies and over the hill; at the far right Mrs. Birdsong sits in her wooden chair with the other cup at her ear, knitting in her lap, already talking with one finger raised.",
+      "purpose": "Someone picks up",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "player",
+        "birdsong"
+      ],
+      "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio."
+    },
+    "system.diagram.diagram": {
+      "mode": "supplied",
+      "label": "One neighbour's page",
+      "required": true,
+      "subject": "The player's phone upright, showing one page of the book: the round felt portrait large at the top, the name and one short line about their day beneath, then three wide buttons, Call, See where they are, Write. A note points to the portrait: tap to look closer.",
+      "purpose": "One neighbour's page",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    },
+    "system.cases.case-1": {
+      "mode": "generate",
+      "label": "Everyone you've met",
+      "required": true,
+      "subject": "The indigo book open on a wooden table, six round felt portraits in stitched hoops sewn to the parchment page, the Angler in their straw hat, Mrs. Birdsong with her buns and brass glasses, the Mothkeeper with beaded locs, Peregrine in the patchwork coat, and two hoops still empty with only a faint chalk circle; the red ribbon lies across, a pressed daisy in the corner.",
+      "purpose": "Everyone you've met",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book",
+        "angler",
+        "birdsong",
+        "mothkeeper",
+        "peregrine"
+      ],
+      "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-2": {
+      "mode": "generate",
+      "label": "There they are",
+      "required": true,
+      "subject": "Looking down past the tops of round trees to the pond, where the Angler sits on the end of the little wooden dock with their line in the water, quite unaware, evening light, the player a tiny figure on the path far behind.",
+      "purpose": "There they are",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "angler",
+        "player"
+      ],
+      "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-3": {
+      "mode": "generate",
+      "label": "Away for now",
+      "required": true,
+      "subject": "Two round felt portraits in stitched hoops, close up side by side, with nobody in them: in one an empty wooden chair with rose knitting and two needles left on the seat, in the other a woven straw hat with a teal ribbon hanging on a wooden peg.",
+      "purpose": "Away for now",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "birdsong",
+        "angler"
+      ],
+      "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-4": {
+      "mode": "generate",
+      "label": "It's already started",
+      "required": true,
+      "subject": "Mrs. Birdsong at a small table in the Nest pouring tea and chatting happily to the teapot, a dented tin cup with rose yarn lying forgotten at her elbow, tipped toward her and catching every word.",
+      "purpose": "It's already started",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "birdsong",
+        "nest"
+      ],
+      "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-5": {
+      "mode": "generate",
+      "label": "An away slip",
+      "required": true,
+      "subject": "The open book with a sealed letter tucked under its red ribbon and two small cards resting on top, one cream with a pressed lavender sprig, one sage linen with a tiny embroidered reed, each tied with thread, blank where writing would be.",
+      "purpose": "An away slip",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book",
+        "stationery"
+      ],
+      "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-6": {
+      "mode": "generate",
+      "label": "Calling home",
+      "required": true,
+      "subject": "Inside the cottage by the lit hearth, the small honey-coloured bear hatchling on a low wooden table with its whole muzzle pushed into a tin cup, eyes crossed with interest, one paw about to nudge the cup off the edge, rose yarn trailing away toward the door.",
+      "purpose": "Calling home",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "bear",
+        "hearth"
+      ],
+      "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.comparison.compare-1": {
+      "mode": "supplied",
+      "label": "Here, busy or away",
+      "required": true,
+      "subject": "The same page three times. Here: all three buttons ready. Busy: all three ready, with a line saying what they're in the middle of. Away: the empty portrait, Away for now, See where they are greyed out, Call and Write still ready.",
+      "purpose": "Here, busy or away",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    },
+    "system.comparison.compare-2": {
+      "mode": "supplied",
+      "label": "A neighbour or a real person",
+      "required": true,
+      "subject": "Two pages. A neighbour's has Call, See where they are and Write. The other player's has Write and Send a gift, and nothing that says whether they're about.",
+      "purpose": "A neighbour or a real person",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    },
+    "conditions.conditions.condition-1": {
+      "mode": "supplied",
+      "label": "How far the view goes",
+      "required": true,
+      "subject": "Three stopping places: out in the open it settles beside them; when Mrs. Birdsong is indoors it stops outside at her lit window; with Nettle it stops at the gate.",
+      "purpose": "How far the view goes",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "nest",
+        "gate"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    },
+    "conditions.conditions.condition-2": {
+      "mode": "supplied",
+      "label": "Back to me",
+      "required": true,
+      "subject": "The view leaving the player, crossing the trees and settling, then two ways home: the Back to me button, or a push of the stick. The player's figure hasn't moved.",
+      "purpose": "Back to me",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    },
+    "conditions.conditions.condition-3": {
+      "mode": "supplied",
+      "label": "While you're talking",
+      "required": true,
+      "subject": "The phone upright during a call: the garden above, and the small speech card with the neighbour's portrait in the bottom third, never higher.",
+      "purpose": "While you're talking",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    },
+    "conditions.conditions.condition-4": {
+      "mode": "supplied",
+      "label": "With motion reduced",
+      "required": true,
+      "subject": "The yarn shown already tight, and the view changing with one gentle fade in place of the journey.",
+      "purpose": "With motion reduced",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    },
+    "conditions.conditions.condition-5": {
+      "mode": "supplied",
+      "label": "What the book never does",
+      "required": true,
+      "subject": "Crossed out in a row: a green dot, a count of missed calls, a date they'll be back, a ringing bell, a list ranking your friends.",
+      "purpose": "What the book never does",
+      "from": "PRP-024 neighbours plan §4",
+      "references": [
+        "book"
+      ],
+      "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+    }
+  },
+  "open": [
+    "the final words on the buttons and slips are written in the game's own voice when it's built.",
+    "button sizes and spacing are settled on the founder's phone.",
+    "only four neighbours' portraits are drawn here. The rest are made from their own sheets, the same way."
+  ]
+}

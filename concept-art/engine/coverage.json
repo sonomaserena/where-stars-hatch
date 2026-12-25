@@ -86,7 +86,7 @@
   "prop": {
     "category": "Everyday props",
     "referenceIndex": "LM-08, CF-05A",
-    "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI, stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md).",
+    "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI and its neighbours page (D-123), stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md).",
     "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.",
     "status": "reference indexed; production coverage open"
   },
@@ -128,7 +128,7 @@
   "cosmos": {
     "category": "Sky and symbolic cosmos",
     "referenceIndex": "CF-04",
-    "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens",
+    "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens; SKY-003 the company in the sky (D-122)",
     "panels": "Fixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.",
     "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },

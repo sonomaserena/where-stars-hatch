@@ -4222,6 +4222,7 @@
    },
    "plans": [
     "PRP-024-book-and-interface-r01",
+    "PRP-024-neighbours-r01",
     "PRP-024-starpost-system-r01"
    ],
    "registerRefs": [
@@ -4251,6 +4252,7 @@
    },
    "plans": [
     "PRP-024-book-and-interface-r01",
+    "PRP-024-neighbours-r01",
     "PRP-024-starpost-system-r01"
    ],
    "registerRefs": [
@@ -9425,6 +9427,7 @@
    },
    "plans": [
     "PRP-024-book-and-interface-r01",
+    "PRP-024-neighbours-r01",
     "PRP-024-starpost-system-r01"
    ],
    "registerRefs": [
@@ -9458,6 +9461,7 @@
    },
    "plans": [
     "PRP-024-book-and-interface-r01",
+    "PRP-024-neighbours-r01",
     "PRP-024-starpost-system-r01"
    ],
    "registerRefs": [
@@ -84994,6 +84998,504 @@
    "guide": null
   },
   {
+   "id": "PRP-024-neighbours-r01",
+   "code": "PRP-024",
+   "revision": 1,
+   "category": "prop",
+   "title": "The Correspondence Book — neighbours",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-25",
+   "markdown": "concept-art/engine/plans/PRP-024-neighbours-r01.md",
+   "json": "concept-art/engine/plans/PRP-024-neighbours-r01.json",
+   "references": [
+    {
+     "path": "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/places/COL-046-overview-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/places/ARC-001-interior-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/places/ARC-018-exterior-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/places/LM-10-quiet-places.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "design/starpost.md",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/studio/templates/system-study.layout.json",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    }
+   ],
+   "brief": "PRP-024-r01 · The Correspondence Book — neighbours\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/places/PRP-024-book-and-interface-r01-page-1.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/COL-046-overview-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-02-mrs-birdsong.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-01-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-19-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-24-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/wardrobe/CH-10-identity-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/companions/CH-05-hatchling-turnaround-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-001-interior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-018-exterior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/LM-10-quiet-places.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/game-design.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/starpost.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/decisions.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/engine/coverage.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/studio/templates/system-study.layout.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nTurnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.\nidentity: The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.\nmaterials: Indigo cloth, parchment, red ribbon, brass, felt portraits in stitched hoops, dented tin, rose yarn, honey wood.\nscale: The cup fits a doll's mitten. Portraits are thumb-sized on the page and large on a neighbour's own page. Proportions only.\nstates: Here, busy, away; yarn slack and tight; portrait full and empty; message playing; away slip; calling home.\nclearances: The strand never crosses a face. The speech card stays in the bottom third. Buttons stay clear of the phone's edges.\nvariation: One page for each neighbour met, in the same pattern. Stationery and message change with the person. A real person's page has letters and gifts only.\nsourceStatus: Direction approved by the founder (D-123). Plan awaiting the founder's approval. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "neighbours",
+   "assignment": "PRP-024-neighbours",
+   "sha256": {
+    "json": "875e1388f40bd8124e89f389bfa7bc4e3b9df8d03dd4850e3923cd11b9825b66",
+    "markdown": "2249defef10f7ede06f67a9dc5d3cf9fe04e6f9f67f254ba74785640c2126de5"
+   },
+   "spec": {
+    "identity": "The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.",
+    "materials": "Indigo cloth, parchment, red ribbon, brass, felt portraits in stitched hoops, dented tin, rose yarn, honey wood.",
+    "scale": "The cup fits a doll's mitten. Portraits are thumb-sized on the page and large on a neighbour's own page. Proportions only.",
+    "states": "Here, busy, away; yarn slack and tight; portrait full and empty; message playing; away slip; calling home.",
+    "clearances": "The strand never crosses a face. The speech card stays in the bottom third. Buttons stay clear of the phone's edges.",
+    "variation": "One page for each neighbour met, in the same pattern. Stationery and message change with the person. A real person's page has letters and gifts only.",
+    "sourceStatus": "Direction approved by the founder (D-123). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+   },
+   "palette": [
+    {
+     "name": "Indigo cloth",
+     "hex": "#2B3A5E",
+     "basis": "Printed on the accepted book sheet"
+    },
+    {
+     "name": "Parchment",
+     "hex": "#F5E6CC",
+     "basis": "Printed on the accepted book sheet"
+    },
+    {
+     "name": "Brass",
+     "hex": "#C9A84B",
+     "basis": "Printed on the accepted book sheet"
+    },
+    {
+     "name": "Ribbon red",
+     "hex": "#C96A4E",
+     "basis": "Printed on the accepted book sheet"
+    },
+    {
+     "name": "Rose yarn",
+     "hex": "#D49A9C",
+     "basis": "COL-014, accepted; proposed for the strand"
+    },
+    {
+     "name": "Tin",
+     "hex": "#AEB1AE",
+     "basis": "Chosen by eye; not final"
+    },
+    {
+     "name": "Sage linen",
+     "hex": "#7A8B5A",
+     "basis": "Printed on the accepted book sheet"
+    },
+    {
+     "name": "Honey wood",
+     "hex": "#ECA140",
+     "basis": "ARC-001, approved"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/PRP-024-neighbours-r01.guide.json",
+    "sha256": "4755a9c74559ed78818500d6a4e65b4a09c416aae110180a058f11c7d791c130",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "PRP-024-neighbours-r01",
+     "planSha256": "2249defef10f7ede06f67a9dc5d3cf9fe04e6f9f67f254ba74785640c2126de5",
+     "family": "system-study@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "cases": 6,
+       "comparison": 2,
+       "materials": 8,
+       "conditions": 5
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.",
+     "swatches": {
+      "system.materials.swatch-1": {
+       "name": "Indigo cloth",
+       "hex": "#2B3A5E",
+       "valueSource": "Printed on the accepted book sheet"
+      },
+      "system.materials.swatch-2": {
+       "name": "Parchment",
+       "hex": "#F5E6CC",
+       "valueSource": "Printed on the accepted book sheet"
+      },
+      "system.materials.swatch-3": {
+       "name": "Brass",
+       "hex": "#C9A84B",
+       "valueSource": "Printed on the accepted book sheet"
+      },
+      "system.materials.swatch-4": {
+       "name": "Ribbon red",
+       "hex": "#C96A4E",
+       "valueSource": "Printed on the accepted book sheet"
+      },
+      "system.materials.swatch-5": {
+       "name": "Rose yarn",
+       "hex": "#D49A9C",
+       "valueSource": "COL-014, accepted; proposed for the strand"
+      },
+      "system.materials.swatch-6": {
+       "name": "Tin",
+       "hex": "#AEB1AE",
+       "valueSource": "Chosen by eye; not final"
+      },
+      "system.materials.swatch-7": {
+       "name": "Sage linen",
+       "hex": "#7A8B5A",
+       "valueSource": "Printed on the accepted book sheet"
+      },
+      "system.materials.swatch-8": {
+       "name": "Honey wood",
+       "hex": "#ECA140",
+       "valueSource": "ARC-001, approved"
+      }
+     },
+     "references": [
+      {
+       "id": "book",
+       "path": "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+       "role": "Accepted indigo book. Match the cover, pages and ribbon. Ignore the animal contacts, the phone and the tablet.",
+       "required": true
+      },
+      {
+       "id": "stationery",
+       "path": "concept-art/places/COL-046-overview-r01.png",
+       "role": "Accepted stationery papers. Style only. Ignore all lettering.",
+       "required": false
+      },
+      {
+       "id": "birdsong",
+       "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+       "role": "Approved Mrs. Birdsong. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "angler",
+       "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+       "role": "Approved Angler and their straw hat with a teal ribbon. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "mothkeeper",
+       "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+       "role": "Approved Mothkeeper, for the portrait.",
+       "required": true
+      },
+      {
+       "id": "peregrine",
+       "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+       "role": "Approved Peregrine, for the portrait.",
+       "required": true
+      },
+      {
+       "id": "player",
+       "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+       "role": "Approved player doll. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "bear",
+       "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+       "role": "Accepted bear hatchling. Match exactly. No wings.",
+       "required": true
+      },
+      {
+       "id": "hearth",
+       "path": "concept-art/places/ARC-001-interior-r01.png",
+       "role": "Approved cottage hearth.",
+       "required": true
+      },
+      {
+       "id": "nest",
+       "path": "concept-art/places/ARC-018-exterior-r01.png",
+       "role": "The Nest, Mrs. Birdsong's house.",
+       "required": true
+      },
+      {
+       "id": "gate",
+       "path": "concept-art/places/LM-10-quiet-places.png",
+       "role": "Nettle's garden gate.",
+       "required": false
+      }
+     ],
+     "text": {
+      "system.header.title": "PRP-024 — The Correspondence Book: Neighbours",
+      "system.header.kicker": "HOLD THE CUP TO YOUR EAR · R01",
+      "system.footer.status": "PRP-024 neighbours r01 · layout provisional.",
+      "system.sidebar.system-text": "The book's Contacts, grown into the neighbours' phone book.",
+      "system.sidebar.rules-text": "It never says when they'll be back, and never shows whether a real person is about.",
+      "system.sidebar.read-text": "Tight yarn means someone's there. An empty portrait means they're away.",
+      "system.sidebar.sources-text": "PRP-024 neighbours r01 · source 0a43ce3 · PRP-024, COL-046, CH-01, CH-02, CH-19, CH-24 · D-123, D-122, D-030.",
+      "system.cases.note": "What you see, and what you don't",
+      "conditions.production-notes.text": "Every call is written ahead. A message you leave is answered later by letter. Nobody is moved by being looked at."
+     },
+     "groups": {},
+     "panels": {
+      "system.overview.overview": {
+       "mode": "generate",
+       "label": "Someone picks up",
+       "required": true,
+       "subject": "A wide late-afternoon view across the curve of the small grassy planet: at the left the player in their lavender jumper stands by the path with a dented tin cup held to one ear, smiling; a strand of rose yarn runs from the cup, pulled perfectly straight, just above the grass and daisies and over the hill; at the far right Mrs. Birdsong sits in her wooden chair with the other cup at her ear, knitting in her lap, already talking with one finger raised.",
+       "purpose": "Someone picks up",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "player",
+        "birdsong"
+       ],
+       "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio."
+      },
+      "system.diagram.diagram": {
+       "mode": "supplied",
+       "label": "One neighbour's page",
+       "required": true,
+       "subject": "The player's phone upright, showing one page of the book: the round felt portrait large at the top, the name and one short line about their day beneath, then three wide buttons, Call, See where they are, Write. A note points to the portrait: tap to look closer.",
+       "purpose": "One neighbour's page",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      },
+      "system.cases.case-1": {
+       "mode": "generate",
+       "label": "Everyone you've met",
+       "required": true,
+       "subject": "The indigo book open on a wooden table, six round felt portraits in stitched hoops sewn to the parchment page, the Angler in their straw hat, Mrs. Birdsong with her buns and brass glasses, the Mothkeeper with beaded locs, Peregrine in the patchwork coat, and two hoops still empty with only a faint chalk circle; the red ribbon lies across, a pressed daisy in the corner.",
+       "purpose": "Everyone you've met",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book",
+        "angler",
+        "birdsong",
+        "mothkeeper",
+        "peregrine"
+       ],
+       "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "system.overview.overview"
+       ]
+      },
+      "system.cases.case-2": {
+       "mode": "generate",
+       "label": "There they are",
+       "required": true,
+       "subject": "Looking down past the tops of round trees to the pond, where the Angler sits on the end of the little wooden dock with their line in the water, quite unaware, evening light, the player a tiny figure on the path far behind.",
+       "purpose": "There they are",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "angler",
+        "player"
+       ],
+       "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "system.overview.overview"
+       ]
+      },
+      "system.cases.case-3": {
+       "mode": "generate",
+       "label": "Away for now",
+       "required": true,
+       "subject": "Two round felt portraits in stitched hoops, close up side by side, with nobody in them: in one an empty wooden chair with rose knitting and two needles left on the seat, in the other a woven straw hat with a teal ribbon hanging on a wooden peg.",
+       "purpose": "Away for now",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "birdsong",
+        "angler"
+       ],
+       "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "system.overview.overview"
+       ]
+      },
+      "system.cases.case-4": {
+       "mode": "generate",
+       "label": "It's already started",
+       "required": true,
+       "subject": "Mrs. Birdsong at a small table in the Nest pouring tea and chatting happily to the teapot, a dented tin cup with rose yarn lying forgotten at her elbow, tipped toward her and catching every word.",
+       "purpose": "It's already started",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "birdsong",
+        "nest"
+       ],
+       "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "system.overview.overview"
+       ]
+      },
+      "system.cases.case-5": {
+       "mode": "generate",
+       "label": "An away slip",
+       "required": true,
+       "subject": "The open book with a sealed letter tucked under its red ribbon and two small cards resting on top, one cream with a pressed lavender sprig, one sage linen with a tiny embroidered reed, each tied with thread, blank where writing would be.",
+       "purpose": "An away slip",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book",
+        "stationery"
+       ],
+       "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "system.overview.overview"
+       ]
+      },
+      "system.cases.case-6": {
+       "mode": "generate",
+       "label": "Calling home",
+       "required": true,
+       "subject": "Inside the cottage by the lit hearth, the small honey-coloured bear hatchling on a low wooden table with its whole muzzle pushed into a tin cup, eyes crossed with interest, one paw about to nudge the cup off the edge, rose yarn trailing away toward the door.",
+       "purpose": "Calling home",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "bear",
+        "hearth"
+       ],
+       "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "system.overview.overview"
+       ]
+      },
+      "system.comparison.compare-1": {
+       "mode": "supplied",
+       "label": "Here, busy or away",
+       "required": true,
+       "subject": "The same page three times. Here: all three buttons ready. Busy: all three ready, with a line saying what they're in the middle of. Away: the empty portrait, Away for now, See where they are greyed out, Call and Write still ready.",
+       "purpose": "Here, busy or away",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      },
+      "system.comparison.compare-2": {
+       "mode": "supplied",
+       "label": "A neighbour or a real person",
+       "required": true,
+       "subject": "Two pages. A neighbour's has Call, See where they are and Write. The other player's has Write and Send a gift, and nothing that says whether they're about.",
+       "purpose": "A neighbour or a real person",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      },
+      "conditions.conditions.condition-1": {
+       "mode": "supplied",
+       "label": "How far the view goes",
+       "required": true,
+       "subject": "Three stopping places: out in the open it settles beside them; when Mrs. Birdsong is indoors it stops outside at her lit window; with Nettle it stops at the gate.",
+       "purpose": "How far the view goes",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "nest",
+        "gate"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      },
+      "conditions.conditions.condition-2": {
+       "mode": "supplied",
+       "label": "Back to me",
+       "required": true,
+       "subject": "The view leaving the player, crossing the trees and settling, then two ways home: the Back to me button, or a push of the stick. The player's figure hasn't moved.",
+       "purpose": "Back to me",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      },
+      "conditions.conditions.condition-3": {
+       "mode": "supplied",
+       "label": "While you're talking",
+       "required": true,
+       "subject": "The phone upright during a call: the garden above, and the small speech card with the neighbour's portrait in the bottom third, never higher.",
+       "purpose": "While you're talking",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      },
+      "conditions.conditions.condition-4": {
+       "mode": "supplied",
+       "label": "With motion reduced",
+       "required": true,
+       "subject": "The yarn shown already tight, and the view changing with one gentle fade in place of the journey.",
+       "purpose": "With motion reduced",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      },
+      "conditions.conditions.condition-5": {
+       "mode": "supplied",
+       "label": "What the book never does",
+       "required": true,
+       "subject": "Crossed out in a row: a green dot, a count of missed calls, a date they'll be back, a ringing bell, a list ranking your friends.",
+       "purpose": "What the book never does",
+       "from": "PRP-024 neighbours plan §4",
+       "references": [
+        "book"
+       ],
+       "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+      }
+     },
+     "open": [
+      "the final words on the buttons and slips are written in the game's own voice when it's built.",
+      "button sizes and spacing are settled on the founder's phone.",
+      "only four neighbours' portraits are drawn here. The rest are made from their own sheets, the same way."
+     ]
+    }
+   }
+  },
+  {
    "id": "PRP-024-starpost-system-r01",
    "code": "PRP-024",
    "revision": 1,
@@ -85747,6 +86249,564 @@
    },
    "palette": [],
    "guide": null
+  },
+  {
+   "id": "SKY-003-overview-r01",
+   "code": "SKY-003",
+   "revision": 1,
+   "category": "cosmos",
+   "title": "The company in the sky — overview",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-25",
+   "markdown": "concept-art/engine/plans/SKY-003-overview-r01.md",
+   "json": "concept-art/engine/plans/SKY-003-overview-r01.json",
+   "references": [
+    {
+     "path": "experiments/little-universe/morning.jpg",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "experiments/little-universe/night.jpg",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/places/ARC-001-exterior-r01.png",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+     "path": "concept-art/studio/templates/collection-lineup.layout.json",
+     "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    }
+   ],
+   "brief": "SKY-003-r01 · The company in the sky — overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nexperiments/little-universe/morning.jpg@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nexperiments/little-universe/night.jpg@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/characters/CH-02-mrs-birdsong.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/places/ARC-001-exterior-r01.png@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/game-design.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\ndesign/decisions.md@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/engine/coverage.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nconcept-art/studio/templates/collection-lineup.layout.json@0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d\nFixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.\nidentity: Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.\nmaterials: Fuzzy and needled felt, wound yarn, crocheted lace, wool pom-pom, rust corduroy, quilted satin, combed unspun wool, brass.\nscale: Picture sizes only. Jupiter largest, Mercury and Pluto smallest. Telescope nearly as tall as the cottage. Settled on the phone.\nstates: Dozing, one eye open, five moods for the two stars, the cloud parting, everyone asleep, a comet passing.\nclearances: Nothing crosses the cottage outline. The sky behind the house is dim and plain. The tether never tangles with the washing.\nvariation: One big neighbour, one or two small ones and the Moon at a time, changing by night. Star and galaxy colours follow the pair. The Moon keeps the real phase.\nsourceStatus: Mock-ups agreed by the founder (D-122). Plan awaiting the founder's approval. Nothing generated or spent, no game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "overview",
+   "assignment": "SKY-003-overview",
+   "sha256": {
+    "json": "ef5590d38d95378831261347600ab3298c057ebb054cafa51d456bdb8c73fbf8",
+    "markdown": "fb362cea444c57c11a9b42877f64e3778df2c7d18b0b94bcf6d33530ef7bd358"
+   },
+   "spec": {
+    "identity": "Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.",
+    "materials": "Fuzzy and needled felt, wound yarn, crocheted lace, wool pom-pom, rust corduroy, quilted satin, combed unspun wool, brass.",
+    "scale": "Picture sizes only. Jupiter largest, Mercury and Pluto smallest. Telescope nearly as tall as the cottage. Settled on the phone.",
+    "states": "Dozing, one eye open, five moods for the two stars, the cloud parting, everyone asleep, a comet passing.",
+    "clearances": "Nothing crosses the cottage outline. The sky behind the house is dim and plain. The tether never tangles with the washing.",
+    "variation": "One big neighbour, one or two small ones and the Moon at a time, changing by night. Star and galaxy colours follow the pair. The Moon keeps the real phase.",
+    "sourceStatus": "Mock-ups agreed by the founder (D-122). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+   },
+   "palette": [
+    {
+     "name": "Night wool",
+     "hex": "#463989",
+     "basis": "Sampled from the morning mock-up; not final"
+    },
+    {
+     "name": "Rose wool",
+     "hex": "#C988C8",
+     "basis": "Sampled from the morning mock-up; not final"
+    },
+    {
+     "name": "Apricot felt",
+     "hex": "#FFBC9F",
+     "basis": "Sampled from Saturn in the morning mock-up; not final"
+    },
+    {
+     "name": "Plum yarn",
+     "hex": "#865862",
+     "basis": "Sampled from Jupiter in the night mock-up; not final"
+    },
+    {
+     "name": "Moon felt",
+     "hex": "#DED1DA",
+     "basis": "Sampled from the Moon in the night mock-up; not final"
+    },
+    {
+     "name": "Butter star",
+     "hex": "#FEDF84",
+     "basis": "Sampled from the morning mock-up; changes with the pair"
+    },
+    {
+     "name": "Lavender star",
+     "hex": "#F4C2FF",
+     "basis": "Sampled from the morning mock-up; changes with the pair"
+    },
+    {
+     "name": "Brass",
+     "hex": "#C98D36",
+     "basis": "ARC-001, approved"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/SKY-003-overview-r01.guide.json",
+    "sha256": "ee2f8104fd38d91a5db20094f7e9457dd1a7beb034574c0deee6ae2decebc7c8",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "SKY-003-overview-r01",
+     "planSha256": "fb362cea444c57c11a9b42877f64e3778df2c7d18b0b94bcf6d33530ef7bd358",
+     "family": "collection-lineup@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "lineup": 10,
+       "details": 4,
+       "materials": 8,
+       "members": 8
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.",
+     "swatches": {
+      "lineup.materials.swatch-1": {
+       "name": "Night wool",
+       "hex": "#463989",
+       "valueSource": "Sampled from the morning mock-up; not final"
+      },
+      "lineup.materials.swatch-2": {
+       "name": "Rose wool",
+       "hex": "#C988C8",
+       "valueSource": "Sampled from the morning mock-up; not final"
+      },
+      "lineup.materials.swatch-3": {
+       "name": "Apricot felt",
+       "hex": "#FFBC9F",
+       "valueSource": "Sampled from Saturn in the morning mock-up; not final"
+      },
+      "lineup.materials.swatch-4": {
+       "name": "Plum yarn",
+       "hex": "#865862",
+       "valueSource": "Sampled from Jupiter in the night mock-up; not final"
+      },
+      "lineup.materials.swatch-5": {
+       "name": "Moon felt",
+       "hex": "#DED1DA",
+       "valueSource": "Sampled from the Moon in the night mock-up; not final"
+      },
+      "lineup.materials.swatch-6": {
+       "name": "Butter star",
+       "hex": "#FEDF84",
+       "valueSource": "Sampled from the morning mock-up; changes with the pair"
+      },
+      "lineup.materials.swatch-7": {
+       "name": "Lavender star",
+       "hex": "#F4C2FF",
+       "valueSource": "Sampled from the morning mock-up; changes with the pair"
+      },
+      "lineup.materials.swatch-8": {
+       "name": "Brass",
+       "hex": "#C98D36",
+       "valueSource": "ARC-001, approved"
+      }
+     },
+     "references": [
+      {
+       "id": "morning",
+       "path": "experiments/little-universe/morning.jpg",
+       "role": "Approved vision: Saturn, Moon and station, astronaut, stars, planet and wool sky. Match these. Ignore the phone status bar, browser bar and buttons.",
+       "required": true
+      },
+      {
+       "id": "night",
+       "path": "experiments/little-universe/night.jpg",
+       "role": "Approved vision: Jupiter, Moon, comet streak and stars at night. Match these. Ignore the browser bar and buttons.",
+       "required": true
+      },
+      {
+       "id": "birdsong",
+       "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+       "role": "Approved Mrs. Birdsong, including her at the brass telescope. Match exactly.",
+       "required": true
+      },
+      {
+       "id": "cottage",
+       "path": "concept-art/places/ARC-001-exterior-r01.png",
+       "role": "Approved cottage: rose shingles, lavender door, round window.",
+       "required": true
+      }
+     ],
+     "text": {
+      "lineup.header.title": "SKY-003 — The Company in the Sky",
+      "lineup.header.kicker": "MOSTLY ASLEEP · R01",
+      "lineup.footer.status": "SKY-003 overview r01 · sizes provisional.",
+      "lineup.sidebar.collection-text": "The neighbours you see when you look at your planet from far away.",
+      "lineup.sidebar.shared-text": "All out of one sewing basket. Most of them doze.",
+      "lineup.sidebar.differences-text": "One cloth and one outline each, so they're known when small.",
+      "lineup.sidebar.sources-text": "SKY-003 r01 · source 0a43ce3 · Little Universe mock-ups, CH-02, ARC-001 · D-122, D-075, D-050.",
+      "lineup.lineup.note": "Sizes for the picture, not astronomy",
+      "members.production-notes.text": "One big neighbour, one or two small ones and the Moon at a time. One large thing moves at once. With motion reduced, everyone stays and the drifting stops."
+     },
+     "groups": {
+      "workings": {
+       "subject": "Four close studies in the same handmade style.",
+       "purpose": "The small things that make the company worth looking at.",
+       "panels": [
+        "lineup.details.detail-1",
+        "lineup.details.detail-2",
+        "lineup.details.detail-3",
+        "lineup.details.detail-4"
+       ]
+      },
+      "stars": {
+       "subject": "The same two felt stars, butter yellow and lavender, in four tall scenes.",
+       "purpose": "How two people's closest contact looks, without a word.",
+       "panels": [
+        "members.members.close-1",
+        "members.members.close-2",
+        "members.members.close-3",
+        "members.members.close-4"
+       ]
+      },
+      "nights": {
+       "subject": "Four tall night scenes with the same company.",
+       "purpose": "The last star mood, the way in, a sleeping night and a passing comet.",
+       "panels": [
+        "members.members.close-5",
+        "members.members.close-6",
+        "members.members.close-7",
+        "members.members.close-8"
+       ]
+      }
+     },
+     "panels": {
+      "lineup.lineup.member-1": {
+       "mode": "generate",
+       "label": "Saturn",
+       "required": true,
+       "subject": "A round planet of fuzzy apricot felt with three soft stitched bands, wearing a wide white crocheted lace doily as its ring at a tilt, dozing with a small contented smile and pink cheeks, matching the approved mock-up.",
+       "purpose": "Saturn",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio."
+      },
+      "lineup.lineup.member-2": {
+       "mode": "generate",
+       "label": "Jupiter",
+       "required": true,
+       "subject": "The biggest planet, a tightly wound ball of thick yarn in plum, rose, cream and lavender bands, one small rose spiral for its spot, the loose end of the yarn trailing off in a curl, fast asleep, matching the approved mock-up.",
+       "purpose": "Jupiter",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-3": {
+       "mode": "generate",
+       "label": "Uranus",
+       "required": true,
+       "subject": "A pale sea-green wool pom-pom, trimmed round and very soft, lying completely on its side with its sleeping face turned sideways, a single thin silver thread circling it from top to bottom.",
+       "purpose": "Uranus",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-4": {
+       "mode": "generate",
+       "label": "Neptune",
+       "required": true,
+       "subject": "A deep blue felt planet with long wave shapes needled into its surface in lighter blues and one small white curl like foam, asleep with its mouth a little open.",
+       "purpose": "Neptune",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-5": {
+       "mode": "generate",
+       "label": "Mars",
+       "required": true,
+       "subject": "A small plump rust-red corduroy pincushion planet, its ribs running round it, two pearl-headed pins stuck in at the top like a hat it forgot about, napping with a slight frown of concentration.",
+       "purpose": "Mars",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-6": {
+       "mode": "generate",
+       "label": "Venus",
+       "required": true,
+       "subject": "A planet of quilted cream satin with a faint gold sheen, plump diamond stitches gathered into one covered button at the top, sleeping beautifully with long stitched eyelids and rosy cheeks.",
+       "purpose": "Venus",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-7": {
+       "mode": "generate",
+       "label": "Mercury and Pluto",
+       "required": true,
+       "subject": "The two smallest planets floating a little apart, one a dented grey felt button with tiny stitched craters, the other a tan bead of felt with a pale cream heart-shaped patch sewn on, both asleep.",
+       "purpose": "Mercury and Pluto",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-8": {
+       "mode": "generate",
+       "label": "The Moon",
+       "required": true,
+       "subject": "A white felt full Moon with lilac-grey stitched patches and a drowsy, friendly open-eyed face, a small blue-green domed station with round lit windows and a tiny aerial perched on top like a cap, a washing line strung beside it, matching the approved mock-up.",
+       "purpose": "The Moon",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-9": {
+       "mode": "generate",
+       "label": "The astronaut",
+       "required": true,
+       "subject": "A small white felt astronaut with a big round helmet, plain dark visor and coral mittens and boots, drifting on their back with their arms behind their head as if in a hammock, a long coral yarn tether curling away behind them.",
+       "purpose": "The astronaut",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.lineup.member-10": {
+       "mode": "generate",
+       "label": "The two stars",
+       "required": true,
+       "subject": "Two plump stuffed felt stars with five rounded points and visible blanket stitch round their edges, one butter yellow and one pale lavender, small dark eyes, pink cheeks and little smiles, side by side and glowing faintly from inside.",
+       "purpose": "The two stars",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.silhouettes.silhouettes": {
+       "mode": "supplied",
+       "label": "By their shapes",
+       "required": true,
+       "subject": "All ten in value only on one line at the sizes used in the sky, with the little planet and its cottage at the end for comparison.",
+       "purpose": "By their shapes",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night"
+       ],
+       "exclude": "Faces, texture, astronomical scale."
+      },
+      "lineup.distance.distance": {
+       "mode": "generate",
+       "label": "On your phone",
+       "required": true,
+       "subject": "Tall phone-shaped view of the plump green little planet with its oversized rose-roofed cottage and one lit window, dozing Saturn large in the upper left, Neptune and Mars very small, the Moon with its station upper right, the astronaut on their tether, the two stars low on the left, a combed-wool galaxy in violet and rose running edge to edge but dim and plain directly behind the house so its outline is the clearest thing in the picture.",
+       "purpose": "On your phone",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "morning",
+        "night",
+        "cottage"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.scale.with-resident": {
+       "mode": "generate",
+       "label": "Somebody looking back",
+       "required": true,
+       "subject": "Mrs. Birdsong on the grassy curve of the little planet, bent to the eyepiece of a fat brass telescope nearly as tall as the cottage beside her, the big glass end pointed straight at us, Jupiter asleep in the violet sky behind.",
+       "purpose": "Somebody looking back",
+       "from": "SKY-003 overview plan §4",
+       "references": [
+        "birdsong",
+        "morning",
+        "cottage"
+       ],
+       "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+       "match": [
+        "lineup.lineup.member-1"
+       ]
+      },
+      "lineup.details.detail-1": {
+       "mode": "plate",
+       "label": "One eye open",
+       "required": true,
+       "subject": "Close view of Saturn's fuzzy apricot face with one eye still shut and the other just opened, dark and shining, looking down and to the side, the beginning of a pleased smile.",
+       "purpose": "One eye open",
+       "from": "SKY-003 overview plan §4",
+       "group": "workings"
+      },
+      "lineup.details.detail-2": {
+       "mode": "plate",
+       "label": "The washing",
+       "required": true,
+       "subject": "Close view of the washing line on the white felt Moon beside the blue-green station, two odd striped socks and a tiny knitted jumper with very short arms, pegged out and floating sideways.",
+       "purpose": "The washing",
+       "from": "SKY-003 overview plan §4",
+       "group": "workings"
+      },
+      "lineup.details.detail-3": {
+       "mode": "plate",
+       "label": "The post goes by",
+       "required": true,
+       "subject": "Close view of a small stubby cream and coral felt rocket with a round window, a bundle of ribbon-tied envelopes strapped to its back with string, puffing out two tufts of white wool.",
+       "purpose": "The post goes by",
+       "from": "SKY-003 overview plan §4",
+       "group": "workings"
+      },
+      "lineup.details.detail-4": {
+       "mode": "plate",
+       "label": "Combed together",
+       "required": true,
+       "subject": "Close view of the galaxy as unspun wool, long soft strands of violet and rose combed into each other with tiny stitched white stars caught among them.",
+       "purpose": "Combed together",
+       "from": "SKY-003 overview plan §4",
+       "group": "workings"
+      },
+      "members.members.close-1": {
+       "mode": "plate",
+       "label": "Leaning together",
+       "required": true,
+       "subject": "Conjunction: the butter yellow and lavender felt stars pressed side by side, tips tucked behind each other, eyes closed, sharing one glow in a dark violet wool sky.",
+       "purpose": "Leaning together",
+       "from": "SKY-003 overview plan §4",
+       "group": "stars"
+      },
+      "members.members.close-2": {
+       "mode": "plate",
+       "label": "Across the whole sky",
+       "required": true,
+       "subject": "Opposition: the yellow star at the very bottom of a tall violet wool sky and the lavender star at the very top, gazing at each other over all that distance, plainly fond.",
+       "purpose": "Across the whole sky",
+       "from": "SKY-003 overview plan §4",
+       "group": "stars"
+      },
+      "members.members.close-3": {
+       "mode": "plate",
+       "label": "Back to back",
+       "required": true,
+       "subject": "Square: the two stars turned away from each other with their backs almost touching, each sneaking a sideways look at the other at the same moment.",
+       "purpose": "Back to back",
+       "from": "SKY-003 overview plan §4",
+       "group": "stars"
+      },
+      "members.members.close-4": {
+       "mode": "plate",
+       "label": "Easy company",
+       "required": true,
+       "subject": "Trine: the two stars drifting on their backs a little way apart, tips loosely trailing, both looking up at the same thing.",
+       "purpose": "Easy company",
+       "from": "SKY-003 overview plan §4",
+       "group": "stars"
+      },
+      "members.members.close-5": {
+       "mode": "plate",
+       "label": "Taking turns",
+       "required": true,
+       "subject": "Sextile: the two stars at a friendly distance, the yellow one winking while the lavender one tries not to laugh and gets ready to wink back.",
+       "purpose": "Taking turns",
+       "from": "SKY-003 overview plan §4",
+       "group": "nights"
+      },
+      "members.members.close-6": {
+       "mode": "plate",
+       "label": "The cloud parts",
+       "required": true,
+       "subject": "Two soft banks of white and lilac wool cloud drawing apart like curtains, the little green planet with its lit cottage window small and bright in the gap, starry violet beyond.",
+       "purpose": "The cloud parts",
+       "from": "SKY-003 overview plan §4",
+       "group": "nights"
+      },
+      "members.members.close-7": {
+       "mode": "plate",
+       "label": "Everyone's asleep",
+       "required": true,
+       "subject": "A very quiet deep indigo night, Jupiter, Uranus and the Moon with closed eyes, the two stars nodding against each other, the astronaut curled up at the end of a slack tether, one lit window on the little planet below.",
+       "purpose": "Everyone's asleep",
+       "from": "SKY-003 overview plan §4",
+       "group": "nights"
+      },
+      "members.members.close-8": {
+       "mode": "plate",
+       "label": "A visitor",
+       "required": true,
+       "subject": "A small comet, a round white pom-pom with a long untidy tail of silver and pale blue yarn, hurrying past sleepy Venus, who has opened one eye to see what the fuss is.",
+       "purpose": "A visitor",
+       "from": "SKY-003 overview plan §4",
+       "group": "nights"
+      }
+     },
+     "open": [
+      "sizes are for the picture. How big each one sits in the sky is settled on the founder's phone.",
+      "the galaxy and the stars take each pair's own two colours. This sheet shows one made-up pair.",
+      "how much of this a phone can carry smoothly is untested."
+     ]
+    }
+   }
   },
   {
    "id": "T01-species-turnaround-r01",
@@ -96379,7 +97439,7 @@
   "prop": {
    "category": "Everyday props",
    "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.",
-   "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI, stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md)."
+   "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI and its neighbours page (D-123), stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md)."
   },
   "food": {
    "category": "Food and collectibles",
@@ -96409,7 +97469,7 @@
   "cosmos": {
    "category": "Sky and symbolic cosmos",
    "panels": "Fixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.",
-   "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens"
+   "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens; SKY-003 the company in the sky (D-122)"
   },
   "branding": {
    "category": "Brand identity and opening screen",
@@ -96521,7 +97581,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "bb9ced4750da16b1a316c35444d069a3f3dfe9980f51787a1d76a9383ba64b30",
+  "sha256": "9a41f340785230a062caa0acd977e482c9d56008bbd2b2040a1409dc691bf3e5",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -97945,6 +99005,15 @@
     "referencePaths": [
      "concept-art/environment/SKY-002-symbolic-gardens-r01.png"
     ]
+   },
+   {
+    "id": "SKY-003",
+    "name": "The company in the sky",
+    "category": "cosmos",
+    "kind": "family",
+    "identityStatus": "reserved",
+    "specification": "design/game-design.md",
+    "note": "Who you see around the planet from far away (D-122): the planets, the Moon and its station, the astronaut, the Starpost ship, a comet and the pair's two stars. Nothing here can be tapped."
    },
    {
     "id": "ARC-012",
@@ -102326,6 +103395,24 @@
     "note": "Founder accepted 2026-12-23; Pilcrow original artwork, Momo verified exact Drive hashes and visually reviewed. Unknown-time plain sky means unknown chart time, not stopping real day/night or hiding valid astronomy; text 'no sun/moon time tell' is symbolic layer only. Ring and ground inlay are enormous compared with subtle Wander goal, use restrained optional sky overlay and preserve canonical existing cottage/ground. Shared scene adds heart plaques which could imply romance; do not require hearts or romantic framing for all connections. Shows solo vs shared rather than two distinct synthetic derived pair profiles or expansive Little Universe framing; retain those production checks. No astrological inference, prediction or score from art, no raw birth data. Concept art only; runtime/production validation remain open."
    },
    {
+    "id": "SKY-003-overview",
+    "code": "SKY-003",
+    "purpose": "overview",
+    "category": "cosmos",
+    "subjects": [
+     "SKY-003"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "planPaths": [
+     "concept-art/engine/plans/SKY-003-overview-r01.md"
+    ],
+    "specification": "design/game-design.md",
+    "note": "The company in the sky at one glance, and how the two stars behave. Follows the two Little Universe mock-ups."
+   },
+   {
     "id": "ARC-001-blueprint",
     "code": "ARC-001",
     "purpose": "blueprint",
@@ -103876,6 +104963,24 @@
      "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
      "concept-art/places/PRP-024-book-and-interface-r01-page-2.png"
     ]
+   },
+   {
+    "id": "PRP-024-neighbours",
+    "code": "PRP-024",
+    "purpose": "neighbours",
+    "category": "prop",
+    "subjects": [
+     "PRP-024"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "planPaths": [
+     "concept-art/engine/plans/PRP-024-neighbours-r01.md"
+    ],
+    "specification": "design/game-design.md",
+    "note": "The book as the neighbours' phone book (D-123): portraits, tin cups on yarn, seeing where they are, and what shows when they're away. Adds to the accepted book sheet."
    },
    {
     "id": "PRP-029-fold-and-flight",

@@ -1,0 +1,449 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "SKY-003-overview-r01",
+  "planSha256": "fb362cea444c57c11a9b42877f64e3778df2c7d18b0b94bcf6d33530ef7bd358",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "details": 4,
+      "materials": 8,
+      "members": 8
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Night wool",
+      "hex": "#463989",
+      "valueSource": "Sampled from the morning mock-up; not final"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Rose wool",
+      "hex": "#C988C8",
+      "valueSource": "Sampled from the morning mock-up; not final"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Apricot felt",
+      "hex": "#FFBC9F",
+      "valueSource": "Sampled from Saturn in the morning mock-up; not final"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Plum yarn",
+      "hex": "#865862",
+      "valueSource": "Sampled from Jupiter in the night mock-up; not final"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moon felt",
+      "hex": "#DED1DA",
+      "valueSource": "Sampled from the Moon in the night mock-up; not final"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Butter star",
+      "hex": "#FEDF84",
+      "valueSource": "Sampled from the morning mock-up; changes with the pair"
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Lavender star",
+      "hex": "#F4C2FF",
+      "valueSource": "Sampled from the morning mock-up; changes with the pair"
+    },
+    "lineup.materials.swatch-8": {
+      "name": "Brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001, approved"
+    }
+  },
+  "references": [
+    {
+      "id": "morning",
+      "path": "experiments/little-universe/morning.jpg",
+      "role": "Approved vision: Saturn, Moon and station, astronaut, stars, planet and wool sky. Match these. Ignore the phone status bar, browser bar and buttons.",
+      "required": true
+    },
+    {
+      "id": "night",
+      "path": "experiments/little-universe/night.jpg",
+      "role": "Approved vision: Jupiter, Moon, comet streak and stars at night. Match these. Ignore the browser bar and buttons.",
+      "required": true
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Approved Mrs. Birdsong, including her at the brass telescope. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "cottage",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Approved cottage: rose shingles, lavender door, round window.",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "SKY-003 — The Company in the Sky",
+    "lineup.header.kicker": "MOSTLY ASLEEP · R01",
+    "lineup.footer.status": "SKY-003 overview r01 · sizes provisional.",
+    "lineup.sidebar.collection-text": "The neighbours you see when you look at your planet from far away.",
+    "lineup.sidebar.shared-text": "All out of one sewing basket. Most of them doze.",
+    "lineup.sidebar.differences-text": "One cloth and one outline each, so they're known when small.",
+    "lineup.sidebar.sources-text": "SKY-003 r01 · source 0a43ce3 · Little Universe mock-ups, CH-02, ARC-001 · D-122, D-075, D-050.",
+    "lineup.lineup.note": "Sizes for the picture, not astronomy",
+    "members.production-notes.text": "One big neighbour, one or two small ones and the Moon at a time. One large thing moves at once. With motion reduced, everyone stays and the drifting stops."
+  },
+  "groups": {
+    "workings": {
+      "subject": "Four close studies in the same handmade style.",
+      "purpose": "The small things that make the company worth looking at.",
+      "panels": [
+        "lineup.details.detail-1",
+        "lineup.details.detail-2",
+        "lineup.details.detail-3",
+        "lineup.details.detail-4"
+      ]
+    },
+    "stars": {
+      "subject": "The same two felt stars, butter yellow and lavender, in four tall scenes.",
+      "purpose": "How two people's closest contact looks, without a word.",
+      "panels": [
+        "members.members.close-1",
+        "members.members.close-2",
+        "members.members.close-3",
+        "members.members.close-4"
+      ]
+    },
+    "nights": {
+      "subject": "Four tall night scenes with the same company.",
+      "purpose": "The last star mood, the way in, a sleeping night and a passing comet.",
+      "panels": [
+        "members.members.close-5",
+        "members.members.close-6",
+        "members.members.close-7",
+        "members.members.close-8"
+      ]
+    }
+  },
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Saturn",
+      "required": true,
+      "subject": "A round planet of fuzzy apricot felt with three soft stitched bands, wearing a wide white crocheted lace doily as its ring at a tilt, dozing with a small contented smile and pink cheeks, matching the approved mock-up.",
+      "purpose": "Saturn",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Jupiter",
+      "required": true,
+      "subject": "The biggest planet, a tightly wound ball of thick yarn in plum, rose, cream and lavender bands, one small rose spiral for its spot, the loose end of the yarn trailing off in a curl, fast asleep, matching the approved mock-up.",
+      "purpose": "Jupiter",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Uranus",
+      "required": true,
+      "subject": "A pale sea-green wool pom-pom, trimmed round and very soft, lying completely on its side with its sleeping face turned sideways, a single thin silver thread circling it from top to bottom.",
+      "purpose": "Uranus",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Neptune",
+      "required": true,
+      "subject": "A deep blue felt planet with long wave shapes needled into its surface in lighter blues and one small white curl like foam, asleep with its mouth a little open.",
+      "purpose": "Neptune",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Mars",
+      "required": true,
+      "subject": "A small plump rust-red corduroy pincushion planet, its ribs running round it, two pearl-headed pins stuck in at the top like a hat it forgot about, napping with a slight frown of concentration.",
+      "purpose": "Mars",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Venus",
+      "required": true,
+      "subject": "A planet of quilted cream satin with a faint gold sheen, plump diamond stitches gathered into one covered button at the top, sleeping beautifully with long stitched eyelids and rosy cheeks.",
+      "purpose": "Venus",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Mercury and Pluto",
+      "required": true,
+      "subject": "The two smallest planets floating a little apart, one a dented grey felt button with tiny stitched craters, the other a tan bead of felt with a pale cream heart-shaped patch sewn on, both asleep.",
+      "purpose": "Mercury and Pluto",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "The Moon",
+      "required": true,
+      "subject": "A white felt full Moon with lilac-grey stitched patches and a drowsy, friendly open-eyed face, a small blue-green domed station with round lit windows and a tiny aerial perched on top like a cap, a washing line strung beside it, matching the approved mock-up.",
+      "purpose": "The Moon",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "The astronaut",
+      "required": true,
+      "subject": "A small white felt astronaut with a big round helmet, plain dark visor and coral mittens and boots, drifting on their back with their arms behind their head as if in a hammock, a long coral yarn tether curling away behind them.",
+      "purpose": "The astronaut",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-10": {
+      "mode": "generate",
+      "label": "The two stars",
+      "required": true,
+      "subject": "Two plump stuffed felt stars with five rounded points and visible blanket stitch round their edges, one butter yellow and one pale lavender, small dark eyes, pink cheeks and little smiles, side by side and glowing faintly from inside.",
+      "purpose": "The two stars",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "By their shapes",
+      "required": true,
+      "subject": "All ten in value only on one line at the sizes used in the sky, with the little planet and its cottage at the end for comparison.",
+      "purpose": "By their shapes",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night"
+      ],
+      "exclude": "Faces, texture, astronomical scale."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "On your phone",
+      "required": true,
+      "subject": "Tall phone-shaped view of the plump green little planet with its oversized rose-roofed cottage and one lit window, dozing Saturn large in the upper left, Neptune and Mars very small, the Moon with its station upper right, the astronaut on their tether, the two stars low on the left, a combed-wool galaxy in violet and rose running edge to edge but dim and plain directly behind the house so its outline is the clearest thing in the picture.",
+      "purpose": "On your phone",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "morning",
+        "night",
+        "cottage"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Somebody looking back",
+      "required": true,
+      "subject": "Mrs. Birdsong on the grassy curve of the little planet, bent to the eyepiece of a fat brass telescope nearly as tall as the cottage beside her, the big glass end pointed straight at us, Jupiter asleep in the violet sky behind.",
+      "purpose": "Somebody looking back",
+      "from": "SKY-003 overview plan §4",
+      "references": [
+        "birdsong",
+        "morning",
+        "cottage"
+      ],
+      "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "plate",
+      "label": "One eye open",
+      "required": true,
+      "subject": "Close view of Saturn's fuzzy apricot face with one eye still shut and the other just opened, dark and shining, looking down and to the side, the beginning of a pleased smile.",
+      "purpose": "One eye open",
+      "from": "SKY-003 overview plan §4",
+      "group": "workings"
+    },
+    "lineup.details.detail-2": {
+      "mode": "plate",
+      "label": "The washing",
+      "required": true,
+      "subject": "Close view of the washing line on the white felt Moon beside the blue-green station, two odd striped socks and a tiny knitted jumper with very short arms, pegged out and floating sideways.",
+      "purpose": "The washing",
+      "from": "SKY-003 overview plan §4",
+      "group": "workings"
+    },
+    "lineup.details.detail-3": {
+      "mode": "plate",
+      "label": "The post goes by",
+      "required": true,
+      "subject": "Close view of a small stubby cream and coral felt rocket with a round window, a bundle of ribbon-tied envelopes strapped to its back with string, puffing out two tufts of white wool.",
+      "purpose": "The post goes by",
+      "from": "SKY-003 overview plan §4",
+      "group": "workings"
+    },
+    "lineup.details.detail-4": {
+      "mode": "plate",
+      "label": "Combed together",
+      "required": true,
+      "subject": "Close view of the galaxy as unspun wool, long soft strands of violet and rose combed into each other with tiny stitched white stars caught among them.",
+      "purpose": "Combed together",
+      "from": "SKY-003 overview plan §4",
+      "group": "workings"
+    },
+    "members.members.close-1": {
+      "mode": "plate",
+      "label": "Leaning together",
+      "required": true,
+      "subject": "Conjunction: the butter yellow and lavender felt stars pressed side by side, tips tucked behind each other, eyes closed, sharing one glow in a dark violet wool sky.",
+      "purpose": "Leaning together",
+      "from": "SKY-003 overview plan §4",
+      "group": "stars"
+    },
+    "members.members.close-2": {
+      "mode": "plate",
+      "label": "Across the whole sky",
+      "required": true,
+      "subject": "Opposition: the yellow star at the very bottom of a tall violet wool sky and the lavender star at the very top, gazing at each other over all that distance, plainly fond.",
+      "purpose": "Across the whole sky",
+      "from": "SKY-003 overview plan §4",
+      "group": "stars"
+    },
+    "members.members.close-3": {
+      "mode": "plate",
+      "label": "Back to back",
+      "required": true,
+      "subject": "Square: the two stars turned away from each other with their backs almost touching, each sneaking a sideways look at the other at the same moment.",
+      "purpose": "Back to back",
+      "from": "SKY-003 overview plan §4",
+      "group": "stars"
+    },
+    "members.members.close-4": {
+      "mode": "plate",
+      "label": "Easy company",
+      "required": true,
+      "subject": "Trine: the two stars drifting on their backs a little way apart, tips loosely trailing, both looking up at the same thing.",
+      "purpose": "Easy company",
+      "from": "SKY-003 overview plan §4",
+      "group": "stars"
+    },
+    "members.members.close-5": {
+      "mode": "plate",
+      "label": "Taking turns",
+      "required": true,
+      "subject": "Sextile: the two stars at a friendly distance, the yellow one winking while the lavender one tries not to laugh and gets ready to wink back.",
+      "purpose": "Taking turns",
+      "from": "SKY-003 overview plan §4",
+      "group": "nights"
+    },
+    "members.members.close-6": {
+      "mode": "plate",
+      "label": "The cloud parts",
+      "required": true,
+      "subject": "Two soft banks of white and lilac wool cloud drawing apart like curtains, the little green planet with its lit cottage window small and bright in the gap, starry violet beyond.",
+      "purpose": "The cloud parts",
+      "from": "SKY-003 overview plan §4",
+      "group": "nights"
+    },
+    "members.members.close-7": {
+      "mode": "plate",
+      "label": "Everyone's asleep",
+      "required": true,
+      "subject": "A very quiet deep indigo night, Jupiter, Uranus and the Moon with closed eyes, the two stars nodding against each other, the astronaut curled up at the end of a slack tether, one lit window on the little planet below.",
+      "purpose": "Everyone's asleep",
+      "from": "SKY-003 overview plan §4",
+      "group": "nights"
+    },
+    "members.members.close-8": {
+      "mode": "plate",
+      "label": "A visitor",
+      "required": true,
+      "subject": "A small comet, a round white pom-pom with a long untidy tail of silver and pale blue yarn, hurrying past sleepy Venus, who has opened one eye to see what the fuss is.",
+      "purpose": "A visitor",
+      "from": "SKY-003 overview plan §4",
+      "group": "nights"
+    }
+  },
+  "open": [
+    "sizes are for the picture. How big each one sits in the sky is settled on the founder's phone.",
+    "the galaxy and the stars take each pair's own two colours. This sheet shows one made-up pair.",
+    "how much of this a phone can carry smoothly is untested."
+  ]
+}

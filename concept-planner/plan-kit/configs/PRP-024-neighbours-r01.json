@@ -1,0 +1,195 @@
+{
+ "plan": "PRP-024-neighbours-r01",
+ "family": "system-study@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "cases": 6,
+   "comparison": 2,
+   "materials": 8,
+   "conditions": 5
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "from": "PRP-024 neighbours plan §4",
+ "consistency": "The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.",
+ "references": [
+  {
+   "id": "book",
+   "path": "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+   "role": "Accepted indigo book. Match the cover, pages and ribbon. Ignore the animal contacts, the phone and the tablet.",
+   "required": true
+  },
+  {
+   "id": "stationery",
+   "path": "concept-art/places/COL-046-overview-r01.png",
+   "role": "Accepted stationery papers. Style only. Ignore all lettering.",
+   "required": false
+  },
+  {
+   "id": "birdsong",
+   "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+   "role": "Approved Mrs. Birdsong. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "angler",
+   "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+   "role": "Approved Angler and their straw hat with a teal ribbon. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "mothkeeper",
+   "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+   "role": "Approved Mothkeeper, for the portrait.",
+   "required": true
+  },
+  {
+   "id": "peregrine",
+   "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+   "role": "Approved Peregrine, for the portrait.",
+   "required": true
+  },
+  {
+   "id": "player",
+   "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+   "role": "Approved player doll. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "bear",
+   "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "role": "Accepted bear hatchling. Match exactly. No wings.",
+   "required": true
+  },
+  {
+   "id": "hearth",
+   "path": "concept-art/places/ARC-001-interior-r01.png",
+   "role": "Approved cottage hearth.",
+   "required": true
+  },
+  {
+   "id": "nest",
+   "path": "concept-art/places/ARC-018-exterior-r01.png",
+   "role": "The Nest, Mrs. Birdsong's house.",
+   "required": true
+  },
+  {
+   "id": "gate",
+   "path": "concept-art/places/LM-10-quiet-places.png",
+   "role": "Nettle's garden gate.",
+   "required": false
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "book"
+   ],
+   "exclude": "Words, letters, numbers, readable writing, telephones, phones, screens, animal contacts, notification badges, green dots, sad faces, plastic gloss, heavy bloom. Labels come from Studio.",
+   "match": "system.overview.overview"
+  },
+  "supplied": {
+   "references": [
+    "book"
+   ],
+   "exclude": "Shading, painted illustration, real names or messages, animal contacts. Labels come from Studio."
+  }
+ },
+ "panels": {
+  "system.overview.overview": {
+   "references": [
+    "player",
+    "birdsong"
+   ]
+  },
+  "system.cases.case-1": {
+   "references": [
+    "book",
+    "angler",
+    "birdsong",
+    "mothkeeper",
+    "peregrine"
+   ]
+  },
+  "system.cases.case-2": {
+   "references": [
+    "angler",
+    "player"
+   ]
+  },
+  "system.cases.case-3": {
+   "references": [
+    "birdsong",
+    "angler"
+   ]
+  },
+  "system.cases.case-4": {
+   "references": [
+    "birdsong",
+    "nest"
+   ]
+  },
+  "system.cases.case-5": {
+   "references": [
+    "book",
+    "stationery"
+   ]
+  },
+  "system.cases.case-6": {
+   "references": [
+    "bear",
+    "hearth"
+   ]
+  },
+  "conditions.conditions.condition-1": {
+   "references": [
+    "nest",
+    "gate"
+   ]
+  }
+ },
+ "text": {
+  "system.header.title": "PRP-024 — The Correspondence Book: Neighbours",
+  "system.header.kicker": "HOLD THE CUP TO YOUR EAR · R01",
+  "system.footer.status": "PRP-024 neighbours r01 · layout provisional.",
+  "system.sidebar.system-text": "The book's Contacts, grown into the neighbours' phone book.",
+  "system.sidebar.rules-text": "It never says when they'll be back, and never shows whether a real person is about.",
+  "system.sidebar.read-text": "Tight yarn means someone's there. An empty portrait means they're away.",
+  "system.sidebar.sources-text": "PRP-024 neighbours r01 · source 0a43ce3 · PRP-024, COL-046, CH-01, CH-02, CH-19, CH-24 · D-123, D-122, D-030.",
+  "system.cases.note": "What you see, and what you don't"
+ },
+ "groups": {},
+ "brief": {
+  "code": "PRP-024",
+  "revision": 1,
+  "category": "prop",
+  "title": "The Correspondence Book — neighbours",
+  "materials": "Indigo cloth, parchment, red ribbon, brass, felt portraits in stitched hoops, dented tin, rose yarn, honey wood.",
+  "scale": "The cup fits a doll's mitten. Portraits are thumb-sized on the page and large on a neighbour's own page. Proportions only.",
+  "states": "Here, busy, away; yarn slack and tight; portrait full and empty; message playing; away slip; calling home.",
+  "clearances": "The strand never crosses a face. The speech card stays in the bottom third. Buttons stay clear of the phone's edges.",
+  "variation": "One page for each neighbour met, in the same pattern. Stationery and message change with the person. A real person's page has letters and gifts only.",
+  "sourceStatus": "Direction approved by the founder (D-123). Plan awaiting the founder's approval. Nothing generated or spent, no game change.",
+  "sourceCommit": "0a43ce3",
+  "references": [
+   "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+   "concept-art/places/COL-046-overview-r01.png",
+   "concept-art/characters/CH-02-mrs-birdsong.png",
+   "concept-art/characters/CH-01-identity-turnaround-r01.png",
+   "concept-art/characters/CH-19-identity-turnaround-r01.png",
+   "concept-art/characters/CH-24-identity-turnaround-r01.png",
+   "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+   "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+   "concept-art/places/ARC-001-interior-r01.png",
+   "concept-art/places/ARC-018-exterior-r01.png",
+   "concept-art/places/LM-10-quiet-places.png",
+   "design/game-design.md",
+   "design/starpost.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/system-study.layout.json"
+  ]
+ }
+}

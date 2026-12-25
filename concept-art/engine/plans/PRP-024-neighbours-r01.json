@@ -1,0 +1,79 @@
+{
+  "code": "PRP-024",
+  "revision": 1,
+  "category": "prop",
+  "title": "The Correspondence Book — neighbours",
+  "references": [
+    {
+      "path": "concept-art/places/PRP-024-book-and-interface-r01-page-1.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/places/COL-046-overview-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/places/ARC-018-exterior-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/places/LM-10-quiet-places.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "design/starpost.md",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/studio/templates/system-study.layout.json",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    }
+  ],
+  "identity": "The accepted indigo cloth book with one brass star, parchment pages and red ribbon. Two plain dented tin cups joined by rose yarn. Portraits are round felt pictures in stitched hoops. Approved felt-doll characters, unchanged. Warm Celestial Folkcraft light. Fond, quietly funny. No telephones, no text.",
+  "materials": "Indigo cloth, parchment, red ribbon, brass, felt portraits in stitched hoops, dented tin, rose yarn, honey wood.",
+  "scale": "The cup fits a doll's mitten. Portraits are thumb-sized on the page and large on a neighbour's own page. Proportions only.",
+  "states": "Here, busy, away; yarn slack and tight; portrait full and empty; message playing; away slip; calling home.",
+  "clearances": "The strand never crosses a face. The speech card stays in the bottom third. Buttons stay clear of the phone's edges.",
+  "variation": "One page for each neighbour met, in the same pattern. Stationery and message change with the person. A real person's page has letters and gifts only.",
+  "sourceStatus": "Direction approved by the founder (D-123). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+}

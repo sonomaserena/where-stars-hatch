@@ -1,0 +1,123 @@
+{
+ "plan": "SKY-003-overview-r01",
+ "family": "collection-lineup@1",
+ "author": "Claude Code",
+ "layout": {
+  "counts": {
+   "lineup": 10,
+   "details": 4,
+   "materials": 8,
+   "members": 8
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "from": "SKY-003 overview plan §4",
+ "consistency": "Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.",
+ "references": [
+  {
+   "id": "morning",
+   "path": "experiments/little-universe/morning.jpg",
+   "role": "Approved vision: Saturn, Moon and station, astronaut, stars, planet and wool sky. Match these. Ignore the phone status bar, browser bar and buttons.",
+   "required": true
+  },
+  {
+   "id": "night",
+   "path": "experiments/little-universe/night.jpg",
+   "role": "Approved vision: Jupiter, Moon, comet streak and stars at night. Match these. Ignore the browser bar and buttons.",
+   "required": true
+  },
+  {
+   "id": "birdsong",
+   "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+   "role": "Approved Mrs. Birdsong, including her at the brass telescope. Match exactly.",
+   "required": true
+  },
+  {
+   "id": "cottage",
+   "path": "concept-art/places/ARC-001-exterior-r01.png",
+   "role": "Approved cottage: rose shingles, lavender door, round window.",
+   "required": true
+  }
+ ],
+ "defaults": {
+  "generate": {
+   "references": [
+    "morning",
+    "night"
+   ],
+   "exclude": "Words, letters, numbers, zodiac glyphs, phone status bar, browser bar, buttons, faces on ordinary stars, sad or crying faces, photoreal planets, plastic gloss, heavy bloom. Labels come from Studio.",
+   "match": "lineup.lineup.member-1"
+  },
+  "supplied": {
+   "references": [
+    "morning",
+    "night"
+   ],
+   "exclude": "Faces, texture, astronomical scale."
+  }
+ },
+ "panels": {
+  "lineup.distance.distance": {
+   "references": [
+    "morning",
+    "night",
+    "cottage"
+   ]
+  },
+  "lineup.scale.with-resident": {
+   "references": [
+    "birdsong",
+    "morning",
+    "cottage"
+   ]
+  }
+ },
+ "text": {
+  "lineup.header.title": "SKY-003 — The Company in the Sky",
+  "lineup.header.kicker": "MOSTLY ASLEEP · R01",
+  "lineup.footer.status": "SKY-003 overview r01 · sizes provisional.",
+  "lineup.sidebar.collection-text": "The neighbours you see when you look at your planet from far away.",
+  "lineup.sidebar.shared-text": "All out of one sewing basket. Most of them doze.",
+  "lineup.sidebar.differences-text": "One cloth and one outline each, so they're known when small.",
+  "lineup.sidebar.sources-text": "SKY-003 r01 · source 0a43ce3 · Little Universe mock-ups, CH-02, ARC-001 · D-122, D-075, D-050.",
+  "lineup.lineup.note": "Sizes for the picture, not astronomy"
+ },
+ "groups": {
+  "workings": {
+   "subject": "Four close studies in the same handmade style.",
+   "purpose": "The small things that make the company worth looking at."
+  },
+  "stars": {
+   "subject": "The same two felt stars, butter yellow and lavender, in four tall scenes.",
+   "purpose": "How two people's closest contact looks, without a word."
+  },
+  "nights": {
+   "subject": "Four tall night scenes with the same company.",
+   "purpose": "The last star mood, the way in, a sleeping night and a passing comet."
+  }
+ },
+ "brief": {
+  "code": "SKY-003",
+  "revision": 1,
+  "category": "cosmos",
+  "title": "The company in the sky — overview",
+  "materials": "Fuzzy and needled felt, wound yarn, crocheted lace, wool pom-pom, rust corduroy, quilted satin, combed unspun wool, brass.",
+  "scale": "Picture sizes only. Jupiter largest, Mercury and Pluto smallest. Telescope nearly as tall as the cottage. Settled on the phone.",
+  "states": "Dozing, one eye open, five moods for the two stars, the cloud parting, everyone asleep, a comet passing.",
+  "clearances": "Nothing crosses the cottage outline. The sky behind the house is dim and plain. The tether never tangles with the washing.",
+  "variation": "One big neighbour, one or two small ones and the Moon at a time, changing by night. Star and galaxy colours follow the pair. The Moon keeps the real phase.",
+  "sourceStatus": "Mock-ups agreed by the founder (D-122). Plan awaiting the founder's approval. Nothing generated or spent, no game change.",
+  "sourceCommit": "0a43ce3",
+  "references": [
+   "experiments/little-universe/morning.jpg",
+   "experiments/little-universe/night.jpg",
+   "concept-art/characters/CH-02-mrs-birdsong.png",
+   "concept-art/places/ARC-001-exterior-r01.png",
+   "design/game-design.md",
+   "design/decisions.md",
+   "concept-art/engine/coverage.json",
+   "concept-art/studio/templates/collection-lineup.layout.json"
+  ]
+ }
+}

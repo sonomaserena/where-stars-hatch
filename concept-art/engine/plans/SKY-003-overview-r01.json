@@ -1,0 +1,47 @@
+{
+  "code": "SKY-003",
+  "revision": 1,
+  "category": "cosmos",
+  "title": "The company in the sky — overview",
+  "references": [
+    {
+      "path": "experiments/little-universe/morning.jpg",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "experiments/little-universe/night.jpg",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "0a43ce3e79522e6d7bb1b92e2b838498f2ef3e2d"
+    }
+  ],
+  "identity": "Handmade planets, Moon and stars from a sewing basket: fuzzy felt, wound yarn, lace, corduroy, quilted satin. Faces are simple: closed stitched eyes, small mouth, soft pink cheeks. Same Saturn, Jupiter, Moon, astronaut and stars as the approved mock-ups. Violet and rose combed-wool sky. Soft light from the upper left. Sleepy, fond, quietly funny. No text.",
+  "materials": "Fuzzy and needled felt, wound yarn, crocheted lace, wool pom-pom, rust corduroy, quilted satin, combed unspun wool, brass.",
+  "scale": "Picture sizes only. Jupiter largest, Mercury and Pluto smallest. Telescope nearly as tall as the cottage. Settled on the phone.",
+  "states": "Dozing, one eye open, five moods for the two stars, the cloud parting, everyone asleep, a comet passing.",
+  "clearances": "Nothing crosses the cottage outline. The sky behind the house is dim and plain. The tether never tangles with the washing.",
+  "variation": "One big neighbour, one or two small ones and the Moon at a time, changing by night. Star and galaxy colours follow the pair. The Moon keeps the real phase.",
+  "sourceStatus": "Mock-ups agreed by the founder (D-122). Plan awaiting the founder's approval. Nothing generated or spent, no game change."
+}

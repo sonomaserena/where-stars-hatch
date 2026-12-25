@@ -4,17 +4,17 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "bb9ced4750da16b1a316c35444d069a3f3dfe9980f51787a1d76a9383ba64b30",
+   "sha256": "9a41f340785230a062caa0acd977e482c9d56008bbd2b2040a1409dc691bf3e5",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
   "coverage": {
    "path": "concept-art/engine/coverage.json",
-   "sha256": "c27ca86e810a3b19b0d05a8f06f75e214e6ae953f68ded52dc7b415e77c98fec"
+   "sha256": "44f81dbf9ab04f11738e123240530dcac08bbdab7cbb4a7beabe1e3172ea1421"
   },
   "plans": {
-   "count": 237,
-   "sha256": "09f81de0100055a6965beabf9d1dd480e3b895207bd1321cc64c82a1fd9bcbb0"
+   "count": 239,
+   "sha256": "3c6d0682e026381dc46e08febf6a0369bb4d287262a061ee1a483d121ba52b0f"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -117,7 +117,7 @@
   "prop": {
    "category": "Everyday props",
    "referenceIndex": "LM-08, CF-05A",
-   "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI, stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md).",
+   "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI and its neighbours page (D-123), stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md).",
    "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.",
    "status": "reference indexed; production coverage open"
   },
@@ -159,7 +159,7 @@
   "cosmos": {
    "category": "Sky and symbolic cosmos",
    "referenceIndex": "CF-04",
-   "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens",
+   "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens; SKY-003 the company in the sky (D-122)",
    "panels": "Fixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.",
    "status": "required concept assignments founder art-approved Dec 23, 2026; exact art and retrospective records registered; production validation remains open"
   },
@@ -2844,6 +2844,23 @@
    "dependsOn": [],
    "layout": "atmosphere-phases@1"
   },
+  "SKY-003-overview": {
+   "plans": [
+    {
+     "id": "SKY-003-overview-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-25",
+     "path": "concept-art/engine/plans/SKY-003-overview-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "atmosphere-phases@1"
+  },
   "ARC-001-blueprint": {
    "plans": [
     {
@@ -4241,6 +4258,23 @@
    "hold": null,
    "dependsOn": [],
    "layout": "object-turnaround@1"
+  },
+  "PRP-024-neighbours": {
+   "plans": [
+    {
+     "id": "PRP-024-neighbours-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-25",
+     "path": "concept-art/engine/plans/PRP-024-neighbours-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "system-study@1"
   },
   "PRP-029-fold-and-flight": {
    "plans": [
