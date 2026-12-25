@@ -1,0 +1,246 @@
+{
+  "format": "wsh-studio-agent-job",
+  "version": 1,
+  "title": "The four gatherings: first full draft",
+  "plan": "CH-37-overview-r01",
+  "assignment": "CH-37-overview",
+  "family": "illustration-master@1",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "light": 2,
+      "more": 4,
+      "materials": 8
+    },
+    "hiddenSections": [
+      "values"
+    ],
+    "hiddenPages": []
+  },
+  "artwork": [
+    {
+      "id": "master",
+      "file": "master.png",
+      "name": "The Long Lunch",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "reflow",
+      "file": "reflow.png",
+      "name": "The carol walk",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-1",
+      "file": "detail-1.png",
+      "name": "What Mallow is making",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-2",
+      "file": "detail-2.png",
+      "name": "The sensible one",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-3",
+      "file": "detail-3.png",
+      "name": "One spare",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-4",
+      "file": "detail-4.png",
+      "name": "Not signed",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "light-1",
+      "file": "light-1.png",
+      "name": "First tray out",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "light-2",
+      "file": "light-2.png",
+      "name": "One each",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "study-1",
+      "file": "study-1.png",
+      "name": "Smoke over the hill",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "study-2",
+      "file": "study-2.png",
+      "name": "The queue",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "study-3",
+      "file": "study-3.png",
+      "name": "Before you hear them",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "study-4",
+      "file": "study-4.png",
+      "name": "The wrong address",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    }
+  ],
+  "panels": {
+    "master.master.master": {
+      "art": "master",
+      "expect": "A wide view of one very long wooden table with a cream cloth in golden Far Meadow, late on a summer afternoon, running from the front of the picture away over the curve of the small round planet so that the table bends down out of sight and the farthest guests show only as the tops of hats; along it a mix of plain passing folk in undyed wool and a few bright neighbours, copper-haired Juniper mid-story with one arm flung wide, broad Bramble in a brown flat cap listening, the player and the pink axolotl hatchling on the near bench, an empty chair beside them; a cello case sitting up in a chair of its own, a white goose at a place with a plate, an old ladder leaning on the big shade tree; at the left Mallow in pink bandana and cream apron at a small round stone grill, turned half away and studying it closely, thin smoke rising straight up.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The Long Lunch"
+    },
+    "master.reflow.reflow": {
+      "art": "reflow",
+      "expect": "A tall snowy night, a line of about nine passing folk in their own undyed coats and hats winding down a hillside path toward us, each holding a small brass star lantern, the last ones just coming up over the curve of the planet as lights and hats, the nearest three singing with small round open mouths, warm pools of lantern light on lilac snow, deep indigo sky with a few stars, and at the very back Button the small russet bird flying hard to keep up with his beak wide open.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The carol walk"
+    },
+    "master.details.detail-1": {
+      "art": "detail-1",
+      "expect": "A close view down onto the round stone grill, neat rows of corn, halved peaches and vegetable skewers, and in the middle, given plenty of room, one mysterious lumpy parcel wrapped in a leaf and tied with string with a faint pink steam coming off it, Mallow's flour-dusted felt hand holding wooden tongs a little way back.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "On Mallow's grill"
+    },
+    "master.details.detail-2": {
+      "art": "detail-2",
+      "expect": "Two small apple pastries side by side on a wooden board, one plain, golden and tidy with a neat lattice, the other the same shape but with a sprig of something green, a dusting of pink pepper and a proud lean to one side.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The sensible one"
+    },
+    "master.details.detail-3": {
+      "art": "detail-3",
+      "expect": "A single lit brass star lantern hanging by its ring on the cottage's snowy wooden garden gate at night, nobody near it, its star shapes thrown on the snow, a line of footprints passing by outside the gate.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "One spare"
+    },
+    "master.details.detail-4": {
+      "art": "detail-4",
+      "expect": "One small folded cream paper note held shut by a rose felt heart sewn on with three uneven stitches, a tiny embroidered plum earmuff in the lower corner to show who it's for, resting on moss beside the first snowdrops.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Not signed"
+    },
+    "master.light.light-1": {
+      "art": "light-1",
+      "expect": "The Little Bakery just before sunrise in autumn, blue-grey outside and deep gold inside the open half-door, steam rolling off a tray of apple pastries on the sill, russet leaves on the thatch, and one passing person already waiting on the step, asleep on their feet with their chin in their scarf.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "First tray out"
+    },
+    "master.light.light-2": {
+      "art": "light-2",
+      "expect": "Pink dusk at the end of winter, the little old passing person in a cream headscarf has stopped on the path to read a small folded note held close, pleased and surprised, while in the basket on their arm the white goose holds a second note in its beak and looks at us as though we might take it.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "One each"
+    },
+    "more.more.study-1": {
+      "art": "study-1",
+      "expect": "Summer, seen from behind the player and the pink axolotl hatchling on a grassy path by the cottage garden, both looking up at one thin straight ribbon of smoke rising from beyond the curve of the small planet, nothing else to see over there yet, and a passing person strolling that way with a kitchen chair under one arm.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Smoke over the hill"
+    },
+    "more.more.study-2": {
+      "art": "study-2",
+      "expect": "Autumn at the Little Bakery on a planet small enough to see curving away on both sides, a cheerful queue of plain passing folk leading from the half-door off over the right-hand edge and coming back over the left-hand edge, so its last person is arriving right beside its first; the person at the front, holding a warm pastry, turns and is surprised to find the end of the queue at their elbow; Mallow peeps over the half-door with a tray, eyes just above the sill, and Juniper hurries along the line with an armful of apples, dropping one.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The queue"
+    },
+    "more.more.study-3": {
+      "art": "study-3",
+      "expect": "A still snowy night outside the cottage, the player in a warm coat and the axolotl hatchling in the open doorway with gold light behind them, both looking toward the dark hill where a short row of tiny warm lights has just come up over the edge of the planet, nobody visible yet, one snowflake landing on the hatchling's nose.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Before you hear them"
+    },
+    "more.more.study-4": {
+      "art": "study-4",
+      "expect": "The last snow melting at Nettle's sage-green garden gate, which is shut, broad Bramble in flat cap and ochre apron on the path and small Nettle in olive coat and plum earmuffs behind the gate, each shyly holding out a little folded note with a rose felt heart to swap with the other across the top of it, neither quite looking up, both a bit pink, while Button the russet bird stands very upright on the gatepost between them, extremely satisfied with his work.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The wrong address"
+    }
+  },
+  "text": {
+    "master.header.title": "CH-37 — The Four Gatherings",
+    "master.header.kicker": "COME IF YOU LIKE · R01",
+    "master.footer.status": "CH-37 overview r01 · approved plan · sizes provisional.",
+    "master.sidebar.scene-text": "The planet has company. There's a chair if you want it.",
+    "master.sidebar.hierarchy-text": "The place first, then the neighbours, then the crowd in quiet wool.",
+    "master.sidebar.layers-text": "Most of any crowd can hide behind the curve of the planet.",
+    "master.sidebar.sources-text": "CH-37 r01 · source 6d0ca13 · CH-36, COL-024, LM-06, LM-10, COL-019 · D-131.",
+    "more.more-notes.text": "Free, every year, for about a week each. The neighbours who are about come. Walk past if you'd rather."
+  },
+  "swatches": {
+    "master.materials.swatch-1": {
+      "name": "Meadow\ngold",
+      "hex": "#EEC44B",
+      "valueSource": "Sampled from Far Meadow on LM-10; not final"
+    },
+    "master.materials.swatch-2": {
+      "name": "Oat\nwool",
+      "hex": "#D8BE94",
+      "valueSource": "The passing folk's palette on CH-36; not final"
+    },
+    "master.materials.swatch-3": {
+      "name": "Mallow's\npink",
+      "hex": "#F8C4A2",
+      "valueSource": "Sampled from the bandana on CH-22 in its warm light; not final"
+    },
+    "master.materials.swatch-4": {
+      "name": "Thatch\ngold",
+      "hex": "#FAB430",
+      "valueSource": "Sampled from the bakery roof on LM-06; not final"
+    },
+    "master.materials.swatch-5": {
+      "name": "Lilac\nsnow",
+      "hex": "#E1C9E2",
+      "valueSource": "Sampled from the winter meadow on LM-10's supplement; not final"
+    },
+    "master.materials.swatch-6": {
+      "name": "Twilight\nindigo",
+      "hex": "#34365F",
+      "valueSource": "The game design's palette; not final"
+    },
+    "master.materials.swatch-7": {
+      "name": "Lantern\namber",
+      "hex": "#E8BD77",
+      "valueSource": "The game design's honey amber; not final"
+    },
+    "master.materials.swatch-8": {
+      "name": "Heart\nrose",
+      "hex": "#B98A83",
+      "valueSource": "The faded rose on CH-36; not final"
+    }
+  },
+  "notes": "",
+  "intake": "../intake/CH-37"
+}

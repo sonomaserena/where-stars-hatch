@@ -1,0 +1,287 @@
+{
+  "format": "wsh-studio-agent-job",
+  "version": 1,
+  "title": "The Correspondence Book, neighbours: first full draft",
+  "plan": "PRP-024-neighbours-r01",
+  "assignment": "PRP-024-neighbours",
+  "family": "system-study@1",
+  "layout": {
+    "counts": {
+      "cases": 6,
+      "comparison": 2,
+      "materials": 8,
+      "conditions": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "artwork": [
+    {
+      "id": "overview",
+      "file": "overview.png",
+      "name": "Someone picks up",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "diagram",
+      "file": "diagram.png",
+      "name": "One neighbour's page",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "case-1",
+      "file": "case-1.png",
+      "name": "Everyone you've met",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "case-2",
+      "file": "case-2.png",
+      "name": "There they are",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "case-3",
+      "file": "case-3.png",
+      "name": "Away for now",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "case-4",
+      "file": "case-4.png",
+      "name": "It's already started",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "case-5",
+      "file": "case-5.png",
+      "name": "An away slip",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "case-6",
+      "file": "case-6.png",
+      "name": "Calling home",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "compare-1",
+      "file": "compare-1.png",
+      "name": "Here, busy or away",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "compare-2",
+      "file": "compare-2.png",
+      "name": "A neighbour or a real person",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "condition-1",
+      "file": "condition-1.png",
+      "name": "How far the view goes",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "condition-2",
+      "file": "condition-2.png",
+      "name": "Back to me",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "condition-3",
+      "file": "condition-3.png",
+      "name": "While you're talking",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "condition-4",
+      "file": "condition-4.png",
+      "name": "With motion reduced",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "condition-5",
+      "file": "condition-5.png",
+      "name": "What the book never does",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    }
+  ],
+  "panels": {
+    "system.overview.overview": {
+      "art": "overview",
+      "expect": "A wide late-afternoon view across the curve of the small grassy planet: at the left the player in their lavender jumper stands by the path with a dented tin cup held to one ear, smiling; a strand of rose yarn runs from the cup, pulled perfectly straight, just above the grass and daisies and over the hill; at the far right Mrs. Birdsong sits in her wooden chair with the other cup at her ear, knitting in her lap, already talking with one finger raised.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Someone picks up"
+    },
+    "system.diagram.diagram": {
+      "art": "diagram",
+      "expect": "The player's phone upright, showing one page of the book: the round felt portrait large at the top, the name and one short line about their day beneath, then three wide buttons, Call, See where they are, Write. A note points to the portrait: tap to look closer.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "One neighbour's page"
+    },
+    "system.cases.case-1": {
+      "art": "case-1",
+      "expect": "The indigo book open on a wooden table, six round felt portraits in stitched hoops sewn to the parchment page, the Angler in their straw hat, Mrs. Birdsong with her buns and brass glasses, the Mothkeeper with beaded locs, Peregrine in the patchwork coat, and two hoops still empty with only a faint chalk circle; the red ribbon lies across, a pressed daisy in the corner.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Everyone you've met"
+    },
+    "system.cases.case-2": {
+      "art": "case-2",
+      "expect": "Looking down past the tops of round trees to the pond, where the Angler sits on the end of the little wooden dock with their line in the water, quite unaware, evening light, the player a tiny figure on the path far behind.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "There they are"
+    },
+    "system.cases.case-3": {
+      "art": "case-3",
+      "expect": "Two round felt portraits in stitched hoops, close up side by side, with nobody in them: in one an empty wooden chair with rose knitting and two needles left on the seat, in the other a woven straw hat with a teal ribbon hanging on a wooden peg.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Away for now"
+    },
+    "system.cases.case-4": {
+      "art": "case-4",
+      "expect": "Mrs. Birdsong at a small table in the Nest pouring tea and chatting happily to the teapot, a dented tin cup with rose yarn lying forgotten at her elbow, tipped toward her and catching every word.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "It's already started"
+    },
+    "system.cases.case-5": {
+      "art": "case-5",
+      "expect": "The open book with a sealed letter tucked under its red ribbon and two small cards resting on top, one cream with a pressed lavender sprig, one sage linen with a tiny embroidered reed, each tied with thread, blank where writing would be.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "An away slip"
+    },
+    "system.cases.case-6": {
+      "art": "case-6",
+      "expect": "Inside the cottage by the lit hearth, the small honey-coloured bear hatchling on a low wooden table with its whole muzzle pushed into a tin cup, eyes crossed with interest, one paw about to nudge the cup off the edge, rose yarn trailing away toward the door.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Calling home"
+    },
+    "system.comparison.compare-1": {
+      "art": "compare-1",
+      "expect": "The same page three times. Here: all three buttons ready. Busy: all three ready, with a line saying what they're in the middle of. Away: the empty portrait, Away for now, See where they are greyed out, Call and Write still ready.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "Here, busy or away"
+    },
+    "system.comparison.compare-2": {
+      "art": "compare-2",
+      "expect": "Two pages. A neighbour's has Call, See where they are and Write. The other player's has Write and Send a gift, and nothing that says whether they're about.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "A neighbour or a real person"
+    },
+    "conditions.conditions.condition-1": {
+      "art": "condition-1",
+      "expect": "Three stopping places: out in the open it settles beside them; when Mrs. Birdsong is indoors it stops outside at her lit window; with Nettle it stops at the gate.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "How far the view goes"
+    },
+    "conditions.conditions.condition-2": {
+      "art": "condition-2",
+      "expect": "The view leaving the player, crossing the trees and settling, then two ways home: the Back to me button, or a push of the stick. The player's figure hasn't moved.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "Back to me"
+    },
+    "conditions.conditions.condition-3": {
+      "art": "condition-3",
+      "expect": "The phone upright during a call: the garden above, and the small speech card with the neighbour's portrait in the bottom third, never higher.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "While you're talking"
+    },
+    "conditions.conditions.condition-4": {
+      "art": "condition-4",
+      "expect": "The yarn shown already tight, and the view changing with one gentle fade in place of the journey.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "With motion reduced"
+    },
+    "conditions.conditions.condition-5": {
+      "art": "condition-5",
+      "expect": "Crossed out in a row: a green dot, a count of missed calls, a date they'll be back, a ringing bell, a list ranking your friends.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "What the book never does"
+    }
+  },
+  "text": {
+    "system.header.title": "PRP-024 — The Correspondence Book: Neighbours",
+    "system.header.kicker": "HOLD THE CUP TO YOUR EAR · R01",
+    "system.footer.status": "PRP-024 neighbours r01 · approved plan · layout provisional.",
+    "system.sidebar.system-text": "The book's Contacts, grown into the neighbours' phone book.",
+    "system.sidebar.rules-text": "It never says when they'll be back, and never shows whether a real person is about.",
+    "system.sidebar.read-text": "Tight yarn means someone's there. An empty portrait means they're away.",
+    "system.sidebar.sources-text": "PRP-024 neighbours r01 · source 0a43ce3 · PRP-024, COL-046, CH-01, CH-02, CH-19, CH-24 · D-123, D-122, D-030.",
+    "system.cases.note": "What you see, and what you don't",
+    "conditions.production-notes.text": "Every call is written ahead. A message you leave is answered later by letter. Nobody is moved by being looked at."
+  },
+  "swatches": {
+    "system.materials.swatch-1": {
+      "name": "Indigo\ncloth",
+      "hex": "#2B3A5E",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-2": {
+      "name": "Parchment",
+      "hex": "#F5E6CC",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-3": {
+      "name": "Brass",
+      "hex": "#C9A84B",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-4": {
+      "name": "Ribbon\nred",
+      "hex": "#C96A4E",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-5": {
+      "name": "Rose\nyarn",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014, accepted; proposed for the strand"
+    },
+    "system.materials.swatch-6": {
+      "name": "Tin",
+      "hex": "#AEB1AE",
+      "valueSource": "Chosen by eye; not final"
+    },
+    "system.materials.swatch-7": {
+      "name": "Sage\nlinen",
+      "hex": "#7A8B5A",
+      "valueSource": "Printed on the accepted book sheet"
+    },
+    "system.materials.swatch-8": {
+      "name": "Honey\nwood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001, approved"
+    }
+  },
+  "notes": "",
+  "intake": "../intake/PRP-024-neighbours"
+}

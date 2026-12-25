@@ -1,0 +1,427 @@
+{
+  "format": "wsh-studio-agent-job",
+  "version": 1,
+  "title": "The company in the sky: first full draft",
+  "plan": "SKY-003-overview-r01",
+  "assignment": "SKY-003-overview",
+  "family": "collection-lineup@1",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "details": 4,
+      "materials": 8,
+      "members": 8
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "artwork": [
+    {
+      "id": "member-1",
+      "file": "member-1.png",
+      "name": "Saturn",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-2",
+      "file": "member-2.png",
+      "name": "Jupiter",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-3",
+      "file": "member-3.png",
+      "name": "Uranus",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-4",
+      "file": "member-4.png",
+      "name": "Neptune",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-5",
+      "file": "member-5.png",
+      "name": "Mars",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-6",
+      "file": "member-6.png",
+      "name": "Venus",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-7",
+      "file": "member-7.png",
+      "name": "Mercury and Pluto",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-8",
+      "file": "member-8.png",
+      "name": "The Moon",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-9",
+      "file": "member-9.png",
+      "name": "The astronaut",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "member-10",
+      "file": "member-10.png",
+      "name": "The two stars",
+      "origin": "Painted with ElevenLabs from the approved plan, set whole on parchment by Claude Code, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "silhouettes",
+      "file": "silhouettes.png",
+      "name": "By their shapes",
+      "origin": "Drawn by Claude Code from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "distance",
+      "file": "distance.png",
+      "name": "On your phone",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "with-resident",
+      "file": "with-resident.png",
+      "name": "Somebody looking back",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-1",
+      "file": "detail-1.png",
+      "name": "One eye open",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-2",
+      "file": "detail-2.png",
+      "name": "The washing",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-3",
+      "file": "detail-3.png",
+      "name": "The post goes by",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "detail-4",
+      "file": "detail-4.png",
+      "name": "Combed together",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-1",
+      "file": "close-1.png",
+      "name": "Leaning together",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-2",
+      "file": "close-2.png",
+      "name": "Across the whole sky",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-3",
+      "file": "close-3.png",
+      "name": "Back to back",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-4",
+      "file": "close-4.png",
+      "name": "Easy company",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-5",
+      "file": "close-5.png",
+      "name": "Taking turns",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-6",
+      "file": "close-6.png",
+      "name": "The cloud parts",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-7",
+      "file": "close-7.png",
+      "name": "Everyone's asleep",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    },
+    {
+      "id": "close-8",
+      "file": "close-8.png",
+      "name": "A visitor",
+      "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+      "note": ""
+    }
+  ],
+  "panels": {
+    "lineup.lineup.member-1": {
+      "art": "member-1",
+      "expect": "A round planet of fuzzy apricot felt with three soft stitched bands, wearing a wide white crocheted lace doily as its ring at a tilt, dozing with a small contented smile and pink cheeks, matching the approved mock-up.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Saturn"
+    },
+    "lineup.lineup.member-2": {
+      "art": "member-2",
+      "expect": "The biggest planet, a tightly wound ball of thick yarn in plum, rose, cream and lavender bands, one small rose spiral for its spot, the loose end of the yarn trailing off in a curl, fast asleep, matching the approved mock-up.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Jupiter"
+    },
+    "lineup.lineup.member-3": {
+      "art": "member-3",
+      "expect": "A pale sea-green wool pom-pom, trimmed round and very soft, lying completely on its side with its sleeping face turned sideways, a single thin silver thread circling it from top to bottom.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Uranus"
+    },
+    "lineup.lineup.member-4": {
+      "art": "member-4",
+      "expect": "A deep blue felt planet with long wave shapes needled into its surface in lighter blues and one small white curl like foam, asleep with its mouth a little open.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Neptune"
+    },
+    "lineup.lineup.member-5": {
+      "art": "member-5",
+      "expect": "A small plump rust-red corduroy pincushion planet, its ribs running round it, two pearl-headed pins stuck in at the top like a hat it forgot about, napping with a slight frown of concentration.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Mars"
+    },
+    "lineup.lineup.member-6": {
+      "art": "member-6",
+      "expect": "A planet of quilted cream satin with a faint gold sheen, plump diamond stitches gathered into one covered button at the top, sleeping beautifully with long stitched eyelids and rosy cheeks.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Venus"
+    },
+    "lineup.lineup.member-7": {
+      "art": "member-7",
+      "expect": "The two smallest planets floating a little apart, one a dented grey felt button with tiny stitched craters, the other a tan bead of felt with a pale cream heart-shaped patch sewn on, both asleep.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Mercury and Pluto"
+    },
+    "lineup.lineup.member-8": {
+      "art": "member-8",
+      "expect": "A white felt full Moon with lilac-grey stitched patches and a drowsy, friendly open-eyed face, a small blue-green domed station with round lit windows and a tiny aerial perched on top like a cap, a washing line strung beside it, matching the approved mock-up.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The Moon"
+    },
+    "lineup.lineup.member-9": {
+      "art": "member-9",
+      "expect": "A small white felt astronaut with a big round helmet, plain dark visor and coral mittens and boots, drifting on their back with their arms behind their head as if in a hammock, a long coral yarn tether curling away behind them.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The astronaut"
+    },
+    "lineup.lineup.member-10": {
+      "art": "member-10",
+      "expect": "Two plump stuffed felt stars with five rounded points and visible blanket stitch round their edges, one butter yellow and one pale lavender, small dark eyes, pink cheeks and little smiles, side by side and glowing faintly from inside.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The two stars"
+    },
+    "lineup.silhouettes.silhouettes": {
+      "art": "silhouettes",
+      "expect": "All ten in value only on one line at the sizes used in the sky, with the little planet and its cottage at the end for comparison.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "By their shapes"
+    },
+    "lineup.distance.distance": {
+      "art": "distance",
+      "expect": "Tall phone-shaped view of the plump green little planet with its oversized rose-roofed cottage and one lit window, dozing Saturn large in the upper left, Neptune and Mars very small, the Moon with its station upper right, the astronaut on their tether, the two stars low on the left, a combed-wool galaxy in violet and rose running edge to edge but dim and plain directly behind the house so its outline is the clearest thing in the picture.",
+      "crop": "full",
+      "fit": "contain",
+      "label": "On your phone"
+    },
+    "lineup.scale.with-resident": {
+      "art": "with-resident",
+      "expect": "Mrs. Birdsong on the grassy curve of the little planet, bent to the eyepiece of a fat brass telescope nearly as tall as the cottage beside her, the big glass end pointed straight at us, Jupiter asleep in the violet sky behind.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Somebody looking back"
+    },
+    "lineup.details.detail-1": {
+      "art": "detail-1",
+      "expect": "Close view of Saturn's fuzzy apricot face with one eye still shut and the other just opened, dark and shining, looking down and to the side, the beginning of a pleased smile.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "One eye open"
+    },
+    "lineup.details.detail-2": {
+      "art": "detail-2",
+      "expect": "Close view of the washing line on the white felt Moon beside the blue-green station, two odd striped socks and a tiny knitted jumper with very short arms, pegged out and floating sideways.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The washing"
+    },
+    "lineup.details.detail-3": {
+      "art": "detail-3",
+      "expect": "Close view of a small stubby cream and coral felt rocket with a round window, a bundle of ribbon-tied envelopes strapped to its back with string, puffing out two tufts of white wool.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The post goes by"
+    },
+    "lineup.details.detail-4": {
+      "art": "detail-4",
+      "expect": "Close view of the galaxy as unspun wool, long soft strands of violet and rose combed into each other with tiny stitched white stars caught among them.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Combed together"
+    },
+    "members.members.close-1": {
+      "art": "close-1",
+      "expect": "Conjunction: the butter yellow and lavender felt stars pressed side by side, tips tucked behind each other, eyes closed, sharing one glow in a dark violet wool sky.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Leaning together"
+    },
+    "members.members.close-2": {
+      "art": "close-2",
+      "expect": "Opposition: the yellow star at the very bottom of a tall violet wool sky and the lavender star at the very top, gazing at each other over all that distance, plainly fond.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Across the whole sky"
+    },
+    "members.members.close-3": {
+      "art": "close-3",
+      "expect": "Square: the two stars turned away from each other with their backs almost touching, each sneaking a sideways look at the other at the same moment.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Back to back"
+    },
+    "members.members.close-4": {
+      "art": "close-4",
+      "expect": "Trine: the two stars drifting on their backs a little way apart, tips loosely trailing, both looking up at the same thing.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Easy company"
+    },
+    "members.members.close-5": {
+      "art": "close-5",
+      "expect": "Sextile: the two stars at a friendly distance, the yellow one winking while the lavender one tries not to laugh and gets ready to wink back.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Taking turns"
+    },
+    "members.members.close-6": {
+      "art": "close-6",
+      "expect": "Two soft banks of white and lilac wool cloud drawing apart like curtains, the little green planet with its lit cottage window small and bright in the gap, starry violet beyond.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "The cloud parts"
+    },
+    "members.members.close-7": {
+      "art": "close-7",
+      "expect": "A very quiet deep indigo night, Jupiter, Uranus and the Moon with closed eyes, the two stars nodding against each other, the astronaut curled up at the end of a slack tether, one lit window on the little planet below.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "Everyone's asleep"
+    },
+    "members.members.close-8": {
+      "art": "close-8",
+      "expect": "A small comet, a round white pom-pom with a long untidy tail of silver and pale blue yarn, hurrying past sleepy Venus, who has opened one eye to see what the fuss is.",
+      "crop": "full",
+      "fit": "cover",
+      "label": "A visitor"
+    }
+  },
+  "text": {
+    "lineup.header.title": "SKY-003 — The Company in the Sky",
+    "lineup.header.kicker": "MOSTLY ASLEEP · R01",
+    "lineup.footer.status": "SKY-003 overview r01 · approved plan · sizes provisional.",
+    "lineup.sidebar.collection-text": "The neighbours you see when you look at your planet from far away.",
+    "lineup.sidebar.shared-text": "All out of one sewing basket. Most of them doze.",
+    "lineup.sidebar.differences-text": "One cloth and one outline each, so they're known when small.",
+    "lineup.sidebar.sources-text": "SKY-003 r01 · source 0a43ce3 · Little Universe mock-ups, CH-02, ARC-001 · D-122, D-075, D-050.",
+    "lineup.lineup.note": "Sizes for the picture, not astronomy",
+    "members.production-notes.text": "One big neighbour, one or two small ones and the Moon at a time. One large thing moves at once. With motion reduced, everyone stays and the drifting stops."
+  },
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Night\nwool",
+      "hex": "#463989",
+      "valueSource": "Sampled from the morning mock-up; not final"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Rose\nwool",
+      "hex": "#C988C8",
+      "valueSource": "Sampled from the morning mock-up; not final"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Apricot\nfelt",
+      "hex": "#FFBC9F",
+      "valueSource": "Sampled from Saturn in the morning mock-up; not final"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Plum\nyarn",
+      "hex": "#865862",
+      "valueSource": "Sampled from Jupiter in the night mock-up; not final"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moon\nfelt",
+      "hex": "#DED1DA",
+      "valueSource": "Sampled from the Moon in the night mock-up; not final"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Butter\nstar",
+      "hex": "#FEDF84",
+      "valueSource": "Sampled from the morning mock-up; changes with the pair"
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Lavender\nstar",
+      "hex": "#F4C2FF",
+      "valueSource": "Sampled from the morning mock-up; changes with the pair"
+    },
+    "lineup.materials.swatch-8": {
+      "name": "Brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001, approved"
+    }
+  },
+  "notes": "",
+  "intake": "../intake/SKY-003"
+}
