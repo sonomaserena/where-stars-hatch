@@ -117,7 +117,7 @@ The outside of Mrs. Birdsong's house, under **The Nest**, from crosswalk task wf
 
 ## The Cottage
 
-The player's own house, under **The Cottage**. The outside is from crosswalk tasks ik2p4b, h0rjjg and vq6job, built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She accepted the outside as it stands at `e6dcd39`: "It's good to go!"** The Starpost and the empty rooms came next, from b031mf. She looked at them as they stood at `6501ebd`, said "it looks fine", and OK'd three fixes: the hearth, the dormers and the cupboard. **She hasn't seen those three yet.** The outside follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. `cottage-inside.js` holds the rooms. It's all made in code except the Starpost.
+The player's own house, under **The Cottage**. The outside is from crosswalk tasks ik2p4b, h0rjjg and vq6job, built December 25, 2026. Serena looked at the first two rounds the same day and asked for the changes under **Second round** and **Third round**. **She accepted the outside as it stands at `e6dcd39`: "It's good to go!"** The Starpost and the empty rooms came next, from b031mf. She looked at them as they stood at `6501ebd`, said "it looks fine", and OK'd three fixes: the hearth, the dormers and the cupboard. She checked those the same day: "I checked the fixes in dev room and looks good." The furniture came after that, from h2hd7k. **She hasn't seen the furniture yet.** The outside follows `concept-art/places/ARC-001-exterior-r01.png` and its two other pages for the look, `ARC-001-blueprint-r02.png` for the sizes, and COL-031 and COL-013 for the parts. `cottage.js` holds the shapes and `cottage-in-room.js` the cloths, light and seasons. `cottage-inside.js` holds the rooms and `cottage-things.js` the furniture. It's all made in code except the Starpost.
 
 - **It comes apart in three,** as on page 1: the roof (shingles, rafters, chimney, dormers) lifts, the front wall (door, two windows, window box, lantern) goes away, and the rest stays.
 - **What moves, and what it needs:** the door turns 90 degrees inward on its right edge and clears the frame and threshold. The window box and the Starpost come off by themselves. `JOINTS`, `BOX`, `LANTERN` and `POST` hold the numbers, and `check.mjs` tests the door, the lift and the three groups.
@@ -144,6 +144,18 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 
 - **The dormers** are little bays now, hollowed out from indoors to the windows that were already outside (`BAY`, `hollow`). **The cupboard** (FUR-018) opens on its tall side: a rail, two bare hangers and a low shelf, as on its First visit picture. FUR-018 draws the stair climbing the other way, so the cupboard is its mirror image.
 - **Where the rooms leave the blueprint, and why:** the blueprint's house is taller than the one Serena approved, and its stair would have come out with 1.05 m over it. So the loft floor is at 2.30 m, not 2.50, and its edge is 23 cm nearer the front. The stair has 14 rises and arrives farther in. The rafters are slimmer indoors and the ring beam higher. The hearth is dead centre, between the two dormers, as the sheet's picture has it and its plan doesn't (172 degrees). Its opening is 1.44 m wide, not 1.6, and its mantel runs from 1.36 to 1.63 m, not at 2.30, so the loft doesn't hide it. The washroom runs from 118 to 148 degrees, not 158, to leave the hearth room. The rail follows the roof down at each end.
+- **The furniture (h2hd7k):** both floors, after `ARC-001-furnished-r01.png` and its pages, COL-014, 015, 016, 032, 033 and 034, FUR-001, 002, 012, 015 and 018, and PRP-010, 013 and 014. About 84,000 triangles, all made in code: no Meshy credits, no new textures, no painted maps. `PLACES` says where each thing stands. Everything that shares a cloth is one drawing, so the lot costs about a dozen. With only the door open you get what a caller would see. Shut up, the house draws none of it. The fire is lit day and night. The lamp, moons, candle and fairy lights come up at twilight. The clock ticks and the goldfish swims, and both stop when motion is turned down.
+- **Room to move among it,** which `check.mjs` tests: nothing is in the wall, the roof, the stair or anything else, and both doors swing clear of it all. The loft’s path is about 75 cm wide between the quilts and the rail. The tightest spot downstairs is 52 cm between the table and the kitchen counter.
+- **Where the furniture leaves the sheets, and why:**
+  - The big painting shows the beds feet first. FUR-001 and the plan lay them along the wall with their feet together, so that's how they are.
+  - The poufs are cream and sage, from COL-032. The painting has a lavender one.
+  - The painting has a small black stove. This is FUR-015's cookstove, with the red oven door.
+  - The peg rail is at 2.46 m, not 2.10, because the round window's frame is in the way.
+  - The hearth is centred, so the clock, plate racks, knitting basket and counter have each moved a few degrees along the wall. The armchairs are 10 cm farther apart than drawn, to walk between them.
+  - The washroom is narrower than the plan's, so the tub stands on the other side of the washstand, with the stool beside it. From the room you see the washstand through the open door, and the tub only from above.
+  - The cabinet and the keepsake chest are painted on their backs too, because the open front shows those.
+- **Left out:** the plan also has a letter board, a framed certificate, height marks and a log basket. The task didn't ask for them.
+- **Better from Meshy, one day:** the armchair and the cookstove. They're the two pieces where softness or fine casting would show most.
 - **Short of the sheets, inside:** the chimney outside doesn't stand over the hearth inside. That's how the big cutaway paints it too, so it stays. The inside of the hearth isn't as dark as painted. The views out of the windows are flat pictures.
 - **Weight,** in triangles and separate drawings for one picture, grass and shadow included:
 
@@ -154,14 +166,15 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 | Spring | 423,000 in 50 |
 | Autumn | 424,000 in 50 |
 | Summer twilight | 438,000 in 60 |
-| Summer, front open | 396,000 in 47 |
-| Winter, front open | 339,000 in 47 |
-| Summer, roof lifted | 512,000 in 61 |
-| Summer, front open, doll in the loft | 600,000 in 61 |
-| Summer, arrival, the door open | 519,000 in 65 |
+| Summer, front open, furnished | 473,000 in 57 |
+| Winter, front open, furnished | 417,000 in 57 |
+| Summer twilight, front open, furnished | 474,000 in 67 |
+| Summer, roof lifted, furnished | 576,000 in 71 |
+| Summer, front open, doll in the loft | 677,000 in 71 |
+| Summer, arrival, the door open | 536,000 in 70 |
 | Summer, with both of them on the steps | 1,070,000 in 101 |
 
-  The task asked for about 500,000 in 55. The lifted roof and the open door are just over, and twilight is over on drawings: ten of its sixty are the smoke and the stars. The doll is most of the extra where there is one. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
+  The furnished rooms were to stay under about 580,000 in 70, and do, but for one drawing with the roof lifted. To get there, the lifted roof's stitches are simpler, since they're seen from farther off. The doll is most of the extra where there is one. These are counts, and it hasn't been timed on a real phone. The game will need lighter copies for farther off, as the Nest has.
 
 ## Where it departs from the task, and why
 
@@ -182,7 +195,7 @@ The player's own house, under **The Cottage**. The outside is from crosswalk tas
 - No numbers were given for the stone and clay. Theirs are set by eye, with no sheen, so they get no fuzz.
 - No bump or tiling was given for the metal, so those two are guesses (0.30 and 4).
 - **The cottage's planks** aren't in the registry yet. That file is the game's, and `game/` waits until the cottage has passed on Serena's phone. Their depth map arrived the right way up, so it isn't turned over: heights worked out from the normal map agree with it (+0.78).
-- **Three more came with the planks and were turned down** (December 25, 2026). The roof tile was square-cut pantiles in straight columns, the fieldstone a flat rubble wall, and the cast iron riveted sheet metal. The cottage's shingles and stones are modelled in felt instead. The Mars stove (FUR-015) will use the muted metal, dyed `#4A3F3C`, at a roughness near 0.72 and a metalness near 0.25.
+- **Three more came with the planks and were turned down** (December 25, 2026). The roof tile was square-cut pantiles in straight columns, the fieldstone a flat rubble wall, and the cast iron riveted sheet metal. The cottage's shingles and stones are modelled in felt instead. The Mars stove (FUR-015) uses the muted metal, dyed `#4A3F3C`, at a roughness near 0.72 and a metalness near 0.25.
 
 ## What to look at
 
