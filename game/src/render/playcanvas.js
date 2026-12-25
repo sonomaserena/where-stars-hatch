@@ -17,6 +17,7 @@ import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
 import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
 import { COTTAGE_FRAME } from '../core/world.js';
+import { createMaking } from '../core/making.js';
 import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
 import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
@@ -34,9 +35,9 @@ export function createRenderer(canvas) {
   const finest = Math.min(devicePixelRatio || 1, 2); app.graphicsDevice.maxPixelRatio = finest; app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
   // ready, a few frames later. Not before the first picture, which should have everything in it
-  const device = app.graphicsDevice, making = new Set(), useShader = device.setShader.bind(device); let aside = false;
-  device.setShader = shader => { if (shader.ready || shader.failed) making.delete(shader); else if (aside) making.add(shader); useShader(shader, aside); };
-  const allMade = () => { for (const s of making) if (s.ready || s.failed) making.delete(s); return !making.size; };
+  const device = app.graphicsDevice, making = createMaking(), useShader = device.setShader.bind(device); let aside = false;
+  device.setShader = shader => { if (shader.ready || shader.failed) making.done(shader); else if (aside) making.add(shader); useShader(shader, aside); };
+  const allMade = () => making.all(s => s.ready || s.failed || s.impl?.isLinked(device));
   app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
   app.setCanvasResolution(RESOLUTION_AUTO);
   addEventListener('resize', () => app.resizeCanvas());
@@ -394,11 +395,12 @@ export function createRenderer(canvas) {
       // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang
       // in the air waiting for the rest of her
       let warming = false; doll.whole = () => !warming; const show = doll.show; doll.show = on => show(on || warming);
+      // (four seconds at the most, and then they come on whatever's missing)
       doll.warm = () => {
         const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), culled = left.filter(mi => mi.cull), ink = [...new Set(left.map(mi => mi.material))].map(m => [m, m.redWrite, m.greenWrite, m.blueWrite, m.alphaWrite, m.depthWrite]);
         const inked = on => { for (const [m, r, g, b, a, d] of ink) { m.redWrite = on && r; m.greenWrite = on && g; m.blueWrite = on && b; m.alphaWrite = on && a; m.depthWrite = on && d; } }; inked(false);
         for (const mi of left) mi.visible = false; for (const mi of culled) mi.cull = false; warming = true; doll.show(true);
-        const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length || !allMade()) return; app.off('prerender', more); app.once('postrender', () => { inked(true); for (const mi of culled) mi.cull = true; warming = false; }); };
+        let shown = 0; const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length) return; shown ||= performance.now(); if (!allMade() && performance.now() - shown < 4000) return; app.off('prerender', more); app.once('postrender', () => { inked(true); for (const mi of culled) mi.cull = true; warming = false; }); };
         app.on('prerender', more);
       };
       // a spot measured from her head bone, and which way her face is turned: where Button stands
