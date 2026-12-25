@@ -1,0 +1,327 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "The passing folk: first full draft",
+ "plan": "CH-36-overview-r01",
+ "assignment": "CH-36-overview",
+ "family": "collection-lineup@1",
+ "layout": {
+  "counts": {
+   "lineup": 8,
+   "details": 4,
+   "materials": 8,
+   "members": 6
+  }
+ },
+ "artwork": [
+  {
+   "id": "member-1-ladder",
+   "file": "member-1-ladder.png",
+   "name": "member-1-ladder",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "member-2-hatboxes",
+   "file": "member-2-hatboxes.png",
+   "name": "member-2-hatboxes",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "member-3-goose",
+   "file": "member-3-goose.png",
+   "name": "member-3-goose",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "member-4-cello",
+   "file": "member-4-cello.png",
+   "name": "member-4-cello",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "member-5-rug",
+   "file": "member-5-rug.png",
+   "name": "member-5-rug",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "member-6-turnip",
+   "file": "member-6-turnip.png",
+   "name": "member-6-turnip",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "member-7-tree",
+   "file": "member-7-tree.png",
+   "name": "member-7-tree",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "member-8-lamp",
+   "file": "member-8-lamp.png",
+   "name": "member-8-lamp",
+   "origin": "Painted with ElevenLabs from the approved plan, set at one scale by Claude Code, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "outlines",
+   "file": "outlines.png",
+   "name": "outlines",
+   "origin": "Drawn by Claude Code from the finished figures and the approved player and Mrs. Birdsong sheets, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "on-the-path",
+   "file": "on-the-path.png",
+   "name": "on-the-path",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "only-passing",
+   "file": "only-passing.png",
+   "name": "only-passing",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "same-pattern",
+   "file": "same-pattern.png",
+   "name": "same-pattern",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "hat-and-hair",
+   "file": "hat-and-hair.png",
+   "name": "hat-and-hair",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "plain-face",
+   "file": "plain-face.png",
+   "name": "plain-face",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "mended-rung",
+   "file": "mended-rung.png",
+   "name": "mended-rung",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "right-way-up",
+   "file": "right-way-up.png",
+   "name": "right-way-up",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "umbrella",
+   "file": "umbrella.png",
+   "name": "umbrella",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "ladder-spring",
+   "file": "ladder-spring.png",
+   "name": "ladder-spring",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "ladder-autumn",
+   "file": "ladder-autumn.png",
+   "name": "ladder-autumn",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "over-the-edge",
+   "file": "over-the-edge.png",
+   "name": "over-the-edge",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  },
+  {
+   "id": "goose-look",
+   "file": "goose-look.png",
+   "name": "goose-look",
+   "origin": "Painted with ElevenLabs from the approved plan, 2026-12-25",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "lineup.lineup.member-1": {
+   "art": "member-1-ladder",
+   "expect": "A Long doll with deep skin and close-cropped black yarn hair under a small grey knitted cap, long oat-coloured felt coat, brown boots, faded rose mittens, walking to our right with an old wooden ladder held steeply over one shoulder, one rung wrapped in blue-grey yarn, looking calmly ahead as if this were ordinary.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-2": {
+   "art": "member-2-hatboxes",
+   "expect": "A Round doll with light medium skin and a thick fawn yarn plait, cream knitted jumper and brown felt skirt, carrying a leaning stack of seven round hatboxes in creams and browns taller than their own head, one eye peeping round the side; the only hat they own is a plain little fawn one.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-3": {
+   "art": "member-3-goose",
+   "expect": "A Little doll with medium skin, a cream headscarf tied under the chin and a grey shawl, holding a wide basket in both arms with a white felt goose sitting in it, the goose upright and looking straight at us, its owner looking where they're going.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-4": {
+   "art": "member-4-cello",
+   "expect": "A Long doll with light skin and shoulder-length chestnut yarn hair under a soft brown felt hat with a narrow brim, charcoal coat, moss-green scarf, with a huge worn brown cello case strapped to their back, its top higher than the hat, leaning forward a little under it.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-5": {
+   "art": "member-5-rug",
+   "expect": "A Round doll with dark brown skin and short black yarn twists, fawn cardigan and grey trousers, rolling along in a sturdy little wooden wheelchair with spoked wheels, hands on the rims, a long rolled rug across their knees that sticks out well past both sides and droops at the ends.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-6": {
+   "art": "member-6-turnip",
+   "expect": "A Small doll, a child, with warm tan skin and two short brown yarn bunches under a cream bobble hat, oat-coloured coat to the knees, a very long faded blue scarf trailing behind, hugging one enormous pale turnip with its leaves still on, entirely satisfied.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-7": {
+   "art": "member-7-tree",
+   "expect": "A Little doll with very light skin, a wispy white yarn beard and a flat grey felt cap, brown waistcoat over cream sleeves, carrying a clay pot against their chest with a young leafy tree in it twice their height, face just visible through the leaves.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.lineup.member-8": {
+   "art": "member-8-lamp",
+   "expect": "A Long doll with brown skin and a high black yarn bun, cream pinafore over a grey jumper, dusty rose socks, one arm round the pole of a tall standing lamp with a pleated cream shade tilted like a hat, the two of them looking like a couple out for a walk.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "lineup.silhouettes.silhouettes": {
+   "art": "outlines",
+   "expect": "All eight in value only at one scale on one ground line, with the player and Mrs. Birdsong at the end for comparison, the player in plum, and a dashed line at the player's height.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "lineup.distance.distance": {
+   "art": "on-the-path",
+   "expect": "An ordinary afternoon on a grassy little planet that curves away, small as on a phone: Mrs. Birdsong in her purple jumper on the hill, clearly the brightest figure; the ladder person going one way along the earth path and the goose person the other, well apart; plenty of empty grass.",
+   "crop": {
+    "x": 47,
+    "y": 0,
+    "w": 1441,
+    "h": 1024
+   },
+   "fit": "cover"
+  },
+  "lineup.scale.with-resident": {
+   "art": "only-passing",
+   "expect": "Mrs. Birdsong standing by the path, turned to look straight at us over her glasses, warm and interested; just behind her the cello case person walks by, head dipped to us in a small nod, one foot already off the ground.",
+   "crop": {
+    "x": 47,
+    "y": 0,
+    "w": 1441,
+    "h": 1024
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-1": {
+   "art": "same-pattern",
+   "expect": "Two Round dolls side by side with exactly the same body, one in a cream jumper with a fawn plait, the other in a grey coat with black twists and a brown hat, so different you have to look twice.",
+   "crop": {
+    "x": 0,
+    "y": 28,
+    "w": 832,
+    "h": 984
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-2": {
+   "art": "hat-and-hair",
+   "expect": "Close view on a wooden table of three small felt and knitted hats, each with its own yarn hair sewn inside the brim: chestnut waves, white wisps, two brown bunches.",
+   "crop": {
+    "x": 0,
+    "y": 28,
+    "w": 832,
+    "h": 984
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-3": {
+   "art": "plain-face",
+   "expect": "Close view of the ladder person's face, two dark brown eyes sewn in thread with a stitched glint, one line of a mouth, deep rose blush brushed into rich deep brown felt with loose soft fibres.",
+   "crop": {
+    "x": 0,
+    "y": 28,
+    "w": 832,
+    "h": 984
+   },
+   "fit": "cover"
+  },
+  "lineup.details.detail-4": {
+   "art": "mended-rung",
+   "expect": "Close view of the old ladder, worn honey wood, one rung bound tightly in blue-grey yarn with the end tucked in, a faded rose mitten resting beside it.",
+   "crop": {
+    "x": 0,
+    "y": 28,
+    "w": 832,
+    "h": 984
+   },
+   "fit": "cover"
+  },
+  "members.members.close-1": {
+   "art": "right-way-up",
+   "expect": "A Long doll in a grey coat and brown hat at the approved signpost with its fish, apple and round house, a large folding map held open upside down with little drawn trees standing on their heads, just beginning to turn it.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-2": {
+   "art": "umbrella",
+   "expect": "Rain: two strangers, one Round and one Little, walking close together beneath a single patched cream umbrella that covers neither of them properly, each politely tilting it toward the other.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-3": {
+   "art": "ladder-spring",
+   "expect": "A Little doll with grey plaits carrying the same old ladder with its mended rung past blossoming trees, holding it by the middle, both ends nodding.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-4": {
+   "art": "ladder-autumn",
+   "expect": "A Round doll with a brown beard carrying the same ladder with its mended rung the other way through falling russet leaves, a bird perched on the far end.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-5": {
+   "art": "over-the-edge",
+   "expect": "Early morning on the curve of the little planet: a bobble hat, the top of a hatbox stack and the rim of a lamp shade coming up over the grassy horizon, before you can see who's under them.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "members.members.close-6": {
+   "art": "goose-look",
+   "expect": "The goose leaning right out of its basket, neck stretched, nose to nose with the pink axolotl hatchling sitting in the grass, both astonished; the owner, already half turned to go, has noticed neither.",
+   "crop": "full",
+   "fit": "cover"
+  }
+ },
+ "text": {},
+ "swatches": "plan",
+ "notes": "",
+ "intake": "../intake/CH-36"
+}
