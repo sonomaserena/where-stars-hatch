@@ -1206,4 +1206,6 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **When the real cottage goes in,** at 7.5 m across, the nearest tree will probably need to move.
 - **The planting:** 118 trees and 180 bushes. The woods are a little thinner for their size than before, and the farthest grass is drawn with half its tufts.
 - **What the phone draws:** the busiest spot measured on the paths draws about a fifth more than the busiest before. The view of the whole planet draws about 45% more. That view gets its own pass later, with an overlay. [Pictures from the paths and the clearings](look-check/2026-12-25-room-for-every-place.jpg).
-- **Not measured:** its speed on a real phone.
+- **Accepted on Serena's phone, December 25, 2026:** "Everything runs smoothly and looks good." No lag at the Nest either. No frame rate was measured.
+- **Getting lost.** She went in circles for a while before she found Mrs. Birdsong, and said it's "not a bad thing": it shows the world is bigger, and makes the paths we add later "make more sense for being needed than just accessory." So the Wandering Path's signposts, ribbons and lanterns ([LM-03](../concept-art/engine/plans/LM-03-supplement-r01.md)) have a job to do.
+- **The path in snow.** Part of it was a fault: snow had buried the path so well that it couldn't be seen. It now lies thinner where people walk ([before, above, and after](look-check/2026-12-25-path-in-snow.jpg)).

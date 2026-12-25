@@ -30,8 +30,8 @@ void getEmission() {
     litArgs_worldNormal = normalize(litArgs_worldNormal + (bump - up * dot(bump, up)) * ${f(LOOK.bump)} * uReady * mix(1.0, 0.55, path));
   }
   litArgs_albedo = mix(litArgs_albedo, vec3(dot(litArgs_albedo, vec3(0.3, 0.6, 0.1))) * vec3(0.98, 0.95, 0.95), 0.55 * path * uSnow);   // a frozen path has lost its yellow
-  if (uSnow * uSnowTake > 0.0) {                                                                    // settles on what faces up, with a wandering edge, and thinly where people walk
-    float edge = folkNoise(at * 5.0) * 0.6 + folkNoise(at * 17.0) * 0.4, flat_ = dot(litArgs_worldNormal, up), line = mix(1.35, 0.42, uSnow * uSnowTake * (1.0 - path * 0.26));
+  if (uSnow * uSnowTake > 0.0) {                                                                    // settles on what faces up, with a wandering edge, and thinly where people walk, so the way still shows (D-129)
+    float edge = folkNoise(at * 5.0) * 0.6 + folkNoise(at * 17.0) * 0.4, flat_ = dot(litArgs_worldNormal, up), line = mix(1.35, 0.42, uSnow * uSnowTake * (1.0 - path * 0.5));
     dSnow = smoothstep(line, line + 0.22, flat_ + (edge - 0.5) * 0.55); litArgs_albedo = mix(litArgs_albedo, vec3(0.80, 0.83, 0.90) * ${f(LOOK.even)}, dSnow);
   }
 }`;
