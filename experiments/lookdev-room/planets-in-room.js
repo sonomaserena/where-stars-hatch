@@ -4,6 +4,7 @@
 //   satin, drawn below: fine threads lying one way over small crinkles, on the woven cloth's own numbers, polished
 //   pearl, for the heads of two pins
 import { PLANETS, fibre, clump, stitch } from './planets.js';
+import { COMPANY, grain } from './company.js';
 
 export function planets({ pc, app, make, mesh, put }) {
   const root = new pc.Entity('planets'), kept = {}; root.setLocalPosition(0, 0, AWAY); root.enabled = false; app.root.addChild(root); let cloths = null, small = null;
@@ -48,15 +49,31 @@ export function planets({ pc, app, make, mesh, put }) {
     lot('down', p.down, 'fibre', C.hair('#f6e0bc')); lot('rouge', p.rouge, 'fibre', C.hair(ROUGE[id])); if (p.wool) { lot('sky wool', p.wool.sky, 'fibre', C.hair('#8fc0ea')); lot('mid wool', p.wool.mid, 'fibre', C.hair('#5b9bda')); } if (p.seams) lot('seams', p.seams, 'stitch', C.seam(SEAM[id])); lot('pats', p.pats, 'stitch', C.seam('#e98f86'));
     return kept[id] = { e, body, tris: Math.round(tris), at: [0, 0], size: P.size, beat: Object.keys(PLANETS).indexOf(id) * 1.7 };
   }
+  // The Moon, the astronaut and the stars come in groups, so the washing can swing and each star can bob by itself
+  function also() {
+    if (cloths.white) return cloths; const V = { color: '#fdfdfd', vertexColor: true, snow: 0 }, plain = o => { const m = new pc.StandardMaterial(); m.diffuseVertexColor = true; m.vertexColorGamma = false; m.useMetalness = true; m.metalness = 0; Object.assign(m, o); m.update(); return m; };
+    return Object.assign(cloths, { white: make('MAT_FELT_BODY', { ...V, tile: 3, fleck: 0.04, fuzz: 1 }), wood: make('MAT_WOOD_PAINTED', { ...V, tile: 2.4, capped: true }), glass: plain({ gloss: 0.93 }), spark: plain({ gloss: 0.5, emissive: new pc.Color(0.8, 0.8, 0.8) }), glow: plain({ gloss: 0.2, diffuse: new pc.Color(0.45, 0.42, 0.36), emissiveVertexColor: true, emissive: new pc.Color(1, 0.90, 0.72), emissiveIntensity: 0.72 }) });
+  }
+  function hangCompany(id) {
+    if (kept[id]) return kept[id]; sew(); const C = also(), P = COMPANY[id], e = new pc.Entity(id), body = new pc.Entity(id + ' adrift'), groups = []; e.addChild(body); root.addChild(e); small ||= { fibre: mesh(fibre()), clump: mesh(clump()), stitch: mesh(stitch()) }; small.grain ||= mesh(grain()); let tris = 0;
+    P.grow().forEach((g, i) => { const h = new pc.Entity(id + ' ' + i); h.setLocalPosition(...g.at); body.addChild(h); groups.push({ h, ...g });
+      for (const { wears, o, shade } of g.pieces) { if (!o.nor.length) o.nor = pc.calculateNormals(o.pos, o.idx); weld(o); put(wears, mesh(o), C[wears], h, { shade }); tris += o.idx.length / 3; }
+      for (const { shape, dye, many, wears } of g.lots) if (many.length) { put(shape, small[shape], C[wears](dye), h, { many, shade: shape === 'grain' }); tris += many.length / 16 * small[shape].primitive[0].count / 3; } });
+    return kept[id] = { e, body, groups, tris: Math.round(tris), size: P.size, hang: P.hang, beat: Object.keys(COMPANY).indexOf(id) * 1.3 + 0.6 };
+  }
   // points in the same place share one normal, so a strand has no seam along it
   function weld(o) { const seen = new Map(), n = o.pos.length / 3; for (let i = 0; i < n; i++) { const k = [0, 1, 2].map(j => Math.round(o.pos[i * 3 + j] * 20000)).join(), s = seen.get(k); if (s) { for (let j = 0; j < 3; j++) s.v[j] += o.nor[i * 3 + j]; s.at.push(i); } else seen.set(k, { v: [0, 1, 2].map(j => o.nor[i * 3 + j]), at: [i] }); } for (const { v, at } of seen.values()) if (at.length > 1) { const l = Math.hypot(...v) || 1; for (const i of at) for (let j = 0; j < 3; j++) o.nor[i * 3 + j] = v[j] / l; } }
   // everybody: two to a row, as a tall phone would have them. One: just them, filling the picture
-  const ids = Object.keys(PLANETS), TWO = 2.25;
-  const show = id => { root.enabled = !!id; if (!id) return; for (const k of ids) { const on = id === 'all' || k === id; if (on) hang(k); if (!kept[k]) continue; kept[k].e.enabled = on; const i = ids.indexOf(k), s = id === 'all' ? kept[k].size : 1; kept[k].e.setLocalScale(s, s, s); kept[k].e.setLocalPosition(...(id === 'all' ? [(i % 2 - 0.5) * TWO + (k === 'saturn' ? -0.04 : 0), [3.02, 0.98, -1.08, -2.78][Math.floor(i / 2)], 0] : [0, 0, 0])); } };
-  const view = id => ({ yaw: 0, pitch: 0, y: id === 'jupiter' ? -0.10 : id === 'mars' || id === 'neptune' ? 0.12 : 0, x: id === 'jupiter' ? 0.12 : id === 'all' ? 0.08 : 0, z: AWAY, ...(id === 'all' ? { tall: 8.7, wide: 5.1 } : { tall: 3.1, wide: id === 'saturn' ? 3.7 : 2.9 }) });
+  const ids = Object.keys(PLANETS), TWO = 2.25, others = Object.keys(COMPANY), UP = { stars: [-1.62, 5.30, 0], moon: [-0.02, 5.02, 0], astronaut: [1.86, 5.55, 0] };
+  const show = id => { root.enabled = !!id; if (!id) return; for (const k of ids) { const on = id === 'all' || k === id; if (on) hang(k); if (!kept[k]) continue; kept[k].e.enabled = on; const i = ids.indexOf(k), s = id === 'all' ? kept[k].size : 1; kept[k].e.setLocalScale(s, s, s); kept[k].e.setLocalPosition(...(id === 'all' ? [(i % 2 - 0.5) * TWO + (k === 'saturn' ? -0.04 : 0), [3.02, 0.98, -1.08, -2.78][Math.floor(i / 2)], 0] : [0, 0, 0])); }
+    for (const k of others) { const on = id === 'all' || k === id; if (on) hangCompany(k); if (!kept[k]) continue; const s = id === 'all' ? kept[k].size : 1; kept[k].e.enabled = on; kept[k].e.setLocalScale(s, s, s); kept[k].e.setLocalPosition(...(id === 'all' ? UP[k] : [0, 0, 0])); } };
+  const view = id => COMPANY[id] ? { yaw: 0, pitch: 0, z: AWAY, ...COMPANY[id].view } : ({ yaw: 0, pitch: 0, y: id === 'all' ? 1.35 : id === 'jupiter' ? -0.10 : id === 'mars' || id === 'neptune' ? 0.12 : 0, x: id === 'jupiter' ? 0.12 : id === 'all' ? 0.08 : 0, z: AWAY, ...(id === 'all' ? { tall: 11.4, wide: 5.1 } : { tall: 3.1, wide: id === 'saturn' ? 3.7 : 2.9 }) });
   // asleep: a slow breath, and a little sway on the string
-  let clock = 0; const step = (dt, still) => { if (!root.enabled) return; if (!still) clock += dt; for (const k in kept) { const q = kept[k], b = Math.sin(clock * 1.15 + q.beat), s = 1 + 0.010 * b; q.body.setLocalScale(s, s * (1 + 0.004 * b), s); const h = PLANETS[k].hang; q.body.setLocalEulerAngles(h[0], h[1] + 2.2 * Math.sin(clock * 0.35 + q.beat), h[2] + 1.1 * Math.sin(clock * 0.45 + q.beat)); } };
-  return { show, view, step, names: { all: 'All of them', ...Object.fromEntries(ids.map(k => [k, PLANETS[k].name])) }, get tris() { return Object.fromEntries(Object.entries(kept).map(([k, q]) => [k, q.tris])); } };
+  // the others: the Moon breathes, the washing swings a little, the astronaut drifts on their line, the stars bob by turns
+  const drift = q => { const t = clock + q.beat, b = Math.sin(t * 1.0), moon = kept.moon === q, h = q.hang; if (kept.astronaut === q) { q.body.setLocalPosition(0.05 * Math.sin(t * 0.31), 0.06 * Math.sin(t * 0.47), 0); q.body.setLocalEulerAngles(0, 1.5 * Math.sin(t * 0.27), 1.6 * Math.sin(t * 0.36)); } else q.body.setLocalEulerAngles(h[0], 1.6 * Math.sin(t * 0.35), moon ? 0.8 * Math.sin(t * 0.42) : 0); if (moon) { const s = 1 + 0.006 * b; q.body.setLocalScale(s, s, s); }
+    for (const g of q.groups) { if (g.swing) g.h.setLocalEulerAngles(g.swing * Math.sin(t * 1.3), 0, 0); if (g.bob !== undefined) { g.h.setLocalPosition(g.at[0], g.at[1] + 0.022 * Math.sin(t * 0.9 + g.bob), g.at[2]); g.h.setLocalEulerAngles(0, 3 * Math.sin(t * 0.5 + g.bob), 2 * Math.sin(t * 0.7 + g.bob)); } } };
+  let clock = 0; const step = (dt, still) => { if (!root.enabled) return; if (!still) clock += dt; for (const k in kept) { const q = kept[k]; if (q.groups) { drift(q); continue; } const b = Math.sin(clock * 1.15 + q.beat), s = 1 + 0.010 * b; q.body.setLocalScale(s, s * (1 + 0.004 * b), s); const h = PLANETS[k].hang; q.body.setLocalEulerAngles(h[0], h[1] + 2.2 * Math.sin(clock * 0.35 + q.beat), h[2] + 1.1 * Math.sin(clock * 0.45 + q.beat)); } };
+  return { show, view, step, names: { all: 'All of them', ...Object.fromEntries(ids.map(k => [k, PLANETS[k].name])), ...Object.fromEntries(others.map(k => [k, COMPANY[k].name])) }, get tris() { return Object.fromEntries(Object.entries(kept).map(([k, q]) => [k, q.tris])); } };
 }
 const AWAY = -80;
 // A soft window on the left, as the sheet is lit. The night sky in the game will bring its own

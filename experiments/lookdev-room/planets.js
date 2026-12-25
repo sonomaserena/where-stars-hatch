@@ -190,3 +190,5 @@ export const PLANETS = {
   mars: { name: 'Mars', size: 0.70, grow: mars, hang: [0, 0, 0] }, venus: { name: 'Venus', size: 0.86, grow: venus, hang: [4, 0, 0] },
   mercury: { name: 'Mercury', size: 0.60, grow: mercury, hang: [0, 8, 0] }, pluto: { name: 'Pluto', size: 0.45, grow: pluto, hang: [0, 0, 0] },
 };
+// for company.js, which makes the Moon, the astronaut and the two stars with the same hands
+export const HANDS = { TAU, RAD, mix, clamp, ease, add, sub, dot, cross, size, norm, lin, blend, seeded, noise, lumps, curve, sheet, ball, cord, bead, stand, onto, face, coat, blush, rouge, bare, start, stitches, evenly, loop, turnX, turnY, turnZ };
