@@ -321,6 +321,30 @@ The returning-player rule: the world looks as though it carried on, without the 
 
 **Comings and goings: approved required direction (D-029, December 10, 2026).** [The Living Rhythm](living-rhythm.md#5-residents-comings-and-goings) gives each resident an individual schedule: engageable, busy, traveling and away. Away means absent from the whole planet without simulating an off-world location or adding resident houses. Mrs. Birdsong's Nest is the one exception (D-101): she can be at home. They leave naturally, may leave notes or traces, and return with stories or souvenirs. Keep dependable residents such as the Angler comparatively available (his day and his winter are set in [D-101](decisions.md#d-101--the-nest-and-where-the-angler-goes)); other residents may be gone for hours or days. Exact timing is tuned through playtesting. Missed guidance recurs or has a reliable alternative. No absence blocks necessary gameplay.
 
+### The passing folk
+
+**Approved direction ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings), Serena, December 25, 2026).** The general population of the world: people who come and go, so the planet feels lived in. They have no names, pages or conversations, and they can't be tapped. They want nothing from you.
+
+- **How they look.** Handmade dolls cut from a few shared patterns, so they look related, not copied. They wear quiet undyed wools, which keeps the residents the brightest people on the planet. Each carries one odd thing: too many hatboxes, a cello case, a goose in a basket. The variety goes into hats, hair, colours and cargo.
+- **What they do.** Small things on their way past. Somebody stops at a signpost, unfolds a map and turns it the right way up. Two strangers share an umbrella.
+- **How to tell them from residents.** [Residents stop and look at you](#the-spotlight-stage). Passing folk nod and keep walking.
+- **The ladder.** Every so often someone goes by with a ladder, always a different person. Nobody ever explains it.
+- **How many.** None to three on an ordinary day, and some days nobody. More come for a [gathering](#the-four-gatherings). They arrive and leave over the curve of the planet or behind cover, never in plain view.
+- **How they're made.** Much lighter than residents, because full dolls are costly on a phone. How many can be out at once is settled by trying it on Serena's phone.
+
+### The four gatherings
+
+**Approved direction ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings), Serena, December 25, 2026).** One for each season. The neighbours who are about come, and the passing folk make the crowd.
+
+- **Summer, the Long Lunch.** Smoke rises over the curve of the planet, and you follow it to a barbecue at one long table in Far Meadow. Mallow is experimenting at the grill.
+- **Autumn, First Pastries.** Juniper and Mallow's apple pastries, with a queue.
+- **Christmas, the carol walk.** Lanterns come round the planet before you hear anyone. The passing folk fill out the choir, and Button is half a beat behind.
+- **Valentine's, Paper Hearts.** Unsigned kind notes for everybody, because a pair can be friends or family too. Button delivers the residents' notes to the wrong people. He never misdelivers a player's.
+
+Each lasts about a week and comes back every year. You can join in or walk past, and nothing is lost by missing one. **They're free, always.** What's sold is [the dressing-up box](#other-offerings).
+
+Still to decide when they're built: what the carol walk is for someone who has turned "Festive decorations" off, and where its music comes from.
+
 ### Conversational Curiosity
 
 Residents speak in three ways: occasional ambient lines or gestures when you're near, ordinary tap-to-talk, and now and then an invitation to ask one or two questions. Most encounters have no question menu at all, and questions can always be dismissed. Each resident has their own rhythm: Mrs. Birdsong chats over tea but is distracted at the telescope, Nettle opens up slowly, Wisp depends on the sky. Important topics a player missed come round again naturally. Residents remember meaningful conversations and build on them. There is no friendship score, no grinding, no daily timer and no generative AI. Essential guidance never hides behind an intermittent question.
@@ -642,6 +666,8 @@ A natural moment to introduce it: after a player places their first Orrery pair 
 ### Other offerings
 
 **Exploratory.** Further premium offerings are to be designed and evaluated proactively, within the protections. The candidates are listed in [commercial sustainability](commercial-sustainability.md#candidate-offerings).
+
+**Approved: the dressing-up box ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)).** Paid keepsakes to go with [the four gatherings](#the-four-gatherings), which are free themselves: carolling capes, a tiny scarf for the little one, handmade ornaments, a picnic set. You buy one once, keep it, and use it any day of the year. Prices are open.
 
 ### What stays free, always
 

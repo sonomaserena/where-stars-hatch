@@ -1222,3 +1222,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Made here,** in the wood, brass, knit and felt already in the garden. No Meshy credits were spent. Snow settles on them in winter. The ribbon's tails lift in the air, and hang still when motion is turned down.
 - **Not made yet,** from the same sheet: the lantern posts, stepping stones, stacked stones, lunch sign, seats and footprints in the snow. By night the signposts have only the garden's own light.
 - [Beside the sheet](look-check/2026-12-25-signposts-beside-their-sheet.jpg). Checked in a browser set to refuse what an iPhone refuses. **Not yet seen on Serena's phone.**
+
+## D-131 · The passing folk and four gatherings
+
+**December 25, 2026. Founder direction.** Serena asked for "gentle townies": unclickable people who come and go, light enough for the phone, "distinct enough not feel generic and boring". She also asked for communal events for holidays and seasons, and wondered whether those should be paid. Claude suggested the details, and she answered: "Yes I approve, add them all to the plan".
+
+- **What they are** is in the game design: [the passing folk](game-design.md#the-passing-folk) and [the four gatherings](game-design.md#the-four-gatherings).
+- **The gatherings are free and the keepsakes are paid.** If the Long Lunch cost money, a free player would see the smoke and not be invited. Free community life stays complete, and what's sold is what outlasts the day.
+- **Why the variety goes into clothes and cargo:** in [one study of crowds](https://research.gold.ac.uk/id/eprint/15203), copied looks were far easier to spot than copied movements, and colour helped hide them. Only its summary was read.
+- **Changed by this:** Volume III kept gatherings to two or three people and ruled out new festivals. These four are the exception. The Lantern Festival is still for later, and may be a paid expansion.
+- **Unchanged:** residents never sell anything, and nobody loses anything by missing a day.
+- **Where they go:** 6.10, 6.11 and 9.5 in the [build plan](build-plan.md).

@@ -38,6 +38,8 @@ These follow from the principles above and from the game's existing canon. They 
 
 Research may refine their packaging, price, presentation, contents and release timing. It does not remove them or make them free.
 
+**Seasonal gatherings (D-131, December 25, 2026).** The gatherings themselves are free. The keepsakes that go with them are paid: bought once, kept, and usable all year. They're never sold as a last chance. See [the game design](game-design.md#other-offerings).
+
 ## Candidate offerings
 
 **Exploratory.** To be designed and evaluated proactively. Each needs a clear sense of player value, fit with the creative identity, production cost and ethical risk before it is committed. Ranked roughly by how naturally each fits the game.

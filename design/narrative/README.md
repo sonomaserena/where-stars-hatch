@@ -12,6 +12,8 @@ These three volumes are the canonical writing for the residents of Where Stars H
 
 The [game design document](../game-design.md) governs gameplay scope, systems and what is approved, exploratory or deferred. These volumes govern characterisation, dialogue, relationships and the community's writing standards. The design document points here rather than repeating them. Where the two seem to disagree about a character, the volume wins. Where they seem to disagree about a game system, its scope or its timing, the design document wins.
 
+One case so far: Volume III keeps gatherings to two or three people and rules out new festivals. Since December 25, 2026 there are [four seasonal gatherings](../game-design.md#the-four-gatherings) with a crowd ([D-131](../decisions.md#d-131--the-passing-folk-and-four-gatherings)). Its everyday scenes stay small.
+
 Like the design document, the volumes describe approved creative direction. Being written down here does not authorise building any encounter, resident or system on a schedule.
 
 ## Reading the old references

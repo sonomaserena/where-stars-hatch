@@ -155,6 +155,8 @@ The rest of the village, one person at a time, each with somewhere to be.
 | 6.7 | The journal's second layer: the rainbow snail, the whispering tree, the music box | **Idea** |
 | 6.8 | [The Correspondence Book](game-design.md#the-correspondence-book): everyone's portrait, calling them on a strand of yarn, and seeing where they are ([D-123](decisions.md#d-123--the-correspondence-book-calls-and-finds-people)) | **Planned.** Needs the camera that keeps hold of someone, 2.4, and neighbours with days of their own, 4.7. The ideas are approved. The book is drawn and approved too, but the new parts still need drawing. Its letters and parcels come with 7.1 |
 | 6.9 | [The Wandering Path](game-design.md#more-places): signposts, ribbons and lanterns, so you can find your way ([D-130](decisions.md#d-130--signposts-and-ribbons-on-the-paths)) | **Partly built.** Four signposts and six ribbon posts are in the garden, waiting for Serena to see them. The hill's picture, a telescope, is new and needs her word. Lantern posts, stepping stones, seats and the rest of the sheet are still to make |
+| 6.10 | [The passing folk](game-design.md#the-passing-folk): people who come and go, nod and keep walking ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)) | **Planned.** Needs a sheet for how they look, then a trial of how many the phone can carry |
+| 6.11 | [The four gatherings](game-design.md#the-four-gatherings): the Long Lunch, First Pastries, the carol walk and Paper Hearts ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)) | **Planned.** Free. Needs the passing folk, 6.10. The Long Lunch also needs Mallow and Far Meadow, and First Pastries needs Juniper and Mallow, 6.2 and 6.3 |
 
 ## Phase 7 · Letters and company
 
@@ -197,6 +199,7 @@ What can sit on top once the free game is whole.
 | 9.2 | [More gardens](game-design.md#more-gardens) on one shelf | **Planned,** paid. Price open |
 | 9.3 | [Other offerings](game-design.md#other-offerings) | **Idea** |
 | 9.4 | [The later list](game-design.md#16--later-and-left-out-on-purpose): picnics, a lantern festival, the Lost and Found, knocks at the door | **Planned** in spirit, once what they need exists |
+| 9.5 | [The dressing-up box](game-design.md#other-offerings): capes, scarves, ornaments and a picnic set to go with the gatherings ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)) | **Planned,** paid. Price open. Needs the gatherings, 6.11 |
 
 ## True in every phase
 
