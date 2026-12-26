@@ -524,7 +524,23 @@ Trees and roofs that block the view fade selectively, the camera adjusts modestl
 - **The galaxy** is unspun wool in the pair's two colours, combed together like the hatchling's coat, from edge to edge. It's quieter behind the house and the planet than in the mock-ups, so they stand out.
 - **Two bright stars,** one for each person, are the only stars with faces. Their closest contact decides how they behave. Conjunction: they lean together. Opposition: they gaze at each other across the whole sky. Square: back to back, sneaking looks. Trine: they drift in easy company. Sextile: they take turns winking. The game doesn't explain it.
 - **The music** is getting to be its own (D-141, planned): a slow storybook piece for harp and celesta, over the hush of space, an astronaut mumbling by the Moon and now and then a falling star. A small button turns the music off, and what's left is still soothing. The details are in [the sound plan](audio-spec.md#the-planet-from-far-away-its-own-music-and-space-underneath-d-141). Until it's built, you hear the garden's tune from very far off, over a low hum, a murmur of radio and a planet snoring.
-- **Room to breathe.** One large thing moves at a time, and some nights everyone's asleep. The stick, the buttons and the menu fade. A small way back down and the camera button stay. With motion reduced, the faces and the company stay and the drifting stops.
+- **Room to breathe.** One large thing moves at a time (until D-142 is built), and some nights everyone's asleep. The stick, the buttons and the menu fade. A small way back down and the camera button stay. With motion reduced, the faces and the company stay and the drifting stops.
+
+**Roomier and livelier (D-142, planned).** Serena, December 26, 2026: the look is "100% right", but it feels "compacted together" and "doesn't feel lively and full of wonder". Every approved character, cloth and colour stays. What changes is where they hang and what they do.
+
+- **The way in.** The clouds part close to the cottage's lit window, with smoke going past. Then the view draws back for about seven seconds, past the roof and the trees, until your whole world is one small round thing in an enormous sky. This is the moment to get right.
+- **More sky than company.** Your planet is about a fifth smaller and sits lower. Tonight's big neighbour is larger and comes partly in from the edge, as if it's leaning in to look. The Moon goes high on the other side, with a long, clear drift of sky for the astronaut. The small neighbours are smaller still, and really far off. Nobody crowds the roof, and nothing overlaps by accident.
+- **It fits the phone in your hand.** The company spreads out to the edges of whatever screen it's on, tall or wide.
+- **Near and far.** Things hang at four distances, with a few loose wisps of wool drifting past in front. The view sways very slowly, a little side to side, so near things slide past far ones.
+- **Everybody has something to do,** big enough to notice. The astronaut turns a slow somersault, paddles after a sock that's come off the washing line, and is drawn gently home by the tether. The big neighbour rolls lazily in its sleep. The small ones travel along slow arcs. The pair's stars act out their mood: leaning ones bump and settle, and winking ones take proper turns. The planet rocks as if it were floating in a bath.
+- **Something to wait for.** Every 20 to 30 seconds, one small event, never two together and rarely the same one twice running:
+  - a shooting star that leaves a line of gold stitches, which slowly come undone
+  - gold thread sewing three or four of the little stars into a constellation, then letting them go
+  - the Starpost puttering by and dropping a parcel on a tiny parachute
+  - the comet, on its nights, sweeping right across the sky
+  - the big neighbour waking, finding your planet and beaming, and the Moon looking round to see what it's smiling at
+- **Once in a while,** perhaps one visit in ten, every neighbour opens its eyes at the same moment, looks at your little planet, and goes back to sleep.
+- **Still calm.** Everything drifts slowly and only one event happens at a time. This replaces "one large thing moves at a time" above. On sleepy nights it's all half as fast, with stitches and stars and nobody awake. With motion reduced, the new places stay, and the drawing back, swaying and events stop.
 
 ### Talking, with their face still in view
 

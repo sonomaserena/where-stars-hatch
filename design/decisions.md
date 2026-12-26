@@ -1402,3 +1402,18 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **The plan** is in [the sound plan](audio-spec.md#the-planet-from-far-away-its-own-music-and-space-underneath-d-141), and it's 4.17 in the [build plan](build-plan.md). Nothing is made or built yet.
 - **Changed by this:** the faraway version of the garden's tune in D-122, and the Moon's radio playing the lullaby. The snoring planet stays.
 - **Settled by Claude, and Serena can change any of it:** harp and celesta, from two Sonic Atlas studies she loved. The noise is made in code. The music button is remembered for Planet alone. The astronaut follows the Voices switch.
+
+## D-142 · Planet, roomier and livelier
+
+**December 26, 2026. Founder direction.** Serena: Planet "feels compacted together and not spread out" and "there's not much movement". The aesthetic is "100% right but it doesn't feel lively and full of wonder in the way I hoped". She asked for the best plan. It's in the [game design](game-design.md#the-planet-from-far-away), and it's 4.18 in the [build plan](build-plan.md), ahead of the music, 4.17. Nothing is built yet.
+
+**Why it feels that way,** from the code and her own screenshot:
+
+- **The picture was laid out for a taller, narrower screen.** The painting is 768 across and 1,536 down. In Safari on her iPhone (375 × 547) the view is about 1,053 across at that height, so more than a quarter of the width is spare sky, split between the two sides, and everybody is bunched in the middle.
+- **Everybody hangs at nearly the same distance.** Only the wool and whoever's passing are really further back, and the view never moves sideways, so nothing slides past anything.
+- **The movements are tiny.** The strongest bob is under three points on her screen, the planets swell by one per cent, and a visitor takes 26 seconds to pass and then stays away for 45.
+- **The sizes are too alike,** and eight or nine things ring the roof.
+
+**Room to do it:** Planet ran at 59 frames a second on her iPhone on December 26 (D-140). The pictures are already separate pieces, so most of this is where they hang and how they move. New small pictures are needed for the wisps, the stitches, the sock and the parcel, and a sharper one of each big neighbour if it looks soft when it's larger.
+
+**Settled by Claude, and Serena can change any of it:** the order of the work, the events, and that "one large thing moves at a time" (D-122) becomes one event at a time while everybody drifts.

@@ -28,7 +28,7 @@ Serena, December 26, 2026. Planned, not built. This replaces the slowed-down gar
 | The music, AUD-020 | A piece of its own: harp, celesta, soft strings and airy pads, about 56 beats a minute, no drums. D major, so it meets the garden's music kindly on the way down. It joins two sounds Serena loved in the [Sonic Atlas](founder-sonic-atlas.md), Celestial Observatory and Enchanted Storybook | ElevenLabs Music | Music |
 | Space, AUD-021 | Soft brown noise that swells and settles about every twelve seconds, never quite the same twice. An iPhone's speaker loses the lowest part, so it needs some body around 250 to 500 Hz to be heard without headphones | In code. No download and no loop to notice | Sounds |
 | The astronaut, AUD-022 | Contented mumbling through a tiny station radio, a few seconds at a time, then 25 to 60 seconds of nothing. No words you could make out in any language, no beeps and no pretend static. Quiet enough that you wonder whether you heard it | Four or five short ElevenLabs takes, made small and far off in code | Voices |
-| Shooting stars, AUD-023 | A long, soft, falling shimmer that crosses from one side to the other, every 40 to 90 seconds. No whoosh, no bang, no bright start. On comet nights one goes with the comet | Three ElevenLabs takes | Sounds |
+| Shooting stars, AUD-023 | A long, soft, falling shimmer that crosses the way the stitched star does on screen (D-142), and only when there's one to see. No whoosh, no bang, no bright start. On comet nights one goes with the comet | Three ElevenLabs takes | Sounds |
 | The sleeping planet | The snore that's already there, a little further back | In code, as now | Sounds |
 
 - **Only one small thing at a time.** The astronaut, a star and the snore never overlap, and nothing small happens in the first eight seconds.
@@ -71,6 +71,8 @@ A shooting star, `eleven_text_to_sound_v3`, 6 seconds, three takes:
 **D-057 still holds.** None of this has a real recording to be found: falling stars are already named there as something to invent, and space and the astronaut are make-believe. The crickets on the way down still wait for a real one.
 
 ### In order
+
+This comes after the picture is roomier and livelier (4.18 in the [build plan](build-plan.md)), so the sounds can belong to what you see: the astronaut mumbles while they're busy with something, and a star is heard as it falls.
 
 1. Give space its own channel, build the noise, and mend the ring switch. Planet should already be soothing with no music at all.
 2. Make the ElevenLabs takes and choose the best.
