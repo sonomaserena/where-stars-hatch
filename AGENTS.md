@@ -18,8 +18,6 @@ Use a temporary branch only for an actual platform constraint, concurrent writer
 
 Run the [read-only completion check](governance/branches.md) after fetching all remote heads. Chat environments using a connector perform equivalent head, ancestry and file checks. Refresh the reconciliation record when a branch is created, changes disposition or closes. Automation and subagents inherit this same contract.
 
-**Title-screen resume checkpoint (founder direction, December 23, 2026).** For Where Wonder Sleeps / BRD-001–003 read [the current checkpoint](design/title-screen.md#10-founder-resume-checkpoint--december-23-2026). All six concept assignments (ten original Pilcrow PNG pages) are founder-accepted; r02 plan records supersede the former r01 clean-serif/toy-chest plans. The art leads (D-075, D-099). Do not regenerate. Next is that page's own step 04C, a visual prototype, then 05 production/integration, only when separately assigned (8.1 in the build plan); preserve clearance and device gates.
-
 ## Working principles
 
 - Prioritize emotional attachment, compelling gameplay and artistic quality, in that order.
@@ -51,6 +49,8 @@ Run the [read-only completion check](governance/branches.md) after fetching all 
 
 Founder direction, December 11, 2026, in force until the founder changes it: automated test runs consume the founder's usage allowance, so keep them proportionate. Write and run focused tests for new or changed code, and rerun only the existing tests of the modules actually changed. Do not run full Studio, agent or regression suites as a routine step, after every edit, or again for work already verified. Reserve a full suite for a deployment-ready checkpoint, a change to shared foundations (the project format, compositor or storage), or a specific failure that warrants it, and then run it once. Prefer one browser pass at the end of a feature to repeated screenshots. Report the tests actually run; do not imply a wider scope.
 
+`node .claude/hooks/check-changes.mjs` picks and runs the tests that belong to what changed. Claude Code runs it by itself before finishing when this is the only repository in the session. Everyone else, and sessions with several repositories, run it once before calling game work done.
+
 ## Founder bandwidth and decision-making
 
 Founder direction, December 4, 2026, in force until the founder changes it:
@@ -71,43 +71,21 @@ The current game design lives in [design/](design/README.md). For visual and con
 
 ### Handoffs and interruptions
 
-- **Creative planning preservation (D-051, founder direction, December 12, 2026).** For substantive visual or multimedia creative explorations being packaged for review or transferred between AI chats, produce a portable, self-contained HTML Interactive Creative Dossier (ICD) following [the approved workflow](design/decisions.md#d-051--interactive-creative-dossiers-and-cross-ai-handoff). Preserve the ideas, visual presentation, exact approval status and media where available, with readable source text and explicit omissions. Deliver the review artifact to the founder; routine ICD exports need not enter GitHub. Record consequential decisions and approved specifications through normal repository custody and existing production gates. Do not treat a dossier as a new canonical master or authorization to generate assets, spend or deploy.
-
 - On completion, transfer or interruption of substantive work, record the branch and commit, completed and remaining work, decisions, evidence, known defects, source revisions and artifact checksums where applicable, remaining measurable resource allowances, authorization boundaries and exact continuation instructions.
 - Commit project masters and working files, including Meshy-derived meshes, blends and GLBs, to this repository so every session can reach them (D-010). Files over 100 MB need a separate plan. Record dependencies and accessibility qualifications. Verify source integrity and destination access before resuming dependent work. Do not assume a previous session's private filesystem remains accessible or is a durable sole copy. Record independent retention and recovery as outstanding until verified. Do not transfer restricted material outside authorized custody.
 - Keep shared guidance in this file and substantive project state in the repository, including character masters and game files. Preserve existing evidence and masters.
 
-### Hybrid asset production
+### Making and changing art
 
-- For companion, resident, wardrobe, architectural, vegetation, furniture and prop assignments, consult the [game-wide Meshy–Blender asset production plan](research/hybrid-asset-production-plan.md). It is a proposed, milestone-driven workflow: select the simplest suitable method per asset, verify actual capabilities, preserve editable masters and existing acceptances, and obtain founder authorization before credit-consuming generation or restricted external transfers. (Meshy needs no further OK for the credits Serena's plan gives: D-113. Prices, credits and what it can do: [research/meshy.md](research/meshy.md).) Do not interrupt existing assignments or treat the proposed pilots as authorized production.
+**Required reading.** Before you make, change, sculpt, rig, texture or animate anything players see, and before Concept Art Studio or title-screen work, read [Making and changing art](governance/making-art.md). It has the same force as this file: the mandatory negative-space standard, the tools and what may be spent, Blender safeguards, and the title-screen checkpoint. Then start at the page for the job:
 
-- **Mandatory negative-space and articulation standard (founder direction, December 9, 2026).** For every new or revised 3D asset in every subsequent build, apply the [Negative Space and Articulation Protocol](research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol). Before generation or final modeling, identify intended gaps, cavities, moving parts and attachment points; use an open, rig-friendly technical reference or Blender blockout whenever the presentation pose obscures or touches those features. Inspect draft topology and clearances before rigging, then restore the approved pose and verify motion, material clearance and exported runtime behavior before accepting the asset into a build. This applies to Meshy, Blender-only and other authoring routes alike. Record applicable gate evidence or a reasoned not-applicable determination for genuinely static features. Do not hide fusion with textures, move attachment points to disguise defects, or accept a failed gate. Preserve previously accepted assets unless they are revised, a material defect is discovered, or they differ from the look they are meant to reach (D-075); active assignments adopt this at their next safe checkpoint without duplicating or overwriting work. Existing spending and transfer restrictions still apply.
-
-- **Helper pictures (D-133, founder direction, December 25, 2026).** ElevenLabs' image generator is a working tool, like Meshy and Muse. Use it whenever a clearer picture would get the work right: a view the sheet doesn't show, a close-up of a fold, hand or material, a pose caught mid-movement, a clean picture to sculpt from. It needs no concept plan and isn't a new sheet. Start from the approved art, and check the result against it before using it. A helper picture explains the approved art and never outranks it. If the two disagree, the art is right. Use the credits Serena's plan gives without asking, and tell her what was spent. Buying more or changing the plan needs her OK. [How to use one](design/decisions.md#d-133--helper-pictures-from-elevenlabs).
-
-- **The Folkcraft Flow (D-078):** To make, remake or check how anything looks in the game, start at [asset-foundry/folkcraft-flow/SKILL.md](asset-foundry/folkcraft-flow/SKILL.md). It's the order of work that made the felt axolotl: meet the art, film it in the Animation Workshop, build it outside the game, show Serena, bring it in unchanged, show her again. [design/looks.json](design/looks.json) says what each character must match and whether it does. Update it whenever a model changes; a test checks.
-
-- **Make a resident (D-103):** To make a resident from their sheet, rebuild Mrs. Birdsong, or remake the player, start at [asset-foundry/make-a-resident/SKILL.md](asset-foundry/make-a-resident/SKILL.md). Body, bones, movements, felt, garden, in that order, as the Angler was made.
-
-- **Felt and yarn characters (D-082):** To give a resident or the playable character Mrs. Birdsong's surface, use [asset-foundry/felt-yarn-character/SKILL.md](asset-foundry/felt-yarn-character/SKILL.md). Her numbers are locked, except her skin and face, which now have the hatchlings' felt (D-089, D-091). Everyone gets that too: [references/skin.md](asset-foundry/felt-yarn-character/references/skin.md). Nobody's hair is ever reshaped.
-
-- **Animation Workshop (D-071):** For a character's motion, or before rigging a new character, start at [research/animation-workshop.md](research/animation-workshop.md). Muse is a working member of the workshop: write its requests yourself and use its subscription as the work needs. Only spending beyond the subscription needs founder OK. Read its clips and sheets against the real rig, and never ship the files themselves. When the founder loves the look in one, that look is the target (D-075).
-
-- **Asset Foundry (D-020):** For every new or materially revised 3D asset, start at [asset-foundry/README.md](asset-foundry/README.md). Use its asset record and staged checks, preserve recoverable checkpoints and record actual failures and qualified reusable methods. Run the starter GLB/record checks in the available Node environment and the applicable Blender diagnostics; report missing capability as a blocker or explicit qualification, not a pass. A successful script does not establish artistic or motion acceptance. Grow tools alongside authorized production work; no unrelated refactors, spending, or replacement of accepted assets that already match their approved art (D-075).
-
-- **Look-Dev** — Run `git checkout lookdev-pbr` before editing. Keep standalone look-dev pages off `main`.
-  Build inside `experiments/lookdev-room` with `bash build.sh`, reusing `felt.js` and the shared 1K PBR maps.
-  Deploy through the room’s Wrangler workflow and keep the private Cloudflare Worker access gate intact on `wsh-lookdev-room`.
-- **Celestial Folkcraft visual development (D-021):** Use the [visual-development standard](asset-foundry/rendering/visual-development.md) for new or revised visual assets. Reuse the starter material library and approved artistic sheets, preserve genetic tint and geometry/rig checkpoints, bake/export portable PBR maps, and verify actual PlayCanvas appearance and phone performance. Qualify the garden benchmark incrementally; no engine migration, speculative rebuild, unapproved spending or public deployment. Bring shared guidance into active branches at safe checkpoints.
-
-- **Canonical visual systems (D-022):** Follow [WSH Visual Specification v1](design/visual-spec.md) and the [build plan](design/build-plan.md). All listed creative features and production standards are required, not exploratory or optional scope; respect player preferences and reduced-motion alternatives. Retrieve the concept-generation contract for future sheets once established, preserve accepted designs, and implement incrementally without interrupting active assignments. Update the build plan with actual evidence and blockers. No new repository, engine migration, paid generation, restricted transfer or deployment is implied.
-
-- **Studio agent (D-041):** To build a Concept Art Studio sheet from supplied artwork, use [studio-agent/README.md](studio-agent/README.md): one command contract for Codex and Claude Code, for every template family. Read the plan and standards it lists, look at the contact sheets and previews before delivering, and deliver one editable project file with its report. Never approve, lock or invent content; missing artwork stays a listed placeholder. Stage 2, the shared workspace ([D-043](design/decisions.md)), lets an agent with an allowed Access service token publish new drafts into Projects (`publish`, `run --publish`); it waits on founder deployment authorization. Stages 3–4 of M6 (chat connectors, multi-sheet jobs) are not authorized.
-
-### Blender-specific safeguards
-
-- For separately authorized Blender assignments, preserve source, scripts, export settings, provenance and evidence; never overwrite a master or duplicate an active assignment without owner approval.
-- Follow the [accepted Blender readiness qualifications](research/phase-3/01-technical-readiness/claude-code-blender/accepted-closeout.md). Record Blender build, embedded Python and standalone Python separately; verify frozen fixture hashes if regenerating with a different standalone interpreter. A suite command/output pass does not substitute for numerical and visual review.
+- How anything looks: [Folkcraft Flow](asset-foundry/folkcraft-flow/SKILL.md) (D-078)
+- A resident, or the player: [Make a resident](asset-foundry/make-a-resident/SKILL.md) (D-103), then [felt and yarn](asset-foundry/felt-yarn-character/SKILL.md) (D-082)
+- Movement, or before rigging: [Animation Workshop](research/animation-workshop.md) (D-071)
+- Any new or revised 3D asset: [Asset Foundry](asset-foundry/README.md) (D-020)
+- Studio sheets: [Studio agent](studio-agent/README.md) (D-041)
+- Look-dev: work on the `lookdev-pbr` branch and keep its standalone pages off `main`
+- Packing an exploration for another AI: the dossier rule (D-051), in the same file
 
 ## Phases, and where new things go
 

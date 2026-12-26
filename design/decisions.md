@@ -1435,3 +1435,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Found on the way.** The new pieces drew on the test page and not in the game, because the game hands `render/faraway.js` only the parts of PlayCanvas it names (`fine` in `render/playcanvas.js`), and one was missing. Nothing failed out loud. A test checks the list now. Look at the real build, not only a test page.
 - **Checked** in the built game in Chromium at her phone's size: an ordinary night, a sleepy one, a shower, everybody waking, motion reduced, the music button, a photograph and the way back. Not on a phone. Nobody has listened for real words in the mumbling except Serena, who said the film was perfect.
 - **Accepted,** December 26, 2026, in the live private game: "OMG it's perfect."
+
+## D-143 · Shorter shared rules, two locks and one check
+
+**December 26, 2026. Approved by Serena.** Every session was reading about 3,400 words of rules before starting. From Anthropic's guide, [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/), the parts that suit one person on a phone:
+
+- **The art rules moved,** word for word, from [AGENTS.md](../AGENTS.md) to [Making and changing art](../governance/making-art.md). AGENTS.md says when to read them. No rule was dropped.
+- **Two locks** in `.claude/settings.json`: Claude Code can't force-push, and must ask before deleting a branch on GitHub.
+- **One check.** Before finishing, Claude Code runs only the game tests that belong to what it changed (`.claude/hooks/check-changes.mjs`), goes back to fix failures up to three times, then says so.
+- **Only with this repository alone.** Claude Code ignores a repository's locks and checks when a cloud session holds several repositories, and in project threads. The rules still apply there, and the check can be run by hand.
+- **Left out:** required pull requests, code owners and layers of reviewers. Routine work still goes straight to `main`.
