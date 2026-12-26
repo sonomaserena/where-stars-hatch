@@ -1,5 +1,7 @@
 # The look-dev room
 
+Choose **Moon Garden** for the [LM-01 Round 1 review and performance notes](moon-garden/README.md). The garden loads separately under the same room lock.
+
 A page for judging the PBR textile library (`assets/textures/pbr/`) by eye, on a phone, before any of it goes near the game. Built December 24, 2026, for crosswalk task t3u2rr. **Serena approved the textures and the meadow on December 24, 2026** ([D-111](../../design/decisions.md#d-111--the-look-dev-rooms-textures-are-approved)). The ground, grass and moss are now in the garden ([D-112](../../design/decisions.md#d-112--the-ground-grass-and-moss-go-in-the-garden)), as the game's own code.
 
 The cloth and the light are the game's own files now, in `game/src/look/`, and the room reads them from there ([D-125](../../design/decisions.md#d-125--one-cloth-one-light-and-a-lighter-nest)). A change made here for the room is a change for the garden, once it's on `main`.

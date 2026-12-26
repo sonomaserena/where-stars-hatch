@@ -1,0 +1,54 @@
+{
+  "assetId": "LM-01",
+  "sourceRevision": "Concept and three R01 sheets at 03d55343, supplement source 18cb53d, brief rr25nw",
+  "route": "Procedural PlayCanvas review model",
+  "intent": {
+    "requiredGaps": [
+      "open middle",
+      "slat gaps",
+      "between planks",
+      "under seat",
+      "between forked blooms",
+      "1.2 m grass apron"
+    ],
+    "allowedConnections": [
+      "cords under stone into rim",
+      "front feet on rim, rear on flat stones",
+      "lower stem at mound"
+    ],
+    "movingParts": [
+      "mound",
+      "stem assembly",
+      "bud and five petals"
+    ],
+    "rangeOfMotion": [
+      "base sway up to 4 degrees",
+      "tight bud to open flower"
+    ],
+    "targetCamera": "Elevated west three-quarter through macro",
+    "budgetBasis": "Instanced families measured in the room"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Reviewed exploded construction and moving parts before modeling.",
+      "evidence": [
+        "concept-art/places/LM-01-supplement-r01-page-2.png"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "Finite mesh samples and batch capacities checked. Plan, join and flower views inspected. Stem and fork lengths corrected. Reviewed the curved back, moss coverage and cord burial in the revised scene.",
+      "evidence": [
+        "experiments/lookdev-room/moon-garden/check.mjs",
+        "experiments/lookdev-room/moon-garden/README.md"
+      ]
+    },
+    "articulation": {
+      "status": "pending"
+    },
+    "runtime": {
+      "status": "pending"
+    }
+  }
+}

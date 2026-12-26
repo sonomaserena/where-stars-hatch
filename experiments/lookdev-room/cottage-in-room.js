@@ -42,8 +42,8 @@ export function cottage({ pc, app, make, sun, load }) {
   const flame = (name, parent, at, range) => { const l = E(name, parent, at); l.addComponent('light', { type: 'omni', color: new pc.Color(1, 0.70, 0.34), intensity: 1, range, falloffMode: pc.LIGHTFALLOFF_LINEAR, castShadows: false }); return l; };
   const sky = new pc.Entity('sky'), DOME = { pos: [], nor: [], uv: [], col: [], idx: [] }; let dome, stars;
 
-  function build() {
-    built = true; const wooden = picture(512, 512, streaks, true);
+  function materials() {
+    const wooden = picture(512, 512, streaks, true);
     const M = {
       rose: make('MAT_FELT_BODY', { ...V, tile: 2.2, fuzz: 0.28, grain: 1.6, fleck: 1.1, capped: true, snow: 1, ...paint(picture(1024, 1024, heather(['255,186,150', '255,222,190', '132,38,56', '150,50,60', '244,140,104', '255,170,160'], 2600, 0.030, 0.42, 0.16), true), 1.0) }),
       wall: make('MAT_FELT_BODY', { color: '#ffe3ba', vertexColor: true, tile: 2.4, grain: 1.8, fuzz: 1.25, fleck: 0.8, snow: 0, ...paint(picture(1024, 1024, heather(['238,168,84', '214,140,84', '255,248,232', '226,160,112', '196,128,86'], 3600, 0.024, 0.42, 0.045), true), 0.9) }),
@@ -54,6 +54,11 @@ export function cottage({ pc, app, make, sun, load }) {
       brass: (() => { const m = make('MAT_METAL_MUTED', { ...V, tile: 2, snow: 0 }); m.metalness = 0.18; m.update(); return m; })(), reed: make('MAT_WICKER_REED', { ...V, tile: 3.2, capped: true, snow: 0.3 }), clay: make('MAT_PLASTER_CLAY', { ...V, tile: 1.6, capped: true, snow: 0.3 }), felt: both(make('MAT_FELT_BODY', { ...V, tile: 4, fuzz: 0.22, fleck: 0.3, capped: true, snow: 0.6 })), thread: make('MAT_YARN_BRAID', { ...V, tile: 9, snow: 0.6 }), snow: both(make('MAT_FELT_BODY', { ...V, tile: 6, fuzz: 0.30, fleck: 0, snow: 0 })),
     };
     for (const [m, k] of [[M.rose, 2.4], [M.stone, 3.6], [M.wall, 2.8], [M.room, 2.0]]) { m.bumpiness *= k; m.update(); }      // seen from the path, felt this big needs a deeper nap
+    return M;
+  }
+  function build() {
+    built = true;
+    const M = materials();
     G.base = E('base', root, [0, UP, 0]); G.front = E('front', root, [0, UP, 0]); G.roof = E('roof', root, [0, UP, 0]);
     const unseen = (part, parent, cut = x => x) => { const e = E('shadow of the ' + part, parent), m = cut(C.shade(part)); e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh(m), both(new pc.StandardMaterial()))], castShadows: true, receiveShadows: false, layers: [shade.id] }); return e; };
     // ---- the lawn ----
@@ -122,8 +127,55 @@ export function cottage({ pc, app, make, sun, load }) {
     for (const k in seasons) for (const e of seasons[k]) e.enabled = k === season; const lot = seasons[season] ||= Object.entries(C.dressing(season)).filter(([, m]) => m.idx.length).map(([k, m]) => Object.assign(put(season + ' on the ' + k, mesh(m), G.felt, k === 'front' ? G.box : G[k], { shade: false }), { shape: k === 'roof' && m }));
     if (cut && !lot.some(e => e.parted)) { const w = lot.find(e => e.shape); if (w) lot.push(Object.assign(put(season + ' on the roof', mesh(C.cutaway(w.shape)), G.felt, G.roof, { shade: false }), { parted: true })); }
   }
+  // A separate instance for LM-01, using this room's paints, windows and Starpost.
+  // The packed exterior has one detail level and no interior or duplicate lawn.
+  function backdrop(pack) {
+    const cloths = materials(), surface = E('cottage exterior', root, [0, UP, 0]);
+    const meshOf = d => {
+      const m = new pc.Mesh(device);
+      m.setPositions(d.positions); m.setNormals(d.normals); m.setColors32(d.colors);
+      m.setUvs(0,d.uvs); m.setUvs(1,d.uvs); m.setIndices(d.indices); m.update();
+      return m;
+    };
+    const part = (name, material, parent = surface, options = plain) =>
+      put(name,meshOf(pack.shape(pack.head.parts[name])),material,parent,options);
+    for (const [key,names] of Object.entries({
+      stone:['stones','chimney'],wall:['back','front','cheeks'],
+      wood:['rafters','backWindows','box'],reed:['mat'],rose:['shingles'],brass:['potStar','flashing']
+    })) for (const name of names) part(name,cloths[key]);
+    for (const [name,key] of Object.entries({surround:'stone',frontWood:'wood',shutters:'sage',frontMetal:'brass',pot:'clay'}))
+      part(name,cloths[key],surface,{shade:true});
+    for (const name of ['shadeBack','shadeFront','shadeRoof']) {
+      const e=part(name,both(new pc.StandardMaterial()),surface,{shade:true});
+      e.render.layers=[shade.id];
+    }
+    const hinge=E('hinge',surface,C.JOINTS.hinge);
+    part('door',cloths.door,hinge); part('doorBrass',cloths.brass,hinge);
+    part('stitch',cloths.thread,surface,{many:pack.spots(pack.head.many.stitches),shade:false});
+    const snow=part('drifts',cloths.snow);
+    G.base=surface; post(cloths);
+    G.letter.enabled=G.found.enabled=false;
+    G.flag.setLocalEulerAngles(MAIL.flag,0,0);
+    part('footing',cloths.stone,G.post);
+    const panes=[false,true].map(lit=>lamp(picture(1536,1024,(g,w,h)=>C.windowPicture(g,w,h,lit)),lit?1.15:.92));
+    const glass=['panesFront','panesBack','panesRoof'].map(k=>part(k,panes[0]));
+    part('lanternGlass',panes[1]);
+    const glow=flame('window light',surface,[Math.sin(C.SIZE.roundAt*RAD)*4.35,1.45,Math.cos(C.SIZE.roundAt*RAD)*4.35],2.6);
+    const lantern=flame('lantern',surface,[C.lanternAt[0],C.lanternAt[1],C.lanternAt[2]+.05],2.4);
+    const glint=flame('lantern light on the Starpost',G.post,[-.75,1,1.15],2.3);
+    root.enabled=true;
+    return {root,cloths,show(season,dusk){
+      snow.enabled=season==='winter';
+      for(const pane of glass)pane.render.meshInstances[0].material=panes[Number(dusk)];
+      glow.light.intensity=dusk?.8:.45; lantern.light.intensity=dusk?2.8:2.6;
+      glint.enabled=dusk;glint.light.intensity=2.2;
+      seasons[season] ||= Object.values(pack.head.growth[season]).map(lots=>
+        put(season,meshOf(pack.join(lots)),cloths.felt,surface,plain));
+      for(const [key,group] of Object.entries(seasons))for(const e of group)e.enabled=key===season;
+    }};
+  }
   return {
-    states: C.STATES, joints: C.JOINTS,
+    backdrop, states: C.STATES, joints: C.JOINTS,
     get tris() { let n = 0; if (root.enabled) for (const r of root.findComponents('render')) if (r.enabled && r.entity.enabled && !r.layers.includes(shade.id)) for (const mi of r.meshInstances) if (mi.visible) n += mi.mesh.primitive[0].count / 3 * (mi.instancingCount || 1); return Math.round(n); },
     mood: moodOf,
     /** Fetches the mailbox, once, before anything is drawn. */
