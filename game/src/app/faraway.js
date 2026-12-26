@@ -11,7 +11,7 @@ export function createFaraway({ R, fetchFile, season, date, moon, about, ask, re
   // everything is sent for at once, and put together only when the cloud has closed, so nothing makes the cloud stumble
   async function hang(closed) {
     const plan = tonight({ date, ask, ...about() }), names = filesFor(plan, season), files = Object.fromEntries(await Promise.all(names.map(async n => [n, await fetchFile(n)]))); await closed;
-    view = R.faraway(fetchFile); await view.hang(plan, season, [moon.lit, moon.waxing], files); return plan;
+    view = R.faraway(); await view.hang(plan, season, [moon.lit, moon.waxing], files); return plan;
   }
   const ready = closed => coming ||= hang(closed).catch(err => { coming = null; view?.drop(); throw err; });
   function up() { look.resize(R.aspect); look.reset(reduced() ? 1 : 1.16); view.look(look.far); view.show(true); view.live(0, true); game.classList.add('far-up'); state = 'up'; }

@@ -1340,3 +1340,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Found on the way.** Tap a sign while standing in front of it and your own head hid it. The camera reads it past your shoulder now.
 - **Accepted on her iPhone,** December 26, 2026: "Everything seems good. There [was] some lagging while things loaded but nothing new."
 - **Planet once restarted the page.** The first tap seemed to refresh it, and the second worked. Nothing in the game reloads there on purpose. On the test machine Planet takes graphics memory from about 390 MB to about 600, the same before this change as after, so Safari running out of room is the likeliest reason. That isn't proven.
+
+## D-139 · Planet is a paper theatre
+
+**December 26, 2026. Founder direction.** Serena's idea: show Planet as a video or moving images "instead of actual objects", with versions for the seasons, done well enough that "it's not obvious to players", and no play button, "just the button to come back down". She saw it beside the old one, in a film and two pictures, and said yes.
+
+- **Moving pictures, not a video.** An iPhone in Low Power Mode can put a play button on a video, and there are far too many different nights to film. The game still chooses each one: season, neighbour, Moon, the pair's stars, who's asleep and who's passing.
+- **The pictures are photographs of the approved pieces,** so nothing was redesigned. The wool sky hangs at the back and each piece moves on its own. The smoke, the comet's hair and the astronaut's tether bend, so they don't look like stickers.
+- **What it saves,** measured on the test machine. A first visit downloads about 0.9 MB, down from 5.2. It opened in roughly a third of the time. At a tall iPhone's size the browser's extra memory at its highest was 94 MB, down from 229.
+- **What it doesn't.** It won't change the wait while the garden loads. It should make the page restart from D-138 less likely, but memory was never proved to be the cause, and it hasn't been tried on a real iPhone.
+- **A touch softer up close,** with smoother edges. Serena was told before she said yes.
+- **Found on the way.** On a tall phone the sleeping Moon's rope stopped in mid-air. It runs off the top now.
+- **The models are kept** in `assets/sky/shapes/`, to photograph again after any change. The steps are in [the sky's README](../assets/sky/README.md).

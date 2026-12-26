@@ -1,13 +1,13 @@
-// The planet from far away (D-122): who's out on which night, how the stars stand, where you look from, and the packed files it's hung from.
+// The planet from far away (D-122): who's out on which night, how the stars stand, where you look from, and the pictures it's hung from.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { tonight, filesFor, moodOf, skyOf, nightOf, passing, eyeOpen, createLook, NEIGHBOURS, PASS, VIEW } from '../src/core/faraway.js';
+import { tonight, filesFor, lateOf, PASSING, moodOf, skyOf, nightOf, passing, eyeOpen, createLook, NEIGHBOURS, PASS, VIEW } from '../src/core/faraway.js';
 import { openFar, moonlight } from '../src/look/farPack.js';
 import { CHOICES, chartsFor } from '../src/core/tryout.js';
 
-const dir = new URL('../../assets/sky/garden/', import.meta.url), LIST = JSON.parse(readFileSync(new URL('files.json', dir))), read = k => new Uint8Array(readFileSync(new URL(LIST[k][0], dir)));
+const dir = new URL('../../assets/sky/garden/', import.meta.url), LIST = JSON.parse(readFileSync(new URL('files.json', dir))), shapes = new URL('../../assets/sky/shapes/', import.meta.url), read = k => new Uint8Array(readFileSync(new URL(k + '.bin', shapes)));
 const day = i => new Date(2027, 0, 1 + i, 19), ELEMENTS = ['fire', 'earth', 'air', 'water'];
 test('everybody has a turn as the near one, and the same evening is always the same night', () => {
   const eight = Array.from({ length: 8 }, (_, i) => tonight({ date: day(i) }).big); assert.deepEqual([...eight].sort(), [...NEIGHBOURS].sort());
@@ -42,13 +42,27 @@ test('the whole painting always fits, it settles as the cloud parts, and there i
   const L = createLook(), half = Math.tan(VIEW.fov * Math.PI / 360); for (const a of [0.42, 0.5, 0.75, 1.8]) { L.resize(a); L.reset(1.16); const near = L.far; L.step(9); assert.ok(L.far > near); assert.ok(2 * L.far * half >= VIEW.tall - 1e-9 && 2 * L.far * half * a >= VIEW.wide - 1e-9, a); }
   assert.deepEqual(Object.keys(L).sort(), ['far', 'reset', 'resize', 'step']); const app = readFileSync(new URL('../src/app/faraway.js', import.meta.url), 'utf8'); assert.ok(!/pointer(down|move)|wheel/.test(app));
 });
-test('every packed file is the one on the list, opens, and stays inside a phone’s budget', () => {
-  for (const [k, [file, sha]] of Object.entries(LIST)) { const b = readFileSync(new URL(file, dir)); assert.equal(createHash('sha256').update(b).digest('hex'), sha, k); assert.ok(b.length < 25 * 1024 * 1024); }
-  for (const k of Object.keys(LIST).filter(k => k.startsWith('far-') && !k.startsWith('far-home') || k === 'far-home-winter')) { const P = openFar(read(k)), groups = P.groups(); assert.ok(groups.length, k);
-    for (const [i, g] of groups.entries()) { assert.ok(g.on < i, k); for (const p of g.pieces) { const m = p.mesh(); assert.ok(m.positions.every(Number.isFinite) && m.indices.every(j => j < m.positions.length / 3), k); } for (const l of g.lots) { assert.ok(l.spots.length && l.spots.every(Number.isFinite), k); assert.ok(P.triangles(l.kind) > 0); } } }
+test('every file is the one on the list, and any night there could be has a picture of everybody in it', () => {
+  for (const [k, [file, sha]] of Object.entries(LIST)) { const b = readFileSync(new URL(file, dir)); assert.equal(createHash('sha256').update(b).digest('hex'), sha, k); }
+  const { files, pics } = JSON.parse(readFileSync(new URL('pieces.json', dir)));
+  for (const season of ['spring', 'summer', 'autumn', 'winter']) for (const neighbour of NEIGHBOURS) for (const sleep of ['eye', 'asleep']) for (const mood of ['leaning', 'across', 'back', 'easy', 'turns']) for (const pass of PASSING) {
+    const plan = tonight({ date: day(3), ask: { neighbour, sleep, mood, passing: pass } }), names = filesFor(plan, season), L = lateOf(plan); for (const n of names) assert.ok(LIST[n], n);
+    // whatever's hung has to have been asked for
+    for (const f of ['sewn', 'home-' + season, plan.big, ...plan.small, 'moon', 'astronaut', 'stars' + (plan.asleep ? '' : '-' + plan.mood), ...(plan.passing === 'nothing' ? [] : [plan.passing])]) { assert.ok(files[f + L], f + L); for (const g of files[f + L]) if (g.pic) assert.ok(names.includes('pic-' + g.pic), g.pic); }
+    const kB = names.reduce((s, n) => s + readFileSync(new URL(LIST[n][0], dir)).length, 0) / 1024; assert.ok(kB < 2500, kB + ' kB on ' + season + ' ' + neighbour); }
+  for (const [k, p] of Object.entries(pics)) { assert.ok(LIST['pic-' + k], k); assert.ok(p.at.every(Number.isFinite)); assert.equal(p.at.length, 3 * (p.many ? p.many * 4 : p.grid[0] * p.grid[1]), k); }
+  for (const [k, G] of Object.entries(files)) for (const [i, g] of G.entries()) assert.ok(g.on < i, k);
+});
+test('the garden rests while the clouds are shut, and always comes back', () => {
+  const src = readFileSync(new URL('../src/render/faraway.js', import.meta.url), 'utf8'); assert.match(src, /drop\(\); camera\.enabled = false/); assert.match(src, /if \(!up\) camera\.enabled = true/);
+  assert.ok(!/castShadows: true|'light'|exposure/.test(src), 'pictures need no light of their own');
+});
+test('the shapes the pictures are taken from still open', () => {
+  for (const f of readdirSync(shapes)) { if (f.startsWith('home') && f !== 'home-winter.bin') continue; const P = openFar(read(f.slice(0, -4))), groups = P.groups(); assert.ok(groups.length, f);
+    for (const [i, g] of groups.entries()) { assert.ok(g.on < i, f); for (const p of g.pieces) { const m = p.mesh(); assert.ok(m.positions.every(Number.isFinite) && m.indices.every(j => j < m.positions.length / 3), f); } for (const l of g.lots) assert.ok(l.spots.every(Number.isFinite), f); } }
 });
 test('the Moon’s dark side goes dark and what stands on her doesn’t', () => {
-  const P = openFar(read('far-moon')), side = (how, x, out) => { let s = 0, n = 0; for (const p of P.groups(how)[0].pieces) { const m = p.mesh(); for (let v = 0; v < m.positions.length / 3; v++) { const [a, b, c] = m.positions.subarray(v * 3, v * 3 + 3), r = Math.hypot(a, b, c); if (out ? r > 1.2 : r < 1.13 && a * x > 0.4 && c > 0.2) { s += m.colors[v * 4]; n++; } } } return s / n; };
+  const P = openFar(read('moon')), side = (how, x, out) => { let s = 0, n = 0; for (const p of P.groups(how)[0].pieces) { const m = p.mesh(); for (let v = 0; v < m.positions.length / 3; v++) { const [a, b, c] = m.positions.subarray(v * 3, v * 3 + 3), r = Math.hypot(a, b, c); if (out ? r > 1.2 : r < 1.13 && a * x > 0.4 && c > 0.2) { s += m.colors[v * 4]; n++; } } } return s / n; };
   const full = { phase: [1, true] }, thin = { phase: [0.1, true] }; assert.ok(side(thin, -1) < side(full, -1) * 0.6); assert.ok(side(thin, -1) < side(thin, 1) * 0.8, 'a young Moon is lit on one side'); assert.equal(side(thin, 0, true), side(full, 0, true));
   const plain = P.groups()[0].lots.reduce((n, l) => n + l.spots.length, 0), split = P.groups({ phase: [0.5, true] })[0].lots.reduce((n, l) => n + l.spots.length, 0); assert.equal(plain, split, 'nothing on her is lost'); assert.equal(moonlight(1, true).shade([0, 0, 1]), 1);
 });

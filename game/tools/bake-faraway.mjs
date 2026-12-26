@@ -1,11 +1,10 @@
-// Packs everybody in the view from far away (D-122) for the phone, from the same shapes Serena approved in the look-dev room:
+// Packs everybody in the view from far away (D-122), ready to be photographed (tools/photograph-faraway.cjs, D-139), from the same shapes Serena approved in the look-dev room:
 //   node tools/bake-faraway.mjs            all of it (about a minute)
 //   node tools/bake-faraway.mjs saturn     only that one
 // It asks experiments/lookdev-room for each of them, so neither can drift from what she saw. Nothing is redrawn: points are only taken out
 // where half a pixel wouldn't show, and loose fibres are fewer and a little wider, as the room does for anything hung far off.
 // src/look/farPack.js reads the files. tools/bake-faraway-sky.cjs does the combed wool and the clouds.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { MeshoptSimplifier as S } from 'meshoptimizer/simplifier';
 import { calculateNormals } from 'playcanvas';
 import { PLANETS, fibre, clump, stitch } from '../../experiments/lookdev-room/planets.js';
@@ -14,7 +13,7 @@ import { SCENES, homeSky } from '../../experiments/lookdev-room/moments.js';
 import { outfit, weld as round } from '../src/look/skyCloths.js';
 import { openGrove } from '../src/core/grove.js';
 await S.ready;
-const HOME = new URL('../../', import.meta.url), OUT = new URL('assets/sky/garden/', HOME), only = process.argv.slice(2);
+const HOME = new URL('../../', import.meta.url), OUT = new URL('assets/sky/shapes/', HOME), only = process.argv.slice(2);
 mkdirSync(OUT, { recursive: true });
 
 // ---------- making a shape lighter ----------
@@ -90,5 +89,3 @@ if (wanted('comet')) pack('comet', seen(SCENES.comet.grow()), { px: 70, thin: 2 
 if (wanted('post')) pack('post', seen(SCENES.post.grow()), { px: 90, thin: 4 });
 if (wanted('sewn')) pack('sewn', [homeSky()[1]], { px: 60 });
 if (Object.keys(told).length) console.table(told);
-// what the build checks each file against, after everything else has run:  node tools/bake-faraway.mjs list
-if (only[0] === 'list') { const files = {}; for (const f of readdirSync(OUT).sort()) if (/\.(bin|webp)$/.test(f)) files[(f.endsWith('.bin') ? 'far-' : '') + f.replace(/\.\w+$/, '')] = [f, createHash('sha256').update(readFileSync(new URL(f, OUT))).digest('hex')]; writeFileSync(new URL('files.json', OUT), JSON.stringify(files, null, 1) + '\n'); console.log(Object.keys(files).length + ' files'); }

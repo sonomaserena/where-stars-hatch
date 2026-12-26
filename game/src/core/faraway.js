@@ -27,8 +27,14 @@ export function tonight({ date, charts = null, colours = null, ask = {} }) {
   const asleep = ask.sleep ? ask.sleep === 'asleep' : chance(n, 1) < 1 / 6, p = chance(n, 2), passing = asleep ? 'nothing' : PASSING.includes(ask.passing) ? ask.passing : p < 0.16 ? 'comet' : p < 0.55 ? 'post' : 'nothing';
   return { night: n, big, small: rest.slice(0, 2), asleep, passing, opens: !asleep && (ask.sleep === 'eye' || chance(n, 3) < 0.6), mood: asleep ? 'asleep' : Object.values(MOODS).includes(ask.mood) ? ask.mood : moodOf(charts), sky: skyOf(charts, colours) };
 }
-/** The files a night needs. */
-export const filesFor = (plan, season) => [...new Set([plan.sky, 'far-sewn', 'far-home-' + season, 'far-' + plan.big, ...plan.small.map(x => 'far-' + x), ...(plan.asleep ? ['far-moon-asleep', 'far-astronaut-asleep'] : ['far-moon', 'far-astronaut']), 'far-stars-' + plan.mood, ...(plan.passing === 'nothing' ? [] : ['far-' + plan.passing])])];
+/** Everybody's asleep: the pictures taken by the later light. */
+export const lateOf = plan => plan.asleep ? '-late' : '';
+/** The files a night needs: the wool, where everybody hangs, and a picture of each (D-139). */
+export function filesFor(plan, season) {
+  const L = lateOf(plan), pics = ['sewn', 'home-' + season, 'smoke', plan.big, ...plan.small, 'moon', 'washing', 'astronaut', plan.asleep ? 'rope' : 'tether'].map(n => n + L);
+  pics.push('moon' + L + '-dark', 'stars-' + plan.mood + '-0', 'stars-' + plan.mood + '-1'); if (plan.opens) pics.push(plan.big + '-open'); if (plan.passing !== 'nothing') pics.push(plan.passing, plan.passing + '-tail');
+  return [plan.sky, 'far-pieces', ...pics.map(n => 'pic-' + n)];
+}
 
 // how near somebody passing is to the middle of their way, from -1 to 1. They're in no hurry in the middle. null: nobody's there just now
 export const PASS = { first: 7, long: 26, wait: 45 };
