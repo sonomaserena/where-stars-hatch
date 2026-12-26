@@ -37,7 +37,7 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Sculpt 01a2b470-6e01, meshy-7.5, t-pose, no texture, 20 credits. Two legs to the crotch, arms clear, closed. The sweater is still solid with the trousers and has to be hollowed.",
+      "note": "Sculpt 01a2b470-6e01, 20 credits. join_player.py parts it into Head, Body (sweater hollow from the hem to under the arms) and Legs. player_prepare.py lightens it to about 115,000 triangles and removes a second thumb the sculptor gave each hand. Serena has been shown the sculpt; her word on the shape is still open.",
       "evidence": [
         "assets/player/meshy/01a2b470-6e01/gaps.txt",
         "assets/player/evidence/clay-01a2b470-6e01.jpg",
@@ -46,8 +46,10 @@
     },
     "articulation": {
       "status": "pending",
-      "note": "",
-      "evidence": []
+      "note": "player_moves.py: sixteen shared bones and fingers, thumb and grip on each hand. Five shared clips, KneelDown and Plant. In both, the patting hand is on the soil and the other on the rim within .001 and the lowest cloth stays between -.006 and 0. Measured against the garden heights at moonGarden.js, not yet seen in the garden.",
+      "evidence": [
+        "assets/player/evidence/kneeling-down-r01.jpg"
+      ]
     },
     "runtime": {
       "status": "pending",
@@ -57,8 +59,8 @@
   },
   "artifacts": {
     "master": {
-      "path": "assets/player/meshy/01a2b470-6e01/model.glb",
-      "sha256": "a28b616e8fa0daa0871a6e54c05d54444f153b59fd96ec458dc44d8db4f0794f"
+      "path": "assets/player/joined/CH-10-player-joined-r02.glb",
+      "sha256": "d35cf8523a5a035face0504c171cd04e1c701ab8b69f12e0353b8af716714982"
     },
     "runtime": {
       "path": "",
@@ -69,9 +71,25 @@
     {
       "path": "assets/player/meshy/01a2b470-6e01/model.glb",
       "sha256": "a28b616e8fa0daa0871a6e54c05d54444f153b59fd96ec458dc44d8db4f0794f"
+    },
+    {
+      "path": "assets/player/joined/CH-10-player-joined-r01.glb",
+      "sha256": "3acef27c8701477ac5ad652f7d8ad1c6287dae7cae77c280f27b488bf0ca3da8"
+    },
+    {
+      "path": "assets/player/joined/CH-10-player-joined-r02.glb",
+      "sha256": "d35cf8523a5a035face0504c171cd04e1c701ab8b69f12e0353b8af716714982"
+    },
+    {
+      "path": "assets/player/rigged/CH-10-player-rigged-r01.glb",
+      "sha256": "6806d02024e440d65d142640ac48a52f28255d8bfd08c0d9cf4590a667d01b4a"
     }
   ],
-  "failures": [],
+  "failures": [
+    "Each hand came with a second thumb behind, seen only from underneath.",
+    "The first hollow reached the armpits and its lining showed through when the arm bent.",
+    "A palm laid flat on the soil needed too deep a bow. Pressing with the fingertips reached further."
+  ],
   "measurements": {},
   "visual": {}
 }
