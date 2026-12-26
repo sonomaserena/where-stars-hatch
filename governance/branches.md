@@ -70,7 +70,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/gifted-hypatia-f8vc41` | `e2693fce73ce73314f50ff9f7624d5dd1d2b42ed` | Included in main |
 | `claude/kind-noether-icxaud` | `0f34634ad901b08b8cecd54bafbf4a1f4e2cd1c1` | Included in main |
 | `claude/laughing-maxwell-pnvgzk` | `f820937737d80477a2dd3735c11d472ddccba5f8` | Included in main |
-| `claude/keen-knuth-mhsfs7` | (active) | The Gardener is in main (D-147, `5919901a`). Since then: the player's new body (D-148), live in the Test room only (December 26, 2026), not in main. This session owns it |
+| `claude/keen-knuth-mhsfs7` | (active) | The Gardener is in main (D-147, `5919901a`). Since then: the player's new body (D-148), live in the Test room only (December 26, 2026), not in main. Next session starts from it: `design/handoff-planting.md` |
 | `claude/loving-darwin-tmpb0l` | `c0484db5c196a2fcebc5eadd2e3c59e9fe9cd1cc` | Included in main |
 | `claude/zealous-shannon-di8fbc` | `56fe5a2bfbc1c982c78cf6510096462e925d7851` | Included in main |
 | `lookdev-pbr` | `66598aa7fa51556e1997740374b28b8eb4050969` | Active private room. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
