@@ -2,7 +2,7 @@
 
 CH-17 in felt and yarn, on a page of its own inside the [look-dev room](../README.md). Built December 26, 2026, for crosswalk task c40301. Nothing here is in the game.
 
-**Serena on the mesh, December 26, 2026:** "I've seen the mesh -- it's fine." The finished look, the moves and the faces wait for her.
+**Serena on the mesh, December 26, 2026:** "I've seen the mesh -- it's fine." Of the finished page, the same day: "The Gardener is approved — she's lovely." What's left before the game is in [the handoff](https://github.com/sonomaserena/where-stars-hatch/blob/main/design/handoff-ch17-gardener.md).
 
 [Beside the sheet](beside-the-sheet.jpg) · [The twelve faces](faces.jpg) · [The eight poses](poses.jpg)
 

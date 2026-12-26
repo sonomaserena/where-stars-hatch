@@ -10,14 +10,14 @@ Last checked against the game itself on December 24, 2026 ([D-109](decisions.md#
 
 Nothing has a deadline now. Meshy carries on: Serena moved to Premium on December 24, 2026 ([D-113](decisions.md#d-113--meshy-carries-on-with-premium)). It makes raw sculpts for Phase 6, and nobody goes into the game early.
 
-- **Dressed, waiting for Serena's eye:** the Gardener, with their moves and faces, on [a look-dev page](../experiments/lookdev-room/gardener/README.md). Not in the game.
+- **Approved, not in the game yet:** the Gardener, with their moves and faces, on [a look-dev page](../experiments/lookdev-room/gardener/README.md). Not in the game.
 - **Sculpted, waiting for Serena's eye:** Juniper, the Mothkeeper, Bramble and Mallow ([side by side with their art](../experiments/resident-sculpts/six-sculpts.jpg)).
 - **Clips in, not sculpted:** Clover, whom Serena is holding for a fresh chat, Peregrine, Fern, Nettle, the Cartographer and Wisp. That's everyone, so nobody is waiting for clips now.
 - The credits, prices and what Meshy can do are in [Meshy](../research/meshy.md). What to make, with coats and hands, is in [the residents' plan](../research/resident-rigging-plan.md#what-to-make-with-meshy).
 
 ## Waiting for Serena
 
-- The Gardener's look-dev page, and the four sculpts above.
+- The four sculpts above.
 
 This is the only list of what's waiting. Dated notes elsewhere that say "awaiting" are history, so don't ask her from those. When she answers, take it off here and change its row in the same sitting.
 

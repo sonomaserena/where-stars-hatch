@@ -63,8 +63,8 @@
       ]
     },
     "articulation": {
-      "status": "pending",
-      "note": "33 bones and eight looping clips (Idle, Open, Walk, Kneel, Consider, Angle, Cuff, Rest) by experiments/resident-rigs/gardener_moves.py, which prints its own clearance checks. Pictures of every pose viewed. The left hand does not gather the skirt yet, the mittens stop about .045 above the ground when kneeling (the page puts a little soil there), and nothing has been held in a grip. Waits for Serena.",
+      "status": "pass",
+      "note": "Serena, December 26, 2026, of the look-dev page: \"The Gardener is approved — she's lovely.\" 33 bones and eight looping clips (Idle, Open, Walk, Kneel, Consider, Angle, Cuff, Rest) by experiments/resident-rigs/gardener_moves.py, which prints its own clearance checks. Pictures of every pose viewed. The left hand does not gather the skirt yet, the mittens stop about .045 above the ground when kneeling (the page puts a little soil there), and nothing has been held in a grip. Approved as poses on the page. Kneel and Rest still have to be refitted to the Moon Garden (design/handoff-ch17-gardener.md on main).",
       "evidence": [
         "experiments/resident-rigs/gardener_moves.py",
         "experiments/lookdev-room/gardener/poses.jpg"
@@ -72,7 +72,7 @@
     },
     "runtime": {
       "status": "pending",
-      "note": "Drawn in PlayCanvas on the look-dev page in desktop Chromium and an emulated iPhone 14. Not yet run on a real iPhone. Not in the game.",
+      "note": "Drawn in PlayCanvas on the look-dev page in desktop Chromium and an emulated iPhone 14. Not yet run on a real iPhone. Not in the game. Look approved; frame rate on her phone not recorded.",
       "evidence": [
         "experiments/lookdev-room/gardener/README.md",
         "experiments/lookdev-room/gardener/faces.jpg"
@@ -157,7 +157,7 @@
     "repairAttempts": null
   },
   "visual": {
-    "status": "pending",
+    "status": "pass",
     "conceptRevision": "CH-17-identity-turnaround-r01; CH-17-expressions-r01",
     "materialRecipes": [
       "asset-foundry/felt-yarn-character",
@@ -172,6 +172,7 @@
     "comparisonEvidence": [
       "experiments/lookdev-room/gardener/beside-the-sheet.jpg"
     ],
-    "deviceMeasurements": null
+    "deviceMeasurements": null,
+    "note": "Serena, December 26, 2026, of the look-dev page: \"The Gardener is approved — she's lovely.\""
   }
 }
