@@ -1,0 +1,350 @@
+{
+  "name": "The Gardener",
+  "source": "assets/gardener/rigged/CH-17-gardener-rigged-r01.glb",
+  "labelled": "experiments/felt-gardener/gardener-labelled.glb",
+  "out": "experiments/felt-gardener",
+  "file": "gardener",
+  "wear": [
+    {
+      "cloth": "cloth",
+      "material": "apron"
+    },
+    {
+      "cloth": "cloth",
+      "material": "wrap"
+    },
+    {
+      "cloth": "cloth",
+      "material": "trousers"
+    },
+    {
+      "cloth": "shoe",
+      "material": "shoe"
+    },
+    {
+      "cloth": "shoe",
+      "material": "button"
+    },
+    {
+      "cloth": "shoe",
+      "material": "holes"
+    },
+    {
+      "cloth": "shoe",
+      "material": "stitch"
+    },
+    {
+      "cloth": "shoe",
+      "material": "welt"
+    },
+    {
+      "cloth": "shoe",
+      "material": "seam"
+    },
+    {
+      "cloth": "knit",
+      "material": "sweater"
+    },
+    {
+      "cloth": "rib",
+      "material": "cuff"
+    },
+    {
+      "cloth": "hair",
+      "material": "curls"
+    },
+    {
+      "cloth": "hair2",
+      "material": "silver"
+    },
+    {
+      "cloth": "skin",
+      "material": "skin"
+    }
+  ],
+  "tone": {
+    "skin": [
+      150,
+      88,
+      48
+    ],
+    "hair": [
+      74,
+      66,
+      60
+    ],
+    "hair2": [
+      160,
+      152,
+      143
+    ],
+    "knit": [
+      146,
+      66,
+      36
+    ],
+    "rib": [
+      221,
+      203,
+      176
+    ]
+  },
+  "headAbove": 1.075,
+  "fuzz": {
+    "cheeks": {
+      "x": 0.2,
+      "y": 1.245,
+      "rx": 0.09,
+      "ry": 0.07,
+      "minZ": 0.1
+    }
+  },
+  "blush": [
+    {
+      "at": [
+        0.205,
+        1.245,
+        0.062,
+        0.05
+      ],
+      "colour": [
+        178,
+        70,
+        44
+      ],
+      "both": true,
+      "strength": 0.58
+    },
+    {
+      "at": [
+        0.004,
+        1.27,
+        0.046,
+        0.036
+      ],
+      "colour": [
+        158,
+        80,
+        42
+      ],
+      "strength": 0.6
+    }
+  ],
+  "face": {
+    "eye": [
+      0.13,
+      1.328
+    ],
+    "eyeSize": [
+      0.8,
+      0.95
+    ],
+    "lashes": false,
+    "brow": [
+      [
+        0.11,
+        1.4405
+      ],
+      [
+        0.122,
+        1.4475
+      ],
+      [
+        0.136,
+        1.45
+      ],
+      [
+        0.15,
+        1.446
+      ],
+      [
+        0.163,
+        1.438
+      ],
+      [
+        0.176,
+        1.424
+      ]
+    ],
+    "browThick": 0.62,
+    "smile": [
+      1.214,
+      0.062,
+      0.026
+    ]
+  },
+  "browColour": [
+    52,
+    33,
+    24
+  ],
+  "art": [
+    "assets/gardener/reference/CH-17-plain-front.png",
+    "assets/gardener/reference/CH-17-plain-side.png",
+    "assets/gardener/reference/CH-17-plain-back.png"
+  ],
+  "skin": {
+    "tone": [
+      0.591,
+      0.365,
+      0.188
+    ]
+  },
+  "looks": {
+    "hair": {
+      "glow": [
+        0.07,
+        0.062,
+        0.056
+      ],
+      "hollow": [
+        0.3,
+        0.25,
+        0.23
+      ]
+    },
+    "hair2": {
+      "glow": [
+        0.3,
+        0.28,
+        0.26
+      ],
+      "hollow": [
+        0.36,
+        0.32,
+        0.3
+      ]
+    },
+    "knit": {
+      "glow": [
+        0.2,
+        0.09,
+        0.05
+      ],
+      "hollow": [
+        0.26,
+        0.1,
+        0.06
+      ]
+    }
+  },
+  "dye": {
+    "0": [
+      0.731,
+      1.098,
+      1.6219
+    ],
+    "1": [
+      1.0865,
+      1.646,
+      2.2344
+    ],
+    "2": [
+      0.858,
+      1.1191,
+      1.3361
+    ],
+    "3": [
+      0.7356,
+      1.4822,
+      2.8413
+    ],
+    "4": [
+      1.7575,
+      1.3071,
+      1.3566
+    ],
+    "5": [
+      0.2301,
+      0.448,
+      1.2275
+    ],
+    "6": [
+      9.9636,
+      1.9045,
+      1.3803
+    ]
+  },
+  "parts": {
+    "stitch": [
+      1.05,
+      0.5,
+      0.17
+    ],
+    "holes": [
+      0.4,
+      0.2,
+      0.1
+    ],
+    "seam": [
+      0.715,
+      0.4551,
+      0.3618
+    ],
+    "welt": [
+      1.1,
+      0.55,
+      0.2
+    ],
+    "apron": [
+      0.7064,
+      0.2848,
+      0.0541
+    ],
+    "wrap": [
+      0.5455,
+      0.3546,
+      0.2933
+    ],
+    "trousers": [
+      0.7088,
+      0.4551,
+      0.362
+    ],
+    "shoe": [
+      0.5173,
+      0.3549,
+      0.1792
+    ],
+    "Knit": [
+      1.3629,
+      1.0518,
+      0.606
+    ],
+    "Ribbing": [
+      2.0639,
+      0.8662,
+      0.644
+    ],
+    "button": [
+      1.0,
+      0.42,
+      0.13
+    ],
+    "Hair yarn": [
+      1.75,
+      1.22,
+      0.9
+    ],
+    "Second hair yarn": [
+      0.8463,
+      0.6517,
+      0.5814
+    ],
+    "moon": [
+      0.9449,
+      0.4472,
+      0.1747
+    ],
+    "dot": [
+      0.86,
+      0.7,
+      0.46
+    ],
+    "sole": [
+      0.715,
+      0.4551,
+      0.3618
+    ]
+  }
+}
