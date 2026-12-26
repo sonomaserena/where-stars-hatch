@@ -1414,7 +1414,7 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **The movements are tiny.** The strongest bob is under three points on her screen, the planets swell by one per cent, and a visitor takes 26 seconds to pass and then stays away for 45.
 - **The sizes are too alike,** and eight or nine things ring the roof.
 
-**Room to do it:** Planet ran at 59 frames a second on her iPhone on December 26 (D-140). The pictures are already separate pieces, so most of this is where they hang and how they move. New small pictures are needed for the wisps, the stitches, the sock and the parcel, and a sharper one of each big neighbour if it looks soft when it's larger.
+**Room to do it:** Planet ran at 59 frames a second on her iPhone on December 26 (D-140). The pictures are already separate pieces, so most of this is where they hang and how they move. New pictures are needed for everything added to the sky (beads and sequins, the lace galaxy, pom-poms and buttons, wool puffs) and for the wisps, the stitches, the sock and the parcel, and a sharper one of each big neighbour if it looks soft when it's larger.
 
 **These are pictures, so plan for pictures.** Serena's reminder, the same day. Planet isn't made like the garden: each piece is a photograph of a textured model, with its cloth and light already in it (D-139), and it only has the side that was photographed. It stays that way, and the live models don't come back.
 

@@ -532,9 +532,17 @@ Trees and roofs that block the view fade selectively, the camera adjusts modestl
 - **More sky than company.** Your planet is about a fifth smaller and sits lower. Tonight's big neighbour is larger and comes partly in from the edge, as if it's leaning in to look. The Moon goes high on the other side, with a long, clear drift of sky for the astronaut. The small neighbours are smaller still, and really far off. Nobody crowds the roof, and nothing overlaps by accident.
 - **It fits the phone in your hand.** The company spreads out to the edges of whatever screen it's on, tall or wide.
 - **Near and far.** Things hang at four distances, with a few loose wisps of wool drifting past in front. The view sways very slowly, a little side to side, so near things slide past far ones.
+- **The sky is alive too, and there's more in it.** Serena, the same day, asked whether moving what's there is enough without adding more. It isn't, so these are new, all from the same sewing basket:
+  - hundreds of tiny stars, as beads, sequins and French knots, that twinkle at different times
+  - little shooting stars, faint and quick, one every ten seconds or so, somewhere different each time
+  - a far-off galaxy, a spiral of lace and glitter thread, turning almost too slowly to see
+  - a loose ribbon of pom-poms and buttons tumbling by, where a real sky would have asteroids
+  - puffs of coloured wool, like small clouds, glowing softly and fading
+  - the combed wool itself, slowly flowing
 - **Everybody has something to do,** big enough to notice. The astronaut turns a slow somersault, paddles after a sock that's come off the washing line, and is drawn gently home by the tether. The big neighbour rolls lazily in its sleep. The small ones travel along slow arcs. The pair's stars act out their mood: leaning ones bump and settle, and winking ones take proper turns. The planet rocks as if it were floating in a bath.
 - **Something to wait for.** Every 20 to 30 seconds, one small event, never two together and rarely the same one twice running:
-  - a shooting star that leaves a line of gold stitches, which slowly come undone
+  - a big shooting star that leaves a line of gold stitches, which slowly come undone
+  - on rare nights, a whole shower of them
   - gold thread sewing three or four of the little stars into a constellation, then letting them go
   - the Starpost puttering by and dropping a parcel on a tiny parachute
   - the comet, on its nights, sweeping right across the sky
