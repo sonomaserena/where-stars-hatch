@@ -1263,7 +1263,7 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **When to reach for one:** the sheet doesn't show the angle, a detail is too small to read, a sculpt or movement keeps coming out wrong and it's hard to see why, or Meshy needs a cleaner picture to work from.
 - **When not to:** the approved art already answers the question, or the picture is clear and the model is what's wrong. Then fix the model.
 - **How:** give the generator the approved sheet or a crop of it, and ask for one thing at a time. Look at the result beside the sheet. Throw it out if the face, colours, clothes or proportions have wandered.
-- **What it is:** a working reference. It isn't approved art, needs no plan or register entry, and stays out of the game's files. If Serena sees one and loves it, it becomes a look to reach, as with anything else (D-075).
+- **What it is:** a working reference (the new things in Planet's sky are the exception, [D-142](#d-142--planet-roomier-and-livelier)). It isn't approved art, needs no plan or register entry, and stays out of the game's files. If Serena sees one and loves it, it becomes a look to reach, as with anything else (D-075).
 - **If it invents something the sheet doesn't settle,** such as what's under an apron, say so when showing her the work.
 - **Keeping them:** save the ones that shaped the work beside that work in `experiments/`, named as helper pictures with the art they came from. The rest can go.
 - **Credits:** the ones the plan gives may be used without asking. Make only what the job needs and tell her what was spent. Buying credits or changing the plan still needs her OK.
@@ -1424,3 +1424,5 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Watch** the download and the memory. Being light is why it became pictures.
 
 **Settled by Claude, and Serena can change any of it:** the order of the work, the events, and that "one large thing moves at a time" (D-122) becomes one event at a time while everybody drifts.
+
+**Approved, and made with ElevenLabs,** December 26, 2026. Serena: "Ok I approve of everything", for D-141 and D-142. Then, when Claude began drawing the new sky pieces in code: "USE THE DAMN LAB I FUCKING GOT CREDITS FOR A REASON". So the new things in Planet's sky are ElevenLabs pictures, made from her approved art, and they may go in the game. For these pieces that replaces D-133's rule that such pictures stay out of the game's files. **For everyone who works on this:** when she names a tool, use it from the start, and if a rule here seems to stand in the way, say so before doing something else.
