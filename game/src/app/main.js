@@ -177,7 +177,7 @@ async function begin(g) {
   say('Building the planet…', 55);
   mark('engineStart');
   $('game').classList.add('on');
-  R = createRenderer($('scene'), TRY?.textures === 'compressed' || (!TRY && new URLSearchParams(location.search).get('doll') === 'astc'));
+  R = createRenderer($('scene'), TRY?.textures);
   const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
   const terrain = buildPlanet();
   R.meadow.ground(terrain, SEASON); R.meadow.plant(plantMeadow(), SEASON);

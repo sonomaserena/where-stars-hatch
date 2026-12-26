@@ -186,7 +186,7 @@ How a stranger comes in, and everything that has to be right before anyone does.
 | 8.5 | The original lullaby, the garden music and the portrait theme | **Partly built.** The title plays a different tune from the one Serena chose |
 | 8.6 | [Books, charts and cards as real objects](game-design.md#interface-as-objects) | **Partly built.** The Bond Book, the speech card and Look Closer have their look |
 | 8.7 | Look Closer without its buttons ([D-104](decisions.md#d-104--look-closer-without-the-buttons)) | **Planned** |
-| 8.8 | Speed, memory and battery on real phones, and a full accessibility pass | **Partly built.** The one-minute test now covers the cottage and graphics memory ([D-140](decisions.md#d-140--measuring-the-slow-parts-and-a-quieter-cottage)). [Compressed textures](texture-review/README.md) are ready for comparison in the Test room. Approval, iPhone and iPad measurements, battery and accessibility checks remain open. |
+| 8.8 | Speed, memory and battery on real phones, and a full accessibility pass | **Partly built.** The one-minute test now covers the cottage and graphics memory ([D-140](decisions.md#d-140--measuring-the-slow-parts-and-a-quieter-cottage)). [Compressed textures](texture-review/README.md) are approved on iPhone and enabled by default for supported hosted gardens. Instrumented iPhone and iPad measurements, battery and accessibility checks remain open. |
 | 8.9 | Strangers playing it while someone watches | **Planned** |
 | 8.10 | Checking that the name is free to use | **Planned.** Before the logo is final |
 | 8.11 | Opening the doors | Only on Serena's word |

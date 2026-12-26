@@ -22,7 +22,9 @@ function run(encode) {
   };
 }
 
-export function textureTrial(app, requested) {
+// Everyday hosted gardens use compression. Only the Test room overrides it.
+export function textureTrial(app, hosted, textures = 'compressed') {
+  const requested = hosted && textures === 'compressed';
   const device = app.graphicsDevice, pending = new Map();
   const report = { requested, converted: [], fallback: [], workerMs: 0 };
   let serial = 0, worker;

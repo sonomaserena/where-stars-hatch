@@ -1,6 +1,6 @@
 # The winter doll in the garden
 
-In **Test room**, set **Textures** to **Compressed**, choose **Noon** or **Dusk**, and tap **Play this**. Open Test room again to check whether compression is active. Switch to **Original** with the same choices to compare the cheek colour, curve of the smile, cream stitches and raised green loops. Back to my garden ends the trial. The ordinary game keeps original textures.
+In **Test room**, set **Textures** to **Compressed**, choose **Noon** or **Dusk**, and tap **Play this**. Open Test room again to check whether compression is active. Switch to **Original** with the same choices to compare the cheek colour, curve of the smile, cream stitches and raised green loops. Back to my garden restores everyday play, which uses compression by default on supported devices. Serena approved the look on iPhone and reported smoother movement.
 
 ## Original on the left, compressed on the right
 
@@ -14,7 +14,7 @@ Each pair uses the same camera, idle pose and light. These are captures from the
 
 ## What the phone loads
 
-Both versions use the same JPEG, PNG and WebP sources. The trial converts them in a worker, one at a time. It keeps 4×4 ASTC blocks for colour, face and normal maps, with independent weights for the two normal directions. The blue normal component is averaged within each block. This is lossy, especially on raised stitches. Colour mips are averaged in linear light. Roughness and ambient occlusion keep the exact red samples in R8. Packing those two maps together would use the same two bytes per texel and require changes to sampling and loading. No material settings, sizes, shadow targets or geometry changed.
+Both versions use the same JPEG, PNG and WebP sources. The game converts them in a worker, one at a time. It keeps 4×4 ASTC blocks for colour, face and normal maps, with independent weights for the two normal directions. The blue normal component is averaged within each block. This is lossy, especially on raised stitches. Colour mips are averaged in linear light. Roughness and ambient occlusion keep the exact red samples in R8. Packing those two maps together would use the same two bytes per texel and require changes to sampling and loading. No material settings, sizes, shadow targets or geometry changed.
 
 The earlier prebuilt ASTC trial added about 6.9 MiB to a cold visit. Basis in KTX2 would require a transcoder and alternative encoded assets. This version instead spends CPU time encoding the maps on each load and needs no second asset set or external decoder. It does not establish a loading speed win. On unsupported devices or a conversion error the game uses the original image. The diagnostic `__wsh.R.textureReport()` lists conversions, fallbacks and cumulative worker time.
 
@@ -36,4 +36,4 @@ The worker handled 37 maps with no fallback in this scene, including 26 cloth ma
 
 Cold local HTTP payload, excluding headers and third-party requests, counted the same 53 asset responses (38,311,145 bytes) plus the hosted HTML and game script. The total was 41,370,416 bytes before and 41,374,910 bytes after in either mode, an increase of 4,494 bytes before HTTP compression. With gzip level 6 on the page and script those totals are 39,214,013 and 39,216,158 bytes. Network compression on the private host can differ.
 
-As a separate codec check, ARM's ASTC decoder read the generated top levels. Per-channel RMS errors in 8-bit units were 0.39/0.56/0.78 for the face, 1.94/2.15/1.83 for the knit colour and 3.92/3.97/6.16 for the knit normal. Check raised stitches in motion on the phone before approving the trial.
+As a separate codec check, ARM's ASTC decoder read the generated top levels. Per-channel RMS errors in 8-bit units were 0.39/0.56/0.78 for the face, 1.94/2.15/1.83 for the knit colour and 3.92/3.97/6.16 for the knit normal. Serena reported that the compressed doll looked indistinguishable on her iPhone and movement felt smoother.

@@ -33,9 +33,9 @@ export const FOV = 50;
 const LIDS = 'Blink | both lids';
 const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is all the sun gone
 
-export function createRenderer(canvas, compressed = false) {
+export function createRenderer(canvas, textures) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
-  const trial = textureTrial(app, TEST_ROOM && HOST === 'web' && compressed);
+  const trial = textureTrial(app, HOST === 'web', textures);
   let grainReady, deep;
   const finest = Math.min(devicePixelRatio || 1, 2); app.graphicsDevice.maxPixelRatio = finest; app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
