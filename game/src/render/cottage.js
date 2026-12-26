@@ -46,10 +46,10 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
       house = cottageHouse({ pc, app, make: cloth.flat(), shapes: pack, sculpt: { pieces, at, picture: map, from, file }, parent: plot, shade, layers: [layer.id, room.id], air, tint: [1, 0.93, 0.93], post: stand() });
       house.root.enabled = false; for (const _ of house.build()) await breath(); house.show({ season }); house.root.enabled = true; made = true; outer = halos(pc, app, WARM.out.map(sited), [air.id]);
     },
-    /** Everything the rooms need that the garden doesn't, made ahead of anybody going in (D-135). draw(look, set): draws them out of sight */
-    async rehearse(draw) {
+    /** Everything the rooms need that the garden doesn't, made ahead of anybody going in (D-135). draw(look, set): draws them out of sight. quiet(): waits for a good moment, and says false if there won't be one */
+    async rehearse(draw, quiet) {
       const at = (x, y, z) => place(F, x, FLOOR + y, z), wide = { pos: at(0, 3.4, 9.6), target: at(0, 1.6, 0), up: F.u }, set = on => { house.show(on ? { state: 'twilight', season, opened: true } : { state: key.split(',')[0] || 'day', season }); house.fade(on ? 1 : null); if (on) house.tuck(1); else { house.tuck(0); key = ''; } inner.set(on ? 0.5 : 0); plot.enabled = on || showing; };
-      for (let i = 0; i < 3; i++) { draw(wide, set); await new Promise(r => setTimeout(r, 400)); }
+      for (let i = 0; i < 3; i++) { if (!await quiet()) return false; draw(wide, set); await new Promise(r => setTimeout(r, 400)); } return true;
     },
     /** The rooms, once. They're only drawn while somebody's inside, or a little of them past the open door */
     furnish: bytes => furnishing ||= (async () => { pack.inside(bytes); await breath(); for (const _ of house.indoors()) await breath(); inner = halos(pc, app, WARM.in.map(sited), [room.id]); })(), get furnished() { return !!house?.furnished; },

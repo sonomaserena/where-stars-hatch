@@ -1353,3 +1353,17 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Found on the way.** On a tall phone the sleeping Moon's rope stopped in mid-air. It runs off the top now.
 - **The models are kept** in `assets/sky/shapes/`, to photograph again after any change. The steps are in [the sky's README](../assets/sky/README.md).
 - **Accepted on her iPhone,** December 26, 2026: "It works fine." She missed Starpost's ship, but it's there. One visitor passes each night, and hers was the comet.
+
+## D-140 · Measuring the slow parts, and a quieter cottage
+
+**December 26, 2026. Founder direction.** ChatGPT's assessment (crosswalk post qiezz3), reviewed against the code by Claude. Serena: "let's go with your suggestions", Claude doing steps 1, 2, 4 and 5 and ChatGPT step 3.
+
+1. **The timed test takes in the cottage.** Garden menu, **Run the one-minute test**. After the walk and Planet it goes in twice, up to the loft and down, and reports the wait at the door, the frame times inside, and graphics memory at each stop. The memory is PlayCanvas's own count, not Safari's. Free play keeps about its last ten minutes of frames, where it used to keep them all.
+2. **The rooms' unseen run-through waits for stillness.** It used to give up after twelve seconds and draw while you walked. Now each of its three drawings waits until you're standing still with nothing under your finger. Somebody who never stops gets them behind the fade at the door instead.
+3. **Pictures that stay compressed in memory** are ChatGPT's, by crosswalk task. Each cloth is compared with the approved look, and Serena sees it, before it goes in.
+4. **Indoors the garden is put away once,** then left alone: which grass and trees are in view, lamps, fireflies, ripples, falling leaves, the telescope.
+5. **Thinning any detail waits for Serena's numbers,** and only happens if they call for it.
+
+**On the test machine,** which has no graphics card, so its frame rates mean nothing for a phone: a 25-second walk had one of the hidden drawings in it before and none after. The script's share of an indoor frame went from 0.9 ms to 0.6. Graphics memory was the same after ten visits to the cottage as before the first. It was about 560 MB, of which 469 is pictures, in winter, with an axolotl, both neighbours and the rooms loaded. The 390 in [D-138](#d-138--the-better-look-is-the-game-itself) was measured another way, so the two can't be compared.
+
+**Not yet measured:** anything on Serena's iPhone or iPad.

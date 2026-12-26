@@ -1,0 +1,22 @@
+// How smoothly it runs (D-140): the last while of ordinary play, and windows of their own for the timed test. Engine-free.
+// KEEP: about ten minutes at sixty a second. The list used to grow for as long as anybody played
+export const KEEP = 36000;
+export function stats(list) {
+  const dts = Array.from(list, d => d * 1000).sort((a, b) => a - b); if (!dts.length) return null;
+  const q = p => dts[Math.min(dts.length - 1, Math.floor(p * dts.length))], sum = dts.reduce((a, b) => a + b, 0);
+  return { frames: dts.length, seconds: sum / 1000, fps: dts.length / (sum / 1000), median: q(0.5), p95: q(0.95), worst: dts.at(-1), slow: dts.filter(d => d > 34).length / dts.length };
+}
+export function createTiming(keep = KEEP) {
+  const ring = new Float32Array(keep); let n = 0, own = null;
+  return {
+    push(s) { ring[n++ % keep] = s; own?.push(s); },
+    get size() { return Math.min(n, keep); }, get full() { return n > keep; },
+    /** Ordinary play, in no order */
+    recent: () => stats(ring.subarray(0, Math.min(n, keep))),
+    /** A window by itself, from now until take() */
+    open() { own = []; }, take() { const r = own && stats(own); own = null; return r; },
+  };
+}
+const MB = b => Math.round(b / 1048576);
+/** What the pictures and shapes take up, in the engine's own count: [when, { pictures, shapes }] */
+export const memoryLine = list => list.length ? 'Graphics memory, by the engine’s count (MB, pictures + shapes): ' + list.map(([when, m]) => `${when} ${MB(m.pictures + m.shapes)} (${MB(m.pictures)} + ${MB(m.shapes)})`).join(' · ') : 'Graphics memory: not measured yet';

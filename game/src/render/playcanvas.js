@@ -464,7 +464,7 @@ export function createRenderer(canvas) {
       };
     },
     // fov: the lens, 50 unless somebody says. shift: how far off the middle of the screen the picture's own middle sits, without bending it
-    setCamera(p, t, up, fov = FOV, shift = null) { const c = camera.camera; if (c.fov !== fov) c.fov = fov; if (shift || level.x || level.y) c.projectionOffset = level.set(shift ? -shift[0] : 0, shift ? -shift[1] : 0); camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); meadow.look(); grove.look(); },
+    setCamera(p, t, up, fov = FOV, shift = null) { const c = camera.camera; if (c.fov !== fov) c.fov = fov; if (shift || level.x || level.y) c.projectionOffset = level.set(shift ? -shift[0] : 0, shift ? -shift[1] : 0); camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); if (base === worldLayers) { meadow.look(); grove.look(); } },      // indoors, which grass and trees are in view is nobody's business (D-140)
     /** A little of the sky between you and what's far off (D-138), so it falls back and what's near you stands out. sky: the colour low down. k: 0 none */
     air(sky, k) { const g = app.scene.fog; if (sky) g.color.fromString(sky); g.end = k > 0.02 ? AIR.start + (AIR.end - AIR.start) / k : 9999; },
     /** The shade under the doll's feet, wherever they are. show: false when they're lying down */
@@ -548,6 +548,8 @@ export function createRenderer(canvas) {
     },
     /** For checks: what each layer's shadows are made of, heaviest first */
     casters() { return app.scene.layers.layerList.filter(l => l.shadowCasters?.length).map(l => { const by = {}; let all = 0; for (const m of l.shadowCasters) { let n = m.node, name = ''; while (n && !name) { name = (n.name || '').replace(/\d+$/, ''); if (/^(Untitled|render|)$/.test(name)) name = ''; n = n.parent; } const k = m.mesh.primitive[0].count / 3 * (m.instancingCount || 1); by[name] = (by[name] || 0) + k; all += k; } return [l.name, l.shadowCasters.length, Math.round(all), Object.entries(by).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([k, v]) => k + ' ' + Math.round(v)).join(', ')]; }); },
+    /** What the pictures and the shapes take up, in bytes, by PlayCanvas's own count. Not what Safari itself is using */
+    memory() { const m = device._vram; return { pictures: m.tex, shapes: m.vb + m.ib + m.ub }; },
     stats() { return { drawCalls: app.stats?.drawCalls?.total, width: app.graphicsDevice.width, height: app.graphicsDevice.height }; },
     get aspect() { return app.graphicsDevice.width / Math.max(1, app.graphicsDevice.height); },
   };

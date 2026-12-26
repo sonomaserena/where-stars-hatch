@@ -15,7 +15,7 @@ export function createFaraway({ R, fetchFile, season, date, moon, about, ask, re
   }
   const ready = closed => coming ||= hang(closed).catch(err => { coming = null; view?.drop(); throw err; });
   function up() { look.resize(R.aspect); look.reset(reduced() ? 1 : 1.16); view.look(look.far); view.show(true); view.live(0, true); game.classList.add('far-up'); state = 'up'; }
-  // clouds: false goes straight there, for the 30-second test
+  // clouds: false goes straight there, for the timed test
   async function open({ clouds: cloudy = true } = {}) {
     if (state !== 'shut') return; state = 'opening'; going(); game.classList.add('far'); box.hidden = false; box.classList.toggle('still', reduced()); const slow = setTimeout(() => word.classList.add('on'), 4000);
     try {
