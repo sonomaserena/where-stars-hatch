@@ -42,8 +42,8 @@
       ]
     },
     "geometry": {
-      "status": "pending",
-      "note": "Working model: assets/gardener/joined/CH-GARDENER-joined-r01.glb. Built from 01a2a3a3-6f31 (head), 01a2a391-6492 (body, apron, nape knot, cuffs, boots) and 01a2a392-afb5 (upper trousers) by experiments/resident-sculpts/join_gardener.py: Head, Body and Legs, three closed pieces. The apron is hollow to the waist and the trousers part up to y -.44. The hips join the body inside the waist on purpose. The trouser shape under the apron is a guess: nobody has drawn it. Still to do: kneeling and other motion tests. Serena has not seen it. Earlier notes on the raw sculpts: Use 01a2a391-6492 for the body: legs part to about 16% of height, arms clear. The apron skirt is still solid inside, so it needs hollowing, and the separate trousers (01a2a392-afb5, legs parted past half their height) go under it. The shape under the apron is a guess: nobody has drawn it. Closed surfaces, sliced at twelve heights, not tested in motion. Head: use 01a2a3a3-6f31, curls on the crown all round (Serena, December 23, 2026). The nape knot is missing and comes from 01a2a391-6492. 01a2a3a0-5285 (pebbly curls) and 01a2a3a3-59f7 (ragged curls) are not for building. Watering can: 01a2a3a0-7a9f. Trowel 01a2a3ad-b356, seed tray 01a2a3ad-c104. Props by hand: assets/gardener/props/. The trowel had one hole, now closed. Every piece is closed. Nothing sized to a hand yet; Serena has not commented.",
+      "status": "pass",
+      "note": "Accepted by Serena, December 26, 2026. Working model: assets/gardener/joined/CH-GARDENER-joined-r01.glb. Built from 01a2a3a3-6f31 (head), 01a2a391-6492 (body, apron, nape knot, cuffs, boots) and 01a2a392-afb5 (upper trousers) by experiments/resident-sculpts/join_gardener.py: Head, Body and Legs, three closed pieces. The apron is hollow to the waist and the trousers part up to y -.44. The hips join the body inside the waist on purpose. The trouser shape under the apron is a guess: nobody has drawn it. Serena on the mesh, December 26, 2026: \"I've seen the mesh -- it's fine.\" Earlier notes on the raw sculpts: Use 01a2a391-6492 for the body: legs part to about 16% of height, arms clear. The apron skirt is still solid inside, so it needs hollowing, and the separate trousers (01a2a392-afb5, legs parted past half their height) go under it. The shape under the apron is a guess: nobody has drawn it. Closed surfaces, sliced at twelve heights, not tested in motion. Head: use 01a2a3a3-6f31, curls on the crown all round (Serena, December 23, 2026). The nape knot is missing and comes from 01a2a391-6492. 01a2a3a0-5285 (pebbly curls) and 01a2a3a3-59f7 (ragged curls) are not for building. Watering can: 01a2a3a0-7a9f. Trowel 01a2a3ad-b356, seed tray 01a2a3ad-c104. Props by hand: assets/gardener/props/. The trowel had one hole, now closed. Every piece is closed. Nothing sized to a hand yet; Serena has not commented. r02 (assets/gardener/joined/CH-GARDENER-joined-r02.glb) is the same sculpt with fewer triangles, never more than .0025 from r01 outside three small places eased on purpose: the sculpted eyes, brows and smile lie flat, so the sewn ones can move, and a hidden step in the trousers under the hem is smoothed, because it tore in the walk. After simplifying, the head is no longer watertight by the checker; no hole was seen in the pictures.",
       "evidence": [
         "assets/gardener/evidence/clay-01a2a388-5bda.jpg",
         "assets/gardener/meshy/01a2a388-5bda/gaps.txt",
@@ -64,13 +64,19 @@
     },
     "articulation": {
       "status": "pending",
-      "note": "",
-      "evidence": []
+      "note": "33 bones and eight looping clips (Idle, Open, Walk, Kneel, Consider, Angle, Cuff, Rest) by experiments/resident-rigs/gardener_moves.py, which prints its own clearance checks. Pictures of every pose viewed. The left hand does not gather the skirt yet, the mittens stop about .045 above the ground when kneeling (the page puts a little soil there), and nothing has been held in a grip. Waits for Serena.",
+      "evidence": [
+        "experiments/resident-rigs/gardener_moves.py",
+        "experiments/lookdev-room/gardener/poses.jpg"
+      ]
     },
     "runtime": {
       "status": "pending",
-      "note": "",
-      "evidence": []
+      "note": "Drawn in PlayCanvas on the look-dev page in desktop Chromium and an emulated iPhone 14. Not yet run on a real iPhone. Not in the game.",
+      "evidence": [
+        "experiments/lookdev-room/gardener/README.md",
+        "experiments/lookdev-room/gardener/faces.jpg"
+      ]
     }
   },
   "artifacts": {
@@ -79,8 +85,8 @@
       "sha256": "a092dc37c05ea31f7ce730c2797686b0ef00bd63328db9de5bb832c5d24cb217"
     },
     "runtime": {
-      "path": "",
-      "sha256": ""
+      "path": "experiments/felt-gardener/gardener.glb",
+      "sha256": "09a8cbae7c3b668afe4f9793b01a6fdd4d68076f75fbdbdc716b6bf60bfda1f0"
     }
   },
   "checkpoints": [
@@ -127,6 +133,18 @@
     {
       "path": "assets/gardener/props/CH-17-trowel-r01.glb",
       "sha256": "5a2bd76914aa6aebc40891a32e988abf614fb2ffbcc84afef129db46666c373b"
+    },
+    {
+      "path": "assets/gardener/joined/CH-GARDENER-joined-r02.glb",
+      "sha256": "44dd9e99c5f08177c4b60d3d8e5db1fd002a4c3e0eeecaff2fb089f76db93395"
+    },
+    {
+      "path": "assets/gardener/rigged/CH-17-gardener-rigged-r01.glb",
+      "sha256": "4439a684d26eb3a6fa9031f4153ca933ffa48749c5f91251c8a5d897c4d5ed7d"
+    },
+    {
+      "path": "experiments/felt-gardener/gardener_textured.glb",
+      "sha256": "3acff476eda6da0058f67132987746c9f3a64839483e8030f1fa8a6eb452ebb0"
     }
   ],
   "failures": [
@@ -141,14 +159,19 @@
   "visual": {
     "status": "pending",
     "conceptRevision": "CH-17-identity-turnaround-r01; CH-17-expressions-r01",
-    "materialRecipes": [],
+    "materialRecipes": [
+      "asset-foundry/felt-yarn-character",
+      "experiments/felt-gardener/gardener.json"
+    ],
     "textureMaps": [],
     "uvScale": "",
     "bakeSettings": {},
     "seasonVariants": [],
     "tintContract": "",
     "lightingProfile": "",
-    "comparisonEvidence": [],
+    "comparisonEvidence": [
+      "experiments/lookdev-room/gardener/beside-the-sheet.jpg"
+    ],
     "deviceMeasurements": null
   }
 }

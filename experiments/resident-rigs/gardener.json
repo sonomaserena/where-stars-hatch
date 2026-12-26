@@ -1,0 +1,27 @@
+{
+ "name": "The Gardener",
+ "source": "assets/gardener/joined/CH-GARDENER-joined-r02.glb",
+ "out": "assets/gardener/rigged/CH-17-gardener-rigged-r01.glb",
+ "raise": 0.952,
+ "joints": {"Pelvis": [0, 0.56, 0.02], "Spine": [0, 0.74, 0.02], "Head": [0, 1.08, 0.02], "UpperArm": [0.235, 0.96, 0.02], "Forearm": [0.42, 0.955, 0.03], "Hand": [0.61, 0.955, 0.045], "Thigh": [0.17, 0.5, 0.02], "Shin": [0.17, 0.3, 0.025], "Foot": [0.172, 0.13, 0.0]},
+ "pieces": {
+  "Head": {"bone": "Head"},
+  "Body": {"bends": {"legs": 0, "neck": [3, 3.1], "waist": [0.7, 0.88], "smooth": 10}},
+  "Legs": {"bends": {"neck": [3, 3.1], "shoulder": [3, 3.1], "hip": [0.42, 0.6], "waist": [0.72, 0.9], "knee": [0.21, 0.37], "ankle": [0.1, 0.15], "smooth": 8}}
+ },
+ "extra": [
+  {"name": "Fingers", "on": "Hand", "both": true, "at": [0.70, 0.985, 0.05], "pieces": ["Body"], "ramps": [[[1, 0, 0], 0.685, 0.735]], "smooth": 3},
+  {"name": "Thumb", "on": "Hand", "both": true, "at": [0.655, 0.945, 0.1], "pieces": ["Body"], "near": [[0.675, 0.93, 0.12], [0.715, 0.92, 0.135], 0.036, 0.052], "smooth": 3},
+  {"name": "Grip", "on": "Hand", "both": true, "at": [0.68, 0.90, 0.06], "pieces": []},
+  {"name": "Tail", "on": "Head", "both": true, "at": [0.05, 1.10, -0.2], "pieces": ["Head"], "ramps": [[[0, 1, 0], 1.10, 1.02], [[0, 0, 1], -0.12, -0.15], [[1, 0, 0], 0.0, 0.004]], "smooth": 3},
+  {"name": "Bow", "on": "Pelvis", "at": [0, 0.74, -0.19], "pieces": []},
+  {"name": "Skirt0", "on": "Pelvis", "at": [0, 0.73, 0.28], "pieces": []},
+  {"name": "Skirt1", "on": "Pelvis", "at": [0.2, 0.73, 0.21], "pieces": []},
+  {"name": "Skirt2", "on": "Pelvis", "at": [0.27, 0.73, 0.04], "pieces": []},
+  {"name": "Skirt3", "on": "Pelvis", "at": [0.2, 0.73, -0.12], "pieces": []},
+  {"name": "Skirt4", "on": "Pelvis", "at": [0, 0.73, -0.18], "pieces": []},
+  {"name": "Skirt5", "on": "Pelvis", "at": [-0.2, 0.73, -0.12], "pieces": []},
+  {"name": "Skirt6", "on": "Pelvis", "at": [-0.27, 0.73, 0.04], "pieces": []},
+  {"name": "Skirt7", "on": "Pelvis", "at": [-0.2, 0.73, 0.21], "pieces": []}
+ ]
+}

@@ -7,8 +7,9 @@ cp $R/assets/doll/h-doll-slim-half-light-packed.glb dist/game-doll.glb; cp $S/mr
 export NODE_PATH=${NODE_PATH:-$PWD/$R/game/node_modules}
 "$NODE_PATH/.bin/esbuild" main.js --bundle ${MIN---minify} --format=esm --target=safari15.4 --supported:top-level-await=true --outfile=dist/b.js --log-level=warning
 
-printf "test.html\n" > dist/.assetsignore
+printf "test.html\nbake.html\n" > dist/.assetsignore
 python3 -c "h=open('page.html').read();open('dist/index.html','w').write(h);open('dist/test.html','w').write(h.replace('/*TEST*/','window.__TEST=1'))"
 
 bash moon-garden/check.sh
 bash moon-garden/build.sh
+bash gardener/build.sh
