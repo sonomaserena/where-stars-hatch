@@ -106,11 +106,6 @@ const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname,
 // the cottage (D-134), baked by tools/bake-cottage.mjs, which writes down what each file has to be, and its Starpost. Hosted build only too
 const COTTAGE = { dir: new URL('../assets/cottage/garden/', import.meta.url).pathname, files: JSON.parse(readFileSync(new URL('../assets/cottage/garden/files.json', import.meta.url))) };
 const STARPOST = { dir: new URL('../assets/starpost/', import.meta.url).pathname, files: { starpost: ['PRP-023-starpost-r01.glb', '12a896c1f8cd7dbb92b93290005a3664b4f154429751c64103f3a11eadf271c5'], 'starpost-paint': ['PRP-023-starpost-r01.jpg', '8034aca68c74a52a948ac2552ca9dd6a65ba3e602c9f86150c9b099a0ecbe29d'] } };
-const DOLL_ASTC = { dir: DOLL.dir, files: process.argv.includes('--players') ? {} : {
-  'doll-Deep': ['Deep.astc4', '044d788a0ee6b5574aecb7b716e7eeaf72f580e8290d535fb4c0c117a74cc1af'],
-  'doll-knit-colour': ['knit-colour.astc4', '75bffa0e81db6d29987ea780418bd715f1795234c64435c44f36255c563023ec'],
-  'doll-corduroy-colour': ['corduroy-colour.astc4', '547d9f8ec858a72957e03d515dce5a72383a86687de21068dc823247947f2e89'],
-} };
 const FACE = { dir: new URL('../assets/doll/', import.meta.url).pathname, files: { 'doll-face': ['doll-face.png', '4c1949c8c0a8809cdd7017de14db8187797a03ef22b904f66fac7cd72c74807d'] } };
 // the view from far away (D-122): everybody in it, the combed skies and the clouds, baked by tools/bake-faraway.mjs and bake-faraway-sky.cjs. Nothing
 // here is asked for until somebody looks from far away, except the clouds it opens from behind. Hosted build only too
@@ -187,7 +182,7 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FACE, DOLL_ASTC, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FACE, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

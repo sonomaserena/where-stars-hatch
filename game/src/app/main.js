@@ -177,7 +177,7 @@ async function begin(g) {
   say('Building the planet…', 55);
   mark('engineStart');
   $('game').classList.add('on');
-  R = createRenderer($('scene'));
+  R = createRenderer($('scene'), TRY?.textures === 'compressed' || (!TRY && new URLSearchParams(location.search).get('doll') === 'astc'));
   const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
   const terrain = buildPlanet();
   R.meadow.ground(terrain, SEASON); R.meadow.plant(plantMeadow(), SEASON);
@@ -200,8 +200,10 @@ async function begin(g) {
   say('Waking everyone up…', 80);
   const [player, angler, standInBird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
   let bird = standInBird;
+  // A slow or failed resident load can leave either stand-in on screen.
+  const retireSkin = () => { if (T.dollDressed && T.birdsongReady && T.anglerReady) R.releaseDeep(); };
   // the player's clothes and skin, in the cloths Serena approved. Until they come, or on the single-page build, the plain painted ones
-  if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile, TRY ? toneOf(TRY.tone) : undefined)).then(dye => { parts.dye = dye; mark('dollDressed'); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
+  if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile, TRY ? toneOf(TRY.tone) : undefined)).then(dye => { parts.dye = dye; mark('dollDressed'); retireSkin(); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile)).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
   cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile)).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
@@ -250,7 +252,7 @@ async function begin(g) {
       const L = parts.lap = { piece: R.node(HER.pieceMesh(), 'prop'), L: R.node(HER.needleMesh(), 'prop'), R: R.node(HER.needleMesh(), 'prop'), book: R.node(HER.openBookMesh(), 'prop'), leaf: R.node(HER.leafMesh(), 'prop') }; for (const k in L) L[k].show(false);
       parts.knitting.show(false); parts.book.show(false); parts.moves = HER.createMoves(her.durations); const spotN = HILL.at(...HILL.herSpot);
       parts.knob = R.node(HER.knobMesh(), 'prop'); parts.knob.set(v.mul(spotN, RADIUS), basisQuat(spotN, tangent(v.mul(HILL.frame.f, -1), spotN)));
-      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady');
+      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady'); retireSkin();
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
     parts.due.birdsong = false;
   });
@@ -262,7 +264,7 @@ async function begin(g) {
       const him = await R.loadResident(files, { name: 'The Angler', sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
         looks: { hair2: { glow: [0.07, 0.032, 0.013], hollow: [0.30, 0.18, 0.10] }, hair: { glow: [0.40, 0.33, 0.22], hollow: [0.42, 0.28, 0.15] }, knit: { glow: [0.22, 0.20, 0.13], hollow: [0.22, 0.19, 0.10] } } });
       const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
-      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady');
+      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); retireSkin();
     } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
     parts.due.angler = false;
   });
@@ -1568,7 +1570,14 @@ window.__wsh = { NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () 
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
 setUpTestRoom({
   now: TRY, ownGarden: () => (TRY ? own : garden),
-  note: () => (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : ''),
+  note: () => {
+    const report = R?.textureReport();
+    const textures = !report?.requested ? '' : !report.supported ? 'Compression unavailable here. Showing originals.'
+      : report.fallback.length ? 'Some textures could not be compressed and use the originals.'
+      : report.converted.length ? 'Compressed textures in use.' : 'Preparing compressed textures.';
+    const mismatch = (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : '');
+    return [textures, mismatch].filter(Boolean).join(' ');
+  },
   beforeLeaving: async () => { if (TRY || !garden || !started) return; writeSave(); await Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]); },
   enter: async () => {
     try { await begin(garden); } catch (err) { leaveTestRoom(); throw err; }   // the next opening is the founder's own garden

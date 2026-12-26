@@ -76,10 +76,13 @@ const MOUTH_FS = `${PIECE}void main(){vec3 c=mix(pow(vD.rgb,vec3(1./2.2)),vec3(.
 // a finger or a fist, in the same wool as the rest of her
 const HAND_FS = `${PIECE}${FELT.replace('uniform sampler2D uTex;\n', '')}uniform vec3 uTone;void main(){vec3 nn;vec3 o=normalize(vO),c=felt(uTone,vL,o,nn);c*=1.+dot(nn-o,vec3(.35,.8,.5))*.45;gl_FragColor=vec4(air(vW)*lit(c,normalize(vN),1.,normalize(view_position-vW)),1.);}`;
 
+// The seeded woolTile is identical for both residents. One copy per graphics device.
+const tiles = new WeakMap();
 // tone: how her skin is seen in full daylight, 0..1, from her sheet
 export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null, hats = [] } = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7], S = 1024, mats = [];
-  const tile = new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
+  const tile = tiles.get(gd) || new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
+  tiles.set(gd, tile);
   const L = lum(tone), deep = Math.min(1, L / 0.70);   // below 1 only for skin a good deal deeper than Mrs. Birdsong's: no cream in its fibres, and darker thread in its face
   const pale = tone.map((x, i) => { const k = 0.72 * clamp(L * 1.25, 0.1, 1) * deep; return Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + CREAM[i] / 255 * k); });   // on deep skin a fibre is a lighter thread of the same dye, never grey
   const cloth = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => { const m = new ShaderMaterial({ uniqueName: 'felt-skin-' + name, vertexGLSL, fragmentGLSL, attributes }); if (o.blend) { m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE; } if (o.both) m.cull = CULLFACE_NONE; m.setParameter('uTex', tile); m.setParameter('uPale', pale); m.update(); mats.push(m); return m; };

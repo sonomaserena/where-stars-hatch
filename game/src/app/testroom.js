@@ -54,7 +54,7 @@ export function setUpTestRoom({ now, note, ownGarden, beforeLeaving, enter }) {
   $('testroom-go').onclick = async () => {
     $('testroom-go').disabled = true;
     await beforeLeaving();   // the founder's own garden is saved before the page opens on a pretend one
-    try { sessionStorage.setItem(OPEN, JSON.stringify(choices)); localStorage.setItem(LAST, JSON.stringify(choices)); }
+    try { sessionStorage.setItem(OPEN, JSON.stringify(choices)); localStorage.setItem(LAST, JSON.stringify({ ...choices, textures: 'original' })); }
     catch { $('testroom-go').disabled = false; show('This browser is not letting the page remember choices, so the test room can’t open here.'); return; }
     location.reload();
   };

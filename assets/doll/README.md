@@ -26,10 +26,6 @@ The doll derives from Astral Bloom `363728d` `felt-doll-master-textured.glb`, a 
 
 ### r04 texture comparison
 
-In a hosted test build, add `?doll=astc` to the game URL (or `&doll=astc` after an existing query). Remove it and reload for the approved original. Keep the same lighting and pose. Check the cream sweater stitching and blue trouser ribs close up and at walking distance. The separate sewn face mask stays unchanged. The original Deep skin map is replaced by that mask once the player is dressed.
+Use **Test room → Textures → Compressed → Play this**. Repeat with **Original** to compare. The [lit pictures and measurements](../../design/texture-review/README.md) cover the current version. The face mask, knit, corduroy and neighbouring cloths now come from the same files in both modes. The original Deep colour texture is released only after the player is dressed and both temporary dolls are retired.
 
-![Original on the left and decoded ASTC on the right, from top to bottom Deep skin, knit and corduroy](astc-comparison.png)
-
-These are native-size crops of the colour maps before shading. Rebuild with `python game/tools/doll-astc.py` from the repository root (pass an existing output folder for decoded comparisons). Each .astc4 file contains twelve 4×4 sRGB ASTC levels, largest first, with no header. The hosted build verifies hashes in game/build.mjs.
-
-Three 2048-square RGBA8 chains occupy 67,108,860 bytes versus 16,777,296 bytes for ASTC. This estimates GPU texture storage only. The trial adds about 6.9 MiB of network traffic on a cold load because the GLB still carries the JPEG fallback. Unsupported devices use the originals. Check for three doll ASTC asset requests in the network log and no fallback warnings before judging the trial. Player builds omit the trial files.
+The first trial at e61dc178 used precomputed .astc4 files for three GLB images. The [original trial crops](astc-comparison.png), its encoder and fixtures are historical evidence. Those three extra downloads are no longer in the build.

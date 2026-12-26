@@ -2,10 +2,10 @@
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
 // statistics. Changing engines means rewriting this file and nothing in src/core.
 import {
-  PIXELFORMAT_ASTC_4x4_SRGB, ADDRESS_REPEAT, Application, Asset, BoundingBox, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
+  ADDRESS_REPEAT, Application, Asset, BoundingBox, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED } from 'playcanvas';
-import { dollImages } from './doll-textures.js';
+import { textureTrial } from './texture-trial.js';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
 import { feltSkin } from './felt-skin.js';
@@ -33,8 +33,10 @@ export const FOV = 50;
 const LIDS = 'Blink | both lids';
 const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is all the sun gone
 
-export function createRenderer(canvas) {
+export function createRenderer(canvas, compressed = false) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
+  const trial = textureTrial(app, TEST_ROOM && HOST === 'web' && compressed);
+  let grainReady, deep;
   const finest = Math.min(devicePixelRatio || 1, 2); app.graphicsDevice.maxPixelRatio = finest; app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
   // ready, a few frames later. Not before the first picture, which should have everything in it
@@ -184,7 +186,7 @@ export function createRenderer(canvas) {
 
   // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
   const fine = { SORTMODE_MANUAL, BLEND_PREMULTIPLIED, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SHADERLANGUAGE_GLSL, ShaderChunks, ShaderMaterial, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
-  let cloth = null, nest = null, house = null, faraway = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile);
+  let cloth = null, nest = null, house = null, faraway = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile, trial.picture);
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
@@ -341,17 +343,7 @@ export function createRenderer(canvas) {
     // copies of the doll from one file: each its own skeleton and clips, sharing mesh and textures
     async loadDolls(bytes, count, loops = {}) {
       const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
-      // Opt in during visual review. Override images before the GLB loader allocates its textures.
-      const device = app.graphicsDevice;
-      const trial = TEST_ROOM && HOST === 'web' && new URLSearchParams(location.search).get('doll') === 'astc';
-      const options = trial && device.extCompressedTextureASTC ? dollImages(window.__asset, (name, levels) => {
-        const image = new Asset(name, 'texture');
-        image.resource = new Texture(device, { name, width: 2048, height: 2048, mipmaps: true,
-          format: PIXELFORMAT_ASTC_4x4_SRGB, levels });
-        image.loaded = true;
-        app.assets.add(image);
-        return image;
-      }) : {};
+      const options = trial.container(bytes);
       const asset = new Asset('doll', 'container', { url, filename: 'doll.glb' }, {}, options);
       app.assets.add(asset);
       await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
@@ -365,7 +357,21 @@ export function createRenderer(canvas) {
         holder.addChild(e); app.root.addChild(holder);
         return puppet(holder, e, durations);
       });
+      for (const r of dolls[0].entity.findComponents('render')) for (const mi of r.meshInstances) {
+        if (mi.material.name.includes('Deep skin')) deep = mi.material.diffuseMap;
+      }
       return dolls;
+    },
+    textureReport: trial.report,
+    releaseDeep() {
+      if (!deep) return;
+      for (const doll of dolls) for (const r of doll.entity.findComponents('render')) for (const mi of r.meshInstances) {
+        if (mi.material.diffuseMap === deep) {
+          if (doll.entity.enabled) return;
+          mi.material.diffuseMap = null;
+        }
+      }
+      deep.destroy(); deep = null;
     },
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
@@ -375,10 +381,10 @@ export function createRenderer(canvas) {
     async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
-        const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }); app.assets.add(asset);
+        const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
         await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); }); URL.revokeObjectURL(url); return asset.resource;
       };
-      const [resource, weave] = await Promise.all([load('container', model, 'model/gltf-binary', name + '.glb'), load('texture', grain, 'image/webp', 'felt-grain.webp')]);
+      const [resource, weave] = await Promise.all([load('container', model, 'model/gltf-binary', name + '.glb'), grainReady ||= load('texture', grain, 'image/webp', 'felt-grain.webp').catch(e => { grainReady = null; throw e; })]);
       weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
       const holder = new Entity(name), who = wool.stand(resource, { grain: weave, looks }), e = who.entity, durations = {}; e.name = name;
       e.addComponent('anim', { activate: true });

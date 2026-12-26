@@ -46,7 +46,7 @@ test('a chosen habit shows first, and the room opens on your own little one', ()
   assert.equal(garden.hatched.quirks[0].kind, 'zoomies');
   assert.deepEqual(looksOf(garden.charts), (({ family, coatA, coatB, markA, markB, earA, earB, tail, spot }) => ({ family, coatA, coatB, markA, markB, earA, earB, tail, spot }))(choicesFrom(garden)));
   assert.deepEqual(cleanChoices({ family: 'dragon' }), cleanChoices(null));
-  for (const [l] of CHOICES.light[1]) assert.ok(HOUR[l] > 17);
+  for (const [l] of CHOICES.light[1]) { if (l === 'noon') assert.equal(HOUR[l], 12); else assert.ok(HOUR[l] > 17); }
 });
 
 test('a visit can start up the hill, facing Mrs. Birdsong', () => {

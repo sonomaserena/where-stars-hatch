@@ -1360,7 +1360,7 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 
 1. **The timed test takes in the cottage.** Garden menu, **Run the one-minute test**. After the walk and Planet it goes in twice, up to the loft and down, and reports the wait at the door, the frame times inside, and graphics memory at each stop. The memory is PlayCanvas's own count, not Safari's. Free play keeps about its last ten minutes of frames, where it used to keep them all.
 2. **The rooms' unseen run-through waits for stillness.** It used to give up after twelve seconds and draw while you walked. Now each of its three drawings waits until you're standing still with nothing under your finger. Somebody who never stops gets them behind the fade at the door instead.
-3. **Pictures that stay compressed in memory** are ChatGPT's, by crosswalk task. Each cloth is compared with the approved look, and Serena sees it, before it goes in.
+3. **Pictures that stay compressed in memory.** Crosswalk yr8exf. On the same winter garden in Chromium, PlayCanvas counted 536.8 MiB before, 504.7 MiB after sharing the neighbours’ felt and wool and releasing the retired skin, and 296.7 MiB with compression on. The 53 downloaded assets are unchanged. Test room → Textures → Compressed → Play this enables the trial. Compare the [noon and dusk pictures and measurements](texture-review/README.md) on iPhone before changing the default. No approval assumed.
 4. **Indoors the garden is put away once,** then left alone: which grass and trees are in view, lamps, fireflies, ripples, falling leaves, the telescope.
 5. **Thinning any detail waits for Serena's numbers,** and only happens if they call for it.
 

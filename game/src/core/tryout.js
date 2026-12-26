@@ -30,6 +30,7 @@ const ELEMENT_OF_MARK = flip(MARK_OF), ELEMENT_OF_SHAPE = flip(VENUS_SHAPE), ELE
 // every choice the room offers, in order: [value, label]; the first is the default
 const list = o => Object.entries(o);
 export const CHOICES = {
+  textures: ['Textures', [['original', 'Original'], ['compressed', 'Compressed']]],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
@@ -41,7 +42,7 @@ export const CHOICES = {
   tail: ['Tail', [['curl', 'Curls up'], ['sweep', 'Long and sweeping'], ['short', 'Short and sweet']]],
   spot: ['Favourite spot', list(SPOT)],
   season: ['Season', [['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn'], ['winter', 'Winter'], ['festival', 'Winter, with the December decorations']]],
-  light: ['Light', [['afternoon', 'Late afternoon'], ['sunset', 'Sunset'], ['dusk', 'Dusk'], ['night', 'Night'], ['morning', 'Morning']]],
+  light: ['Light', [['afternoon', 'Late afternoon'], ['noon', 'Noon'], ['sunset', 'Sunset'], ['dusk', 'Dusk'], ['night', 'Night'], ['morning', 'Morning']]],
   clock: ['Time', [['hold', 'Hold the light still'], ['pass', 'Let the evening pass']]],
   moon: ['Moon', [['half', 'Half Moon'], ['crescent', 'Crescent'], ['full', 'Full Moon'], ['none', 'No Moon']]],
   weather: ['Weather', [['', 'Whatever the day brings'], ['dry', 'Dry'], ['wet', 'Rain, or snow in winter']]],
@@ -68,6 +69,7 @@ export const CHOICES = {
   place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['doorstep', 'Outside the Cottage'], ['cottage', 'Inside the Cottage'], ['bed', 'Going to bed in the Cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
 };
 export const GROUPS = [
+  ['Compare the cloth', ['textures']],
   ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
   ['You', ['tone']],
@@ -172,7 +174,7 @@ export function dateFor(choices) {
   const hours = Array.from({ length: 24 }, (_, h) => new Date(2026, MONTH[c.season], day.getDate(), h));
   return c.moon === 'full' ? hours.reduce((a, b) => (off(b) < off(a) ? b : a)) : day;
 }
-export const HOUR = { afternoon: 17.2, sunset: 18, dusk: 18.8, night: 20.6, morning: 17.2 };
+export const HOUR = { noon: 12, afternoon: 17.2, sunset: 18, dusk: 18.8, night: 20.6, morning: 17.2 };
 const PLACE = { name: 'Pretend town', region: '', country: '', countryCode: '', lat: 40, lon: 0, tz: 'UTC' };
 export function tryoutGarden(choices, settings = null) {
   const c = cleanChoices(choices), when = dateFor(c), ago = n => new Date(when.getTime() - n * 864e5).toISOString();

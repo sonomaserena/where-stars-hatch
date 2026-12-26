@@ -21,10 +21,17 @@ const blend = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 const FRONT = hemisphere(true, true);
 
 // fetchFile(key): one of the hosted game's files, as bytes
-export function clothStudio(app, camera, pc, sun, fetchFile) {
+export function clothStudio(app, camera, pc, sun, fetchFile, compact) {
   const felt = createFelt(pc, app, { round: true }), rig = storybookRig(pc, app, camera, { sun }), maps = {}, coming = {}; let flat = null, dolls = [], late = 0, lit = -1, edge = EDGE.day, hair = null, bare = false, basics = null, season = 'summer', wet = 0;
   async function picture(key, type = 'image/jpeg', wrap = true) {
-    const bytes = await fetchFile(key), url = URL.createObjectURL(new Blob([bytes], { type })), asset = new pc.Asset(key, 'texture', { url, filename: key + (type === 'image/png' ? '.png' : '.jpg') }); app.assets.add(asset);
+    const blob = new Blob([await fetchFile(key)], { type });
+    const small = await compact?.(key, blob);
+    if (small) {
+      small.addressU = small.addressV = wrap ? pc.ADDRESS_REPEAT : pc.ADDRESS_CLAMP_TO_EDGE;
+      small.anisotropy = 4;
+      return small;
+    }
+    const url = URL.createObjectURL(blob), asset = new pc.Asset(key, 'texture', { url, filename: key + (type === 'image/png' ? '.png' : '.jpg') }); app.assets.add(asset);
     await new Promise((ok, no) => { asset.ready(ok); asset.on('error', no); app.assets.load(asset); }); URL.revokeObjectURL(url);
     const t = asset.resource; t.addressU = t.addressV = wrap ? pc.ADDRESS_REPEAT : pc.ADDRESS_CLAMP_TO_EDGE; t.anisotropy = 4; return t;
   }
