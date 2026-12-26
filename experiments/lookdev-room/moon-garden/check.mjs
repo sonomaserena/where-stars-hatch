@@ -65,3 +65,34 @@ for(const row of [...fills,...[1,2,3,4,5].map(s=>Array(12).fill(s))]){
     }
   }
 }
+
+// Both LOD buffers must recover their original transforms after a pan,
+// including after a winter prefix and an entirely empty growth stage.
+import {visibility} from './visibility.js';
+import {Mat4,Vec3,BoundingBox} from 'playcanvas';
+const eye=new Vec3(),camera={
+  camera:{fov:34,nearClip:.025,farClip:48,horizontalFov:true},
+  getPosition:()=>eye,getWorldTransform:()=>new Mat4().setTranslate(eye.x,eye.y,eye.z)
+};
+let render;
+const visible=visibility({on(event,fn){assert.equal(event,'prerender');render=fn;}},camera,
+  {clientWidth:390,clientHeight:540});
+const transforms=new Float32Array(48);
+for(const [i,x,z] of [[0,0,-2],[1,0,-6],[2,10,-2]])
+  transforms.set(new Mat4().setTranslate(x,0,z).data,i*16);
+const target=()=>({data:new Float32Array(48),upload(n){this.count=n;}});
+const normal=target(),close=target();
+const refresh=visible.group({aabb:new BoundingBox()},transforms,normal,close);
+function expect(x,n,far,near,first){
+  eye.x=x;visible.move();
+  if(n!==null)refresh(n);
+  render();
+  assert.deepEqual([normal.count,close.count],[far,near]);
+  if(near)assert.equal(close.data[12],first);
+}
+expect(0,3,1,1,0);
+expect(10,null,0,1,10);
+expect(10,1,0,0);
+expect(0,null,0,1,0);
+expect(0,0,0,0);
+expect(0,3,1,1,0);

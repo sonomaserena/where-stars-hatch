@@ -70,11 +70,18 @@ function meter(app,gardenPrimitives){
   // Count submissions in the release engine, where the debug stats are stripped.
   const out=document.querySelector('output'),device=app.graphicsDevice,draw=device.draw;
   let tris=0,calls=0,local=0,draws=0,frames=0,start=performance.now(),fps=null;
+  const audit=new URLSearchParams(location.search).has('audit');
+  let parts={};
   device.draw=function(primitive,indices,instances,...rest){
     calls++;
     const count=primitive.type===pc.PRIMITIVE_TRIANGLES?primitive.count/3*(instances||1):0;
     tris+=count;
-    if(gardenPrimitives.has(primitive)){local+=count;draws++;}
+    const name=gardenPrimitives.get(primitive);
+    if(name){local+=count;draws++;}
+    if(audit){
+      const row=parts[name||'Background']??={triangles:0,calls:0};
+      row.triangles+=count;row.calls++;
+    }
     return draw.call(this,primitive,indices,instances,...rest);
   };
   app.on('frameend',()=>{
@@ -88,6 +95,11 @@ function meter(app,gardenPrimitives){
     const line=(name,t,n)=>name+' '+t.toLocaleString('en-US')+' tris · '+n+' calls';
     const value=[line('LM',local,draws),line('All',tris,calls), (fps?fps+' fps':'still')].join('\n');
     if(value!==out.textContent)out.textContent=value;
+    if(audit){
+      console.table(parts);
+      out.dataset.parts=JSON.stringify(parts);
+      parts={};
+    }
     calls=tris=local=draws=0;
   });
 }

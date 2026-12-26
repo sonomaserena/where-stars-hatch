@@ -8,7 +8,7 @@ import {flower,spray} from '../trees.js';
 
 
 const seasons=['spring','summer','autumn','winter'];
-export async function surroundings(app,make,rig){
+export async function surroundings(app,make,rig,visible){
   const load=(file,type)=>new Promise((resolve,reject)=>{
     const asset=new pc.Asset(file,type,{url:new URL('../'+file,location.href).href});
     asset.once('load',()=>resolve(asset.resource));
@@ -25,18 +25,36 @@ export async function surroundings(app,make,rig){
   house.root.setPosition(8.6,0,-1.7);
   house.root.setEulerAngles(0,-78,0);
   const meadow=nature({pc,app,make,hill:()=>0});
-  meadow.meadow(app.root,[[0,0,2.14],[8.6,-1.7,4.35],[4,0,.56]],
+  const field=new pc.Entity('Meadow');
+  app.root.addChild(field);
+  meadow.meadow(field,[[0,0,2.14],[8.6,-1.7,4.35],[4,0,.56]],
     {wide:6.1,most:930,light:true,lush:(x,z)=>Math.hypot(x,z)<3.36?-.07:.13});
   meadow.weigh(2);
-  border(meadow,app.root,make);
+  border(meadow,field,make);
+  // The shared meadow selects a prefix of the grass in winter. Preserve
+  // its original matrices so orbiting back always restores every blade.
+  const grass=[];
+  for(const node of field.children){
+    const mi=node.render.meshInstances[0],vb=mi.instancingData.vertexBuffer;
+    const src=new Float32Array(vb.lock()).slice(),data=new Float32Array(src.length);
+    const refresh=visible.group(mi.mesh,src,{data,upload(n){
+      mi.visible=n>0;
+      mi.instancingCount=n;
+      if(n)vb.setData(data.buffer);
+    }});
+    if(node.name==='grass')grass.push(()=>refresh(mi.instancingCount));
+    else refresh(mi.instancingCount);
+  }
   function set(i,hour){
     const season=seasons[i];
     house.show(season,hour!==0);
     // Let the moon and the cottage lantern supply the colour after dark.
     const tint=hour===2?[.72,.78,1.18]:[[1,1,1],[1.17,.97,.75],[1.29,.82,.86],[1,1,1]][i];
     meadow.season(season,tint);
+    for(const refresh of grass)refresh();
   }
   function clearView(p){
+    visible.move();
     // Never look through a wall when orbiting behind the east bench.
     house.root.enabled=!(p.x>3.6 && Math.abs(p.z+1.7)<5 && p.y<8);
   }
