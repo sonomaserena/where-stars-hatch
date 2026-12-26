@@ -13,7 +13,8 @@ export const RIG = {
 };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c.map(x => x ** 2.2), mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 // PlayCanvas's plain ambient light is one colour from everywhere. This makes it two, for every material in the scene
-export const hemisphere = (round = false) => `uniform vec3 uSkyLight, uGroundLight;\nvoid addAmbient(vec3 worldNormal) { dDiffuseLight += mix(uGroundLight, uSkyLight, ${round ? 'dot(worldNormal, normalize(vPositionW))' : 'worldNormal.y'} * 0.5 + 0.5); }`;
+// front: also a soft light from where the camera is, for whoever's having their picture taken (`uFaceLight`, nothing until it's set)
+export const hemisphere = (round = false, front = false) => `uniform vec3 uSkyLight, uGroundLight${front ? ', uFaceLight' : ''};\nvoid addAmbient(vec3 worldNormal) { ${front ? 'dDiffuseLight += uFaceLight * (0.30 + 0.70 * max(0.0, dot(worldNormal, normalize(view_position - vPositionW)))); ' : ''}dDiffuseLight += mix(uGroundLight, uSkyLight, ${round ? 'dot(worldNormal, normalize(vPositionW))' : 'worldNormal.y'} * 0.5 + 0.5); }`;
 
 export function storybookRig(pc, app, camera, { sun = null } = {}) {
   const device = app.graphicsDevice, scope = n => device.scope.resolve(n), theirs = !!sun;

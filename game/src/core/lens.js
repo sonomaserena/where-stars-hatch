@@ -11,7 +11,7 @@ const half = deg => Math.tan(deg * Math.PI / 360), clamp = (x, a, b) => Math.min
 // brighter small warm lights get (lamps) and how much of their own colour they're let keep (spare), how far black is lifted (lift), and grain. render/lens.js does the same sum
 export const FILMS = {
   storybook: { name: 'Storybook', shade: [1.02, 1.0, 0.985], light: [1.02, 1.003, 0.965], keep: 1.03, lamps: 0, spare: 0, lift: 0, grain: 0 },
-  hearthlight: { name: 'Hearthlight', shade: [1.10, 0.985, 0.86], light: [1.075, 1.01, 0.845], keep: 1.04, lamps: 0.05, spare: 0, lift: 0.012, grain: 0 },
+  hearthlight: { name: 'Hearthlight', shade: [1.15, 0.985, 0.81], light: [1.08, 1.005, 0.85], keep: 1.045, lamps: 0.05, spare: 0, lift: 0.012, grain: 0 },
   starlight: { name: 'Starlight', shade: [0.96, 0.92, 1.13], light: [0.985, 0.98, 1.05], keep: 0.98, lamps: 0.16, spare: 1, lift: 0.008, grain: 0 },
   stopmotion: { name: 'Stop-Motion Film', shade: [1.035, 1.0, 0.965], light: [1.015, 1.0, 0.95], keep: 0.80, lamps: 0, spare: 0, lift: 0.028, grain: 0.03 },
 };
@@ -35,6 +35,21 @@ export function throughLens(pose, toward, aspect, k) {
   aim = aim.map(x => clamp(x, -room, room));
   const way = v.norm(v.add(f, v.add(v.mul(r, aim[0] * t * aspect), v.mul(u, aim[1] * t))));
   return { pos: pose.pos, target: v.add(pose.pos, way), up: pose.up, fov, aim };
+}
+
+// ---------- what to set out when Photo mode opens (D-137) ----------
+/** Chosen once, by who's in the picture. One person with room round them gets the portrait lens and a soft garden. Two of you, or a wide view, stay
+ *  whole and sharp, so nobody's cut off or blurred. who: [{ id, at, up, tall, r }], at being their middle. 
+ *  ground: how far the ground is from the planet's middle. Gives { portrait, focus, id } */
+export const ALONE = { seen: 0.09, big: 0.2, air: 0.96 };
+export function setting(pose, aspect, who, ground = 0) {
+  // somebody round the far side of the little planet isn't in the picture, however near they'd be in a straight line
+  const over = w => { const head = v.add(w.at, v.mul(w.up, w.tall * 0.4)), d = v.sub(head, pose.pos), k = Math.min(1, Math.max(0, -v.dot(pose.pos, d) / v.dot(d, d))); return v.len(v.add(pose.pos, v.mul(d, k))) > ground; };
+  const look = (p, fov) => { const f = v.norm(v.sub(pose.target, pose.pos)), way = v.norm(v.sub(p.target || pose.target, pose.pos)), r = v.norm(v.cross(way, pose.up)), u = v.cross(r, way), t = half(fov); return q => { const d = v.sub(q, pose.pos), z = v.dot(d, way); return [v.dot(d, r) / (z * t * aspect), v.dot(d, u) / (z * t), z, v.dot(f, way)]; }; };
+  const wide = look(pose, LENS.wide), t = half(LENS.wide), seen = who.filter(over).map(w => { const [x, y, z] = wide(w.at); return { w, z, x, y, size: w.tall / (2 * z * t), rx: w.r / (z * t * aspect), ry: w.tall / 2 / (z * t) }; }).filter(s => s.z > 0.3 && Math.abs(s.x) - s.rx < 1 && Math.abs(s.y) - s.ry < 1 && s.size > ALONE.seen);
+  if (seen.length !== 1 || seen[0].size < ALONE.big) return { portrait: false, focus: false, id: null };
+  const { w } = seen[0], near = throughLens(pose, w.at, aspect, 1), see = look(near, near.fov), whole = [1, -1].every(k => Math.abs(see(v.add(w.at, v.mul(w.up, k * w.tall / 2)))[1]) < ALONE.air) && [1, -1].every(k => Math.abs(see(v.add(w.at, v.mul(v.norm(v.cross(v.sub(w.at, pose.pos), w.up)), k * w.r)))[0]) < ALONE.air);
+  return { portrait: whole, focus: true, id: w.id };
 }
 
 // ---------- focus ----------
@@ -80,6 +95,8 @@ export function around(a, b) {
   if (!a || !b) return a || b; const pts = []; for (const R of [a, b]) R.out.forEach((r, i) => { const s = (R.hi - R.lo) / R.out.length; pts.push([R.lo + i * s, r], [R.lo + (i + 1) * s - 1e-9, r]); });
   return rings(pts, a.out.length);
 }
+/** What's sharp in a portrait: the whole face, from the nose to the back of the head, however close you've gone. Only the rug's far edge goes soft */
+export function studioFocus(away, face, fov = LENS.portrait) { const F = focusOn(away - face.out * 0.5, fov); return { ...F, crisp: Math.max(0.26, face.tall * 0.6) }; }
 export const STUDIO = { tilt: 0.155, air: 0.94, detail: 0.5 };      // looking down a little, a little air round them, and how much of a face the closest view takes in
 /** Where the camera stands.
  *  who: rings. face: { at, tall, out }: how high the face is, how much height to show, how far forward it comes. part: [left, top, right, bottom]

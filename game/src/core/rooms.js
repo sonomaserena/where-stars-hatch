@@ -123,11 +123,18 @@ export function createRooms({ fov = 50 } = {}) {
     pet.speed = speed; if (speed) pet.hopT += dt * (3.2 + speed * 1.3); pet.bounce = speed ? Math.abs(Math.sin(pet.hopT)) * 0.07 * (quiet ? 0.3 : 1) : pet.bounce * Math.max(0, 1 - dt * 10);
   }
   function turnPet(x, z, most) { if (Math.hypot(x, z) < 0.02) return; const a = Math.atan2(pet.face[0], pet.face[1]); let d = Math.atan2(x, z) - a; d = Math.atan2(Math.sin(d), Math.cos(d)); const n = a + clamp(d, -most, most); pet.face = [Math.sin(n), Math.cos(n)]; }
+  let gazed = null;
   const R = {
     walker: w, pet, cam, get auto() { return auto; },
     /** In through the front door. with_: whether the little one comes too */
     enter({ with_ = false, still = false } = {}) { Object.assign(w, { x: 0, z: 2.75, y: 0, floor: 'ground', s: 0, face: [0, -1], speed: 0, gait: 'Walk', clip: 'Idle', rate: 1, loop: true, seat: null, bed: null, off: [0, 0] }); Object.assign(pet, { on: with_, x: 0.35, z: 3.1, y: 0, face: [0, -1], speed: 0, bounce: 0, knit: 0, nap: 0 }); crumbs = []; auto = null; quiet = still; cam.enter(w.x, w.y, w.z); },
     calm(on) { quiet = on; },
+    /** As game.gaze: standing still, you turn to look at the camera (on), or back the way you were facing */
+    gaze(on, dt) {
+      if (w.seat || w.bed || w.floor === 'stair') { gazed = null; return false; } if (auto || w.speed > 0.01) { gazed = null; return true; }
+      if (on && view) { gazed ||= w.face; const d = [view.pos[0] - w.x, view.pos[2] - w.z], l = Math.hypot(...d); if (l > 0.05) face([d[0] / l, d[1] / l], dt, 5); }
+      else if (gazed) { face(gazed, dt, 5); if (gazed[0] * w.face[0] + gazed[1] * w.face[1] > 0.9999) gazed = null; } return true;
+    },
     update(dt, input, aspect = shape) {
       // a slow frame is still the time it took: taken in small steps, so you cover the same ground however the picture's keeping up
       for (dt = Math.min(dt, 0.25); dt > 0.05; dt -= 0.04) R.moment(0.04, input, aspect); return R.moment(dt, input, aspect);

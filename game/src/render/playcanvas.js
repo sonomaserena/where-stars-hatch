@@ -280,6 +280,7 @@ export function createRenderer(canvas) {
     // the trees and bushes from their approved sheets (grove.js), once their file is here. halo: the soft round glow round a lantern
     plantGrove(pack, halo) { grove.plant(pack, () => ({ mesh: meshOf(halo), material: material('halo') })); return grove; },
     // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
+    faces: k => cloth?.faces(k),      // Photo mode's soft light on the doll, after dark
     dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
     // the cottage and its Starpost (ARC-001, D-134): the outside now, and the rooms when somebody hands over their file

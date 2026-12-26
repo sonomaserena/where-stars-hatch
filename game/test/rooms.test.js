@@ -67,3 +67,15 @@ test('the purple door: up the path, in, and out again on the step with the garde
   g.act('door'); let went = null; for (let i = 0; i < 900 && !went; i++) { g.update(1 / 30, {}); went = g.events.splice(0).find(e => e.type === 'indoors'); }
   assert.ok(went, 'never got to the door'); g.comeOut(true); g.update(1 / 30, {}); assert.equal(g.frame.action?.id, 'door');
 });
+
+test('Look here turns you to the camera and back again, inside and out, and walking lets go of it (D-137)', () => {
+  const r = inside(); step(r, 1); const was = [...r.walker.face], turn = (on, n = 60) => { let ok; for (let i = 0; i < n; i++) { ok = r.gaze(on, 1 / 30); r.update(1 / 30, {}, 1.4); } return ok; };
+  assert.equal(turn(false), true); assert.deepEqual(r.walker.face, was, 'nothing turns until you ask');
+  turn(true); assert.ok(r.walker.face[1] > 0.7, 'towards the open side, where the camera is'); turn(false); assert.ok(r.walker.face[0] * was[0] + r.walker.face[1] * was[1] > 0.999);
+
+  const g = createGame({ garden: tryoutGarden(cleanChoices({ place: 'garden' })).garden, seed: 7 }), go = (n, inp = {}, at) => { let ok; for (let i = 0; i < n; i++) { ok = g.gaze(at || null, 1 / 30); g.update(1 / 30, inp); } return ok; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  go(120); const f = [...g.player.w.f], n = g.player.w.n, pet = [...g.frame.hatchling.pos], cam = n.map((x, i) => x * 16.5 - f[i] * 4);
+  assert.equal(go(60, {}, cam), true); assert.ok(dot(g.player.w.f, f) < -0.98, 'round to face the camera'); assert.ok(Math.hypot(...g.frame.hatchling.pos.map((x, i) => x - pet[i])) < 0.4, 'and the little one stays where it was');
+  go(60); assert.ok(dot(g.player.w.f, f) > 0.998, 'and back');
+  go(30, {}, cam); go(20, { x: 0, y: 1 }, cam); const on = [...g.player.w.f]; go(40); assert.ok(dot(g.player.w.f, on) > 0.99, 'once you’ve walked, there’s nothing to turn back to');
+});

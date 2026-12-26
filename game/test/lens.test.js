@@ -1,7 +1,7 @@
 // Photo mode's lens and films, and Look Closer's portrait studio (D-136)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LENS, FILMS, FOCUS, STILL, develop, throughLens, focusOn, softness, createExposure, rings, around, studio, stillSizes } from '../src/core/lens.js';
+import { LENS, FILMS, FOCUS, STILL, develop, throughLens, setting, focusOn, studioFocus, softness, createExposure, rings, around, studio, stillSizes } from '../src/core/lens.js';
 import { v } from '../src/core/math.js';
 
 const pose = { pos: [0, 2, 5], target: [0, 1, 0], up: [0, 1, 0] }, half = d => Math.tan(d * Math.PI / 360);
@@ -20,6 +20,7 @@ test('films are quiet: nothing at strength 0, small at full, and Starlight leave
   assert.equal(Object.keys(FILMS).length, 4); const colours = [[0.95, 0.66, 0.55], [0.2, 0.3, 0.15], [0.5, 0.5, 0.5], [0.05, 0.05, 0.08], [0.98, 0.97, 0.94]];
   for (const f in FILMS) for (const c of colours) { develop(c, f, 0).forEach((x, i) => assert.ok(Math.abs(x - c[i]) < 1e-9)); develop(c, f, 1).forEach((x, i) => assert.ok(x >= 0 && x <= 1 && Math.abs(x - c[i]) < 0.16, f)); }
   const [r, , b] = develop([0.3, 0.3, 0.3], 'starlight'); assert.ok(b > r); const h = develop([0.6, 0.6, 0.6], 'hearthlight'); assert.ok(h[0] > h[2]);
+  const plain = develop([0.6, 0.6, 0.6], 'storybook'); assert.ok(h[0] - h[2] > plain[0] - plain[2] + 0.06, 'Hearthlight is plainly warmer than Storybook');
   const lamp = develop([0.98, 0.75, 0.4], 'starlight'); assert.ok(lamp[0] - lamp[2] > 0.5, 'a lamp stays warm');
   assert.ok(FILMS.stopmotion.grain > 0 && FILMS.stopmotion.grain <= 0.04 && FILMS.stopmotion.keep < 0.9); for (const f of ['storybook', 'hearthlight', 'starlight']) assert.equal(FILMS[f].grain, 0);
 });
@@ -29,6 +30,24 @@ test('focus: the subject is sharp, what’s behind goes soft gently, and the ope
     const F = focusOn(at, fov); assert.equal(softness(at, F), 0); assert.equal(softness(at + F.crisp * 0.9, F), 0); assert.ok(softness(at * 3, F) > 0.2); assert.ok(softness(at * 0.4, F) < 0); assert.ok(softness(1e4, F) <= 1);
   }
   assert.ok(FOCUS.most <= 0.012); assert.ok(softness(23, focusOn(18.8, LENS.wide)) > 0.4);
+});
+
+test('Photo mode opens set for whoever’s in the picture: one alone gets a portrait, two of you stay whole and sharp', () => {
+  const pose = { pos: [0, 1.3, 4.5], target: [0, 1, 0], up: [0, 1, 0] }, you = { id: 'you', at: [0, 0.62, 0], up: [0, 1, 0], tall: 1.26, r: 0.37 }, it = { id: 'it', at: [0.5, 0.26, 0.4], up: [0, 1, 0], tall: 0.56, r: 0.22 };
+  for (const aspect of [0.46, 0.75, 1.33, 2.16]) {
+    assert.deepEqual(setting(pose, aspect, [you]), { portrait: true, focus: true, id: 'you' }); assert.deepEqual(setting(pose, aspect, [you, it]), { portrait: false, focus: false, id: null });
+    assert.equal(setting({ ...pose, pos: [0, 5, 18] }, aspect, [you]).focus, false, 'a wide view stays sharp'); assert.equal(setting(pose, aspect, []).focus, false);
+    assert.equal(setting(pose, aspect, [you, { ...it, at: [0, 0.3, 9] }]).focus, true, 'somebody behind the camera isn’t in it');
+  }
+  const near = setting({ ...pose, pos: [0, 0.9, 1.9] }, 0.46, [you]); assert.equal(near.portrait, false, 'too close for the portrait lens, so nobody’s head is cut off'); assert.equal(near.focus, true);
+  const little = { ...it, at: [0, 0.28, 0], r: 0.27 }, by = m => setting({ pos: [0, 0.6, m], target: [0, 0.28, 0], up: [0, 1, 0] }, 0.46, [little]); assert.equal(by(1.5).portrait, false, 'nor its cheeks'); assert.equal(by(1.5).focus, true); assert.equal(by(2.9).portrait, true);
+  // out on the little planet, someone over the horizon doesn't count
+  const up = a => [Math.sin(a), Math.cos(a), 0], on = (a, h) => up(a).map(x => x * (15 + h)), P = { pos: on(-0.28, 1.3), target: on(0, 0.9), up: up(-0.28) }, me = { ...you, at: on(0, 0.62), up: up(0) }, far = { ...you, id: 'angler', at: on(0.6, 0.65), up: up(0.6) };
+  assert.equal(setting(P, 1, [me, far], 15).id, 'you'); assert.equal(setting(P, 1, [me, far]).id, null);
+});
+
+test('Look Closer keeps the whole face sharp, however near you go', () => {
+  for (const tall of [0.3, 0.42, 0.62]) for (const away of [0.5, 0.9, 2, 3.5]) { const face = { tall, out: 0.16 }, F = studioFocus(away, face); for (const d of [-0.5, 0, 0.5]) assert.ok(Math.abs(softness(away - face.out * 0.5 + d * tall, F)) < 0.02, `${tall} ${away} ${d}`); }
 });
 
 test('the tripod holds the light it started with, and lets go gently', () => {

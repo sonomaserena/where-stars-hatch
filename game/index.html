@@ -50,11 +50,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #goodnight .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}#goodnight button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:13px;background:var(--paper2);color:var(--ink);font-size:13.5px;font-weight:800;line-height:1.1;font-family:inherit;box-shadow:inset 0 0 0 1.5px rgba(74,63,92,.35);touch-action:manipulation}
 #goodnight.folded{width:auto;display:flex;gap:8px;padding:0;background:none;box-shadow:none}#goodnight.folded button{background:rgba(255,248,236,.85);padding:4px 18px}
 #photo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(calc(100% - 16px),460px);display:flex;flex-direction:column;gap:6px;z-index:3}#photo[hidden],#unclean[hidden]{display:none}
-#photo div{display:flex;gap:6px}#photo button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font:800 13.5px/1.1 inherit;font-family:inherit;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#photo button[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
+#photo div{display:flex;gap:6px}#photo button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font:800 13.5px/1.1 inherit;font-family:inherit;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#photo button:is([aria-pressed=true],#adjust-btn[aria-expanded=true]){background:var(--ink);color:var(--paper2)}
 #game:not(.indoors) .snaps{display:none!important}
-#game.photo :is(#pocket,.top,#cards,#remark,#named,.views){visibility:hidden;pointer-events:none}#game.photo{--pocket:148px}#game.photo:not(.indoors){--pocket:98px}#game.photo.choosing{--pocket:240px}#game.photo.choosing:not(.indoors){--pocket:190px}
-#photo .films{flex-direction:column}#photo .films[hidden]{display:none}#photo .films button{padding:4px 3px;font-size:13px}#photo [data-film=stopmotion]{flex:0 1 86px}#photo .films label{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 14px;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font-weight:800;font-size:13.5px}#photo .films input{flex:1;min-width:0;height:38px;margin:0;accent-color:var(--ink)}
-@media (max-height:480px){#photo{width:min(calc(100% - 16px),800px);flex-flow:row wrap}#photo>div{flex:1 1 40%}#photo .snaps{flex-basis:100%}#photo .films{flex:1 1 100%;flex-direction:row}#photo .films>div{flex:1 1 55%}#photo .films label{flex:1 1 40%}#game.photo,#game.photo:not(.indoors){--pocket:52px}#game.photo.indoors,#game.photo.choosing,#game.photo.choosing:not(.indoors){--pocket:102px}#game.photo.choosing.indoors{--pocket:152px}}
+#game.photo :is(#pocket,.top,#cards,#remark,#named,.views){visibility:hidden;pointer-events:none}#game.photo{--pocket:48px}#game.photo #action:is([data-id=door],[data-id="room:out"]){display:none}#game.adjusting :is(#stick,.pad){visibility:hidden;pointer-events:none}
+#look-btn{min-width:112px;min-height:48px;border:0;border-radius:17px;padding:0 18px;background:rgba(255,248,236,.92);color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#look-btn[hidden]{display:none}#look-btn[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
+#photo-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:min(100%,300px);margin:0;padding:6px 13px;border-radius:14px;background:rgba(52,54,95,.78);color:#fff8ec;font-size:14.5px;font-style:italic;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}#photo-tip.on{opacity:1}#game.photo:not(.adjusting) #photo-tip{bottom:calc(100% + 158px)}@media (max-height:480px){#game.photo:not(.adjusting) #photo-tip{bottom:calc(100% + 14px)}}
+#photo .drawer{flex-direction:column}#photo .drawer[hidden]{display:none}#photo .films button{padding:4px 3px;font-size:13px}#photo [data-film=stopmotion]{flex:0 1 86px}#photo #film-back{flex:0 0 64px}#photo .films label{flex:1;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 14px;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font-weight:800;font-size:13.5px}#photo .films input{flex:1;min-width:0;height:38px;margin:0;accent-color:var(--ink)}
+@media (max-height:480px){#photo{width:min(calc(100% - 16px),800px)}#photo .drawer{flex-direction:row}#photo .drawer>div{flex:1 1 50%}}
 #photo #shutter{flex:0 0 64px;display:grid;place-items:center}#shutter i{width:26px;height:26px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px #fff8ec,0 0 0 5px var(--rose)}
 #focus-ring{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:2px dashed rgba(255,248,236,.95);box-shadow:0 0 5px rgba(37,40,79,.35);opacity:0;pointer-events:none}#focus-ring.on{animation:focus-ring 1.1s ease-out}#game.clean #focus-ring{display:none}@keyframes focus-ring{0%{opacity:0;transform:scale(1.35)}20%{opacity:1;transform:scale(1)}65%{opacity:1}100%{opacity:0}}
 #game.clean :is(#pocket,.top,#cards,#remark,#named,#stick,.pad,#photo){visibility:hidden;pointer-events:none}
@@ -398,17 +400,21 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="pad">
     <div class="views"><button data-view="closer">Closer</button><button data-view="planet">Planet</button></div>
     <div class="views in"><button id="reset-view">Reset view</button></div>
+    <button id="look-btn" aria-pressed="false" hidden>Look here</button>
     <button id="action" hidden></button>
   </div>
   <div id="goodnight" role="group" aria-label="Goodnight" aria-live="polite" hidden></div>
   <div id="error" hidden></div>
   <!-- Photo mode, indoors and out (D-134): put the camera on its tripod, pick an angle, or clear everything off the picture -->
   <div id="photo" role="group" aria-label="Photo mode" hidden>
-    <div class="snaps" role="group" aria-label="Angles"><button data-snap="full">Full Cutaway</button><button data-snap="hearth">Hearth</button><button data-snap="loft">Loft</button><button data-snap="low">Low Miniature</button></div>
-    <div class="films" id="films" hidden><div role="group" aria-label="Films"><button data-film="storybook" aria-pressed="true"></button><button data-film="hearthlight" aria-pressed="false"></button><button data-film="starlight" aria-pressed="false"></button><button data-film="stopmotion" aria-pressed="false"></button></div>
-      <label>Strength<input type="range" id="film-strength" min="0" max="100" value="70"></label></div>
-    <div class="tools"><button id="portrait-btn" aria-pressed="false">Portrait</button><button id="focus-btn" aria-pressed="false">Focus</button><button id="film-btn" aria-expanded="false" aria-controls="films">Film</button><button id="tripod-btn" aria-pressed="false">Tripod</button></div>
-    <div class="tools"><button id="clean-btn">Clear the screen</button><button id="shutter" aria-label="Take a picture"><i></i></button><button id="photo-done">Done</button></div>
+    <p id="photo-tip" role="status"></p>
+    <div id="adjust" class="drawer" hidden>
+      <div class="snaps" role="group" aria-label="Angles"><button data-snap="full">Full Cutaway</button><button data-snap="hearth">Hearth</button><button data-snap="loft">Loft</button><button data-snap="low">Low Miniature</button></div>
+      <div class="tools"><button id="portrait-btn" aria-pressed="false">Portrait</button><button id="focus-btn" aria-pressed="false">Focus</button><button id="film-btn" aria-expanded="false" aria-controls="films">Film</button><button id="tripod-btn" aria-pressed="false">Tripod</button></div>
+    </div>
+    <div class="films drawer" id="films" hidden><div role="group" aria-label="Films"><button data-film="storybook" aria-pressed="true"></button><button data-film="hearthlight" aria-pressed="false"></button><button data-film="starlight" aria-pressed="false"></button><button data-film="stopmotion" aria-pressed="false"></button></div>
+      <div><button id="film-back">Back</button><label>Strength<input type="range" id="film-strength" min="0" max="100" value="70"></label></div></div>
+    <div class="tools"><button id="adjust-btn" aria-expanded="false" aria-controls="adjust">Adjust</button><button id="shutter" aria-label="Take a picture"><i></i></button><button id="clean-btn">Hide buttons</button><button id="photo-done">Done</button></div>
   </div>
   <button id="unclean" hidden aria-label="Bring the controls back"><i></i></button>
   <i id="focus-ring" aria-hidden="true"></i>

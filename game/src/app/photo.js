@@ -1,7 +1,9 @@
-// Photo mode, in and out (D-134, D-136): the tripod, the angles, a clear screen, a portrait lens, Miniature Focus, four films and the shutter.
+// Photo mode, in and out (D-134, D-136, D-137). It opens with the picture already set up: the shutter, a way to hide the buttons, and everything else
+// behind Adjust, which has the angles, a portrait lens, Miniature Focus, four films and the tripod.
 // core/lens.js does the sums and render/lens.js the drawing. Shut, none of it runs.
-import { LENS, FILMS, STRENGTH, throughLens, focusOn, createExposure, stillSizes } from '../core/lens.js';
+import { LENS, FILMS, STRENGTH, throughLens, setting, focusOn, createExposure, stillSizes } from '../core/lens.js';
 import { v } from '../core/math.js';
+import { RADIUS } from '../core/world.js';
 
 const $ = id => document.getElementById(id), handheld = () => navigator.maxTouchPoints > 1 || matchMedia('(pointer: coarse)').matches;
 /** The garden's sky as a picture: what the page paints behind the garden, so it can go soft, take a film and be in a photograph. */
@@ -18,13 +20,13 @@ export async function take(R, W, shape) {
   const p = document.createElement('canvas'), { width, height } = R.stats(), [l, t, r, b] = W.part || [0, 0, 1, 1]; p.width = Math.round(width * (r - l)); p.height = Math.round(height * (b - t)); const g = p.getContext('2d'); W.paint(g, p.width, p.height); R.copy(g, l * width, t * height); return { size: [p.width, p.height], blob: await jpeg(p), plain: true };
 }
 
-export function createPhoto({ R, rooms, game, indoors, reduced, audio, print, say }) {
-  const S = { on: false, portrait: false, k: 0, focus: false, film: 'storybook', strength: STRENGTH, tripod: false, lock: null, aim: null, metres: 0, pose: null, drawn: null, busy: false }, light = createExposure();
+export function createPhoto({ R, rooms, game, indoors, reduced, audio, print }) {
+  const S = { on: false, portrait: false, k: 0, focus: false, film: 'storybook', strength: STRENGTH, tripod: false, lock: null, aim: null, metres: 0, pose: null, drawn: null, busy: false, look: false, picked: null, light: 0, told: false }, light = createExposure();
   // who can be kept in focus, how high up their middle is and how big they are. They stay sharp as they walk about
   function company(f) {
     const at = (p, high) => (p ? v.add(p, v.mul(v.norm(p), high)) : null), L = [];
-    L.push({ id: 'you', at: at(f.player.pos, 0.62), r: 0.75 }); if (!f.hatchling.hidden) L.push({ id: 'it', at: at(f.hatchling.pos, 0.26), r: 0.45 });
-    if (f.angler?.show) L.push({ id: 'angler', at: at(f.angler.pos, 0.65), r: 0.85 }); if (f.birdsong?.show) L.push({ id: 'birdsong', at: at(f.birdsong.pos, 0.65), r: 0.85 }); if (f.button?.pos) L.push({ id: 'button', at: f.button.pos, r: 0.28 });
+    L.push({ id: 'you', at: at(f.player.pos, 0.62), r: 0.75, broad: 0.31, tall: 1.26 }); if (!f.hatchling.hidden) L.push({ id: 'it', at: at(f.hatchling.pos, 0.26), r: 0.45, broad: 0.27, tall: 0.56 });
+    if (f.angler?.show) L.push({ id: 'angler', at: at(f.angler.pos, 0.65), r: 0.85, broad: 0.38, tall: 1.4 }); if (f.birdsong?.show) L.push({ id: 'birdsong', at: at(f.birdsong.pos, 0.65), r: 0.85, broad: 0.38, tall: 1.4 }); if (f.button?.pos) L.push({ id: 'button', at: f.button.pos, r: 0.28 });
     return L;
   }
   const ahead = (c, p) => v.dot(v.sub(p, c.pos), v.norm(v.sub(c.target, c.pos)));
@@ -34,15 +36,32 @@ export function createPhoto({ R, rooms, game, indoors, reduced, audio, print, sa
   }
   const colours = () => S.sky ? [S.sky.sky, S.sky.stars] : [['#9fb0e0', '#c3cdee', '#ecdfe6', '#fbead6'], 0], look = () => ({ focus: S.focus && S.pose ? focusOn(S.metres || 4, S.pose.fov, S.lock?.id === 'button' ? 0.12 : undefined) : null, film: { name: S.film, strength: S.strength }, paint: (g, w, h) => paintSky(g, w, h, ...colours()), sky: colours().join() + '/' + $('cosmos').style.opacity });
   function press() {
-    for (const [id, on] of [['portrait-btn', S.portrait], ['focus-btn', S.focus], ['tripod-btn', S.tripod]]) $(id).setAttribute('aria-pressed', on);
-    for (const b of document.querySelectorAll('[data-film]')) b.setAttribute('aria-pressed', b.dataset.film === S.film); $('film-strength').value = Math.round(S.strength * 100); $('film-btn').textContent = 'Film';
+    for (const [id, on] of [['look-btn', S.look], ['portrait-btn', S.portrait], ['focus-btn', S.focus], ['tripod-btn', S.tripod]]) $(id).setAttribute('aria-pressed', on);
+    for (const b of document.querySelectorAll('[data-film]')) b.setAttribute('aria-pressed', b.dataset.film === S.film); $('film-strength').value = Math.round(S.strength * 100);
   }
-  function films(on) { $('films').hidden = !on; $('film-btn').setAttribute('aria-expanded', on); $('game').classList.toggle('choosing', on); }
+  // Adjust opens a drawer, and Film a second one in its place, so there are never more than three rows of buttons over the picture
+  function drawer(which) {
+    $('adjust').hidden = which !== 'adjust'; $('films').hidden = which !== 'films'; $('adjust-btn').setAttribute('aria-expanded', !!which); $('film-btn').setAttribute('aria-expanded', which === 'films'); $('game').classList.toggle('adjusting', !!which);
+  }
+  /** Set out ready for whoever's in the picture, once, as it opens. After that it's yours to change */
+  function setOut() {
+    Object.assign(S, { portrait: false, focus: false, film: 'storybook', strength: STRENGTH, lock: null, metres: 0 }); if (!S.base || !S.drawn || indoors() && rooms.cam.close) return;
+    const all = company(S.drawn).filter(c => c.id !== 'button').map(c => ({ ...c, up: v.norm(c.at), r: c.broad })), set = setting(S.base, R.aspect, all, indoors() ? 0 : RADIUS); S.portrait = set.portrait; S.focus = set.focus; if (set.id && set.id !== 'you') S.lock = { id: set.id };
+  }
+  // Photo mode's own line, just above the buttons: the garden's captions are put away with everything else
+  let telling = 0; const say = text => { const t = $('photo-tip'); t.textContent = text; t.classList.add('on'); clearTimeout(telling); telling = setTimeout(() => t.classList.remove('on'), 3200 + text.length * 40); };
+  const place = () => (indoors() ? rooms.gaze(S.look, S.dt) : game()?.gaze(S.look ? S.base.pos : null, S.dt));
+  /** What's drawn at x, y (0 to 1 from the top left), and who that is */
+  function spotAt(x, y) {
+    if (!S.drawn || !S.pose) return null; const far = R.lens.metresAt(x, y); if (!far) return null; const p = S.pose, f = v.norm(v.sub(p.target, p.pos)), r = v.norm(v.cross(f, p.up)), u = v.cross(r, f), t = Math.tan(p.fov * Math.PI / 360) * far;
+    const at = v.add(p.pos, v.add(v.mul(f, far), v.add(v.mul(r, (x * 2 - 1) * t * R.aspect), v.mul(u, (1 - y * 2) * t)))), me = S.drawn.player.pos, up = v.norm(me), d = v.sub(at, me), high = v.dot(d, up);
+    return { at, you: high > 0.06 && high < 1.5 && v.len(v.sub(d, v.mul(up, high))) < 0.40, who: company(S.drawn).map(c => [v.len(v.sub(c.at, at)) / c.r, c.id]).filter(([n]) => n < 1).sort((a, b) => a[0] - b[0])[0]?.[1] };
+  }
   const api = {
-    get on() { return S.on; }, get focusing() { return S.on && S.focus; }, get state() { return S; }, get tripod() { return S.tripod; },
+    get on() { return S.on; }, get state() { return S; }, get tripod() { return S.tripod; },
     set(on) {
-      if (S.on === on) return; S.on = on; $('photo').hidden = !on; $('game').classList.toggle('photo', on); films(false);
-      if (on) { R.lens.warm(); S.lock = null; S.metres = 0; } else { api.clean(false); api.hold(false); S.portrait = S.focus = false; S.lock = null; R.lens.look(null); } press();
+      if (S.on === on) return; S.on = on; $('photo').hidden = !on; $('game').classList.toggle('photo', on); drawer(null); S.look = false; S.picked = null; $('look-btn').hidden = true;
+      if (on) { R.lens.warm(); setOut(); if (!S.told && !S.lock) { S.told = true; say('Tap yourself if you’d like to face the camera.'); } } else { api.clean(false); api.hold(false); S.portrait = S.focus = false; S.lock = null; R.lens.look(null); S.light = 0; R.faces(0); } press();
     },
     clean(on) { $('game').classList.toggle('clean', on); $('unclean').hidden = !on; },
     hold(on) { S.tripod = on; rooms.cam.hold(on && indoors()); const g = game(); if (g) g.tripod = on && !indoors() ? { ...(S.base || g.camera.lastPose) } : null; press(); },
@@ -50,27 +69,30 @@ export function createPhoto({ R, rooms, game, indoors, reduced, audio, print, sa
     light: (f, dt) => { const L = light.step(f.sky, f.lightDir, S.tripod, dt); return L.sky === f.sky ? f : { ...f, sky: L.sky, lightDir: L.dir }; },
     /** What the camera sees through the lens that's on it. c: where the garden or the house put it. f: this frame */
     through(c, f, dt, aspect) {
-      S.base = c; S.sky = f.sky; S.drawn = f; if (!S.on && S.k <= 0) { S.pose = null; return c; } const quick = reduced() ? 1 : 1 - Math.exp(-dt * 7), want = S.portrait ? 1 : 0; S.k = Math.abs(want - S.k) < 0.004 ? want : S.k + (want - S.k) * quick;
+      S.base = c; S.sky = f.sky; S.drawn = f; S.dt = reduced() ? 1 : dt; if (S.look && S.stood && v.len(v.sub(f.player.pos, S.stood)) > 0.01) { S.look = false; press(); } S.stood = f.player.pos;      // walking off lets go of it
+      const may = place(), offer = S.on && may && (S.look || S.picked === 'you'); if ($('look-btn').hidden === offer) $('look-btn').hidden = !offer;
+      if (S.on && S.light < 1) { S.light = reduced() ? 1 : Math.min(1, S.light + dt / 0.6); R.faces(S.light); }
+      if (!S.on && S.k <= 0) { S.pose = null; return c; } const quick = reduced() ? 1 : 1 - Math.exp(-dt * 7), want = S.portrait ? 1 : 0; S.k = Math.abs(want - S.k) < 0.004 ? want : S.k + (want - S.k) * quick;
       // on the tripod it goes on pointing where it was, once it's got there
       const toward = S.tripod && S.k === want && S.aim ? S.aim : subject(f); let p = throughLens(c, toward, aspect, S.k); if (S.aim && toward.length === 3 && S.k > 0) { const e = reduced() ? 1 : 1 - Math.exp(-dt * 4); p = throughLens(c, p.aim.map((x, i) => S.aim[i] + (x - S.aim[i]) * e), aspect, S.k); } S.aim = S.k > 0 ? p.aim : null; S.pose = p;
       const m = Math.max(0.25, ahead(p, S.lock?.at && !S.lock.id ? S.lock.at : subject(f))); S.metres = S.metres ? S.metres + (m - S.metres) * (reduced() ? 1 : 1 - Math.exp(-dt * 6)) : m;
       if (S.on) R.lens.look(S.focus || S.strength > 0 ? look() : null, dt, reduced()); return p;
     },
-    /** A tap while Focus is on. x, y: 0 to 1 from the top left */
-    point(x, y) {
-      if (!S.drawn || !S.pose) return; const far = R.lens.metresAt(x, y); if (!far) return; const p = S.pose, f = v.norm(v.sub(p.target, p.pos)), r = v.norm(v.cross(f, p.up)), u = v.cross(r, f), t = Math.tan(p.fov * Math.PI / 360) * far;
-      const at = v.add(p.pos, v.add(v.mul(f, far), v.add(v.mul(r, (x * 2 - 1) * t * R.aspect), v.mul(u, (1 - y * 2) * t)))), who = company(S.drawn).map(c => [v.len(v.sub(c.at, at)) / c.r, c.id]).filter(([d]) => d < 1).sort((a, b) => a[0] - b[0])[0];
-      S.lock = who ? { id: who[1] } : { at }; const ring = $('focus-ring'); ring.style.left = x * 100 + '%'; ring.style.top = y * 100 + '%'; ring.classList.remove('on'); void ring.offsetWidth; ring.classList.add('on');
+    /** A tap in Photo mode. x, y: 0 to 1 from the top left. With Focus on it's always a choice of what to keep sharp. Without it, only a tap on
+     *  yourself is, and anything else does what it always does. Gives whether it's been dealt with */
+    tapped(x, y) {
+      if (!S.on) return false; const hit = spotAt(x, y); if (!S.focus) { S.picked = hit?.you ? 'you' : null; return !!hit?.you; } if (!hit) return true;
+      S.picked = hit.you ? 'you' : null; const who = hit.you ? 'you' : hit.who; S.lock = who ? { id: who } : { at: hit.at }; const ring = $('focus-ring'); ring.style.left = x * 100 + '%'; ring.style.top = y * 100 + '%'; ring.classList.remove('on'); void ring.offsetWidth; ring.classList.add('on'); return true;
     },
     async shoot() {
       if (S.busy || print.up || !S.pose) return; S.busy = true; audio.play('tap');
       try { const { width, height } = R.stats(), s = await take(R, { ...look(), corners: true }, [width, height]); S.last = s; print.show(s.blob); } catch (err) { console.error(err); say('The picture didn’t come out. Try once more.'); } finally { S.busy = false; }
     },
   };
-  $('photo-btn').onclick = () => api.set(true); $('photo-done').onclick = () => api.set(false); $('clean-btn').onclick = () => { films(false); api.clean(true); }; $('unclean').onclick = () => api.clean(false);
+  $('photo-btn').onclick = () => api.set(true); $('photo-done').onclick = () => api.set(false); $('clean-btn').onclick = () => { drawer(null); api.clean(true); }; $('unclean').onclick = () => api.clean(false);
   $('tripod-btn').onclick = () => api.hold(!S.tripod); $('reset-view').onclick = () => { rooms.cam.reset(); api.hold(false); };
   $('portrait-btn').onclick = () => { S.portrait = !S.portrait; press(); }; $('focus-btn').onclick = () => { S.focus = !S.focus; if (!S.focus) S.lock = null; press(); if (S.focus) say('Tap anyone or anything to keep it sharp.'); };
-  $('film-btn').onclick = () => films($('films').hidden); $('shutter').onclick = api.shoot; $('film-strength').oninput = e => { S.strength = e.target.value / 100; };
+  $('adjust-btn').onclick = () => drawer($('game').classList.contains('adjusting') ? null : 'adjust'); $('film-btn').onclick = () => drawer('films'); $('film-back').onclick = () => drawer('adjust'); $('look-btn').onclick = () => { S.look = !S.look; press(); }; $('shutter').onclick = api.shoot; $('film-strength').oninput = e => { S.strength = e.target.value / 100; };
   for (const b of document.querySelectorAll('[data-film]')) { b.textContent = FILMS[b.dataset.film].name; b.onclick = () => { S.film = b.dataset.film; press(); }; }
   for (const b of document.querySelectorAll('[data-snap]')) b.onclick = () => rooms.cam.snap(b.dataset.snap);
   press(); return api;

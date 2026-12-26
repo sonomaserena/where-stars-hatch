@@ -1,6 +1,6 @@
 # The camera at home: the Diorama Stage
 
-**Founder direction, December 25, 2026** (crosswalk task que5ib, [D-134](decisions.md#d-134--home-the-cottage-goes-in-the-garden)). Built the same day, and approved on her iPhone. The portrait lens, focus, films and stills came with the second pass ([D-136](decisions.md#d-136--a-portrait-studio-and-a-proper-camera)). She hasn't tried those yet, and nobody has timed them on a phone.
+**Founder direction, December 25, 2026** (crosswalk task que5ib, [D-134](decisions.md#d-134--home-the-cottage-goes-in-the-garden)). Built the same day, and approved on her iPhone. The portrait lens, focus, films and stills came with the second pass ([D-136](decisions.md#d-136--a-portrait-studio-and-a-proper-camera)). She tried those on her iPhone the same day and liked the look, but wanted it to be easy for people who aren't camera enthusiasts, which is how Photo mode opens now ([D-137](decisions.md#d-137--photo-mode-sets-itself-up)). Nobody has timed them on a phone.
 
 Outdoors the camera walks behind you round a planet. Indoors that would be all walls and the back of your own head. So when you go in, the planet camera lets go, and you're looking into a doll's house with its front taken away.
 
@@ -21,15 +21,24 @@ The planet camera walks as it always has. It has the same slack for a trembling 
 
 ## Photo mode, in and out
 
-**Photo** at the top opens it.
+**Photo** at the top opens it, already set up. There are four things on the screen: **Adjust**, the shutter, **Hide buttons** and **Done**. You can press the shutter and be happy.
+
+- **It chooses once, as it opens,** by who's in the picture. One person with room round them gets the portrait lens and a soft garden behind. If the portrait lens would cut off their head or cheeks, they get the soft garden without it. Two of you, or a wide view, stay whole and sharp. Someone over the planet's horizon doesn't count. The film is always Storybook. After that nothing changes by itself. The rule is `setting` in `game/src/core/lens.js`.
+- **Faces are lit after dark.** Your doll's deep felt used to sink into the dusk. From dusk on, a soft light comes from where the camera is, on the doll's own cloths and nothing else, just bright enough that the skin is the colour it is by day. Everyone else already had a light of their own. In ordinary play it's off (`FACE_LIGHT` in `game/src/render/cloth.js`).
+- **Look here.** Tap yourself and the button appears. It turns you to face the camera, and turns you back. The little one stays where it was. Walking off lets go of it, and so does Done. A tip says so the first time.
+- **Go inside** and **Go outside** are put away while you're taking pictures.
+
+**Adjust** has everything else:
 
 - **Tripod** holds the camera still while you walk, sit, climb and open doors.
-- **Clear the screen** takes every button off the picture. A small pale dot in the corner brings them back.
 - **Indoors,** one tap goes to Full Cutaway, Hearth, Loft or Low Miniature.
-
 - **Portrait** swaps the 50° lens for a 32° one, so a face close to keeps its own shape. The camera doesn't move. It only turns, and never past the edges of the wide picture, so no wall can get in the way.
 - **Focus** keeps you sharp and lets everything behind and in front go gently soft. Tap your hatchling, a neighbour, Button or anything else and the focus goes there. It follows whoever you tapped as they walk. While Focus is on, tapping doesn't send you anywhere. The Hearth and Loft angles start with the hearth or the loft sharp. From far back, as in Full Cutaway, the blur is kept up on purpose, so the house still looks like a dollhouse.
-- **Film** has four looks and one **Strength** slider, which starts at 70%. Storybook is on when Photo mode opens. Hearthlight is honey and amber. Starlight turns the shadows lavender and leaves the lamps warm. Stop-Motion Film is a little faded, with a very fine grain. At 0 the film's off.
+- **Film** has four looks and one **Strength** slider, which starts at 70%. Storybook is on when Photo mode opens. Hearthlight is honey and amber, and plainly warmer than Storybook. Starlight turns the shadows lavender and leaves the lamps warm. Stop-Motion Film is a little faded, with a very fine grain. At 0 the film's off.
+
+And three things that are always so:
+
+- **Hide buttons** takes everything off the picture. A small pale dot in the corner brings it back.
 - **The light holds still on the tripod.** The game has no automatic brightness to lock. What changes outdoors is the hour, so on the tripod the sky and sun stay as they were, and catch up over a second and a half afterwards.
 - **The round button takes a picture.** It's drawn again larger than the screen, then held up with **Save or share**.
 
@@ -40,7 +49,7 @@ The planet camera walks as it always has. It has the same slack for a trembling 
 ## Look Closer: a portrait studio
 
 - **Everybody fits.** The page measures who's on the rug, ears, wings, tail, hat and all, and stands back far enough that they fit whichever way they're turned. If they wave or stretch, it makes room. This works for every age, because it measures rather than being told.
-- **Closer.** Pinch from all of them, to the face, to a few stitches. Close up, dragging up or down looks over the rest of them. The lens is the same 32°.
+- **Closer.** Pinch from all of them, to the face, to a few stitches. Close up, dragging up or down looks over the rest of them. The lens is the same 32°. The whole face stays sharp however near you go, and only the far edge of the rug goes soft. Mrs. Birdsong has a little extra room at the top when Button's on her hat.
 - **Light** comes from the front left, low enough to catch fibres and stitches. The colours of the coats are the approved ones.
 - **Two small round buttons.** One swaps parchment for indigo. It opens on whichever suits the hour. The other takes a four-by-five portrait without the page around it, with the rug going slightly soft behind.
 

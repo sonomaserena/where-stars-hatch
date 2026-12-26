@@ -1313,3 +1313,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **None of it runs in ordinary play.** Side by side with the build before it, the garden made exactly the same drawing calls.
 - **Goodnight puts the camera away.** The note used to open underneath Photo mode's buttons.
 - **Not known yet:** how fast Focus runs on her iPhone and iPad, and whether Safari takes the largest still. Both were only tried on a test machine, where refusals were staged and it stepped down properly.
+
+## D-137 · Photo mode sets itself up
+
+**December 26, 2026. Founder direction.** After trying D-136 on her iPhone, Serena: "It looks good as far as I can tell." She wanted a default, so people who aren't camera enthusiasts don't get stuck working out what to select. She asked Gemini and ChatGPT for their views, then chose Claude's recommendations drawn from both. How it works: [camera-interior.md](camera-interior.md#photo-mode-in-and-out).
+
+- **Both reviewers put the dark faces first.** At dusk and at night the doll's deep felt was nearly black. It has a soft light of its own now, only in Photo mode and only after dark. A first try was twice as strong and turned the skin orange, so the measure is that the skin matches how it looks by day.
+- **It opens with the shutter, Hide buttons, Done and Adjust.** Everything else is behind Adjust.
+- **It chooses once, by who's in the picture, never by who's nearest.** That was ChatGPT's version, chosen over switching on whenever someone's close, because a pair could be cropped or half blurred. The tripod and Stop-Motion Film are never chosen for you.
+- **Always Storybook to begin with.** Films don't follow the hour. Hearthlight went warmer so the two can be told apart. Starlight and Stop-Motion Film are as they were.
+- **Look here** only appears when you tap your own doll, and keeps apart from tap to focus.
+- **Look Closer** keeps the whole face sharp at its closest, and Button has air above his head. The rest of it, both backgrounds included, is as it was.
+- **Found on the way.** Photo mode's own messages had never been seen, because the garden's captions are hidden there.

@@ -28,7 +28,7 @@ import { gardenLayers, SEASONS } from '../core/seasons.mjs';
 import { createFaraway } from './faraway.js';
 import { createPhoto, take } from './photo.js';
 import { createPrint } from './print.js';
-import { LENS, rings, around, studio, focusOn } from '../core/lens.js';
+import { LENS, rings, around, studio, studioFocus } from '../core/lens.js';
 import { clockText, season, moonTonight } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { createRooms } from '../core/rooms.js';
@@ -871,7 +871,7 @@ async function sitting() {
   if (spot.busy || print.up || !spot.frame) return; spot.busy = true; audio.play('tap');
   try {
     const { floor, face } = spot.frame, C = studio({ who: spot.rings, face, part: [0.02, 0.03, 0.98, 0.97], aspect: 0.8, zoom: spot.zoom, lift: spot.lift }), H = Math.round(R.stats().height * 0.6);
-    R.setCamera(v.add(C.pos, floor), v.add(C.target, floor), C.up, C.fov, C.shift); const s = await take(R, { focus: focusOn(C.away - face.out * 0.5, C.fov, 0.26), paint: paintCloth, sky: 'cloth ' + spot.dark, stage: true, part: spot.part }, [Math.round(H * 0.8), H]); spot.last = s; print.show(s.blob);
+    R.setCamera(v.add(C.pos, floor), v.add(C.target, floor), C.up, C.fov, C.shift); const s = await take(R, { focus: studioFocus(C.away, face, C.fov), paint: paintCloth, sky: 'cloth ' + spot.dark, stage: true, part: spot.part }, [Math.round(H * 0.8), H]); spot.last = s; print.show(s.blob);
   } catch (err) { console.error(err); showCaption('The picture didn’t come out. Try once more.'); } finally { spot.busy = false; }
 }
 function closeCloser() {
@@ -947,7 +947,7 @@ function birdsongStage(dt) {
     const on = game.button.now() === 'hat' || game.button.st.at === 'hat' && !game.button.flying; P.button.show(on);
     if (on) { const { pos, ahead } = P.bird.crown(perch()), { turns, chest, more } = rig(P.buttonX, idleBird(still ? 0 : spot.t)); more.shade = true; P.button.pose(turns, chest, more); P.button.set([pos[0], pos[1] + STITCH(SEASON) * SMALL, pos[2]], basisQuat([0, 1, 0], tangent(ahead, [0, 1, 0])), [SMALL, SMALL, SMALL]); }
   }
-  spotCamera({ at: 0.47, tall: 0.45, out: 0.12 }, floor, P.button?.entity.enabled ? [P.bird, P.button] : [P.bird], dt);
+  spotCamera(P.button?.entity.enabled ? { at: 0.505, tall: 0.535, out: 0.12 } : { at: 0.47, tall: 0.45, out: 0.12 }, floor, P.button?.entity.enabled ? [P.bird, P.button] : [P.bird], dt);
 }
 // The Angler on the same rug, up on his feet for once. Tap him and he touches his hat brim, or waves
 const NODS = ['Brim', 'Greeting'];
@@ -1376,7 +1376,7 @@ function bindInput() {
   $('journal-btn').onclick = openJournal;
   $('bond-btn').onclick = openBond;
   $('home-btn').onclick = () => { if (indoors) leaveCottage(); else game.act('home'); };
-  photo = createPhoto({ R, rooms, game: () => game, indoors: () => indoors, reduced, audio, print, say: showCaption });
+  photo = createPhoto({ R, rooms, game: () => game, indoors: () => indoors, reduced, audio, print });
   $('bond').addEventListener('click', e => { const b = e.target.closest('[data-aspect]'); if (b && garden.charts && garden.birth) openChart(garden, { aspect: +b.dataset.aspect }); });
   pocketState();
   $('chart-btn').onclick = () => openChart(garden);
@@ -1436,7 +1436,7 @@ const pickAt = (x, y) => (indoors ? null : pick(rayAt(x, y), game.targets()));
 let tapped = null;
 function tapAt(x, y) {
   if (speech.open) { speech.turn(); return; }
-  if (photo.focusing) { photo.point(x / innerWidth, y / innerHeight); return; }
+  if (photo.tapped(x / innerWidth, y / innerHeight)) return;
   // indoors one tap walks somewhere or sits you down, and two look closely at a thing, so the first waits a moment to see if there's a second
   if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
   const hit = pickAt(x, y); if (hit) game.tap(hit.id);

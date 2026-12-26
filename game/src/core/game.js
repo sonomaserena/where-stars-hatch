@@ -87,6 +87,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const uphill = start === 'hill' || start === 'nest', begins = start === 'nest' ? NEST.at(-1.2, 4.7) : uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : start === 'doorstep' ? COTTAGE.at(0.35, 9.2) : doorStep, faces = start === 'nest' ? NEST.n : uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : start === 'doorstep' ? COTTAGE.n : PLACES.dock;
   const player = { w: walker(begins, tangent(v.sub(faces, begins), begins)), speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
+  let gazed = null;      // the way you were facing, while you look at the camera (Photo mode's Look here)
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
   const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0, toldUntil: -1 };
@@ -1417,8 +1418,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // carrying an apple you gave it: once you stop for a while, it sets it down and eats it
     if (orchard.st.carried) { h.carryT = (h.carryT || 0) + dt; if (h.carryT > 6 && quirkIdle > 3 && dist(h.w.n, player.w.n) < 1.8 && orchard.putDown(h.w.n, player.w.n)) { h.mode = 'apple'; return; } }
     // follow: keep a little behind and to the side of the player, hopping as it goes (a budling a little further)
-    const side = v.cross(player.w.n, player.w.f), room = 1 + (STAGE_SCALE[stageOf(garden.hatched)] - 1) * 0.8;
-    const goal = v.norm(v.add(player.w.n, v.mul(v.add(v.mul(player.w.f, -0.75 * room), v.mul(side, -0.55 * room)), 1 / RADIUS)));
+    // it stays where it is when you turn to have your picture taken
+    const ahead = gazed ? tangent(gazed, player.w.n) : player.w.f, side = v.cross(player.w.n, ahead), room = 1 + (STAGE_SCALE[stageOf(garden.hatched)] - 1) * 0.8;
+    const goal = v.norm(v.add(player.w.n, v.mul(v.add(v.mul(ahead, -0.75 * room), v.mul(side, -0.55 * room)), 1 / RADIUS)));
     const d = dist(h.w.n, goal);
     if (d > 0.25) stepToward(goal, clamp(d * 1.6, 0.6, Math.max(2.3, player.speed * 1.15)), dt);
     else {
@@ -1554,6 +1556,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     get player() { return player; },
     get camera() { return cam; },
     setView(name) { if (player.mode !== 'sitting') cam.view = cam.view === name ? 'wander' : name; return cam.view; },
+    /** Standing still, you turn to look at pos (the camera), or back the way you were facing. Gives whether you can: not sitting down, or on the move */
+    gaze(pos, dt) {
+      if (player.mode !== 'free' || player.auto || player.speed > 0.01) { gazed = null; return player.mode === 'free'; }
+      if (pos) { gazed ||= player.w.f; turnToward(player.w, tangent(v.sub(pos, v.mul(player.w.n, RADIUS)), player.w.n), dt * 5); }
+      else if (gazed) { const was = tangent(gazed, player.w.n); turnToward(player.w, was, dt * 5); if (v.dot(was, player.w.f) > 0.9999) gazed = null; } return true;
+    },
     turnCamera(dx, dy) {
       if (player.mode === 'sitting' || onCard) return;
       if (!cam.tripod) { push.x += dx; push.y += dy; }
