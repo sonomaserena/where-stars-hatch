@@ -36,7 +36,7 @@ const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is a
 export function createRenderer(canvas, textures) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
   const trial = textureTrial(app, HOST === 'web', textures);
-  let grainReady, deep;
+  let grainReady, deep, held = false;
   const finest = Math.min(devicePixelRatio || 1, 2); app.graphicsDevice.maxPixelRatio = finest; app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
   // ready, a few frames later. Not before the first picture, which should have everything in it
@@ -523,7 +523,13 @@ export function createRenderer(canvas, textures) {
     halos: list => halos(fine, app, list, [app.scene.layers.getLayerByName('World').id]),
     start(step) {
       // the trees stand still, so the shade under them is drawn every other frame
-      let turn = 0; app.on('update', dt => { if (landSun.enabled) landSun.light.shadowUpdateMode = turn++ & 1 ? SHADOWUPDATE_NONE : SHADOWUPDATE_THISFRAME; step(dt); });
+      let turn = 0; app.on('update', dt => { if (landSun.enabled) landSun.light.shadowUpdateMode = held || turn++ & 1 ? SHADOWUPDATE_NONE : SHADOWUPDATE_THISFRAME; step(dt); });
+    },
+    /** For the timed test: leaves one thing out of the garden so its cost shows, and hands back a way to put it back. Nothing's made again, only skipped */
+    without(what) {
+      const cam = camera.camera, was = cam.layers.slice(), mode = sun.light.shadowUpdateMode, gone = { land: [land.id], houses: [home.id], people: was.filter(id => id !== land.id && id !== home.id) }[what];
+      if (what === 'tree shade') held = true; else if (what === 'doll shade') sun.light.shadowUpdateMode = SHADOWUPDATE_NONE; else if (gone) cam.layers = was.filter(id => !gone.includes(id));
+      return () => { held = false; sun.light.shadowUpdateMode = mode; cam.layers = base; };
     },
     /** How finely to draw, 1 the finest this phone was given (core/pace.js) */
     fine(k) { device.maxPixelRatio = finest * k; app.resizeCanvas(); },

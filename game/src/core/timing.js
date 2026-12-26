@@ -17,6 +17,12 @@ export function createTiming(keep = KEEP) {
     open() { own = []; }, take() { const r = own && stats(own); own = null; return r; },
   };
 }
+/** The hitches worth knowing about: how long, when, and what had just happened. keep: the longest few */
+export function createHitches(keep = 8, long = 0.25) {
+  const list = [];
+  return { list, see(s, at, doing) { if (s < long) return; list.push({ ms: Math.round(s * 1000), at: Math.round(at), doing: doing() }); if (list.length > keep) list.splice(list.indexOf(list.reduce((a, b) => (b.ms < a.ms ? b : a))), 1); } };
+}
+export const hitchLine = list => 'Hitches: ' + (list.map(h => `${h.ms} ms at ${h.at} s (${h.doing})`).join(' · ') || 'none');
 const MB = b => Math.round(b / 1048576);
 /** What the pictures and shapes take up, in the engine's own count: [when, { pictures, shapes }] */
 export const memoryLine = list => list.length ? 'Graphics memory, by the engine’s count (MB, pictures + shapes): ' + list.map(([when, m]) => `${when} ${MB(m.pictures + m.shapes)} (${MB(m.pictures)} + ${MB(m.shapes)})`).join(' · ') : 'Graphics memory: not measured yet';

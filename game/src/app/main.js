@@ -22,7 +22,7 @@ import { createStore, localBackend, newGarden, summary, createMirror, chooseGard
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, BUTTON, BIRDSONG, EVENING_END } from '../core/content.js';
 import { createPace } from '../core/pace.js';
-import { createTiming, memoryLine } from '../core/timing.js';
+import { createTiming, createHitches, hitchLine, memoryLine } from '../core/timing.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
 import { gardenLayers, SEASONS } from '../core/seasons.mjs';
@@ -594,14 +594,19 @@ function showMeet(e) {
 // ---------- each frame ----------
 const input = { x: 0, y: 0 }, keys = new Set(); let dropStick = () => {};
 let seenFirst; const pictured = new Promise(r => { seenFirst = r; }); pictured.then(() => R.aside());   // the first picture is on the screen
-const pace = createPace(), timing = createTiming(); let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
+const pace = createPace(), timing = createTiming(), hitches = createHitches(); let costing = false, lastCosts = [];
+// coming back to the page isn't a slow frame
+document.addEventListener('visibilitychange', () => { stamp = 0; });
+// what had just happened, for a hitch: anything that got ready in the last few seconds, and where you were
+const lately = real => { const now = performance.now(), near = Object.entries(T).filter(([, t]) => t > now - real * 1000 - 2500).map(([k]) => k), at = lastFrame?.player.pos; return [indoors ? 'indoors' : far?.up ? 'far away' : at ? Math.round(Math.acos(Math.min(1, v.dot(v.norm(at), PLACES.hill))) * RADIUS) + ' m from the hill' : 'opening', ...near].join(', '); };
+ let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
 let test = null, lastTest = null, lastFar = null, lastRooms = [], lastMemory = [], farShapes = 0, far = null, savePending = 0;
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
   clock += dt;
   if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
-  else if (!document.hidden) timing.push(real);
-  if (!far?.up && !spot.open && !document.hidden) { const fine = pace.tick(real); if (fine) R.fine(fine); }      // struggling: a slightly softer picture, if that helps
+  else if (!document.hidden) { timing.push(real); hitches.see(real, clock, () => lately(real)); }
+  if (!far?.up && !spot.open && !document.hidden && !costing) { const fine = pace.tick(real); if (fine) R.fine(fine); }      // struggling: a slightly softer picture, if that helps
   fpsAcc.push(real);
   if (clock - fpsShown > 0.5) { $('fps').textContent = Math.round(fpsAcc.length / fpsAcc.reduce((a, b) => a + b, 0)) + ' fps'; fpsAcc = []; fpsShown = clock; }
 
@@ -627,7 +632,7 @@ for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) ad
 addEventListener('blur', () => fingers.clear());
 function expecting(f, dt) {
   const P = parts; stillFor = stoodAt && v.len(v.sub(stoodAt, f.player.pos)) < 0.004 ? stillFor + dt : 0; stoodAt = f.player.pos;
-  if (P.callHer && !game.opening && (v.dot(v.norm(f.player.pos), PLACES.hill) > Math.cos(22 / RADIUS) || !P.due.angler && stillFor > 1.5)) { P.callHer(); P.callHer = null; }
+  if (P.callHer && !game.opening && (v.dot(v.norm(f.player.pos), PLACES.hill) > Math.cos(22 / RADIUS) || !P.due.angler && stillFor > 1.5)) { mark('birdsongCalled'); P.callHer(); P.callHer = null; }
   for (const [who, near] of [['angler', f.angler.show], ['birdsong', f.birdsong.show]]) if (P.due[who] && near && (P.waited[who] += dt) > 6) P.due[who] = false;
 }
 // Indoors nothing out in the garden is on the screen. The first frame in there puts it all away, and after that it's left alone (D-140)
@@ -1491,6 +1496,11 @@ async function startTest() {
   const rest = async () => {
     lastTest = timing.take(); weigh('after the walk');
     if (game.camera.view === 'closer') game.setView('closer');      // choosing it again puts it back
+    // standing still, with one thing left out at a time, so what each costs is the difference
+    lastCosts = []; costing = true; try {
+      await span(1); for (const [what, name] of [['', 'everything'], ['tree shade', 'no tree shade'], ['doll shade', 'no doll shadow'], ['land', 'no ground, grass or trees'], ['houses', 'no houses'], ['people', 'no people'], ['small', 'half as fine']]) {
+        const back = what === 'small' ? (R.fine(0.5), () => R.fine(pace.fine)) : R.without(what); try { await span(0.4); timing.open(); await span(2.2); lastCosts.push([name, timing.take()]); } finally { back(); } }
+    } finally { costing = false; }
     if (far) far.open({ clouds: false }); else game.setView('planet');
     for (let i = 0; i < 60 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // being put together
     if (far && !far.up) far.giveUp();
@@ -1523,7 +1533,7 @@ function showResults() {
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
     line('Free play' + (timing.full ? ', the last while' : ''), timing.recent()),
     line('The garden, 25 seconds', lastTest), (lastTest && far && !lastFar ? 'From far away: the pictures didn’t come in time' : line('From far away, 5 seconds', lastFar)) + (farShapes ? ', ' + farShapes + ' triangles' : ''),
-    ...(lastRooms.length ? lastRooms.map(([visit, door, r]) => line('The cottage, ' + visit + ' visit, ' + f(door) + ' ms at the door', r)) : [line('The cottage', null)]), memoryLine(lastMemory), 'Textures: ' + (r => !r?.requested ? 'original' : !r.supported ? 'compressed asked for, not possible here' : r.converted.length + ' compressed, ' + r.fallback.length + ' original')(R.textureReport()),
+    ...(lastRooms.length ? lastRooms.map(([visit, door, r]) => line('The cottage, ' + visit + ' visit, ' + f(door) + ' ms at the door', r)) : [line('The cottage', null)]), 'What it costs, standing in the garden (typical frame): ' + (lastCosts.map(([n, r]) => n + ' ' + (r ? r.median.toFixed(0) : '?') + ' ms').join(' · ') || 'not run yet'), hitchLine(hitches.list), memoryLine(lastMemory), 'Textures: ' + (r => !r?.requested ? 'original' : !r.supported ? 'compressed asked for, not possible here' : r.converted.length + ' compressed, ' + r.fallback.length + ' original')(R.textureReport()),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
     'The hill: ' + (vis.birdsong ? 'Mrs. Birdsong ' + (vis.birdsong.metBirdsong ? 'met' : 'not met') + ', ' + (game.birdsong.occ === 'knit' ? 'knitting' : 'reading') + ' night, now ' + game.birdsong.bird.state + ', telescope ' + (vis.birdsong.looked ? 'looked through' : 'not looked through') + (vis.birdsong.asked.length ? ', asked: ' + vis.birdsong.asked.join(', ') : '') + (vis.birdsong.chartAsked ? ', chart question ' + vis.birdsong.chartAsked + '× (last: ' + vis.birdsong.lastContact + ')' : '') + ' · heard so far: ' + (Object.keys(garden.birdsong?.heard || {}).join(', ') || 'nothing yet') : 'not reached'),
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
