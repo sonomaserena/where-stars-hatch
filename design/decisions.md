@@ -1434,3 +1434,4 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **With motion reduced** everybody is in their new place and nothing moves.
 - **Found on the way.** The new pieces drew on the test page and not in the game, because the game hands `render/faraway.js` only the parts of PlayCanvas it names (`fine` in `render/playcanvas.js`), and one was missing. Nothing failed out loud. A test checks the list now. Look at the real build, not only a test page.
 - **Checked** in the built game in Chromium at her phone's size: an ordinary night, a sleepy one, a shower, everybody waking, motion reduced, the music button, a photograph and the way back. Not on a phone. Nobody has listened for real words in the mumbling except Serena, who said the film was perfect.
+- **Accepted,** December 26, 2026, in the live private game: "OMG it's perfect."
