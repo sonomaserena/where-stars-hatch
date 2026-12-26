@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "decision": "D-032–D-034; D-055; D-056",
+  "decision": "D-032–D-034; D-055; D-056; D-141",
   "scope": "Audio production identities, separate from visual asset register. Required scope except explicit exclusions; preserve excluded IDs for traceability; no runtime implementation implied.",
   "specification": "design/audio-spec.md",
   "entries": [
@@ -197,6 +197,46 @@
       "source": "game/src/platform/audio.js; separate Voices mute",
       "requirement": "required",
       "status": "pending-verification"
+    },
+    {
+      "id": "AUD-020",
+      "name": "From far away",
+      "category": "music",
+      "action": "new-composition",
+      "context": "Planet from far away only (D-141)",
+      "source": "ElevenLabs Music; harp, celesta, soft strings, airy pads; D major, about 56 BPM",
+      "requirement": "required",
+      "status": "planned"
+    },
+    {
+      "id": "AUD-021",
+      "name": "The hush of space",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Planet from far away only (D-141)",
+      "source": "Brown noise built in code, with body at 250-500 Hz for phone speakers",
+      "requirement": "required",
+      "status": "planned"
+    },
+    {
+      "id": "AUD-022",
+      "name": "The astronaut mumbling",
+      "category": "voice",
+      "action": "produce",
+      "context": "Planet from far away only (D-141)",
+      "source": "ElevenLabs sound effects, wordless; Hearthspeech renderer if they miss",
+      "requirement": "required",
+      "status": "planned"
+    },
+    {
+      "id": "AUD-023",
+      "name": "Distant shooting stars",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Planet from far away only (D-141)",
+      "source": "ElevenLabs sound effects; no real-world source (D-057)",
+      "requirement": "required",
+      "status": "planned"
     }
   ]
 }

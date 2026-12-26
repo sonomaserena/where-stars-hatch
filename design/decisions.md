@@ -1394,3 +1394,11 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 **Step 5 on Serena's iPhone, game-a28e38ed87.** In a summer Test room garden with lighter trees and grass and 37 compressed textures, Serena saw the same quality and felt no lag. Garden 28.0 fps, cottage 23.9 then 20.4, Planet 59.4. Graphics memory returned to 345 MB after Planet and after each visit. The longest hitch was 4.668 seconds during startup. None were logged after 15 seconds. This single run cannot isolate the effect of lighter detail.
 
 **Approved for everyday play.** Lighter trees and grass now accompany the existing compressed textures. Test room → Garden detail → Original still allows comparison. Grass omissions saved 5.0 and 8.5 ms, and removing the cottage shell saved 23 and 9 ms. Those are diagnostic removals. Both remain visible. The follow-up reuses visibility checks for unchanged views and spreads cottage assembly and window painting across frames. The startup cause and the effect on phone speed remain unconfirmed. Speed work is closed for now at Serena’s direction. Defer all phone testing until build plan row 8.8 resumes. The 30 fps floor remains unverified.
+
+## D-141 · Planet gets its own music
+
+**December 26, 2026. Founder direction.** Serena: Planet's music was meant to sound like the garden's from a distance, "but now I want it to have its own music, still ambient and nervous system regulating but with a celestial storybook out of space feel to it". She asked for very distant astronaut mumbling, shooting stars and a subtle brown noise, and for the music to switch off up there so that "you can hear just the space sounds and it still feels soothing and ambient". ElevenLabs is the tool to keep in mind.
+
+- **The plan** is in [the sound plan](audio-spec.md#the-planet-from-far-away-its-own-music-and-space-underneath-d-141), and it's 4.17 in the [build plan](build-plan.md). Nothing is made or built yet.
+- **Changed by this:** the faraway version of the garden's tune in D-122, and the Moon's radio playing the lullaby. The snoring planet stays.
+- **Settled by Claude, and Serena can change any of it:** harp and celesta, from two Sonic Atlas studies she loved. The noise is made in code. The music button is remembered for Planet alone. The astronaut follows the Voices switch.
