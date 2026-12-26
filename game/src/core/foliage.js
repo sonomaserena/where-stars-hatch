@@ -29,7 +29,7 @@ export function treesInTheWay(player, camPos, targets) {
     if (d < t.reach * 0.8 + 0.35) { out.add(i); return; }
     const crown = v.mul(t.n, RADIUS + t.crown), trunk = v.mul(t.n, RADIUS + t.crown * 0.4);
     const c = v.sub(camPos, crown);
-    if (v.dot(c, c) < (t.reach + 0.7) ** 2) { out.add(i); return; } // brushing the camera: a wall of leaves
+    if (v.dot(c, c) < (t.reach + 1.8) ** 2) { out.add(i); return; } // brushing the camera: a wall of leaves, and it stands further back than it did (D-138)
     for (const p of targets) if (segmentNear(camPos, p, crown, t.reach) || segmentNear(camPos, p, trunk, 0.3)) { out.add(i); return; }
   });
   return out;

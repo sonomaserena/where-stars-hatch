@@ -32,10 +32,11 @@ export function reach(x, z) { const ex = LIMIT.wall * Math.sin(LIMIT.open), ez =
 /** Following a finger on a short lead: a tremble smaller than the lead moves nothing, and a real drag loses nothing but the lead. */
 export function lead(slack = 3) { let ax = 0, ay = 0; return { start(x, y) { ax = x; ay = y; }, pull(x, y) { const dx = x - ax, dy = y - ay, d = Math.hypot(dx, dy); if (d <= slack) return null; const k = 1 - slack / d; ax += dx * k; ay += dy * k; return [dx * k, dy * k]; } }; }
 
+const WIDE = 50;
 export function createStage(fov = 50) {
-  const want = { ...HOME }, S = Object.fromEntries(['yaw', 'pitch', 'far', 'x', 'y', 'z'].map(k => [k, { x: 0, v: 0 }])), mid = [0, 0, 0];
+  const want = { ...HOME }, S = Object.fromEntries(['yaw', 'pitch', 'far', 'x', 'y', 'z', 'lens'].map(k => [k, { x: 0, v: 0 }])), mid = [0, 0, 0];
   let nook = null, frame = null, up = false, roof = 1, aspect = 1, pinched = 0, tripod = null, last = null, fresh = true;
-  const fit = (w, h) => { const t = Math.tan(fov * RAD / 2); return Math.max(h / 2 / t, w / 2 / (t * aspect)); }, stops = () => FRAMES.map(([w, h, d]) => fit(w, h) + d);
+  const fit = (w, h, lens = fov) => { const t = Math.tan(lens * RAD / 2); return Math.max(h / 2 / t, w / 2 / (t * aspect)); }, stops = () => FRAMES.map(([w, h, d]) => fit(w, h) + d);
   const far = z => { const L = stops(), i = clamp(STOPS.findIndex((s, i) => i && z <= s), 1, 3); return mix(L[i - 1], L[i], (z - STOPS[i - 1]) / (STOPS[i] - STOPS[i - 1])); };
   const zoomAt = d => { const L = stops(), i = d <= L[1] ? 1 : d <= L[2] ? 2 : 3; return clamp(mix(STOPS[i - 1], STOPS[i], (d - L[i - 1]) / (L[i] - L[i - 1])), 0, STOPS[3]); };
   // from a picture somebody framed back to one you steer, starting from what's on the screen
@@ -60,18 +61,18 @@ export function createStage(fov = 50) {
       // the comfortable middle: walk about in it and nothing moves
       const room = clamp(S.far.x * 0.055, 0.22, 0.8), dx = who.x - mid[0], dz = who.z - mid[2], d = Math.hypot(dx, dz); if (d > room) { mid[0] += dx * (1 - room / d); mid[2] += dz * (1 - room / d); } if (Math.abs(who.y - mid[1]) > 0.12) mid[1] += (who.y - mid[1]) - Math.sign(who.y - mid[1]) * 0.12;
       if ((pinched -= dt) <= 0 && !frame) { const s = STOPS.reduce((a, b) => Math.abs(b - want.zoom) < Math.abs(a - want.zoom) ? b : a); want.zoom += (s - want.zoom) * (1 - Math.exp(-dt * 6)); }
-      let at, yaw, pitch, away;
-      if (frame) { at = frame.at; yaw = frame.yaw * RAD; pitch = frame.pitch * RAD; away = Math.min(frame.most || Infinity, fit(...frame.fit) + (frame.fit[0] > 7 ? 2.6 : 0.35)); }      // most: any further back and there's a beam in the way
+      let at, yaw, pitch, away; const lens = frame?.most ? WIDE : fov;      // where it can't stand any further back, it looks wider instead
+      if (frame) { at = frame.at; yaw = frame.yaw * RAD; pitch = frame.pitch * RAD; away = Math.min(frame.most || Infinity, fit(...frame.fit, lens) + (frame.fit[0] > 7 ? 2.6 : 0.35)); }      // most: any further back and there's a beam in the way
       else { const all = ease(0.5, 1, want.zoom), high = who.floor !== 'ground' ? 0.5 : 0; at = [mix(mid[0], 0, all), mix(mid[1] + 0.85, 1.95 + high * 0.6, all), mix(mid[2], 0, all)]; const [a, b] = reach(at[0], at[2]); yaw = clamp(want.yaw, a, b); pitch = want.pitch; away = far(want.zoom);
         // up in the loft it rides up with you and comes in on the beds, unless you've pulled right out
         if (who.floor === 'loft' && want.zoom <= 1.05) { const near = fit(5.0, 3.2) + 1.9; at = [mix(mid[0], mid[0] * 0.4, all), mix(at[1], 2.85, all), mix(at[2], -1.0, all)]; away = Math.min(away, near); } }
       // the buttons along the bottom cover some of the picture, so what's looked at sits a little above the middle
-      const under = away * Math.tan(fov * RAD / 2) * 0.1; at = [at[0] + Math.sin(yaw) * Math.sin(pitch) * under, at[1] - Math.cos(pitch) * under, at[2] + Math.cos(yaw) * Math.sin(pitch) * under];
-      const goal = { yaw, pitch, far: away, x: at[0], y: at[1], z: at[2] }, soft = { yaw: 0.34, pitch: 0.34, far: 0.5, x: 0.75, y: 0.9, z: 0.75 }; for (const k in goal) { if (fresh) { S[k].x = goal[k]; S[k].v = 0; } else spring(S[k], goal[k], soft[k] * (frame ? 1.25 : 1) * slow, dt); }
+      const under = away * Math.tan(lens * RAD / 2) * 0.1; at = [at[0] + Math.sin(yaw) * Math.sin(pitch) * under, at[1] - Math.cos(pitch) * under, at[2] + Math.cos(yaw) * Math.sin(pitch) * under];
+      const goal = { yaw, pitch, far: away, x: at[0], y: at[1], z: at[2], lens }, soft = { yaw: 0.34, pitch: 0.34, far: 0.5, lens: 0.5, x: 0.75, y: 0.9, z: 0.75 }; for (const k in goal) { if (fresh) { S[k].x = goal[k]; S[k].v = 0; } else spring(S[k], goal[k], soft[k] * (frame ? 1.25 : 1) * slow, dt); }
       // the roof: there from low down, gone from high up or far out
       const out = frame ? !!frame.out : want.zoom > (up ? LIFT.back : LIFT.out), steep = frame ? false : want.pitch > (up ? LIFT.down : LIFT.up); up = out || steep; roof = fresh ? (up ? 0 : 1) : clamp(roof + (up ? -dt : dt) / (quiet ? 0.2 : 0.7), 0, 1); fresh = false;
       const cp = Math.cos(S.pitch.x), sp = Math.sin(S.pitch.x), T = [S.x.x, S.y.x, S.z.x], P = [T[0] + Math.sin(S.yaw.x) * cp * S.far.x, T[1] + sp * S.far.x, T[2] + Math.cos(S.yaw.x) * cp * S.far.x];
-      return last = { pos: P, target: T, roof };
+      return last = { pos: P, target: T, roof, fov: S.lens.x };
     },
   };
 }

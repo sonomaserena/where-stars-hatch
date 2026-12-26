@@ -14,7 +14,10 @@ export const RIG = {
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c.map(x => x ** 2.2), mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 // PlayCanvas's plain ambient light is one colour from everywhere. This makes it two, for every material in the scene
 // front: also a soft light from where the camera is, for whoever's having their picture taken (`uFaceLight`, nothing until it's set)
-export const hemisphere = (round = false, front = false) => `uniform vec3 uSkyLight, uGroundLight${front ? ', uFaceLight' : ''};\nvoid addAmbient(vec3 worldNormal) { ${front ? 'dDiffuseLight += uFaceLight * (0.30 + 0.70 * max(0.0, dot(worldNormal, normalize(view_position - vPositionW)))); ' : ''}dDiffuseLight += mix(uGroundLight, uSkyLight, ${round ? 'dot(worldNormal, normalize(vPositionW))' : 'worldNormal.y'} * 0.5 + 0.5); }`;
+// edge: and a thin one from behind, along the top of whatever's turned away from the camera (`uEdgeLight`), added to the colour so black hair catches it. `uEdgeRound`:
+// the middle of a head and how much to go by its roundness, so the light lies along it in one piece and doesn't pick out every curl
+// `uHearth`: indoors, where the fire is and how much the light should gather round it and cool away from it. Its strength is nothing outdoors
+export const hemisphere = (round = false, front = false) => `uniform vec3 uSkyLight, uGroundLight${front ? ', uFaceLight, uEdgeLight; uniform vec4 uEdgeRound' : ''}; uniform vec4 uHearth;\nvoid addAmbient(vec3 worldNormal) { ${front ? 'dDiffuseLight += uFaceLight * (0.30 + 0.70 * max(0.0, dot(worldNormal, normalize(view_position - vPositionW)))); litArgs_emission += uEdgeLight * pow(1.0 - clamp(dot(normalize(mix(normalize(vNormalW), normalize(vPositionW - uEdgeRound.xyz), uEdgeRound.w)), normalize(view_position - vPositionW)), 0.0, 1.0), 3.2) * (0.55 + 0.45 * dot(worldNormal, normalize(vPositionW))); ' : ''}vec3 fromFire = vPositionW - uHearth.xyz; dDiffuseLight += mix(uGroundLight, uSkyLight, ${round ? 'dot(worldNormal, normalize(vPositionW))' : 'worldNormal.y'} * 0.5 + 0.5) * mix(vec3(1.0), mix(vec3(0.66, 0.82, 1.25), vec3(1.16, 1.0, 0.82), exp(-dot(fromFire, fromFire) / 7.5)), uHearth.w); }`;
 
 export function storybookRig(pc, app, camera, { sun = null } = {}) {
   const device = app.graphicsDevice, scope = n => device.scope.resolve(n), theirs = !!sun;
@@ -39,7 +42,8 @@ export function storybookRig(pc, app, camera, { sun = null } = {}) {
   const against = (k, other = null) => { const all = q => { const e = other || RIG.evening, c = lin(mix(rgb(RIG.sun), rgb(e.sun), q)), s = lin(mix(rgb(RIG.sky), rgb(e.sky), q)), n = RIG.intensity + (e.intensity - RIG.intensity) * q, f = RIG.fill + (e.fill - RIG.fill) * q; return c.map((x, i) => x * n * 0.8 + s[i] * f); }, day = all(0); return all(k).map((x, i) => (x / day[i]) ** (1 / 2.2)); };
   // the two-coloured fill alone, partway from one of the lights above to another, and turned down by `dim`. For the garden, whose sun has its own hours
   const fill = (from, to = from, k = 0, dim = 1) => { const f = (from.fill + (to.fill - from.fill) * k) * dim; scope('uSkyLight').setValue(lin(mix(rgb(from.sky), rgb(to.sky), k)).map(x => x * f)); scope('uGroundLight').setValue(lin(mix(rgb(from.ground), rgb(to.ground), k)).map(x => x * f)); };
-  mood(0); return { sun, mood, fill, against };
+  const hearth = (at, k) => scope('uHearth').setValue([...at, k]); hearth([0, 0, 0], 0);
+  mood(0); return { sun, mood, fill, against, hearth };
 }
 
 // ---------- lamplight (D-134): warm brightness that melts instead of bleaching, and a soft halo round a small bulb ----------

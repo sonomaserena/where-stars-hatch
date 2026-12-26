@@ -19,12 +19,23 @@ Outdoors the camera walks behind you round a planet. Indoors that would be all w
 
 The planet camera walks as it always has. It has the same slack for a trembling finger, it's a little heavier to turn and pinch, and it keeps out of the cottage's walls and roof. When you come out of the purple door, it's waiting in the garden, looking back at you.
 
+## The look of ordinary play
+
+On all the time, indoors and out, since [D-138](decisions.md#d-138--the-better-look-is-the-game-itself). Nothing here is a choice, and nothing here needs Photo mode.
+
+- **The lens** is 41°, and stands further back than the old 50° did, so whoever it's looking at stays the same size and what's behind them comes up close. If the cottage is in the way it widens until it fits. Trees don't count, because they step aside. Bedtime keeps 50°, since there's a beam behind the camera. The sum is `everyday` in `game/src/core/lens.js`.
+- **The two of you.** Stand still and the picture moves slowly sideways to make room for the little one. Walk off and it lets go (`beside` in `game/src/core/game.js`).
+- **Light on the doll.** A soft one from the front after dark (`FACE_LIGHT`) and a thin one along the edge at every hour (`EDGE`), both in `game/src/render/cloth.js`. They're numbers the doll's own cloths read, not extra lights.
+- **Snow** has its own sky and sun (`SNOWY` in `game/src/core/sky.js`), and leaves the night alone.
+- **Shade underfoot** is `game/src/render/underfoot.js`, and the haze is `air` in `game/src/render/playcanvas.js`. There's no haze indoors or from far above.
+- **The fire.** In the evening the hearth's glow comes from the hearth and only reaches the rug and chairs. Away from it the light turns cooler (`uHearth` in `game/src/look/storybookRig.js`).
+
 ## Photo mode, in and out
 
 **Photo** at the top opens it, already set up. There are four things on the screen: **Adjust**, the shutter, **Hide buttons** and **Done**. You can press the shutter and be happy.
 
-- **It chooses once, as it opens,** by who's in the picture. One person with room round them gets the portrait lens and a soft garden behind. If the portrait lens would cut off their head or cheeks, they get the soft garden without it. Two of you, or a wide view, stay whole and sharp. Someone over the planet's horizon doesn't count. The film is always Storybook. After that nothing changes by itself. The rule is `setting` in `game/src/core/lens.js`.
-- **Faces are lit after dark.** Your doll's deep felt used to sink into the dusk. From dusk on, a soft light comes from where the camera is, on the doll's own cloths and nothing else, just bright enough that the skin is the colour it is by day. Everyone else already had a light of their own. In ordinary play it's off (`FACE_LIGHT` in `game/src/render/cloth.js`).
+- **It opens on the game just as it was** ([D-138](decisions.md#d-138--the-better-look-is-the-game-itself)). Same lens, same light, no film and no blur until you choose one. Turn Focus on and it starts with whoever's alone in the picture. Someone over the planet's horizon doesn't count. The rule is `setting` in `game/src/core/lens.js`.
+- **Faces are lit after dark.** Your doll's deep felt used to sink into the dusk. From dusk on, a soft light comes from where the camera is, on the doll's own cloths and nothing else, just bright enough that the skin is the colour it is by day. Everyone else already had a light of their own. It's on in ordinary play too now.
 - **Look here.** Tap yourself and the button appears. It turns you to face the camera, and turns you back. The little one stays where it was. Walking off lets go of it, and so does Done. A tip says so the first time.
 - **Go inside** and **Go outside** are put away while you're taking pictures.
 
@@ -32,9 +43,9 @@ The planet camera walks as it always has. It has the same slack for a trembling 
 
 - **Tripod** holds the camera still while you walk, sit, climb and open doors.
 - **Indoors,** one tap goes to Full Cutaway, Hearth, Loft or Low Miniature.
-- **Portrait** swaps the 50° lens for a 32° one, so a face close to keeps its own shape. The camera doesn't move. It only turns, and never past the edges of the wide picture, so no wall can get in the way.
+- **Portrait** swaps the everyday lens for a 32° one, so a face close to keeps its own shape. The camera doesn't move. It only turns, and never past the edges of the wide picture, so no wall can get in the way.
 - **Focus** keeps you sharp and lets everything behind and in front go gently soft. Tap your hatchling, a neighbour, Button or anything else and the focus goes there. It follows whoever you tapped as they walk. While Focus is on, tapping doesn't send you anywhere. The Hearth and Loft angles start with the hearth or the loft sharp. From far back, as in Full Cutaway, the blur is kept up on purpose, so the house still looks like a dollhouse.
-- **Film** has four looks and one **Strength** slider, which starts at 70%. Storybook is on when Photo mode opens. Hearthlight is honey and amber, and plainly warmer than Storybook. Starlight turns the shadows lavender and leaves the lamps warm. Stop-Motion Film is a little faded, with a very fine grain. At 0 the film's off.
+- **Film** has four looks and one **Strength** slider, which goes to 70% when you choose a film. None is on when Photo mode opens. Hearthlight is honey and amber, and plainly warmer than Storybook. Starlight turns the shadows lavender and leaves the lamps warm. Stop-Motion Film is a little faded, with a very fine grain. At 0 the film's off.
 
 And three things that are always so:
 

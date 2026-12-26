@@ -3,7 +3,7 @@
 // statistics. Changing engines means rewriting this file and nothing in src/core.
 import {
   ADDRESS_REPEAT, Application, Asset, BoundingBox, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
-  FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
+  FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
@@ -19,6 +19,7 @@ import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
 import { COTTAGE_FRAME } from '../core/world.js';
 import { createMaking } from '../core/making.js';
 import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
+import { underfoot } from './underfoot.js';
 import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
 import { lensStudio } from './lens.js';
@@ -149,6 +150,7 @@ export function createRenderer(canvas) {
   // whatever throws a shadow in another layer throws it on the land too: a layer nobody draws, that lends the land's sun the other's list
   const alsoShades = other => { const echo = new Layer({ name: other.name + ', on the land' }); Object.defineProperty(echo, 'shadowCasters', { get: () => other.shadowCasters }); app.scene.layers.push(echo); landSun.light.layers = [...landSun.light.layers, echo.id]; };
   alsoShades(app.scene.layers.getLayerByName('World'));
+  const AIR = { start: 8.5, end: 62 }; Object.assign(app.scene.fog, { type: FOG_LINEAR, start: AIR.start, end: 9999 }); let shadeUnder = null;
   const worldLayers = camera.camera.layers.slice();
   // key and fill are bright enough that a coat shows its own colours: any dimmer and peach felt reads as
   // terracotta (founder, December 22, 2026). Night is a little lower and cooler.
@@ -280,7 +282,6 @@ export function createRenderer(canvas) {
     // the trees and bushes from their approved sheets (grove.js), once their file is here. halo: the soft round glow round a lantern
     plantGrove(pack, halo) { grove.plant(pack, () => ({ mesh: meshOf(halo), material: material('halo') })); return grove; },
     // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
-    faces: k => cloth?.faces(k),      // Photo mode's soft light on the doll, after dark
     dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
     // the cottage and its Starpost (ARC-001, D-134): the outside now, and the rooms when somebody hands over their file
@@ -450,6 +451,10 @@ export function createRenderer(canvas) {
     },
     // fov: the lens, 50 unless somebody says. shift: how far off the middle of the screen the picture's own middle sits, without bending it
     setCamera(p, t, up, fov = FOV, shift = null) { const c = camera.camera; if (c.fov !== fov) c.fov = fov; if (shift || level.x || level.y) c.projectionOffset = level.set(shift ? -shift[0] : 0, shift ? -shift[1] : 0); camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); meadow.look(); grove.look(); },
+    /** A little of the sky between you and what's far off (D-138), so it falls back and what's near you stands out. sky: the colour low down. k: 0 none */
+    air(sky, k) { const g = app.scene.fog; if (sky) g.color.fromString(sky); g.end = k > 0.02 ? AIR.start + (AIR.end - AIR.start) / k : 9999; },
+    /** The shade under the doll's feet, wherever they are. show: false when they're lying down */
+    under(doll, show) { (shadeUnder ||= underfoot(app, fine, [app.scene.layers.getLayerByName('World').id, roomLayer.id]))(doll.entity, show); },
     // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
     setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow, lamps }) {
       felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps }); grove.light({ ...meadow.light({ color }), glow, bounce: [0, 1, 2].map(k => color[k] * intensity * 0.14 + ambient[k] * ambientIntensity * 0.5) });
@@ -490,7 +495,7 @@ export function createRenderer(canvas) {
         set(false); this.show(false); camera.camera.renderTarget = was.target; camera.setPosition(was.pos); camera.setRotation(was.rot); app.scene.ambientLight = was.ambient;
       },
       light(evening) {
-        const L = mingle(INDOORS.day, INDOORS.evening, evening), e = roomKey.forward, amb = [0.60 - 0.08 * evening, 0.53 - 0.10 * evening, 0.49 - 0.06 * evening]; roomKey.light.color = new Color(...L.sun); roomKey.light.intensity = L.intensity; cloth?.indoors(evening);
+        const L = mingle(INDOORS.day, INDOORS.evening, evening), e = roomKey.forward, amb = [0.60 - 0.08 * evening, 0.53 - 0.10 * evening, 0.49 - 0.06 * evening]; roomKey.light.color = new Color(...L.sun); roomKey.light.intensity = L.intensity; cloth?.indoors(evening, house?.lamps[0]);
         felt.light({ dir: [e.x, e.y, e.z], color: L.sun.map(x => x ** 2.2), intensity: 0.95 - 0.2 * evening, ambient: [0.92, 0.82, 0.78], ambientIntensity: 0.5, glow: 0.3 + 0.7 * evening, lamps: house ? house.lamps : [] }); app.scene.ambientLight = new Color(...amb);
       },
     },

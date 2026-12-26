@@ -691,12 +691,13 @@ function draw(f, dt = 1 / 60) {
   P.flies.forEach((n, i) => { const x = f.fireflies[i]; n.show(!!x); if (x) { n.set(x.pos); n.brightness(x.bright * 1.6); } });
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
-  R.setCamera(c.pos, c.target, c.up, c.fov);
+  R.setCamera(c.pos, c.target, c.up, c.fov); P.player.entity && R.under(P.player, !f.player.lying);
   if (!indoors) P.waymarks?.step(dt, reduced());
   P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), bare: TRY?.vines === 'bare', waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
+  R.air(s.sky[2], indoors ? 0 : Math.min(1, Math.max(0, (RADIUS + 9 - v.len(c.pos)) / 4)));
   if (indoors) R.room.light(Math.min(1, Math.max(0, (TRY?.house === 'twilight' ? 1 : TRY?.house === 'day' ? 0 : (s.glow - 0.5) / 0.5))));
   skyCss(s);
   ambientPatch.show(!reduced() && (SEASON !== 'summer' || s.stars > 0.25));
@@ -1144,7 +1145,7 @@ function showRemark(e) {
 function hideRemark() { remark = null; $('remark')?.classList.remove('on'); }
 function remarkAt(who) {
   const f = lastFrame, p = who === 'angler' ? f?.angler : f?.birdsong; if (!p?.show) return null;
-  const n = v.norm(p.pos), q = project(f.camera, R.wide, R.aspect, v.add(p.pos, v.mul(n, who === 'angler' || p.clip === 'Sit' ? 1.05 : 1.4)));
+  const n = v.norm(p.pos), q = project(f.camera, f.camera.fov || R.wide, R.aspect, v.add(p.pos, v.mul(n, who === 'angler' || p.clip === 'Sit' ? 1.05 : 1.4)));
   return q && q[0] > -0.05 && q[0] < 1.05 && q[1] > 0 && q[1] < 0.75 ? q : null;
 }
 function placeRemark() {
@@ -1188,7 +1189,7 @@ function noGoodnight() { const el = $('goodnight'); el.hidden = true; el.innerHT
 // ---------- inside the cottage (D-134) ----------
 // In through the purple door: core/rooms.js knows where you can walk, core/stage.js holds the camera, and render/cottage.js draws the rooms Serena
 // approved. The evening waits outside until you come back out.
-const rooms = createRooms({ fov: 50 });
+const rooms = createRooms({ fov: LENS.everyday });
 let indoors = false, room = null, roomT = 0, moving = false, abed = false;
 const blink = ms => new Promise(r => setTimeout(r, ms));
 const indoorFolk = () => { R.room.include(parts.player.entity); R.room.include((parts.creature || parts.hatch).entity); if (R.meadow.earth) R.room.include(R.meadow.earth); };
@@ -1431,7 +1432,7 @@ function showHabit() {
     'the hilltop': 'go up to the hilltop and pause there', 'the dock bench': 'go to the dock bench and let it hop up beside the Angler', 'the pond’s edge': 'pause by the pond’s edge', 'the orchard': 'pause in the orchard' };
   showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
 }
-function rayAt(x, y) { const c = $('scene').getBoundingClientRect(), p = photo?.state.pose; return screenRay(p || (indoors ? room.camera : game.tripod || game.frame.camera), p?.fov || R.wide, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height); }
+function rayAt(x, y) { const c = $('scene').getBoundingClientRect(), p = photo?.state.pose || (indoors ? room.camera : game.tripod || game.frame.camera); return screenRay(p, p.fov || R.wide, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height); }
 const pickAt = (x, y) => (indoors ? null : pick(rayAt(x, y), game.targets()));
 let tapped = null;
 function tapAt(x, y) {

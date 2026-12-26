@@ -40,8 +40,15 @@ test('tap one and you walk over and look at it', () => {
 test('the camera has room to look at each one, and hands back when you’ve read it', () => {
   WAYMARKS.forEach((w, i) => {
     const { garden } = tryoutGarden(cleanChoices({ place: 'dock' })), g = createGame({ garden, start: 'dock' }); g.update(1 / 60, {}); g.debug.teleport(v.norm(v.add(w.n, v.mul(w.frame.f, 1.8 / RADIUS)))); g.update(1 / 60, {}); g.tap('waymark:' + i);
-    for (let k = 0; k < 60 * 3; k++) g.update(1 / 60, {}); const p = g.frame.camera.pos, n = v.norm(p); assert.ok(dist(n, w.n) < 3.6, `${w.at || 'ribbon'} ${dist(n, w.n)}`);
+    for (let k = 0; k < 60 * 3; k++) g.update(1 / 60, {}); const p = g.frame.camera.pos, n = v.norm(p); assert.ok(dist(n, w.n) < 3.6 * Math.tan(25 * Math.PI / 180) / Math.tan(g.frame.camera.fov * Math.PI / 360), `${w.at || 'ribbon'} ${dist(n, w.n)}`);
     for (const t of TREES) assert.ok(dist(n, t.n) > t.reach * 0.85, `the camera’s in a ${t.kind} at the ${w.at || 'ribbon ' + i}`);
     for (let k = 0; k < 60 * 5; k++) g.update(1 / 60, {}); assert.ok(dist(v.norm(g.frame.camera.pos), g.player.w.n) > 2.5);
   });
+});
+test('stood right in front of a sign, you don’t hide it from yourself', () => {
+  WAYMARKS.forEach((w, i) => [-0.5, 0, 0.5].forEach(aside => {
+    const { garden } = tryoutGarden(cleanChoices({ place: 'dock' })), g = createGame({ garden, start: 'dock' }); g.update(1 / 60, {}); g.debug.teleport(v.norm(v.add(w.n, v.add(v.mul(w.frame.f, 1.5 / RADIUS), v.mul(w.frame.r, aside / RADIUS))))); g.update(1 / 60, {}); g.tap('waymark:' + i);
+    for (let k = 0; k < 60 * 3; k++) g.update(1 / 60, {}); const c = g.frame.camera, me = v.mul(g.player.w.n, RADIUS), ray = v.sub(c.target, c.pos), t = v.dot(v.sub(me, c.pos), ray) / v.dot(ray, ray), off = v.sub(v.sub(me, c.pos), v.mul(ray, t)), flat = v.sub(off, v.mul(g.player.w.n, v.dot(off, g.player.w.n)));
+    assert.ok(t > 1 || v.len(flat) > 0.45, `${w.at || 'ribbon ' + i}, ${aside}: ${v.len(flat).toFixed(2)}`);
+  }));
 });

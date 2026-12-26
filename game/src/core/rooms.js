@@ -165,7 +165,7 @@ export function createRooms({ fov = 50 } = {}) {
       return { player: { pos: P ? P.pos : toWorld(w.x, w.y, w.z), quat: P ? P.quat : basisQuat(F.u, turned(...F_)), clip: P ? P.clip : w.clip, rate: P ? 1.25 : w.rate, loop: P ? P.clip !== 'Sit' : w.loop, floor: w.floor, lying: P ? P.lie : 0, lids: b ? ended * (b.out ? (b.shut ??= part(b.wasT ?? BED.asleep, ...BED.lids)) : part(t, ...BED.lids)) : 0 },
         bed: b ? { quilt: b.out ? ended * b.was : part(t, ...BED.quilt), settled: !b.out && t >= BED.asleep, breath: quiet ? 0 : Math.sin(t * 1.5) } : null,
         pet: pet.on ? { pos: toWorld(pet.x, pet.y + pet.bounce, pet.z), quat: basisQuat(F.u, turned(...G)), moving: pet.speed > 0.05, speed: pet.speed, bounce: pet.bounce, nap: pet.nap } : null,
-        camera: { pos: toWorld(...view.pos), target: toWorld(...view.target), up: F.u }, roof: view.roof, washroom: cam.nook === 'washroom' || Math.hypot(w.x - WASH_DOOR[0], w.z - WASH_DOOR[1]) < 0.95 && w.floor === 'ground', ajar: w.floor === 'ground' && near(DOOR, 0.9), action: R.action() };
+        camera: { pos: toWorld(...view.pos), target: toWorld(...view.target), up: F.u, fov: view.fov }, roof: view.roof, washroom: cam.nook === 'washroom' || Math.hypot(w.x - WASH_DOOR[0], w.z - WASH_DOOR[1]) < 0.95 && w.floor === 'ground', ajar: w.floor === 'ground' && near(DOOR, 0.9), action: R.action() };
     },
     action() {
       if (w.bed) return w.bed.out || w.bed.t < BED.asleep ? null : { id: 'room:up', label: 'Get up' }; if (w.seat) return { id: 'room:stand', label: 'Stand up' }; if (auto) return null; if (cam.nook && cam.nook !== 'washroom') return { id: 'nook:', label: 'Step back' };

@@ -16,9 +16,10 @@ import { talkSide, talkPose } from './speech.js';
 import { anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
-import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
+import { walker, walk, turnToward, toward, cameraPose, inTheWay } from './movement.js';
+import { everyday } from './lens.js';
 import { treesInTheWay, stepFades } from './foliage.js';
-import { EVENING, skyAt, mixSky, MORNING, WET, frogTime, season as seasonOf } from './sky.js';
+import { EVENING, skyAt, mixSky, MORNING, inWeather, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { TRIP, homeward } from './felt-frog.js';
 import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER, WAYMARK_LINES } from './content.js';
@@ -94,7 +95,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
   const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
-  const cam = { heading: rotate(player.w.f, player.w.n, ['nest', 'doorstep'].includes(start) ? -0.1 : uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
+  const cam = { heading: rotate(player.w.f, player.w.n, ['nest', 'doorstep'].includes(start) ? -0.1 : uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null, near: 0, aside: 0, shift: null };
   const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
     scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [],
@@ -610,10 +611,16 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const waymarkSpot = (w, out, side) => v.norm(v.add(w.n, v.add(v.mul(w.frame.f, out / RADIUS), v.mul(w.frame.r, side / RADIUS))));
   function readWaymark(id) {
     const w = WAYMARKS[+id.slice(8)]; caption(WAYMARK_LINES[w.at || 'ribbon']);
-    if (player.mode === 'free') { player.w.f = toward(player.w, w.n); reading = { w, until: visit.time + 4.5 }; cam.override = 'waymark'; }
+    if (player.mode === 'free') { player.w.f = toward(player.w, w.n); reading = { w, until: visit.time + 4.5, side: pastYou(w) }; cam.override = 'waymark'; }
   }
   // from in front, a little to one side, so you aren't standing in your own way
-  const waymarkPose = () => { const { w } = reading, sign = w.kind === 'sign', k = w.look || 1; return { pos: surface(waymarkSpot(w, sign ? 3.1 : 2.4, (sign ? -0.35 : -0.45) * k), sign ? 1.75 : 1.25), target: surface(waymarkSpot(w, 0, 0.12 * k), sign ? 1.12 : 0.62), up: w.n }; };
+  const READ = w => (w.kind === 'sign' ? [3.1, -0.35 * (w.look || 1)] : [2.4, -0.45 * (w.look || 1)]);      // how far out it's read from, and how far to one side
+  // Walk up and you're sent to stand beside it. Already stood in front, your head would be over the words (D-138), so it's read past your shoulder
+  function pastYou(w) {
+    const d = v.sub(player.w.n, w.n), out = v.dot(d, w.frame.f) * RADIUS, x = v.dot(d, w.frame.r) * RADIUS, [far, side] = READ(w); if (out < 0.3 || out > far || Math.abs(x - side * out / far) > 0.62) return side;
+    return [x - 0.66, x + 0.66].map(s => Math.max(-2.4, Math.min(2.4, s * far / out))).sort((a, b) => Math.abs(a - side) - Math.abs(b - side)).find(s => { const n = waymarkSpot(w, far, s); return !inTheWay(surface(n, 1.5)) && !TREES.some(t => dist(n, t.n) < t.reach * 0.9); }) ?? side;
+  }
+  const waymarkPose = () => { const { w, side } = reading, sign = w.kind === 'sign', k = w.look || 1; return { pos: surface(waymarkSpot(w, READ(w)[0], side), sign ? 1.75 : 1.25), target: surface(waymarkSpot(w, 0, 0.12 * k), sign ? 1.12 : 0.62), up: w.n }; };
   // ---------- the orchard ----------
   // while a tree is being shaken, the camera steps back down the avenue to see the whole tree, you and
   // the little one, and that tree stays solid instead of fading (the founder couldn't see the shake, D-023)
@@ -795,7 +802,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     weather.update(dt, visit.hour, heldNest ? !!MOMENTS[birdsong.home]?.weather : null);      // it clears as she comes out
     if (weather.wet && !visit.saidWet && weather.falling && visit.time > 14) { visit.saidWet = true; caption(WEATHER[season === 'winter' ? 'snow' : 'rain']); }
     if (visit.saidWet && !weather.falling && !visit.saidDry) { visit.saidDry = true; caption(WEATHER[season === 'winter' ? 'snowOver' : 'rainOver']); }
-    const sky = mixSky(mixSky(skyAt(visit.hour), MORNING, smooth(visit.morning)), WET, smooth(weather.damp) * 0.85);
+    const sky = inWeather(mixSky(skyAt(visit.hour), MORNING, smooth(visit.morning)), smooth(weather.damp), season === 'winter');
 
     // the frog sits on the lily from dusk, croaking now and then
     const wasVisible = frog.visible;
@@ -951,7 +958,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (telling && (cam.override !== 'talk' || talk0.who !== told)) { if (cam.blend > 0.3) glide = { from: cam.lastPose, t: 0 }; cam.override = 'talk'; talk0 = { who: told, side: null, far: player.mode === 'sitting' ? 4.5 : undefined }; }
     else if (!telling && cam.override === 'talk') { cam.override = player.mode === 'sitting' ? 'bench' : null; if (cam.override) glide = { from: cam.lastPose, t: 0 }; }
     cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
-    const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
+    beside(dt); const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
@@ -960,7 +967,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once
     if (glide) { const t = smooth(Math.min(1, glide.t += dt / (reducedMotion ? 0.15 : 0.9))); if (t >= 1) glide = null; else pose = { pos: v.lerp(glide.from.pos, pose.pos, t), target: v.lerp(glide.from.target, pose.target, t), up: v.norm(v.lerp(glide.from.up, pose.up, t)) }; }
-    cam.lastPose = pose;
+    cam.lastPose = pose; pose = drawIn(pose, dt);
 
     // trees step aside: anything you walk into, or that hides you or the little one, fades (D-017)
     const seen = cam.view === 'planet' ? [] : [surface(player.w.n, player.lift + 1.0)];
@@ -974,6 +981,21 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
     buildFrame(sky, pose);
     return frame;
+  }
+
+  // The everyday lens (D-138): narrower, from further back, so whoever you're looking at stays the size they were and the garden behind them
+  // comes up close, as it does in a photograph of something small. Where a wall's in the way it stays as wide as it needs to. Trees don't
+  // count, since they step aside: minding them made it pull in and out all the way down a path. A view that's held still does keep out of them. Reading
+  // a sign keeps the old lens, because further back your own head's in the way
+  const leaves = p => TREES.some(t => v.len(v.sub(p, v.mul(t.n, RADIUS + t.crown))) < t.reach + 1.3);
+  function drawIn(pose, dt) {
+    const want = cam.view === 'planet' || cam.override === 'waymark' ? 0 : [1, 0.75, 0.5, 0.25].find(k => { const p = everyday(pose, k).pos; return !inTheWay(p) && !(cam.override && TREES.some(t => dist(v.norm(p), t.n) < t.reach * 0.9)); }) || 0;
+    cam.near += (want - cam.near) * Math.min(1, dt * (want < cam.near ? 6 : 0.9)); return everyday(pose, cam.near);
+  }
+  // stood still with the little one to one side of you, the picture makes room for it, slowly. Walking off lets it go again
+  function beside(dt) {
+    const still = player.speed < 0.05 && player.mode === 'free' && !player.auto && cam.view === 'wander' && !cam.override, by = v.sub(surface(hatch.w.n, 0), surface(player.w.n, 0)), off = v.sub(by, v.mul(player.w.n, v.dot(by, player.w.n))), side = v.norm(v.cross(tangent(cam.heading, player.w.n), player.w.n));
+    const want = still && v.len(off) < 2.6 && !leaves(cam.lastPose?.pos || player.w.n) ? Math.max(-0.42, Math.min(0.42, v.dot(off, side) * 0.5)) : 0; cam.aside += (want - cam.aside) * Math.min(1, dt * (still ? 1.1 : 1.6)); cam.shift = Math.abs(cam.aside) < 0.002 ? null : v.mul(side, cam.aside);
   }
 
   // the three of them on the bench, seen from behind, with the pond and the lily beyond

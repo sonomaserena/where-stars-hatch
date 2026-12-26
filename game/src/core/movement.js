@@ -34,13 +34,14 @@ export const toward = (w, p) => tangent(v.sub(p, w.n), w.n);
 
 // The camera keeps its own heading on the tangent plane, carried along as the player walks.
 // It never enters the cottage: it swings round it, nearest side first.
+/** Is there something where the camera would stand? */
+export const inTheWay = p => { const n = v.norm(p), ht = v.len(p) - RADIUS; return inCottage(p, 0.35) || OBSTACLES.some(([q, r, top]) => top && ht < top && dist(n, q) < r + 0.4); };
 export function cameraPose(w, cam) {
   const u = upright(w.n), h = tangent(cam.heading, u);
   const tgt = v.add(v.add(v.mul(w.n, RADIUS + groundRise(w.n)), v.mul(u, cam.lift)), cam.shift || [0, 0, 0]);
   const back = v.mul(h, -Math.cos(cam.pitch)), up = v.mul(u, Math.sin(cam.pitch));
   let pos = v.add(tgt, v.mul(v.add(back, up), cam.distance));
-  const blocked = p => { const n = v.norm(p), ht = v.len(p) - RADIUS; return inCottage(p, 0.35) || OBSTACLES.some(([q, r, top]) => top && ht < top && dist(n, q) < r + 0.4); };
-  for (let i = 1; i <= 12 && blocked(pos); i++) {
+  for (let i = 1; i <= 12 && inTheWay(pos); i++) {
     const a = Math.ceil(i / 2) * 0.26 * (i % 2 ? 1 : -1);
     const hb = v.mul(rotate(h, u, a), -Math.cos(cam.pitch));
     pos = v.add(tgt, v.mul(v.add(hb, up), cam.distance));

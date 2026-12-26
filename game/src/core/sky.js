@@ -12,7 +12,7 @@ export const EVENING = {
 
 // hour, sky colours top to horizon (sRGB hex), light and lantern glow
 const KEYS = [
-  { h: 17.0, sky: ['#9fb0e0', '#c3cdee', '#ecdfe6', '#fbead6'], el: 48, sun: '#fff1dc', si: 1.1, amb: '#dfe3f5', ai: 0.45, glow: 0.25, stars: 0 },
+  { h: 17.0, sky: ['#93a9e0', '#bccaf0', '#ecdfe6', '#fde6c6'], el: 38, sun: '#ffe9c4', si: 1.2, amb: '#cfd7f6', ai: 0.42, glow: 0.25, stars: 0 },
   { h: 18.0, sky: ['#8f9cd6', '#c4b6df', '#f1c6c6', '#ffd6a6'], el: 22, sun: '#ffd2a1', si: 1.0, amb: '#e8d8ea', ai: 0.43, glow: 0.6, stars: 0 },
   { h: 18.6, sky: ['#5f649b', '#9a8cc4', '#e1a8b8', '#f6bf98'], el: 10, sun: '#ffb994', si: 0.72, amb: '#c2b8de', ai: 0.42, glow: 1, stars: 0.2 },
   { h: 19.4, sky: ['#3b3e74', '#5f5e98', '#9f86b5', '#d69fa8'], el: 40, sun: '#c9cdf5', si: 0.5, amb: '#9a9ad0', ai: 0.42, glow: 1.15, stars: 0.7 },
@@ -46,6 +46,11 @@ export function skyAt(hour) {
 export const MORNING = { sky: ['#a7c4ec', '#cddcf3', '#f4e6dc', '#ffefcf'], el: 14, sun: '#ffe7c6', si: 1.05, amb: '#e3e9f6', ai: 0.5, glow: 0.05, stars: 0 };
 // A wet or snowy day, as the Nest was painted reading through one. weather.js says when
 export const WET = { sky: ['#6f7b94', '#8c97ad', '#a9b2c4', '#b9bfcb'], el: 46, sun: '#d5daea', si: 0.62, amb: '#c2cbe4', ai: 0.62, glow: 0.62, stars: 0 };
+// Snow has a light of its own (D-138): a low honey sun through the cloud, lavender in the shade, and the lamps already lit. Under the rain's
+// grey, the snow, the sky and everybody in it came out the same brightness
+export const SNOWY = { sky: ['#8492c8', '#aeb0d8', '#e2c6d2', '#f8d8ae'], el: 24, sun: '#ffe9cd', si: 1.12, amb: '#a9b4ee', ai: 0.55, glow: 0.96, stars: 0 };
+/** What a wet or snowy day does to the light. damp: 0 to 1. After dark the snow leaves the night as it is */
+export const inWeather = (s, damp, cold) => mixSky(s, cold ? SNOWY : WET, damp * 0.85 * (cold ? 1 - 0.85 * smooth((s.hour - 17.9) / 1.3) : 1));
 export function mixSky(s, m, t) {
   if (t <= 0) return s;
   const k = (x, y) => x + (y - x) * t;

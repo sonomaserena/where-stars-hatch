@@ -1325,3 +1325,17 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Look here** only appears when you tap your own doll, and keeps apart from tap to focus.
 - **Look Closer** keeps the whole face sharp at its closest, and Button has air above his head. The rest of it, both backgrounds included, is as it was.
 - **Found on the way.** Photo mode's own messages had never been seen, because the garden's captions are hidden there.
+
+## D-138 · The better look is the game itself
+
+**December 26, 2026. Founder direction.** D-136 and D-137 put the portrait look inside Photo mode. Serena: "I meant for a better looking game not a better looking photo mode." Gemini, ChatGPT and Momo each sent an independent recommendation, Claude joined them into one, and she approved it from before-and-after pictures of ordinary play. How it works: [camera-interior.md](camera-interior.md#the-look-of-ordinary-play).
+
+- **Everything here is on all the time, with nothing to choose.** Photo opens on exactly what you were looking at. This replaces the part of D-137 where it chose a lens and a soft background for you. Both are still under Adjust.
+- **Snow has its own light.** It had borrowed the rain's grey. Now there's a low honey sun, lavender shade and lit windows. Rain is unchanged, and clear afternoons are a little warmer.
+- **The doll is lit from behind as well as in front.** ChatGPT's point: you mostly see the back of them. The evening face light from D-137 is always on, and a thin edge of sun, moon or firelight runs along their hair and shoulders. It goes by the roundness of the whole head, because going by each curl looked like frost.
+- **Weight and distance.** The doll has soft shade underfoot, as the hatchlings did, and what's far off fades a little into the sky.
+- **One closer lens, 41° for 50°,** standing further back so everybody stays the size they were. Momo's lens that changes as you slow down was left out, because it would fidget. When you stand still, the picture makes room for the little one.
+- **Evenings in the cottage gather round the fire.** The hearth's glow reached the loft and turned everything the same amber.
+- **Left out:** blur while you walk, grain, and one filter over everything, which wouldn't reach the sky or the hatchlings.
+- **Found on the way.** Tap a sign while standing in front of it and your own head hid it. The camera reads it past your shoulder now.
+- **Not known yet:** how smoothly it runs on her iPhone and iPad. On the test machine it draws about as many things as before.

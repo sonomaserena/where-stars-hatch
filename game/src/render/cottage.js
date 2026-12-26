@@ -27,6 +27,8 @@ const WARM = {
 export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air }) {
   const F = COTTAGE_FRAME, q = basisQuat(F.u, F.f), plot = new pc.Entity('the cottage’s plot'), middle = v.add(F.o, v.mul(F.u, 2.6)), breath = () => new Promise(r => setTimeout(r, 0)); plot.setPosition(...F.o); plot.setRotation(new pc.Quat(...q)); app.root.addChild(plot);
   let inner = null, outer = null, house = null, pack = null, season = 'summer', key = '', level = 0, showing = true, furnishing = null, made = false;
+  const WIDE = 6.5, CLOSE = 4.3, HANGS = [[-0.2, 2.0, 1.2], [-0.1, 1.0, -0.8]];      // how far the hearth's glow reaches and where it comes from: the whole house by day, and in the evening only the rug and the chairs, so the corners and the loft go blue
+  let hung = 0; const hang = (G, e) => { if (e === hung) return; hung = e; G.hearth.light.range = WIDE + (CLOSE - WIDE) * e; G.hearth.setLocalPosition(...HANGS[0].map((x, i) => x + (HANGS[1][i] - x) * e)); };
   const GLOW = new pc.Color(1, 0.76, 0.56);      // the hearth's bounce, off cream felt: warm, but the walls stay cream
   const sited = o => ({ ...o, at: place(F, o.at[0], FLOOR + o.at[1], o.at[2]) });
   // the Starpost is past the level ground, so it stands up from the planet more than from the house
@@ -58,7 +60,8 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
       const sight = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))) + Math.acos(RADIUS / (RADIUS + TOP)) + 5 / RADIUS, seen = !!stage || Math.acos(Math.min(1, v.dot(v.norm(eye), COTTAGE.n))) < sight; if (seen !== showing) { showing = seen; plot.enabled = seen; } if (!seen) return;
       const roofless = !!stage && stage.roof <= 0.01, want = [hour, bare, waiting, mailbox, washroom, cupboard, ajar, !!stage, roofless].join(); if (want !== key) { key = want; house.show({ state: hour, season, opened: !!stage, bare, waiting, mailbox, washroom, cupboard, ajar, roofless }); }
       house.fade(stage ? stage.roof : null); const next = Math.min(stage ? 1 : 3, weightAt(v.len(v.sub(eye, middle)), fov, level)); house.tuck(stage ? bed : 0, breath); if (next !== level) { level = next; house.weight(level); }
-      if (stage && house.furnished) { const G = house.parts, e = hour === 'twilight' ? 1 : 0, [day, dusk] = INDOORS.hearth; G.hearth.light.intensity = day + (dusk - day) * e; G.hearth.light.color = GLOW; G.fire.light.intensity = 1.5 + 0.5 * e; }      // the fire does more of the work once you're in
+      if (stage && house.furnished) { const G = house.parts, e = hour === 'twilight' ? 1 : 0, [day, dusk] = INDOORS.hearth; G.hearth.light.intensity = day + (dusk - day) * e; G.hearth.light.color = GLOW; hang(G, e); G.fire.light.intensity = 1.5 + 0.5 * e; G.upstairs.light.intensity = 0.9 - 0.55 * e; G.fire.light.range = 3.2 + 1.3 * e; }      // the fire does more of the work once you're in
+      else if (!stage && hung) hang(house.parts, 0);
       outer?.set(stage ? 0 : glow); inner?.set(stage ? 0.55 + 0.45 * glow : 0); house.step(dt, camera, false, quiet);
     },
     /** the lamps the little one's coat catches indoors */

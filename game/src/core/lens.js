@@ -3,7 +3,7 @@
 import { v } from './math.js';
 
 /** How wide each lens sees, top to bottom, in degrees. A portrait lens is narrow, so a face keeps its own shape close to. */
-export const LENS = { wide: 50, portrait: 32 };
+export const LENS = { wide: 50, everyday: 41, portrait: 32 };
 const half = deg => Math.tan(deg * Math.PI / 360), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
 
 // ---------- film ----------
@@ -25,11 +25,13 @@ export function develop(c, film, k = 1) {
 }
 
 // ---------- the lens ----------
+/** The lens the game is played through (D-138). It stands back as it narrows, so what it's pointed at stays the same size. k: 0 wide, 1 everyday */
+export function everyday(pose, k = 1) { const t = mix(half(LENS.wide), half(LENS.everyday), k); return { ...pose, pos: v.add(pose.target, v.mul(v.sub(pose.pos, pose.target), half(LENS.wide) / t)), fov: 2 * Math.atan(t) * 180 / Math.PI }; }
 /** The same camera with a narrower lens. It stays where it's standing and only turns, never so far that it sees past the edges of the wide
  *  picture, so a wall or a hedge that wasn't in the way can't be. toward: a place to point at, or a held aim [x, y]. k: 0 wide, 1 portrait */
 export function throughLens(pose, toward, aspect, k) {
-  const fov = 2 * Math.atan(mix(half(LENS.wide), half(LENS.portrait), k)) * 180 / Math.PI; if (k <= 0) return { ...pose, fov: LENS.wide, aim: [0, 0] };
-  const f = v.norm(v.sub(pose.target, pose.pos)), r = v.norm(v.cross(f, pose.up)), u = v.cross(r, f), t = half(LENS.wide), room = 1 - half(fov) / t;
+  const now = pose.fov || LENS.wide, fov = 2 * Math.atan(mix(half(now), half(LENS.portrait), k)) * 180 / Math.PI; if (k <= 0) return { ...pose, fov: now, aim: [0, 0] };
+  const f = v.norm(v.sub(pose.target, pose.pos)), r = v.norm(v.cross(f, pose.up)), u = v.cross(r, f), t = half(now), room = 1 - half(fov) / t;
   let aim = toward?.length === 2 ? toward : [0, 0];
   if (toward?.length === 3) { const d = v.sub(toward, pose.pos), z = v.dot(d, f); if (z > 0.1) aim = [v.dot(d, r) / (z * t * aspect), v.dot(d, u) / (z * t)]; }
   aim = aim.map(x => clamp(x, -room, room));
@@ -46,7 +48,7 @@ export function setting(pose, aspect, who, ground = 0) {
   // somebody round the far side of the little planet isn't in the picture, however near they'd be in a straight line
   const over = w => { const head = v.add(w.at, v.mul(w.up, w.tall * 0.4)), d = v.sub(head, pose.pos), k = Math.min(1, Math.max(0, -v.dot(pose.pos, d) / v.dot(d, d))); return v.len(v.add(pose.pos, v.mul(d, k))) > ground; };
   const look = (p, fov) => { const f = v.norm(v.sub(pose.target, pose.pos)), way = v.norm(v.sub(p.target || pose.target, pose.pos)), r = v.norm(v.cross(way, pose.up)), u = v.cross(r, way), t = half(fov); return q => { const d = v.sub(q, pose.pos), z = v.dot(d, way); return [v.dot(d, r) / (z * t * aspect), v.dot(d, u) / (z * t), z, v.dot(f, way)]; }; };
-  const wide = look(pose, LENS.wide), t = half(LENS.wide), seen = who.filter(over).map(w => { const [x, y, z] = wide(w.at); return { w, z, x, y, size: w.tall / (2 * z * t), rx: w.r / (z * t * aspect), ry: w.tall / 2 / (z * t) }; }).filter(s => s.z > 0.3 && Math.abs(s.x) - s.rx < 1 && Math.abs(s.y) - s.ry < 1 && s.size > ALONE.seen);
+  const wide = look(pose, pose.fov || LENS.wide), t = half(pose.fov || LENS.wide), seen = who.filter(over).map(w => { const [x, y, z] = wide(w.at); return { w, z, x, y, size: w.tall / (2 * z * t), rx: w.r / (z * t * aspect), ry: w.tall / 2 / (z * t) }; }).filter(s => s.z > 0.3 && Math.abs(s.x) - s.rx < 1 && Math.abs(s.y) - s.ry < 1 && s.size > ALONE.seen);
   if (seen.length !== 1 || seen[0].size < ALONE.big) return { portrait: false, focus: false, id: null };
   const { w } = seen[0], near = throughLens(pose, w.at, aspect, 1), see = look(near, near.fov), whole = [1, -1].every(k => Math.abs(see(v.add(w.at, v.mul(w.up, k * w.tall / 2)))[1]) < ALONE.air) && [1, -1].every(k => Math.abs(see(v.add(w.at, v.mul(v.norm(v.cross(v.sub(w.at, pose.pos), w.up)), k * w.r)))[0]) < ALONE.air);
   return { portrait: whole, focus: true, id: w.id };
