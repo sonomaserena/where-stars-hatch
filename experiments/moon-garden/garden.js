@@ -27,13 +27,13 @@ export function garden({surface,dye,batch,felt}) {
   let seed=51;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
   const soft=(x,n)=>Math.sign(x)*pow(abs(x),n);
-  function puff(rows=8,cols=12,shape=(x,y,z)=>[x,y,z],power=1) {
+  function puff(rows=8,cols=12,shape=(x,y,z)=>[x,y,z],power=1,fibres=false) {
     return surface(rows,cols,(u,v)=>{
       const a=(u-.5)*PI,b=v*2*PI,r=soft(cos(a),power);
-      return shape(r*cos(b),soft(sin(a),power),r*sin(b));
-    });
+      return shape(r*cos(b),soft(sin(a),power),r*sin(b),u,v);
+    },fibres);
   }
-  const ball=puff(7,10),small=puff(4,6),blade=puff(3,4);
+  const ball=puff(8,12),small=puff(4,6),blade=puff(3,4);
   // Round the edges in section before bending the whole plank round the bed.
   function plank(depth,h,width,radius,bevel=.012,taper=0) {
     return surface(7,32,(u,v)=>{
@@ -42,27 +42,31 @@ export function garden({surface,dye,batch,felt}) {
       const inset=[b,b,b*.3,0,0,b*.3,b,b][i];
       const a=v*PI*2,k=(i===0||i===7)?.001:1-taper*(1-y/h);
       const x=k*soft(cos(a),.19)*(depth/2-inset),z=k*soft(sin(a),.55)*(width/2-inset);
-      return radius?[(radius+x)*cos(z/radius),y,(radius+x)*sin(z/radius),z*2,y+x]:
-        [x,y,z,z*3,y+x];
+      const edge=.76+.24*Math.min(1,(width/2-abs(z))*28);
+      return radius?[(radius+x)*cos(z/radius),y,(radius+x)*sin(z/radius),z,y+x,edge*(.64+.36*y/h)]:
+        [x,y,z,y,z+x,edge];
     });
   }
   const wood=dye('#997558','WOOD_PAINTED'),peg=dye('#805135','WOOD_PAINTED');
   const green=dye('#8F825E','WOOD_PAINTED'),gold=dye('#F3980E'),snow=dye('#fff7ed');
   const moss=dye('#906F11','MOSS_TERRAIN'),rock=dye('#90705E','STONE_COBBLE');
-  const earth=dye('#7D4A2F','STONE_COBBLE',3),grass=dye('#98ad57','MOSS_TERRAIN',4);
+  const earth=dye('#7D4A2F','STONE_COBBLE',3),grass=dye('#93a046','MOSS_TERRAIN',10);
   const batches=[],winter=[],moving=[],scale=[];
   function add(mesh,mat,n,list=batches,shadow=true){
     const draw=batch(mesh,mat,n,shadow);list.push(draw);return draw;
   }
-  const disc=(r,h,wave=0)=>puff(12,48,(x,y,z)=>{
+  const disc=(r,h,wave=0)=>puff(16,48,(x,y,z,u,v)=>{
     const k=r*(1+wave*sin(8*x+2*z)*cos(7*z));
-    return [k*x,h*y,k*z,x*r,z*r];
-  },.16);
+    return [k*x,h*y,k*z,x*r+.04*y,z*r+.03*y,.7+.30*y];
+  },.4);
   add(disc(D.middle,D.proud+.026,.022),dye('#F0BCA1','STONE_COBBLE',2),1)(pose(0,soil-.026));
   add(disc(D.middle,.026,.024),snow,1,winter)(pose(0,soil+D.proud+.014));
-  add(surface(30,96,(u,v)=>{
+  add(surface(54,192,(u,v)=>{
     const a=2*PI*v,r=(inside+.03)*(1-u),x=r*cos(a),z=r*sin(a);
-    return [x,soil+.005*sin(x*17)*cos(z*12),z,x,z];
+    const side=abs(sin(a*6)),contact=Math.min(1,Math.max(0,Math.min(r-D.middle,inside-r))*9);
+    const grain=.8+.18*rand();
+    return [x,soil+.005*sin(x*17)*cos(z*12)+.009*(rand()-.5),z,x,z,
+      grain*(.45+.55*contact)*(.54+.46*Math.min(1,side*3))];
   }),earth,1)(pose());
   const crumbs=add(blade,earth,520,batches,false),dust=add(small,snow,120,winter,false);
   for(let i=0;i<520;i++){
@@ -77,33 +81,50 @@ export function garden({surface,dye,batch,felt}) {
   const cap=add(plank(D.wall,.043,arc,rail,.02),snow,12,winter);
   const dowel=add(puff(6,10,undefined,.45),peg,24);
   const cord=add(surface(10,72,(u,v)=>{
-    const a=u*PI*2,r=.022+.0035*sin(a*3-v*PI*34);
-    return [D.middle-.08+v*(inside-D.middle+.095),r*cos(a),r*sin(a),v,u*.24];
+    const a=u*PI*2,r=.027+.0045*sin(a*3-v*PI*28);
+    return [D.middle-.08+v*(inside-D.middle+.095),r*cos(a)-.039*Math.max(0,1-v*9),r*sin(a),v,u*.18,.82+.18*sin(a*3-v*PI*28)];
   }),dye('#A29864','YARN_BRAID',2),12);
   for(const {angle:a} of plots){
     rim(ring(a,0,0));cap(ring(a,0,D.height-.009));
     for(const s of [-1,1])dowel(child(ring(a+s*12,rail,D.height),0,0,0,0,0,0,.032,.017,.032));
     cord(ring(a+15,0,soil+.015));
   }
-  const cobble=puff(10,14,(x,y,z)=>{
-    const k=1+.053*sin(5*z+2*x)*cos(4*y+x);
-    return [x*k,y*k,z*k];
-  },.69);
+  // Each moss crown follows its stone. Break its hem into scallops
+  // and sprout tiny loops along its silhouette.
+  const cobble=puff(12,18,(x,y,z,u,v)=>{
+    const k=1+.065*sin(5*z+2*x)*cos(4*y+x)+.024*sin(10*z-9*y);
+    return [x*k,y*k,z*k,u*.52,v,.66+.27*y+.09*cos(7*x+4*z)];
+  },.74);
   const stones=add(cobble,rock,22),flats=add(disc(.19,.102),rock,2);
-  const patches=add(ball,moss,120),frost=add(ball,snow,24,winter);
+  const blanket=add(surface(10,32,(u,v)=>{
+    const a=v*PI*2,r=(1-u)*(.84+.085*cos(a*5)+.061*sin(a*9));
+    const x=r*cos(a),z=r*sin(a),y=pow(1-pow(r,2/.74),.37);
+    const fleck=sin(13*x+7*z)*cos(17*z-3*x);
+    return [x,y+.083+.041*fleck-.27*pow(1-u,17),z,x*.15,z*.15,
+      (.73+.21*fleck+.17*cos(7*x))*(.38+.62*Math.min(1,u*6))];
+  }),moss,22);
+  const fuzz=add(puff(3,4,(x,y,z,u,v)=>[x,y,z,.03*u,.07*v,.71+.29*y]),moss,2200,batches,false),frost=add(ball,snow,24,winter);
   const footAngle=13.8;
   for(let i=0;i<24;i++){
     const flat=i===1||i===23,a=flat?(i===1?1:-1)*footAngle:i*15;
-    const h=flat?.102:.119+.056*rand(),w=(D.outer-D.rim)/2+.014;
+    const h=flat?.102:.127+.052*rand(),w=(D.outer-D.rim)/2+.014;
     const p=ring(a,rear,h-.014);
     if(flat)flats(child(p,0,0,0,0,0,0,1,1,1.34));
-    else stones(child(p,0,0,0,0,rand()*20-10,0,w,h,.248+.037*rand()));
-    const side=rand()-.5;
-    if(!flat)for(let j=0;j<5;j++){
-      const z=side*.2+(rand()-.5)*.16,x=rand()*.18-.09;
-      patches(child(p,x,h*(.94-7*z*z-13*x*x),z,0,rand()*40,0,.076+rand()*.068,.033+rand()*.027,.092));
+    else {
+      const stone=child(p,0,0,0,0,rand()*24-12,0,w,h,.244+.042*rand());
+      stones(stone);
+      const reach=.86+rand()*.21;
+      const patch=child(stone,0,0,0,rand()*24-12,rand()*360,rand()*24-12,reach,1,reach);
+      blanket(patch);
+      for(let j=0;j<96;j++){
+        const a=2*PI*rand(),r=Math.sqrt(rand())*(.8+.085*cos(a*5)+.061*sin(a*9));
+        const x=r*cos(a),z=r*sin(a);
+        const y=pow(1-pow(r,2/.74),.37)+.079+.041*sin(13*x+7*z)*cos(17*z-3*x);
+        const k=.035+.051*rand();
+        fuzz(child(patch,x,y,z,rand()*35,rand()*360,rand()*32,k,k*1.21,k*.86));
+      }
     }
-    frost(child(p,0,h+(flat?0:.036),0,0,0,0,.17,.061,.223));
+    frost(child(p,0,h+(flat?0:.034),0,0,0,0,.181,.083,.228));
   }
   const leg=(start,r)=> {
     const draw=add(plank(.098,D.seat-.065-start,.1,0,.009,.22),green,2);
@@ -115,37 +136,52 @@ export function garden({surface,dye,batch,felt}) {
     add(plank(.202,.065,D.bench*r/benchR,r),green,1)(pose(0,D.seat-.065));
     add(plank(.2,.047,D.bench*r/benchR,r,.02),snow,1,winter)(pose(0,D.seat-.005));
   }
+  // Round the back as one arch, leaving the saw cuts open.
   const slat=add(plank(.063,1,.132,0,.012),green,9),wear=add(ball,wood,42);
-  const crest=add(ball,snow,9,winter);
+  const crown=(u,v,snowy)=>{
+    const z=(u-.5)*1.29,a=-v*2*PI;
+    const y=D.crest-.157*(z/.645)**2;
+    const r=rear+soft(cos(a),.58)*(snowy?.055:.046);
+    return [r*cos(z/rear),y+(snowy?.038:0)+soft(sin(a),.58)*.032,r*sin(z/rear),z,.06*v];
+  };
+  add(surface(40,12,(u,v)=>crown(u,v,false)),wood,1)(pose());
+  add(surface(40,12,(u,v)=>crown(u,v,true)),snow,1,winter)(pose());
+
   for(let i=-4;i<=4;i++){
-    const a=i*.14/rear/rad,h=D.crest-D.seat-.14*(i/4)**2;
+    const a=i*.14/rear/rad,h=D.crest-D.seat-.12*(i/4)**2;
     const p=ring(a,rear,D.seat);
     slat(child(p,0,0,0,0,0,0,1,h,1));
-    crest(child(p,0,h,0,i*4,0,0,.049,.037,.09));
+
     for(let j=0;j<4;j++)wear(child(p,-.03,rand()*(h-.08)+.04,(j%2?1:-1)*.053,0,0,0,.003,.012+rand()*.027,.006));
   }
   const emblem=add(ball,gold,6),face=pose(rear-.045,D.seat+.27,0,0,-90);
   for(let i=0;i<5;i++)emblem(child(child(face,0,0,0,0,0,i*72),0,.077,0,0,0,0,.045,.068,.026));
   emblem(child(face,0,0,.024,0,0,0,.047,.047,.03));
 
-  // Meadow with a clear walking circle, a few low stitched tufts and the path to the east.
-  add(surface(30,30,(u,v)=>[32*v-16,0,32*u-16,u*24,v*24]),grass,1,batches,false)(pose());
-  const tuft=add(blade,grass,1350,batches,false);
-  for(let i=0;i<450;i++){
-    const p=ring(rand()*360,D.outer+rand()*3.6,0);
-    for(let j=-1;j<=1;j++)tuft(child(p,j*.024,.022,0,0,0,-j*36,.016,.028+rand()*.038,.019));
-  }
-  // The edge of the meadow is beyond the apron. Leave a gap for the path.
-  const bank=add(small,grass,230,batches,false);
-  const wild=[add(small,dye('#F3DAAA'),230,batches,false),add(small,dye('#C68397'),230,batches,false)];
-  for(let i=0;i<230;i++){
-    const p=ring(25+rand()*310,D.outer+D.apron+.36+rand()*1.6,0);
-    const h=.08+rand()*.22;
-    bank(child(p,0,0,0,0,rand()*180,0,.37,h,.3));
-    for(let j=0;j<2;j++)wild[j](child(p,rand()*.17-.08,h*.93,rand()*.13,0,0,0,.043,.058,.044));
+  // Soft contact ring under the skirt, with the cottage lawn's UV scale.
+  add(surface(92,112,(u,v)=>{
+    const a=-v*2*PI,r=u*5+Math.max(0,u-.85)**2*850,x=r*cos(a),z=r*sin(a);
+    const shade=.35+.65*Math.min(1,Math.max(0,(r-2.01)*4));
+    return [x,0,z,.12*x,-.12*z,shade*(.89+.08*sin(x*4+z)*cos(z*3)+rand()*.12)];
+  }),grass,1,batches,false)(pose());
+  // A soft scalloped hedgerow at the horizon. Leave the eastern path open.
+  const hedge=puff(6,10,(x,y,z,u,v)=>{
+    const w=1+.08*cos(8*z+3*y)*sin(6*x);
+    return [x*w,y*w,z*w,u,v,.53+.41*y+.08*cos(9*x)];
+  });
+  const thicket=add(hedge,grass,208,batches,false);
+  for(let i=0;i<52;i++){
+    const a=26+i*6;
+    const d=6.1+rand()*1.9,h=1+rand()*1.62;
+    const p=ring(a,d,0);
+    thicket(child(p,0,-.46,0,0,a,0,1.64,h,1.8));
+    for(let j=0;j<3;j++){
+      const r=.48+rand()*.59;
+      thicket(child(p,-1.26-rand()*.61,0,j*.57-.49,0,rand()*360,0,r,r*(.67+rand()*.47),r));
+    }
   }
   const path=add(disc(.32,.05,.07),rock,8);
-  for(let i=0;i<8;i++)path(pose(D.outer+D.apron+.36+.5*i,0,1.3*sin(i*.51),0,i*43,0,1,1,1.27));
+  for(let i=0;i<8;i++)path(pose(D.outer+D.apron+.36+.5*i,0,-.25*i+.18*sin(i),0,i*43,0,1,1,1.27));
   const doll=add(ball,dye('#B46354'),7,scale),bunny=add(ball,dye('#F3D6B4'),6,scale);
   const person=ring(220,D.outer+.52,0),rabbit=anchors.hatchling;
   function proxy(draw,p,height,parts){
@@ -164,11 +200,20 @@ export function garden({surface,dye,batch,felt}) {
   const stemDye=dye('#6E7F43'),thread=dye('#C8C67B');
   const mound=add(puff(10,16,(x,y,z)=>[x,y-.32*Math.exp(-22*(x*x+z*z)),z]),earth,12,moving);
   const stalk=add(puff(6,8,undefined,.28),stemDye,36,moving);
-  const leaf=add(puff(7,10,(x,y,z)=>[x*(1-.21*y),y,z]),stemDye,48,moving);
+  const leaf=add(puff(8,12,(x,y,z,u,v)=>[x*(1-.24*y),y,z+.31*x*x,u*.27,v*.37,.81+.19*y]),stemDye,48,moving);
   const vein=add(blade,thread,240,moving,false);
-  const petal=puff(8,10,(x,y,z)=>[x*(1+.17*y),y,z>0?z*(1-.23*Math.exp(-24*x*x)):z]);
+  // Cup the tips toward the light. A pinched fold runs from the
+  // gathered root into the petal, fading out before its round end.
+  const petal=puff(12,20,(x,y,z,u,v)=>{
+    const crease=Math.exp(-32*x*x)*Math.max(0,z)*(.85-.53*y);
+    const edge=1+.035*sin(9*x+y*3)+.024*cos(7*y+z);
+    return [x*(1+.23*y)*edge,y+.027*sin(5*x)*z,
+      z-.42*crease+.32*y*y+.14*x*x,u*.29,v*.58,
+      (.84+.17*y-.26*crease+.04*sin(11*y+7*z))];
+  },.88,true);
   const petals=Object.fromEntries(dyeBook.map(c=>[c,add(petal,dye(c),20,moving)]));
-  const button=add(ball,gold,24,moving),stitch=add(small,dye('#FFD573'),144,moving,false);
+  const button=add(puff(9,18,(x,y,z,u,v)=>[x,y,z+.05*cos(x*11)*cos(y*12),u*.22,v*.33,.85+.15*z]),gold,24,moving);
+  const stitch=add(small,dye('#FFD573'),384,moving,false);
   const bud=add(puff(10,12,(x,y,z)=>[x*(1-.32*y),y,z]),stemDye,12,moving);
   function flower(p,color,open){
     const draw=petals[color];
@@ -177,27 +222,31 @@ export function garden({surface,dye,batch,felt}) {
       bud(child(p,0,0,0,0,0,0,.064*k,.098*k,.064*k));
     }
     for(let j=0;j<5;j++){
-      const axis=child(p,0,0,0,0,0,j*72);
-      draw(child(axis,0,.099*open,.092*(1-open),77*(1-open)+7,0,0,
-        .021+.045*open,.035+.055*open,.021+.023*open));
+      const axis=child(p,0,0,0,0,0,j*72+2*sin(j*4));
+      draw(child(axis,0,.107*open,.09*(1-open),78*(1-open)+4*cos(j*3),0,0,
+        .021+.059*open,.035+(.062+.005*cos(j))*open,.021+.028*open));
     }
     if(open>.02){
-      button(child(p,0,0,.04*open,0,0,0,.065*open,.065*open,.049*open));
-      for(let i=0;i<6;i++)stitch(child(child(p,0,0,0,0,0,60*i),0,.032*open,.081*open,0,0,0,.005*open,.011*open,.005*open));
+      button(child(p,0,0,.046*open,0,0,0,.072*open,.072*open,.052*open));
+      for(let i=0;i<16;i++){
+        const d=Math.sqrt(i/16)*.061;
+        stitch(child(child(p,0,0,0,0,0,137.5*i),0,d*open,
+          (.046+.052*Math.sqrt(1-(d/.072)**2))*open,-25,0,23,.004*open,.009*open,.004*open));
+      }
     }
   }
   function grow(stages,time,age,motion){
     plots.forEach(({angle,color},i)=>{
       const stage=stages[i];
       if(!stage)return;
-      const p=ring(angle,D.plant+.049*sin(i*12),soil);
+      const p=ring(angle+1.9*cos(i*7),D.plant+.089*sin(i*11),soil);
       mound(child(p,0,0,0,0,0,0,.144,.061+(stage===1?.021*Math.exp(-6*age):0),.14));
       if(stage===1)return;
       const sway=motion===1?4*sin(time*1.7+i*2.4):0;
-      const root=child(p,0,.024,0,0,-49+angle+10*sin(i*7),sway);
+      const root=child(p,0,.024,0,0,-58+angle+22*sin(i*7),sway);
       const t=Math.min(1,age/1.65),open=motion===2?t*t*(3-2*t):stage===3?0:1;
       const fork=stage===5 && motion!==2;
-      const h=stage===2?.093:fork?.277:.352+.111*open+.034*sin(i*5);
+      const h=stage===2?.093:fork?.223+.037*sin(i*4):.29+.089*open+.057*sin(i*5);
       stalk(child(root,0,h/2,0,0,0,0,.022,h/2+.01,.022));
       for(const s of [-1,1])for(let j=0;j<(stage===2?1:2);j++){
         const base=child(root,0,(stage===2?.065:.093+j*.129)+s*.009,0,0,j?30:-12,s*57);
@@ -208,10 +257,11 @@ export function garden({surface,dye,batch,felt}) {
       }
       if(stage===2)return;
       if(fork)for(const s of [-1,1]){
-        const arm=child(root,0,h-.015,0,0,0,-s*(s===1?49:35)),len=s===1?.265:.342;
-        stalk(child(arm,0,len/2,0,0,0,0,.018,len+.006,.018));
-        flower(child(arm,0,len,0,-47,s*9,s*41),color,1);
-      }else flower(child(root,0,h,0,-90+open*43,0,i*17),color,open);
+        const angle=s*(s===1?52:34),arm=child(root,0,h-.015,0,0,0,-angle),len=s===1?.263:.367;
+        stalk(child(arm,0,len/2,0,0,0,0,.018,len/2+.006,.018));
+        const head=child(root,len*sin(angle*rad),h-.015+len*cos(angle*rad),0,-46+s*6,s*9);
+        flower(child(head,0,0,0,0,0,i*31+s*17),color,1);
+      }else flower(child(child(root,0,h,0,-90+open*(43+6*cos(i*5))),0,0,0,0,0,i*17),color,open);
     });
     moving.forEach(b=>b.flush());
   }
@@ -221,7 +271,7 @@ export function garden({surface,dye,batch,felt}) {
     const cold=season===3;
     winter.forEach(b=>b.show(cold));
     scale.forEach(b=>b.show(show));
-    felt.applyTint(grass,['#98AD57','#ABAA49','#C07C3C','#EBE7F1'][season]);
+    felt.applyTint(grass,['#869C48','#9B9F40','#C07C3C','#EBE7F1'][season]);
   }
   return {grow,dress};
 }

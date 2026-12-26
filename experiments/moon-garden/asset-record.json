@@ -38,7 +38,7 @@
     },
     "geometry": {
       "status": "pass",
-      "note": "Finite mesh samples and batch capacities checked. Plan, join and flower views inspected. Stem radius corrected after close-up review.",
+      "note": "Finite mesh samples and batch capacities checked. Plan, join and flower views inspected. Stem and fork lengths corrected. Reviewed the curved back, moss coverage and cord burial in the revised scene.",
       "evidence": [
         "experiments/moon-garden/check.mjs",
         "experiments/moon-garden/README.md"

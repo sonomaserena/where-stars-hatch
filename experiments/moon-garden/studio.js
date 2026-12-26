@@ -3,6 +3,9 @@ import {createFelt} from '../../game/src/look/felt.js';
 import {woolTile} from '../../game/src/render/felt.js';
 import {storybookRig} from '../../game/src/look/storybookRig.js';
 
+import {surroundings} from './surroundings.js';
+import {fabrics} from './cloth.js';
+
 export const V = (...p) => new pc.Vec3(...p);
 export const pose = (x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1) =>
   new pc.Mat4().setTRS(V(x,y,z), new pc.Quat().setFromEulerAngles(rx,ry,rz), V(sx,sy,sz));
@@ -24,25 +27,48 @@ export async function studio(canvas) {
     maps[name]=t;
   }));
   felt.snowMaps(maps['tex_snow_overlay_normal.jpg'],maps['tex_snow_overlay_roughness.jpg']);
-  felt.wool(new pc.Texture(device,{width:512,height:512,levels:[woolTile(512)],anisotropy:4}));
-  function dye(color,type='FELT_BODY',tile=1) {
-    const m=felt.make('MAT_'+type,{color,uv:0,maps,tile:type==="FELT_BODY"?.28:tile,snow:0});
-    if(type==="FELT_BODY")m.setParameter("uFleck",1.2);
-    m.gloss=Math.max(.88,m.folk.roughness)/m.folk.mean;
-    m.update();
+  felt.wool(new pc.Texture(device,{width:1024,height:1024,levels:[woolTile(1024)],anisotropy:4}));
+  const options=new Map();
+  function make(id,opts){
+    const m=felt.make(id,{maps,...opts});
+    options.set(m,[id,opts]);
     return m;
   }
+  const scene=await surroundings(app,make,maps,rig,camera);
+  const recipes=Object.fromEntries(Object.entries(scene.cloths).map(([k,m])=>[k,options.get(m)]));
+  const dye=fabrics(pc,device,make,recipes);
+  app.scene.fog.start=11;app.scene.fog.end=23;
+  rig.sun.light.normalOffsetBias=.012;
+  rig.sun.light.shadowDistance=14;
   // A rectangular patch. The first tangent crossed with the second faces out.
-  function surface(rows,cols,point) {
-    const p=[],uv=[],idx=[],mesh=new pc.Mesh(device);
+  function surface(rows,cols,point,fibres=false) {
+    const p=[],uv=[],idx=[],colors=[],mesh=new pc.Mesh(device);
     for(let i=0;i<=rows;i++) for(let j=0;j<=cols;j++){
       const u=i/rows,v=j/cols,k=p.length/3,l=k+cols+1;
-      const [x,y,z,s=u,t=v]=point(u,v);
-      p.push(x,y,z); uv.push(s,t);
+      const [x,y,z,s=u,t=v,shade=1]=point(u,v);
+      p.push(x,y,z); uv.push(s,t); colors.push(shade,shade,shade,1);
       if(i<rows && j<cols) idx.push(k,l,l+1,k,l+1,k+1);
     }
-    mesh.setPositions(p); mesh.setNormals(pc.calculateNormals(p,idx));
-    mesh.setUvs(0,uv); mesh.setIndices(idx); mesh.update();
+    const normals=Array.from(pc.calculateNormals(p,idx));
+    // Short wisps share the petal mesh and its instance transform. Follow
+    // the surface tangent so the threads catch light along the silhouette.
+    if(fibres){
+      for(let i=0;i<135;i++){
+        const u=.09+.82*((i*.6180339)%1),v=(i*.33497)%1;
+        const [x,y,z,s,t]=point(u,v),[a,b,c]=point(u+.023,v+.007*Math.cos(i));
+        const k=p.length/3,sign=i%2?1:-1;
+        const j=3*(Math.round(u*rows)*(cols+1)+Math.round(v*cols));
+        const nx=normals[j],ny=normals[j+1],nz=normals[j+2];
+        p.push(x,y,z,x+.014*sign,y+.013,z-.013,
+          a+.065*nx,b+.042*ny,c+.065*nz);
+        for(let m=0;m<3;m++){
+          normals.push(nx,ny,nz);uv.push(s,t);colors.push(1.15,1.12,1.04,1);
+        }
+        idx.push(k,k+1,k+2,k+2,k+1,k);
+      }
+    }
+    mesh.setPositions(p); mesh.setNormals(normals);
+    mesh.setUvs(0,uv); mesh.setUvs(1,uv);mesh.setColors(colors); mesh.setIndices(idx); mesh.update();
     return mesh;
   }
   // Fixed buffers. Each pose writes only its own live transforms.
@@ -59,5 +85,5 @@ export async function studio(canvas) {
     put.flush=()=>{node.enabled=n>0; mi.instancingCount=n; if(n)vb.setData(data.buffer); n=0;};
     return put;
   }
-  return {app,camera,rig,felt,dye,surface,batch};
+  return {app,camera,rig,felt,scene,dye,surface,batch};
 }
