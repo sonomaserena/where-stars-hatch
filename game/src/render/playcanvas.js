@@ -1,3 +1,4 @@
+import { preparePlayer } from './prepare-player.js';
 import { boundsFor, clipRanges } from './ranges.js';
 // The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
@@ -447,6 +448,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
+      doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
       // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang
       // in the air waiting for the rest of her
