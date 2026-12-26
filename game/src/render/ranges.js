@@ -64,17 +64,33 @@ export function selectRanges(boxes, planes, eye, count, commands) {
   return drawn / 3;
 }
 
+// Planes can change in place even when the camera hasn't moved (e.g. zoom).
+// The revision tracks a changed grass selection or cottage index count.
+export function sameView() {
+  const last = new Float64Array(24);
+  let previous = -1;
+  return (planes, revision) => {
+    let same = previous === revision;
+    for (let i = 0; same && i < 24; i++) same = last[i] === planes[i];
+    if (!same) { last.set(planes); previous = revision; }
+    return same;
+  };
+}
+
 // Only the game camera gets draw commands. Shadow cameras retain the
 // original full geometry. Instanced, skinned and deforming meshes stay out.
 export function clipRanges(mi, camera, boxes, planet = false) {
   const device = mi.mesh.device;
   if (!device.isWebGL2 && !device.gl) return;
   const commands = mi.setMultiDraw(camera.camera, device.extMultiDraw ? boxes.length : planet ? 12 : 3);
-  const planes = new Float64Array(24);
+  const planes = new Float64Array(24), unchanged = sameView();
   mi.isVisibleFunc = cam => {
     if (!cam.frustum.containsAabb(mi.aabb)) return false;
     if (cam !== camera.camera.camera) return true;
     localPlanes(planes, cam.frustum.planeData, mi.node.getWorldTransform().data);
+    // Local planes include the current mesh transform. Planet tests also
+    // depend on the eye position, so always recompute those.
+    if (!planet && unchanged(planes, mi.mesh.primitive[0].count)) return mi.drawnTriangles > 0;
     const eye = planet ? camera.getPosition() : null;
     const above = eye && eye.x*eye.x+eye.y*eye.y+eye.z*eye.z > 14.2**2;
     mi.drawnTriangles = selectRanges(boxes, planes, above ? eye : null, mi.mesh.primitive[0].count, commands);

@@ -98,7 +98,10 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
     const M = cloths, first = pieces.length, e = G.indoors = E('indoors', G.base), up = G.ceiling = E('ceiling', G.roof); e.enabled = up.enabled = false;
     put('deck', M.floor, e); G.part = [put('loft', M.wood, e)]; yield; put('hearth', M.stone, e); both(M.wall); G.part.push(put('plaster', both(M.room), e)); yield;
     const h = S.wash; G.wash = E('washroom door', e, h.at); G.washTurn = Math.atan2(h.z[0], h.z[2]) / RAD; put('washDoor', M.wood, G.wash); const c = S.nook; G.nook = E('cupboard door', e, c.at); G.nookTurn = Math.atan2(c.z[0], c.z[2]) / RAD; put('nookDoor', M.wood, G.nook); put('nookMirror', M.brass, G.nook); put('medallion', M.wood, up); yield;
-    const [bright, dusk] = [false, true].map(q => lamp(picture(1024, 1024, (g, w, h) => outsidePicture(g, w, h, q)), q ? 0.75 : 0.95)), glass = [put('glass', bright, e), put('skylight', bright, up)]; G.part.push(glass[0]); G.glass = on => { for (const p of glass) p.wear(on ? dusk : bright); }; yield;
+    const windowLight = q => lamp(picture(1024, 1024, (g, w, h) => outsidePicture(g, w, h, q)), q ? 0.75 : 0.95);
+    const bright = windowLight(false); yield;
+    const dusk = windowLight(true); yield;
+    const glass = [put('glass', bright, e), put('skylight', bright, up)]; G.part.push(glass[0]); G.glass = on => { for (const p of glass) p.wear(on ? dusk : bright); }; yield;
     // everything in the rooms, one drawing to a cloth. The locked library throughout: nothing here has a picture of its own
     const glow = (k, lit = 0.25) => { const m = new pc.StandardMaterial(); Object.assign(m, { diffuse: new pc.Color(lit, lit, lit), useMetalness: true, metalness: 0, gloss: 0.15, emissive: new pc.Color(1, 1, 1), emissiveIntensity: k, emissiveVertexColor: true, vertexColorGamma: false, cull: pc.CULLFACE_NONE }); m.update(); return m; }, metal = (o, metalness, rough) => { const m = make('MAT_METAL_MUTED', { ...V, tile: 3, snow: 0, ...o }); m.metalness = metalness; m.gloss = rough / 0.469; m.update(); return m; };      // the map's own average is 0.469
     const glaze = make('MAT_PLASTER_CLAY', { ...V, tile: 3, capped: true, snow: 0 }); glaze.bumpiness = 0.1; glaze.gloss = 0.29 / 0.79; glaze.update();

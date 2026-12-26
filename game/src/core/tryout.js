@@ -30,7 +30,7 @@ const ELEMENT_OF_MARK = flip(MARK_OF), ELEMENT_OF_SHAPE = flip(VENUS_SHAPE), ELE
 // every choice the room offers, in order: [value, label]; the first is the default
 const list = o => Object.entries(o);
 export const CHOICES = {
-  detail: ['Garden detail', [['normal', 'Original'], ['light', 'Lighter trees and grass']]],
+  detail: ['Garden detail', [['light', 'Lighter trees and grass'], ['normal', 'Original']]],
   textures: ['Textures', [['original', 'Original'], ['compressed', 'Compressed']]],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
@@ -85,6 +85,8 @@ export const LOOKS = GROUPS[1][1];
 export const toneOf = name => SKIN_TONES.find(([n]) => n === name)?.[1];
 
 // anything missing or unknown falls back to the default, so an old saved choice can never break the room
+export const lighterGarden = choices => choices?.detail !== 'normal';
+
 export function cleanChoices(c) {
   return Object.fromEntries(Object.entries(CHOICES).map(([k, [, options]]) => [k, options.some(([x]) => x === c?.[k]) ? c[k] : options[0][0]]));
 }

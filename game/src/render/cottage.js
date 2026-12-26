@@ -26,7 +26,7 @@ const WARM = {
 };
 
 export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air }) {
-  const F = COTTAGE_FRAME, q = basisQuat(F.u, F.f), plot = new pc.Entity('the cottage’s plot'), middle = v.add(F.o, v.mul(F.u, 2.6)), breath = () => new Promise(r => setTimeout(r, 0)); plot.setPosition(...F.o); plot.setRotation(new pc.Quat(...q)); app.root.addChild(plot);
+  const F = COTTAGE_FRAME, q = basisQuat(F.u, F.f), plot = new pc.Entity('the cottage’s plot'), middle = v.add(F.o, v.mul(F.u, 2.6)), breath = () => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0))); plot.setPosition(...F.o); plot.setRotation(new pc.Quat(...q)); app.root.addChild(plot);
   let inner = null, outer = null, house = null, pack = null, season = 'summer', key = '', level = 0, showing = true, furnishing = null, made = false;
   const WIDE = 6.5, CLOSE = 4.3, HANGS = [[-0.2, 2.0, 1.2], [-0.1, 1.0, -0.8]];      // how far the hearth's glow reaches and where it comes from: the whole house by day, and in the evening only the rug and the chairs, so the corners and the loft go blue
   let hung = 0; const hang = (G, e) => { if (e === hung) return; hung = e; G.hearth.light.range = WIDE + (CLOSE - WIDE) * e; G.hearth.setLocalPosition(...HANGS[0].map((x, i) => x + (HANGS[1][i] - x) * e)); };
