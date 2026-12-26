@@ -18,7 +18,6 @@ Nothing has a deadline now. Meshy carries on: Serena moved to Premium on Decembe
 
 ## Waiting for Serena
 
-- She sees the Moon Garden in the [private test page](../experiments/moon-garden/README.md), 6.3.
 - She sees the Gardener's sculpt when their turn comes, and the other four when theirs do.
 
 This is the only list of what's waiting. Dated notes elsewhere that say "awaiting" are history, so don't ask her from those. When she answers, take it off here and change its row in the same sitting.
@@ -153,7 +152,7 @@ The rest of the village, one person at a time, each with somewhere to be.
 | --- | --- | --- |
 | 6.1 | [The map](game-design.md#the-map), clickable. It comes first here, because this is when there are more places to find | **Planned.** Serena is happy for it to wait. The Cartographer brings the illustrated version when they arrive |
 | 6.2 | [The other eleven residents](game-design.md#the-wider-cast), each with a body, a page and their own way of looking back | **Partly built.** Five first sculpts. See **On the clock**. One at a time: the Gardener first, once the Moon Garden is there, then Juniper, whose orchard is already in the garden ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)) |
-| 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Partly built.** The [Moon Garden Round 1 test page](../experiments/moon-garden/README.md) now uses the cottage’s painted materials and meadow. Serena’s iPhone review and game integration remain open. Each place is built just before the person who belongs there ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)). Their clearings are kept open on the planet. The Wandering Path is started, in 6.9 ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)) |
+| 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Planned.** The Moon Garden first, right after the cottage. Each place is built just before the person who belongs there ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)). Their clearings are kept open on the planet. The Wandering Path is started, in 6.9 ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)) |
 | 6.4 | The Moon Garden's planting | **Planned.** With the Gardener, second in line after the garden itself |
 | 6.5 | [Questions worth asking](game-design.md#conversational-curiosity) for everyone | **Partly built.** The Angler and Mrs. Birdsong have theirs |
 | 6.6 | [Things to follow and find](game-design.md#curiosity-in-the-world), and village traditions | **Planned** |
