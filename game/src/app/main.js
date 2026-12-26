@@ -1479,9 +1479,12 @@ function checkImport() {
 // ---------- timing: free play and the scripted 30-second test ----------
 const line = (label, r) => r ? `${label}: ${r.frames} frames over ${Math.round(r.seconds)} s, average ${r.fps.toFixed(1)} fps, typical frame ${r.median.toFixed(1)} ms, slowest 5% ${r.p95.toFixed(1)} ms, worst ${r.worst.toFixed(1)} ms, ${(r.slow * 100).toFixed(1)}% of frames slower than 30 fps` : label + ': not run yet';
 const weigh = when => lastMemory.push([when, R.memory()]);
+let gettingReady = false;
 async function startTest() {
-  if (test || moving || game.opening) return;
+  if (test || gettingReady || moving || game.opening) return;
   if (indoors) await leaveCottage(); if (far?.up) far.close({ clouds: false }); if (spot.open) return;
+  // Planet's pictures come first, so the test times the drawing and never the line (Serena's phone, December 26, 2026: it moved on without them)
+  gettingReady = true; try { if (far) { const word = setTimeout(() => showCaption('A few pictures to fetch first. Then the walk begins.'), 700); await Promise.race([far.fetch().catch(() => {}), blink(40000)]); clearTimeout(word); } } finally { gettingReady = false; } if (test || moving || indoors || spot.open || far?.up) return;
   lastTest = lastFar = null; lastRooms = []; lastMemory = []; farShapes = 0; weigh('garden'); timing.open(); let t = 0, busy = false; const span = s => blink(s * 1000);
   // 0–12 s jog toward the dock, 12–20 s the camera circles, 20–25 s close-up, five seconds from far away, then twice into the cottage, up to the
   // loft and down again. Each is counted by itself, and so is the wait at the door
@@ -1489,9 +1492,10 @@ async function startTest() {
     lastTest = timing.take(); weigh('after the walk');
     if (game.camera.view === 'closer') game.setView('closer');      // choosing it again puts it back
     if (far) far.open({ clouds: false }); else game.setView('planet');
-    for (let i = 0; i < 80 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // still fetching
+    for (let i = 0; i < 60 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // being put together
+    if (far && !far.up) far.giveUp();
     if (!far || far.up) { await span(0.6); timing.open(); await span(5); lastFar = timing.take(); farShapes = far?.view?.triangles || 0; weigh('from far away'); }
-    if (far?.up) far.close({ clouds: false }); else if (game.camera.view === 'planet') game.setView('planet'); await span(1.5);
+    if (far?.up) far.close({ clouds: false }); else if (game.camera.view === 'planet') game.setView('planet'); await span(1.5); stamp = 0;
     for (const visit of ['first', 'second']) {
       if (!game.rooms.open) break; const from = performance.now(); await enterCottage(); if (!indoors) break; const door = performance.now() - from;
       timing.open(); await span(1); rooms.act('room:stairs'); await span(7); rooms.act('room:stairs'); await span(7); lastRooms.push([visit, door, timing.take()]); weigh('cottage, ' + visit + ' visit');
@@ -1518,8 +1522,8 @@ function showResults() {
     'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
     line('Free play' + (timing.full ? ', the last while' : ''), timing.recent()),
-    line('The garden, 25 seconds', lastTest), line('From far away, 5 seconds', lastFar) + (farShapes ? ', ' + farShapes + ' triangles' : ''),
-    ...(lastRooms.length ? lastRooms.map(([visit, door, r]) => line('The cottage, ' + visit + ' visit, ' + f(door) + ' ms at the door', r)) : [line('The cottage', null)]), memoryLine(lastMemory),
+    line('The garden, 25 seconds', lastTest), (lastTest && far && !lastFar ? 'From far away: the pictures didn’t come in time' : line('From far away, 5 seconds', lastFar)) + (farShapes ? ', ' + farShapes + ' triangles' : ''),
+    ...(lastRooms.length ? lastRooms.map(([visit, door, r]) => line('The cottage, ' + visit + ' visit, ' + f(door) + ' ms at the door', r)) : [line('The cottage', null)]), memoryLine(lastMemory), 'Textures: ' + (r => !r?.requested ? 'original' : !r.supported ? 'compressed asked for, not possible here' : r.converted.length + ' compressed, ' + r.fallback.length + ' original')(R.textureReport()),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
     'The hill: ' + (vis.birdsong ? 'Mrs. Birdsong ' + (vis.birdsong.metBirdsong ? 'met' : 'not met') + ', ' + (game.birdsong.occ === 'knit' ? 'knitting' : 'reading') + ' night, now ' + game.birdsong.bird.state + ', telescope ' + (vis.birdsong.looked ? 'looked through' : 'not looked through') + (vis.birdsong.asked.length ? ', asked: ' + vis.birdsong.asked.join(', ') : '') + (vis.birdsong.chartAsked ? ', chart question ' + vis.birdsong.chartAsked + '× (last: ' + vis.birdsong.lastContact + ')' : '') + ' · heard so far: ' + (Object.keys(garden.birdsong?.heard || {}).join(', ') || 'nothing yet') : 'not reached'),
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),

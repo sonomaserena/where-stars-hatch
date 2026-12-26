@@ -3,27 +3,30 @@
 import { tonight, filesFor, createLook } from '../core/faraway.js';
 import { createPrint } from './print.js';
 
-const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms)), CLOUDS = ['cloud-0', 'cloud-1', 'cloud-2', 'cloud-3'], SHUT = 1500, OPEN = 2600;
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms)), CLOUDS = ['cloud-0', 'cloud-1', 'cloud-2', 'cloud-3'], SHUT = 1500, OPEN = 2600, PATIENCE = 45000;
 export function createFaraway({ R, fetchFile, season, date, moon, about, ask, reduced, audio, going, back, fail }) {
-  const look = createLook(), box = $('faraway'), word = $('far-word'), game = $('game'); let state = 'shut', clouds = null, view = null, coming = null;
+  const look = createLook(), box = $('faraway'), word = $('far-word'), game = $('game'); let state = 'shut', clouds = null, view = null, coming = null, go = null;
   // the clouds are fetched ahead of time, so they're there the moment they're wanted. The rest waits until somebody looks
   const gather = () => clouds ||= Promise.all(CLOUDS.map(fetchFile)).then(l => Promise.all(l.map((b, i) => { const pic = box.querySelectorAll('.far-clouds img')[i]; pic.src = URL.createObjectURL(new Blob([b], { type: 'image/webp' })); return pic.decode(); }))).catch(() => { clouds = null; });
   // everything is sent for at once, and put together only when the cloud has closed, so nothing makes the cloud stumble
-  async function hang(closed) {
-    const plan = tonight({ date, ask, ...about() }), names = filesFor(plan, season), files = Object.fromEntries(await Promise.all(names.map(async n => [n, await fetchFile(n)]))); await closed;
+  const wanted = () => { const plan = tonight({ date, ask, ...about() }); return { plan, names: filesFor(plan, season) }; };
+  async function hang(closed, mine) {
+    const { plan, names } = wanted(), files = Object.fromEntries(await Promise.all(names.map(async n => [n, await fetchFile(n)]))); await closed; if (mine.off) throw new Error('nobody’s waiting any more');
     view = R.faraway(); await view.hang(plan, season, [moon.lit, moon.waxing], files); return plan;
   }
-  const ready = closed => coming ||= hang(closed).catch(err => { coming = null; view?.drop(); throw err; });
+  const ready = (closed, mine) => coming ||= hang(closed, mine).catch(err => { if (!mine.off) { coming = null; view?.drop(); } throw err; });
+  // nobody waits for ever: on a stalled line the clouds used to stay shut with no way back. Whatever did arrive is kept for next time (D-140)
+  const giveUp = () => { if (state !== 'opening' || !go) return false; go.off = true; coming = null; view?.drop(); go.stop(new Error('the pictures didn’t come in time')); return true; };
   function up() { look.resize(R.aspect); look.reset(reduced() ? 1 : 1.16); view.look(look.far); view.show(true); view.live(0, true); game.classList.add('far-up'); state = 'up'; }
   // clouds: false goes straight there, for the timed test
   async function open({ clouds: cloudy = true } = {}) {
-    if (state !== 'shut') return; state = 'opening'; going(); game.classList.add('far'); box.hidden = false; box.classList.toggle('still', reduced()); const slow = setTimeout(() => word.classList.add('on'), 4000);
+    if (state !== 'shut') return; state = 'opening'; const mine = go = { off: false }, stopped = new Promise((_, no) => { mine.stop = no; }), late = setTimeout(giveUp, PATIENCE); stopped.catch(() => {}); going(); game.classList.add('far'); box.hidden = false; box.classList.toggle('still', reduced()); const slow = setTimeout(() => word.classList.add('on'), 4000);
     try {
       if (cloudy) { await Promise.race([gather(), wait(900)]); box.getBoundingClientRect(); box.classList.add('shut'); }
-      const [got] = await Promise.allSettled([ready(cloudy ? wait(SHUT) : null)]); clearTimeout(slow); word.classList.remove('on'); if (got.status === 'rejected') throw got.reason;
+      const [got] = await Promise.allSettled([Promise.race([ready(cloudy ? wait(SHUT) : null, mine), stopped])]); clearTimeout(slow); clearTimeout(late); go = null; word.classList.remove('on'); if (got.status === 'rejected') throw got.reason;
       up(); audio.mode('faraway'); if (cloudy) await wait(350);      // the first few pictures are the slow ones, so they're drawn behind the cloud
       box.classList.add('seen'); box.classList.remove('shut'); $('far-back').focus({ preventScroll: true });
-    } catch (err) { clearTimeout(slow); word.classList.remove('on'); box.classList.remove('shut', 'seen'); game.classList.remove('far', 'far-up'); state = 'shut'; setTimeout(() => { if (state === 'shut') box.hidden = true; }, OPEN); fail(err); }
+    } catch (err) { clearTimeout(slow); clearTimeout(late); go = null; word.classList.remove('on'); box.classList.remove('shut', 'seen'); game.classList.remove('far', 'far-up'); state = 'shut'; setTimeout(() => { if (state === 'shut') box.hidden = true; }, OPEN); fail(err); }
   }
   async function close({ clouds: cloudy = true } = {}) {
     if (state !== 'up') return; state = 'closing'; putAway(); box.classList.remove('seen');
@@ -41,7 +44,10 @@ export function createFaraway({ R, fetchFile, season, date, moon, about, ask, re
   addEventListener('keydown', e => { if (state === 'up' && e.key === 'Escape' && !putAway()) close(); });
   $('far-back').onclick = () => close();
   return {
-    gather, open, close, get up() { return state === 'up' || state === 'closing'; }, get state() { return state; }, look, get view() { return view; },
+    gather, open, close, giveUp,
+    /** Tonight's pictures, downloaded and not yet looked at, so opening doesn't wait on the line */
+    fetch: () => Promise.all(wanted().names.map(n => fetchFile(n))),
+    get up() { return state === 'up' || state === 'closing'; }, get state() { return state; }, look, get view() { return view; },
     tick(dt) { dt = Math.min(dt, 0.1); look.resize(R.aspect); look.step(dt); view.look(look.far); view.live(dt, reduced()); },
   };
 }
