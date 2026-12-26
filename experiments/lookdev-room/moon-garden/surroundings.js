@@ -32,7 +32,9 @@ export async function surroundings(app,make,rig){
   function set(i,hour){
     const season=seasons[i];
     house.show(season,hour!==0);
-    meadow.season(season,[[1,1,1],[1.17,.97,.75],[1.8,.65,.36],[1,1,1]][i]);
+    // Let the moon and the cottage lantern supply the colour after dark.
+    const tint=hour===2?[.72,.78,1.18]:[[1,1,1],[1.17,.97,.75],[1.29,.82,.86],[1,1,1]][i];
+    meadow.season(season,tint);
   }
   function clearView(p){
     // Never look through a wall when orbiting behind the east bench.

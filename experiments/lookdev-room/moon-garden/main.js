@@ -107,6 +107,10 @@ async function start(){
   recenter.setAttribute('aria-label','Reset camera');
   recenter.onclick=reset;
   document.querySelector('nav').append(recenter);
+  // The room's felt normally warms the shadows. Restore that exact tint at dawn.
+  const shadow=app.graphicsDevice.scope.resolve('uShadowTint');
+  const daylight=shadow.getValue();
+  const moonlight={...RIG.night,sun:'#B8CEFF',sky:'#8B9FE1',ground:'#535D9B',intensity:.66};
   const lamp=new pc.Entity('Cottage lantern');
   lamp.addComponent('light',{type:'omni',color:new pc.Color(1,.52,.2),range:4});
   lamp.setPosition(2.24,1.42,.42);app.root.addChild(lamp);
@@ -124,11 +128,13 @@ async function start(){
       if(+c.motion.value===2)c.stage.value=3;
     }
     const cold=+c.season.value===3,hour=+c.hour.value;
-    const light=[RIG,RIG.dusk,RIG.night][hour];
+    const light=[RIG,RIG.dusk,moonlight][hour];
+    shadow.setValue(hour===2?[.12,.18,.43]:daylight);
     rig.mood(1,cold,{...light,sky:cold?['#D2D9FF','#BCACED','#8492D7'][hour]:light.sky,
       fog:[cold?'#DCD8EC':'#BBD4EF','#C48692','#181A42'][hour]});
     rig.sun.setEulerAngles([49,24,42][hour],[-38,115,-60][hour],0);
-    lamp.light.intensity=[0,1.25,2.6][hour];
+    lamp.light.range=hour===2?3.35:4;
+    lamp.light.intensity=[0,1.25,2.1][hour];
     room.scene.set(+c.season.value,hour);
     room.felt.set({snow:cold?1:0});
     model.dress(+c.season.value,+c.scale.value,hour===2);

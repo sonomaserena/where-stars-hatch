@@ -33,7 +33,7 @@ export function garden({surface,dye,batch,felt}) {
       return shape(r*cos(b),soft(sin(a),power),r*sin(b),u,v);
     },fibres);
   }
-  const ball=puff(8,12),small=puff(4,6),blade=puff(3,4);
+  const ball=puff(8,12),blade=puff(3,4);
   // Round the edges in section before bending the whole plank round the bed.
   function plank(depth,h,width,radius,bevel=.012,taper=0) {
     return surface(7,24,(u,v)=>{
@@ -64,7 +64,8 @@ export function garden({surface,dye,batch,felt}) {
   // A mound is a deformation of the soil itself. Cache only nearby vertices
   // and keep the same crumb noise, colour, UVs and normals across its edge.
   const roots=plots.map(({angle},i)=>ring(angle+1.9*cos(i*7),D.plant+.089*sin(i*11),soil));
-  const hills=[];
+  const hills=[],bare=[],frosted=[];
+  let frozen=false;
   const bed=surface(54,192,(u,v,index)=>{
     const a=2*PI*v,r=(inside+.03)*(1-u),x=r*cos(a),z=r*sin(a);
     const side=abs(sin(a*6)),contact=Math.min(1,Math.max(0,Math.min(r-D.middle,inside-r))*9);
@@ -73,15 +74,19 @@ export function garden({surface,dye,batch,felt}) {
     const plot=Math.round(v*12)%12,center=roots[plot].data;
     const d2=((x-center[12])**2+(z-center[14])**2)/.193**2;
     if(d2<1)hills.push({index,plot,y,rise:(1-d2)**3,dimple:.022*Math.exp(-27*d2)});
-    return [x,y,z,x,z,
-      grain*(.45+.55*contact)*(.54+.46*Math.min(1,side*3))];
+    const shade=grain*(.45+.55*contact)*(.54+.46*Math.min(1,side*3));
+    // Catch a little frost on the existing soil grain at the rim and cord seams.
+    const edge=Math.min(abs(inside-r),r*side/6);
+    const ice=grain*grain*Math.exp(-edge*edge/.005);
+    bare.push(shade,shade,shade,1);
+    frosted.push(shade+.14*ice,shade+.42*ice,shade+.96*ice,1);
+    return [x,y,z,x,z,shade];
   },false,true);
   add(bed,earth,1,batches,false)(pose());
-  const crumbs=add(blade,earth,520,batches,false),dust=add(small,snow,120,winter,false);
+  const crumbs=add(blade,earth,520,batches,false);
   for(let i=0;i<520;i++){
     const a=rand()*360,r=.47+rand()*(inside-.49),s=.008+rand()*.026;
     crumbs(child(ring(a,r,soil-.005),0,0,0,0,0,0,s,s*.58,s*.8));
-    if(i<120)dust(child(ring(a,r,soil+.004),0,0,0,0,0,0,s*1.8,.01,s));
   }
   rock.setParameter?.('uMottle',.92);
   earth.setParameter?.('uMottle',.85);
@@ -179,7 +184,8 @@ export function garden({surface,dye,batch,felt}) {
     const w=1+.08*cos(8*z+3*y)*sin(6*x);
     return [x*w,y*w,z*w,u,v,.53+.41*y+.08*cos(9*x)];
   });
-  const thicket=background(hedge,grass,208);
+  const bank=dye('#93a046','MOSS_TERRAIN',10);
+  const thicket=background(hedge,bank,208);
   for(let i=0;i<52;i++){
     const a=26+i*6;
     const d=6.1+rand()*1.9,h=1+rand()*1.62;
@@ -291,7 +297,17 @@ export function garden({surface,dye,batch,felt}) {
     const cold=season===3;
     winter.forEach(b=>b.show(cold));
     scale.forEach(b=>b.show(show));
-    felt.applyTint(grass,['#869C48','#9B9F40','#C07C3C','#EBE7F1'][season]);
+    if(cold!==frozen){
+      bed.setColors(cold?frosted:bare);
+      bed.update();
+      frozen=cold;
+    }
+    const autumn=season===2;
+    const ground=night?['#62786F','#747967','#757478','#EBE7F1'][season]
+                      :['#869C48','#9B9F40','#A38B54','#EBE7F1'][season];
+    felt.applyTint(grass,ground);
+    felt.applyTint(bank,autumn?(night?'#60616B':'#887A4B'):ground);
+    felt.applyTint(moss,autumn?(night?'#686743':'#827536'):'#906F11');
   }
   return {grow,dress};
 }

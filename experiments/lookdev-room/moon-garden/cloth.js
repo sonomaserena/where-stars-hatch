@@ -21,6 +21,8 @@ export function fabrics(pc,device,make,recipes){
     const key=timber?(color==='#8F825E'?'sage':'wood'):stone?'stone':type==='FELT_BODY'?'rose':null;
     const [id,opts]=key?recipes[key]:['MAT_'+type,cord?woven:{tile}];
     const m=make(id,{...opts,color,snow:0,vertexColor:true});
+    // Garden turf and moss have their own dyes. Never inherit the last meadow draw.
+    if(type==='MOSS_TERRAIN')m.setParameter('uSeasonTint',[1,1,1]);
     if(color==='#F4E6CE'){
       // The dark rose fibres are much stronger against undyed wool.
       m.diffuseMap=null;
