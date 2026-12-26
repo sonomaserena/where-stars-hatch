@@ -1487,3 +1487,16 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **No watering in winter.** Getting up is the going-down movement played backwards.
 - **Planting isn't in this.** It stays in 6.4, and Serena is asked first.
 - **Not measured:** the frame rate on an iPhone. If it's slow, loose fibres and fuzz go first, never hair.
+
+## D-148 · The player gets a new body
+
+**December 26, 2026. Founder direction.** Serena: "I genuinely believe it's time we get rid of that doll and remake it in the likes of the residents with our upgraded stuff." It came up because planting needs a kneel, and the test doll has only four movements and hands that can't close. This replaces "keeps the test doll's shape" in D-103.
+
+- **A body of their own,** sculpted from CH-10 and made the way the residents were: body, bones, movements, felt, garden.
+- **Clothes don't have to come off as separate pieces.** Serena: that "was never a strict rule of mine." It had set hard over several sessions with different AIs. Don't treat it as hers. Changing clothes (3.7) can choose its own way when it's built.
+- **Keep the old doll's fabric where it's useful,** but not its hair.
+- **Very light skin and the sheet's yarn buns, for now.** Serena wants the Afro-textured hair done properly, in a session of its own: "I will get that hair eventually just not right now." Don't start it or carry over the old attempt.
+- **The planting (6.4) waits for this body,** so the kneel is made once. None of the planting is built.
+- **The old doll stays in the game** until Serena has seen both and says to switch.
+
+**So far:** the sculpt, `assets/player/meshy/01a2b470-6e01`, 20 Meshy credits. Legs apart to the crotch, arms clear, a thumb on each hand. No bones, colour or felt yet.

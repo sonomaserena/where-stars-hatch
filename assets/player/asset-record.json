@@ -1,0 +1,77 @@
+{
+  "assetId": "CH-10-player",
+  "sourceRevision": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png sha256 7d71beea85a1064ab89013d8ff2d501eacdcd70c698718e15bcf665caf71e39a (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, three-quarter, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "legs separate to crotch",
+      "sweater hem clear of trousers all round",
+      "sleeves clear of torso",
+      "thumb clear of fingers"
+    ],
+    "allowedConnections": [
+      "hair to head",
+      "collar to neck",
+      "cuffs to wrists"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)"
+    ],
+    "rangeOfMotion": [
+      "stand, walk, jog, wave, sit",
+      "kneel and pat soil (LM-01-supplement-r01-page-3)"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "On screen every second: well under the Angler's 336,000 triangles. No phone reading yet."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 26, 2026. Serena asked for the new body (D-148). Views cut by cut_views.py 10-r02 with the legs moved apart.",
+      "evidence": [
+        "assets/player/reference/reference-r02.json"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Sculpt 01a2b470-6e01, meshy-7.5, t-pose, no texture, 20 credits. Two legs to the crotch, arms clear, closed. The sweater is still solid with the trousers and has to be hollowed.",
+      "evidence": [
+        "assets/player/meshy/01a2b470-6e01/gaps.txt",
+        "assets/player/evidence/clay-01a2b470-6e01.jpg",
+        "assets/player/evidence/beside-sheet-r01.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/player/meshy/01a2b470-6e01/model.glb",
+      "sha256": "a28b616e8fa0daa0871a6e54c05d54444f153b59fd96ec458dc44d8db4f0794f"
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/player/meshy/01a2b470-6e01/model.glb",
+      "sha256": "a28b616e8fa0daa0871a6e54c05d54444f153b59fd96ec458dc44d8db4f0794f"
+    }
+  ],
+  "failures": [],
+  "measurements": {},
+  "visual": {}
+}

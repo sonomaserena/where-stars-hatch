@@ -1,0 +1,23 @@
+{
+ "source": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+ "source_sha256": "7d71beea85a1064ab89013d8ff2d501eacdcd70c698718e15bcf665caf71e39a",
+ "edits": "cut square, paper evened, floor wash and label removed, legs moved apart, enlarged",
+ "views": {
+  "front": {
+   "file": "assets/player/reference/CH-10-r02-front.png",
+   "sha256": "311556041c2cd728a9d1d3cf5a00ebecf0a02517cdceceaeca3e47e3d2ae9924"
+  },
+  "threequarter": {
+   "file": "assets/player/reference/CH-10-r02-threequarter.png",
+   "sha256": "5287af1c74211acfc3fdab5a81f141e6b0787f4a57e7b835366977aa8bf34ed6"
+  },
+  "side": {
+   "file": "assets/player/reference/CH-10-r02-side.png",
+   "sha256": "1cb862192c0e5bbf7c6bbb5aeb6ba591ac5045c4dff9b67ca8a81837d34ab810"
+  },
+  "back": {
+   "file": "assets/player/reference/CH-10-r02-back.png",
+   "sha256": "cd45a0a112973491642c3ab59b5c00a4a2af2bef3f890cf2055d13b2329215c8"
+  }
+ }
+}

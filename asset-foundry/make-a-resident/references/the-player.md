@@ -1,13 +1,11 @@
 # The playable character
 
-**Untried.** This is the plan Serena approved on December 23, 2026 (D-103), to start after Mrs. Birdsong is finished. Correct it as you go.
+**Under way.** On December 26, 2026 Serena asked for a new body from CH-10, made like the residents (D-148). It replaces the first plan here, which kept the test doll's mesh. Correct this as you go.
 
-The player keeps the test doll's mesh, which moves well and already has separate clothes. What's made again is everything on top.
-
-1. **Look under the clothes first.** Hide the sweater and trousers. If the body was trimmed away beneath them, put that part back before anything else, or a change of outfit will show a hole.
-2. **Set a weight before starting,** well under the Angler's 336,000 triangles. The player is on screen every second and stands beside everyone else. The doll in the game is about 102,000, before any wool.
-3. **Give the hands finger and thumb bones and a grip,** as in [bones and movements](bones-and-movements.md). The sixteen shared bones and the clips stay as they are.
-4. **Felt and yarn,** one garment at a time. Clothes come off, so nothing may be joined to the body or hidden underneath for good. Each garment has to work over the same body, and the skin has to be whole wherever an outfit could show it.
-5. **Every skin tone and hair the player can choose.** Check deep skin and dark hair for dust, and pale ones for glare. The skin's numbers are locked; only the tone changes ([skin.md](../../felt-yarn-character/references/skin.md)).
-6. **The residents' soft light.** At sunset the player went nearly black beside the Angler. Stand them side by side on the dock at five times of day.
-7. **Nothing already saved may change.** Someone's chosen look has to come back as that look.
+1. **Clothes don't have to be separate pieces.** That was never Serena's rule. Part what has to move, such as the sweater's hem over the legs, and no more.
+2. **Set a weight before starting,** well under the Angler's 336,000 triangles. The player is on screen every second and stands beside everyone else. The old doll is about 102,000, before any wool.
+3. **Give the hands finger and thumb bones and a grip,** as in [bones and movements](bones-and-movements.md). Keep the sixteen shared bones in their order.
+4. **Movements:** the shared five, then kneeling to plant (LM-01) with a hand patting the soil.
+5. **Very light skin and the sheet's yarn buns first.** Every other tone still has to work later: check deep skin for dust, and pale skin for glare. The skin's numbers are locked and only the tone changes ([skin.md](../../felt-yarn-character/references/skin.md)). Afro-textured hair waits for its own session with Serena. Don't reuse the old doll's.
+6. **The residents' soft light.** At sunset the old doll went nearly black beside the Angler. Stand them side by side on the dock at five times of day.
+7. **The old doll stays** until Serena has seen both and says to switch.

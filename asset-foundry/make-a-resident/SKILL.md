@@ -112,7 +112,7 @@ Count everything they draw: sculpt, fuzz, short wool and loose fibres (`scripts/
 - **Mrs. Birdsong** is done, and her second body is in the game (D-103). Her character file is `experiments/felt-birdsong-r02/mrs-birdsong-r02.json`. When someone replaces a body Serena already loves, build the new one beside the old, offer both in the Test room, and switch only on her word.
 - **Clover** has a child's proportions, so the doll's joints are a poor first guess. Measure them all from the sheet.
 - **Wisp** floats and has no legs. The first half works. The second half needs its own plan.
-- **The playable character** keeps the mesh they have and starts at step 5. Read [references/the-player.md](references/the-player.md) first.
+- **The playable character** gets a new body from CH-10 and goes through every step (D-148). Read [references/the-player.md](references/the-player.md) first.
 
 ## What's proven and what isn't
 
