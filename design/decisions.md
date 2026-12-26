@@ -1416,4 +1416,11 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 
 **Room to do it:** Planet ran at 59 frames a second on her iPhone on December 26 (D-140). The pictures are already separate pieces, so most of this is where they hang and how they move. New small pictures are needed for the wisps, the stitches, the sock and the parcel, and a sharper one of each big neighbour if it looks soft when it's larger.
 
+**These are pictures, so plan for pictures.** Serena's reminder, the same day. Planet isn't made like the garden: each piece is a photograph of a textured model, with its cloth and light already in it (D-139), and it only has the side that was photographed. It stays that way, and the live models don't come back.
+
+- **Free with today's pictures:** new places and sizes, depth, drifting, swaying, bobbing, small tilts, bending soft things, and the neighbours' open eyes.
+- **Needs a few more photographs of the same models:** the astronaut's somersault and paddling, the big neighbour rolling over, and the Moon looking round. Each is a short run of poses that fade into one another. Spinning one flat picture would look like a sticker, and its light would turn with it.
+- **Needs a sharper photograph:** the cottage, for the opening beside its window, let go once the view has drawn back.
+- **Watch** the download and the memory. Being light is why it became pictures.
+
 **Settled by Claude, and Serena can change any of it:** the order of the work, the events, and that "one large thing moves at a time" (D-122) becomes one event at a time while everybody drifts.
