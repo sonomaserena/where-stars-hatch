@@ -1476,3 +1476,14 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Known differences from the sheet:** soft ribs on the sweater where the sheet has braided stitches, the apron not yet gathered in a hand, and no trowel, can or tray.
 - **Not in the game yet.** What's left is in [the handoff](handoff-ch17-gardener.md).
 - **Not measured:** the frame rate on her phone.
+
+## D-147 · The Gardener moves into the Moon Garden
+
+**December 26, 2026. Serena said to deploy,** before the finished pictures reached them: "You can go ahead and deploy it!! No worries". That sends the Gardener into the private game. It isn't acceptance of the new movements or the tools.
+
+- **Where they work:** kneeling on the mossy stones, resting on the wall, watering and filling the seed tray, all away from the cottage side. The bench stays free for the player and their little one.
+- **The kneel sits up.** Bent further over, only the hair and wrap showed. The six approved clips were left alone except Kneel and Rest, which were refitted to the real garden as asked.
+- **Differences from the sheet:** soft ribs on the sweater, curls on the back of the head, the can held in one hand instead of two, and no tea mug, seed packet, bloom or bucket seat.
+- **No watering in winter.** Getting up is the going-down movement played backwards.
+- **Planting isn't in this.** It stays in 6.4, and Serena is asked first.
+- **Not measured:** the frame rate on an iPhone. If it's slow, loose fibres and fuzz go first, never hair.
