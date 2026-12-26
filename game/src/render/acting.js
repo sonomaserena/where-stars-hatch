@@ -2,6 +2,7 @@
 // and glasses that slide. What to do comes from core/acting.js. Their cloth and its numbers stay in felt-yarn.js.
 const LIDS = /^(Eye|Glint|Lashes|Lid)\.([LR])$/, BROW = /^Brow(?: thread)?\.([LR])$/, HANDS = { point: 4, finger: 5, curl: 11, fix: 2.2, knob: 1.6, cuff: 2.2, lens: 2.5 };
 
+// rest (eyes shut, not smiling), frown, smirk and grin are the Gardener's own shapes. Nobody else's face has them, and nobody else's says them.
 export function actor(entity, { Quat, Vec3 }) {
   const parts = {}; for (const r of entity.findComponents('render')) (parts[r.entity.name] ??= { e: r.entity, morphs: [] }).morphs.push(...r.meshInstances.filter(mi => mi.morphInstance).map(mi => ({ m: mi.morphInstance, has: new Set(mi.morphInstance.morph.targets.map(t => t.name)) })));
   if (!parts.Smile || !parts.Mouth) return null;   // a resident without the pieces keeps the face they have
@@ -33,13 +34,13 @@ export function actor(entity, { Quat, Vec3 }) {
         now[k] = snap ? b : HANDS[k] ? a + Math.max(-HANDS[k] * dt, Math.min(HANDS[k] * dt, b - a)) : a + (b - a) * (1 - Math.exp(-dt * (k === 'open' ? 22 : 9)));
         if (Math.abs(now[k] - b) < 0.002) now[k] = b;
       }
-      const w = k => now[k] || 0, left = 1 - shut;   // a blink closes whatever shape the eyes are in
-      const eyes = { blink: shut, half: w('half') * left, mend: w('mend') * left, laugh: w('laugh') * left, side: w('side') * left, up: w('up') * left };
+      const w = k => now[k] || 0, rests = w('rest'), left = (1 - shut) * (1 - rests);   // a blink closes whatever shape the eyes are in, and resting eyes are shut already
+      const eyes = { blink: shut * (1 - rests), rest: rests, half: w('half') * left, mend: w('mend') * left, laugh: w('laugh') * left, side: w('side') * left, up: w('up') * left };
       for (const n of lids) set(n, eyes);
       const lidded = w('half') + w('mend') > 0.04 && shut < 0.6; show('Lid.L', lidded); show('Lid.R', lidded);
       for (const n of brows) { const s = n.at(-1); set(n, { up: w('browUp' + s), down: w('browDown' + s), worry: w('browWorry' + s), flat: w('browFlat' + s) }); }
-      const open = Math.min(1, w('open')), speaks = open > 0.12, level = Math.max(w('level'), Math.min(1, open * 6)); show('Mouth', speaks); show('Smile', !speaks);
-      if (speaks) set('Mouth', { open, ah: w('ah') }); else set('Smile', { level, wide: w('wide') * (1 - level), small: w('small') * (1 - level) });
+      const open = Math.min(1, w('open')), speaks = open > 0.12 || w('grin') > 0.08, level = Math.max(w('level'), Math.min(1, open * 6)); show('Mouth', speaks); show('Smile', !speaks);
+      if (speaks) set('Mouth', { open, ah: w('ah'), grin: w('grin') * (1 - open) }); else set('Smile', { level, wide: w('wide') * (1 - level), small: w('small') * (1 - level), frown: w('frown'), smirk: w('smirk') });
       const f = w('finger'); for (const n of finger) { show(n, f > 0.01); if (f > 0.01) { const k = 0.72 + 0.28 * f; parts[n].e.setLocalScale(k, k, k); const c = w('curl'); set(n, { curl1: Math.max(0, 1 - Math.abs(c - 1)), curl2: Math.max(0, 1 - Math.abs(c - 2)), curl3: Math.max(0, c - 2) }); } }
       const c = w('cuff'); for (const n of cuff) { show(n, c > 0.02); if (c > 0.02) parts[n].e.setLocalScale(0.5 + 0.5 * c, 0.75 + 0.25 * c, 0.5 + 0.5 * c); }
       if (w('pitch') || w('yaw') || w('roll')) head.setLocalRotation(q.setFromEulerAngles(w('pitch'), w('yaw'), w('roll')).mul2(head.getLocalRotation(), q));

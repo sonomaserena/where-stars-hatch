@@ -15,6 +15,7 @@ import { actor } from './acting.js';
 import { meadowStudio } from './meadow.js';
 import { groveStudio } from './grove.js';
 import { clothStudio } from './cloth.js';
+import { gardenerTools, TOOL_CLOTHS } from './gardener-tools.js';
 import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
 import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
@@ -318,6 +319,8 @@ export function createRenderer(canvas, textures, lightDetail = false) {
     async buildWaymarks(season, fetchFile) { const C = cloths(fetchFile); await C.need(WAYMARK_CLOTHS); C.season(season); return waymarkStudio(app, camera, fine, C, season, { layer: home, shade }); },
     // the Moon Garden (LM-01, D-144), once the cottage is up, because it's cut from the same cloths
     async buildMoonGarden(season, fetchFile) { const C = cloths(fetchFile); await C.need(MOON_GARDEN_CLOTHS); C.season(season); const M = moonGardenStudio(app, camera, fine, C, { layer: home, shade }); await M.open(Object.fromEntries(['sage', 'wood', 'stone', 'rose'].map(k => [k, house.house.recipe(k)])), season); return M; },
+    // the Gardener's trowel, can and seed tray (CH-17)
+    async gardenerTools(bytes, season, fetchFile) { const C = cloths(fetchFile); await C.need(TOOL_CLOTHS); C.season(season); return gardenerTools(app, fine, C, bytes, { layer: home, shade }); },
     // the view from far away (D-122), made the first time somebody looks
     faraway: () => faraway ||= farawayStudio(app, camera, fine),
     // for tools/: whatever's needed to hang a set of its own
@@ -403,9 +406,9 @@ export function createRenderer(canvas, textures, lightDetail = false) {
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
-    // cloth of theirs that catches the light its own way, from the same file. once: clips that play through and stop. sits: they
+    // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = '' }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
@@ -418,7 +421,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !once.includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
-      const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [] });
+      const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [], rose });
       app.on('prerender', () => { if (!holder.enabled) return; skin.light(felt.at(e.getPosition())); skin.step(); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
@@ -429,6 +432,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
       // movements when she's knitting, and a blink every few seconds. lively: false when motion is reduced
       doll.live = (dt, { lively = true, knitting = false, act = null } = {}) => {
         if (!holder.enabled) { lapK = null; return; }
+        if (strides && doll.state.current === strides) { const r = e.findByName('Root'), at = r.getLocalPosition(); r.setLocalPosition(at.x, at.y, 0); }      // the game moves them along, not the clip
         if (sits) { const r = e.findByName('Root'), at = r.getLocalPosition(); r.setLocalPosition(0, at.y, at.z); }
         const fresh = lapK == null, now = acts?.now || {}, away = Math.max(now.point || 0, now.fix || 0, now.knob || 0);
         const down = lap && doll.state.current === 'Sit' ? 1 : 0; lapK = lapK == null ? down : lapK + Math.max(-dt * 2.5, Math.min(dt * 1.6, down - lapK));
@@ -440,7 +444,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
         for (const [b, s] of [[arm.L, -1], [arm.R, 1]]) if (b && k) b.setLocalRotation(turn.setFromAxisAngle(Vec3.BACK, s * k).mul(b.getLocalRotation()));
         if (lively && (blinkAt -= dt) < 0) { shut = 1; blinkAt = 2.4 + Math.random() * 3.2; }
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
-        if (acts && act) acts.move(act, dt, lid, fresh || !lively); else who.blink(lid);
+        if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
       // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang

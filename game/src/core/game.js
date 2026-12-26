@@ -14,6 +14,7 @@ import { createBirdsong } from './hill.js';
 import { MOMENTS, strandsOf } from './nest.js';
 import { createButton } from './songbird.js';
 import { talkSide, talkPose } from './speech.js';
+import { createGardener } from './gardener.js';
 import { anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
@@ -23,7 +24,7 @@ import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, mixSky, MORNING, inWeather, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { TRIP, homeward } from './felt-frog.js';
-import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER, WAYMARK_LINES } from './content.js';
+import { ANGLER, GARDENER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER, WAYMARK_LINES } from './content.js';
 import { createWeather } from './weather.js';
 import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
 import { quirksOf } from './quirks.js';
@@ -60,7 +61,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', weather: heldWeather = 'dry', stroll }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', gardener: heldGardener = '', frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', weather: heldWeather = 'dry', stroll }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -93,6 +94,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
   const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0, toldUntil: -1 };
+  const gardener = createGardener({ season, held: heldGardener, reduced: reducedMotion }); let gardenerTold = -1, askedGardener = false;
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
   const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
@@ -196,10 +198,11 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const benchFront = () => at(D.seats.player[0] + 0.1, D.seats.player[1] - 0.28);
   const near = (p, r) => dist(player.w.n, p) < r;
   // the two you can talk to, as the camera needs them: where they are, which way they face, how high their eyes are
-  const speaker = who => (who === 'angler' ? { n: seatPoint(angler.seat), f: facePond(seatPoint(angler.seat)), eye: 0.98, turns: 1 } : { n: birdsong.bird.n, f: birdsong.bird.f, eye: birdsong.bird.clip === 'Sit' ? 1.0 : 1.3, turns: 0.6 });
+  const speaker = who => (who === 'angler' ? { n: seatPoint(angler.seat), f: facePond(seatPoint(angler.seat)), eye: 0.98, turns: 1 } : who === 'gardener' ? { n: gardener.at().n, f: gardener.at().f, eye: gardener.eye, turns: 1 } : { n: birdsong.bird.n, f: birdsong.bird.f, eye: birdsong.bird.clip === 'Sit' ? 1.0 : 1.3, turns: 0.6 });
 
   function say(who, text, opts = {}) {
     if (opts.voice === 'angler') { angler.talk = Math.min(3.5, text.length * 0.045); angler.heed = 2.5 + text.length * 0.06; angler.toldUntil = visit.time + (opts.choices?.length ? 25 : 4.2 + text.length * 0.045); angler.beats = opts.beats; }
+    if (opts.voice === 'gardener') { gardener.say(text, opts.face); gardenerTold = visit.time + (opts.choices?.length ? 25 : 4.2 + text.length * 0.045); }
     emit('say', { who, text, choices: opts.choices || [], voice: opts.voice }); }
   function caption(text) { emit('caption', { text }); }
   // The speech card (D-089): the app says who is on it, as each page turns, and when it has gone. Until then nobody walks,
@@ -210,9 +213,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     onCard = who;
     if (who === 'birdsong') birdsong.turnPage({ page, beat, letters, asking });
     else if (who === 'angler') { angler.away = !asking && angler.beats?.[beat] === 'away'; if (page && !asking) angler.talk = Math.min(3.5, letters * 0.045); }
+    else if (who === 'gardener' && page && !asking) gardener.S.talk = Math.min(3.5, letters * 0.045);
   }
-  function spoken() { onCard = null; birdsong.hush(); angler.toldUntil = -1; }
-  const teller = () => onCard || (birdsong.talking() ? 'birdsong' : visit.time < angler.toldUntil ? 'angler' : null);
+  function spoken() { onCard = null; birdsong.hush(); angler.toldUntil = -1; gardenerTold = -1; }
+  const teller = () => onCard || (birdsong.talking() ? 'birdsong' : visit.time < angler.toldUntil ? 'angler' : visit.time < gardenerTold ? 'gardener' : null);
   // a hatchling line in the words for this one's body: an axolotl has frills, not ears (D-024)
   const ownEars = text => EARS[garden.hatched?.family] === 'frills' ? text.replace(/\bears\b/g, 'frills').replace(/\bear\b/g, 'frill') : text;
 
@@ -309,6 +313,32 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     say(ANGLER.name, T.answer, { voice: 'angler', beats: T.beats });
     if (T.after) emit('caption', { text: T.after, delay: 2.2 });
     emit('save');
+  }
+
+  // ---------- the Gardener ----------
+  const byGardener = r => near(gardener.at().n, r);
+  function talkGardener() {
+    turnToward(player.w, toward(player.w, gardener.at().n), Math.PI);
+    if (!gardener.free) { caption(GARDENER.busy); return; }
+    const a = garden.gardener, L = GARDENER.ordinary.filter(l => (!l.season || l.season === season) && (!l.when || l.when === (gardener.low() ? 'low' : gardener.sat() ? 'sat' : 'up')));
+    let line;
+    if (!visit.metGardener) { line = a.met ? GARDENER.welcomeFamiliar : GARDENER.welcomeFirst; wave(); }
+    else { let i = a.lineCursor % L.length; if (L[i].text === a.lastText) i = (i + 1) % L.length; a.lineCursor = i + 1; a.lastText = L[i].text; line = L[i]; }
+    visit.metGardener = a.met = a.named = true;
+    say(GARDENER.name, line.text, { voice: 'gardener', face: line.face, choices: gardenerChoices() }); emit('save');
+  }
+  // one question an evening, and only once you've already met (Volume II, 1E)
+  const gardenerTopic = () => { const h = garden.gardener.heard, told = k => h[k] != null && h[k] < garden.visits; return GARDENER.order.find(k => h[k] == null && (!GARDENER.topics[k].after || told(GARDENER.topics[k].after))); };
+  function gardenerChoices() { const k = !askedGardener && visit.greetedGardener && gardenerTopic(); visit.greetedGardener = true; return k ? [{ id: 'gardener:' + k, label: GARDENER.topics[k].ask }, { id: 'later', label: GARDENER.notNow }] : undefined; }
+  function answerGardener(k) {
+    const T = GARDENER.topics[k]; if (!T || askedGardener) return; askedGardener = true; garden.gardener.heard[k] = garden.visits;
+    say(GARDENER.name, T.answer, { voice: 'gardener', face: T.face }); emit('save');
+  }
+  function stepGardener(dt) {
+    const [x, z] = M.local(player.w.n), came = gardener.update(dt, { you: dist(player.w.n, M.n) < 9 ? [x, z] : null, told: teller() === 'gardener' }).arrived;
+    if (came && !garden.gardener.named && player.mode === 'free' && !onCard) { garden.gardener.named = true; caption(gardener.low() ? GARDENER.looksUp : GARDENER.looksRound); emit('save'); }
+    // nobody walks through anybody
+    for (const [w, room] of [[player.w, player.mode === 'free' ? 0.62 : 0], [hatch.w, hatch.mode === 'follow' ? 0.5 : 0]]) { const n = gardener.at().n, d = dist(w.n, n); if (d < room && d > 1e-4) w.n = v.norm(v.add(n, v.mul(tangent(v.sub(w.n, n), n), room / RADIUS))); }
   }
 
   // ---------- the frog ----------
@@ -616,6 +646,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       { id: 'bench', centre: surface(seatPoint(D.seats.player), 0.45), radius: 0.45 },
       { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
     ];
+    if (dist(player.w.n, M.n) < 14) list.push({ id: 'gardener', centre: surface(gardener.at().n, gardener.eye - 0.45), radius: 0.5 });
     list.push(...birdsong.targets(), ...(birdsong.home ? [] : [button.target()]), ...orchard.targets());
     WAYMARKS.forEach((w, i) => { if (dist(w.n, player.w.n) < 16) list.push({ id: 'waymark:' + i, centre: surface(w.n, w.kind === 'sign' ? 1.3 : 0.7), radius: w.kind === 'sign' ? 0.55 : 0.4 }); });
     if (dist(player.w.n, M.n) < 14) list.push({ id: 'gardenbench', centre: inGarden([RAIL, SIZE.seat + 0.15, 0]).pos, radius: 0.5 * M.scale });
@@ -630,6 +661,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'hatchling' && quirkOpen()) { if (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting') respondQuirk(); else walkTo(hatch.w.n, 'quirk', 0.8); return; }
     if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
     if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] - 0.42, angler.seat[1] - 0.6), 'talk', 0.3); return; }
+    if (id === 'gardener') { const n = gardener.at().n; if (byGardener(2.1)) talkGardener(); else walkTo(v.norm(v.add(n, v.mul(tangent(v.sub(n, M.n), n), 1.15 / RADIUS))), 'gardener', 0.4); return; }
     if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
     if (id.startsWith('waymark:')) { const w = WAYMARKS[+id.slice(8)]; if (near(w.n, 2.4) || player.mode === 'sitting') readWaymark(id); else walkTo(waymarkSpot(w, 1.25, 0.95 * (w.look || 1)), id, 0.3); return; }
     if (id === 'bench') { sit(); return; }
@@ -709,6 +741,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
     if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
+    if (byGardener(1.9) && gardener.free) return { id: 'gardener', label: 'Talk' };
     const b = birdsong.action(player.w.n); if (b) return b;
     const o = orchard.action(player.w.n, hatch.w.n); if (o) return grown() ? { ...o, label: budWord(o.label) } : o;
     if (frog.visible && near(at(D.lookSpot[0], D.lookSpot[1]), 1.1)) return { id: 'frog', label: 'Look at the frog' };
@@ -741,6 +774,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'sleep:night') return goInside();
     if (id === 'home') { if (opening) return; tap('door'); return; }
     if (id === 'closer:close') return closeCloser();
+    if (id.startsWith('gardener:')) return answerGardener(id.slice(9));
     if (id.startsWith('bird:')) return birdsong.answer(id.slice(5));
     if (id.startsWith('ask:')) return answer(id.slice(4));
     tap(id);
@@ -875,7 +909,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         player.auto = null; player.speed = 0;
         if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown(); else if (a.then === 'gardenseat') climbUp();
         else if (a.then === 'pet') pet(); else if (a.then === 'inside') goIn(); else if (a.then === 'doorstep') walkTo(DOORWAY, 'inside', 0.5); else if (a.then === 'quirk') respondQuirk(); else if (a.then === 'tuck') tuck();
-        else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece(); else if (a.then === 'button') greetButton();
+        else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece(); else if (a.then === 'button') greetButton(); else if (a.then === 'gardener') { if (byGardener(2.4)) talkGardener(); }
         else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true); else if (a.then?.startsWith('waymark:')) readWaymark(a.then);
       } else {
         // the jetty is reached from its land end (two waypoints); elsewhere head straight for the
@@ -903,7 +937,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (dir) {
       if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
       if (['frog', 'shake', 'admire', 'cushion', 'measure', 'talk', 'button', 'hollow', 'waymark'].includes(cam.override)) cam.override = null;
-      birdsong.hush(); angler.toldUntil = -1; greetT = 0;
+      birdsong.hush(); angler.toldUntil = -1; gardenerTold = -1; greetT = 0;
       player.tucking = false;
       turnToward(player.w, dir, dt * 7);
       if (player.gait === 'Walk' && mag >= JOG_ON) player.gait = 'Jog'; else if (player.gait === 'Jog' && mag < JOG_OFF) player.gait = 'Walk';
@@ -953,6 +987,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     } else visit.nearDockSince = -1;
     if (visit.sitTime > 25 || (visit.hour > 19.7 && visit.metAngler)) hint('home');
 
+    stepGardener(dt);
     // ---- the hill: Mrs. Birdsong's evening, and the lamp that draws you up once the frog is found ----
     hill = birdsong.update(dt, { playerN: player.w.n, playerIdle: player.mode === 'free' && !player.auto && player.speed < 0.05 });
     if (!birdsong.home) button.update(dt, { act: birdsong.frame().birdsong.act });
@@ -1039,7 +1074,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   let talk0 = { who: '', side: null }, glide = null;
   function speechPose() {
     const w = speaker(talk0.who), posts = talk0.who === 'birdsong' ? [HILL.at(...HILL.telescope)] : [at(D.lantern[0], D.lantern[1])];
-    if (talk0.side == null) talk0.side = talkSide(w, player.w.n, { far: talk0.far, clear: n => Math.min(...posts.map(p => dist(n, p))) });
+    if (talk0.side == null) talk0.side = talkSide(w, player.w.n, { far: talk0.far, clear: talk0.who === 'gardener' ? () => 9 : n => Math.min(...posts.map(p => dist(n, p))) });
     return talkPose(w, talk0.side, player.w.n, talk0.far);
   }
   // saying hello to Button: round to one side of you, low and near, so your own head isn't in the way
@@ -1516,7 +1551,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
 
   // ---------- what to draw ----------
-  const frame = { player: {}, hatchling: {}, angler: {}, frog: {}, rod: {}, fireflies: [], sky: null, camera: null, trees: [], treesChanged: false };
+  const frame = { player: {}, hatchling: {}, angler: {}, gardener: {}, frog: {}, rod: {}, fireflies: [], sky: null, camera: null, trees: [], treesChanged: false };
   const flies = Array.from({ length: 9 }, (_, i) => ({ a: rand() * 6.28, r: 0.6 + rand() * 2.4, h: 0.4 + rand() * 1.1, s: 0.15 + rand() * 0.25, c: [-0.6 + rand() * 1.8, -1.0 + rand() * 1.8] }));
   function buildFrame(sky, pose) {
     const P = frame.player;
@@ -1573,6 +1608,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const now = held || anglerClip({ room: angler.room, lift: angler.lift, snagged: angler.activity === 'snag' }); A.clip = now.clip; A.at = now.at;
     // he looks round at you while he's talking to you
     A.face = anglerFace(A.clip, A.at); A.talk = angler.talk; A.t = angler.bob; A.yaw = angler.heed > 0 && (A.clip === 'Fish' || A.clip === 'Lift') ? glance(signedAngle(facePond(seat), toward({ n: seat }, player.w.n), seat)) : 0;
+    { const g = frame.gardener, G = gardener.S, w = gardener.at(); Object.assign(g, { pos: w.pos, quat: w.quat, clip: G.clip, at: G.at, face: G.face, yaw: G.yaw, talk: G.talk, t: G.bob, eye: gardener.eye }); }
     // the rod: held at the lap, reaching out over the water to the float
     const fr = D.frame, grip = surface(at(angler.seat[0] + 0.12, angler.seat[1] - 0.32), 0.42);
     const floatN = at(D.float[0], D.float[1]), floatP = surface(floatN, 0.03 + Math.sin(angler.bob * 1.7) * 0.008);
@@ -1606,6 +1642,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // only the residents near enough to matter are drawn and animated (the planet view shows everyone)
     const wide = cam.view === 'planet';
     frame.angler.show = wide || dist(player.w.n, PLACES.dock) < 9;
+    frame.gardener.show = wide || dist(player.w.n, M.n) < 13;
     frame.birdsong.show = !birdsong.home && (wide || dist(player.w.n, PLACES.hill) < 9);
     frame.weather = { fall: weather.fall, damp: weather.damp, n: player.w.n, show: cam.view !== 'planet' };
     frame.nest = { moment: heldNest ? (birdsong.home || !MOMENTS[heldNest]?.home ? heldNest : 'out') : birdsong.home || 'out', strands: strandsOf(garden) };
@@ -1627,7 +1664,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
     update, tap, act, targets, events, garden,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
-    get frame() { return frame; },
+    get frame() { return frame; }, get gardener() { return gardener; },
     get visit() { return visit; },
     get player() { return player; },
     get camera() { return cam; },

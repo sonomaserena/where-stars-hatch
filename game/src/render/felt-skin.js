@@ -76,10 +76,17 @@ const MOUTH_FS = `${PIECE}void main(){vec3 c=mix(pow(vD.rgb,vec3(1./2.2)),vec3(.
 // a finger or a fist, in the same wool as the rest of her
 const HAND_FS = `${PIECE}${FELT.replace('uniform sampler2D uTex;\n', '')}uniform vec3 uTone;void main(){vec3 nn;vec3 o=normalize(vO),c=felt(uTone,vL,o,nn);c*=1.+dot(nn-o,vec3(.35,.8,.5))*.45;gl_FragColor=vec4(air(vW)*lit(c,normalize(vN),1.,normalize(view_position-vW)),1.);}`;
 
+// A blush that can deepen: the same skin, dyed rosier round the cheeks by uRose. Only for someone who has `rose` (where their
+// cheeks are: x, y, and how wide and tall), so everyone else's skin is drawn exactly as it was
+export const rosy = (glsl, from, to, colour, at, nor, [x, y, w, h], then = '') => {
+  const out = glsl.replace(from, `${to}${colour}=mix(${colour},vec3(.80,.27,.17),uRose*.45*step(0.,${nor}.z)*exp(-.9*(pow((abs(${at}.x)-${x.toFixed(3)})/${w.toFixed(3)},2.)+pow((${at}.y-${y.toFixed(3)})/${h.toFixed(3)},2.))));${then}`).replace('void main()', 'uniform float uRose;\nvoid main()');
+  if (!out.includes('uRose*')) throw Error('The skin has changed, so the blush can’t find its place'); return out;
+};
+
 // The seeded woolTile is identical for both residents. One copy per graphics device.
 const tiles = new WeakMap();
 // tone: how her skin is seen in full daylight, 0..1, from her sheet
-export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null, hats = [] } = {}) {
+export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null, hats = [], rose = null } = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7], S = 1024, mats = [];
   const tile = tiles.get(gd) || new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
   tiles.set(gd, tile);
@@ -105,7 +112,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   function shape(streams, count, ix) { const { vb, at } = buffer(streams, count), mesh = new Mesh(gd); mesh.vertexBuffer = vb; mesh.indexBuffer[0] = new IndexBuffer(gd, INDEXFORMAT_UINT16, ix.length, BUFFER_STATIC, new Uint16Array(ix).buffer); mesh.primitive[0] = { type: PRIMITIVE_TRIANGLES, base: 0, baseVertex: 0, count: ix.length, indexed: true }; mesh.aabb = new BoundingBox(new Vec3(0, 1, 0), new Vec3(1.2, 1.4, 1.2)); return { mesh, at }; }
   const made = [], draw = (name, mesh, m) => { const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.unmeasured = true; mi.cull = false; e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); entity.addChild(e); made.push(e); return mi; };
   const NB = used.length;
-  const coat = shape([['aPos', F, 3], ['aNor', G, 3], ['aCol', seen, 4, 1], ['aJ', J8, 4], ['aW', W8, 4, 1]], n, idx); draw('felt skin', coat.mesh, cloth('coat' + NB, COAT_VS(NB), COAT_FS, coat.at));
+  const coat = shape([['aPos', F, 3], ['aNor', G, 3], ['aCol', seen, 4, 1], ['aJ', J8, 4], ['aW', W8, 4, 1]], n, idx); draw('felt skin', coat.mesh, rose ? cloth('coat-rose' + NB, rosy(COAT_VS(NB), 'vC=aCol;', 'vC=aCol;', 'vC.rgb', 'aPos', 'aNor', rose), COAT_FS, coat.at) : cloth('coat' + NB, COAT_VS(NB), COAT_FS, coat.at));
 
   // ---- her loose wool ----
   const spot = name => { const e = entity.findByName(name); if (!e) return null; const p = e.getPosition(), q = inv.transformPoint(p); return [q.x, q.y, q.z]; };
@@ -113,7 +120,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   const wool = grow({ pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx, eyes, smile, pale, tone }, fibres);
   const each = buffer([['iP', wool.root, 3], ['iN', wool.way, 4, 1], ['iT', wool.lie, 4, 1], ['iC', wool.tone, 4, 1], ['iS', wool.shape, 4], ['iJ', wool.bone, 4], ['iW', wool.hold, 4, 1]], wool.count, 1);
   const st = [], si = []; for (let i = 0; i <= 3; i++) { st.push(i / 3, -1, 0, i / 3, 1, 0); if (i < 3) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
-  const strand = shape([['aPos', new Float32Array(st), 3]], st.length / 3, si), fur = draw('felt wool', strand.mesh, cloth('wool' + NB, WOOL_VS(NB), WOOL_FS, { ...strand.at, ...each.at }, { blend: true })); fur.setInstancing(each.vb);
+  const strand = shape([['aPos', new Float32Array(st), 3]], st.length / 3, si), fur = draw('felt wool', strand.mesh, cloth((rose ? 'wool-rose' : 'wool') + NB, rose ? rosy(WOOL_VS(NB), 'vec3 c=lit(iC.rgb', 'vec3 dye=iC.rgb;', 'dye', 'iP', 'iN', rose, 'vec3 c=lit(dye') : WOOL_VS(NB), WOOL_FS, { ...strand.at, ...each.at }, { blend: true })); fur.setInstancing(each.vb);
 
   // ---- hats of felt and straw (experiments/felt-birdsong-skin/hats.py), in the same wool, resting on her head bone ----
   const worn = {}, furs = [{ mi: fur, count: wool.count }], headBone = skin.bones.findIndex(b => b.name === 'Head'), ownPale = s => s.replace(/uPale/g, 'pale').replace('uniform vec3 pale;', '');
@@ -159,8 +166,9 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
     const want = clamp(size * 2.6 / px / 620, 0.14, 1); if (Math.abs(want - thick) > 0.04) { thick = want; for (const f of furs) f.mi.instancingCount = Math.round(f.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
     set('uB[0]', list); set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', light.held || [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); const m = light.sky.reduce((a, x) => a + Math.min(1, x), 0) / 3; set('uSky', light.sky.map((x, i) => m ** DUSK.dim * (Math.min(1, x) / Math.max(m, 0.01) * (1 - DUSK.warm) + LAMPLIT[i] * DUSK.warm))); set('uLamp', light.lamp);
   }
+  const blush = k => { if (rose) set('uRose', k); }; blush(0);
   step();
-  return { step, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
+  return { step, blush, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
 }
 
 // What her skin is made of: its shape and bones, the blush baked into her picture, and which of her old short fibres lay on

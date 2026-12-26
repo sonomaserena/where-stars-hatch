@@ -26,6 +26,7 @@ export function createPhoto({ R, rooms, game, indoors, reduced, audio, print }) 
   function company(f) {
     const at = (p, high) => (p ? v.add(p, v.mul(v.norm(p), high)) : null), L = [];
     L.push({ id: 'you', at: at(f.player.pos, 0.62), r: 0.75, broad: 0.31, tall: 1.26 }); if (!f.hatchling.hidden) L.push({ id: 'it', at: at(f.hatchling.pos, 0.26), r: 0.45, broad: 0.27, tall: 0.56 });
+    if (f.gardener?.show) L.push({ id: 'gardener', at: at(f.gardener.pos, 0.7), r: 0.9, broad: 0.4, tall: 1.6 });
     if (f.angler?.show) L.push({ id: 'angler', at: at(f.angler.pos, 0.65), r: 0.85, broad: 0.38, tall: 1.4 }); if (f.birdsong?.show) L.push({ id: 'birdsong', at: at(f.birdsong.pos, 0.65), r: 0.85, broad: 0.38, tall: 1.4 }); if (f.button?.pos) L.push({ id: 'button', at: f.button.pos, r: 0.28 });
     return L;
   }

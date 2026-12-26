@@ -15,6 +15,20 @@ export const FACES = {
   // the Angler's (CH-01): glad of the company, and bothered by a cardigan button. His clips already turn his head
   room: { browUp: 0.4, wide: 0.8 },
   snag: { browWorry: 1, level: 1 },
+  // the Gardener's (CH-17), by the names on their sheet. rose: a warmer blush. A minus `up` looks down, a minus `side` looks to their right
+  gPleased: { laugh: 1, browUp: 0.35, wide: 0.55, rose: 0.3, roll: -4 },
+  gWrong: { browWorry: 0.95, browDown: 0.15, side: 0.9, frown: 1, yaw: 9, roll: -5, pitch: 2 },
+  gRather: { browUpL: 0.55, browWorry: 0.25, side: 0.75, smirk: 1, yaw: 7, roll: 4 },
+  gShy: { browWorry: 0.85, up: -0.8, side: 0.55, small: 0.8, rose: 1, pitch: 9, yaw: 10, roll: -8 },
+  gColour: { browUp: 0.25, up: -0.85, side: 0.7, grin: 0.42, rose: 0.25, pitch: 9, yaw: 9, roll: -7 },
+  gCome: { browUp: 0.85, wide: 1, up: 0.3, rose: 0.3, pitch: -2, roll: 4 },
+  gDoubt: { browWorry: 1, side: 0.6, frown: 1, yaw: 5, roll: -4 },
+  gAgain: { browUpL: 0.6, browWorry: 0.3, side: -0.6, up: -0.35, open: 0.8, roll: 3 },
+  gDelight: { laugh: 1, browUp: 0.7, grin: 1, rose: 0.45, roll: -3 },
+  gWelcome: { laugh: 1, browUp: 0.3, wide: 0.7, rose: 0.3, roll: 3 },
+  gFlustered: { browWorry: 0.6, mend: 1, small: 0.7, rose: 1, pitch: 12, yaw: 7, roll: -6 },
+  // the ones their sheet draws with a whole pose. The movement already turns their head
+  gKneel: { up: -1, small: 0.3 }, gConsider: { up: -0.8, small: 0.4 }, gAngle: { side: 0.5, up: -0.4, browUp: 0.2 }, gCuff: { mend: 0.9, small: 0.5 }, gRest: { rest: 1, small: 0.6 },
 };
 
 // 0 before a, 1 from b, eased between

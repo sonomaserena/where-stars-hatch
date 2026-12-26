@@ -228,6 +228,8 @@ export function createAudio() {
   const VOICES = {
     // low bubbly notes for the Angler, a soft trill for the hatchling (design 10, "Original voices")
     angler: () => { const n = 4 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) voice(140 + Math.random() * 70, { type: 'sine', attack: 0.02, hold: 0.03, release: 0.12, gain: 0.11, bus: voiceBus, cutoff: 900, when: i * 0.13, glide: 120 + Math.random() * 80 }); },
+    // rounder and slower for the Gardener, a little tune with its last note let down gently (Volume II, 1B)
+    gardener: () => { const n = 3 + (Math.random() * 2 | 0), tune = [0, 4, 7, 5, 2]; for (let i = 0; i < n; i++) { const f = 262 * 2 ** ((tune[i] + Math.random() * 0.6) / 12); voice(f, { type: 'sine', attack: 0.035, hold: 0.06, release: 0.18, gain: 0.08, bus: voiceBus, cutoff: 1500, when: i * 0.19, glide: f * (i === n - 1 ? 0.9 : 1.06) }); } },
     // brief rising whistles for Mrs. Birdsong: two or three soft notes, each gliding up
     birdsong: () => { const n = 2 + (Math.random() * 2 | 0); for (let i = 0; i < n; i++) { const f = 620 + Math.random() * 120 + i * 40; voice(f, { type: 'sine', attack: 0.03, hold: 0.05, release: 0.16, gain: 0.05, bus: voiceBus, cutoff: 2600, when: i * 0.2, glide: f * 1.32 }); } },
     // one or two quick high notes for Button

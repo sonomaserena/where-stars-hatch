@@ -62,6 +62,8 @@ export const CHOICES = {
   gardenMotion: ['How they move', [['sway', 'Swaying a little'], ['still', 'Quite still'], ['open', 'Buds opening, over and over'], ['settle', 'Soil settling over a new seed, over and over']]],
   strands: ['Friends’ yarn in its roof', Array.from({ length: MOST_STRANDS + 1 }, (_, n) => [String(n), n ? n + (n > 1 ? ' strands' : ' strand') : 'None yet'])],
   evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
+  gardener: ['The Gardener', [['', 'Whatever the moment brings'], ['dig', 'Turning the soil'], ['down', 'Kneeling down and getting up'], ['water', 'Watering'], ['tray', 'With the seed tray'], ['sit', 'Sitting down on the wall'], ['rest', 'Resting on the wall'], ['consider', 'Deciding something unimportant'], ['greet', 'Waving to you'], ['walk', 'Walking round the garden']]],
+  gardenerface: ['Their face', [['', 'Whatever the moment brings'], ['gPleased', 'Pleased'], ['gWrong', 'That shouldn’t work'], ['gRather', 'I rather like it'], ['gShy', 'Shy'], ['gColour', 'A good colour'], ['gCome', 'Come and look'], ['gDoubt', 'Doubt'], ['gAgain', 'Looking again'], ['gDelight', 'Delight'], ['gWelcome', 'Welcome'], ['gFlustered', 'Flustered'], ['gRest', 'A quiet rest']]],
   angler: ['The Angler', [['', 'Whatever the moment brings'], ['fish', 'Watching the float'], ['lift', 'Lifting the rod tip'], ['room', 'Making room'], ['snag', 'Working the line off a button']]],
   bird: ['Mrs. Birdsong', [['', 'Whatever the moment brings'], ['glad', 'Glad you came'], ['doubt', 'A doubtful alibi'], ['finish', 'Letting you finish'], ['laugh', 'Private laugh'], ['interrupt', 'About to interrupt, finger up'], ['letFinish', 'Finger up, then slowly down'], ['mend', 'Turning her cuff to see the mend'], ['listen', 'Listening over her glasses'], ['aloud', 'Reading aloud'], ['cuffOut', 'The mend worn facing out'], ['Hat', 'Straightening her hat'], ['Greeting', 'A little wave']]],
   button: ['Button', [['', 'Whatever the moment brings'], ['hat', 'Staying on her hat'], ['tucked', 'One foot tucked up'], ['asleep', 'Asleep'], ['pebble', 'With his pebble'], ['chair', 'On the empty chair'], ['found', 'Turning his pebble over'], ['again', 'Chasing his pebble'], ['room', 'Making room for you'], ['flying', 'Flying from place to place']]],
@@ -81,7 +83,7 @@ export const GROUPS = [
   ['The garden', ['season', 'weather', 'light', 'clock', 'moon']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
   ['The cottage', ['house', 'vines', 'mailbox', 'cupboard']],
-  ['The Moon Garden', ['plots', 'growth', 'gardenMotion']],
+  ['The Moon Garden', ['plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The Nest', ['nest', 'strands']],
   ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
 ];
@@ -203,7 +205,7 @@ export function tryoutGarden(choices, settings = null) {
     g.visits = c.evening === 'snag' ? 5 : 4;   // the evening that opens is the next one: even brings the snag, odd the pause
     g.lastVisitAt = ago(1);
     g.hatchling.returnCursor = Math.max(0, HATCHLING.returns.findIndex(r => r.id === c.arrive));
-    g.angler.met = true; g.birdsong.met = true;
+    g.angler.met = true; g.birdsong.met = true; g.gardener.met = true; g.gardener.named = true;
   }
   // one that has grown, or is about to, has found every habit; a chosen habit is left for a budling to show again
   const grown = ['sleepy', 'waking', 'budling'].includes(c.age), found = c.age === 'budling' && c.habit ? quirks.slice(1) : grown || c.pages === 'all' ? quirks : c.pages === 'some' ? quirks.slice(-1) : [];

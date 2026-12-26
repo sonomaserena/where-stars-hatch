@@ -61,6 +61,45 @@ export const ANGLER = {
   breathe: 'Took two notes out. I can breathe now.',
 };
 
+// Their words are canon where Volume II, 1 gives them, less anything about flowers: nobody's garden has any until planting is made (build plan 6.4)
+export const GARDENER = {
+  name: 'The Gardener',
+  looksUp: 'The Gardener looks up from the soil.',
+  looksRound: 'The Gardener looks round.',
+  busy: 'The Gardener has both hands full just now.',
+  welcomeFirst: { text: 'Hello. I’ve been enjoying this light.', face: 'gWelcome' },
+  welcomeFamiliar: { text: 'I’m always pleased to see you here.', face: 'gWelcome' },
+  // when: low, sat or up, for a line that only makes sense on their knees, on the wall or on their feet
+  ordinary: [
+    { text: 'One moment. I’m trying to decide something tremendously unimportant.', face: 'gDoubt', when: 'up' },
+    { text: 'Nearly finished here.', face: 'gPleased', when: 'low' },
+    { text: 'I’ve done quite enough bending for one day.', face: 'gPleased', when: 'sat' },
+    { text: 'These are my good trousers. They were my gardening trousers until I became particularly fond of them.', face: 'gCome' },
+    { text: 'I nearly bought a yellow coat once. I went home to think about it and bought a yellow cushion instead. It was a very disappointing compromise.', face: 'gDoubt' },
+    { text: 'I look forward to this particular colour every year.', face: 'gColour', season: 'autumn' },
+    { text: 'Everything stands out beautifully today.', face: 'gColour', season: 'winter' },
+    { text: 'Someone once told me to put something interesting in the corner of a room. I put a chair there. Then I had to find something interesting to do in it.', face: 'gRather' },
+    { text: 'I’ve always wanted a coat with an enormous collar.', face: 'gShy' },
+  ],
+  // one question an evening, in this order. after: the one they have to have told you on an earlier evening
+  order: ['more', 'shoes', 'again'],
+  topics: {
+    more: { ask: 'Do you like gardening more than anything else?', answer: 'Oh, I wouldn’t say that. I have an enormous appreciation for a beautifully cut coat. And a really good lunch.', face: 'gDelight' },
+    shoes: { ask: 'Do you like bright colours?', answer: 'Very much. I had a pair of extraordinarily bright shoes once. I could see them from the other end of the room. Lovely things.', face: 'gShy', after: 'more' },
+    again: { ask: 'Why didn’t you wear the shoes again?', answer: 'I thought they might be a little much. Then I spent a great deal of time wishing I’d worn them.', face: 'gFlustered', after: 'shoes' },
+  },
+  notNow: 'Just saying hello',
+  notes: {
+    sub: 'Looks after the Moon Garden',
+    place: '“The Moon Garden. I like seeing what comes up together.”',
+    look: 'An indigo head wrap with cream moons on it, knotted on top, and silver in the curls underneath. The sleeves are pushed up to the elbows.',
+    likes: 'Unexpected colours. Coats, collars and shoes, the less sensible the better.',
+    shoes: '“I once had the most extraordinary pair of shoes.”',
+    again: '“I think I’d wear them again.”',
+    now: { Dig: 'Turning the soil over with a trowel.', Kneel: 'Kneeling on the stones, patting the soil flat.', Water: 'Watering the bed, a little at a time.', Tray: 'Seeing to the seed tray.', Rest: 'Sitting on the wall for a minute.', Walk: 'Walking round to see it from the other side.', Consider: 'Trying to decide something tremendously unimportant.', other: 'Having another look at the garden.' },
+  },
+};
+
 export const JOURNAL = {
   pondFrog: {
     title: 'Pond frog',

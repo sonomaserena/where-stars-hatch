@@ -20,7 +20,7 @@ import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
-import { JOURNAL, BOND, GROWTH, ANGLER, BUTTON, BIRDSONG, EVENING_END } from '../core/content.js';
+import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, BUTTON, BIRDSONG, EVENING_END } from '../core/content.js';
 import { createPace } from '../core/pace.js';
 import { compareCosts, costLine, createTiming, createHitches, hitchLine, memoryLine } from '../core/timing.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
@@ -42,6 +42,7 @@ import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
 import { growing } from '../core/moonGarden.js';
+import { toolAt, TOOLS } from '../core/gardener.js';
 import { lighterGarden, tryoutGarden, dateFor, HOUR, toneOf } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
 import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
@@ -128,6 +129,7 @@ const cottageReady = later(first, () => ['cottage', 'cottage-' + SEASON, 'starpo
 const roomsReady = later(cottageReady, ['cottage-inside']).then(l => l?.[0]);      // and its rooms straight after, so the door's never waiting on them (D-135)
 const nearest = later(HOST === 'web' ? roomsReady : first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
 const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
+const gardenerReady = later(TRY?.place === 'moongarden' ? first : second, ['resident-gardener', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-gardener-skin', 'resident-gardener-tools', 'resident-gardener-paths']).then(l => l && { model: l[0], grain: l[1], js: l[2], wasm: l[3], skin: l[4], tools: l[5], paths: JSON.parse(new TextDecoder().decode(l[6])) });
 const frogReady = later(anglerReady, ['pond-frog']).then(l => l?.[0]), buttonReady = later(birdReady, ['resident-button']).then(l => l?.[0]);
 const nestReady = later(TRY?.place === 'nest' ? first : Promise.all([nearest, second]), ['nest', 'nest-boulder', 'nest-scope']);
 mark('titleShown');
@@ -202,7 +204,7 @@ async function begin(g) {
   const [player, angler, standInBird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
   let bird = standInBird;
   // A slow or failed resident load can leave either stand-in on screen.
-  const retireSkin = () => { if (T.dollDressed && T.birdsongReady && T.anglerReady) R.releaseDeep(); };
+  const retireSkin = () => { if (T.dollDressed && T.birdsongReady && T.anglerReady && T.gardenerReady) R.releaseDeep(); };
   // the player's clothes and skin, in the cloths Serena approved. Until they come, or on the single-page build, the plain painted ones
   if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile, TRY ? toneOf(TRY.tone) : undefined)).then(dye => { parts.dye = dye; mark('dollDressed'); retireSkin(); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile)).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
@@ -271,6 +273,16 @@ async function begin(g) {
     } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
     parts.due.angler = false;
   });
+  // The Gardener (CH-17, D-146), after the Moon Garden and the two you can already meet. "looks" is their curls, silver and wool, from
+  // experiments/felt-gardener/gardener.json, and so is where their cheeks warm
+  Promise.all([gardenerReady, starts === 'moongarden' ? null : himself, pictured]).then(async ([files]) => {
+    if (files) try {
+      const them = await R.loadResident(files, { name: 'The Gardener', tone: [0.591, 0.365, 0.188], rose: [0.205, 1.245, 0.062, 0.05], strides: 'Walk', once: ['KneelDown', 'SitDown', 'Water', 'Tray', 'Greet'],
+        looks: { hair: { glow: [0.07, 0.062, 0.056], hollow: [0.30, 0.25, 0.23] }, hair2: { glow: [0.30, 0.28, 0.26], hollow: [0.36, 0.32, 0.30] }, knit: { glow: [0.20, 0.09, 0.05], hollow: [0.26, 0.10, 0.06] } } });
+      them.show(false); parts.tools = await R.gardenerTools(files.tools, SEASON, fetchFile); parts.tools.paths = files.paths; parts.tools.show(false); R.stage.include(them); parts.gardener = them; parts.gardenerSeen = false; them.warm();
+    } catch (err) { console.error(err); errors.push('The Gardener: ' + (err.message || err)); }
+    mark('gardenerReady'); retireSkin();
+  });
   // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
   herself.then(() => buttonReady).then(async bytes => {
     if (!bytes || !parts.bird.live) return;
@@ -296,7 +308,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = familyOf(garden);
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, gardener: TRY.gardener, frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -654,6 +666,7 @@ function draw(f, dt = 1 / 60) {
   expecting(f, dt);
   P.angler.show(f.angler.show && !P.due.angler);
   if (P.angler.live) drawAngler(f, dt);
+  if (P.gardener) drawGardener(f, dt);
   const Bd = f.birdsong;
   const herSeen = Bd.show && !P.due.birdsong; P.bird.show(herSeen);
   // coming into view she is already in her pose; seen, she sits down or gets up as it happens
@@ -833,6 +846,14 @@ function drawAngler(f, dt) {
   // one line all the way: tip to cork, or tip to button and on down to the cork
   if (k > 0.5) { stretch(P.line, snag, rod.tip); stretch(P.dangle, v.add(cork, v.mul(up, 0.1)), snag); } else stretch(P.line, v.add(cork, v.mul(up, 0.1)), rod.tip);
 }
+// The Gardener, and what they're using. The tools stay where they were put down, and go where the clip takes them while it plays
+function drawGardener(f, dt) {
+  const P = parts, G = f.gardener, them = P.gardener, seen = !!G.show && !indoors && !!P.moonGarden, lively = !reduced(); them.show(seen); P.tools.show(seen && them.whole()); if (!seen) { P.gardenerSeen = false; return; }
+  const fresh = !P.gardenerSeen; P.gardenerSeen = true; them.set(G.pos, G.quat);
+  them.play(G.clip, 1, Math.min(0.9995, G.at / them.durations[G.clip]), fresh ? 0 : 0.45); them.live(dt, { lively, act: gardenerAct(G, lively) });
+  for (const n in TOOLS) P.tools.set(n, toolAt(P.tools.paths, n, G)); P.tools.pour(dt, MOON_GARDEN.n, { wet: G.clip === 'Water' && them.whole() });
+}
+const gardenerAct = (G, lively) => { const a = birdPose({ face: TRY?.gardenerface || G.face, talk: G.talk, t: G.t }, { lively }); a.yaw += G.yaw; return a; };
 // the test room's two movements that would otherwise be over in a moment, played again and again
 let gardenAgain = 0;
 function moonGardenTry(dt) {
@@ -867,8 +888,8 @@ function chosen(t) {
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser(who = '') {
   if (spot.open) return;
-  if (who === 'angler' ? !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
-  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'angler' ? 'The Angler on a felt rug. Drag to turn them round.' : who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
+  if (who === 'gardener' ? !parts.gardener || !game.act('closer:preview') : who === 'angler' ? !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
+  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'gardener' ? 'The Gardener on a felt rug. Drag to turn them round.' : who === 'angler' ? 'The Angler on a felt rug. Drag to turn them round.' : who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
   closerOffer?.remove(); closerOffer = null;
   R.lens.look(null); $('game').classList.add('spot');
   hangCloth(spot.cloth ?? ((lastFrame?.sky?.stars ?? 0) > 0.5 ? 'night' : 'day'));
@@ -899,7 +920,7 @@ function closeCloser() {
   if (!spot.open) return;
   spot.open = false; spot.pointers.clear();
   $('spotlight').hidden = true; $('game').classList.remove('spot');
-  R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (spot.who === 'angler') { parts.angler.size(1); parts.rodDown = null; } if (!spot.who) game.act('closer:close');
+  R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (spot.who === 'angler') { parts.angler.size(1); parts.rodDown = null; } if (spot.who === 'gardener') { parts.gardener.size(1); parts.gardenerSeen = false; } if (!spot.who) game.act('closer:close');
   endPreview();
   stamp = 0;   // the evening picks up where it paused, without a jump
 }
@@ -917,6 +938,7 @@ function spotTick(dt) {
   if (spot.who === 'button') return buttonStage(dt);
   if (spot.who === 'birdsong') return birdsongStage(dt);
   if (spot.who === 'angler') return anglerStage(dt);
+  if (spot.who === 'gardener') return gardenerStage(dt);
   P.button?.show(false); P.pebble?.show(false);
   spot.wiggle = Math.max(0, spot.wiggle - dt * 1.6);
   // it blinks, and now and then flicks an ear
@@ -980,6 +1002,21 @@ function anglerStage(dt) {
   him.live(dt, { lively: !still, act: birdPose({ face: busy ? 'glad' : 'neutral', t: spot.t }, { lively: !still }) });
   spotCamera({ at: 0.40, tall: 0.40, out: 0.12 }, floor, [him], dt);
 }
+// The Gardener on the same rug. Tap them and they wave, have a think, change their mind about it, or see to their cuffs
+const MUSES = [['Greet', 'gWelcome'], ['Consider', 'gWrong'], ['Angle', 'gRather'], ['Cuff', 'gCuff'], ['Open', 'gDelight']];
+function gardenerStage(dt) {
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), them = P.gardener, a = spot.t - (spot.tapped ?? -9), [clip, face] = MUSES[(spot.taps || 0) % MUSES.length], busy = a < them.durations[clip];
+  P.creature?.show(false); P.button?.show(false); P.pebble?.show(false); them.show(true); them.size(SMALL);
+  if (busy && !still) them.play(clip, 1, a / them.durations[clip], 0.3); else them.play('Idle', still ? 0 : 1, null, 0.4);
+  them.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
+  them.live(dt, { lively: !still, act: birdPose({ face: TRY?.gardenerface || (busy ? face : 'neutral'), t: spot.t }, { lively: !still }) });
+  spotCamera({ at: 0.43, tall: 0.42, out: 0.12 }, floor, [them], dt);
+}
+function gardenerNotes() {
+  const N = GARDENER.notes, h = garden.gardener.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
+  $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(GARDENER.name)}</h2><p class="sub">${esc(N.sub)}</p>
+    <dl>${row('Usual place', N.place)}${row('Right now', N.now[lastFrame?.gardener?.clip] || N.now.other)}${row('To look at', N.look)}${row('Likes', N.likes)}${h.shoes ? row('The shoes', h.again ? N.again : N.shoes) : ''}</dl>`;
+}
 function anglerNotes() {
   const N = ANGLER.notes, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(ANGLER.name)}</h2><p class="sub">${esc(N.sub)}</p>
@@ -999,6 +1036,7 @@ function renderNotes(formOpen = false) {
   if (spot.who === 'button') return buttonNotes();
   if (spot.who === 'birdsong') return birdsongNotes();
   if (spot.who === 'angler') return anglerNotes();
+  if (spot.who === 'gardener') return gardenerNotes();
   if (spot.preview) {
     const name = esc(garden.hatched?.name || 'your little one'), Fam = spot.preview.family[0].toUpperCase() + spot.preview.family.slice(1);
     $('closer-body').innerHTML = `<p class="kicker">For the founder</p><h2 class="name" id="spot-name">The ${esc(Fam)} Budling</h2>
@@ -1144,7 +1182,7 @@ function card(cls, html) {
 // The speech card (D-089): src/app/speech.js. While it's up the walking controls and the bottom menu are away
 const putAway = on => { $('game').classList.toggle('talking', on); if (!on) return; dropStick(); dropOffer(); hintCard?.remove(); hideRemark(); for (const b of document.querySelectorAll('[data-view]')) b.classList.remove('on'); if (performance.now() - captionAt < 1600) { const t = $('caption').textContent; speech.wait(() => showCaption(t)); } $('caption').classList.remove('on'); };
 const speech = createSpeech({ size: TRY?.words || '', game: () => game, play: voice => voice && audio.play(voice), closer: who => openCloser(who),
-  closerFor: voice => voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : voice === 'angler' && parts.angler?.live ? 'angler' : '',
+  closerFor: voice => voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : voice === 'angler' && parts.angler?.live ? 'angler' : voice === 'gardener' && parts.gardener ? 'gardener' : '',
   settle: () => handleEvents(), shown: () => putAway(true), gone: () => putAway(false) });
 // narration, one line at a time. Lines held back by the speech card follow each other once it has gone
 let captionAt = -1e9, captionEnds = 0;
@@ -1248,7 +1286,7 @@ function roomStep(dt, inp) {
   room = rooms.update(dt, moving || $('fade').classList.contains('on') ? {} : inp, R.aspect); roomT += dt; if (rooms.leaving) { rooms.leaving = false; leaveCottage(); return; }
   const B = room.bed, down = !!B && !rooms.walker.bed?.out; if (down !== abed) { abed = down; $('game').classList.toggle('abed', down); if (down) { dropStick(); photo.set(false); } else noGoodnight(); } if (B?.settled && $('goodnight').hidden && !moving) goodnight(game.bedtime());
   const o = lastFrame || game.frame, gone = { ...o.angler, show: false }, p = room.pet, t = roomT;
-  draw({ ...o, player: { ...o.player, ...room.player, holding: null }, camera: room.camera, action: room.action, angler: gone, birdsong: { ...o.birdsong, show: false }, frog: { ...o.frog, visible: false, ripples: [] }, halos: o.halos.map(h => ({ ...h, size: 0 })), fireflies: [], treesChanged: false, marksChanged: false, weather: null,
+  draw({ ...o, player: { ...o.player, ...room.player, holding: null }, camera: room.camera, action: room.action, angler: gone, gardener: { ...o.gardener, show: false }, birdsong: { ...o.birdsong, show: false }, frog: { ...o.frog, visible: false, ripples: [] }, halos: o.halos.map(h => ({ ...h, size: 0 })), fireflies: [], treesChanged: false, marksChanged: false, weather: null,
     hatchling: { ...o.hatchling, hidden: !p, t, asleep: p?.nap > 0.5, holding: null, mode: 'follow', eyes: p?.nap ? 1 - p.nap : t % 4.3 < 0.13 ? 0.15 : 1, scale: p?.nap === 1 && !reduced() ? [1.12, 0.8, 1.12].map((x, i) => x + (i === 1 ? -1 : 1) * 0.025 * Math.sin(t * 1.6)) : p?.nap ? [1 + 0.12 * p.nap, 1 - 0.2 * p.nap, 1 + 0.12 * p.nap] : [1, 1, 1], wiggle: 0, stretch: 0, cheer: null, rock: null, ears: p?.moving ? [Math.sin(t * 9) * 0.12, Math.sin(t * 9 + 1) * 0.12] : [0, 0], ...(p || {}) } }, dt);
 }
 
@@ -1364,7 +1402,7 @@ function bindInput() {
     pinch = null; canvas.setPointerCapture(e.pointerId);
     // press and hold on the hatchling, the Angler, Mrs. Birdsong or Button opens Look Closer (D-031); an ordinary tap keeps its meaning
     clearTimeout(holdTimer);
-    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', angler: 'angler', button: 'button' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
+    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', angler: 'angler', gardener: 'gardener', button: 'button' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
   });
   canvas.addEventListener('pointermove', e => {
     const t = touches.get(e.pointerId); if (!t) return;
