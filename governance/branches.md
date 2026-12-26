@@ -57,6 +57,23 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `udb/sync-3e3d59642dad-4632c6d9899c` | `7f43ec6275c980b38598c469badcb820ac2795f0` | Pilot derivative and manifest only | Codex, 2026-12-12. [Run 48936815367](https://github.com/sonomaserena/where-stars-hatch/actions/runs/48936815367) generated the reviewed two-file change from `3e3d596`. GitHub denied PR creation. Superseded by PR #8. Retained as evidence. |
 | `udb/sync-8225593ed985-4a5edb480d2e` | `d8bbcc7084c85d261a9cf96d228512f43289b250` | Pilot derivative and manifest only | Codex, 2026-12-12. [Run 48938043456](https://github.com/sonomaserena/where-stars-hatch/actions/runs/48938043456) opened [PR #8](https://github.com/sonomaserena/where-stars-hatch/pull/8). Read-only check passed. Integrated at `bde0c8e` with canonical hash preserved. Closed and retained pending authorized cleanup. |
 
+## Additional heads observed at 81f47d2e
+
+| Branch | Head | Disposition |
+| --- | --- | --- |
+| `claude/amazing-hypatia-smhozh` | `85f22cbfd132244b2f939100dd8f37342a87327c` | Included in main |
+| `claude/cool-edison-b2kz4k` | `266f8f96f5ebaeabebbe4ae0575143f356a4ea42` | Included in main |
+| `claude/dazzling-goldberg-h21c4i` | `bc35d4ab00887c3b0e5729f4d544505bed818b1f` | Included in main |
+| `claude/eager-pasteur-5qc9e0` | `070633e4266b9c894699d227c4473babaf6f8beb` | Included in main |
+| `claude/elegant-darwin-rc1c90` | `18cb53dbfb15937f4fb854d8f070648d36c0486a` | Included in main |
+| `claude/funny-maxwell-y7o475` | `445930ca496df8eb749ff3077e0605e297561dbf` | Included in main |
+| `claude/gifted-hypatia-f8vc41` | `e2693fce73ce73314f50ff9f7624d5dd1d2b42ed` | Included in main |
+| `claude/kind-noether-icxaud` | `0f34634ad901b08b8cecd54bafbf4a1f4e2cd1c1` | Included in main |
+| `claude/laughing-maxwell-pnvgzk` | `f820937737d80477a2dd3735c11d472ddccba5f8` | Included in main |
+| `claude/loving-darwin-tmpb0l` | `c0484db5c196a2fcebc5eadd2e3c59e9fe9cd1cc` | Included in main |
+| `lookdev-pbr` | `67ad83bb5032aa53550cf997691a6bc415506de6` | Included in main |
+| `observatory/obs-002` | `36b4d0626bfa5f23f385229a4eb470cf738112ac` | Separate history, retain for owner review |
+
 ## Ongoing ownership
 
 The private release workflow (`.github/workflows/deploy.yml`, D-037 in the playable-slice lineage) reached main on December 10, 2026 by a full-history merge of `claude/fox-budling-concept-redesign-ak2d1i`, so main now contains the live build tagged `deployed` and its ancestry guard holds. Pushes to main that change `game/` or the budling models deploy to the private Worker behind the unchanged gate. Before that merge, main's game files equalled that branch's `da08c9a` plus main's own sky, decoration and expression changes, which the merge keeps. The Bunny Budling is accepted, and the remaining budlings are on hold at the founder's request. The remaining closed refs can be cleaned up only after their referenced artifacts and any external dependencies are accounted for and destructive cleanup is authorized.

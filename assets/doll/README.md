@@ -23,3 +23,13 @@ The test doll and the masters it was made from. They are kept here so every sess
 ![The plain doll from the front, three-quarter, side and back](plain-doll-views.png)
 
 The doll derives from Astral Bloom `363728d` `felt-doll-master-textured.glb`, a Meshy-generated model. The rebuild recipes are in the [P3-03G regeneration record](https://github.com/sonomaserena/where-stars-hatch/blob/957ae89/research/phase-3/03-assets/P3-03G-claude-regeneration-recovery.md) and the [P3-03H scripts](https://github.com/sonomaserena/where-stars-hatch/blob/afa3fa55ca4a89baa06f2aaf6b7cbdb8a8e26af0/experiments/phase-3/gate-2/modular-appearance/claude/README.md). Intermediate working copies from P3-03H (`h-dressed.blend`, `h-dressed-sit-refined.blend`, `h-dressed-trousers.blend`) are superseded by the finished master and not kept.
+
+### r04 texture comparison
+
+In a hosted test build, add `?doll=astc` to the game URL (or `&doll=astc` after an existing query). Remove it and reload for the approved original. Keep the same lighting and pose. Check the cream sweater stitching and blue trouser ribs close up and at walking distance. The separate sewn face mask stays unchanged. The original Deep skin map is replaced by that mask once the player is dressed.
+
+![Original on the left and decoded ASTC on the right, from top to bottom Deep skin, knit and corduroy](astc-comparison.png)
+
+These are native-size crops of the colour maps before shading. Rebuild with `python game/tools/doll-astc.py` from the repository root (pass an existing output folder for decoded comparisons). Each .astc4 file contains twelve 4×4 sRGB ASTC levels, largest first, with no header. The hosted build verifies hashes in game/build.mjs.
+
+Three 2048-square RGBA8 chains occupy 67,108,860 bytes versus 16,777,296 bytes for ASTC. This estimates GPU texture storage only. The trial adds about 6.9 MiB of network traffic on a cold load because the GLB still carries the JPEG fallback. Unsupported devices use the originals. Check for three doll ASTC asset requests in the network log and no fallback warnings before judging the trial. Player builds omit the trial files.
