@@ -1,5 +1,14 @@
 # CH-17 The Gardener — pre-graduation site survey
 
+> **Checked by Claude at Serena's request, December 26, 2026.** The garden's measurements are right. These points aren't, and [the handoff](handoff-ch17-gardener.md) replaces "What's left":
+>
+> - **She's within the resident limit already.** Like for like, 311,341 triangles against the Angler's 335,877 in the game. The page's 355,000 also counts skin fibres and scenery.
+> - **The Moon Garden comparison mixes two counts.** The drop from 275,000 was the bed alone, which went to about 54,000. The 142,000 is the bed with the cottage and meadow, and no people.
+> - **The rig is done:** 33 bones and eight clips, on `lookdev-pbr`.
+> - **Kneel and sit don't map straight onto the garden's spots.** The hands would be inside the stones and the feet in the soil.
+> - **The master to work from** is `joined-r02` and the finished `experiments/felt-gardener/gardener.glb`.
+> - **The props are uncoloured shapes** with no size settled.
+
 Surveyed by Pilcrow (Muse), 2026-12-26. Serena approved the gardener look-dev Round 1 on iPhone ("she's lovely"); Pilcrow inspected the look-dev page the same day: reads clearly, no missing textures/holes/clipping standing or kneeling, Pleased expression works. Minor: speckled fuzzy fringe on hair/scarf edges, large soft shadow.
 
 ## Triangle / file-size audit

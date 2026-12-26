@@ -12,13 +12,14 @@ Last checked against the game itself on December 24, 2026 ([D-109](decisions.md#
 
 Nothing has a deadline now. Meshy carries on: Serena moved to Premium on December 24, 2026 ([D-113](decisions.md#d-113--meshy-carries-on-with-premium)). It makes sculpts for Phase 6 one resident at a time, as each one's turn comes ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)), and nobody goes into the game early.
 
-- **Sculpted, not approved yet:** Juniper, the Mothkeeper, the Gardener, Bramble and Mallow ([side by side with their art](../experiments/resident-sculpts/six-sculpts.jpg)).
+- **Approved, not in the game yet:** the Gardener, in felt and yarn, with faces and moves ([D-146](decisions.md#d-146--the-gardener-is-approved)). [What's left](handoff-ch17-gardener.md).
+- **Sculpted, not approved yet:** Juniper, the Mothkeeper, Bramble and Mallow ([side by side with their art](../experiments/resident-sculpts/six-sculpts.jpg)).
 - **Clips in, not sculpted:** Clover, whom Serena is holding for a fresh chat, Peregrine, Fern, Nettle, the Cartographer and Wisp. That's everyone, so nobody is waiting for clips now.
 - The credits, prices and what Meshy can do are in [Meshy](../research/meshy.md). What to make, with coats and hands, is in [the residents' plan](../research/resident-rigging-plan.md#what-to-make-with-meshy).
 
 ## Waiting for Serena
 
-- She sees the Gardener's sculpt when their turn comes, and the other four when theirs do.
+- She sees Juniper's, the Mothkeeper's, Bramble's and Mallow's sculpts when their turns come.
 
 This is the only list of what's waiting. Dated notes elsewhere that say "awaiting" are history, so don't ask her from those. When she answers, take it off here and change its row in the same sitting.
 
@@ -151,7 +152,7 @@ The rest of the village, one person at a time, each with somewhere to be.
 | Step | What | Where it stands |
 | --- | --- | --- |
 | 6.1 | [The map](game-design.md#the-map), clickable. It comes first here, because this is when there are more places to find | **Planned.** Serena is happy for it to wait. The Cartographer brings the illustrated version when they arrive |
-| 6.2 | [The other eleven residents](game-design.md#the-wider-cast), each with a body, a page and their own way of looking back | **Partly built.** Five first sculpts. See **On the clock**. One at a time: the Gardener first, once the Moon Garden is there, then Juniper, whose orchard is already in the garden ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)) |
+| 6.2 | [The other eleven residents](game-design.md#the-wider-cast), each with a body, a page and their own way of looking back | **Partly built.** The Gardener is approved and next into the game ([D-146](decisions.md#d-146--the-gardener-is-approved)). Four more have first sculpts. See **On the clock**. One at a time: the Gardener first, once the Moon Garden is there, then Juniper, whose orchard is already in the garden ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)) |
 | 6.3 | [More places](game-design.md#more-places): the Moon Garden, the workshop, the bakery and the rest, each with the person who belongs there | **Partly built.** The Moon Garden is beside the cottage, as bare soil, waiting for Serena to accept it in the game. You can sit on its bench ([D-145](decisions.md#d-145--you-can-sit-on-the-moon-gardens-bench)). Its flowers are only in the Test room until 6.4 ([D-144](decisions.md#d-144--the-moon-garden-goes-in-the-game)). Each place is built just before the person who belongs there ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)). Their clearings are kept open on the planet. The Wandering Path is started, in 6.9 ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)) |
 | 6.4 | The Moon Garden's planting | **Planned.** With the Gardener, second in line after the garden itself. The plots, the five stages, the three small movements and the places to kneel and sit are ready for it ([D-144](decisions.md#d-144--the-moon-garden-goes-in-the-game)) |
 | 6.5 | [Questions worth asking](game-design.md#conversational-curiosity) for everyone | **Partly built.** The Angler and Mrs. Birdsong have theirs |

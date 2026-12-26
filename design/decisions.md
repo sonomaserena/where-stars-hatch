@@ -1467,3 +1467,12 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **It isn't sitting with the Angler.** The Goodnight note's line about the dock still means the dock.
 - **For the planting (6.4):** the Gardener's place in the middle of the bench, `SPOTS.sit.one`, is still free to use. `wayUp` in `game/src/core/moonGarden.js` is the way to it.
 - **Checked** in the built game in Chromium, in summer afternoon light and in snow, with the fox, the axolotl and the bear. Nobody's back or tail goes through the slats: you both sit a little forward, and the little one is turned your way. Not on a phone.
+
+## D-146 · The Gardener is approved
+
+**December 26, 2026. Accepted by Serena,** from the look-dev page: "The Gardener is approved — she's lovely." Of the shape, earlier that day: "I've seen the mesh -- it's fine."
+
+- **What she approved:** the felt and yarn, the faces and the poses on [the page](https://github.com/sonomaserena/where-stars-hatch/blob/lookdev-pbr/experiments/lookdev-room/gardener/README.md) at `f3a746da`, on `lookdev-pbr`. That's the look the game has to match.
+- **Known differences from the sheet:** soft ribs on the sweater where the sheet has braided stitches, the apron not yet gathered in a hand, and no trowel, can or tray.
+- **Not in the game yet.** What's left is in [the handoff](handoff-ch17-gardener.md).
+- **Not measured:** the frame rate on her phone.
