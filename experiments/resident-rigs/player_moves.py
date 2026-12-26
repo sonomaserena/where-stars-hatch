@@ -46,4 +46,5 @@ if __name__ == '__main__':
     for name, fn, secs in (('KneelDown', going, LONG), ('Plant', patting, 2.4)):
         r.clips[name], F = film(fn, secs); lows = [low(*f[:2]) for f in F]; print(name, len(F), 'moments | lowest cloth', round(min(lows), 3), 'to', round(max(lows), 3), '| hand misses the soil by at most', round(max(float(f[2][0][1]) for f in F), 4), '| the other the rim by', round(max(float(f[2][1][1]) for f in F), 4))
     a, b = going(LONG), patting(0); print('they meet within', round(max(np.degrees((a[0].get(n, r.rest[n]).inv() * b[0].get(n, r.rest[n])).magnitude()) for n in r.names), 2), 'degrees')
-    rig.write(r, P, C['out'], {'plants': {'from': AT, 'step': STEP, 'hand': SOIL.round(4).tolist()}}); print('wrote', C['out'], os.path.getsize(C['out']) >> 10, 'KB', len(r.names), 'bones', list(r.clips))
+    import player_colours as K; Q = K.parts(P, r.id)
+    rig.write(r, Q, C['out'], {'plants': {'from': AT, 'step': STEP, 'hand': SOIL.round(4).tolist()}}, K.paint(P, Q)); print('wrote', C['out'], os.path.getsize(C['out']) >> 10, 'KB', len(r.names), 'bones', list(r.clips))

@@ -9,6 +9,7 @@ import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
 import * as HER from '../core/birdsong.js';
+import * as YOU from '../core/you.js';
 import { buttonParts, rig, shiver, FACES as BIRD, idle as idleBird, between as betweenBird } from '../core/felt-button.js';
 import * as POND from '../core/felt-frog.js';
 import { screenRay, project, pick } from '../core/movement.js';
@@ -129,6 +130,8 @@ const cottageReady = later(first, () => ['cottage', 'cottage-' + SEASON, 'starpo
 const roomsReady = later(cottageReady, ['cottage-inside']).then(l => l?.[0]);      // and its rooms straight after, so the door's never waiting on them (D-135)
 const nearest = later(HOST === 'web' ? roomsReady : first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
 const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
+// the player's new body (CH-10, D-148), only when the test room asks for it, until Serena says to switch
+const newBody = TRY?.body === 'new' ? later(first, ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']).then(l => named(l)) : Promise.resolve(null);
 const gardenerReady = later(TRY?.place === 'moongarden' ? first : second, ['resident-gardener', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-gardener-skin', 'resident-gardener-tools', 'resident-gardener-paths']).then(l => l && { model: l[0], grain: l[1], js: l[2], wasm: l[3], skin: l[4], tools: l[5], paths: JSON.parse(new TextDecoder().decode(l[6])) });
 const frogReady = later(anglerReady, ['pond-frog']).then(l => l?.[0]), buttonReady = later(birdReady, ['resident-button']).then(l => l?.[0]);
 const nestReady = later(TRY?.place === 'nest' ? first : Promise.all([nearest, second]), ['nest', 'nest-boulder', 'nest-scope']);
@@ -277,7 +280,7 @@ async function begin(g) {
   // experiments/felt-gardener/gardener.json, and so is where their cheeks warm
   Promise.all([gardenerReady, starts === 'moongarden' ? null : himself, pictured]).then(async ([files]) => {
     if (files) try {
-      const them = await R.loadResident(files, { name: 'The Gardener', tone: [0.591, 0.365, 0.188], rose: [0.205, 1.245, 0.062, 0.05], strides: 'Walk', once: ['KneelDown', 'SitDown', 'Water', 'Tray', 'Greet'],
+      const them = await R.loadResident(files, { name: 'The Gardener', tone: [0.591, 0.365, 0.188], rose: [0.205, 1.245, 0.062, 0.05], strides: ['Walk'], once: ['KneelDown', 'SitDown', 'Water', 'Tray', 'Greet'],
         looks: { hair: { glow: [0.07, 0.062, 0.056], hollow: [0.30, 0.25, 0.23] }, hair2: { glow: [0.30, 0.28, 0.26], hollow: [0.36, 0.32, 0.30] }, knit: { glow: [0.20, 0.09, 0.05], hollow: [0.26, 0.10, 0.06] } } });
       them.show(false); parts.tools = await R.gardenerTools(files.tools, SEASON, fetchFile); parts.tools.paths = files.paths; parts.tools.show(false); R.stage.include(them); parts.gardener = them; parts.gardenerSeen = false; them.warm();
     } catch (err) { console.error(err); errors.push('The Gardener: ' + (err.message || err)); }
@@ -301,6 +304,14 @@ async function begin(g) {
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
   parts.apples = Array.from({ length: 4 }, () => { const n = R.node(appleMesh(), 'prop'); n.show(false); return n; });
+  // the new body walks on in the old one's place, holding whatever the old one held
+  newBody.then(async files => {
+    if (!files) return;
+    try {
+      const you = await R.loadResident(files, { name: 'The player', tone: YOU.TONE, looks: YOU.LOOKS, dye: YOU.DYE, strides: ['Walk', 'Jog'], once: ['Sit', 'Greeting', 'KneelDown'] });
+      you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity); you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); parts.player = you; mark('playerReady');
+    } catch (err) { console.error(err); errors.push('Your new body: ' + (err.message || err)); }
+  });
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
   player.attach(CARRY.apple.bone, parts.heldApple, CARRY.apple.at); parts.heldApple.local(null, null, [CARRY.apple.scale, CARRY.apple.scale, CARRY.apple.scale]); parts.carry = 0;
   parts.telescope = R.node(telescopeMesh(), 'prop');
@@ -657,7 +668,8 @@ function draw(f, dt = 1 / 60) {
   if (photo) f = photo.light(f, dt);
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
   P.player.set(f.player.pos, f.player.quat);
-  P.player.play(f.player.clip, f.player.rate); if (f.player.lids) P.player.lids(f.player.lids);
+  P.player.play(f.player.clip, f.player.rate); if (f.player.lids && !P.player.live) P.player.lids(f.player.lids);
+  P.player.live?.(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
   // both hands come up round the apple while it is carried (D-023)
   P.carry += ((f.player.holding === 'apple' ? 1 : 0) - P.carry) * Math.min(1, dt * 7);

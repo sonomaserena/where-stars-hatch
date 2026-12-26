@@ -7,6 +7,9 @@ UP = .952; A = 'assets/player/joined/CH-10-player-joined-'; out = trimesh.Scene(
 for name, count, fold in (('Head', 66000, None), ('Body', 34000, .04), ('Legs', 7000, .04)):
     g = src.geometry[name]; g.merge_vertices(merge_norm=True, merge_tex=True); v, f = fs.simplify(np.asarray(g.vertices, np.float32), np.asarray(g.faces, np.int32), target_count=count)
     if fold: q = M.Manifold(M.Mesh(v, f.astype(np.uint32))).refine_to_length(fold).to_mesh(); v, f = q.vert_properties[:, :3], q.tri_verts
+    if name == 'Head':          # the sculpted eyes, brows, smile and the pinch over the nose lie flat, because the sewn ones go on in the same places and have to move
+        v = np.asarray(v, float); near = adjacency(f, len(v)); x, y, z = np.abs(v[:, 0]), v[:, 1] + UP, v[:, 2]; flat = (z > .15) & ((((x - .17) / .062) ** 2 + ((y - 1.385) / .105) ** 2 < 1) | ((np.abs(x - .19) < .085) & (np.abs(y - 1.54) < .05)) | ((x < .09) & (np.abs(y - 1.25) < .034)) | ((x < .035) & (y > 1.385) & (y < 1.47)))
+        for _ in range(1500): v[flat] = (near @ v)[flat]
     if name == 'Body':          # the sculptor gave each hand a second thumb, behind: ease it back into the mitten
         v = np.asarray(v, float); near = adjacency(f, len(v)); x, y, z = np.abs(v[:, 0]), v[:, 1] + UP, v[:, 2]; bump = (x > .655) & (x < .765) & (z < .015) & (y < .925); keep = v.copy()
         for _ in range(900): v[bump] = (near @ v)[bump]

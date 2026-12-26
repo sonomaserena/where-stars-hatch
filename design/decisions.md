@@ -1499,4 +1499,9 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **The planting (6.4) waits for this body,** so the kneel is made once. None of the planting is built.
 - **The old doll stays in the game** until Serena has seen both and says to switch.
 
-**So far:** the sculpt, `assets/player/meshy/01a2b470-6e01`, 20 Meshy credits. Legs apart to the crotch, arms clear, a thumb on each hand. No bones, colour or felt yet.
+**So far:** all of it except her word. The sculpt (20 Meshy credits), bones, seven movements including the kneel and the planting pat, felt, yarn, a sewn face and very light skin. It's in the Test room under "Your body". Everyone else, and Serena's own garden, still has the old doll.
+
+- **The old doll's fabric wasn't needed.** The new sweater, trousers and shoes are sculpted and felted like the residents'. The approved cloths stay available for the wardrobe (3.7).
+- **Trousers and boots are separate at the ankle.** Joined, the cloth between them stretched into strings when a foot swung. The boot now has its own top, hidden up the trouser leg.
+- **The sweater is dyed slightly warmer in the garden** (`DYE` in `game/src/core/you.js`), because blue shade turned the sheet's mauve violet.
+- **Only the very light skin is made.** The other seven tones still work on the old doll. They have to be done on this body before it replaces the doll for players.

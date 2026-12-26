@@ -60,7 +60,7 @@
   "artifacts": {
     "master": {
       "path": "assets/player/joined/CH-10-player-joined-r02.glb",
-      "sha256": "d35cf8523a5a035face0504c171cd04e1c701ab8b69f12e0353b8af716714982"
+      "sha256": "37b6faec17b2b65d9bb8d908849c93b56241bee42715f90921815c1d8fdbbaeb"
     },
     "runtime": {
       "path": "",
@@ -78,17 +78,23 @@
     },
     {
       "path": "assets/player/joined/CH-10-player-joined-r02.glb",
-      "sha256": "d35cf8523a5a035face0504c171cd04e1c701ab8b69f12e0353b8af716714982"
+      "sha256": "37b6faec17b2b65d9bb8d908849c93b56241bee42715f90921815c1d8fdbbaeb"
     },
     {
       "path": "assets/player/rigged/CH-10-player-rigged-r01.glb",
-      "sha256": "6806d02024e440d65d142640ac48a52f28255d8bfd08c0d9cf4590a667d01b4a"
+      "sha256": "18eb69af289b74ffc99cc24e543c68ad0d58490f03f65c40525cd83b618bb77c"
+    },
+    {
+      "path": "assets/residents/player.glb",
+      "sha256": "db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e"
     }
   ],
   "failures": [
     "Each hand came with a second thumb behind, seen only from underneath.",
     "The first hollow reached the armpits and its lining showed through when the arm bent.",
-    "A palm laid flat on the soil needed too deep a bow. Pressing with the fingertips reached further."
+    "A palm laid flat on the soil needed too deep a bow. Pressing with the fingertips reached further.",
+    "Trousers and shoes in one piece stretched into strings at the ankle when the foot swung.",
+    "A dim glow copied from the Gardener turned the sweater violet in shade."
   ],
   "measurements": {},
   "visual": {}
