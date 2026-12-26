@@ -9,6 +9,7 @@ import { SEASONS } from './seasons.mjs';
 import { SIZES } from './grove.js';
 import { SINK, EDGE, STEP, SLIPPERS, BOULDERS, ground, onStep } from './nest.js';
 import * as Lot from './cottageLot.js';
+import * as Moon from './moonGarden.js';
 const { PLAN } = Lot;
 
 export const RADIUS = 15;           // metres; the doll is 1.7 m tall. Sized for every place in the plan, not only the first four (D-129)
@@ -120,7 +121,7 @@ export function buildPlanet() {
   }
   // the ground is cut finer along the path, so its edge stays smooth, and finer again round the two houses, where the ground has a shape
   // of its own. The new points along the outside of each patch sit on the old edges, so no gap opens
-  for (const nearby of [p => pathDistance(p) < 1.3 || v.dot(p, NEST.n) > Math.cos((EDGE + 2.6) / RADIUS) || p[1] > Math.cos((Lot.EDGE + 1.6) / RADIUS), p => pathDistance(p) < 0.85 || p[1] > Math.cos((Lot.EDGE + 0.6) / RADIUS) && p[1] < Math.cos(3.4 / RADIUS) || v.dot(p, NEST.n) > Math.cos((EDGE + 1.4) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
+  for (const nearby of [p => pathDistance(p) < 1.3 || v.dot(p, NEST.n) > Math.cos((EDGE + 2.6) / RADIUS) || p[1] > Math.cos((Lot.EDGE + 1.6) / RADIUS) || v.dot(p, MOON_GARDEN.n) > Math.cos((MOON_GARDEN.room + 0.5) / RADIUS), p => pathDistance(p) < 0.85 || p[1] > Math.cos((Lot.EDGE + 0.6) / RADIUS) && p[1] < Math.cos(3.4 / RADIUS) || v.dot(p, NEST.n) > Math.cos((EDGE + 1.4) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
     const close = verts.map(nearby), mids = new Map(), next = [], flat = new Map(), fine = f => f.some(i => close[i]), id = (a, b) => a < b ? a + '_' + b : b + '_' + a;
     const coarse = new Set(); for (const f of faces) if (!fine(f)) for (let i = 0; i < 3; i++) coarse.add(id(f[i], f[(i + 1) % 3]));
     const mid = (a, b) => { const key = id(a, b); if (!mids.has(key)) { mids.set(key, verts.length); const m = v.mul(v.add(verts[a], verts[b]), 0.5); verts.push(coarse.has(key) ? m : v.norm(m)); } return mids.get(key); };
@@ -129,11 +130,13 @@ export function buildPlanet() {
   }
   // which way the ground faces where it isn't simply up
   const slope = p => { const a = tangent(Math.abs(p[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], p), b = v.cross(p, a), e = 0.012, on = d => { const q = v.norm(v.add(p, d)); return v.mul(q, RADIUS + rise(q)); }; return v.norm(v.cross(v.sub(on(v.mul(a, e)), on(v.mul(a, -e))), v.sub(on(v.mul(b, e)), on(v.mul(b, -e))))); };
+  // a little darker where the Moon Garden's stones meet the grass
+  const tucked = p => { const d = dist(p, MOON_GARDEN.n) / MOON_GARDEN.scale; return d > 2.6 ? 1 : 0.55 + 0.45 * Math.max(0, (d - 2.0) / 0.6); };
   const mb = new MeshBuilder();
   for (const at of verts) {
     const p = v.norm(at), lift = rise(p), pd = pathDistance(p);
     const off = Math.min(1, Math.max(0, (pd - 0.38) / 0.22));
-    mb.vertex(v.mul(at, RADIUS + lift), NEST.near(p) || COTTAGE.near(p) ? slope(p) : p, mix(P.path, moss, off), off);
+    mb.vertex(v.mul(at, RADIUS + lift), NEST.near(p) || COTTAGE.near(p) || MOON_GARDEN.near(p) ? slope(p) : p, v.mul(mix(P.path, moss, off), tucked(p)), off);
   }
   for (const [a, b, c] of faces) mb.tri(a, b, c);
   return mb.finish();
@@ -206,12 +209,21 @@ export const NEST = (() => {
 })();
 // The cottage (ARC-001, D-134), on the very top of the planet, looking down the path to the pond. Its ground is level from wall to wall
 export const COTTAGE = plot(PLACES.cottage, frameAt(PLACES.cottage, 0).f, RADIUS - Lot.SINK, Lot.EDGE, Lot.ground);
-/** How much higher or lower the ground is than the bare planet, under either house. */
-const rise = p => NEST.rise(p) + COTTAGE.rise(p);
+// The Moon Garden (LM-01, D-144), in the open grass to the left of the cottage's path. Its bench has its back to the cottage door, and it looks west over the
+// meadow. Its own metres and spots are core/moonGarden.js, and SITE there moves, turns or resizes all of it, ground and trees included
+export const MOON_GARDEN = (() => {
+  const { at: [x, z], turn, scale: k } = Moon.SITE, F = COTTAGE.frame, n = v.norm(v.add(v.mul(F.u, Math.sqrt(RADIUS * RADIUS - x * x - z * z)), v.add(v.mul(F.r, x), v.mul(F.f, z)))), east = rotate(tangent(v.sub(COTTAGE.at(0, 5.45), n), n), n, turn * Math.PI / 180);
+  const lot = plot(n, v.cross(east, n), RADIUS - Moon.sink(RADIUS, k), Moon.EDGE * k, (x, z, round) => Moon.ground(x, z, round, k)), { r, u, f } = lot.frame;
+  return { ...lot, scale: k, room: Moon.ROOM * k, solid: Moon.SOLID * k,
+    /** One of moonGarden.js's SPOTS out in the world: where it is, the ground under it as a unit point, and the way somebody there faces. */
+    spot({ at: [x, y, z], face: [a, b] }) { const pos = place(lot.frame, x * k, y * k, z * k); return { pos, n: v.norm(pos), up: u, f: v.norm(v.add(v.mul(r, a), v.mul(f, b))) }; } };
+})();
+/** How much higher or lower the ground is than the bare planet, under either house and round the Moon Garden. */
+export const rise = p => NEST.rise(p) + COTTAGE.rise(p) + MOON_GARDEN.rise(p);
 /** How high the ground is under someone's feet, above the bare planet: the bank round the Nest and its doorstep, and the cottage's plot and steps. */
 export function groundRise(p) {
   if (COTTAGE.near(p)) { const [x, z, y, t] = COTTAGE.local(p); return t - RADIUS + Lot.standing(x, z, y) - y; }
-  if (!NEST.near(p)) return 0;
+  if (!NEST.near(p)) return MOON_GARDEN.rise(p);
   const [x, z, y, t] = NEST.local(p); return t - RADIUS + Math.max(0, STEP - y) * onStep(x, z);
 }
 /** Which way is up for someone standing here. Everywhere but the two houses it's straight out from the planet. A house and its doorstep are square to
@@ -304,6 +316,22 @@ function makeRoomForTheCottage() {
   }
   for (const b of BUSHES) { if (dist(b.n, COTTAGE.n) > 14 || clear(b.n, 6.1, 3.3) && pathDistance(b.n) > 1) continue; const p = free(b.n, p => clear(p, 6.1, 3.3) && pathDistance(p) > 1 && !byTheSpruce(p) && !inClearing(p, -0.4) && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
   OBSTACLES[OBSTACLES.findIndex(o => o[0] === PLACES.cottage)] = [COTTAGE.n, 3.85]; OBSTACLES.push([COTTAGE.at(PLAN.pot[0], PLAN.pot[2]), 0.12], [COTTAGE.at(PLAN.post[0], PLAN.post[2]), 0.14]);
+}
+
+// And for the Moon Garden (D-144), once the waymarks are up, so none of them moves for it: any tree with a branch over the grass you walk round it on, and any
+// bush there or in the open meadow west of it, goes to the nearest free ground. You can't walk through the bed or its bench
+function makeRoomForTheMoonGarden() {
+  const G = MOON_GARDEN, west = p => { const [x, z] = G.local(p); return x < 0 && Math.abs(z) < -x * 0.9 && dist(p, G.n) < 9; }, off = (p, room) => dist(p, COTTAGE.n) > 5.2 + room && !(Math.abs(v.dot(p, COTTAGE_FRAME.r)) * RADIUS < 1.7 + room && v.dot(p, COTTAGE_FRAME.f) > 0 && dist(p, COTTAGE.n) < 12.5) && dist(p, NEST.n) > 5 && placeDistance(p) > 4;
+  const free = (from, ok) => { for (let m = 0.4; m < 30; m *= 1.05) for (let i = 0; i < 40; i++) { const f = frameAt(from, i / 40 * Math.PI * 2), p = v.norm(v.add(f.o, v.mul(f.f, m))); if (ok(p)) return p; } return null; };
+  const read = WAYMARKS.flatMap(w => [w.n, v.norm(v.add(w.n, v.mul(w.frame.f, 1.6 / RADIUS))), v.norm(v.add(w.n, v.mul(w.frame.f, 2.6 / RADIUS)))]);      // each waymark, and where you'd stand to look at it
+  for (const t of TREES) {
+    if (dist(t.n, G.n) > G.room + t.reach) continue; const K = SIZES[t.kind], least = K.reach * K.least, base = OBSTACLES.find(o => o[0] === t.n);
+    const p = free(t.n, p => dist(p, G.n) > G.room + least + 0.1 && !west(p) && off(p, least) && !inClearing(p, 0.6) && dist(p, SPRUCE.n) > least + 2.5 && pathDistance(p) > Math.max(1.9, least + 0.3) && read.every(q => dist(p, q) > least + 0.6) && TREES.every(q => q === t || dist(q.n, p) > 2.3) && OBSTACLES.every(([q, r, , , soft]) => soft || dist(q, p) > r + 1.4) && BUSHES.every(b => dist(b.n, p) > 0.9));
+    if (!p) throw new Error('nowhere for a tree to go'); const next = Math.min(...TREES.filter(q => q !== t).map(q => dist(q.n, p))), high = Math.max(K.least, Math.min(t.high, next * 0.62 / K.reach, (dist(p, SPRUCE.n) - 2.45) / K.reach, (dist(p, COTTAGE.n) - 5.2) / K.reach, (pathDistance(p) - 0.3) / K.reach, (dist(p, G.n) - G.room - 0.05) / K.reach, ...read.map(q => (dist(p, q) - 0.55) / K.reach)));
+    Object.assign(t, { n: p, high, crown: K.crown * high, reach: K.reach * high }); if (base) base[0] = p;
+  }
+  for (const b of BUSHES) { if (dist(b.n, G.n) > G.room + 0.6 && !west(b.n)) continue; const p = free(b.n, p => dist(p, G.n) > G.room + 0.6 && !west(p) && off(p, 1) && pathDistance(p) > 1 && !byTheSpruce(p) && !inClearing(p, -0.4) && read.every(q => dist(p, q) > 1.05) && OBSTACLES.every(([q, r]) => dist(q, p) > r + 0.6) && BUSHES.every(q => q === b || dist(q.n, p) > 0.7)); if (p) b.n = p; }
+  OBSTACLES.push([G.n, G.solid, 1.35 * G.scale]);
 }
 
 // The waymarks (LM-03, D-130): a signpost where the paths part at each place, and ribbon posts between, so there's always one in sight. They're
@@ -600,7 +628,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   while (patches < Math.round(26 * RADIUS / 7) && guard++ < 90000) {
     const p = randomPoint(), pd = asPlanted(p);
     if (pd < 0.7 || pd > 1.3 || placeDistance(p) < 2.4 || byTheSpruce(p) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.3)) continue;
-    const fr = frameAt(p, rand() * 6.28), to = dist(p, COTTAGE.n) < 6.4 || pathDistance(p) < 0.7 ? new MeshBuilder() : mb, col = P.flowers[(rand() * P.flowers.length) | 0];
+    const fr = frameAt(p, rand() * 6.28), to = dist(p, COTTAGE.n) < 6.4 || pathDistance(p) < 0.7 || dist(p, MOON_GARDEN.n) < MOON_GARDEN.room + 0.4 ? new MeshBuilder() : mb, col = P.flowers[(rand() * P.flowers.length) | 0];
     for (let k = 0; k < 6; k++) {
       const x = (rand() - 0.5) * 0.7, z = (rand() - 0.5) * 0.7, h = 0.22 + rand() * 0.12;
       lathe(to, fr, [[0.012, 0], [0.01, h]], P.moss, 4, [x, 0, z]);
@@ -614,7 +642,7 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   TREES.push({ n: SPRUCE.n, kind: 'nightcap', turn: SPRUCE.turn, high: SPRUCE.high, crown: SIZES.nightcap.crown * SPRUCE.high, reach: SIZES.nightcap.reach * SPRUCE.high, lit: true, front: SPRUCE.front });
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
-  makeRoomForTheNest(); makeRoomForTheCottage(); standWaymarks();
+  makeRoomForTheNest(); makeRoomForTheCottage(); standWaymarks(); makeRoomForTheMoonGarden();
   // plain round stand-ins, for a page that has no trees of its own or hasn't got them yet
   const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2, mitten: P.fir, nightcap: P.fir };
   const roundTree = t => {

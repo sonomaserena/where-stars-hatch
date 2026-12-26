@@ -4,7 +4,7 @@ import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
 import { plantMeadow } from '../core/meadow.js';
 import { openGrove } from '../core/grove.js';
-import { NEST, WAYMARKS, RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
+import { MOON_GARDEN, NEST, WAYMARKS, RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
@@ -41,6 +41,7 @@ import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
+import { growing } from '../core/moonGarden.js';
 import { lighterGarden, tryoutGarden, dateFor, HOUR, toneOf } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
 import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
@@ -208,6 +209,8 @@ async function begin(g) {
   cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile)).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
+  // the Moon Garden (D-144), after the cottage. In a real garden it's bare soil. Only the test room's has flowers in it
+  if (HOST === 'web') Promise.all([cottageBuilt, TRY?.place === 'moongarden' || second]).then(([h]) => h && R.buildMoonGarden(SEASON, fetchFile)).then(m => { if (!m) return; m.grow(growing(TRY)); m.sway(TRY?.gardenMotion === 'sway'); parts.moonGarden = m; mark('moonGardenReady'); }).catch(err => { console.error(err); errors.push('The Moon Garden: ' + (err.message || err)); });
   // the view from far away, laid over the garden (D-122). Its clouds come once everybody's in, and the rest when somebody looks
   if (HOST === 'web') {
     far = createFaraway({ R, fetchFile, season: SEASON, date: visitDate, moon: moonTonight(visitDate), about: () => ({ charts: garden.charts, colours: garden.hatched?.elements }), ask: TRY ? { neighbour: TRY.neighbour, mood: TRY.pair, sleep: TRY.sleepers, passing: TRY.passing, wonder: TRY.wonder } : {}, reduced, audio, keepMusic: on => { garden.settings.farMusic = on; savePending = clock + 0.1; },
@@ -702,7 +705,7 @@ function draw(f, dt = 1 / 60) {
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
   R.setCamera(c.pos, c.target, c.up, c.fov); P.player.entity && R.under(P.player, !f.player.lying);
-  if (!indoors) P.waymarks?.step(dt, reduced());
+  if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), bare: TRY?.vines === 'bare', waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
@@ -830,6 +833,13 @@ function drawAngler(f, dt) {
   // one line all the way: tip to cork, or tip to button and on down to the cork
   if (k > 0.5) { stretch(P.line, snag, rod.tip); stretch(P.dangle, v.add(cork, v.mul(up, 0.1)), snag); } else stretch(P.line, v.add(cork, v.mul(up, 0.1)), rod.tip);
 }
+// the test room's two movements that would otherwise be over in a moment, played again and again
+let gardenAgain = 0;
+function moonGardenTry(dt) {
+  const what = TRY?.gardenMotion; if (what !== 'open' && what !== 'settle' || reduced() || (gardenAgain -= dt) > 0) return;
+  gardenAgain = 5; const row = growing(TRY); parts.moonGarden.grow(row); row.forEach((s, i) => { if (s) parts.moonGarden[what === 'open' ? 'openBud' : 'settle'](i); });
+}
+
 // Mrs. Birdsong's second body: her own movements by their own clock, with her needles, her knitting or her book where her hands
 // are. They go down on her knees while both hands are at her cuff
 function drawHer(Bd, dt, seen) {
@@ -1588,7 +1598,9 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+// from its own middle: x toward the cottage, z across it
+const lookAtMoonGarden = (x, y, z, tx = 0, ty = 0.4, tz = 0) => { const F = MOON_GARDEN.frame; window.__wsh.debugCam = { pos: place(F, x, y, z), target: place(F, tx, ty, tz), up: F.u }; };
+window.__wsh = { lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };

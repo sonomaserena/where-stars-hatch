@@ -105,6 +105,14 @@
       "target": "concept-art/environment/WLD-005-anatomy-motion-r01.png",
       "state": "matches",
       "note": "Serena, on its test page, December 23, 2026: “I viewed in test and like it,” of the first one, and after Gemini's round of notes, “It moves smoothly put it in the game.” In the garden, December 24, 2026: “already seen in game and approved this”. Differs from the sheet: a belly a little higher and narrower, to keep clear air under it; thighs a little lower and wider from behind; finer wool; a green slightly less golden than the painting. Made in experiments/felt-frog (D-107). The single-page build doesn't carry it."
+    },
+    {
+      "id": "moon-garden",
+      "model": "game/src/look/moonGarden.js",
+      "target": "concept-art/places/LM-01-moon-garden.png",
+      "newer": "concept-art/places/LM-01-supplement-r01.png",
+      "state": "unchecked",
+      "note": "The bed Serena approved on an iPhone in the look-dev room (lookdev-pbr at c8c8f43), shape for shape and cloth for cloth, in the game since D-144, December 26, 2026. Waiting for Serena's look in the game. To look at beside the sheet: in the game's afternoon light the soil comes out redder than the sheet's dark brown."
     }
   ]
 }

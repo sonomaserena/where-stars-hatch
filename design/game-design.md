@@ -76,7 +76,7 @@ This scene is the first thing to make playable, because it holds the whole game 
 
 ### More places
 
-**Approved direction; placement open.** As the community grows, new destinations join the loop. Working names: **Moon Garden** (beside the cottage), **Lanternwood** (moths and luminous plants), **Bramble's Workshop**, **Little Bakery**, **Whispering Grove**, **Mushroom Hollow**, **Far Meadow** (clouds, butterflies, picnics), **the Wandering Path** (chance meetings) and **Moonmirror Clearing** (night-time contemplation). The planet is now sized to hold them all, and each has a clearing waiting for it, except the Moon Garden, which goes beside the cottage, and the Wandering Path, which is a path ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)). A clearing can still move when its place is built.
+**Approved direction; placement open.** As the community grows, new destinations join the loop. Working names: **Moon Garden** (beside the cottage), **Lanternwood** (moths and luminous plants), **Bramble's Workshop**, **Little Bakery**, **Whispering Grove**, **Mushroom Hollow**, **Far Meadow** (clouds, butterflies, picnics), **the Wandering Path** (chance meetings) and **Moonmirror Clearing** (night-time contemplation). The planet is now sized to hold them all, and each has a clearing waiting for it, except the Moon Garden, which stands beside the cottage ([D-144](decisions.md#d-144--the-moon-garden-goes-in-the-game)), and the Wandering Path, which is a path ([D-129](decisions.md#d-129--a-planet-with-room-for-every-place)). A clearing can still move when its place is built.
 
 Settled rulings for these places:
 

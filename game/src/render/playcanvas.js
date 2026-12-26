@@ -3,7 +3,7 @@ import { boundsFor, clipRanges } from './ranges.js';
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
 // statistics. Changing engines means rewriting this file and nothing in src/core.
 import {
-  ADDRESS_REPEAT, Application, Asset, BoundingBox, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
+  ADDRESS_REPEAT, Application, Asset, BoundingBox, BoundingSphere, Frustum, calculateNormals, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, SEMANTIC_TEXCOORD1, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED } from 'playcanvas';
 import { textureTrial } from './texture-trial.js';
@@ -24,6 +24,7 @@ import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
 import { underfoot } from './underfoot.js';
 import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
+import { moonGardenStudio, MOON_GARDEN_CLOTHS } from './moon-garden.js';
 import { lensStudio } from './lens.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
@@ -186,7 +187,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
   const meadow = meadowStudio(app, camera, growing, land, lightDetail), grove = groveStudio(app, camera, growing, land, shade, lightDetail);
 
   // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
-  const fine = { SEMANTIC_TEXCOORD1, SORTMODE_MANUAL, BLEND_PREMULTIPLIED, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SHADERLANGUAGE_GLSL, ShaderChunks, ShaderMaterial, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
+  const fine = { SEMANTIC_TEXCOORD1, SORTMODE_MANUAL, BLEND_PREMULTIPLIED, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SHADERLANGUAGE_GLSL, ShaderChunks, ShaderMaterial, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat, BoundingBox, BoundingSphere, Frustum, calculateNormals, BUFFER_DYNAMIC };
   let cloth = null, nest = null, house = null, faraway = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile, trial.picture);
 
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
@@ -315,6 +316,8 @@ export function createRenderer(canvas, textures, lightDetail = false) {
     async buildCottage(files, season, fetchFile) { const C = cloths(fetchFile); await C.need(COTTAGE_CLOTHS); C.season(season); const H = cottageStudio(app, camera, fine, C, { layer: home, shade: eaves, room: roomLayer, air: app.scene.layers.getLayerByName('World') }); await H.open(files, season); return house = H; },
     // the signposts and ribbons (D-130)
     async buildWaymarks(season, fetchFile) { const C = cloths(fetchFile); await C.need(WAYMARK_CLOTHS); C.season(season); return waymarkStudio(app, camera, fine, C, season, { layer: home, shade }); },
+    // the Moon Garden (LM-01, D-144), once the cottage is up, because it's cut from the same cloths
+    async buildMoonGarden(season, fetchFile) { const C = cloths(fetchFile); await C.need(MOON_GARDEN_CLOTHS); C.season(season); const M = moonGardenStudio(app, camera, fine, C, { layer: home, shade }); await M.open(Object.fromEntries(['sage', 'wood', 'stone', 'rose'].map(k => [k, house.house.recipe(k)])), season); return M; },
     // the view from far away (D-122), made the first time somebody looks
     faraway: () => faraway ||= farawayStudio(app, camera, fine),
     // for tools/: whatever's needed to hang a set of its own

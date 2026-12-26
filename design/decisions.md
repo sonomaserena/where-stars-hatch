@@ -1445,3 +1445,15 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **One check.** Before finishing, Claude Code runs only the game tests that belong to what it changed (`.claude/hooks/check-changes.mjs`), goes back to fix failures up to three times, then says so.
 - **Only with this repository alone.** Claude Code ignores a repository's locks and checks when a cloud session holds several repositories, and in project threads. The rules still apply there, and the check can be run by hand.
 - **Left out:** required pull requests, code owners and layers of reviewers. Routine work still goes straight to `main`.
+
+## D-144 · The Moon Garden goes in the game
+
+**December 26, 2026. Asked for by Serena.** The bed Serena approved on an iPhone in the look-dev room (`lookdev-pbr` at `c8c8f43`) stands beside the cottage, with the same shapes, wool, colours and snow. Serena hasn't seen it in the game yet.
+
+- **Where.** Out in front of the cottage and to its left, 4.42 m from the middle of the path and 8.29 m from the doorway. The bench has its back to the cottage and path, and the bed looks out over the western meadow. `SITE` in `game/src/core/moonGarden.js` moves, turns or resizes all of it, with its ground and trees.
+- **Seven trees, not one.** The brief expected one branch over the grass you walk round it on. On today's planet there were seven trees, five of them rooted there. Five moved 7 to 11 m to the nearest free ground, and two only had to shuffle under a metre. Three are a little smaller for it. Five bushes moved too. The waymarks didn't move.
+- **Everybody's is bare soil.** Nothing is saved about it, and nobody can plant yet (6.4 in the build plan). The Test room starts beside it with nearly every plot in flower, and can show fewer flowers, any one stage, a bud opening or soil settling.
+- **Kept for good:** no signs, glyphs or numbers on a plot, flowers keep the colour they opened with, nothing wilts, and winter only adds snow.
+- **Left out:** the look-dev room's own ground, hedge, path, stars and size dolls, and the extra lamp it hung over the bed at dusk and night. In the game it has the garden's own light.
+- **What it costs.** With the cottage behind it, before shadows, on a screen 390 by 844: about 141,600 triangles in 64 draws in spring, and 142,900 in 70 under snow. That's coming from the meadow. Coming from its door the cottage wears its finer shapes, and the snowy total is about 215,800 in 70 (added up from two pictures, not measured in one). The garden alone is 58,000 in 40, and 64,600 in 47. Its smallest pieces aren't drawn from more than 12 m away.
+- **Checked** in the built game in Chromium with software drawing: four seasons, day, dusk and night, and an ordinary saved garden. Not on a phone, so how smoothly it runs there isn't known.

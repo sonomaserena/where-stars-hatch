@@ -6,7 +6,7 @@
 import { v, rng, tangent, rotate } from './math.js';
 import { onStep } from './nest.js';
 import { onSteps } from './cottageLot.js';
-import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, NEST, COTTAGE, pathDistance, dist, frameAt } from './world.js';
+import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, NEST, COTTAGE, MOON_GARDEN, rise, pathDistance, dist, frameAt } from './world.js';
 
 const TAU = 2 * Math.PI, clamp = x => Math.min(1, Math.max(0, x)), lerp = (a, b, t) => a + (b - a) * t, blend = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -81,14 +81,14 @@ export function bare(p, room = 0) {
 // off, its colour, and `spots`, 16 numbers for each one (a matrix, column by column), in patch order. `from[i]` is where patch i starts
 export function plantMeadow({ tufts = Math.round(15000 * (RADIUS / 7) ** 2) } = {}) {
   const r = rng(505), lists = {}, add = (kind, p, normal, turn, size, sink = 0.006) => {
-    const f = tangent(rotate(tangent(Math.abs(p[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], normal), normal, turn), normal), x = v.cross(normal, f), at = v.mul(p, RADIUS + NEST.rise(p) + COTTAGE.rise(p) - sink);
+    const f = tangent(rotate(tangent(Math.abs(p[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], normal), normal, turn), normal), x = v.cross(normal, f), at = v.mul(p, RADIUS + rise(p) - sink);
     (lists[kind] ??= []).push([patchOf.near(p), [...v.mul(x, size), 0, ...v.mul(normal, size), 0, ...v.mul(f, size), 0, ...at, 1]]);
   };
   const lean = (p, k) => v.norm(v.add(p, v.mul([r() - 0.5, r() - 0.5, r() - 0.5], k))), anywhere = () => { const z = r() * 2 - 1, a = r() * TAU, w = Math.sqrt(1 - z * z); return [w * Math.cos(a), z, w * Math.sin(a)]; };
   for (let made = 0, i = 0; i < tufts * 6 && made < tufts; i++) {
     const p = anywhere(), here = noise(p, 0.943 * RADIUS) * 0.65 + noise(p, 2.571 * RADIUS) * 0.35;                    // clumps a stride or two across, with bare ground between
     if (here < (r() < 0.12 ? 0.28 : 0.39 + 0.07 * r()) || bare(p)) continue;
-    const edge = pathDistance(p) - 0.56, kind = here > 0.56 && edge > 0.35 ? 'tall' : here > 0.47 && edge > 0.10 ? 'middle' : 'short';   // it gets shorter toward the path, so little ones stay in sight
+    const edge = pathDistance(p) - 0.56, kind = dist(p, MOON_GARDEN.n) < MOON_GARDEN.room + 0.1 ? 'short' : here > 0.56 && edge > 0.35 ? 'tall' : here > 0.47 && edge > 0.10 ? 'middle' : 'short';   // it gets shorter toward the path, so little ones stay in sight
     add(kind, p, lean(p, 0.2), r() * TAU, 0.8 + 0.5 * r()); made++;
     if (here > 0.5 && r() < 0.017) { const q = v.norm(v.add(p, v.mul(v.sub(anywhere(), p), 0.008))); if (!bare(q, 0.1)) add('daisy', q, lean(q, 0.35), r() * TAU, 0.85 + 0.4 * r()); }
   }

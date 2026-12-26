@@ -135,6 +135,8 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
     const run = !opened && !lifted ? 0 : opened ? 1 : 2; for (const t of G.part) t.use(opened ? 0 : 1); for (const t of G.things) t.use(run); G.fish.enabled = run === 2; G.swing.enabled = G.under.enabled = G.reading.enabled = G.upstairs.enabled = run > 0; G.fire.light.intensity = dusk ? 1.6 : 0.9; G.reading.light.intensity = dusk ? 1.3 : 0.12; G.upstairs.light.intensity = dusk ? 0.9 : 0.1; G.ember.emissiveIntensity = dusk ? 1.15 : 0.9; G.ember.update(); G.lamplit.emissiveIntensity = dusk ? 1.15 : 0.62; G.lamplit.emissive = dusk ? new pc.Color(1, 0.66, 0.34) : new pc.Color(1, 1, 1); G.lamplit.update();
   }
   return {
+    /** How one of its cloths was made, as [cloth, choices], for somebody else to make another like it */
+    recipe: name => dyed.get(cloths[name]),
     root, parts: G, cloths, build, indoors, get ready() { return built && !wanted.length; }, get furnished() { return rooms; },
     get tris() { let n = 0; if (root.enabled) for (const r of root.findComponents('render')) if (r.enabled && r.entity.enabled && !r.layers.includes(shade.id)) for (const mi of r.meshInstances) if (mi.visible) n += mi.mesh.primitive[0].count / 3 * (mi.instancingCount || 1); return Math.round(n); },
     /** state: one of the spec's `states`. lifted: the roof is up. opened: the front wall is away. bare: nothing grows on the roof, to see its line.
