@@ -8,7 +8,6 @@ For the next session. Written December 26, 2026 by the session that made them. S
 
 - **Their files are only on `lookdev-pbr`** (`f3a746da` or later), not on `main`. A whole merge conflicted in `design/build-plan.md`, `governance/branches.md` and `experiments/lookdev-room/cottage-in-room.js`. Bring over just theirs: `git checkout origin/lookdev-pbr -- assets/gardener experiments/felt-gardener experiments/resident-rigs/gardener-print.json experiments/resident-rigs/gardener.json experiments/resident-rigs/gardener_colours.py experiments/resident-rigs/gardener_moves.py experiments/resident-rigs/gardener_prepare.py`. The page's code, with the faces and views, stays on that branch in `experiments/lookdev-room/gardener/`.
 - **A push to `main` that touches `game/` or `assets/residents/` redeploys Serena's game.** Work somewhere else until they're ready.
-- **Check that GitHub is publishing again.** On December 26, 2026 at 19:59 UTC it refused to start a deploy: "your account is locked due to a billing issue". Only Serena can clear that. Until she does, nothing pushed reaches the game or the look-dev room. Pushes themselves still work.
 - **Read** [Make a resident](../asset-foundry/make-a-resident/SKILL.md) from step 6, [In the game](../asset-foundry/felt-yarn-character/references/in-the-game.md), and the Gardener's six clips in [the motion references](animation-references/README.md#ch-17-the-gardener--motion-study-six-takes).
 - **The survey's conclusions were partly wrong.** [Its first section](site-survey-ch17-gardener.md) says which.
 
