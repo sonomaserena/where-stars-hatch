@@ -141,9 +141,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #far-touch{position:absolute;inset:0;touch-action:none}
 #far-back{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);min-height:44px;padding:8px 18px;opacity:0;visibility:hidden;transition:opacity .6s 1.4s,visibility 0s 1.4s}
 #far-camera{position:absolute;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 14px);width:50px;height:50px;padding:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .6s 1.4s,visibility 0s 1.4s}
-#far-camera svg,.spot-kit svg{width:28px;height:28px;fill:none;stroke:#6e528e;stroke-width:1.65;stroke-linejoin:round}
-#faraway.seen :is(#far-back,#far-camera){opacity:1;visibility:visible}
-#faraway:has(#far-print:not([hidden])) :is(#far-back,#far-camera){visibility:hidden;transition:none}
+#far-music{position:absolute;left:calc(env(safe-area-inset-left) + 16px);bottom:calc(env(safe-area-inset-bottom) + 14px);width:50px;height:50px;padding:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .6s 1.4s,visibility 0s 1.4s}#far-music .off{opacity:0}#far-music[aria-pressed=false] .off{opacity:1}#far-music[aria-pressed=false] .note{opacity:.45}
+#far-camera svg,#far-music svg,.spot-kit svg{width:28px;height:28px;fill:none;stroke:#6e528e;stroke-width:1.65;stroke-linejoin:round}
+#faraway.seen :is(#far-back,#far-camera,#far-music){opacity:1;visibility:visible}
+#faraway:has(#far-print:not([hidden])) :is(#far-back,#far-camera,#far-music){visibility:hidden;transition:none}
 #game .print{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(23,18,63,.72)}#game .print[hidden]{display:none}
 .print img{min-height:0;max-width:86%;max-height:calc(100% - 74px);border:8px solid #fff8ec;border-radius:10px;box-shadow:0 10px 30px rgba(10,8,30,.5);transform:rotate(-1.2deg);animation:rise .35s ease-out;-webkit-touch-callout:default}
 .print .row{display:flex;gap:10px}.print .pill{min-height:48px;padding:8px 20px}
@@ -426,6 +427,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="faraway" hidden>
     <div id="far-touch" role="img" aria-label="Your planet from far away, with its neighbours round it, all drifting gently."></div>
     <button class="pill" id="far-back">Back down</button>
+    <button class="pill" id="far-music" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="note"><path d="M12 22.5V9.5l12-2.5v13" /><ellipse cx="9.2" cy="22.6" rx="3" ry="2.4" fill="#f8d6b4"/><ellipse cx="21.2" cy="20.1" rx="3" ry="2.4" fill="#e4d5f6"/></g><path class="off" d="M6 27L26 5"/></svg></button>
     <button class="pill" id="far-camera" aria-label="Take a picture"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11h5l2-4h8l2 4h5v14H5z" fill="#f8d6b4"/><circle cx="16" cy="17.5" r="4.6" fill="#e4d5f6"/></svg></button>
     <div class="far-clouds" aria-hidden="true"><img alt=""><img alt=""><img alt=""><img alt=""></div>
     <div id="far-print" class="print" role="dialog" aria-label="Your picture" hidden>

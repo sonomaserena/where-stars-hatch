@@ -20,20 +20,24 @@ const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
 // could be softer and more ambient" on her phone (Dec 20, 2026), so it steps back about 7 dB, to 0.5.
 // Its file is 58 of the clock's own beats plus the 0.4 s overlap, cut in the quiet between ticks, so `length`
 // fixes the loop to exactly that and the beat stays even across the seam whatever padding the decoder adds.
-const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 0.5, fadeIn: 3, fadeOut: 2.5, length: 58.3976 } };
+const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 0.5, fadeIn: 3, fadeOut: 2.5, length: 58.3976 },
+  // Planet's own music (D-141). It doesn't end where it begins, so its end melts into its beginning, and it's let go when you come down
+  'far-music': { level: 1, fadeIn: 6, fadeOut: 3, overlap: 8, music: true } };
+const HUSH = 1.45;       // the hush of space, set to sit where it did in the film Serena approved (D-141)
 const LOUD = 1.3;      // the music's own level. At 0.9 most of the garden's sat under what a phone's speaker can carry (December 24, 2026)
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
 
 export function createAudio() {
-  let ctx = null, master, farBus, radioBus, nextSnore = 0, musicBus, sfxBus, voiceBus, ambBus, delay, started = false;
+  let ctx = null, master, nextSnore = 0, musicBus, sfxBus, voiceBus, ambBus, delay, spaceBus, farMusic, mumbleBus, space = null, farShot = 0, started = false;
   const amb = {}, curves = fadeCurves(64);
-  const on = { music: true, sounds: true, voices: true };
+  const on = { music: true, sounds: true, voices: true, farMusic: null };      // farMusic: Planet's own switch. null: it follows Music
+  const hasFar = () => on.farMusic ?? on.music, wants = name => AMBIENCE[name].music ? hasFar() : on.sounds;
   let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0, wanted = false, seen = [-1, 0];
 
   // An iPhone counts a page's own sound as background noise and mutes it with the ring switch, however much is playing. While the
   // music is wanted the page says it's playing music, which the switch leaves alone. With Music off it's background again: the
   // switch works, and it can sit under someone's own songs. Only Safari knows about this; elsewhere nothing happens
-  function announce() { try { const s = navigator.audioSession, type = on.music ? 'playback' : 'ambient'; if (s && s.type !== type) s.type = type; } catch {} }
+  function announce() { try { const s = navigator.audioSession, type = (mode === 'faraway' ? hasFar() || on.sounds || on.voices : on.music) ? 'playback' : 'ambient'; if (s && s.type !== type) s.type = type; } catch {} }
   function init() {
     if (ctx) return true;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -44,9 +48,10 @@ export function createAudio() {
     musicBus = ctx.createGain(); sfxBus = ctx.createGain(); voiceBus = ctx.createGain(); ambBus = ctx.createGain();
     for (const b of [musicBus, sfxBus, voiceBus, ambBus]) b.connect(comp);
     musicBus.gain.value = 0;
-    farBus = ctx.createGain(); farBus.gain.value = 0; farBus.connect(musicBus);
-    // a very small speaker, a long way off: only the middle of a note gets through
-    radioBus = ctx.createGain(); radioBus.gain.value = 1; const thin = ctx.createBiquadFilter(); thin.type = 'bandpass'; thin.frequency.value = 1150; thin.Q.value = 1.6; radioBus.connect(thin); thin.connect(farBus);
+    // out in space (D-141): the hush and what's in it, the astronaut, and the music, each with a way of its own
+    spaceBus = ctx.createGain(); mumbleBus = ctx.createGain(); farMusic = ctx.createGain(); for (const b of [spaceBus, mumbleBus]) { b.gain.value = 0; b.connect(comp); }
+    // the music's one voice is given some width: a moment later, thinner, and leaning opposite ways
+    farMusic.connect(comp); const late = ctx.createDelay(0.1), airy = ctx.createBiquadFilter(), left = ctx.createGain(), right = ctx.createGain(), sides = ctx.createChannelMerger(2); late.delayTime.value = 0.019; airy.type = 'highpass'; airy.frequency.value = 260; left.gain.value = 0.42; right.gain.value = -0.42; farMusic.connect(late); late.connect(airy); airy.connect(left); airy.connect(right); left.connect(sides, 0, 0); right.connect(sides, 0, 1); sides.connect(comp);
     // a soft echo for the plucked notes
     delay = ctx.createDelay(2); delay.delayTime.value = 0.62;
     const fb = ctx.createGain(); fb.gain.value = 0.32; const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1800;
@@ -108,30 +113,30 @@ export function createAudio() {
   function copyAt(a, when) {
     const src = ctx.createBufferSource(), g = ctx.createGain();
     src.buffer = a.buf; g.gain.value = 0;
-    g.gain.setValueCurveAtTime(curves.up, when, OVERLAP);
-    g.gain.setValueCurveAtTime(curves.down, when + a.len - OVERLAP, OVERLAP);
+    const lap = a.lap; g.gain.setValueCurveAtTime(curves.up, when, lap);
+    g.gain.setValueCurveAtTime(curves.down, when + a.len - lap, lap);
     src.connect(g); g.connect(a.gain); src.start(when, a.from, a.len);
     a.copies.push(src); src.onended = () => { a.copies = a.copies.filter(c => c !== src); };
   }
   function ambTick(now) {
     for (const a of Object.values(amb)) {
-      if (a.stopAt && now >= a.stopAt) { for (const c of a.copies) try { c.stop(); } catch {} a.copies = []; a.stopAt = 0; a.next = 0; }
+      if (a.stopAt && now >= a.stopAt) { for (const c of a.copies) try { c.stop(); } catch {} a.copies = []; a.stopAt = 0; a.next = 0; if (a.lent) a.buf = a.loading = null; }
       if (a.next && a.next < now) a.next = now + 0.05;   // the timer stalled: start a fresh copy rather than one in the past
-      if (a.next) while (a.next < now + 1.5) { copyAt(a, a.next); a.next += a.len - OVERLAP; }
+      if (a.next) while (a.next < now + 1.5) { copyAt(a, a.next); a.next += a.len - a.lap; }
     }
   }
   function wake(name) {   // the first tap makes the context; an ambience asked for before then starts with it
     if (!ctx) return;
-    if (!amb[name].gain) { amb[name].gain = ctx.createGain(); amb[name].gain.gain.value = 0; amb[name].gain.connect(ambBus); }
+    if (!amb[name].gain) { amb[name].gain = ctx.createGain(); amb[name].gain.gain.value = 0; amb[name].gain.connect(AMBIENCE[name].music ? farMusic : ambBus); }
     applyAmb(name);
   }
   async function applyAmb(name) {
     const a = amb[name], spec = AMBIENCE[name];
     if (!ctx) return;
     const now = t0(), g = a.gain.gain;
-    if (a.want && on.sounds) {
+    if (a.want && wants(name)) {
       await load(name);
-      if (!a.buf || !a.want || !on.sounds) return;
+      if (!a.buf) return; if (!a.want || !wants(name)) { if (a.lent && !a.next) a.buf = a.loading = null; return; }
       const t = t0();
       g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(spec.level, t + spec.fadeIn);
       a.stopAt = 0; if (!a.next) { a.next = t + 0.05; ambTick(t); }
@@ -143,10 +148,10 @@ export function createAudio() {
 
   function tick() {
     if (ctx) ambTick(t0());
-    if (!ctx || !on.music) return;
-    const now = t0();
+    if (!ctx) return;
+    const now = t0(); if (mode === 'faraway') return faraway(now);
+    if (!on.music) return;
     if (mode === 'lullaby') return lullaby(now);
-    if (mode === 'faraway') return faraway(now);
     if (now >= nextChord) {
       const c = CHORDS[chord % CHORDS.length]; chord++;
       const len = 9;
@@ -169,30 +174,34 @@ export function createAudio() {
     }
   }
 
-  // from far away (D-122): the garden's own four chords and notes, half as fast and with fewer of them, over a low hum that beats very slowly.
-  // The hum's upper note is the part a phone's speaker can carry
+  // ---------- out in space (D-141): it has to be soothing with no music at all ----------
+  // soft brown noise that swells and settles about every twelve seconds, on two slow tides that never quite line up. An iPhone's speaker
+  // loses the deepest part, so there's a second, warmer band it can carry
+  function hushOfSpace() {
+    const len = ctx.sampleRate * 6, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const out = ctx.createGain(), both = ctx.createChannelMerger(2), nodes = []; out.gain.value = 1; both.connect(out); out.connect(spaceBus);
+    for (const side of [0, 1]) for (const [type, freq, q, gain] of [['lowpass', 170, 0.5, 0.34], ['bandpass', 370, 0.75, 0.115]]) { const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = buf; src.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain * HUSH; src.connect(f); f.connect(g); g.connect(both, 0, side); src.start(0, 1.3 + side * 2.9 + freq / 500); nodes.push(src); }
+    for (const [hz, by] of [[1 / 12.3, 0.22], [1 / 7.7, 0.10]]) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = hz; g.gain.value = by; o.connect(g); g.connect(out.gain); o.start(); nodes.push(o); }
+    return { stop(at) { for (const n of nodes) try { n.stop(at); } catch {} } };
+  }
+  // how loud space is: a little more of it when there's no music over it
+  function settle(quick = 1.2) { if (!ctx) return; const t = t0(), out = mode === 'faraway', to = (bus, v) => { bus.gain.cancelScheduledValues(t); bus.gain.setTargetAtTime(v, t, quick); }; to(spaceBus, out && on.sounds ? (hasFar() ? 1 : 1.5) : 0); to(mumbleBus, out && on.voices ? 1 : 0); to(musicBus, !out && on.music ? LOUD : 0); }
+  const shots = {};
+  /** 'star' or 'mumble': one recording, once. True if it's going to be heard. Only one small thing sounds at a time. */
+  function once(kind) {
+    if (!ctx || ctx.state !== 'running' || mode !== 'faraway' || t0() < farShot || !(kind === 'star' ? on.sounds : on.voices)) return false;
+    const n = kind === 'star' ? 2 : 3, k = shots[kind] = ((shots[kind] ?? -1) + 1) % n; farShot = t0() + 9;
+    window.__asset('far-' + kind + '-' + k).then(({ bytes }) => ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))).then(buf => { if (mode !== 'faraway') return; const src = ctx.createBufferSource(); src.buffer = buf; src.connect(kind === 'star' ? spaceBus : mumbleBus); src.start(); }).catch(() => {});
+    return true;
+  }
   function faraway(now) {
-    if (now >= nextChord) {
-      const c = CHORDS[chord % CHORDS.length], len = 18; chord++;
-      for (const [m, gain] of [[c[0] - 12, 0.05], [c[0], 0.034], [c[0] + 0.045, 0.034], [c[1], 0.012]]) voice(hz(m), { type: 'sine', attack: 5, hold: len - 5, release: 6, gain, bus: farBus, cutoff: 600 });
-      for (const m of c.slice(2)) voice(hz(m + 12), { type: 'sine', attack: 6, hold: len - 8, release: 6, gain: 0.011, bus: farBus, cutoff: 1500 });
-      nextChord = now + len;
-      // on every other chord the Moon's station has its radio on: the garden's own lullaby, the two bars that belong to that chord. It's a tune
-      // played small, and never a pretend recording of a real radio (D-057)
-      if (chord % 2) { const k = (chord - 1) % 4; let at = 6; for (const [m, beats] of [...LULLABY[k], ...LULLABY[k + 4]]) { for (const [d, type] of [[0, 'triangle'], [0.07, 'sawtooth']]) voice(hz(m + d), { type, attack: 0.05, hold: beats * 0.55, release: 0.9, gain: type === 'triangle' ? 0.05 : 0.014, bus: radioBus, cutoff: 2400, when: at, toDelay: 0.25 }); at += beats * 1.15; } }
-    }
     // somebody out there is snoring: in, a little wait, and out again with the ghost of a whistle. No microphone could catch a planet, so it's built here
-    if (now >= nextSnore) {
+    if (on.sounds && now >= nextSnore) { if (now < farShot) { nextSnore = farShot + 1; return; }
       const f = 150 + Math.random() * 25;
-      voice(f, { type: 'triangle', attack: 1.1, hold: 0.2, release: 0.5, gain: 0.035, bus: farBus, cutoff: 520, glide: f * 1.35 });
-      voice(f * 1.3, { type: 'triangle', attack: 0.5, hold: 0.3, release: 1.6, gain: 0.03, bus: farBus, cutoff: 460, when: 2.3, glide: f * 0.8 });
-      voice(740, { type: 'sine', attack: 0.7, release: 1.1, gain: 0.006, bus: farBus, when: 2.7, glide: 560 });
-      nextSnore = now + 8.5 + Math.random() * 3;
-    }
-    if (now >= nextPluck) {
-      const root = CHORDS[(chord + 3) % CHORDS.length][0] + 24, step = PENT[(Math.random() * PENT.length) | 0];
-      voice(hz(root + step), { type: 'sine', attack: 0.02, release: 4.5, gain: 0.05, bus: farBus, cutoff: 2000, toDelay: 0.7 });
-      nextPluck = now + 4.5 + Math.random() * 5;
+      voice(f, { type: 'triangle', attack: 1.1, hold: 0.2, release: 0.5, gain: 0.030, bus: spaceBus, cutoff: 520, glide: f * 1.35 });
+      voice(f * 1.3, { type: 'triangle', attack: 0.5, hold: 0.3, release: 1.6, gain: 0.025, bus: spaceBus, cutoff: 460, when: 2.3, glide: f * 0.8 });
+      voice(740, { type: 'sine', attack: 0.7, release: 1.1, gain: 0.005, bus: spaceBus, when: 2.7, glide: 560 });
+      nextSnore = now + 16 + Math.random() * 12;
     }
   }
 
@@ -244,19 +253,25 @@ export function createAudio() {
       if (!init()) return false;
       rouse();
       if (!started) { started = true; timer = setInterval(tick, 250); for (const n of Object.keys(amb)) wake(n); }
-      musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music ? LOUD : 0, t0(), 2.5);
+      musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music && mode !== 'faraway' ? LOUD : 0, t0(), 2.5); if (mode === 'faraway' && !space) { space = hushOfSpace(); settle(); }
       return true;
     },
     set(kind, value) {
       on[kind] = value;
       if (!ctx) return;
-      if (kind === 'music') announce();
+      if (kind === 'music' || mode === 'faraway') announce();
+      if (mode === 'faraway') { settle(0.9); for (const n of Object.keys(amb)) applyAmb(n); return; }
       if (kind === 'sounds') for (const n of Object.keys(amb)) applyAmb(n);
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? LOUD : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
     night(k) { night = Math.max(0, Math.min(1, k)); },
-    // 'lullaby' (title, births, egg), 'garden' (the evening's pads and plucks) or 'faraway' (the same tune from a long way up)
-    mode(m) { if (m === mode) return; mode = m; if (ctx) { farBus.gain.cancelScheduledValues(t0()); farBus.gain.setTargetAtTime(m === 'faraway' ? 1 : 0, t0(), m === 'faraway' ? 1.5 : 0.8); nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); nextSnore = t0() + 9; } },
+    // 'lullaby' (title, births, egg), 'garden' (the evening's pads and plucks) or 'faraway' (Planet: music of its own, over the hush of space)
+    mode(m) {
+      if (m === mode) return; const was = mode; mode = m; this.ambience('far-music', m === 'faraway'); if (!ctx) return; announce();
+      if (m === 'faraway' || was === 'faraway') { settle(m === 'faraway' ? 1.2 : 0.5); if (m === 'faraway') { space?.stop(t0()); space = hushOfSpace(); } else { space?.stop(t0() + 4); space = null; } }
+      nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); nextSnore = t0() + 14; farShot = t0() + 8;
+    },
+    once, get farMusic() { return hasFar(); },
     play(name, opts = {}) {
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {
@@ -269,7 +284,7 @@ export function createAudio() {
     // A build without the recording (the single-page test build) simply stays quiet.
     ambience(name, want) {
       if (!AMBIENCE[name]) return;
-      if (!amb[name]) amb[name] = { want: false, copies: [], next: 0, stopAt: 0, gain: null };
+      if (!amb[name]) amb[name] = { want: false, copies: [], next: 0, stopAt: 0, gain: null, lap: AMBIENCE[name].overlap || OVERLAP, lent: !!AMBIENCE[name].music };
       amb[name].want = want;
       wake(name);
     },

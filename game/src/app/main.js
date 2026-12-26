@@ -168,7 +168,7 @@ async function begin(g) {
   garden = g; started = true;
   $('births').hidden = true;
   audio.start();
-  for (const [k, on] of Object.entries(garden.settings)) if (['music','voices','sounds'].includes(k)) audio.set(k, on);
+  for (const [k, on] of Object.entries(garden.settings)) if (['music','voices','sounds','farMusic'].includes(k)) audio.set(k, on);
   $('start').hidden = true; $('loading').hidden = false;
   const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
   say('Unpacking the doll…', 30);
@@ -210,7 +210,7 @@ async function begin(g) {
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
   // the view from far away, laid over the garden (D-122). Its clouds come once everybody's in, and the rest when somebody looks
   if (HOST === 'web') {
-    far = createFaraway({ R, fetchFile, season: SEASON, date: visitDate, moon: moonTonight(visitDate), about: () => ({ charts: garden.charts, colours: garden.hatched?.elements }), ask: TRY ? { neighbour: TRY.neighbour, mood: TRY.pair, sleep: TRY.sleepers, passing: TRY.passing } : {}, reduced, audio,
+    far = createFaraway({ R, fetchFile, season: SEASON, date: visitDate, moon: moonTonight(visitDate), about: () => ({ charts: garden.charts, colours: garden.hatched?.elements }), ask: TRY ? { neighbour: TRY.neighbour, mood: TRY.pair, sleep: TRY.sleepers, passing: TRY.passing, wonder: TRY.wonder } : {}, reduced, audio, keepMusic: on => { garden.settings.farMusic = on; savePending = clock + 0.1; },
       going: () => { dropStick(); dropOffer(); hideRemark(); }, back: () => { dropStick(); stamp = 0; audio.mode(game.opening ? 'lullaby' : 'garden'); },
       fail: (err, say = 'The clouds won’t part just now. Try again in a little while.') => { console.error(err); errors.push('From far away: ' + (err.message || err)); showCaption(say); } });
     second.then(() => setTimeout(far.gather, 3000)).catch(() => {});

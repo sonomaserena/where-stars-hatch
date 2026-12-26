@@ -1426,3 +1426,11 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 **Settled by Claude, and Serena can change any of it:** the order of the work, the events, and that "one large thing moves at a time" (D-122) becomes one event at a time while everybody drifts.
 
 **Approved, and made with ElevenLabs,** December 26, 2026. Serena: "Ok I approve of everything", for D-141 and D-142. Then, when Claude began drawing the new sky pieces in code: "USE THE DAMN LAB I FUCKING GOT CREDITS FOR A REASON". So the new things in Planet's sky are ElevenLabs pictures, made from her approved art, and they may go in the game. For these pieces that replaces D-133's rule that such pictures stay out of the game's files. **For everyone who works on this:** when she names a tool, use it from the start, and if a rule here seems to stand in the way, say so before doing something else.
+
+**In the game,** December 26, 2026. Serena, after the film: "Yes that's perfect", and "go ahead".
+
+- **Only the planet changes with the seasons,** as it did before. The sky's new things stay the same all year. Claude first took her note about seasons to mean the whole sky and had a set of seasonal pieces made. She corrected it, and they aren't used.
+- **Sleepy nights** go at half the pace, dimmer, with only stars and gold thread. The astronaut sleeps by the Moon as approved.
+- **With motion reduced** everybody is in their new place and nothing moves.
+- **Found on the way.** The new pieces drew on the test page and not in the game, because the game hands `render/faraway.js` only the parts of PlayCanvas it names (`fine` in `render/playcanvas.js`), and one was missing. Nothing failed out loud. A test checks the list now. Look at the real build, not only a test page.
+- **Checked** in the built game in Chromium at her phone's size: an ordinary night, a sleepy one, a shower, everybody waking, motion reduced, the music button, a photograph and the way back. Not on a phone. Nobody has listened for real words in the mumbling except Serena, who said the film was perfect.

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 let touching = false, made = null;
 const param = () => new Proxy({ value: 0 }, { get: (o, k) => (k in o ? o[k] : () => {}) });
-const node = () => new Proxy({ connect() {}, start() {}, stop() {} }, { get: (o, k) => (k in o ? o[k] : (o[k] = param())), set: () => true });
+const node = () => new Proxy({ connect() {}, start() {}, stop() {}, getChannelData: () => new Float32Array(60) }, { get: (o, k) => (k in o ? o[k] : (o[k] = param())), set: () => true });
 class PhoneAudio {
   constructor() { this.state = 'suspended'; this.currentTime = 0; this.sampleRate = 10; this.asked = 0; made = this; return new Proxy(this, { get: (o, k) => (k in o ? (typeof o[k] === 'function' ? o[k].bind(o) : o[k]) : /^create/.test(k) ? node : undefined) }); }
   async resume() { this.asked++; if (!touching) return new Promise(() => {}); this.state = 'running'; }   // out of a touch, Safari leaves the promise hanging
@@ -27,5 +27,12 @@ test('the iPhone is told it is music, so the ring switch leaves it alone, and on
   const session = { type: 'auto' }, was = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); Object.defineProperty(globalThis, 'navigator', { value: { audioSession: session }, configurable: true });
   const audio = createAudio(); audio.start(); assert.equal(session.type, 'playback'); audio.set('music', false); assert.equal(session.type, 'ambient'); audio.set('sounds', false); audio.set('music', true); assert.equal(session.type, 'playback'); audio.close();
   const quiet = createAudio(); quiet.set('music', false); quiet.start(); assert.equal(session.type, 'ambient'); quiet.close(); if (was) Object.defineProperty(globalThis, 'navigator', was); else delete globalThis.navigator;
+});
+test('Planet has music of its own to turn off, and what is left still plays on a phone set to silent (D-141)', () => {
+  const session = { type: 'auto' }, was = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); Object.defineProperty(globalThis, 'navigator', { value: { audioSession: session }, configurable: true }); globalThis.window.__asset = async () => { throw new Error('none here'); };
+  const audio = createAudio(); audio.start(); touch(); assert.equal(audio.farMusic, true); audio.mode('faraway'); assert.equal(audio.ambienceInfo('far-music').want, true);
+  audio.set('farMusic', false); assert.equal(audio.farMusic, false); assert.equal(session.type, 'playback', 'space is still playing'); audio.set('sounds', false); audio.set('voices', false); assert.equal(session.type, 'ambient', 'nothing is');
+  audio.mode('garden'); assert.equal(session.type, 'playback', 'the garden’s own Music was never touched'); assert.equal(audio.ambienceInfo('far-music').want, false); assert.equal(audio.once('star'), false, 'nobody hears a star from the garden'); audio.close();
+  const quiet = createAudio(); quiet.set('music', false); assert.equal(quiet.farMusic, false, 'until it is touched, it follows Music'); quiet.set('farMusic', true); assert.equal(quiet.farMusic, true); quiet.close(); if (was) Object.defineProperty(globalThis, 'navigator', was); else delete globalThis.navigator;
 });
 test('it stays quiet until something asks for sound', () => { made = null; const audio = createAudio(); touch(); assert.equal(made, null); audio.close(); });

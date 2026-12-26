@@ -61,6 +61,6 @@ for n in list(pics):
     if n.endswith('-dark'): a, b = (Image.open(os.path.join(OUT, 'pic-' + k + '.webp')).size for k in (n, n[:-5])); assert a == b, n; del pics[n]      # the same Moon by another light, so she keeps one shape
 if pics:
     with open(os.path.join(OUT, 'pieces.json'), 'w') as f: json.dump({'files': files, 'pics': pics}, f, separators=(',', ':'))
-told = {('far-pieces' if f == 'pieces.json' else f[:-5]): [f, hashlib.sha256(open(os.path.join(OUT, f), 'rb').read()).hexdigest()] for f in sorted(os.listdir(OUT)) if f.endswith('.webp') or f == 'pieces.json'}
+told = {('far-pieces' if f == 'pieces.json' else f.rsplit('.', 1)[0]): [f, hashlib.sha256(open(os.path.join(OUT, f), 'rb').read()).hexdigest()] for f in sorted(os.listdir(OUT)) if f.endswith('.webp') or f in ('pieces.json', 'far-spots.json')}
 with open(os.path.join(OUT, 'files.json'), 'w') as f: f.write(json.dumps(told, indent=1) + '\n')
 print(len(pics), 'pictures', len(files), 'files', round(sum(os.path.getsize(os.path.join(OUT, f[0])) for f in told.values()) / 1048576, 1), 'MB')

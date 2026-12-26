@@ -206,7 +206,7 @@
       "context": "Planet from far away only (D-141)",
       "source": "ElevenLabs Music; harp, celesta, soft strings, airy pads; D major, about 56 BPM",
       "requirement": "required",
-      "status": "planned"
+      "status": "in-game-awaiting-phone"
     },
     {
       "id": "AUD-021",
@@ -216,7 +216,7 @@
       "context": "Planet from far away only (D-141)",
       "source": "Brown noise built in code, with body at 250-500 Hz for phone speakers",
       "requirement": "required",
-      "status": "planned"
+      "status": "in-game-awaiting-phone"
     },
     {
       "id": "AUD-022",
@@ -226,7 +226,7 @@
       "context": "Planet from far away only (D-141)",
       "source": "ElevenLabs sound effects, wordless; Hearthspeech renderer if they miss",
       "requirement": "required",
-      "status": "planned"
+      "status": "in-game-awaiting-phone"
     },
     {
       "id": "AUD-023",
@@ -236,7 +236,7 @@
       "context": "Planet from far away only (D-141)",
       "source": "ElevenLabs sound effects; no real-world source (D-057)",
       "requirement": "required",
-      "status": "planned"
+      "status": "in-game-awaiting-phone"
     }
   ]
 }

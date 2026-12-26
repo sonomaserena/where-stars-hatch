@@ -38,7 +38,7 @@ export function newGarden(now = Date.now()) {
     flags: { satTogether: false, eveningsEnded: 0 },
     hints: [],                                    // hint ids already shown
     history: [],                                  // the last few evenings, briefly, for the results card
-    settings: { music: true, sounds: true, voices: true, cozyDecor: true, festiveDecor: true, reducedMotion: null }, // null: follow the device
+    settings: { music: true, sounds: true, voices: true, cozyDecor: true, festiveDecor: true, reducedMotion: null, farMusic: null }, // null: follow the device, and for Planet's music, follow Music
     birthSync: false,                             // the player's choice: births go with the account copy too
     // birth: { a, b, enteredAt } and charts: { a, b, choice } arrive when the two births are entered
   };

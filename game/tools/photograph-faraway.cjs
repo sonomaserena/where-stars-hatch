@@ -12,7 +12,7 @@ const NIGHTS = []; for (const asleep of [false, true]) for (let i = 0; i < 8; i+
   NIGHTS.push({ plan: { big, small: [BIG[(i + 3) % 8], BIG[(i + 5) % 8]], asleep, passing, opens: !asleep, mood, sky: 'sky-fire-water' }, season, moon: i === 1 ? [0, true] : [1, true], t: passing === 'nothing' ? 0 : 20, want });
 }
 (async () => {
-  fs.mkdirSync(OUT, { recursive: true }); const code = require('esbuild').buildSync({ entryPoints: [path.join(__dirname, 'faraway-photos.js')], bundle: true, format: 'iife', write: false }).outputFiles[0].text;
+  fs.mkdirSync(OUT, { recursive: true }); const code = require('esbuild').buildSync({ entryPoints: [path.join(__dirname, 'faraway-photos.js')], bundle: true, format: 'iife', write: false, define: { HOST: "'web'" } }).outputFiles[0].text;
   const find = k => k.startsWith('far-') ? path.join(SHAPES, k.slice(4) + '.bin') : k.startsWith('sky-') ? path.join(SKIES, k + '.webp') : path.join(PBR, k.replace('cloth-', '') + '.jpg');
   const srv = http.createServer((q, r) => { if (q.url === '/') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end('<body style="margin:0"><script src="/code.js"></script>'); } if (q.url === '/code.js') { r.writeHead(200, { 'content-type': 'text/javascript' }); return r.end(code); }
     try { r.writeHead(200); r.end(fs.readFileSync(find(decodeURIComponent(q.url.slice(6))))); } catch (e) { console.error('no file', q.url); r.end(); } }); await new Promise(r => srv.listen(0, r));

@@ -30,7 +30,14 @@ const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname
 // the private single page has no room left under its 16 MiB limit, and the game stays quiet without them.
 const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, files: {
   hearth: ['hearth-src036-v1.m4a', '0328cbe690c31e96a9ed9f91e57b7ccdc87a7a5700559f4ac7ec5462da3c5017'],
-  clock: ['clock-src061-v2.m4a', '276bf07fd88746127b361831accc85d194b2dc02c0e609a4f236017f300e19c2'] } };
+  clock: ['clock-src061-v2.m4a', '276bf07fd88746127b361831accc85d194b2dc02c0e609a4f236017f300e19c2'],
+  // Planet's music, falling stars and mumbling astronaut (D-141), made with ElevenLabs. Fetched only when somebody looks from far away
+  'far-music': ['far-music-v1.m4a', '5034927b1668b62d41cf1590ac1ed2dec61808a458a4e1b1633ae67f0b427b25'],
+  'far-star-0': ['far-star-0-v1.m4a', '6825829562159a8d0c1f148ca707762c13b59a35174b25d10ae68bec75a668ca'],
+  'far-star-1': ['far-star-1-v1.m4a', '39c4e711099d1dc5dc4ff0b012adaee41ec11212441241b3aeea8d623b4dcf2f'],
+  'far-mumble-0': ['far-mumble-0-v1.m4a', '2cc0a9021bbf07cd3cd7c66b8f153fe68aee1543c29d0e6dc81541d94741962f'],
+  'far-mumble-1': ['far-mumble-1-v1.m4a', '8389aad5ab276044789111e58a119e54ded7b3a6f8a7692b81a056a9375459d7'],
+  'far-mumble-2': ['far-mumble-2-v1.m4a', '53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996'] } };
 // the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. Hosted build only, like
 // the recordings: the single page has no room for them and keeps the stand-in doll.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { tonight, filesFor, lateOf, PASSING, moodOf, skyOf, nightOf, passing, eyeOpen, createLook, NEIGHBOURS, PASS, VIEW } from '../src/core/faraway.js';
+import { tonight, filesFor, lateOf, PASSING, moodOf, skyOf, nightOf, passing, eyeOpen, createLook, NEIGHBOURS, PASS, VIEW, WONDER, WONDERS, wonderAt } from '../src/core/faraway.js';
 import { openFar, moonlight } from '../src/look/farPack.js';
 import { CHOICES, chartsFor } from '../src/core/tryout.js';
 
@@ -38,6 +38,12 @@ test('what passes crosses once, takes its time in the middle, and leaves a long 
   assert.equal(passing(0), null); assert.ok(passing(PASS.first + 0.1) < -0.9); assert.ok(Math.abs(passing(PASS.first + PASS.long / 2)) < 0.01); assert.equal(passing(PASS.first + PASS.long + 1), null); let last = -2; for (let t = PASS.first; t < PASS.first + PASS.long; t += 0.5) { const p = passing(t); assert.ok(p >= last); last = p; }
   assert.equal(eyeOpen(3), false); assert.equal(eyeOpen(13), true); assert.equal(eyeOpen(30), false);
 });
+test('one small wonder at a time, with quiet between, and the sleepy nights wake nobody (D-142)', () => {
+  assert.equal(wonderAt(5, tonight({ date: day(1) })), null, 'the view draws back first'); assert.ok(Math.max(...Object.values(WONDERS)) < WONDER.every - 5);
+  for (let i = 0; i < 60; i++) { const plan = tonight({ date: day(i) }), kinds = new Set(); for (let t = 0; t < 400; t += 0.5) { const w = wonderAt(t, plan); if (w) kinds.add(w.kind); } assert.ok(kinds.has('thread') && (kinds.has('star') || kinds.has('shower')));
+    if (plan.asleep) assert.deepEqual([...kinds].sort(), ['star', 'thread']); else { assert.equal(kinds.has(plan.passing), plan.passing !== 'nothing'); assert.equal(kinds.has('wake'), plan.opens); } }
+  for (const [v] of CHOICES.wonder[1]) if (v) assert.equal(wonderAt(WONDER.first + 1, tonight({ date: day(1), ask: { wonder: v, sleep: 'eye' } })).kind, v);
+});
 test('the whole painting always fits, it settles as the cloud parts, and there is nothing to turn it with', () => {
   const L = createLook(), half = Math.tan(VIEW.fov * Math.PI / 360); for (const a of [0.42, 0.5, 0.75, 1.8]) { L.resize(a); L.reset(1.16); const near = L.far; L.step(9); assert.ok(L.far > near); assert.ok(2 * L.far * half >= VIEW.tall - 1e-9 && 2 * L.far * half * a >= VIEW.wide - 1e-9, a); }
   assert.deepEqual(Object.keys(L).sort(), ['far', 'reset', 'resize', 'step']); const app = readFileSync(new URL('../src/app/faraway.js', import.meta.url), 'utf8'); assert.ok(!/pointer(down|move)|wheel/.test(app));
@@ -52,6 +58,11 @@ test('every file is the one on the list, and any night there could be has a pict
     const kB = names.reduce((s, n) => s + readFileSync(new URL(LIST[n][0], dir)).length, 0) / 1024; assert.ok(kB < 2500, kB + ' kB on ' + season + ' ' + neighbour); }
   for (const [k, p] of Object.entries(pics)) { assert.ok(LIST['pic-' + k], k); assert.ok(p.at.every(Number.isFinite)); assert.equal(p.at.length, 3 * (p.many ? p.many * 4 : p.grid[0] * p.grid[1]), k); }
   for (const [k, G] of Object.entries(files)) for (const [i, g] of G.entries()) assert.ok(g.on < i, k);
+});
+test('everything the view asks the engine for is handed to it', () => {
+  // the game hands over only the parts of PlayCanvas it names. One left out makes no fuss: the astronaut and the stars just don't come (D-142)
+  const drawn = readFileSync(new URL('../src/render/faraway.js', import.meta.url), 'utf8'), src = readFileSync(new URL('../src/render/playcanvas.js', import.meta.url), 'utf8'), at = src.indexOf('fine = {'), handed = src.slice(at, src.indexOf('}', at)); assert.ok(at > 0);
+  for (const [, name] of drawn.matchAll(/\bpc\.(\w+)/g)) assert.match(handed, new RegExp('\\b' + name + '\\b'), name);
 });
 test('the garden rests while the clouds are shut, and always comes back', () => {
   const src = readFileSync(new URL('../src/render/faraway.js', import.meta.url), 'utf8'); assert.match(src, /drop\(\); camera\.enabled = false/); assert.match(src, /if \(!up\) camera\.enabled = true/);

@@ -10,4 +10,6 @@
 - `sky-*.webp` is the combed wool, one for each pair of colours. `cloud-*.webp` is the cloud that parts. `game/tools/bake-faraway-sky.cjs` paints them.
 - `files.json` is the list the build checks. After a change, run `python3 game/tools/faraway-pictures.py list`.
 
-No Meshy, no credits, and nothing from outside the project.
+- `far-basket.webp`, `far-galaxy.webp`, `far-yarn.webp` and `far-tumble.webp` are the roomier Planet's new things (D-142), and `far-spots.json` says where each is on the basket's sheet. They're made by [`pack.py`](../../experiments/planet-roomier/pack.py): ElevenLabs pictures drawn from the approved art, thread drawn in code, and 24 photographs of the astronaut going head over heels. After a change, copy them here from its `pics/` and run `python3 game/tools/faraway-pictures.py list`.
+
+No Meshy.

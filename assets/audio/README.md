@@ -19,3 +19,16 @@ Real field recordings, prepared in the private Sound Conservatory and packed int
 - **Master:** Version 2, "a little warmer" (`SRC-061-B-a-little-warmer-loop.wav`, SHA-256 `2260d1d68bbc75a759beb8353c5639b19cf10166450ce6d274e990426a616acb`), built by the conservatory recipe `workshop/recipes/src061_clock_loop.py`: cut in the quiet between ticks so the loop is a whole number of beats, 45 Hz high-pass, treble softened 6 dB above about 4 kHz, −35 LUFS. Chosen by Serena on December 20, 2026.
 - **Encoding:** `ffmpeg -i master.wav -c:a aac -b:a 192k -movflags +faststart -map_metadata -1 -fflags +bitexact clock-src061-v2.m4a`. Band energies stay within 0.51 dB of the master. The decoder can add a few milliseconds of padding, so the game loops it at its exact length (`length` in `AMBIENCE`), which keeps the beat even across the seam.
 - **In the game:** ticks beside the fire under the goodnight card, at gain 0.5, about 15 dB under the hearth by file RMS. It was first set at 1.1 (8 dB under, the Round 5A balance), which Serena found “pretty loud” on her phone. It follows the Sounds switch.
+
+## far-*.m4a (AUD-020, 022, 023, Planet)
+
+Not field recordings: made with ElevenLabs on December 26, 2026 (D-141), and approved by Serena in the film. The stars and mumbles are `eleven_text_to_sound_v3`. Prompts and rights are in the [sound plan](../../design/audio-spec.md#what-to-ask-elevenlabs-for). [`sounds.py`](../../experiments/planet-roomier/sounds.py) makes these files from the takes beside it, with the distance, the room and the film's levels already in them. Its room is made of random numbers with a fixed seed, but another encoder may give other bytes, so update `game/build.mjs` after running it.
+
+| File | For | What it is |
+| --- | --- | --- |
+| `far-music-v1.m4a` | AUD-020 | the music. `eleven_music_v2_5`, `9etrQDfredYjTVksqSd9`. First 124 s, mono, 112 kbps. SHA-256 `5034927b1668b62d41cf1590ac1ed2dec61808a458a4e1b1633ae67f0b427b25` |
+| `far-star-0-v1.m4a` | AUD-023 | a falling star, left to right. `VmJpryWS4SmkiWgbrrgh`. SHA-256 `6825829562159a8d0c1f148ca707762c13b59a35174b25d10ae68bec75a668ca` |
+| `far-star-1-v1.m4a` | AUD-023 | a falling star, right to left. `27oDEtdDQMW1HYscueoO`. SHA-256 `39c4e711099d1dc5dc4ff0b012adaee41ec11212441241b3aeea8d623b4dcf2f` |
+| `far-mumble-0-v1.m4a` | AUD-022 | `EjMVvaqWHE3tEI5TWdSP`. SHA-256 `2cc0a9021bbf07cd3cd7c66b8f153fe68aee1543c29d0e6dc81541d94741962f` |
+| `far-mumble-1-v1.m4a` | AUD-022 | `npAVEJGjhORyPcd8tbKK`. SHA-256 `8389aad5ab276044789111e58a119e54ded7b3a6f8a7692b81a056a9375459d7` |
+| `far-mumble-2-v1.m4a` | AUD-022 | `ZhAjOSuJbWZyWfHxefwS`. SHA-256 `53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996` |
