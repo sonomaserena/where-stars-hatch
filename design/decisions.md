@@ -1338,4 +1338,5 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Evenings in the cottage gather round the fire.** The hearth's glow reached the loft and turned everything the same amber.
 - **Left out:** blur while you walk, grain, and one filter over everything, which wouldn't reach the sky or the hatchlings.
 - **Found on the way.** Tap a sign while standing in front of it and your own head hid it. The camera reads it past your shoulder now.
-- **Not known yet:** how smoothly it runs on her iPhone and iPad. On the test machine it draws about as many things as before.
+- **Accepted on her iPhone,** December 26, 2026: "Everything seems good. There [was] some lagging while things loaded but nothing new."
+- **Planet once restarted the page.** The first tap seemed to refresh it, and the second worked. Nothing in the game reloads there on purpose. On the test machine Planet takes graphics memory from about 390 MB to about 600, the same before this change as after, so Safari running out of room is the likeliest reason. That isn't proven.
