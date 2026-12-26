@@ -14,7 +14,7 @@ export const COTTAGE_CLOTHS = ['MAT_FELT_BODY', 'MAT_WOOD_PAINTED', 'MAT_WOOD_PL
 // shapes: { spec, part(name, far), many(name), weights(name) }. A part is a list of points, with `ends` where only the first so many are drawn at times. spec: hinges and lamps
 // sculpt: the mailbox as the engine reads it, { pieces, at, picture }. post: where it stands, if not where the shapes say. shade: the layer that throws shadows and is never drawn
 // layers: which layers to draw in, if not the everyday one. air: the layer smoke goes in. tint: takes green out of the lamplight, for the garden, which turns amber to lemon
-export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, layers = null, air = null, tint = [1, 1, 1], post: stand = null }) {
+export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, layers = null, air = null, tint = [1, 1, 1], clip = null, post: stand = null }) {
   // every cloth is remembered with how it was made, so the roof's can be made again as ones that thin away
   const dyed = new Map(), sew = make; make = (id, o) => { const m = sew(id, o); dyed.set(m, [id, o]); return m; };
   const device = app.graphicsDevice, S = shapes.spec, root = new pc.Entity('the cottage'), G = {}, seasons = {}, smoke = [], pieces = [], wanted = []; parent.addChild(root);
@@ -28,7 +28,8 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
   // nearest one that's ready is drawn. use(k): draw only the first so many of it, as `ends` counts them. A piece with no such name isn't made
   function put(name, material, parent, { many = null, cast = false, on = layers } = {}) {
     const e = E(name, parent), lods = [], top = (shapes.weights?.(name) ?? 1) - 1, t = { e, name, material, parent, want: 0, part: null,
-      build(far) { if (lods[far] !== undefined) return; const d = shapes.part(name, far); if (!d) { lods[far] = null; return t.show(); } const mi = new pc.MeshInstance(meshOf(d), material); if (t.snowless) mi.setParameter('uSnowTake', 0);
+      build(far) { if (lods[far] !== undefined) return; const d = shapes.part(name, far); if (!d) { lods[far] = null; return t.show(); } const mi = new pc.MeshInstance(meshOf(d), material); if (clip && !many && !cast && d.indices?.length >= 9000) clip(mi, d);
+        if (t.snowless) mi.setParameter('uSnowTake', 0);
         if (many) { const l = shapes.many(many), n = l.length / 16; mi.setInstancing(new pc.VertexBuffer(device, pc.VertexFormat.getDefaultInstancingFormat(device), n, { data: new Float32Array(l).buffer })); mi.cull = false; }
         const o = new pc.Entity(name); o.addComponent('render', { meshInstances: [mi], castShadows: cast, receiveShadows: true, ...(on && { layers: on }) }); e.addChild(o); lods[far] = { o, mi }; if (t.swap) mi.material = t.swap; t.cut(); t.show(); },
       aim(far) { far = Math.min(far, top); t.want = far; if (lods[far] === undefined && !wanted.some(([p, k]) => p === t && k === far)) wanted.push([t, far]); t.show(); },

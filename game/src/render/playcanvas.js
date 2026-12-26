@@ -1,3 +1,4 @@
+import { boundsFor, clipRanges } from './ranges.js';
 // The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
 // statistics. Changing engines means rewriting this file and nothing in src/core.
@@ -33,7 +34,7 @@ export const FOV = 50;
 const LIDS = 'Blink | both lids';
 const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is all the sun gone
 
-export function createRenderer(canvas, textures) {
+export function createRenderer(canvas, textures, lightDetail = false) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
   const trial = textureTrial(app, HOST === 'web', textures);
   let grainReady, deep, held = false;
@@ -182,7 +183,7 @@ export function createRenderer(canvas, textures) {
 
   const felt = feltStudio(app, camera), lens = lensStudio({ RenderPassShaderQuad, ShaderUtils, RenderTarget, Texture, SEMANTIC_POSITION, PIXELFORMAT_RGBA8, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, ADDRESS_CLAMP_TO_EDGE }, app, camera, straight), level = new Vec2(), corner = new Vec3(), bone = new Mat4();
   const growing = { BLEND_NORMAL, StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
-  const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
+  const meadow = meadowStudio(app, camera, growing, land, lightDetail), grove = groveStudio(app, camera, growing, land, shade, lightDetail);
 
   // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
   const fine = { SORTMODE_MANUAL, BLEND_PREMULTIPLIED, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SHADERLANGUAGE_GLSL, ShaderChunks, ShaderMaterial, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat };
@@ -263,6 +264,27 @@ export function createRenderer(canvas, textures) {
     const mi = new MeshInstance(sheet, m), e = new Entity('solidify'); mi.cull = false; mi.unmeasured = true;
     e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false, layers: [layer.id] }); return e;
   }
+  function group(mi) {
+    const name = mi.material.name;
+    if (name === 'ground') return 'ground';
+    if (name === 'grove' || name === 'grove, stepping aside') return 'trees';
+    if (mi.instancingCount && ['tall', 'middle', 'short', 'moss', 'moss2', 'daisy'].includes(name)) return 'grass';
+    if (mi.node.name.startsWith('things-')) return 'furniture';
+    for (let n = mi.node; n; n = n.parent) if (n === house?.house?.root) return 'shell';
+    return 'other';
+  }
+  // Camera submissions only, excluding other layers and separate shadow casters.
+  function counts() {
+    const totals = {};
+    for (const layer of [land, roomLayer]) if (camera.camera.layers.includes(layer.id)) {
+      const { opaque, transparent } = layer.getCulledInstances(camera.camera.camera);
+      for (const mi of [...opaque, ...transparent]) {
+        const key = group(mi);
+        totals[key] = (totals[key] || 0) + (mi.drawnTriangles ?? mi.mesh.primitive[0].count / 3) * (mi.instancingCount || 1);
+      }
+    }
+    return totals;
+  }
   const blobOf = (bytes, type) => URL.createObjectURL(new Blob([bytes], { type }));
 
   app.start();
@@ -272,7 +294,9 @@ export function createRenderer(canvas, textures) {
     name: 'PlayCanvas', version, wide: FOV, get fov() { return camera.camera.fov; }, lens,
     addStatic(d, kind) {
       const mat = material(kind), e = new Entity(kind);
-      e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow', ...(kind === 'lit' && { layers: [land.id] }) });
+      const mi = new MeshInstance(meshOf(d), mat);
+      if (kind === 'lit' && d.indices.length > 9000) clipRanges(mi, camera, boundsFor(d.positions, d.indices), true);
+      e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: kind !== 'glow', ...(kind === 'lit' && { layers: [land.id] }) });
       app.root.addChild(e);
     },
     // the ground and what grows on it (meadow.js). mossOn: its bumps, a picture that can come after the garden has opened
@@ -526,10 +550,29 @@ export function createRenderer(canvas, textures) {
       let turn = 0; app.on('update', dt => { if (landSun.enabled) landSun.light.shadowUpdateMode = held || turn++ & 1 ? SHADOWUPDATE_NONE : SHADOWUPDATE_THISFRAME; step(dt); });
     },
     /** For the timed test: leaves one thing out of the garden so its cost shows, and hands back a way to put it back. Nothing's made again, only skipped */
+    counts,
+    recentBuilds: since => [grove, nest].map(studio => studio?.recentBuild?.(since)).filter(Boolean),
     without(what) {
-      const cam = camera.camera, was = cam.layers.slice(), mode = sun.light.shadowUpdateMode, gone = { land: [land.id], houses: [home.id], people: was.filter(id => id !== land.id && id !== home.id) }[what];
-      if (what === 'tree shade') held = true; else if (what === 'doll shade') sun.light.shadowUpdateMode = SHADOWUPDATE_NONE; else if (gone) cam.layers = was.filter(id => !gone.includes(id));
-      return () => { held = false; sun.light.shadowUpdateMode = mode; cam.layers = base; };
+      const cam = camera.camera, was = cam.layers.slice(), mode = sun.light.shadowUpdateMode, roomMode = roomKey.light.shadowUpdateMode, undo = [];
+      const gone = { land: [land.id], houses: [home.id], people: was.filter(id => id !== land.id && id !== home.id) }[what];
+      if (what === 'tree shade') held = true;
+      else if (what === 'doll shade') sun.light.shadowUpdateMode = SHADOWUPDATE_NONE;
+      else if (what === 'room shade') roomKey.light.shadowUpdateMode = SHADOWUPDATE_NONE;
+      else if (gone) cam.layers = was.filter(id => !gone.includes(id));
+      else if (what) {
+        const layer = was.includes(roomLayer.id) ? roomLayer : land;
+        for (const mi of layer.meshInstances) if (group(mi) === what) {
+          const { cull, isVisibleFunc } = mi;
+          mi.cull = true;
+          mi.isVisibleFunc = c => c === cam.camera ? false : (!cull || (isVisibleFunc ? isVisibleFunc(c) : c.frustum.containsAabb(mi.aabb)));
+          undo.push(() => { mi.cull = cull; mi.isVisibleFunc = isVisibleFunc; });
+        }
+      }
+      return () => {
+        for (const restore of undo) restore();
+        held = false; sun.light.shadowUpdateMode = mode; roomKey.light.shadowUpdateMode = roomMode;
+        if (gone) cam.layers = was;
+      };
     },
     /** How finely to draw, 1 the finest this phone was given (core/pace.js) */
     fine(k) { device.maxPixelRatio = finest * k; app.resizeCanvas(); },

@@ -39,6 +39,7 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
   const draw = (mi, parent, on = layer, casts = false) => { const e = new pc.Entity(); e.addComponent('render', { meshInstances: [mi], castShadows: casts, receiveShadows: !casts, layers: [on.id] }); parent.addChild(e); return e; };
   // One piece of the house in its four weights. A weight is made the first time it's wanted, one piece a frame, and the nearest one that's
   // ready is drawn until then
+  let builtAt = -Infinity, builtLevel = 0;
   function piece(get, material, parent = house, { shadow = get, cast = 2, seen = true } = {}) {
     const e = E('piece', parent), lods = [], t = { e, lods, want: level,
       set(far) { t.want = far; if (lods[far] === undefined && !wanted.some(([p, k]) => p === t && k === far)) wanted.push([t, far]); t.show(); },
@@ -122,7 +123,7 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
       if (!made) return; set(moment, n, quiet); const soaked = damp > 0.5 && season !== 'winter' ? 1 : 0; if (soaked !== wet) { wet = soaked; cloth.wet(soaked); } C.tip.setLocalEulerAngles(-tilt / RAD, tilt * 2 / RAD, 0);
       const c = camera.getPosition(), eye = [c.x, c.y, c.z], far = v.len(v.sub(eye, middle)), high = v.len(eye), down = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))), under = down + Math.acos(RADIUS / (RADIUS + TOP + 0.2)) + 0.36, cam = camera.camera, fov = cam.horizontalFov ? 2 / RAD * Math.atan(Math.tan(cam.fov * RAD / 2) / cam.aspectRatio) : cam.fov;      // over the horizon, nothing of it is drawn
       for (const c of chairs) { const see = dist(v.norm(eye), c.n) < (down + 0.62) * RADIUS; if (c.e.enabled !== see) c.e.enabled = see; const k = see ? weightAt(v.len(v.sub(eye, c.at)), fov, c.level) : c.level; if (k !== c.level) { c.level = k; for (const t of c.ts) t.set(k); } }
-      if (wanted.length) { const [t, k] = wanted.shift(); t.build(k); }
+      if (wanted.length) { const [t, k] = wanted.shift(); t.build(k); builtAt = performance.now(); builtLevel = k; }
       const inSight = dist(v.norm(eye), NEST.n) < under * RADIUS; if (inSight !== showing) { showing = inSight; root.enabled = inSight; } if (!inSight) return;
       const next = weightAt(far, fov, level); if (next !== level) { level = next; wanted.splice(0, wanted.length, ...wanted.filter(([t]) => chairs.some(c => c.ts.includes(t)))); for (const t of tiers) t.set(level); }
       const s = C.state, late = ease(0.6, 1.15, glow); if (Math.abs(late - lastGlow) > 0.01) { lastGlow = late; C.glow.light.intensity = mix(0.35, 0.60, late); C.breath.emissive = new pc.Color(mix(0.72, 0.42, late), mix(0.75, 0.46, late), mix(0.84, 0.66, late)); C.breath.update(); }
@@ -130,6 +131,7 @@ export function nestStudio(app, camera, pc, cloth, { layer, shade, air }) {
       // smoke climbs slowly and wanders. With motion turned down it hangs still
       if (C.smoke.enabled) { const r = camera.getRotation(); for (const p of smoke) { if (!quiet) p.t = (p.t + dt / 11) % 1; const t = p.t, k = 0.15 + 0.34 * t, a = 7.5 * t; p.e.setLocalPosition(SMOKE[0] + 0.17 * ease(0, 0.4, t) * Math.sin(a) + 0.22 * t * t, SMOKE[1] - 0.06 + 1.35 * t, SMOKE[2]); p.e.setLocalScale(k, k, k); p.e.setRotation(r); p.e.rotateLocal(90, 0, 0); p.e.render.meshInstances[0].setParameter('material_opacity', 0.52 * ease(0, 0.10, t) * (1 - ease(0.35, 1, t))); } }
     },
+    recentBuild: since => builtAt >= since ? 'Nest level ' + builtLevel : null,
     get level() { return level; },
     get triangles() { let n = 0; if (made && root.enabled) for (const r of root.findComponents('render')) if (r.enabled && r.entity.enabled && !r.layers.includes(shade.id)) for (const mi of r.meshInstances) if (mi.visible) n += mi.mesh.primitive[0].count / 3 * (mi.instancingCount || 1); return Math.round(n); },
   };

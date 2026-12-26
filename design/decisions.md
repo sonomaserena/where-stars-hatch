@@ -1370,8 +1370,25 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 
 **Hitches in that run:** six while everything loads in the first 11 seconds, the longest 2.8 seconds; 1.5 seconds at 42 s, 19 m from the hill; 0.7 in the cottage. Mrs. Birdsong had been ready for half a minute by the one near the hill, and nothing had just finished loading, so her arrival didn't cause it. Serena noticed no lag there this time. The cause isn't known.
 
-**Step 5 is Codex's,** at Serena's word, by crosswalk task.
+**Step 5, Crosswalk kk6b9p.** Everyday play now skips grass patches outside the camera, groups of triangles outside the view and ground hidden by the planet. Snow shading skips noise where it cannot change the result. The original detail stays on. Only **Test room → Garden detail → Lighter trees and grass → Play this** brings distant versions closer. Watch the edges of the trees and the grass as you walk. That choice needs Serena's iPhone comparison before any change to the default.
+
+**Triangles submitted to the main camera from the Land and Room layers only** in two fixed winter afternoon views in Chromium at 375 × 547, with an axolotl and compressed textures. Each view was drawn with visibility checks on, off and on again. The PNGs matched byte for byte within each set. This isolates visibility checks, excludes shadow passes and leaves the snow shortcut on throughout.
+
+| View | Before | After |
+|---|---:|---:|
+| Garden ground | 98,741 | 8,192 |
+| Grass and moss | 54,538 | 32,718 |
+| Trees and bushes | 115,256 | 58,335 |
+| Other garden scenery | 51,982 | 2,688 |
+| Garden land total | 320,517 | 101,933 |
+| Cottage ground | 98,741 | 20,480 |
+| Cottage shell | 158,270 | 158,038 |
+| Furniture | 80,690 | 80,690 |
+| Other indoor geometry | 187,426 | 187,426 |
+| Cottage room total | 525,127 | 446,634 |
+
+**Garden → Run the two-minute test → Copy results.** Each part is left out twice in opposite orders and compared with full frames just before and after it. Ground, grass and trees have separate readings. The cottage gets its own breakdown. Recent tree and Nest builds appear beside hitches as clues only. Compare the garden and both visits with the second phone run above. Aim for 60 fps where possible and at least 30 in both places.
 
 **On the test machine,** which has no graphics card, so its frame rates mean nothing for a phone: a 25-second walk had one of the hidden drawings in it before and none after. The script's share of an indoor frame went from 0.9 ms to 0.6. Graphics memory was the same after ten visits to the cottage as before the first. It was about 560 MB, of which 469 is pictures, in winter, with an axolotl, both neighbours and the rooms loaded. The 390 in [D-138](#d-138--the-better-look-is-the-game-itself) was measured another way, so the two can't be compared.
 
-**Not yet measured:** anything on Serena's iPhone or iPad.
+**Still open.** Step 5 frame rates on Serena's iPhone and iPad. Triangle counts alone cannot establish the speed gain.

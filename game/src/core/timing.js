@@ -26,3 +26,26 @@ export const hitchLine = list => 'Hitches: ' + (list.map(h => `${h.ms} ms at ${h
 const MB = b => Math.round(b / 1048576);
 /** What the pictures and shapes take up, in the engine's own count: [when, { pictures, shapes }] */
 export const memoryLine = list => list.length ? 'Graphics memory, by the engine’s count (MB, pictures + shapes): ' + list.map(([when, m]) => `${when} ${MB(m.pictures + m.shapes)} (${MB(m.pictures)} + ${MB(m.shapes)})`).join(' · ') : 'Graphics memory: not measured yet';
+
+// Share the full-scene sample between neighbours. Reverse pass two to
+// balance load order. Negative savings stay in the report (phone noise).
+export async function compareCosts(parts, sample) {
+  const results = new Map(parts.map(key => [key, []]));
+  for (const order of [parts, [...parts].reverse()]) {
+    let before = await sample('');
+    for (const key of order) {
+      const off = await sample(key), after = await sample('');
+      if ([before, off, after].every(s => s && s.frames >= 4)) {
+        results.get(key).push({ full: (before.median + after.median) / 2, off: off.median });
+      }
+      before = after;
+    }
+  }
+  return [...results];
+}
+export function costLine(place, costs) {
+  const pair = ({ full, off }) => (full - off).toFixed(1);
+  return place + ' (ms saved, two passes vs adjacent full frames): ' + (costs.map(([key, runs]) =>
+    key + ' ' + (runs.length === 2 ? runs.map(pair).join(' / ') + ' (full ' + ((runs[0].full + runs[1].full) / 2).toFixed(1) + ')' : 'too few frames')
+  ).join(' · ') || 'not run yet');
+}

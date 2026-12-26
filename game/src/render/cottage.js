@@ -1,3 +1,4 @@
+import { boundsFor, clipRanges } from './ranges.js';
 // Stands the player's cottage in the garden (ARC-001, D-134): the house Serena approved in the look-dev room, from the packed files and drawn by the
 // same code (look/cottageHouse.js). Where it stands and how the ground meets it is core/cottageLot.js. This decides how much of it to draw: a
 // lighter weight from across the garden, nothing over the horizon, and the rooms only once somebody's inside.
@@ -43,7 +44,7 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
       season = when; pack = cottagePack(bytes); pack.season(season, leaves); await breath();
       const [file, img] = await Promise.all([container(glb), createImageBitmap(new Blob([jpg], { type: 'image/jpeg' }))]), map = new pc.Texture(app.graphicsDevice, { width: img.width, height: img.height, format: pc.PIXELFORMAT_SRGBA8, mipmaps: true, anisotropy: 4 }); map.setSource(img);
       const from = file.instantiateRenderEntity(), pieces = {}, at = {}; for (const r of from.findComponents('render')) { pieces[r.entity.name] = r.meshInstances[0].mesh; const p = r.entity.getLocalPosition(); at[r.entity.name] = [p.x, p.y, p.z]; }
-      house = cottageHouse({ pc, app, make: cloth.flat(), shapes: pack, sculpt: { pieces, at, picture: map, from, file }, parent: plot, shade, layers: [layer.id, room.id], air, tint: [1, 0.93, 0.93], post: stand() });
+      house = cottageHouse({ pc, app, clip: (mi, d) => clipRanges(mi, camera, boundsFor(d.positions, d.indices)), make: cloth.flat(), shapes: pack, sculpt: { pieces, at, picture: map, from, file }, parent: plot, shade, layers: [layer.id, room.id], air, tint: [1, 0.93, 0.93], post: stand() });
       house.root.enabled = false; for (const _ of house.build()) await breath(); house.show({ season }); house.root.enabled = true; made = true; outer = halos(pc, app, WARM.out.map(sited), [air.id]);
     },
     /** Everything the rooms need that the garden doesn't, made ahead of anybody going in (D-135). draw(look, set): draws them out of sight. quiet(): waits for a good moment, and says false if there won't be one */

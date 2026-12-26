@@ -30,6 +30,7 @@ const ELEMENT_OF_MARK = flip(MARK_OF), ELEMENT_OF_SHAPE = flip(VENUS_SHAPE), ELE
 // every choice the room offers, in order: [value, label]; the first is the default
 const list = o => Object.entries(o);
 export const CHOICES = {
+  detail: ['Garden detail', [['normal', 'Original'], ['light', 'Lighter trees and grass']]],
   textures: ['Textures', [['original', 'Original'], ['compressed', 'Compressed']]],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
@@ -69,7 +70,7 @@ export const CHOICES = {
   place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['doorstep', 'Outside the Cottage'], ['cottage', 'Inside the Cottage'], ['bed', 'Going to bed in the Cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
 };
 export const GROUPS = [
-  ['Compare the cloth', ['textures']],
+  ['Compare the garden', ['textures', 'detail']],
   ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
   ['You', ['tone']],
