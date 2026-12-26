@@ -1348,7 +1348,8 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Moving pictures, not a video.** An iPhone in Low Power Mode can put a play button on a video, and there are far too many different nights to film. The game still chooses each one: season, neighbour, Moon, the pair's stars, who's asleep and who's passing.
 - **The pictures are photographs of the approved pieces,** so nothing was redesigned. The wool sky hangs at the back and each piece moves on its own. The smoke, the comet's hair and the astronaut's tether bend, so they don't look like stickers.
 - **What it saves,** measured on the test machine. A first visit downloads about 0.9 MB, down from 5.2. It opened in roughly a third of the time. At a tall iPhone's size the browser's extra memory at its highest was 94 MB, down from 229.
-- **What it doesn't.** It won't change the wait while the garden loads. It should make the page restart from D-138 less likely, but memory was never proved to be the cause, and it hasn't been tried on a real iPhone.
+- **What it doesn't.** It won't change the wait while the garden loads. It should make the page restart from D-138 less likely, but memory was never proved to be the cause.
 - **A touch softer up close,** with smoother edges. Serena was told before she said yes.
 - **Found on the way.** On a tall phone the sleeping Moon's rope stopped in mid-air. It runs off the top now.
 - **The models are kept** in `assets/sky/shapes/`, to photograph again after any change. The steps are in [the sky's README](../assets/sky/README.md).
+- **Accepted on her iPhone,** December 26, 2026: "It works fine." She missed Starpost's ship, but it's there. One visitor passes each night, and hers was the comet.
