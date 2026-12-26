@@ -66,3 +66,22 @@ test('everything it asks the engine for is handed to it', () => {
   const src = readFileSync(new URL('../src/render/playcanvas.js', import.meta.url), 'utf8'), at = src.indexOf('fine = {'), handed = src.slice(at, src.indexOf('}', at));
   for (const f of ['render/moon-garden.js', 'look/moonGarden.js']) for (const [, name] of readFileSync(new URL('../src/' + f, import.meta.url), 'utf8').matchAll(/\bpc\.(\w+)/g)) assert.match(handed, new RegExp('\\b' + name + '\\b'), name);
 });
+const evening = (season = 'summer') => createGame({ garden: tryoutGarden({ place: 'moongarden' }).garden, season, start: 'moongarden' });
+const run = (g, s, input = {}, see = () => {}) => { for (let i = 0; i < s * 60; i++) { g.update(1 / 60, input); see(g); } };
+test('you can sit on the bench with the little one beside you, and get up again', () => {
+  for (const season of ['summer', 'winter']) {
+    const g = evening(season); let last = null, jump = 0; const see = () => { const p = g.frame.player.pos; if (last) jump = Math.max(jump, v.len(v.sub(p, last))); last = p; };
+    run(g, 1); g.tap('gardenbench'); run(g, 16, {}, see); assert.equal(g.player.mode, 'sitting'); assert.equal(g.player.clip, 'Sit'); assert.equal(g.frame.action.id, 'stand');
+    const seat = v.len(v.sub(g.frame.player.pos, G.spot(SPOTS.sit.two[g.player.perch.side > 0 ? 1 : 0]).pos)); assert.ok(seat < 0.45, 'on the seat: ' + seat);
+    assert.equal(g.debug.hatch.mode, 'garden'); assert.equal(g.frame.hatchling.moving, false); assert.ok(v.len(v.sub(g.frame.hatchling.pos, G.spot(SPOTS.sit.two[g.player.perch.side > 0 ? 0 : 1]).pos)) < 0.2, 'the little one is on the other half');
+    assert.ok(v.dot(g.player.w.f, G.frame.r) < -0.95, 'facing the flowers'); assert.ok(!g.targets().some(t => t.id === 'gardenbench'));
+    g.act('stand'); run(g, 4, {}, see); assert.equal(g.player.mode, 'free'); assert.equal(g.debug.hatch.mode, 'follow'); assert.ok(dist(g.player.w.n, G.n) > G.solid + 0.29, 'back on the grass'); assert.ok(jump < 0.08, 'no jumps: ' + jump);
+    assert.equal(g.garden.flags.satTogether || false, false, 'only the dock is sitting with the Angler');
+  }
+});
+test('the Sit button is there at either end of the bench, and walking gets you up, even halfway', () => {
+  for (const side of [1, -1]) {
+    const g = evening(), n = G.at(2.6 * Math.cos(0.6), side * 2.6 * Math.sin(0.6)); g.player.w.n = n; g.player.w.f = tangent(g.player.w.f, n); run(g, 0.2); assert.deepEqual(g.frame.action, { id: 'gardenbench', label: 'Sit' });
+    g.tap('gardenbench'); run(g, 1.6); assert.equal(g.player.perch?.side, side); run(g, 3, { x: 0, y: 1 }); assert.equal(g.player.mode, 'free'); assert.ok(dist(g.player.w.n, G.n) > G.solid + 0.29);
+  }
+});

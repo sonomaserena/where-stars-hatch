@@ -9,6 +9,7 @@
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
 import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE, MOON_GARDEN, COTTAGE_DOOR, DOORWAY, COTTAGE_FRAME, TREES, SPRUCE, NEST, WAYMARKS, dist, onWalkway, groundRise, upright } from './world.js';
+import { wayUp, besideYou, RAIL, SIZE } from './moonGarden.js';
 import { createBirdsong } from './hill.js';
 import { MOMENTS, strandsOf } from './nest.js';
 import { createButton } from './songbird.js';
@@ -219,6 +220,30 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
   function walkTo(point, then, arrive = 0.35) { player.auto = { point, then, arrive }; if (player.mode === 'sitting') standUp(); }
 
+  // ---------- the Moon Garden's bench ----------
+  // The same as sitting at the dock, except that the seat is up inside the stones. So you step over them beside the bench, and come down the same way.
+  // perch: { side, way, k }, k being how far up you are, 0 to 1, or null anywhere else
+  const M = MOON_GARDEN, snowy = season === 'winter', inGarden = (p, face = [-1, 0]) => M.spot({ at: p, face });
+  const benchEnd = side => inGarden(wayUp(side)[0]).n, nearEnd = () => (dist(player.w.n, benchEnd(1)) < dist(player.w.n, benchEnd(-1)) ? 1 : -1);
+  const littleOne = side => { const b = besideYou(side, snowy); return { from: inGarden(b.from).n, seat: inGarden(b.seat, b.face) }; };
+  const lifted = s => v.len(s.pos) - RADIUS;
+  function sitInGarden() { if (player.mode === 'sitting' && player.perch) return; const side = nearEnd(); walkTo(benchEnd(side), 'gardenseat', 0.2); }
+  function climbUp() {
+    const side = nearEnd(), way = wayUp(side, snowy).map(p => inGarden(p).pos); way[0] = surface(player.w.n, player.lift);
+    player.mode = 'sitting'; player.speed = 0; player.perch = { side, way, k: 0, first: player.w.n }; cam.override = 'garden'; emit('sound', { name: 'tap' });
+  }
+  function stepPerch(dt) {
+    const p = player.perch, up = player.mode === 'sitting'; p.k = clamp(p.k + (up ? dt : -dt) / (reducedMotion ? 0.3 : 1.7), 0, 1);
+    const at = p.k * (p.way.length - 1), i = Math.min(p.way.length - 2, Math.floor(at)), t = smooth(at - i) * 0.35 + (at - i) * 0.65, pos = v.lerp(p.way[i], p.way[i + 1], t), was = player.w.n, last = i === p.way.length - 2;
+    player.w.n = v.norm(pos); player.lift = v.len(pos) - RADIUS + (last ? 0 : Math.sin(Math.PI * t) * 0.05);
+    const ahead = v.sub(player.w.n, was); player.w.f = tangent(player.w.f, player.w.n);
+    if (last) turnToward(player.w, tangent(v.mul(M.frame.r, -1), player.w.n), dt * 9); else if (v.len(ahead) > 1e-6) turnToward(player.w, tangent(ahead, player.w.n), dt * 9);
+    if (last && up) setPlayerClip('Sit', 1, false); else setPlayerClip('Walk', WALK_RATE * 0.8);
+    if (!up && p.k <= 0) { player.mode = 'free'; player.perch = null; setPlayerClip('Idle'); }
+  }
+  /** Which way is up for somebody on it. The bench is square to the bed, not to the round planet. */
+  const benchUp = (n, k) => { const u = upright(n); return k > 0 ? v.norm(v.lerp(u, M.frame.u, k)) : u; };
+
   // ---------- the Angler ----------
   function makeRoom() {
     if (angler.madeRoom) return;
@@ -337,6 +362,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function standUp() {
     if (player.mode !== 'sitting') return;
+    if (player.perch) { player.mode = 'standing'; cam.override = null; cam.heading = tangent(v.mul(M.frame.r, -1), player.w.n); return; }
     player.mode = 'standing'; player.seatT = 0; player.from = player.w.n; player.to = benchFront();
     setPlayerClip('Idle');
     cam.override = null;
@@ -374,7 +400,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const ORN_WORDS = { teardrop: 'little teardrops', sprig: 'leafy sprigs', scallops: 'soft scallops', waves: 'little waves' };
   function admire() {
     const H = garden.hatched, h = hatch;
-    if (!H || opening || !['follow', 'favourite', 'bench'].includes(h.mode) || h.jump) return false;
+    if (!H || opening || !['follow', 'favourite', 'bench', 'garden'].includes(h.mode) || h.jump) return false;
     let d = { n: H.name, family: H.family, ears: ownEars('ears') };
     if (garden.charts?.a && garden.charts?.b) {
       const t = traits(garden.charts);
@@ -396,7 +422,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function updateAdmire(dt) {
     const h = hatch, a = h.admire, t = (a.t += dt), toYou = toward(h.w, player.w.n);
-    h.speed = 0; h.hop = 0; h.lift = a.from === 'bench' ? a.lift : groundLift(h.w.n);
+    h.speed = 0; h.hop = 0; h.lift = ['bench', 'garden'].includes(a.from) ? a.lift : groundLift(h.w.n);
     if (t < 0.8) { turnToward(h.w, toYou, dt * 6); Object.assign(h.poseTo, { pitch: -0.2, ears: 0.55, tall: 0.12 }); }
     else if (t < 2.6) { h.w.f = rotate(h.w.f, h.w.n, (Math.PI * 2 / 1.8) * dt); Object.assign(h.poseTo, { pitch: -0.12, ears: 0.4, tall: 0.1 }); }   // slowly round
     else { turnToward(h.w, toYou, dt * 8); Object.assign(h.poseTo, { pitch: -0.22, ears: 0.6, tall: 0.1 }); if (!a.beamed) { a.beamed = true; h.squish = 0.8; h.cheerAt = visit.time; h.earT = [0.01, 0.01]; } h.eyesClosedUntil = visit.time + 0.2; }
@@ -429,6 +455,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     emit('save');
     return true;
   }
+  // off the Moon Garden's bench, back to the grass at its own end
+  function hopDown(mode) {
+    const down = littleOne(hatch.end).from; hatch.jump = { from: hatch.w.n, to: down, h0: hatch.lift, h1: groundLift(down), t: 0, mode, face: tangent(v.sub(down, hatch.w.n), down) }; emit('sound', { name: 'hop' });
+  }
   function getSleepy() {
     const h = hatch;
     visit.sleepyAt = null; h.sleepT = 0; h.home = null; h.yawned = false;
@@ -436,7 +466,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       const down = at(D.seats.hatchling[0], D.seats.hatchling[1] - 0.5);
       h.jump = { from: h.w.n, to: down, h0: h.lift, h1: 0, t: 0, mode: 'sleepy', face: facePond(down) };
       emit('sound', { name: 'hop' });
-    } else h.mode = 'sleepy';
+    } else if (h.mode === 'garden') hopDown('sleepy');
+    else h.mode = 'sleepy';
     emit('portrait', { stage: 'hatchling' });   // the app keeps its hatchling portrait for the Bond Book
   }
   function tuck() {
@@ -555,10 +586,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (!rooms.open) return goInside();
     player.auto = null; player.speed = 0; setPlayerClip('Idle'); emit('indoors', { with: COMES.includes(hatch.mode) });
   }
-  const COMES = ['follow', 'bench', 'favourite', 'lead', 'quirk', 'hollow', 'apple'], rooms = { open: false };
+  const COMES = ['follow', 'bench', 'garden', 'favourite', 'lead', 'quirk', 'hollow', 'apple'], rooms = { open: false };
   /** Back out on the mat, facing the garden, with the little one beside you if it came in. */
   function comeOut(together) {
-    player.w.n = DOORWAY; player.w.f = tangent(COTTAGE_FRAME.f, DOORWAY); player.lift = groundLift(DOORWAY); player.mode = 'free'; player.auto = null; player.speed = 0; setPlayerClip('Idle');
+    player.w.n = DOORWAY; player.w.f = tangent(COTTAGE_FRAME.f, DOORWAY); player.lift = groundLift(DOORWAY); player.mode = 'free'; player.perch = null; player.auto = null; player.speed = 0; setPlayerClip('Idle');
     if (together) Object.assign(hatch, { mode: 'follow', asleep: false, jump: null, speed: 0, w: walker(COTTAGE.at(0.55, 4.3), COTTAGE_FRAME.f) });
     cam.view = 'wander'; cam.override = null; cam.blend = 0; cam.heading = tangent(rotate(COTTAGE_FRAME.f, DOORWAY, Math.PI - 0.45), DOORWAY);      // from the garden, looking back at the open door as you come out of it
     cam.lastPose = null; glide = null;
@@ -587,7 +618,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     ];
     list.push(...birdsong.targets(), ...(birdsong.home ? [] : [button.target()]), ...orchard.targets());
     WAYMARKS.forEach((w, i) => { if (dist(w.n, player.w.n) < 16) list.push({ id: 'waymark:' + i, centre: surface(w.n, w.kind === 'sign' ? 1.3 : 0.7), radius: w.kind === 'sign' ? 0.55 : 0.4 }); });
-    return player.mode === 'sitting' ? list.filter(t => t.id !== 'bench') : list;
+    if (dist(player.w.n, M.n) < 14) list.push({ id: 'gardenbench', centre: inGarden([RAIL, SIZE.seat + 0.15, 0]).pos, radius: 0.5 * M.scale });
+    return player.mode === 'sitting' ? list.filter(t => t.id !== (player.perch ? 'gardenbench' : 'bench')) : list;
   }
   function tap(id) {
     if (opening) { if (id === 'egg') warmEgg(); return; }
@@ -601,6 +633,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
     if (id.startsWith('waymark:')) { const w = WAYMARKS[+id.slice(8)]; if (near(w.n, 2.4) || player.mode === 'sitting') readWaymark(id); else walkTo(waymarkSpot(w, 1.25, 0.95 * (w.look || 1)), id, 0.3); return; }
     if (id === 'bench') { sit(); return; }
+    if (id === 'gardenbench') { sitInGarden(); return; }
     if (id === 'button') { if (button.flying) return; if (dist(player.w.n, button.n) < 2.4) greetButton(); else walkTo(button.st.at === 'hat' ? birdsong.talkSpot() : HILL.at(...(button.st.at === 'chair' ? [2.35, 0.0] : [1.55, -0.25])), 'button', 0.3); return; }
     if (id === 'birdsong' || id === 'telescope' && birdsong.telescopeTap() === 'talk') { if (near(birdsong.bird.n, 1.9)) { faceBird(); birdsong.talk(); } else walkTo(birdsong.talkSpot(), 'birdsong', 0.3); return; }
     if (id === 'telescope') { if (birdsong.telescopeTap() === 'look') lookThrough(); else caption(BIRDSONG_CAPPED); return; }
@@ -680,6 +713,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const o = orchard.action(player.w.n, hatch.w.n); if (o) return grown() ? { ...o, label: budWord(o.label) } : o;
     if (frog.visible && near(at(D.lookSpot[0], D.lookSpot[1]), 1.1)) return { id: 'frog', label: 'Look at the frog' };
     if (near(benchFront(), 1.2)) return { id: 'bench', label: 'Sit' };
+    if (player.mode === 'free' && near(benchEnd(nearEnd()), 1.3)) return { id: 'gardenbench', label: 'Sit' };
     if ((near(COTTAGE_DOOR, 1.5) || near(DOORWAY, 0.9)) && (rooms.open || visit.beenOut)) return { id: 'door', label: rooms.open ? 'Go inside' : 'Go in for the night' };
     return null;
   }
@@ -786,7 +820,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // a hatchling that hatched before its family's model was in the game shows its own felt now (D-024)
     const H = garden.hatched;
     // it waits until the little one is awake and beside you, after any return scene's own line
-    const close = visit.time > feltAfter && (hatch.mode === 'follow' || hatch.mode === 'bench') && dist(hatch.w.n, player.w.n) < 2.5;
+    const close = visit.time > feltAfter && ['follow', 'bench', 'garden'].includes(hatch.mode) && dist(hatch.w.n, player.w.n) < 2.5;
     if (H && H.shownAs !== H.family && close) {
       if (H.family !== 'bunny') { caption(HATCHLING.becomes(H.name, H.family)); feltAfter = visit.time + 9; }
       H.shownAs = H.family; emit('save');
@@ -826,7 +860,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let ix = onCard ? 0 : input.x || 0, iy = onCard ? 0 : input.y || 0;
     let mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
     if (mag > 0.15 && (player.auto || player.mode === 'sitting')) { player.auto = null; if (player.mode === 'sitting') standUp(); }
-    if (player.mode === 'sitting' || player.mode === 'standing') {
+    if (player.perch) { stepPerch(dt); if (player.mode === 'sitting') visit.sitTime += dt; mag = 0;
+    } else if (player.mode === 'sitting' || player.mode === 'standing') {
       player.seatT = Math.min(1, player.seatT + dt / 0.45);
       const t = smooth(player.seatT);
       player.w.n = v.norm(v.lerp(player.from, player.to, t));
@@ -838,7 +873,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       const a = player.auto, d = dist(player.w.n, a.point);
       if (d < a.arrive) {
         player.auto = null; player.speed = 0;
-        if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown();
+        if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown(); else if (a.then === 'gardenseat') climbUp();
         else if (a.then === 'pet') pet(); else if (a.then === 'inside') goIn(); else if (a.then === 'doorstep') walkTo(DOORWAY, 'inside', 0.5); else if (a.then === 'quirk') respondQuirk(); else if (a.then === 'tuck') tuck();
         else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece(); else if (a.then === 'button') greetButton();
         else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true); else if (a.then?.startsWith('waymark:')) readWaymark(a.then);
@@ -883,7 +918,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     } else if (player.mode === 'free') { player.speed = 0; player.gait = 'Walk'; if (visit.time >= (player.waveUntil || 0)) setPlayerClip('Idle'); }
     if (!visit.beenOut && dist(player.w.n, COTTAGE_DOOR) > 6) visit.beenOut = true;
     const lift = groundLift(player.w.n);
-    player.lift += (lift - player.lift) * Math.min(1, dt * 12);
+    if (!player.perch) player.lift += (lift - player.lift) * Math.min(1, dt * 12);
 
     // ---- the Angler makes room when the hatchling comes near ----
     const nearBench = dist(player.w.n, at(D.bench.x, D.bench.z)) < 3.4;
@@ -950,19 +985,20 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     if (cam.override === 'shake' && visit.time > shakeView.until) cam.override = null;
     if (cam.override === 'waymark' && visit.time > reading.until) cam.override = null;
+    if (player.perch && player.mode === 'sitting' && !cam.override) cam.override = 'garden';      // back to the flowers, after a look at something else
     // someone talking: round to one side of them, their face above the speech card and you off to the other side (D-089)
     if (greetT > 0) greetT -= dt;
     const greeting = greetT > 0 && player.mode === 'free' && !player.auto && cam.view === 'wander' && !button.flying;
     if (greeting && !teller() && !cam.override) cam.override = 'button'; else if (!greeting && cam.override === 'button') cam.override = null;
     const told = teller(), telling = told && ['free', 'sitting'].includes(player.mode) && !player.auto && cam.view === 'wander' && dist(player.w.n, speaker(told).n) < 4;
     if (telling && (cam.override !== 'talk' || talk0.who !== told)) { if (cam.blend > 0.3) glide = { from: cam.lastPose, t: 0 }; cam.override = 'talk'; talk0 = { who: told, side: null, far: player.mode === 'sitting' ? 4.5 : undefined }; }
-    else if (!telling && cam.override === 'talk') { cam.override = player.mode === 'sitting' ? 'bench' : null; if (cam.override) glide = { from: cam.lastPose, t: 0 }; }
+    else if (!telling && cam.override === 'talk') { cam.override = player.mode === 'sitting' ? player.perch ? 'garden' : 'bench' : null; if (cam.override) glide = { from: cam.lastPose, t: 0 }; }
     cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
     beside(dt); const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : cam.held === 'garden' ? gardenPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once
@@ -1018,6 +1054,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function benchPose() {
     const fr = D.frame, up = at(-0.6, 0.6);
     return { pos: place(fr, -0.72, 3.1, 5.3), target: place(fr, -0.75, 0.2, -0.6), up };
+  }
+  // the two of you on the Moon Garden's bench, from behind and to one side, with the flowers and the meadow beyond
+  function gardenPose() {
+    const s = player.perch?.side ?? 1, k = M.scale; return { pos: place(M.frame, 5.1 * k, 2.95 * k, s * 0.7 * k), target: place(M.frame, 0.1 * k, 0.3 * k, -s * 0.08 * k), up: M.frame.u };
   }
   // low, from the path a little to one side of the cushion, with the door and its jamb beyond
   function cushionPose() {
@@ -1303,6 +1343,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
   function updateHatchling(dt, nearBench) {
     const h = hatch, slow = reducedMotion ? 0.35 : 1;
+    h.square = clamp((h.square || 0) + ((h.jump ? h.jump.mode === 'garden' : h.mode === 'garden' || h.admire?.from === 'garden') ? dt : -dt) / 0.4, 0, 1);
     h.stretch = Math.max(0, h.stretch - dt);
     h.squish = Math.max(0, h.squish - dt * 2.2);
     h.look = Math.max(0, h.look - dt);
@@ -1339,7 +1380,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       return;
     }
     // growing up (design 5): sleepy once the last page is found, the walk home, the cushion, the waking
-    if (visit.sleepyAt != null && visit.time > visit.sleepyAt && ['follow', 'bench', 'favourite'].includes(h.mode)) { getSleepy(); if (h.jump) return; }
+    if (visit.sleepyAt != null && visit.time > visit.sleepyAt && ['follow', 'bench', 'favourite', 'garden'].includes(h.mode)) { getSleepy(); if (h.jump) return; }
     if (h.mode === 'sleepy') { updateSleepy(dt); return; }
     if (h.mode === 'homeward') { updateHomeward(dt, stepToward); return; }
     if (h.mode === 'cushion') { updateCushion(dt); return; }
@@ -1416,6 +1457,19 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         return;
       }
     }
+    // up on the Moon Garden's bench beside you, at the other end from the one you came to
+    if (h.mode === 'follow' && player.perch && player.mode === 'sitting') {
+      h.end = -player.perch.side; const mine = littleOne(h.end);
+      if (dist(h.w.n, mine.from) > 0.25 && (h.goT = (h.goT || 0) + dt) < 7) { const [x, z] = M.local(h.w.n), [gx, gz] = M.local(mine.from), a = Math.atan2(z, x), g = Math.atan2(gz, gx), by = Math.atan2(Math.sin(g - a), Math.cos(g - a)); stepToward(Math.abs(by) > 0.3 ? M.at(2.65 * M.scale * Math.cos(a + 0.3 * Math.sign(by)), 2.65 * M.scale * Math.sin(a + 0.3 * Math.sign(by))) : mine.from, 2.1, dt); return; }
+      h.goT = 0; h.jump = { from: h.w.n, to: mine.seat.n, h0: groundLift(h.w.n), h1: lifted(mine.seat), t: 0, mode: 'garden', face: tangent(mine.seat.f, mine.seat.n) }; emit('sound', { name: 'hop' });
+      return;
+    }
+    h.goT = 0;
+    if (h.mode === 'garden') {
+      const s = littleOne(h.end).seat; h.w.n = s.n; h.lift = lifted(s); h.hop = 0; h.speed = 0; turnToward(h.w, tangent(s.f, s.n), dt * 3);
+      if (!player.perch || player.mode !== 'sitting') hopDown('follow');
+      return;
+    }
     const wantsBench = nearBench && angler.madeRoom && !angler.shift && player.mode !== 'standing' && !player.auto
       && !(fav?.via && player.mode === 'free' && dist(player.w.n, fav.via) < dist(player.w.n, benchSeat));      // stand where the jetty begins, and one who loves the jetty waits to go out on it
     if (h.mode === 'follow' && wantsBench && dist(player.w.n, benchSeat) < 2.0) {
@@ -1468,12 +1522,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const P = frame.player;
     P.pos = surface(player.w.n, player.lift);
     // seated: the Sit clip moves the body 0.22 m back, so the feet stay in front of the seat
-    { const up = upright(player.w.n); P.quat = basisQuat(up, tangent(player.w.f, up)); }
+    { const up = benchUp(player.w.n, player.perch ? smooth(player.perch.k) : 0); P.quat = basisQuat(up, tangent(player.w.f, up)); }
     P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);
     { // pitch tips it forward from its feet (nose down), roll leans it to one side
-      const P = hatch.pose, n0 = upright(hatch.w.n), f0 = tangent(hatch.w.f, n0), r = v.cross(n0, f0), f1 = rotate(f0, r, P.pitch), n1 = rotate(n0, r, P.pitch);
+      const P = hatch.pose, n0 = benchUp(hatch.w.n, hatch.square || 0), f0 = tangent(hatch.w.f, n0), r = v.cross(n0, f0), f1 = rotate(f0, r, P.pitch), n1 = rotate(n0, r, P.pitch);
       H.quat = Math.abs(P.pitch) + Math.abs(P.roll) > 0.002 ? basisQuat(rotate(n1, f1, P.roll), f1) : basisQuat(n0, f0);
     }
     H.scale = [1 + (1 - squash) * 0.6, squash * (1 + stretch * 0.14), 1 + (1 - squash) * 0.6];
@@ -1486,7 +1540,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     H.stretch = hatch.stretch; H.cheer = hatch.cheerAt == null ? null : visit.time - hatch.cheerAt; H.rock = hatch.mode === 'favourite' && hatch.favT ? hatch.favT - 0.8 : null; H.drowsy = drowsy;   // for a companion with moves of her own (felt.js)
     { // how it feels about what's going on, and how the bear and the fox keep you company while you stand about
       const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
-      h.besideT = h.mode === 'bench' && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
+      h.besideT = ['bench', 'garden'].includes(h.mode) && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
       H.feeling = FEELS.includes(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: h.wokeAt == null ? null : ago(h.wokeAt) - (LONG_STRETCH[garden.hatched.family] || 1.5),
         croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null;

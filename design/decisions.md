@@ -1457,3 +1457,13 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Left out:** the look-dev room's own ground, hedge, path, stars and size dolls, and the extra lamp it hung over the bed at dusk and night. In the game it has the garden's own light.
 - **What it costs.** With the cottage behind it, before shadows, on a screen 390 by 844: about 141,600 triangles in 64 draws in spring, and 142,900 in 70 under snow. That's coming from the meadow. Coming from its door the cottage wears its finer shapes, and the snowy total is about 215,800 in 70 (added up from two pictures, not measured in one). The garden alone is 58,000 in 40, and 64,600 in 47. Its smallest pieces aren't drawn from more than 12 m away.
 - **Checked** in the built game in Chromium with software drawing: four seasons, day, dusk and night, and an ordinary saved garden. Not on a phone, so how smoothly it runs there isn't known.
+
+## D-145 · You can sit on the Moon Garden's bench
+
+**December 26, 2026. Asked for by Serena**, after seeing the garden in the game, passed on by Pilcrow: the bench should be somewhere to sit, not a prop. The garden doesn't move or change size.
+
+- **The same as the dock's bench.** Tap it, or come to either end and press Sit. The little one hops up on the other half, the camera goes round behind you to look over the flowers, and the evening goes by faster. Stand up, or just walk, to leave.
+- **A way up.** Its feet stand inside the stones, so you step over them beside the bench and along the rim, and come down the same way. From either end you take the half on your side.
+- **It isn't sitting with the Angler.** The Goodnight note's line about the dock still means the dock.
+- **For the planting (6.4):** the Gardener's place in the middle of the bench, `SPOTS.sit.one`, is still free to use. `wayUp` in `game/src/core/moonGarden.js` is the way to it.
+- **Checked** in the built game in Chromium, in summer afternoon light and in snow, with the fox, the axolotl and the bear. Nobody's back or tail goes through the slats: you both sit a little forward, and the little one is turned your way. Not on a phone.

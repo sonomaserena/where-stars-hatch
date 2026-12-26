@@ -39,6 +39,17 @@ export function growing(choices) {
   return only ? Object.freeze(row.map(s => s && only)) : row;
 }
 
+// ---------- sitting on the bench ----------
+// Where someone's own feet are for the Sit clip, which settles them 0.22 m back and 0.3 m up from there (as on the dock's bench). Snow makes the seat a little higher
+const SETTLE = 0.22, HIPS = 0.27, BACK = 0.11;      // BACK: how far forward of the middle of the seat you both are, so nobody's back or tail goes through the slats
+/** The way up. side: which end of the bench you come from, -1 or 1. You take the half on your side, and the little one has the other. Points in the garden's metres, from the grass beside it, over the stones and along the rim, to sitting. */
+export function wayUp(side, snow = false) {
+  const on = (deg, r, y) => [r * Math.cos(deg * RAD), y, side * r * Math.sin(deg * RAD)], rim = SIZE.height + 0.02;
+  return [on(38, SIZE.outer + 0.35, 0), on(37, SIZE.outer - 0.2, 0.36), on(32, RAIL - 0.02, rim), on(24, RAIL - 0.16, rim), [RAIL + 0.06 - BACK - SETTLE, SIZE.seat - HIPS + (snow ? 0.04 : 0), side * 0.31]];
+}
+/** Where the little one hops up from, and its place beside you, turned a little your way so its tail goes past the end of the bench. side: the end it's on. */
+export const besideYou = (side, snow = false) => ({ face: [-Math.cos(50 * RAD), -side * Math.sin(50 * RAD)], from: [(SIZE.outer + 0.35) * Math.cos(44 * RAD), 0, side * (SIZE.outer + 0.35) * Math.sin(44 * RAD)], seat: [RAIL + 0.03 - BACK, SIZE.seat + 0.01 + (snow ? 0.04 : 0), side * 0.37] });
+
 // ---------- the spots ----------
 // Each is { at: [x, y, z], face: [x, z] }, face being the way somebody there looks
 const spot = (angle, r, y, out = 1) => Object.freeze({ at: Object.freeze([r * Math.cos(angle * RAD), y, r * Math.sin(angle * RAD)]), face: Object.freeze([out * Math.cos(angle * RAD), out * Math.sin(angle * RAD)]) });
