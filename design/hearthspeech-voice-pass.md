@@ -18,7 +18,7 @@ Voice register implies from appearance; residents are NOT gendered in game text/
 - Mothkeeper: breathy, nocturnal, whisper-soft
 
 ### Masculine-soft base, varied (not deep/manly)
-- Angler: soft low, slow, AUDIBLE above mix
+- Angler: soft low, slow, clear within the softer mix
 - Bramble: gruff-warm, woody, short phrases
 - Peregrine: clear, far-carrying, wind-bright
 - Fern: quiet, shy, apologetic dips
@@ -29,3 +29,6 @@ Voice register implies from appearance; residents are NOT gendered in game text/
 
 ## Placement (unchanged)
 Existing residents straight into Garden; full set accessible in Test room for residents not in game yet. Serena approves by ear on iPhone.
+
+## Mix (Pilcrow #qyaf41)
+Keep voices clearly audible beneath the music and ambience. Normalize at that lower level without changing the backing mix. Keep the seven retained recordings intact and apply their level adjustments at playback.

@@ -232,21 +232,18 @@ export function createAudio() {
   async function say(key, opts) {
     const id = ++utterance;
     if (!decoded.has(key)) {
-      const bytes = Uint8Array.from(atob(calls[key]), c => c.charCodeAt(0));
-      decoded.set(key, ctx.decodeAudioData(bytes.buffer).then(buffer => {
-        const samples = buffer.getChannelData(0);
-        const rms = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
-        return { buffer, level: Math.min(0.38, 0.026 / Math.max(0.001, rms)) };
-      }));
+      const bytes = Uint8Array.from(atob(calls[key].data), c => c.charCodeAt(0));
+      decoded.set(key, ctx.decodeAudioData(bytes.buffer));
     }
-    const { buffer, level } = await decoded.get(key);
+    const buffer = await decoded.get(key);
     if (id !== utterance || !on.voices || ctx.state !== 'running') return;
     const src = ctx.createBufferSource(), gain = ctx.createGain(), t = t0();
     if (lastCall) lastCall.gain.setTargetAtTime(0, t, 0.012);
     lastCall = gain;
     src.buffer = buffer;
     src.connect(gain); gain.connect(voiceBus);
-    gain.gain.value = level * (opts.gain ?? 1);
+    // Per-clip loudness measured after encoding by assets/hearthspeech/render.py.
+    gain.gain.value = calls[key].gain * (opts.gain ?? 1);
     turn *= -1;
     const [a, b, c] = rates(key, opts.mood, opts.stage, turn * (0.12 + Math.random() * 0.38));
     src.playbackRate.setValueAtTime(a, t);
