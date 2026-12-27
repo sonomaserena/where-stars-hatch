@@ -12,6 +12,7 @@ import { bearCloth } from './felt-bear.js';
 import { foxCloth } from './felt-fox.js';
 import { buttonCloth } from './felt-button.js';
 import { frogCloth } from './felt-frog.js';
+import { feltJam } from './marmalade.js';
 import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
 // matted wool: curly strands drawn over and over, then read back as height and slope
@@ -213,7 +214,7 @@ export function feltStudio(app, camera) {
       const q = new Quat(), qx = new Quat(), qy = new Quat(), qz = new Quat(), pv = new Vec3(), sv = new Vec3(), none = [0, 0, 0], nodes = {};
       // something riding a bone (a bud, an apple): a node that follows it
       const ride = (bone, size = 1) => { const k = bone + size; if (!nodes[k]) { const e = new Entity('ride'), s = new Entity('size'); s.setLocalScale(size, size, size); e.addChild(s); inner.addChild(e); nodes[k] = { e, s, i: index[bone] }; } return nodes[k].s; };
-      let asleep = 0, thick = -1; const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
+      let asleep = 0, thick = -1, jam = null; const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
       const wear = cloth.face(P, { shape, draw, material, set, shade });   // what to do with each new pose's face
       const api = {
         set(p, r, s = [1, 1, 1]) {
@@ -241,6 +242,8 @@ export function feltStudio(app, camera) {
           asleep = more.asleep || 0; set('uB[0]', list); wear(more);
         },
         show(on) { holder.enabled = on; },
+        /** Marmalade all over its face, made the first time it's wanted */
+        marmalade(on) { if (on && !jam) { jam = feltJam(P, { shape, draw, material, VERT, skin: skin(n), AIR: cloth.AIR || AIR, chin: cloth.chin }).e; jam.render.layers = [...holder.findByName('coat').render.layers]; } if (jam && jam.enabled !== !!on) jam.enabled = !!on; },
         /** Where their coat is right now, as [height above the floor, distance from their middle]. One point in nine, and the longest wool */
         outline(floor) {
           const m = inner.getWorldTransform(), S = fit.scale * holder.getLocalScale().y, out = [], a = pv; for (let k = 0; k < c.zone.length; k += 9) {

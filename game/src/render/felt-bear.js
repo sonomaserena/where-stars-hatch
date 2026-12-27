@@ -113,7 +113,7 @@ void main(){float open=uF[10],wide=uF[11],cu=uF[12],oo=uF[13],sq=uF[14],sh=uF[15
   const SHADE_FS = `uniform vec3 uSky;\nuniform float uAir;\nvarying vec2 v;void main(){float r=length(v),A=1.-uAir*.9;float a=pow(max(0.,1.-r),1.15)*.40+smoothstep(.70,.18,r)*.26*A;gl_FragColor=vec4(vec3(.38,.26,.18)*uSky,a*mix(.50,.90,A));}`;
 
   return {
-    AIR, tile: draw, height, bends: 5, wool: curls, yarn: stitches, COAT_VS, COAT_FS: P => COAT_FS(f3([...P.X.blush, 0.35])), WOOL_VS, WOOL_FS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0, uLean: [1, 1, 1], uCream: CREAM.map(x => x / 255) },
+    AIR, chin: `${FACE_U}${JAW}vec3 chin(vec3 p){return mix(p,jaw(p),smoothstep(.46,.26,abs(p.x))*smoothstep(.70,.90,p.z));}\n`, tile: draw, height, bends: 5, wool: curls, yarn: stitches, COAT_VS, COAT_FS: P => COAT_FS(f3([...P.X.blush, 0.35])), WOOL_VS, WOOL_FS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0, uLean: [1, 1, 1], uCream: CREAM.map(x => x / 255) },
     face(P, kit) {
       const { set, shade } = kit, calm = calmFace(NF); facePatches(P, kit, { vert: FACE_VS(P.bones.length, P.bones.findIndex(b => b.name === 'head')), eye: EYE_FS, mouth: MOUTH_FS });
       calm.set([-.12, 0, -.12, 0], 19);   // his eyebrows at rest

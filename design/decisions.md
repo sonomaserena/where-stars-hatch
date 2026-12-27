@@ -1603,3 +1603,15 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **Mr. Birdsong stays unsolved.** One voice, no shadow, nobody else mentioned. A test keeps it that way.
 
 Test room, "The Nest": **She asks you in** and **The door opening again, as you leave**. The scene is `game/src/core/nestVisit.js`.
+
+## D-157 · Marmalade you can see
+
+**December 27, 2026. Claude's build of what D-101 and D-103 asked for, waiting for Serena's yes.** While it was being made she said "Reads funny already, don’t perfect it." It isn't live until she has seen the close-ups.
+
+- **Where it is.** On your left sleeve, near the cuff, and on both of the little one's cheeks, round its mouth, on its nose and beside its forehead. Its eyes and mouth are kept clear. If it didn't go in with you, it stays clean.
+- **How long it stays.** The rest of that evening, wherever you go. The next time the garden opens you're both clean. Nothing is saved.
+- **What it's like.** Amber you can see the wool through, darker at the rim, with bits of peel and a wet shine.
+- **Any body.** It's laid on the felt or knitting it's given, so it works on all four animals, Hatchling and Budling, and on the new player and the old doll. The axolotl and bear still use their Hatchlings, bigger, as Budlings. No model file changed.
+- **Not known:** how it looks and runs on a phone. It has only been drawn in a desktop browser, in software.
+
+Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade.js` and the look is in `game/src/render/marmalade.js`.

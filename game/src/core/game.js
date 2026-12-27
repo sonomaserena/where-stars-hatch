@@ -64,7 +64,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, canPlant = () => false, trialPlanting = "", wallTime = Date.now, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', gardener: heldGardener = '', juniper: heldJuniper = '', hour: openingHour = EVENING.start, frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', weather: heldWeather = 'dry', stroll }) {
+export function createGame({ garden, canPlant = () => false, trialPlanting = "", wallTime = Date.now, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', gardener: heldGardener = '', juniper: heldJuniper = '', hour: openingHour = EVENING.start, frog: heldFrog = '', talk: heldTalk = '', marmalade: heldMarmalade = '', nest: heldNest = '', weather: heldWeather = 'dry', stroll }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -1700,6 +1700,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // seated: the Sit clip moves the body 0.22 m back, so the feet stay in front of the seat
     { const up = benchUp(player.w.n, player.perch ? smooth(player.perch.k) : planting?.k || 0); P.quat = basisQuat(up, tangent(player.w.f, up)); }
     P.hidden = nestVisit.youHidden; frame.hatchling.hidden = nestVisit.littleHidden;
+    P.marmalade = nestVisit.marmalade.you || ['both', 'you'].includes(heldMarmalade); frame.hatchling.marmalade = nestVisit.marmalade.little || ['both', 'little'].includes(heldMarmalade);
     P.phase = planting?.phase; P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);

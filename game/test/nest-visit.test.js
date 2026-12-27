@@ -37,7 +37,7 @@ test('say no and nothing happens, and it still stands that evening', () => {
   const again = ask(g); assert.notEqual(again.text, BIRDSONG.nest.ask.both); assert.ok(wantsYou(again)); g.act('nest:in'); assert.ok(g.nestVisit.on);
 });
 for (const [name, opts] of [['from beside her chair', {}], ['from the other side', { spot: [2.0, 0.4] }], ['on your own', { little: false }]]) test('in, a while, and out again: ' + name, () => {
-  const g = later(evening(opts)), seen = []; assert.ok(wantsYou(ask(g))); g.act('nest:in');
+  const g = later(evening(opts)), seen = []; assert.ok(!g.frame.player.marmalade && !g.frame.hatchling.marmalade, 'clean going in'); assert.ok(wantsYou(ask(g))); g.act('nest:in');
   let was = null, away = 0;
   const evs = run(g, 75, f => {
     const k = [g.nestVisit.phase, f.nest.moment, f.birdsong.show, !f.player.hidden, !f.hatchling.hidden].join(); if (seen.at(-1) !== k) seen.push(k);
@@ -48,6 +48,7 @@ for (const [name, opts] of [['from beside her chair', {}], ['from the other side
   assert.deepEqual(order, ['out', 'open', 'asked', 'goodnight', 'asked'], seen.join(' | '));
   assert.ok(away / 30 > INSIDE); const said = words(evs); for (const o of BIRDSONG.nest.outside) assert.ok(said.includes(o.text), o.text);
   assert.ok(said.some(t => /marmalade on your sleeve/.test(t))); assert.equal(said.some(t => /Pip has it on its whole face/.test(t)), opts.little !== false);
+  assert.equal(g.frame.player.marmalade, true); assert.equal(g.frame.hatchling.marmalade, opts.little !== false, 'only if it came in too');
   assert.equal(g.player.mode, 'free'); assert.equal(g.nestVisit.on, false); assert.equal(g.birdsong.home, 'asked', 'she stays in'); assert.equal(g.camera.override, null);
   if (opts.little !== false) assert.ok(['follow', 'quirk'].includes(g.debug.hatch.mode), g.debug.hatch.mode);
   for (const [n, r, , water, passable] of OBSTACLES) if (!water && !passable) assert.ok(dist(g.player.w.n, n) > r + 0.25, 'you aren’t left inside something');

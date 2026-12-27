@@ -53,6 +53,7 @@ export const CHOICES = {
   sleepers: ['Who’s awake up there', [['', 'Whatever the night brings'], ['eye', 'The near planet opens an eye'], ['asleep', 'Everyone’s asleep']]],
   passing: ['Passing by', [['', 'Whatever the night brings'], ['nothing', 'Nobody'], ['post', 'The Starpost'], ['comet', 'The comet']]],
   nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening'], ['goodnight', 'The door opening again, as you leave'], ['invite', 'She asks you in: talk to her in her chair']]],
+  marmalade: ['Marmalade', [['', 'Only after she’s had you in'], ['both', 'On your sleeve and its face'], ['little', 'Only on its face'], ['you', 'Only on your sleeve']]],
   house: ['The cottage', [['', 'Whatever the hour brings'], ['arrival', 'The door standing open']]],
   mailbox: ['The Starpost', [['', 'Nothing in it'], ['waiting', 'Flag up, a letter waiting'], ['open', 'Its door open, and the letter in it']]],
   cupboard: ['The little cupboard', [['', 'Shut'], ['open', 'Open']]],
@@ -86,7 +87,7 @@ export const GROUPS = [
   ['The orchard', ['juniper', 'juniperface']],
   ['The dock and the hill', ['angler', 'frog', 'bird', 'button', 'talk']],
   ['The cottage', ['house', 'mailbox', 'cupboard']],
-  ['The Nest', ['nest', 'strands']],
+  ['The Nest', ['nest', 'marmalade', 'strands']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
   ['Voices and words', ['speaker', 'feeling', 'callAge', 'words']],
 ];

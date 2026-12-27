@@ -346,7 +346,7 @@ async function begin(g) {
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = familyOf(garden);
   game = createGame({ garden, canPlant, trialPlanting: TRY?.planting,
-    reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, gardener: TRY.gardener, juniper: TRY.juniper, hour: HOUR[TRY.light], frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
+    reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, gardener: TRY.gardener, juniper: TRY.juniper, hour: HOUR[TRY.light], frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, marmalade: TRY.marmalade, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -696,7 +696,7 @@ function draw(f, dt = 1 / 60) {
   if (photo) f = photo.light(f, dt);
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
   P.player.set(f.player.pos, f.player.quat);
-  const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere;      // in the Nest, with the door shut
+  const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere; P.player.marmalade?.(!!f.player.marmalade);      // in the Nest, with the door shut
   P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0); if (f.player.lids && !P.player.live) P.player.lids(f.player.lids);
   P.player.live?.(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
@@ -720,6 +720,7 @@ function draw(f, dt = 1 / 60) {
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
   const H = f.hatchling, S = standIn(H.stage), hs = H.scale.map(x => x * S);   // a stand-in hatchling is drawn bigger for the stage it stands in for
   P.hatch.set(H.pos, H.quat, hs);
+  P.creature?.marmalade?.(!!H.marmalade);      // both are put on while they're indoors, out of sight
   if (P.creature) P.creature.show(!H.hidden); else P.hatch.show(!H.hidden);
   if (!away) { drawOpening(f); drawOrchard(f); drawHome(f); }
   if (P.creature) {

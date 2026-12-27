@@ -9,7 +9,8 @@ import {
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, BUFFER_STATIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, SEMANTIC_TEXCOORD1, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED } from 'playcanvas';
 import { textureTrial } from './texture-trial.js';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
-import { feltStudio } from './felt.js';
+import { feltStudio, VERT, air } from './felt.js';
+import { sleeveJam, paintedJam } from './marmalade.js';
 import { feltSkin } from './felt-skin.js';
 import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
 import { actor } from './acting.js';
@@ -195,9 +196,10 @@ export function createRenderer(canvas, { lost } = {}) {
   const fine = { SEMANTIC_TEXCOORD1, SORTMODE_MANUAL, BLEND_PREMULTIPLIED, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SHADERLANGUAGE_GLSL, ShaderChunks, ShaderMaterial, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat, BoundingBox, BoundingSphere, Frustum, calculateNormals, BUFFER_DYNAMIC };
   let cloth = null, nest = null, house = null, faraway = null; const cloths = fetchFile => cloth ||= clothStudio(app, camera, fine, sun, fetchFile, trial.picture);
 
+  const JAM = { VERT, AIR: air({ dim: '1.,1.,1.', bright: '1.,1.,1.', under: '1.,1.,1.', crease: '1.,1.,1.', rim: '1.,1.,1.', edge: '0.' }) };      // jam takes the garden's light but isn't felt
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
-    let current = '', rot = new Quat();
+    let current = '', rot = new Quat(), jam;
     const boneCache = {}, tq = new Quat(), hq = new Quat(), hv = new Vec3(); let lidded = null;
     return {
       clips: Object.keys(durations), durations,
@@ -238,6 +240,8 @@ export function createRenderer(canvas, { lost } = {}) {
       shadows(cast) { for (const r of e.findComponents('render')) r.castShadows = cast; },
       // a resident out of sight is switched off, which also stops its skinning and animation
       show(on) { if (holder.enabled !== on) holder.enabled = on; },
+      /** Marmalade on their sleeve, made the first time it's wanted and laid on whatever they're wearing */
+      marmalade(on) { if (on) jam ??= sleeveJam(app, felt, holder, JAM); if (jam && jam.enabled !== on) jam.enabled = on; },
       entity: holder,
     };
   }
@@ -486,7 +490,7 @@ export function createRenderer(canvas, { lost } = {}) {
         const m = mi.material; m.glossInvert = false; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35;
         napParts(m, NAP_COAT); m.setParameter('nap_k', 0); m.update();
       }
-      const nap = growNap(e);
+      const nap = growNap(e); let jam;
       const bones = {}, rest = {}, restScale = {};
       e.forEach(n => { if (n.name) { bones[n.name] = n; rest[n.name] = n.getLocalRotation().clone(); restScale[n.name] = n.getLocalScale().clone(); } });
       const rot = new Quat(), q = new Quat(), qx = new Quat(), qy = new Quat(), qz = new Quat();
@@ -503,6 +507,7 @@ export function createRenderer(canvas, { lost } = {}) {
           if (chest && bones[chest[0]]) { const k = chest[1], s0 = restScale[chest[0]]; bones[chest[0]].setLocalScale(s0.x * k[0], s0.y * k[1], s0.z * k[2]); }
         },
         show(on) { holder.enabled = on; },
+        marmalade(on) { if (on) jam ??= paintedJam(app, felt, holder, fit.face, JAM); if (jam && jam.enabled !== on) jam.enabled = on; },
         entity: holder,
       };
     },

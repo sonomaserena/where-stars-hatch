@@ -472,7 +472,8 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   const hold = mouth && { bone: spec.bones.head, p: mat4Point(inv, v.add(mouth.p, [0, -0.02, 0.1])) };
   bin.set(napLengths(positions, colours, clear, sculpted && model.stage === 'hatchling' && roughness(positions, sculpted, indices)), start);
   const scale = spec.height / (spec.bounds.top - spec.bounds.floor);
-  return { glb: writeGlb(json, bin), pins, buds, hold, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C, stage: model.stage };
+  return { glb: writeGlb(json, bin), pins, buds, hold, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C, stage: model.stage,
+    face: { bone: spec.bones.head, eye: F.eyes, mouth: F.mouth[1], nose: F.nose?.[1] ?? F.mouth[1] + 0.07 } };   // where the marmalade goes round (marmalade.js)
 }
 
 // ---------- movement ----------

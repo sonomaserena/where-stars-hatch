@@ -28,7 +28,7 @@ export const asksTonight = garden => { const m = garden.birdsong; return !!m.met
 
 /** player and hatch: game.js's own, moved from here while it lasts. clip: sets how you move. */
 export function createNestVisit({ player, hatch, birdsong, emit, clip, name }) {
-  let S = null;
+  let S = null; const sticky = { you: false, little: false };      // the marmalade (marmalade.js). It lasts the evening: nothing here wipes it off, and the next time the garden opens you're both clean
   const L = BIRDSONG.nest, walker = (w, way, go) => ({ w, way, go });
   // one person along their way, a step at a time. Gives whether they're there
   function step(a, speed, dt) {
@@ -49,6 +49,7 @@ export function createNestVisit({ player, hatch, birdsong, emit, clip, name }) {
   }
   return {
     get on() { return !!S; }, get phase() { return S?.phase || ''; }, get moment() { return S?.moment || ''; },
+    get marmalade() { return sticky; },
     get youHidden() { return !!S?.youIn; }, get littleHidden() { return !!S?.littleIn; },
     /** together: the little one comes too */
     start(together) {
@@ -68,7 +69,7 @@ export function createNestVisit({ player, hatch, birdsong, emit, clip, name }) {
       else if (S.phase === 'in') {
         if (!S.youIn && you(dt)) S.youIn = true;
         if (S.little && !S.littleIn && S.t > 1.1) { if (!S.sent) { S.sent = true; S.little.way = [fromDoor(3.3), fromDoor(GONE)]; } if (little(dt, reduced)) S.littleIn = true; }
-        if (S.youIn && (S.littleIn || !S.little)) { S.moment = 'asked'; to('inside'); }
+        if (S.youIn && (S.littleIn || !S.little)) { S.moment = 'asked'; sticky.you = true; if (S.little) sticky.little = true; to('inside'); }
       } else if (S.phase === 'inside') {
         const next = L.outside[S.said]; if (next && S.t > next.at) { S.said++; emit('caption', { text: next.text }); if (next.voice) emit('sound', { name: BIRDSONG.voice, gain: 0.8, muffled: true }); }
         if (S.t > INSIDE) comeOut();
