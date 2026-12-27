@@ -1592,7 +1592,7 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 
 ## D-156 · Asked into the Nest
 
-**December 27, 2026. Claude's build of D-101's invitation, waiting for Serena's test.** Serena asked for 2.9's invitation and nothing else. These are the details D-101 left open. Any of them can change.
+**December 27, 2026. Claude's build of D-101's invitation, accepted by Serena.** After trying it: "The walk and her voice was right I approve". She'd asked for 2.9's invitation and nothing else. These are the details D-101 left open.
 
 - **When she asks.** After dusk, once the telescope's been offered and she's back in her chair. She looks over at the Nest, and asks when you next talk to her. Never on the evening you meet, never when the little one is ready for its growing sleep, and then every third evening at most.
 - **Saying no costs nothing.** She stays in her chair, and you can bring it up again that evening.
