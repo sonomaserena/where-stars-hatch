@@ -429,7 +429,7 @@ export function createRenderer(canvas, { lost } = {}) {
       const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [], rose });
       app.on('prerender', () => { if (!holder.enabled) return; skin.light(felt.at(e.getPosition())); skin.step(); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
-      worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
+      worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;
       const doll = puppet(holder, e, durations), acts = actor(e, { Quat, Vec3 });
       const fore = [e.findByName('Forearm.L'), e.findByName('Forearm.R')];
@@ -564,10 +564,20 @@ export function createRenderer(canvas, { lost } = {}) {
     },
     /** For the timed test: leaves one thing out of the garden so its cost shows, and hands back a way to put it back. Nothing's made again, only skipped */
     counts,
+    gardenPeople() {
+      return residents.map(({ name, layer, holder }) => {
+        const { opaque, transparent } = layer.getCulledInstances(camera.camera.camera);
+        const drawn = holder.enabled && camera.camera.layers.includes(layer.id)
+          ? [...opaque, ...transparent].filter(mi => mi.node.name !== 'solidify') : [];
+        const triangles = drawn.reduce((sum, mi) => sum + mi.mesh.primitive[0].count / 3 * (mi.instancingCount || 1), 0);
+        return { name, triangles, enabled: holder.enabled };
+      });
+    },
     recentBuilds: since => [grove, nest].map(studio => studio?.recentBuild?.(since)).filter(Boolean),
     without(what) {
       const cam = camera.camera, was = cam.layers.slice(), mode = sun.light.shadowUpdateMode, roomMode = roomKey.light.shadowUpdateMode, undo = [];
-      const gone = { land: [land.id], houses: [home.id], people: was.filter(id => id !== land.id && id !== home.id) }[what];
+      const person = residents.find(r => r.name === what);
+      const gone = person ? [person.layer.id] : { land: [land.id], houses: [home.id], people: was.filter(id => id !== land.id && id !== home.id) }[what];
       if (what === 'tree shade') held = true;
       else if (what === 'doll shade') sun.light.shadowUpdateMode = SHADOWUPDATE_NONE;
       else if (what === 'room shade') roomKey.light.shadowUpdateMode = SHADOWUPDATE_NONE;

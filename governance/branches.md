@@ -75,7 +75,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/zealous-shannon-di8fbc` | `f5e37fccc9d3d101fd10ff30d15dc25917081239` | Included in main |
 | `codex/garden-doll` | `71aab5b059f303648850f24ab04a936cce90696c` | Doll preview included in the deployed branch. Retain pending integration. |
 | `codex/gardener-dialogue` | `0916a0eed3ca4d30529d16c268fb6e9907bcd313` | Conversation poses included in the deployed branch. Retain pending integration. |
-| `claude/wonderful-cannon-j0habo` | (tip equals main) | 0 / 0 | Juniper in the orchard (D-150), the tidier Test room (D-151), phone memory (D-152), and the handoff for speed work, December 27, 2026; session branch required by the Claude Code cloud environment | Merged into `main` with Serena's OK, December 27, 2026. The branch holds nothing main lacks. Retain until cleanup is authorized. |
+| `claude/wonderful-cannon-j0habo` | `3e7a935ad9f79df52b937b61daba66d92d6bb5ec` | 0 / 0 | Juniper in the orchard (D-150), the tidier Test room (D-151), phone memory (D-152), and the handoff for speed work, December 27, 2026; session branch required by the Claude Code cloud environment | Merged into `main` with Serena's OK, December 27, 2026. The branch holds nothing main lacks. Retain until cleanup is authorized. |
 | `lookdev-pbr` | `28614b706e8e31c8afd606da94b6494a67856b66` | Active private room. Juniper look-dev round 1 is on this branch. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
 | `observatory/obs-002` | `36b4d0626bfa5f23f385229a4eb470cf738112ac` | Separate history, retain for owner review |
 

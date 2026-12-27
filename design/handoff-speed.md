@@ -22,6 +22,14 @@ One phone run, D-152. iOS 18.7, 375 × 547 at 2×, build game-c47db955d0, autumn
 - **Not measured:** anywhere beside the Gardener or Juniper. The timed test never goes there.
 - The restarts are fixed (D-152). Don't bring back second copies of pictures and shapes.
 
+## Step 1 on main, December 27, 2026
+
+Measured before editing at 3e7a935a. Triangles in each source GLB and its replacement skin, respectively (not additive or phone timings): player 249,342 / 5,746, Mrs. Birdsong 301,957 / 8,580, Angler 335,877 / 7,292, Gardener 311,341 / 15,147, Juniper 312,152 / 27,358. Each adds up to 90,000 fine wool triangles. Distance already thins these fibres to as little as 14%. Clothing and loose wool can still draw at full detail. Outside Planet the distance cutoffs are 9 for Birdsong and Angler, 13 for Gardener and 11 for Juniper. Warm-up temporarily overrides hiding.
+
+Skin and fine wool bypassed camera checks even behind the camera. Both now skip drawing only when a padded box around all posed skin and fibres misses the view. No changes to hair, look settings, hats or shadows. No visible simplifications approved.
+
+The same two-minute test uses the scenery comparison slots for individual people. At the garden stop it lists loaded people and submitted triangles (off means disabled), then times each enabled person's camera layer twice. This includes the layer's alpha pass and excludes shadow and animation costs. The old combined people reading includes other layers too. No new stops. Wait for Serena's pasted results and edge-of-screen check before drawing conclusions. No phone result yet.
+
 ## Order
 
 1. **People in the garden.** Find out what each one costs, and whether anybody out of sight or far away is still being drawn or shaded in full. Loose fibres and fuzz go first, never hair.

@@ -86,6 +86,38 @@ export const rosy = (glsl, from, to, colour, at, nor, [x, y, w, h], then = '') =
 // The seeded woolTile is identical for both residents. One copy per graphics device.
 const tiles = new WeakMap();
 // tone: how her skin is seen in full daylight, 0..1, from her sheet
+// The shader moves both skin and wool. A blended point stays inside the union's
+// enclosing box when each influencing bone carries a copy of that point.
+export function skinBounds(skin, wool) {
+  const boxes = [], p = new Vec3(), posed = new BoundingBox(), result = new BoundingBox(), matrix = new Mat4();
+  function include(pos, joints, weights, count) {
+    for (let i = 0; i < count; i++) {
+      p.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+      for (let j = i * 4; j < i * 4 + 4; j++) if (weights[j]) {
+        const k = joints[j], b = boxes[k] ||= { lo: p.clone(), hi: p.clone(), box: new BoundingBox() };
+        b.lo.min(p); b.hi.max(p);
+      }
+    }
+  }
+  include(skin.pos, skin.jnt, skin.wgt, skin.pos.length / 3);
+  include(wool.root, wool.bone, wool.hold, wool.count);
+  boxes.forEach(({ lo, hi, box }) => {
+    box.setMinMax(lo, hi);
+    box.halfExtents.addScalar(0.2); // longest stray incl. bend and lift is under 0.16 model units
+  });
+  return (world, bones, px, size) => {
+    let first = true;
+    boxes.forEach(({ box }, i) => {
+      matrix.mul2(world, bones[i]);
+      posed.setFromTransformedAabb(box, matrix);
+      if (first) result.copy(posed); else result.add(posed);
+      first = false;
+    });
+    result.halfExtents.addScalar(px + 0.04 * size); // also cover the shader's screen-space width
+    return result;
+  };
+}
+
 export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null, hats = [], rose = null } = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7], S = 1024, mats = [];
   const tile = tiles.get(gd) || new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
@@ -112,7 +144,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   function shape(streams, count, ix) { const { vb, at } = buffer(streams, count), mesh = new Mesh(gd); mesh.vertexBuffer = vb; mesh.indexBuffer[0] = new IndexBuffer(gd, INDEXFORMAT_UINT16, ix.length, BUFFER_STATIC, new Uint16Array(ix).buffer); mesh.primitive[0] = { type: PRIMITIVE_TRIANGLES, base: 0, baseVertex: 0, count: ix.length, indexed: true }; mesh.aabb = new BoundingBox(new Vec3(0, 1, 0), new Vec3(1.2, 1.4, 1.2)); return { mesh, at }; }
   const made = [], draw = (name, mesh, m) => { const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.unmeasured = true; mi.cull = false; e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); entity.addChild(e); made.push(e); return mi; };
   const NB = used.length;
-  const coat = shape([['aPos', F, 3], ['aNor', G, 3], ['aCol', seen, 4, 1], ['aJ', J8, 4], ['aW', W8, 4, 1]], n, idx); draw('felt skin', coat.mesh, rose ? cloth('coat-rose' + NB, rosy(COAT_VS(NB), 'vC=aCol;', 'vC=aCol;', 'vC.rgb', 'aPos', 'aNor', rose), COAT_FS, coat.at) : cloth('coat' + NB, COAT_VS(NB), COAT_FS, coat.at));
+  const coat = shape([['aPos', F, 3], ['aNor', G, 3], ['aCol', seen, 4, 1], ['aJ', J8, 4], ['aW', W8, 4, 1]], n, idx); const surface = draw('felt skin', coat.mesh, rose ? cloth('coat-rose' + NB, rosy(COAT_VS(NB), 'vC=aCol;', 'vC=aCol;', 'vC.rgb', 'aPos', 'aNor', rose), COAT_FS, coat.at) : cloth('coat' + NB, COAT_VS(NB), COAT_FS, coat.at));
 
   // ---- her loose wool ----
   const spot = name => { const e = entity.findByName(name); if (!e) return null; const p = e.getPosition(), q = inv.transformPoint(p); return [q.x, q.y, q.z]; };
@@ -121,6 +153,12 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   const each = buffer([['iP', wool.root, 3], ['iN', wool.way, 4, 1], ['iT', wool.lie, 4, 1], ['iC', wool.tone, 4, 1], ['iS', wool.shape, 4], ['iJ', wool.bone, 4], ['iW', wool.hold, 4, 1]], wool.count, 1);
   const st = [], si = []; for (let i = 0; i <= 3; i++) { st.push(i / 3, -1, 0, i / 3, 1, 0); if (i < 3) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
   const strand = shape([['aPos', new Float32Array(st), 3]], st.length / 3, si), fur = draw('felt wool', strand.mesh, cloth((rose ? 'wool-rose' : 'wool') + NB, rose ? rosy(WOOL_VS(NB), 'vec3 c=lit(iC.rgb', 'vec3 dye=iC.rgb;', 'dye', 'iP', 'iN', rose, 'vec3 c=lit(dye') : WOOL_VS(NB), WOOL_FS, { ...strand.at, ...each.at }, { blend: true })); fur.setInstancing(each.vb);
+  const bounds = skinBounds(skin, wool), pose = used.map(() => new Mat4());
+  let box;
+  for (const mi of [surface, fur]) {
+    mi.cull = true;
+    mi.isVisibleFunc = cam => !box || cam !== camera.camera.camera || cam.frustum.containsAabb(box);
+  }
 
   // ---- hats of felt and straw (experiments/felt-birdsong-skin/hats.py), in the same wool, resting on her head bone ----
   const worn = {}, furs = [{ mi: fur, count: wool.count }], headBone = skin.bones.findIndex(b => b.name === 'Head'), ownPale = s => s.replace(/uPale/g, 'pale').replace('uniform vec3 pale;', '');
@@ -160,9 +198,10 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   const list = new Float32Array(16 * NB); let light = { up: null, dir: [-0.38, 0.86, 0.59], sky: [1, 1, 1], lamp: [0, 0, 0, 0] }, thick = -1;
   function step() {
     world.copy(entity.getWorldTransform()); inv.copy(world).invert();
-    used.forEach((u, i) => { tmp.mul2(inv, u.node.getWorldTransform()); tmp.mul2(tmp, u.ibp); tmp.mul2(tmp, u.back); list.set(tmp.data, i * 16); });
+    used.forEach((u, i) => { const tmp = pose[i]; tmp.mul2(inv, u.node.getWorldTransform()); tmp.mul2(tmp, u.ibp); tmp.mul2(tmp, u.back); list.set(tmp.data, i * 16); });
     const s = world.getScale().x, up = entity.up, d = light.dir, k = d[0] * up.x + d[1] * up.y + d[2] * up.z; let side = [d[0] - up.x * k, d[1] - up.y * k, d[2] - up.z * k]; const l = Math.hypot(...side) || 1; side = side.map(x => x / l * 0.51);
     const eyeAt = camera.getPosition(), h = entity.findByName('Head').getPosition(), far = eyeAt.distance(h), px = 2 * far * Math.tan(camera.camera.fov * Math.PI / 360) / Math.max(1, gd.height), size = s * K;
+    box = bounds(world, pose, px, size);
     const want = clamp(size * 2.6 / px / 620, 0.14, 1); if (Math.abs(want - thick) > 0.04) { thick = want; for (const f of furs) f.mi.instancingCount = Math.round(f.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
     set('uB[0]', list); set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', light.held || [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); const m = light.sky.reduce((a, x) => a + Math.min(1, x), 0) / 3; set('uSky', light.sky.map((x, i) => m ** DUSK.dim * (Math.min(1, x) / Math.max(m, 0.01) * (1 - DUSK.warm) + LAMPLIT[i] * DUSK.warm))); set('uLamp', light.lamp);
   }

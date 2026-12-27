@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { unpack, unpackHat, pack, TONE } from '../src/render/felt-skin.js';
+import { Mat4, Vec3, Frustum } from 'playcanvas';
+import { skinBounds, unpack, unpackHat, pack, TONE } from '../src/render/felt-skin.js';
 import { readGlb } from '../src/core/creatures.js';
 import { BIRDSONG } from '../src/core/content.js';
 const read = p => new Uint8Array(readFileSync(new URL(p, import.meta.url)));
@@ -29,4 +30,19 @@ test('the tone in her character file is the one the game gives her', () => {
 });
 test('her page never mentions the household mystery', () => {
   const all = JSON.stringify(BIRDSONG.notes); for (const w of ['Mr. Birdsong', 'husband', 'slippers', 'second cup', 'crossword']) assert.ok(!all.includes(w), w);
+});
+
+test('a moving limb or a stray fibre at the edge keeps the skin in view', () => {
+  const skin = { pos: [0, 0, 0], jnt: [0, 1, 0, 0], wgt: [128, 127, 0, 0] };
+  const wool = { root: [-1, 0, 0], bone: [0, 0, 0, 0], hold: [255, 0, 0, 0], count: 1 };
+  const bounds = skinBounds(skin, wool), camera = new Frustum(), bones = [new Mat4(), new Mat4()];
+  camera.setFromMat4(new Mat4());
+  const at = x => bounds(new Mat4().setTranslate(x, 0, 0), bones, 0.01, 1);
+  assert.ok(camera.containsAabb(at(2.1)));
+  assert.equal(camera.containsAabb(at(4)), false);
+  bones[1].setTranslate(-6, 0, 0);
+  assert.ok(at(4).containsPoint(new Vec3(1, 0, 0)));
+  assert.ok(camera.containsAabb(at(4)));
+  bones[1].setIdentity();
+  assert.equal(camera.containsAabb(at(4)), false);
 });
