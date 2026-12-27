@@ -1514,3 +1514,16 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - The twelve plots are visual. A thirteenth planting starts another bed. Tap the centre stone to cycle through beds. There is no daily cap and nothing wilts.
 - Initial tuning for review is two leaves after 20 real hours, a bud at 44 and bloom at 68. The Test room offers the same growth in seconds and a guaranteed double, in its own temporary garden.
 - The planting record contains only the time, plot and Moon sign. The device checks whether the planting Moon was within seven degrees of either birth Moon to draw a double. A device without those charts shows a single bloom until it has the charts.
+
+## D-150 · Juniper moves into the orchard
+
+**December 27, 2026. Serena: “Juniper Round 1 approved. Graduate her into the orchard per design/lot-resident-placement.md, wire her Hearthspeech voice, iPhone check.”** Private garden only. Not accepted in the game yet.
+
+- **Where.** Home is (-1, -0.6), as the [placement plan](lot-resident-placement.md) says. They work at (-0.17, 1.6), within 0.2 m of the plan's (0, 1.6), because that's how far their arm reaches. They use the orchard's own basket and fruit. No tree, fence, bench or music-box spot moved.
+- **The basket.** Its little roof is in the way of a hand on the rim, so a new movement, Basket, leans on the roof's edge instead.
+- **The day.** Pockets, pencil, counting at the basket, a twig held up to the branches. In autumn one apple gets away, and it's an ordinary windfall you can pick up. No counting in rain or at dusk. When you come up the path they wave once, then go home and let you by.
+- **Gone home after 20:00.** The plan makes them a daytime neighbour and gives no hour. They only leave when you're too far off to see, and then there's nothing to tap.
+- **Voice and words.** Their approved Hearthspeech voice, and lines from Volume II. One question an evening. They may use exclamation marks (4A.02), so the voice test allows theirs.
+- **The signpost** stands at (0, -1.98), half a metre behind the plan's player spot (0, -1.5) and in front of Juniper as you come from the hill. The plan didn't list it. It stays where it is, and the talking camera keeps clear of it.
+- **Later:** bakery errands with the bakery, Mallow's visits with Mallow, and shelter from the rain.
+- Everything is in the Test room under **The orchard**. `game/test/juniper.test.js` covers the routine.

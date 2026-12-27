@@ -34,6 +34,7 @@ export function newGarden(now = Date.now()) {
     hatchling: { diaryCursor: 0, returnCursor: 0, admireCursor: 0 },
     seeds: [],
     gardener: { met: false, named: false, lineCursor: 0, lastLine: -1, heard: {} },   // named: whether you've been told who they are. heard: topic -> visit
+    juniper: { met: false, named: false, thought: null, pencil: false, lineCursor: 0, lastText: '', heard: {} },   // thought: the visit they lost the beginning of an idea on. pencil: whether you've seen them find it
     orchard: { shakes: 0, apples: 0, shared: 0, lines: {} },
     bond: { pages: {}, together: 0 },             // the Bond Book (D-032): quirk kind -> { foundAt, visit, together }; seconds together
     birdsong: { met: false, heard: {}, lineCursor: 0, lastLine: -1, mysteryUsed: [], dockDebate: false, button: false, fleck: false, strands: 0 }, // heard: topic -> visit. strands: yarn from friends' gifts in the Nest's roof (nest.js)
@@ -88,7 +89,7 @@ export function migrate(version, data) {
   // fill anything a hand-made or partial save left out, without touching what is there
   const base = newGarden(Date.parse(d?.createdAt) || Date.now());
   for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-  for (const k of ['angler', 'gardener', 'hatchling', 'birdsong', 'orchard', 'bond', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
+  for (const k of ['angler', 'gardener', 'juniper', 'hatchling', 'birdsong', 'orchard', 'bond', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
   return d;
 }
 

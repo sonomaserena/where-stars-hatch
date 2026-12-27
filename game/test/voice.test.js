@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { HATCHLING, GROWTH } from '../src/core/content.js';
+import { HATCHLING, GROWTH, JUNIPER } from '../src/core/content.js';
 
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
@@ -55,8 +55,9 @@ test('words kept out (4A.12)', () => {
 });
 
 test('no exclamation marks outside resident dialogue (4A.13)', () => {
-  // the residents in the game so far, the Angler and Mrs. Birdsong, use none either
-  assert.deepEqual(offenders(/!(?!=)/), []);
+  // Juniper and Clover are the two who may (4A.02). Everybody else in the game so far uses none
+  const theirs = JSON.stringify(JUNIPER);
+  assert.deepEqual(offenders(/!(?!=)/).filter(l => !theirs.includes(l.replace(/^[^:]+: /, ''))), []);
 });
 
 test('no semicolons in player-facing text (4A.13)', () => {

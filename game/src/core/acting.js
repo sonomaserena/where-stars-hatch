@@ -29,6 +29,19 @@ export const FACES = {
   gFlustered: { browWorry: 0.6, mend: 1, small: 0.7, rose: 1, pitch: 12, yaw: 7, roll: -6 },
   // the ones their sheet draws with a whole pose. The movement already turns their head
   gKneel: { up: -1, small: 0.3 }, gConsider: { up: -0.8, small: 0.4 }, gAngle: { side: 0.5, up: -0.4, browUp: 0.2 }, gCuff: { mend: 0.9, small: 0.5 }, gRest: { rest: 1, small: 0.6 },
+  // Juniper's (CH-20), by the names on their sheet: experiments/lookdev-room/juniper/faces.js, in this file's words. oh: a small round mouth
+  jHello: { browUp: 0.9, wide: 0.4, grin: 0.9, rose: 0.3, yaw: 5, roll: 4 },
+  jTwentyFour: { browWorry: 0.9, mend: 0.85, up: -0.5, frown: 1, pitch: 5, yaw: 4 },
+  jWhere: { browUp: 0.7, browWorry: 0.35, side: 0.7, up: 0.25, oh: 1, yaw: 10, roll: 6 },
+  jButton: { mend: 0.8, side: 1, browUpL: 0.35, browDownR: 0.2, smirk: 1, yaw: 8, roll: 4 },
+  jRemembered: { browWorry: 0.65, browUp: 0.8, grin: 0.42, rose: 0.5, side: 0.3, yaw: 9, roll: 3 },
+  jSmall: { small: 0.35, side: 0.3, browUp: 0.2, yaw: 4, roll: 3 },
+  jUnsure: { mend: 0.8, side: 0.9, browUpL: 0.8, browDownR: 0.7, browFlatR: 0.5, frown: 0.9, yaw: 7 },
+  jDelight: { laugh: 1, browUp: 0.45, small: 0.15, rose: 0.4, roll: 3 },
+  jListening: { browUp: 0.3, wide: 0.1, side: 0.2, yaw: 5, roll: 2 },
+  // with a whole pose, which already turns their head
+  jWave: { grin: 0.85, browUp: 0.8, rose: 0.3 }, jSilently: { rest: 1, browUp: 0.45, oh: 0.7 }, jCount: { oh: 0.85, browWorry: 0.5, browUp: 0.5, side: 0.5, up: 0.3 }, jPockets: { up: -1, small: 0.1 }, jBranches: { up: 1, side: 0.7, browUp: 0.5, small: 0.2 },
+  jApple: { grin: 0.6, browUp: 0.8, browWorry: 0.3 }, jPencil: { browWorry: 0.9, browUp: 0.4, side: -0.6, up: 0.4, small: 0.3, rose: 0.6 }, jWalk: { wide: 0.4, browUp: 0.2 },
 };
 
 // 0 before a, 1 from b, eased between

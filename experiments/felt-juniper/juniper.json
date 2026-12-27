@@ -1,0 +1,337 @@
+{
+  "name": "Juniper",
+  "source": "assets/juniper/rigged/CH-20-juniper-rigged-r01.glb",
+  "labelled": "experiments/felt-juniper/juniper-labelled.glb",
+  "out": "experiments/felt-juniper",
+  "file": "juniper",
+  "wear": [
+    {
+      "cloth": "cloth",
+      "material": "overalls"
+    },
+    {
+      "cloth": "cloth",
+      "material": "sagepatch"
+    },
+    {
+      "cloth": "cloth",
+      "material": "ochrepatch"
+    },
+    {
+      "cloth": "cloth",
+      "material": "sageroll"
+    },
+    {
+      "cloth": "cloth",
+      "material": "russetroll"
+    },
+    {
+      "cloth": "cloth",
+      "material": "sweater"
+    },
+    {
+      "cloth": "shoe",
+      "material": "sageboot"
+    },
+    {
+      "cloth": "shoe",
+      "material": "ochreboot"
+    },
+    {
+      "cloth": "shoe",
+      "material": "sagesole"
+    },
+    {
+      "cloth": "shoe",
+      "material": "ochresole"
+    },
+    {
+      "cloth": "shoe",
+      "material": "button"
+    },
+    {
+      "cloth": "shoe",
+      "material": "apple"
+    },
+    {
+      "cloth": "shoe",
+      "material": "sprig"
+    },
+    {
+      "cloth": "shoe",
+      "material": "leaf"
+    },
+    {
+      "cloth": "shoe",
+      "material": "paint"
+    },
+    {
+      "cloth": "shoe",
+      "material": "wood"
+    },
+    {
+      "cloth": "shoe",
+      "material": "lead"
+    },
+    {
+      "cloth": "shoe",
+      "material": "stitch"
+    },
+    {
+      "cloth": "shoe",
+      "material": "whip"
+    },
+    {
+      "cloth": "shoe",
+      "material": "welt"
+    },
+    {
+      "cloth": "shoe",
+      "material": "lace"
+    },
+    {
+      "cloth": "shoe",
+      "material": "band"
+    },
+    {
+      "cloth": "rib",
+      "material": "cuff"
+    },
+    {
+      "cloth": "rib",
+      "material": "collar"
+    },
+    {
+      "cloth": "hair",
+      "material": "curls"
+    },
+    {
+      "cloth": "skin",
+      "material": "skin"
+    }
+  ],
+  "tone": {
+    "skin": [
+      238,
+      183,
+      139
+    ],
+    "hair": [
+      196,
+      87,
+      42
+    ],
+    "rib": [
+      224,
+      162,
+      58
+    ]
+  },
+  "headAbove": 1.075,
+  "fuzz": {
+    "cheeks": {
+      "x": 0.168,
+      "y": 1.215,
+      "rx": 0.08,
+      "ry": 0.065,
+      "minZ": 0.1
+    }
+  },
+  "blush": [
+    {
+      "at": [
+        0.168,
+        1.225,
+        0.064,
+        0.05
+      ],
+      "colour": [
+        226,
+        108,
+        78
+      ],
+      "both": true,
+      "strength": 0.75
+    },
+    {
+      "at": [
+        -0.002,
+        1.268,
+        0.04,
+        0.032
+      ],
+      "colour": [
+        232,
+        140,
+        104
+      ],
+      "strength": 0.6
+    }
+  ],
+  "face": {
+    "eye": [
+      0.11,
+      1.332
+    ],
+    "eyeSize": [
+      0.8,
+      0.76
+    ],
+    "lashes": false,
+    "brow": [
+      [
+        0.08,
+        1.424
+      ],
+      [
+        0.093,
+        1.434
+      ],
+      [
+        0.108,
+        1.44
+      ],
+      [
+        0.123,
+        1.439
+      ],
+      [
+        0.138,
+        1.432
+      ],
+      [
+        0.151,
+        1.42
+      ]
+    ],
+    "browThick": 0.62,
+    "smile": [
+      1.2,
+      0.06,
+      0.022
+    ]
+  },
+  "browColour": [
+    126,
+    52,
+    24
+  ],
+  "art": [
+    "assets/juniper/reference/CH-20-plain-front.png",
+    "assets/juniper/reference/CH-20-plain-side.png",
+    "assets/juniper/reference/CH-20-plain-back.png"
+  ],
+  "skin": {
+    "tone": [
+      0.92,
+      0.66,
+      0.46
+    ]
+  },
+  "looks": {
+    "hair": {
+      "glow": [
+        0.42,
+        0.15,
+        0.06
+      ],
+      "hollow": [
+        0.4,
+        0.13,
+        0.06
+      ]
+    }
+  },
+  "parts": {
+    "Hair yarn": [
+      0.88,
+      1.05,
+      0.8
+    ],
+    "Ribbing": [
+      1.04,
+      0.88,
+      0.75
+    ],
+    "cream": [
+      1.08,
+      0.86,
+      0.5
+    ],
+    "sweater": [
+      1.08,
+      0.88,
+      0.7
+    ],
+    "stitch": [
+      1.15,
+      0.82,
+      0.65
+    ],
+    "whip": [
+      1.1,
+      0.85,
+      0.7
+    ],
+    "welt": [
+      1.0,
+      0.85,
+      0.65
+    ],
+    "sprig": [
+      0.85,
+      0.62,
+      0.42
+    ],
+    "leaf": [
+      0.88,
+      0.62,
+      0.45
+    ],
+    "ochrepatch": [
+      1.08,
+      0.88,
+      0.8
+    ],
+    "ochreboot": [
+      1.02,
+      0.82,
+      0.65
+    ],
+    "apple": [
+      0.72,
+      0.62,
+      0.55
+    ],
+    "overalls": [
+      0.95,
+      1.08,
+      0.82
+    ],
+    "russetroll": [
+      0.95,
+      1.08,
+      0.82
+    ],
+    "sageboot": [
+      1.08,
+      0.95,
+      0.82
+    ],
+    "sageroll": [
+      1.08,
+      0.95,
+      0.82
+    ],
+    "sagepatch": [
+      1.08,
+      0.95,
+      0.82
+    ],
+    "paint": [
+      1.05,
+      0.82,
+      0.5
+    ]
+  }
+}

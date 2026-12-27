@@ -55,6 +55,9 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'resident-gardener-skin': ['gardener-skin.bin', '4e82adf0c32e72c8cf3d4c74e72c46e825242af44ec6ad81ff8ba42d675a5b1f'],
   'resident-gardener-tools': ['gardener-tools.glb', '73de0a5640d922ed31a75b29162225fd8fb11022c9383398032449aca2d9d9d8'],
   'resident-gardener-paths': ['gardener-props.json', 'e88b5fd1a4e9f2d8c629399168b47aadbe246b0ddf5751cf31d154c2a4cc2597'],
+  'resident-juniper': ['juniper.glb', '0681f646914d340ff691dd8e84c25a2eae17f8e9210cb656e2e7bd48b052f3de'],
+  'resident-juniper-skin': ['juniper-skin.bin', '845ff4e35a8ea35dc41a537779d78a472455dc10bfa83b950ebdb84d8e03b325'],
+  'resident-juniper-twig': ['juniper-twig.glb', '35caf51ff5ba562b3ab089b933c803d0dcd5e597cb9aad6fd0854408e7631632'],
   // the player's new body (D-148), offered in the test room
   'resident-player': ['player.glb', 'db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e'],
   'resident-player-skin': ['player-skin.bin', '1879e057838e22654d86b275ed8f52a8a87c8a533048fa488f662cd12232737c'],

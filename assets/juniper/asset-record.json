@@ -41,8 +41,8 @@
       ]
     },
     "geometry": {
-      "status": "pending",
-      "note": "Working model: assets/juniper/joined/CH-20-juniper-joined-r01.glb. Built from 01a2a388-885d by experiments/resident-sculpts/fix_juniper.py: nose drawn in to half its length, loose scrap gone, one closed piece. The neck shows a little more than on the sheet; settle the head when the bones go in. Still to do: motion test. Serena has not seen it. Earlier notes on the raw sculpts: Legs part to about 24%; arms clear. A 55-vertex loose scrap needs removing. The nose is longer than drawn. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Basket: 01a2a3a0-69e8, hollow, handle open. Props by hand: assets/juniper/props/. Apple (body, stem, leaf) and pencil (paint, wood, lead). The pencil's blunt end isn't drawn, so it is plain. Every piece is closed. Nothing sized to a hand yet; Serena has not commented.",
+      "status": "pass",
+      "note": "Serena, December 27, 2026: “Juniper Round 1 approved.” December 27, 2026: the look-dev model is now assets/juniper/joined/CH-20-juniper-joined-r02.glb, made from r01 by experiments/resident-rigs/juniper_prepare.py. The sculpt had five webbed fingers and a thumb on each hand; r02 has four separate fingers and a thumb, as on the sheet. Serena has not seen it. Before that: Working model: assets/juniper/joined/CH-20-juniper-joined-r01.glb. Built from 01a2a388-885d by experiments/resident-sculpts/fix_juniper.py: nose drawn in to half its length, loose scrap gone, one closed piece. The neck shows a little more than on the sheet; settle the head when the bones go in. Still to do: motion test. Serena has not seen it. Earlier notes on the raw sculpts: Legs part to about 24%; arms clear. A 55-vertex loose scrap needs removing. The nose is longer than drawn. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Basket: 01a2a3a0-69e8, hollow, handle open. Props by hand: assets/juniper/props/. Apple (body, stem, leaf) and pencil (paint, wood, lead). The pencil's blunt end isn't drawn, so it is plain. Every piece is closed. Nothing sized to a hand yet; Serena has not commented.",
       "evidence": [
         "assets/juniper/evidence/clay-01a2a388-885d.jpg",
         "assets/juniper/meshy/01a2a388-885d/gaps.txt",
@@ -53,14 +53,22 @@
       ]
     },
     "articulation": {
-      "status": "pending",
-      "note": "",
-      "evidence": []
+      "status": "pass",
+      "note": "Serena, December 27, 2026: “Juniper Round 1 approved.” December 27, 2026. 38 bones and nine clips. No hand enters the head or body except in the pencil search and pocket check. The knee patches crease in deep bends.",
+      "evidence": [
+        "assets/juniper/rigged/CH-20-juniper-rigged-r01.glb",
+        "experiments/lookdev-room/juniper/poses.jpg"
+      ]
     },
     "runtime": {
       "status": "pending",
-      "note": "",
-      "evidence": []
+      "note": "December 27, 2026. In the game's orchard (D-150) with ten clips. 312,152 triangles. Checked in Chromium and as an emulated iPhone. Still needed: a frame rate from a real iPhone, and Serena's acceptance in the game.",
+      "evidence": [
+        "experiments/lookdev-room/juniper/README.md",
+        "experiments/lookdev-room/juniper/beside-the-sheet.jpg",
+        "experiments/lookdev-room/juniper/faces.jpg",
+        "assets/juniper/evidence/in-the-orchard-r01.jpg"
+      ]
     }
   },
   "artifacts": {
@@ -69,8 +77,8 @@
       "sha256": "1d26b9a5ed0fb111c5f8dd05fc15c5a80afbc6c97ce9e44cc3901110c94e7fc7"
     },
     "runtime": {
-      "path": "",
-      "sha256": ""
+      "path": "assets/residents/juniper.glb",
+      "sha256": "0681f646914d340ff691dd8e84c25a2eae17f8e9210cb656e2e7bd48b052f3de"
     }
   },
   "checkpoints": [
@@ -93,6 +101,14 @@
     {
       "path": "assets/juniper/props/CH-20-pencil-r01.glb",
       "sha256": "d5a06a5774ab23eda976f9261dd1fc210c7e0147124b42466827358b368c1eff"
+    },
+    {
+      "path": "assets/juniper/joined/CH-20-juniper-joined-r02.glb",
+      "sha256": "3ea06da99bddfe612c7234f2be2dac976c8b8f9b144ddc263aa3e852af5f8c0e"
+    },
+    {
+      "path": "assets/juniper/rigged/CH-20-juniper-rigged-r01.glb",
+      "sha256": "4fc69b373497b02e71849ed76394ced0565b6df9143885074168fc89a3c95dd8"
     }
   ],
   "failures": [],

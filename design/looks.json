@@ -137,6 +137,22 @@
       "target": "concept-art/characters/CH-17-identity-turnaround-r01.png",
       "state": "unchecked",
       "note": "Trowel, watering can and seed tray, in the game from December 26, 2026. Serena hasn't seen them yet. The can is held in one hand where the sheet shows two."
+    },
+    {
+      "id": "juniper",
+      "model": "assets/residents/juniper.glb",
+      "sha256": "0681f646914d340ff691dd8e84c25a2eae17f8e9210cb656e2e7bd48b052f3de",
+      "target": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "state": "matches",
+      "note": "Serena, December 27, 2026, after seeing the look-dev room: “Juniper Round 1 approved.” That was the look, the faces and the standing moves. The movement made for the orchard's own basket hasn't been accepted yet. Known differences: going after the apple they stand on the ochre boot, where the sheet has the sage one, and the knee patches crease in deep bends. In the orchard the counting hand leans on the edge of the basket's little roof, where the sheet has it on a basket's rim, because the roof is in the way."
+    },
+    {
+      "id": "juniper-twig",
+      "model": "assets/residents/juniper-twig.glb",
+      "sha256": "35caf51ff5ba562b3ab089b933c803d0dcd5e597cb9aad6fd0854408e7631632",
+      "target": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "state": "matches",
+      "note": "Serena, December 27, 2026, after seeing the look-dev room: “Juniper Round 1 approved.” The forked twig from the look-dev room, unchanged."
     }
   ]
 }

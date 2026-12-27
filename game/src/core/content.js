@@ -100,6 +100,53 @@ export const GARDENER = {
   },
 };
 
+// Juniper's words are canon (Volume II, 4). They and Clover are the two who may use exclamation marks.
+// when: 'basket' while they're counting, 'wet' in the rain. thought: they've lost the beginning of an idea, which you can ask about another evening
+export const JUNIPER = {
+  name: 'Juniper',
+  arrives: 'Juniper waves with their whole arm.',
+  busy: 'Juniper is after a runaway apple.',
+  welcomeFirst: { text: 'Hello! Lovely to see you.', face: 'jHello' },
+  welcomeFamiliar: { text: 'Oh, hello! I’ve thought of something rather good. Hang on. What was I saying?', face: 'jWhere', thought: true },
+  welcomeAgain: { text: 'I’m glad you came this way.', face: 'jHello' },
+  ordinary: [
+    { text: 'Twenty-three. Twenty-four. Please don’t say anything for a moment.', face: 'jTwentyFour', when: 'basket' },
+    { text: 'Oh! I left something outside.', face: 'jWhere', when: 'wet' },
+    { text: 'There they are! I’ve been looking forward to those blossoms.', face: 'jDelight', season: 'spring' },
+    { text: 'They’re coming along beautifully. I’ve been keeping an eye on them.', face: 'jDelight', season: 'summer' },
+    { text: 'Oh, this is my favourite bit. Everything smells wonderful.', face: 'jDelight', season: 'autumn' },
+    { text: 'There’s still plenty to enjoy out here. It’s rather lovely when it’s quiet.', face: 'jListening', season: 'winter' },
+    { text: 'You’ll find apples here. Have a look at the trees or the basket.', face: 'jHello' },
+    { text: 'I’ve counted them three times. We’ve had three very good harvests.', face: 'jSmall' },
+    { text: 'I’ve made a little list. There was something I particularly wanted to put on it.', face: 'jUnsure' },
+    { text: 'I’ve been looking at those branches again. I think I’ve found my favourite tree.', face: 'jRemembered', after: 'idea' },
+    { text: 'I thought of a wonderful way to carry everything at once. I’ve also discovered why people make two trips.', face: 'jSmall' },
+    { text: 'I’ve got two explanations. One of them’s quite good.', face: 'jButton' },
+    { text: 'I remembered where I put it yesterday. Unfortunately, I’d already moved it.', face: 'jUnsure' },
+    { text: 'I’ve forgotten what I was doing. It’ll be something obvious.', face: 'jWhere' },
+    { text: 'Shall we sit for a bit? My feet have had a very busy morning.', face: 'jSmall' },
+  ],
+  // one question an evening, in this order. needs: something you have to have heard or seen on an earlier evening, or this one
+  order: ['idea', 'pencil', 'fun', 'planted', 'tree'],
+  topics: {
+    idea: { ask: 'What were you going to tell me?', answer: 'You remembered! I was thinking about the orchard in winter. Everybody notices it when the apples are out. I quite like being able to see the shape of the branches. You can see a lot more of them then.', face: 'jRemembered', needs: 'thought' },
+    pencil: { ask: 'What happened to your pencil?', answer: 'I’ve got it. Which is good news, because I’ve been looking for it.', face: 'jPencil', needs: 'pencil' },
+    fun: { ask: 'What do you do for fun?', answer: 'I like making up games. I used to invent them all the time when I was little. I remember one that became much better after everybody stopped listening to the rules.', face: 'jHello' },
+    planted: { ask: 'Who planted the orchard?', answer: 'It was here before I started looking after it. I’ve always rather liked that. There’s something lovely about getting to look after something somebody planted years ago.', face: 'jListening' },
+    tree: { ask: 'Which tree is your favourite?', answer: 'Oh, that depends. There’s one I particularly like in spring. Another one has a lovely shape when the leaves come off. I’m very fond of all of them, actually.', face: 'jSmall' },
+  },
+  notNow: 'Just saying hello',
+  notes: {
+    sub: 'Keeps the orchard',
+    place: '“The orchard! There’s always something interesting going on.”',
+    look: 'Copper curls, with a pencil in them and a leaf that nobody has mentioned. Apples in the pockets, two patches, and boots that never matched.',
+    likes: 'Eating outdoors. Windy afternoons with nothing important to carry.',
+    fun: '“I like making up games.”',
+    now: { Basket: '“Counting apples. Again.”', Pockets: 'Looking for the pencil.', Pencil: 'Finding the pencil.', Branches: 'Seeing how the branches are getting on.', Apple: 'Going after an apple.', Walk: 'On the way back for something.', other: 'Out among the trees.' },
+    gone: 'Gone home for the evening.',
+  },
+};
+
 export const JOURNAL = {
   pondFrog: {
     title: 'Pond frog',

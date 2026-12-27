@@ -3,6 +3,7 @@
 const LIDS = /^(Eye|Glint|Lashes|Lid)\.([LR])$/, BROW = /^Brow(?: thread)?\.([LR])$/, HANDS = { point: 4, finger: 5, curl: 11, fix: 2.2, knob: 1.6, cuff: 2.2, lens: 2.5 };
 
 // rest (eyes shut, not smiling), frown, smirk and grin are the Gardener's own shapes. Nobody else's face has them, and nobody else's says them.
+// Juniper's has smirk, frown, rest and grin too, an `oh`, and a tongue that shows in a wide grin
 export function actor(entity, { Quat, Vec3 }) {
   const parts = {}; for (const r of entity.findComponents('render')) (parts[r.entity.name] ??= { e: r.entity, morphs: [] }).morphs.push(...r.meshInstances.filter(mi => mi.morphInstance).map(mi => ({ m: mi.morphInstance, has: new Set(mi.morphInstance.morph.targets.map(t => t.name)) })));
   if (!parts.Smile || !parts.Mouth) return null;   // a resident without the pieces keeps the face they have
@@ -11,7 +12,9 @@ export function actor(entity, { Quat, Vec3 }) {
   const lids = Object.keys(parts).filter(n => LIDS.test(n)), brows = Object.keys(parts).filter(n => BROW.test(n)), has = n => parts[n], finger = ['Finger', 'Finger wool', 'Curled fingers'].filter(has), cuff = ['Turned cuff', 'Cuff wool', 'Mend'].filter(has);
   const head = entity.findByName('Head'), glasses = entity.findByName('Glasses'), rest = glasses?.getLocalPosition().clone(), q = new Quat(), now = {};
   const hats = Object.keys(parts).filter(n => /^(Hat|Hat wool|Pompom) \w+$/.test(n));
-  for (const n of [...finger, ...cuff, ...hats, 'Mouth', 'Lid.L', 'Lid.R']) show(n, false);
+  for (const n of [...finger, ...cuff, ...hats, 'Mouth', 'Tongue', 'Lid.L', 'Lid.R']) show(n, false);
+  // the mouth is drawn a touch nearer than it sits, so the tongue is cut from the same cloth or it's lost behind it
+  if (parts.Tongue) for (const mi of parts.Tongue.e.render.meshInstances) mi.material = parts.Mouth.e.render.meshInstances[0].material;
   // the pompom leans back when she moves off and settles a moment after she stops: a soft spring at its stalk
   let pompom = null; const bob = { x: 0, z: 0, vx: 0, vz: 0, was: null, vel: null }, turned = new Quat();
   function wobble(dt) {
@@ -39,8 +42,9 @@ export function actor(entity, { Quat, Vec3 }) {
       for (const n of lids) set(n, eyes);
       const lidded = w('half') + w('mend') > 0.04 && shut < 0.6; show('Lid.L', lidded); show('Lid.R', lidded);
       for (const n of brows) { const s = n.at(-1); set(n, { up: w('browUp' + s), down: w('browDown' + s), worry: w('browWorry' + s), flat: w('browFlat' + s) }); }
-      const open = Math.min(1, w('open')), speaks = open > 0.12 || w('grin') > 0.08, level = Math.max(w('level'), Math.min(1, open * 6)); show('Mouth', speaks); show('Smile', !speaks);
-      if (speaks) set('Mouth', { open, ah: w('ah'), grin: w('grin') * (1 - open) }); else set('Smile', { level, wide: w('wide') * (1 - level), small: w('small') * (1 - level), frown: w('frown'), smirk: w('smirk') });
+      const open = Math.min(1, w('open')), speaks = open > 0.12 || w('grin') > 0.08 || w('oh') > 0.15, level = Math.max(w('level'), Math.min(1, open * 6)); show('Mouth', speaks); show('Smile', !speaks);
+      if (speaks) set('Mouth', { open, ah: w('ah'), grin: w('grin') * (1 - open), oh: w('oh') * (1 - open) }); else set('Smile', { level, wide: w('wide') * (1 - level), small: w('small') * (1 - level), frown: w('frown'), smirk: w('smirk') });
+      if (parts.Tongue) { const g = w('grin') * (1 - open); show('Tongue', speaks && g > 0.3); set('Tongue', { grin: g }); }
       const f = w('finger'); for (const n of finger) { show(n, f > 0.01); if (f > 0.01) { const k = 0.72 + 0.28 * f; parts[n].e.setLocalScale(k, k, k); const c = w('curl'); set(n, { curl1: Math.max(0, 1 - Math.abs(c - 1)), curl2: Math.max(0, 1 - Math.abs(c - 2)), curl3: Math.max(0, c - 2) }); } }
       const c = w('cuff'); for (const n of cuff) { show(n, c > 0.02); if (c > 0.02) parts[n].e.setLocalScale(0.5 + 0.5 * c, 0.75 + 0.25 * c, 0.5 + 0.5 * c); }
       if (w('pitch') || w('yaw') || w('roll')) head.setLocalRotation(q.setFromEulerAngles(w('pitch'), w('yaw'), w('roll')).mul2(head.getLocalRotation(), q));

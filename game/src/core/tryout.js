@@ -70,6 +70,8 @@ export const CHOICES = {
   evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
   gardener: ['The Gardener', [['', 'Whatever the moment brings'], ['dig', 'Turning the soil'], ['down', 'Kneeling down and getting up'], ['water', 'Watering'], ['tray', 'With the seed tray'], ['sit', 'Sitting down on the wall'], ['rest', 'Resting on the wall'], ['consider', 'Deciding something unimportant'], ['greet', 'Waving to you'], ['walk', 'Walking round the garden']]],
   gardenerface: ['Their face', [['', 'Whatever the moment brings'], ['gPleased', 'Pleased'], ['gWrong', 'That shouldn’t work'], ['gRather', 'I rather like it'], ['gShy', 'Shy'], ['gColour', 'A good colour'], ['gCome', 'Come and look'], ['gDoubt', 'Doubt'], ['gAgain', 'Looking again'], ['gDelight', 'Delight'], ['gWelcome', 'Welcome'], ['gFlustered', 'Flustered'], ['gRest', 'A quiet rest']]],
+  juniper: ['Juniper', [['', 'Whatever the hour brings'], ['stand', 'Standing about'], ['open', 'Arms a little open'], ['wave', 'A whole-arm wave'], ['count', 'Counting at the basket'], ['pockets', 'Patting their pockets'], ['pencil', 'Finding the pencil'], ['branches', 'Looking at the branches'], ['apple', 'After a runaway apple'], ['walk', 'Between home and the basket']]],
+  juniperface: ['Their face', [['', 'Whatever the moment brings'], ['neutral', 'Orchard neutral'], ['jHello', 'Whole-hearted hello'], ['jTwentyFour', 'Twenty-four'], ['jWhere', 'Where was I?'], ['jButton', 'Was it Button?'], ['jPencil', 'The pencil!'], ['jRemembered', 'You remembered?'], ['jSmall', 'A small smile'], ['jUnsure', 'Not sure about that'], ['jDelight', 'Quiet delight'], ['jSilently', 'Counting, silently'], ['jListening', 'Still and listening']]],
   angler: ['The Angler', [['', 'Whatever the moment brings'], ['fish', 'Watching the float'], ['lift', 'Lifting the rod tip'], ['room', 'Making room'], ['snag', 'Working the line off a button']]],
   bird: ['Mrs. Birdsong', [['', 'Whatever the moment brings'], ['glad', 'Glad you came'], ['doubt', 'A doubtful alibi'], ['finish', 'Letting you finish'], ['laugh', 'Private laugh'], ['interrupt', 'About to interrupt, finger up'], ['letFinish', 'Finger up, then slowly down'], ['mend', 'Turning her cuff to see the mend'], ['listen', 'Listening over her glasses'], ['aloud', 'Reading aloud'], ['cuffOut', 'The mend worn facing out'], ['Hat', 'Straightening her hat'], ['Greeting', 'A little wave']]],
   button: ['Button', [['', 'Whatever the moment brings'], ['hat', 'Staying on her hat'], ['tucked', 'One foot tucked up'], ['asleep', 'Asleep'], ['pebble', 'With his pebble'], ['chair', 'On the empty chair'], ['found', 'Turning his pebble over'], ['again', 'Chasing his pebble'], ['room', 'Making room for you'], ['flying', 'Flying from place to place']]],
@@ -79,7 +81,7 @@ export const CHOICES = {
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
   habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
-  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['doorstep', 'Outside the Cottage'], ['moongarden', 'Beside the Moon Garden'], ['cottage', 'Inside the Cottage'], ['bed', 'Going to bed in the Cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
+  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['doorstep', 'Outside the Cottage'], ['moongarden', 'Beside the Moon Garden'], ['orchard', 'In the orchard with Juniper'], ['cottage', 'Inside the Cottage'], ['bed', 'Going to bed in the Cottage'], ['dock', 'On the path to the Angler’s dock'], ['hill', 'Up the hill with Mrs. Birdsong'], ['nest', 'Outside the Nest'], ['faraway', 'Looking at the planet from far away'], ['spruce', 'By the old Mitten Spruce, where it naps in the hollow']]],
 };
 export const GROUPS = [
   ['Compare the garden', ['textures', 'detail']],
@@ -90,6 +92,7 @@ export const GROUPS = [
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
   ['The cottage', ['house', 'vines', 'mailbox', 'cupboard']],
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
+  ['The orchard', ['juniper', 'juniperface']],
   ['The Nest', ['nest', 'strands']],
   ['Hearthspeech', ['speaker', 'feeling', 'callAge']],
   ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
@@ -212,7 +215,7 @@ export function tryoutGarden(choices, settings = null) {
     g.visits = c.evening === 'snag' ? 5 : 4;   // the evening that opens is the next one: even brings the snag, odd the pause
     g.lastVisitAt = ago(1);
     g.hatchling.returnCursor = Math.max(0, HATCHLING.returns.findIndex(r => r.id === c.arrive));
-    g.angler.met = true; g.birdsong.met = true; g.gardener.met = true; g.gardener.named = true;
+    g.angler.met = true; g.birdsong.met = true; g.gardener.met = true; g.gardener.named = true; g.juniper.met = true; g.juniper.named = true;
   }
   // one that has grown, or is about to, has found every habit; a chosen habit is left for a budling to show again
   const grown = ['sleepy', 'waking', 'budling'].includes(c.age), found = c.age === 'budling' && c.habit ? quirks.slice(1) : grown || c.pages === 'all' ? quirks : c.pages === 'some' ? quirks.slice(-1) : [];

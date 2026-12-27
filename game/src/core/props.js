@@ -6,6 +6,7 @@
 // in until the art stage makes the real families. It is not a design for the creature.
 import { v, hex, mix, quatAxis, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, lathe, ellipsoid, ball, tube, disc, box } from './mesh.js';
+import { readGlb } from './creatures.js';
 
 const C = {
   pearl: hex('#f7f1f2'), pearl2: hex('#eee3ea'), pink: hex('#f2a7bd'), blush: hex('#f19aa9'), eye: hex('#2d2535'), white: hex('#ffffff'),
@@ -179,6 +180,18 @@ export function appleMesh(colour = '#cf6f78') {
   lathe(mb, LOCAL, [[0.011, 0.08], [0.008, 0.15]], hex('#8a6448'), 5);
   ellipsoid(mb, LOCAL, [0.035, 0.13, 0], [0.04, 0.008, 0.02], hex('#6e9a5e'), 6);
   return mb.finish();
+}
+/** Juniper's forked twig, from its little file. It has no normals of its own, so they're worked out here. */
+export function twigMesh(bytes) {
+  const { json, bin } = readGlb(bytes), p = json.meshes[0].primitives[0], take = (i, T, n) => { const a = json.accessors[i], o = bin.byteOffset + (json.bufferViews[a.bufferView].byteOffset || 0); return new T(bin.buffer.slice(o, o + a.count * n * T.BYTES_PER_ELEMENT)); };
+  const positions = take(p.attributes.POSITION, Float32Array, 3), dyes = take(p.attributes.COLOR_0, Uint8Array, 4), indices = take(p.indices, json.accessors[p.indices].componentType === 5125 ? Uint32Array : Uint16Array, 1), normals = new Float32Array(positions.length), at = i => [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]];
+  for (let i = 0; i < indices.length; i += 3) { const [a, b, c] = [0, 1, 2].map(k => at(indices[i + k])), n = v.cross(v.sub(b, a), v.sub(c, a)); for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) normals[indices[i + k] * 3 + j] += n[j]; }
+  for (let i = 0; i < normals.length; i += 3) { const l = Math.hypot(normals[i], normals[i + 1], normals[i + 2]) || 1; for (let j = 0; j < 3; j++) normals[i + j] /= l; }
+  return { positions, normals, colors: Float32Array.from(dyes, c => c / 255), indices };
+}
+// one of the two brass buttons sewn on Juniper's straps, flat on the ground and face up
+export function strapButtonMesh() {
+  const mb = new MeshBuilder(); lathe(mb, LOCAL, [[0.0295, 0], [0.0285, 0.004], [0.025, 0.0085], [0.021, 0.0075], [0.014, 0.0088], [0.001, 0.0105]], hex('#b9914a'), 20); return mb.finish();
 }
 // Button's pebble, as big as he is wide apart in the feet: dull, with one pale fleck on its side. s: his own size
 // Button's pebble, dull side up. Its middle is 0.15 above the ground it lies on

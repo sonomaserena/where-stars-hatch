@@ -49,6 +49,8 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
     caption(text);
     emit('save');
   }
+  // one that comes off by itself and rolls away along dir (juniper.js). Never more than the garden draws
+  function letGo(n, dir) { if (st.apples.length > 3) st.apples.splice(st.apples.findIndex(a => a.state === 'resting'), 1); st.apples.push({ n, lift: 1.2, vlift: 0, dir, speed: 0, turn: 0, state: 'falling', sniffed: false, bounced: false }); }
   function takeApple(fromGround = null) {
     if (st.held) return;
     if (fromGround) { st.apples.splice(st.apples.indexOf(fromGround), 1); caption(T.pickUp); }
@@ -197,6 +199,6 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
     return null;
   }
 
-  return { st, mem, shake, takeApple, give, putDown, pickUp, handOver, wanted, attend, update, frame, targets, action, shakeSpot, basketSpot, trunks, season,
+  return { st, mem, shake, letGo, takeApple, give, putDown, pickUp, handOver, wanted, attend, update, frame, targets, action, shakeSpot, basketSpot, trunks, season,
     appleAt: k => st.apples[k], get held() { return st.held; }, get carrying() { return st.carried || st.fetched; } };
 }
