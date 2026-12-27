@@ -1606,7 +1606,7 @@ Test room, "The Nest": **She asks you in** and **The door opening again, as you 
 
 ## D-157 · Marmalade you can see
 
-**December 27, 2026. Claude's build of what D-101 and D-103 asked for, waiting for Serena's yes.** While it was being made she said "Reads funny already, don’t perfect it." It isn't live until she has seen the close-ups.
+**December 27, 2026. Claude's build of what D-101 and D-103 asked for, accepted by Serena from the close-ups.** "Yes, put it into main and send it live." While it was being made she said "Reads funny already, don’t perfect it."
 
 - **Where it is.** On your left sleeve, near the cuff, and on both of the little one's cheeks, round its mouth, on its nose and beside its forehead. Its eyes and mouth are kept clear. If it didn't go in with you, it stays clean.
 - **How long it stays.** The rest of that evening, wherever you go. The next time the garden opens you're both clean. Nothing is saved.
