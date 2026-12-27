@@ -1548,4 +1548,8 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **Now a copy goes** once it's been on the chip a few seconds, and a file goes once it's unpacked. The same garden holds 133 MB. A shape that's wanted again is read back from the chip. How it works: `game/src/render/spare.js`.
 - **Nothing looks different.** The pictures, models, and the size of a saved photograph are the same.
 - **What it costs.** If the phone clears the graphics while you're in another app, there's no copy to redraw from. The garden is saved and opens again from the title. If that happens twice in a minute it stops and says so.
-- **Still to do:** Serena's iPhone has to confirm it, and give the frame rate.
+- **Confirmed on Serena's iPhone,** December 27, 2026: “The look closer and planet worked well when I tried just now.” The two-minute test ran to the end with no errors.
+- **The test's numbers** (iOS 18.7, 375 × 547 at 2×, build game-c47db955d0, autumn in the Test room, drawing at 85% because the game had softened the picture to keep up). Garden 25.7 frames a second (typical 38 ms), cottage 20.1 then 22.7 (typical 45 and 44), Planet 59.4. One run. The aim is at least 30 in both places.
+- **Where the time goes.** In the garden, leaving out the people saved the most, 8 and 11 ms of about 38. In the cottage, leaving out its walls and roof saved 12 and 11.5 of about 44, and drawing half as fine saved 13.5 and 11.5. The other garden readings disagree between passes, so they don't settle anything.
+- **Graphics memory** was 434 MB at the start, 481 at Planet and 446 after, by the engine's count. The longest stop was 3.3 seconds, 15 seconds in, as the Moon Garden, the rooms and the Gardener arrived.
+- **Not read yet:** the frame rate beside the Gardener or Juniper. The test runs by the dock and the shore, never to the Moon Garden or the orchard.
