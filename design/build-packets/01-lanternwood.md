@@ -2,6 +2,18 @@
 
 Build LM-02 first, then fit CH-19 on site. Follow [phase 6.2](../build-plan.md) for graduation order. Serena confirmed all existing resident sculpts are approved. Use the existing Mothkeeper sculpt. This packet covers implementation and leaves playtest results open.
 
+## Art references and fit
+
+LM-02 supplement r01: [The wood from the other side](../../concept-art/places/LM-02-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-02-supplement-r01-page-2.png) · [A night in the wood, and a winter](../../concept-art/places/LM-02-supplement-r01-page-3.png)
+
+Mothkeeper CH-19 [turnaround](../../concept-art/characters/CH-19-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-19-expressions-r01.png)
+
+Keep the original LM-02 composition. Encircle the open grass with flat rosy stepping stones. Space six star-glass lanterns on crooks around the ring, with Glowbells at its edges. Face the sage bench toward the path. From the grass, look up through the canopy gap and verify an unobstructed view of the stars. The 5 × 2 m trial bounds only the rear group. Walk the complete ring and preserve the lawn for stargazing. Check each solid fitting against the approach and the build envelope before locking the layout.
+
+Check ordinary daylight with lights off, then dusk with lanterns and Glowbells lit. In winter keep the evening lights, hide moths and suppress moth-specific lines. Count the six fixed lanterns separately from the Mothkeeper’s carried prop.
+
+All trial dimensions, reaches and sightlines need in-game verification. Defer phone benchmarks until [build-plan 8.8](../build-plan.md) resumes.
+
 ## Stake out the clearing
 
 From [placement](../lot-resident-placement.md) at f713caf, in metres. Read n = SITES.lanternwood.n (normalized [0.1087, −0.8373, 0.5359]). Face q = legs[1].points[29] on dock → hill. Use f = norm(q − n·dot(q,n)), right = cross(n,f). Map (x,z) to norm(15n + x·right + z·f) and sample groundRise for each foot.
@@ -21,7 +33,7 @@ From [placement](../lot-resident-placement.md) at f713caf, in metres. Read n = S
 ### Fit before polish
 
 1. Scrub walk, full turn, stoop and rise on the slope. Watch locs against collar, knees through split hem and slipper contact. Inspect front, profile and player camera.
-2. At A sweep the entire hook and swinging lantern through carry, hang, cup and lean. Check canopy overhead, glass against sleeve, B’s face and player passage. Move the hanger deeper or shorten the reach before locking the scene. Switch hand to hanger once at contact. Verify one lantern after interrupt and reload.
+2. At A sweep the entire hook and swinging lantern through carry, hang, cup and lean. Check canopy overhead, glass against sleeve, B’s face and player passage. Move the hanger deeper or shorten the reach before locking the scene. Switch hand to hanger once at contact. Verify one carried lantern and six fixed lanterns after interrupt and reload.
 3. Park the pole before two-handed notebook work. Test page closure, finger contact, sleeve yawn and arms raised. Return to neutral before a guest arrives. On interruption release the prop and hand target together.
 
 ## First meeting · proposed staging using Volume II lines

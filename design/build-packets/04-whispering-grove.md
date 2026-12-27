@@ -2,6 +2,18 @@
 
 After [Workshop](03-workshop.md), build the Grove and fit CH-23. [Approved placement](../lot-resident-placement.md) makes this Clover’s daylight base. Fern lives at Mushroom Hollow, next in the build order. The Grove works solo. The sample layout and scene cuts below are proposals.
 
+## Art references and fit
+
+LM-07 supplement r01: [Upstairs and downstairs](../../concept-art/places/LM-07-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-07-supplement-r01-page-2.png) · [Looking up, looking down](../../concept-art/places/LM-07-supplement-r01-page-3.png)
+
+Clover CH-23 [turnaround](../../concept-art/characters/CH-23-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-23-expressions-r01.png) · Fern CH-25 [turnaround](../../concept-art/characters/CH-25-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-25-expressions-r01.png)
+
+Use the [T05 Whispering Tree turnaround](../../concept-art/environment/T05-species-turnaround-r01.png) for the Grove’s focal tree. Preserve its sweeping curve, broad mossy root arch and pale leaf undersides visible in a breeze. Place three worn root steps on the low bank and provide a continuous gentle route around them to the same destination. Walk both routes and check the arch against the camera and the tallest avatar.
+
+D-129 separates the two levels pictured on LM-07. Keep the upper bank and tree here and the shallow dip and broken BOT-037 ring in [Mushroom Hollow](05-mushroom-hollow.md). Carry the moss and root treatment between sites. Fit the tree and accessible route first. Check the small observation stump and fern estimates below at actual doll scale, including root spread. Refit the drawing stop if needed and leave the Hollow’s main stump there.
+
+All trial dimensions, reaches and sightlines need in-game verification. Defer phone benchmarks until [build-plan 8.8](../build-plan.md) resumes.
+
 ## Approach and drawing stop
 
 Use metres on the 15 m sphere in [world.js](../../game/src/core/world.js).

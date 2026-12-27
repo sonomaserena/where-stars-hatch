@@ -2,6 +2,18 @@
 
 After [Lanternwood](01-lanternwood.md), set out LM-06 and fit CH-22 before moving on to Workshop. [Serena’s approvals](../approvals.md) cover all existing meshes and sculpts, the revised voices and the placement plan. Reuse them. The trial dimensions and scene cuts below are implementation proposals.
 
+## Art references and fit
+
+LM-06 supplement r01: [Behind the half-door](../../concept-art/places/LM-06-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-06-supplement-r01-page-2.png) · [A bakery day](../../concept-art/places/LM-06-supplement-r01-page-3.png)
+
+Mallow CH-22 [turnaround](../../concept-art/characters/CH-22-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-22-expressions-r01.png) · Juniper CH-20 [turnaround](../../concept-art/characters/CH-20-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-20-expressions-r01.png) · [Juniper’s original sheet](../../concept-art/characters/CH-20-juniper.png)
+
+Follow the [open-front design](../game-design.md). The player stays outside the half-door. Show the whole shallow alcove through the open upper half, with no Enter prompt or deeper interior. Keep the rounded cream and fieldstone body, golden knitted thatch, chimney, pink and cream awning, picture-only croissant sign and bench. Place the oven on the right under the chimney and the worktable at the back. Keep the neat pastries on the sill while Mallow offers the experimental tray over the half-door.
+
+**Resolve scale before dressing.** The [LM-06 proportions](../../concept-art/engine/plans/LM-06-supplement-r01.md) start with a 1.7 m doll, a 5.1 × 3 m body, 1.2 m alcove and 1.2 m sill and lower door. With the front at z = −0.30, a rectangular rear corner reaches 4.17 m from centre, outside the 2.90 m build radius. The 3.60 × 1.80 trial only tests clearance. Compare a doll-scale mockup with the actual rounded silhouette. Test the door swing, oven access, work stroke, tray reach and Juniper’s basket under the awning. If they conflict, review the site envelope and repeat path and neighbour checks before changing placement. Preserve the proportions and all signature props.
+
+All trial dimensions, reaches and sightlines need in-game verification. Defer phone benchmarks until [build-plan 8.8](../build-plan.md) resumes.
+
 ## Approach and work area
 
 Use the [placement spec](../lot-resident-placement.md) and [world.js](../../game/src/core/world.js). All distances are metres.
@@ -10,7 +22,7 @@ Use the [placement spec](../lot-resident-placement.md) and [world.js](../../game
 - Face the bend. Set f = norm(q − n·dot(q,n)), right = cross(n,f). Map local (x,z) to norm(15n + x·right + z·f) and sample groundRise at each foot. Clearing radius 3.80, cottage edge gap 3.67. Leave that gap open.
 - Keep every permanent solid including eaves, sign and counter within x² + z² ≤ 2.90² and z ≤ −0.30. Threshold (0,−0.30). Try a 3.60 wide × 1.80 deep envelope centred at (0,−1.20). Rear corners reach 2.77, leaving 0.13 radial margin. Shrink the block if projections exceed it.
 - Mallow A (−0.8,1), Juniper B (0.8,1), player P (0,2). Keep |x| ≤ 0.50 clear on approach. Face P solo and each other when paired. Recenter after idle motion of at most 0.25. Restrict inward sway if the carried silhouette crosses the lane.
-- Face the counter toward A. The nearest legal counter edge is **1.30 m from A**, beyond the idle allowance. For kneading, walk to a separate work position at x = −0.8, z = −0.30 + measured comfortable body-to-edge distance. Fit both palms to the work surface with feet planted. Release the work pose and walk back to A before greeting or offering a tray. Keep collision and prompts on the moving actor.
+- Face the counter toward A. The nearest legal counter edge is **1.30 m from A**, beyond the idle allowance. For kneading, place Mallow inside the alcove at the back worktable, offset from its front edge by measured comfortable reach. Fit both palms to the work surface with feet planted. Release the work pose and use A for outdoor conversation and the inside of the half-door for tray service. Keep collision and prompts on the moving actor.
 
 ## Sheets and reusable pieces
 
@@ -25,7 +37,7 @@ Record the source mesh for each prop used. Show any newly made mesh to Serena be
 ### Fit checks before locking the frontage
 
 1. Scrub window peek, flour dust, knead and oven check at the work position. Check eye line above sill, wrists through the full stroke, elbows against jambs and head under the frame. Adjust the work surface before stretching the rig.
-2. At A test the two-hand offer, averted eyes and peek from P. Check tray corners against clothing and the player. Park the tray before the tiny bite and head tilt. Release hand targets on dismissal.
+2. From inside the half-door test the two-hand offer, averted eyes and peek as seen from P. Check tray corners against clothing and the player. Park the tray before the tiny bite and head tilt. Release hand targets on dismissal.
 3. Walk Juniper from the bend to B with apples. Sweep the loaded basket through the turn and set-down under the eaves. Check raised handle against sign, sill and roof. Stage it on the outer side of B, with its entire swept width clear of P and the lane. If clearance fails, set down outside the overhang before turning. Never duplicate the orchard basket’s gameplay state.
 
 ## First meeting and voice wiring

@@ -2,6 +2,12 @@
 
 After [Little Bakery](02-bakery.md), fit the open-front Workshop and CH-21 together. Whispering Grove follows. [Serena’s approvals](../approvals.md) cover the placement, all existing meshes and sculpts, and revised voices. The blockout dimensions and scene sequencing below are proposals for the builder.
 
+## Art references and fit
+
+Use LM-04 as legacy modular guidance. It establishes no finished Workshop mesh. Fit the actual alcove to the approved Bramble sculpt. Verify the apron and tool sweep through the full bend and recovery, then check wood-to-ear contact without stretching the arm. Keep the player outside the open front.
+
+All trial dimensions, reaches and sightlines need in-game verification. Defer phone benchmarks until [build-plan 8.8](../build-plan.md) resumes.
+
 ## Set out the lot
 
 Use [placement](../lot-resident-placement.md) and [world.js](../../game/src/core/world.js). Units are metres.

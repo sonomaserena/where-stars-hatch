@@ -2,6 +2,18 @@
 
 After [Whispering Grove](04-whispering-grove.md), build the Hollow and fit Fern at the fairy ring. Moonmirror follows. [Approved placement](../lot-resident-placement.md) makes the Hollow Fern’s home base. The ring dimensions and scene sequence below are blockout proposals.
 
+## Art references and fit
+
+LM-07 supplement r01: [Upstairs and downstairs](../../concept-art/places/LM-07-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-07-supplement-r01-page-2.png) · [Looking up, looking down](../../concept-art/places/LM-07-supplement-r01-page-3.png)
+
+Clover CH-23 [turnaround](../../concept-art/characters/CH-23-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-23-expressions-r01.png) · Fern CH-25 [turnaround](../../concept-art/characters/CH-25-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-25-expressions-r01.png)
+
+Use the [BOT-037 habitat composition](../../concept-art/environment/BOT-037-habitat-composition-r01.png) for the ring. LM-07 shows two levels together. Under D-129 keep the upper Whispering Tree and root steps in [the Grove](04-whispering-grove.md) and shape the Hollow as the lower shallow dip. Carry the low mossy bank and roots into this clearing. Frame the dip with the broad old stump, fallen log, ferns and violet-grey stones. Preserve the open view from P.
+
+Arrange existing fungi modules in broken, uneven arcs with a bare centre and a clear way in. The circular bound below measures maximum extent only. Leave gaps, vary the spacing and aim Fern at a visible cap. Check the actual slope, kneeling reach and sightline with the log and stump in place. In winter clear mushroom targets and keep the broken outline with the supplement’s smooth pebbles where available.
+
+All trial dimensions, reaches and sightlines need in-game verification. Defer phone benchmarks until [build-plan 8.8](../build-plan.md) resumes.
+
 ## Stake out the spur
 
 Use [world.js](../../game/src/core/world.js) and metres on the 15 m sphere. Read n = SITES.mushroomHollow.n, normalized from (0.9079, 0.3875, −0.1597). Radius 3.40, diameter 6.80, nearest reserved edge Nettle’s Gate 5.78 away.
