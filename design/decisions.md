@@ -1663,3 +1663,14 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 **Test room → Open live controls** uses the last choices. You has eight swatches and a cycle. Animals offers each family's available movements and markings. Age previews reuse the existing larger hatchling wherever a Budling model is missing. Folk visits residents. World changes light or precipitation. Places jumps within the visit. More holds the full choices by section, restart and the way home. Reset releases poses, camera and playback overrides. It leaves the visit in progress.
 
 Keep one current checklist. Give each step its starting choices, view and one short instruction. Replace it after acceptance without building a history of old versions. A private inspection view does not count as the player's own Look Closer page in 2.3.
+
+## D-163 · Getting dressed, before the egg
+
+**December 27, 2026. Founder direction.** Serena saw that a new player had no chance to choose their look before the hatching: "Player customization and choosing name etc should be the first thing they do no? Like before egg hatching and after birth data? Idk decide and improve it through our Celestial Folkcraft aesthetic. It should also feel accessible and with ease to customize." Nothing here is built.
+
+- **The order is births, [getting dressed](game-design.md#getting-dressed), egg.** The design already had the Dressing Table opening after the births, but another line put the hatching first and the only build row was 3.7, so it was easy to miss. Both are fixed.
+- **Why after the births:** they give the name, and the premise comes first. **Why before the egg:** those are your hands on it, and the first person the hatchling sees should already be you.
+- **A short version first, the whole table later.** Skin, hair and an outfit now. Everything else, and changing your mind, at the Dressing Nook.
+- **The starting look is random across every skin and hairstyle,** so no one kind of person is the default.
+- **Three separate jobs:** 2.3 makes the player's body, skins, hands and first yarn hair. 2.17 is choosing them on a first play. 3.7 is changing them later.
+- **Still to settle in the build:** the sheet for the window, rug and tray, which needs Serena's approval, and how many hairstyles and outfits the first version holds. The quoted lines are sketches.
