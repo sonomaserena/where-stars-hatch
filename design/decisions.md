@@ -1674,3 +1674,13 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 - **The starting look is random across every skin and hairstyle,** so no one kind of person is the default.
 - **Three separate jobs:** 2.3 makes the player's body, skins, hands and first yarn hair. 2.17 is choosing them on a first play. 3.7 is changing them later.
 - **Still to settle in the build:** the sheet for the window, rug and tray, which needs Serena's approval, and how many hairstyles and outfits the first version holds. The quoted lines are sketches.
+
+## D-164 · Making the hair and clothes
+
+**December 27, 2026. Founder direction.** Serena approved [getting dressed](#d-163--getting-dressed-before-the-egg) and asked whether the plan included making "all the hairs and stuff for the player to select from". It didn't: only the Full Afro and Afro puffs had a place, in 2.3. Nothing here is built.
+
+- **Her approved sheets are the list:** [thirty-six hairstyles, nine colours, eighteen outfits and the rest](game-design.md#hair-and-clothes-to-choose-from).
+- **Hair in two parts.** Twelve styles come with getting dressed (2.18) and the other twenty-four after (3.13). All of it is in before strangers play. Half of the first twelve are Afro-textured styles, so that hair is never the part that comes later.
+- **Clothes in two parts.** Six outfits (2.19), then twelve with the shoes, accessories and capes (3.13).
+- **Skin, hair and hair colour are never sold.** Being able to look like yourself isn't an extra. Paid clothes, if there are any, come on top of these.
+- **Still to settle in the build:** how clothes change on the body, and how much hair and cloth a phone can carry. Only what's being worn should be loaded.

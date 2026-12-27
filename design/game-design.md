@@ -511,6 +511,17 @@ Appearance is independent of gender, and nothing is gated or labelled by it. Eig
 
 *Little Portraits* plays here, and the opening lullaby comes back for the egg. Sketches: *"Someone's on their way. There's time to find a jumper."* *"Your name is sewn in the collar, in case you're ever mislaid."*
 
+### Hair and clothes to choose from
+
+**Approved direction ([D-164](decisions.md#d-164--making-the-hair-and-clothes), Serena, December 27, 2026).** The approved sheets are the list, and everything on them gets made.
+
+- **Thirty-six hairstyles.** Sixteen on [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png) and twenty on [CH-14](../concept-art/wardrobe/CH-14-collection-r01.png), beside the buns the player wears now. Nine colours: natural black, soft black-brown, ash brown, chestnut, copper red, golden blonde, silver-grey, lilac and rose. Every style comes in every colour. Five kinds of facial hair, and stubble.
+- **Eighteen outfits,** on [CH-12](../concept-art/wardrobe/CH-12-collection-r01.png) and [CH-15](../concept-art/wardrobe/CH-15-collection-r01.png), with six pairs of shoes, nineteen accessories, and the six capes on [CH-16](../concept-art/wardrobe/CH-16-collection-r01.png).
+- **The first twelve hairstyles,** ready for [getting dressed](#getting-dressed): Full Afro, Afro puffs, locs, box braids, cornrows, short coily crop, loose curls, soft waves, bob, long straight, fade and shaved head. They're chosen so that no kind of hair waits for a later update.
+- **The first six outfits:** star sweater, embroidered cardigan, green overalls, golden pinafore, star hoodie and blue jumpsuit.
+- **Made for its real structure.** A coil is built as a coil, a loc as a loc, a braid with its three strands. No style is another one squashed or stretched. Each is checked from behind, walking, and close up in Look Closer, on light skin and on Deep.
+- **Skin, hair and hair colour are never sold.** Neither is anything in the first six outfits.
+
 ### The spotlight stage
 
 One small lit stage, used two ways. The busy world softly dims and pauses, and a character steps onto a round felt rug in a warm pool of light against a plain backdrop, parchment by day and indigo at night. Drag to turn them all the way round, pinch from full body to face, and tap for a reaction. The Face, Full and Back buttons are for building with and don't go in the finished game ([D-104](decisions.md#d-104--look-closer-without-the-buttons)). No camera swoops under reduced motion. Each character's voice plays once on arrival, respecting the Voices mute.
