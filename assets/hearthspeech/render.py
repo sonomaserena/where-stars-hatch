@@ -11,7 +11,7 @@ from scipy import signal
 
 ROOT = Path(__file__).resolve().parent
 SR = 24000
-TARGET = -40  # maximum 400 ms momentary LUFS, mono before the game master
+TARGET = -46  # maximum 400 ms momentary LUFS, mono before the game master
 F, T, N = 'feminine', 'soft-tenor', 'neutral'
 # Base, semitones, tempo, gap ms, attack ms, lowpass Hz, room send, pulses, end glide, trim dB
 PROFILES = {
@@ -19,10 +19,11 @@ PROFILES = {
     'gardener':     (F, 1.8,  .84, 77, 56, 2450, .04, 2, -1.1,  0),
     'juniper':      (F, 4.8, 1.32, 33, 10, 4050, .02, 3,   .7, -1),
     'clover':       (F, 3.8,  .96, 63, 37, 3550, .16, 2,   .4, -1),
+    'mallow':       (F, 5.5,  .85, 85, 66, 2400, .12, 2,  -.5, -2),
     'mothkeeper':   (F,  .9,  .93, 94, 68, 1900, .21, 2, -1.6, -2),
-    'angler':       (T, 4.2,  .82, 98, 29, 3800, .06, 2,  -.7,  1),
+    'angler':       (T, 5.0,  .84, 60, 34, 3500, .04, 2,  -.5,  1),
     'bramble':      (T, 3.4, 1.18, 42, 14, 2350, .03, 2, -1.2,  0),
-    'peregrine':    (T, 6.5, 1.02, 61, 18, 4500, .18, 2,  1.8,  0),
+    'peregrine':    (T, 6.3,  .97, 72, 18, 4500, .12, 2,  1.1,  0),
     'fern':         (T, 5.8,  .96, 85, 47, 2600, .08, 2, -2.8, -1),
     'nettle':       (T, 5.1, 1.27,  0,  9, 3650, .00, 1,  -.8,  0),
     'cartographer': (N, -.9, 1.04, 65, 15, 3300, .03, 3,  -.5,  0),
