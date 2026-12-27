@@ -1,0 +1,54 @@
+# 2.3 · The player
+
+One job per Claude Code session, in order. Inspected [main at 96b1c200f634e20b496dfa49aac2083bbfe34bbe](https://github.com/sonomaserena/where-stars-hatch/tree/96b1c200f634e20b496dfa49aac2083bbfe34bbe) (27 December 2026). All lines below use that revision. Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
+
+[Build plan L81](build-plan.md#L81) is **Partly built**. Serena confirmed this body in her private garden. [D-148](decisions.md#L1492)’s switch instructions, the planting handoff and the row’s old Test room wording are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
+
+**Locks for all three jobs** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
+
+- `render/felt-yarn.js:18–36` — bump/AO/sheen gloss for felt 1.8/1.5/.35, yarn .68/.7/.43. Gloss .12, metalness 0, fuzz glow 1.15, grain 5.32. Back light [1,.88,.76] at .75. Keep `core/you.js:3–7` size 1.7/1.9, knit glow [.60,.43,.47], hollow [.50,.34,.41], garden dye [1.06,1,.9].
+- `render/felt-skin.js:13–19,125–126,186–191,206` — K .42, 15,000 fibres, deep factor min(1,luminance/.70), dusk dim/warm 1.35/.75, lamplit [1.05,.99,.95]. Keep sewn eyes, thread and fibre rules.
+- `render/playcanvas.js:255–263` — SOFT day [1,.92,.85] intensity .5 height −.35, night [1,.84,.68] .75/+.35. Keep the existing fade. Stage L168–175 key/fill/ambient by day .75/.6/[.8,.78,.76], night .68/.55/[.6,.61,.72].
+
+**Each session** — follow current AGENTS.md and governance/making-art.md. Run `node .claude/hooks/check-changes.mjs` once from root. For named tests it misses, use `cd game` then `node --test test/NAME.test.js` with the missing files. Update row 2.3 with that job. All new iPhone outcomes below are unconfirmed until Serena reports back. No paid calls.
+
+## 1 · Seven more tones, Deep first
+
+**Match** [CH-10-player-base-and-skin-tones.png](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) for colour and blush. Follow [doll-skin.md](doll-skin.md) and [skin.md](../asset-foundry/felt-yarn-character/references/skin.md) for the accepted loose wool. Ignore the coarser grain on the two darkest swatches.
+
+1. In `core/you.js:4` add a tone lookup beside `TONE`. Reuse `look/textileRegistry.js:43` **SKIN_TONES** in sheet order. Prove Deep (#895537) before fitting the other six. Use the forehead comparison from `asset-foundry/felt-yarn-character/scripts/skin.py` on a scratch copy. The hexes are targets. The seven fitted RGB triples are **unconfirmed**. Keep Very light [.965,.79,.656] exactly (`experiments/felt-player/player.json:162–168`).
+2. In `app/main.js:331–338` (`begin`, newBody callback) pass the selected tone **and matching baked colour** to `loadResident` (`render/playcanvas.js:419,433`). `feltSkin` (`render/felt-skin.js:121–152`) reads RGBA from `assets/residents/player-skin.bin`. TONE alone leaves pale skin under darker fibres. For this player only, use `unpack/pack` (L260–272) to redye a copy’s RGB once before loading. Preserve alpha, weights, geometry, cheek and nose detail. Fit against daylight, with deeper rose on dark cheeks. Bypass for Very light. Keep one model and skin download (`game/build.mjs:62–63`).
+3. **Test room** — restore **You → Your skin** with all eight string choices in `core/tryout.js:32–80,82–99` (`CHOICES`, `GROUPS`, `cleanChoices`). Very light first and fallback. Read `TRY?.skin` (main L64). Reuse `app/testroom.js:11–16,31–38`. Keep out of hatchling LOOKS and real saves.
+
+**Tests** — extend `you` and `tryout` for all eight, stale keys and shuffle isolation. Extend `felt-skin` to check face and hands change together, source bytes unchanged. Run those plus `voice`.
+
+**Serena’s iPhone** — at the Angler’s dock compare Deep and Very light at noon, late afternoon, sunset, dusk and night. No ash, grey hands, lost smile or pale glare. Check all eight in motion, then return to the unchanged garden.
+
+## 2 · Close around an apple and let go
+
+**Match** [CH-10-identity-turnaround-r01.png](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png), especially Reach and the round hand at the cuff. Exact grip angles are **unconfirmed**. Keep the shared locks and job 1 dye.
+
+- In `experiments/resident-rigs/`, `player.json:13–15` gives both hands Fingers, Thumb and an unweighted Grip marker. Verified in `assets/residents/player.glb`. Use `move.py:61–78` (`reach/hold`, mirrored hand-local 88° curl and 38° thumb at full grip) to derive poses beside `APPLE` in `core/you.js:8–9`. Study `juniper_moves.py:14–18` for graded curl. Juniper has individual fingers.
+- Keep `core/props.js:173–182` CARRY arms and apple, `app/main.js:338–342` Hand.R attachment and YOU.APPLE offset. Moving it to Grip.R would require a new offset. In `draw` (main L702–712), after play/live, blend **from a fixed open pose** to grip with eased P.carry. Reuse `render/playcanvas.js:214–220` puppet.hold with the computed pose at full weight. Write the open endpoint on release. Repeated blending from current rotation sticks because only KneelDown and Plant key these joints. Preserve those clips (`player_moves.py:17–31`) and gate on the loaded new body.
+- **Test room** — add You → Hands (normal, open, hold apple, repeat grip/release) in `core/tryout.js:32–93`. Drive `drawOrchard` (main L448–461) and draw from one override. Normal follows `core/game.js:1881` buildFrame’s frame.player.holding. Leave orchard state alone.
+
+**Tests** — extend and run `you` for both sides, repeated release and frame-rate independence, `tryout` for defaults, `orchard` L60–82 through give (game L792,836). Measure held contact within .02 throughout per [bones and movements](../asset-foundry/make-a-resident/references/bones-and-movements.md).
+
+**Serena’s iPhone** — pick up an autumn windfall, walk, jog, give it away, repeat. Thumb meets fingers around the fruit. No floating, piercing, cuff gap or stuck fist. Kneel and pat still work.
+
+## 3 · Your own Look Closer page
+
+**Match** the [CH-10 turnaround](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png) all around and [CH-10-expressions-r01.png](../concept-art/wardrobe/CH-10-expressions-r01.png) on tap. Keep all locks above. [Spotlight rules](game-design.md#the-spotlight-stage) call for appearance only.
+
+- Add a visible player hit to `core/game.js:756–775` targets. In `app/main.js` route `bindInput` L1499 (550 ms hold) and `tapAt` L1591–1598 to direct opening and a Look closer offer respectively. Adapt `offerCloser` L843–850 without its birth check. Protect nearby taps, dragging and hidden states.
+- In `openCloser` L960–972 branch on player before the hatchling fallback. Require the prepared player (L336–338 already includes it on stage), reuse `closer:preview` (game L913), label the stage. Player voice is **unconfirmed**. Guard arrival and tap calls (L971,1254) against a missing cue.
+- Dispatch from `spotTick` L1005–1014 and `renderNotes` L1122–1128. Model new functions on `juniperStage/juniperNotes` L1094–1106. Reuse parts.player, Idle/Greeting, `spotCamera` L1035–1041 and `bindCloser` L1220–1254. Measure the player’s face framing. Hide props. Show only current visible features, never birth data, charts, names from saves, stats or edit controls. In `closeCloser` L990–997 restore YOU.SIZE, visibility, pose and prop state before resuming draw.
+- **Test room** — add a separate player Start in `core/tryout.js:79`. In main’s `setUpTestRoom` enter callback L1748–1753 wait for L338 readiness and the first lit frame. Skip failed loads and offline fallback. Keep hatchling Start and egg/waking guards.
+
+**Tests** — run `tryout`, `game`, `lens` and `voice`. Add player hit and privacy assertions, then browser-check slow loading and reopening another character.
+
+**Serena’s iPhone** — tap or hold yourself, turn 360°, pinch from boots to stitches, tap for a reaction, swap parchment/indigo. Check Deep, reduced motion and mute. Close back to the same place and apple, without a jump or duplicate.
+
+**Paste to start job 1**
+
+> Read current main AGENTS.md and design/handoff-player.md in sonomaserena/where-stars-hatch. Build only job 1 of 2.3. Prove Deep first, then finish all eight on the new body and restore Your skin. Keep the locks, spend no credits, run focused checks and tell me what to try on my iPhone. Stop before job 2.
