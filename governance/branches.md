@@ -75,7 +75,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/zealous-shannon-di8fbc` | `f5e37fccc9d3d101fd10ff30d15dc25917081239` | Included in main |
 | `codex/garden-doll` | `71aab5b059f303648850f24ab04a936cce90696c` | Doll preview included in the deployed branch. Retain pending integration. |
 | `codex/gardener-dialogue` | `0916a0eed3ca4d30529d16c268fb6e9907bcd313` | Conversation poses included in the deployed branch. Retain pending integration. |
-| `lookdev-pbr` | `9bd4a7380841aa8a13acd487b2d1229583fee838` | Active private room. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
+| `lookdev-pbr` | `28614b706e8e31c8afd606da94b6494a67856b66` | Active private room. Juniper look-dev round 1 is on this branch. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
 | `observatory/obs-002` | `36b4d0626bfa5f23f385229a4eb470cf738112ac` | Separate history, retain for owner review |
 
 ## Ongoing ownership

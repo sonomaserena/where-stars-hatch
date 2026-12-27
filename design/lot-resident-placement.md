@@ -4,7 +4,7 @@
 
 Keep all nine D-129 centres. Use the existing Moon Garden and orchard. A home anchor is where a routine starts or resumes. Residents may leave, visit another anchor or be away altogether. Only the Nest is a resident house.
 
-The centres, radii and existing routines below come from the game. **Proposed for blockout** are the approach directions, spurs, building limits, new standing marks and meeting rules. They let the builder test placement before fitting a rig. Serena has yet to choose the final layouts and encounters.
+The game supplies the centres, radii and existing routines. Use the approach directions, spurs, building limits, standing marks and meeting rules below for implementation.
 
 ## Set out the lots
 
@@ -52,15 +52,15 @@ This checks ground routes through existing scenery. Bush placement uses inCleari
 
 On each new lot place the host at A (−0.8,1), visitor at B (+0.8,1) and player approach at P (0,2). A and B face one another during a meeting. Otherwise face the player on approach. Both are about 1.28 m from P. All 27 marks cleared existing obstacle and proxy edges by at least 1.73 m. Start with a 0.25 m idle radius around A or B, returning to the mark before a paired clip. Travel uses the path network, independent of this small idle range. Keep P and the central lane free. Do not place two people on one mark.
 
-[Living Rhythm §5](living-rhythm.md#5-residents-comings-and-goings) sets routine themes. The table gives a proposed first shared scene for each new host. Each lowercase key is also the Hearthspeech ID. Use the host's A for work, B for the named guest and P for Talk. Reuse listed scenery where available. Future props are fitting targets pending asset review.
+[Living Rhythm §5](living-rhythm.md#5-residents-comings-and-goings) sets routine themes. The table gives the first shared scene for each new host. Each lowercase key is also the Hearthspeech ID. Use the host's A for work, B for the named guest and P for Talk. Reuse listed scenery where available. Future props are fitting targets pending asset review.
 
 | Host and home | Frequent stops and timing | First meeting and dressing |
 |---|---|---|
 | mothkeeper · lanternwood | Evening and night, rest or away by day. Visit the Hollow ring | Fern at B observing moths. Keep luminous planting behind them |
 | mallow · bakery | Prep, counter, rest, orchard errands | Juniper at B with apples. Counter faces A, keep delivery basket off lane |
 | bramble · workshop | Bench, material trips to Grove, breaks | Fern at B with gathered wood. Bench and tool sweep behind threshold |
-| fern · mushroomHollow provisionally | Fairy ring, Grove, weather-linked woodland outings | Clover at B. Reuse BOT-037 fungi modules around an open sightline. Allow selected evenings with moths |
-| clover · whisperingGrove provisionally | Short daylight nature walks to Hollow, then rest | Fern at B. Use fern clusters and a drawing stop clear of the lane |
+| fern · mushroomHollow | Fairy ring, Grove, weather-linked woodland outings | Clover at B. Reuse BOT-037 fungi modules around an open sightline. Allow selected evenings with moths |
+| clover · whisperingGrove | Short daylight nature walks to Hollow, then rest | Fern at B. Use fern clusters and a drawing stop clear of the lane |
 | wisp · moonmirror | Celestial conditions, irregular returns. Quiet observation at A | Mothkeeper at B only when both present. Keep the viewing axis open |
 | nettle · nettlesGate | Selective visits, retreat through gate | Mallow at B for a delivery. Hedge, gate and glimpsed wall with window box only. Provide a clear exit behind the gate |
 | peregrine · farMeadow | Music visits, picnic stop, multi-day absences | Cartographer at B. Place picnic things behind the performers, leave room for the instrument |
@@ -69,7 +69,7 @@ On each new lot place the host at A (−0.8,1), visitor at B (+0.8,1) and player
 ### Keep the two existing places
 
 - **gardener** — [Moon Garden](../game/src/core/moonGarden.js) SITE at cottage offsets (−6.70,7.60), turn 0°, scale 1. Bed radius 2.15, diameter 4.30, room diameter 6.70. Keep the west-facing bench free. Use MOON_GARDEN and [gardener.js](../game/src/core/gardener.js) standing/STANDS, with no random jitter. Start kneeling 195°/2.47 m, water 120°/2.47, tray 150°/2.47, rest facing out 210°/2.32. Follow PATH 2.62. Reuse fitted trowel, can and tray. Omit winter watering. Preserve the current radial Talk approach from the cottage side via open grass. Pause visits during tool transitions. Poor-weather shelter is a design goal. Do not add planting here.
-- **juniper** — PLACES.orchard at fromLatLon(8,235), on the loop. Use ORCHARD.at with +z toward cottage. No separate circular reservation. Preserve four trees at x ±1.75, z 0.55 and 2.65, their 0.95 shake offsets, basket (−1,1.6), bench (1.05,1.6), fences and future music box (−2.35,1.6). Proposed daytime home (−1,−0.6), guest Mallow (1,−0.6), player (0,−1.5). Keep idle within 0.20 m. Face the basket when working. Visit (0,1.6) briefly for gathering, yielding to through traffic. Reuse orchard fruit and basket, avoid duplicating props. Take the loop to the bakery spur for errands. Reconcile with Claude's fitted poses before moving anything.
+- **juniper** — PLACES.orchard at fromLatLon(8,235), on the loop. Use ORCHARD.at with +z toward cottage. No separate circular reservation. Preserve four trees at x ±1.75, z 0.55 and 2.65, their 0.95 shake offsets, basket (−1,1.6), bench (1.05,1.6), fences and future music box (−2.35,1.6). Daytime home (−1,−0.6), guest Mallow (1,−0.6), player (0,−1.5). Keep idle within 0.20 m. Face the basket when working. Visit (0,1.6) briefly for gathering, yielding to through traffic. Reuse orchard fruit and basket, avoid duplicating props. Take the loop to the bakery spur for errands. Reconcile with Claude's fitted poses before moving anything.
 
 ## Wiring and release checks
 
@@ -79,9 +79,14 @@ On each new lot place the host at A (−0.8,1), visitor at B (+0.8,1) and player
 4. Put authored lines beside GARDENER in core/content.js. Pass the row key as voice through the speech card, speaker, teller and spoken lifecycle. Match it in [hearthspeech.js](../game/src/core/hearthspeech.js) residents and [main.js](../game/src/app/main.js) createSpeech, playCall and closerFor. Add live actor loading and facial timing following loadResident and gardenerAct. Switch speaker per line. Keep unbuilt voices in Test room. Follow the [voice revision](hearthspeech-voice-pass.md), including Wisp's retained recording and iPhone listening review.
 5. Preserve existing Birdsong, Angler and Button routines. Test day, dusk, night, wet weather, winter, absence, simultaneous arrivals, a player blocking P and save/reopen. Walk each approach both ways on device. Check camera, tool reach, subtitles, voice and frame rate before graduating each resident.
 
-## Decisions for Serena
+## Build order and placement decisions
 
-- [Build plan](build-plan.md) and D-132 put Gardener acceptance and iPhone performance first, then Juniper. Pilcrow proposes Lanternwood, Bakery, Workshop, Grove, Hollow, Moonmirror, Gate, Meadow and Railway after that. Confirm order before commissioning work. Fit the place before its resident. Recheck the four early sculpts against current approval records.
-- Pilcrow pairs Fern with Grove and Clover with Hollow. Living Rhythm explicitly puts Fern in Hollow and woodland, and gives Clover short outings without a fixed base. The provisional table prioritizes Fern's ring encounters. Swap the two host assignments if desired and retain both visiting routes.
-- Confirm the railway lookout as a Cartographer stop. [Midnight Railway](midnight-railway.md) leaves track geometry and portal scale unresolved. The measured spur is pedestrian access only. The Wandering Path is a route for encounters and consumes no extra lot.
-- Approve final frontages, building depths, guest pairings, idle ranges, schedule windows, cooldowns and any shelter or departure scenes after blockout. No new clock times or dialogue are established here.
+Follow the [build plan](build-plan.md) through Gardener acceptance, iPhone performance checks and Juniper. Then build Lanternwood, Bakery, Workshop, Whispering Grove, Mushroom Hollow, Moonmirror, Nettle’s Gate, Far Meadow and Railway in that order. Fit each place and its host together. Enable a visit once both residents and the destination are live. Until then, run the host’s solo routine.
+
+**Fern starts in Mushroom Hollow.** Living Rhythm ties Fern to fungi, weather and evening encounters at the fairy ring. Keep the ring as their regular work site. Send Fern to Whispering Grove for woodland gathering and visits with Clover.
+
+**Clover starts in Whispering Grove.** The Grove has a 5.56-second walk to the loop at player speed, compared with 22.01 seconds from the Hollow. That gives Clover a short daytime route for drawing and observing plants. Use Clover’s drawing stop in the Grove or Fern’s ring in the Hollow. Choose one host per visit so the two never set off to find each other at the same time.
+
+**The Cartographer starts at the railway lookout.** Use railway A as the map stop and the pedestrian spur to the home bend as the start of the surveying round. Keep the map stop available even when no train runs. Place the [Midnight Railway](midnight-railway.md) track and portals behind the meeting area. Fit the rolling stock and portal openings together before locking the track. Keep A, B, P and the approach outside the train’s swept area. The Wandering Path uses the walking network for chance meetings and needs no additional lot.
+
+Use the listed frontages, footprint limits, idle ranges and guest pairings. Fit building depth to the actual mesh within the envelope. Use the routine conditions above and existing dialogue cooldowns. Allow one shared scene per pair per visit. When a resident leaves, clear their prompt and release both marks before resuming solo routines.
