@@ -2,6 +2,8 @@
 
 After [Whispering Grove](04-whispering-grove.md), build the Hollow and fit Fern at the fairy ring. Moonmirror follows. [Approved placement](../lot-resident-placement.md) makes the Hollow Fern’s home base. The ring dimensions and scene sequence below are blockout proposals.
 
+[Five-lot dimensional check](../lot-fit.md) · Use the local positions below for blockout. All dimensions are in metres.
+
 ## Art references and fit
 
 LM-07 supplement r01: [Upstairs and downstairs](../../concept-art/places/LM-07-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-07-supplement-r01-page-2.png) · [Looking up, looking down](../../concept-art/places/LM-07-supplement-r01-page-3.png)
@@ -36,9 +38,9 @@ Face the **first turn** q. Use f = norm(q − n·dot(q,n)), right = cross(n,f). 
 
 ## Ring and sightlines
 
-- Keep permanent solids inside x² + z² ≤ 2.50² and z ≤ −0.30. Try a BOT-037 ring centred at (0,−1.35), outer radius 0.95 including caps. It reaches z = −0.40 at the front and radius 2.30 at the back. Keep the front caps low and the central sightline open. Check the actual mesh bounds before dressing the rim.
+- Put the broken ring at (−1.04,−1.25), outer radius 0.95 including caps, and the 2 m stump at (+1.04,−1.25), height 0.60. Their bounds leave 0.13 between them. Keep that gap decorative. Approach from the open front. Use a 0.70 thick fallen log along x from −0.55 to +0.55 at z −2.65 with rounded ends adding 0.35 each. Outer limit 3.06. Keep the low bank outside the sightline. Treat the 0.90 drop as the shared woodland relief, not an extra pit below the Grove’s bank.
 - Fern A (−0.8,1), Clover B (0.8,1), player P (0,2). Allow 0.25 idle travel, biased outward with a basket. Face P solo. Return to marks and face one another before paired speech.
-- **Kneeling trial.** At A the nearest outer edge is about 1.53 m away. Aim for a cap on the left flank. From the ring centre move along the unit direction (−0.8,0.6) by the outer radius plus measured kneeling reach. This keeps the actor origin at x ≤ −0.76. Check knee, brim and basket clearance against every adjacent cap. Keep this movement outside the player approach and adjust for the basket width. Return to A for Talk.
+- **Kneeling trial.** A is 1.31 from the nearest edge. Approach a visible front cap along x = −1.04, stopping at z = −0.30 plus measured kneeling reach. Check knees, hat, adjacent caps and basket. Put down the basket on the outer side before leaning. Return to A for Talk.
 
 ## Sheets and inventory
 

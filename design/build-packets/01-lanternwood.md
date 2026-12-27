@@ -2,13 +2,15 @@
 
 Build LM-02 first, then fit CH-19 on site. Follow [phase 6.2](../build-plan.md) for graduation order. Serena confirmed all existing resident sculpts are approved. Use the existing Mothkeeper sculpt. This packet covers implementation and leaves playtest results open.
 
+[Five-lot dimensional check](../lot-fit.md) · Use the local positions below for blockout. All dimensions are in metres.
+
 ## Art references and fit
 
 LM-02 supplement r01: [The wood from the other side](../../concept-art/places/LM-02-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-02-supplement-r01-page-2.png) · [A night in the wood, and a winter](../../concept-art/places/LM-02-supplement-r01-page-3.png)
 
 Mothkeeper CH-19 [turnaround](../../concept-art/characters/CH-19-identity-turnaround-r01.png) and [expressions](../../concept-art/characters/CH-19-expressions-r01.png)
 
-Keep the original LM-02 composition. Encircle the open grass with flat rosy stepping stones. Space six star-glass lanterns on crooks around the ring, with Glowbells at its edges. Face the sage bench toward the path. From the grass, look up through the canopy gap and verify an unobstructed view of the stars. The 5 × 2 m trial bounds only the rear group. Walk the complete ring and preserve the lawn for stargazing. Check each solid fitting against the approach and the build envelope before locking the layout.
+Keep the original LM-02 composition. Encircle the open grass with flat rosy stepping stones. Space six star-glass lanterns on crooks around the ring, with Glowbells at its edges. Face the sage bench toward the path. From the grass, look up through the canopy gap and verify an unobstructed view of the stars. Walk the complete ring and preserve the lawn for stargazing. Check each solid fitting against the approach and the build envelope before locking the layout.
 
 Check ordinary daylight with lights off, then dusk with lanterns and Glowbells lit. In winter keep the evening lights, hide moths and suppress moth-specific lines. Count the six fixed lanterns separately from the Mothkeeper’s carried prop.
 
@@ -19,7 +21,8 @@ All trial dimensions, reaches and sightlines need in-game verification. Defer ph
 From [placement](../lot-resident-placement.md) at f713caf, in metres. Read n = SITES.lanternwood.n (normalized [0.1087, −0.8373, 0.5359]). Face q = legs[1].points[29] on dock → hill. Use f = norm(q − n·dot(q,n)), right = cross(n,f). Map (x,z) to norm(15n + x·right + z·f) and sample groundRise for each foot.
 
 - Direct great-circle spur to q, 6.87 m or 6.81 s walking. Reverse to enter. Preserve a 1 m central lane. Clearing radius 4.60 m, nearest reserved edge gap 5.80 m to Whispering Grove.
-- Frame the woodland behind (0,−0.30). Keep all solid projections at z ≤ −0.30 and x² + z² ≤ 3.70². A trial 5 × 2 m group centred at (0,−1.30) reaches 3.40 m at its far corners. Include branches and hanging fittings in the measurement.
+- Centre the 6 × 4.5 grass oval at (0,0). The 0.90 walking strip takes the outer span to 7.80 × 6.30. Keep the entire circuit flat and walkable. Replace the rear block with six crooks at (±4.10,0) and (±2.45,±2.95), allowing 0.10 base radius. Centre the 1.90 × 0.60 bench at (0,−3.60), facing +z. Outer ground limit 4.20. Fit trees outside the circuit and test real trunks before adding them.
+- Use 2.70 posts, 0.45 lanterns with bases at 2.00, 0.60–1.00 Glowbells and a 0.50 seat. The nominal head margin is 0.30 above a 1.70 doll. Turn hooks away from tall hats and the Mothkeeper’s moving pole. Leave a 4 m opening above the centre and check the seated view.
 - Host A (−0.8,1), Fern B (0.8,1), player P (0,2). Face P solo, each other when paired. Allow 0.25 m idle motion, then recenter. At the inward limit only 0.05 m separates the actor origin from the lane edge. Bias idle outward if the coat or pole enters the lane. Test body widths before dressing the foreground.
 
 ## Sheets and inventory

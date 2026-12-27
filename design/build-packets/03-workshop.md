@@ -2,6 +2,8 @@
 
 After [Little Bakery](02-bakery.md), fit the open-front Workshop and CH-21 together. Whispering Grove follows. [Serena’s approvals](../approvals.md) cover the placement, all existing meshes and sculpts, and revised voices. The blockout dimensions and scene sequencing below are proposals for the builder.
 
+[Five-lot dimensional check](../lot-fit.md) · Use the local positions below for blockout. All dimensions are in metres.
+
 ## Art references and fit
 
 Use LM-04 as legacy modular guidance. It establishes no finished Workshop mesh. Fit the actual alcove to the approved Bramble sculpt. Verify the apron and tool sweep through the full bend and recovery, then check wood-to-ear contact without stretching the arm. Keep the player outside the open front.
@@ -12,13 +14,13 @@ All trial dimensions, reaches and sightlines need in-game verification. Defer ph
 
 Use [placement](../lot-resident-placement.md) and [world.js](../../game/src/core/world.js). Units are metres.
 
-- Read n = SITES.workshop.n, normalized from (−0.0334, −0.2787, −0.9598). Face q = legs[2].points[21] on hill → orchard. Direct shorter great-circle spur, 4.88 m or 4.83 s walking. Reverse to arrive. Radius 3.80, diameter 7.60, nearest reserved edge Far Meadow 5.66 away.
+- Read n = SITES.workshop.n, normalized from (−0.0334, −0.2787, −0.9598). Face q = legs[2].points[21] on hill → orchard. Direct shorter great-circle spur, 4.88 m or 4.83 s walking. Reverse to arrive. Radius 3.80, diameter 7.60, nearest reserved edge Bakery 5.23 away.
 - Use f = norm(q − n·dot(q,n)), right = cross(n,f). Map (x,z) to norm(15n + x·right + z·f) and sample groundRise for each foot. Keep a 1 m wide central approach clear.
 - The [game design](../game-design.md) calls for a shallow open front. Players see the work from outside. Keep the player collision boundary at the threshold (0,−0.30), without an Enter prompt. Give Bramble a clear route out to A.
 - Fit every permanent projection inside x² + z² ≤ 2.90² and z ≤ −0.30. Try a 3.20 wide × 2.00 deep envelope centred at (0,−1.30). Rear corners reach 2.80, leaving about 0.10 radial margin including any trim. Measure the eaves before fitting walls.
 - Bramble A (−0.8,1), Fern B (0.8,1), player P (0,2). A and B are 1.60 apart and each is about 1.28 from P. Allow at most 0.25 idle travel, biased away from the lane. Return to marks before paired speech. Face P solo or one another when paired.
 
-**Bench trial.** Put the workpiece near (−0.8,−1.20) with Bramble side-on so the hands show from P. That point allows 0.90 forward travel to the threshold and 0.80 to the left edge of the trial block. Trace the outermost tool tip and elbow through the whole stroke, including recovery. Deduct posts and actual wall thickness from clearance. Rotate or shift the bench if the tool crosses the front plane or the apron catches the exit. Set height from the posed hands. Put down the tool before walking out. A is for conversation.
+**Bench trial.** Put the workpiece near (−0.8,−1.20) with Bramble side-on. The limiting distances to the trial shell are 0.80 left, 0.90 forward and 1.10 back. A 0.70 radius tool sweep leaves just 0.10 on the left before subtracting wall thickness. Measure elbow and tool tip together. Rotate or shift the bench if they exceed the budget. Leave the central exit open when the tool is down. Test a 2.10 clear lintel against a 1.70 doll and Bramble’s actual cap and carried log. LM-04 supplies no measured finished shell here.
 
 ## Sheets, meshes and props
 

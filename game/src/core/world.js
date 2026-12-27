@@ -29,7 +29,7 @@ const LOOP = ['cottage', 'dock', 'hill', 'orchard', 'cottage'];
 // Room kept for the places still to come (D-129), each as wide as its approved sheet makes it, `r` metres from its middle to its edge.
 // Until one is built its spot is an open clearing. The Moon Garden goes beside the cottage, and the Wandering Path is a path
 export const SITES = {
-  bakery: { n: v.norm([0.5276, 0.6283, 0.5718]), r: 3.8 },
+  bakery: { n: v.norm([-0.2510, 0.5100, -0.8227]), r: 3.8 },
   workshop: { n: v.norm([-0.0334, -0.2787, -0.9598]), r: 3.8 },
   lanternwood: { n: v.norm([0.1087, -0.8373, 0.5359]), r: 4.6 },
   whisperingGrove: { n: v.norm([0.8391, -0.2357, 0.4903]), r: 4.4 },
@@ -78,7 +78,11 @@ export const pathDistance = (p, list = legs) => {
 };
 const asPlanted = p => pathDistance(p, ways);
 const placeDistance = p => Math.min(...Object.values(PLACES).map(q => dist(p, q)));
-const inClearing = (p, room = 0) => Object.values(SITES).some(s => dist(p, s.n) < s.r + room);
+// Preserve the original seed sequence and subsequent garden adjustments. Changing the
+// rejection areas here would reshuffle planting everywhere. Move the affected plants last.
+const oldBakery = v.norm([0.5276, 0.6283, 0.5718]);
+const plantedSites = Object.values({ ...SITES, bakery: { n: oldBakery, r: 3.8 } });
+const inClearing = (p, room = 0) => plantedSites.some(s => dist(p, s.n) < s.r + room);
 
 // a frame standing on the planet at unit point n, turned by heading
 export function frameAt(n, heading = 0) {
@@ -643,6 +647,19 @@ export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
   OBSTACLES.push(...late);
   makeRoomForTheNest(); makeRoomForTheCottage(); standWaymarks(); makeRoomForTheMoonGarden();
+  // Move only the two trees and three bushes in the new bakery footprint into the vacated clearing.
+  const former = frameAt(oldBakery, 0);
+  const transplant = (plants, radius, offsets) => {
+    const moved = plants.filter(t => dist(t.n, SITES.bakery.n) < radius);
+    if (moved.length > offsets.length) throw new Error('Recheck planting at the bakery');
+    moved.forEach((t, i) => {
+      const base = OBSTACLES.find(o => o[0] === t.n);
+      t.n = groundFrame(former, ...offsets[i]).u;
+      if (base) base[0] = t.n;
+    });
+  };
+  transplant(TREES, 4.4, [[-1.5, 0], [1.5, 0]]);
+  transplant(BUSHES, 3.9, [[0, 1.7], [-1, -1.7], [1, -1.7]]);
   // plain round stand-ins, for a page that has no trees of its own or hasn't got them yet
   const plain = { woodland: P.leaf, whispering: P.leaf2, cloudblossom: P.blossom, moonleaf: P.lavender, willow: P.lavender, apple: P.leaf2, mitten: P.fir, nightcap: P.fir };
   const roundTree = t => {

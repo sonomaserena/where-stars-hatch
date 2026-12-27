@@ -78,6 +78,12 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `lookdev-pbr` | `28614b706e8e31c8afd606da94b6494a67856b66` | Active private room. Juniper look-dev round 1 is on this branch. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
 | `observatory/obs-002` | `36b4d0626bfa5f23f385229a4eb470cf738112ac` | Separate history, retain for owner review |
 
+## Additional head observed at f5c01c19
+
+| Branch | Pinned tip | Disposition |
+| --- | --- | --- |
+| `claude/wonderful-cannon-j0habo` | `1fa903946a4515c494ce93ebc5b6ade324653394` | Claude’s separate garden work through D-152, including phone memory changes. Retain for its owner. The lot-fit pass leaves its 21 branch-only commits untouched. |
+
 ## Ongoing ownership
 
 The private release workflow (`.github/workflows/deploy.yml`, D-037 in the playable-slice lineage) reached main on December 10, 2026 by a full-history merge of `claude/fox-budling-concept-redesign-ak2d1i`, so main now contains the live build tagged `deployed` and its ancestry guard holds. Pushes to main that change `game/` or the budling models deploy to the private Worker behind the unchanged gate. Before that merge, main's game files equalled that branch's `da08c9a` plus main's own sky, decoration and expression changes, which the merge keeps. The Bunny Budling is accepted, and the remaining budlings are on hold at the founder's request. The remaining closed refs can be cleaned up only after their referenced artifacts and any external dependencies are accounted for and destructive cleanup is authorized.

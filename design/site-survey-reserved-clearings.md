@@ -1,5 +1,7 @@
 # Reserved clearings — site survey (D-129)
 
+**Historical survey.** The [new fit and walk audit](lot-fit.md) supersedes the Bakery position, affected gaps and travel estimates below. Use the [current placement table](lot-resident-placement.md) for implementation.
+
 Surveyed by Pilcrow (Muse), 2026-12-26, from `game/src/core/world.js` (`SITES`, `PLACES`, `RADIUS = 15`) and `game/src/core/math.js` (`fromLatLon`). All distances are arc metres on the planet surface. Doll is 1.7 m; walk speed 1.01 m/s, jog 2.0 m/s. Moon Garden diameter 4.3 m and cottage plot diameter 11.8 m (`cottageLot.js` EDGE 5.9) are the scale references.
 
 ## Verdict

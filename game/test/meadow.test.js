@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPlanet, buildDecor, pathDistance, dist, OBSTACLES, TREES, RADIUS, NEST, groundRise, SITES, PLACES } from '../src/core/world.js';
+import { buildPlanet, buildDecor, pathDistance, dist, OBSTACLES, TREES, BUSHES, COTTAGE_DOOR, RADIUS, NEST, groundRise, SITES, PLACES } from '../src/core/world.js';
 import { onStep } from '../src/core/nest.js';
 import { plantMeadow, inSight, share, PATCHES } from '../src/core/meadow.js';
 import { v } from '../src/core/math.js';
@@ -52,4 +52,14 @@ test('every place still to come has its clearing, with room to walk between (D-1
     for (const o of all) if (o.n !== s.n) assert.ok(dist(s.n, o.n) - s.r - o.r > 3, name + ' is too near something: ' + (dist(s.n, o.n) - s.r - o.r));
     for (const t of TREES) assert.ok(dist(t.n, s.n) > s.r, 'a tree in ' + name); assert.ok(pathDistance(s.n) > s.r + 0.8, 'the path runs through ' + name);
   }
+});
+
+test('the Bakery is beyond the cottage steps, with room for the full frontage and a walk from the orchard', () => {
+  const { n, r } = SITES.bakery;
+  assert.ok(dist(n, COTTAGE_DOOR) > 20);
+  assert.ok(dist(n, PLACES.orchard) < dist(n, PLACES.dock));
+  assert.ok(r >= 3.5);
+  for (const t of TREES) assert.ok(dist(n, t.n) > r + 0.6);
+  for (const b of BUSHES) assert.ok(dist(n, b.n) > r);
+  for (const [p, radius] of OBSTACLES) assert.ok(dist(n, p) - radius > 3.5);
 });

@@ -2,6 +2,8 @@
 
 After [Lanternwood](01-lanternwood.md), set out LM-06 and fit CH-22 before moving on to Workshop. [Serena’s approvals](../approvals.md) cover all existing meshes and sculpts, the revised voices and the placement plan. Reuse them. The trial dimensions and scene cuts below are implementation proposals.
 
+[Five-lot dimensional check](../lot-fit.md) · Use the local positions below for blockout. All dimensions are in metres.
+
 ## Art references and fit
 
 LM-06 supplement r01: [Behind the half-door](../../concept-art/places/LM-06-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-06-supplement-r01-page-2.png) · [A bakery day](../../concept-art/places/LM-06-supplement-r01-page-3.png)
@@ -10,7 +12,7 @@ Mallow CH-22 [turnaround](../../concept-art/characters/CH-22-identity-turnaround
 
 Follow the [open-front design](../game-design.md). The player stays outside the half-door. Show the whole shallow alcove through the open upper half, with no Enter prompt or deeper interior. Keep the rounded cream and fieldstone body, golden knitted thatch, chimney, pink and cream awning, picture-only croissant sign and bench. Place the oven on the right under the chimney and the worktable at the back. Keep the neat pastries on the sill while Mallow offers the experimental tray over the half-door.
 
-**Resolve scale before dressing.** The [LM-06 proportions](../../concept-art/engine/plans/LM-06-supplement-r01.md) start with a 1.7 m doll, a 5.1 × 3 m body, 1.2 m alcove and 1.2 m sill and lower door. With the front at z = −0.30, a rectangular rear corner reaches 4.17 m from centre, outside the 2.90 m build radius. The 3.60 × 1.80 trial only tests clearance. Compare a doll-scale mockup with the actual rounded silhouette. Test the door swing, oven access, work stroke, tray reach and Juniper’s basket under the awning. If they conflict, review the site envelope and repeat path and neighbour checks before changing placement. Preserve the proportions and all signature props.
+**Scale.** Keep the [LM-06 proportions](../../concept-art/engine/plans/LM-06-supplement-r01.md). The old rear alignment needed 4.17 m at the corners. Move the building and meeting marks 1.45 m toward the spur, keeping the clearing centre and facing fixed. The full body and a 0.25 projection allowance now fit within 3.50 m. Confirm actual thatch and chimney bounds before export.
 
 All trial dimensions, reaches and sightlines need in-game verification. Defer phone benchmarks until [build-plan 8.8](../build-plan.md) resumes.
 
@@ -18,11 +20,11 @@ All trial dimensions, reaches and sightlines need in-game verification. Defer ph
 
 Use the [placement spec](../lot-resident-placement.md) and [world.js](../../game/src/core/world.js). All distances are metres.
 
-- Read n = SITES.bakery.n, normalized from (0.5276, 0.6283, 0.5718). From the centre go through q = norm(0.2552417, 0.7027606, 0.6640627) to legs[0].points[26] on the cottage–dock leg. Follow both shorter great-circle arcs in reverse on arrival. Keep the bend. Total 7.23 m, about 7.15 s walking.
-- Face the bend. Set f = norm(q − n·dot(q,n)), right = cross(n,f). Map local (x,z) to norm(15n + x·right + z·f) and sample groundRise at each foot. Clearing radius 3.80, cottage edge gap 3.67. Leave that gap open.
-- Keep every permanent solid including eaves, sign and counter within x² + z² ≤ 2.90² and z ≤ −0.30. Threshold (0,−0.30). Try a 3.60 wide × 1.80 deep envelope centred at (0,−1.20). Rear corners reach 2.77, leaving 0.13 radial margin. Shrink the block if projections exceed it.
-- Mallow A (−0.8,1), Juniper B (0.8,1), player P (0,2). Keep |x| ≤ 0.50 clear on approach. Face P solo and each other when paired. Recenter after idle motion of at most 0.25. Restrict inward sway if the carried silhouette crosses the lane.
-- Face the counter toward A. The nearest legal counter edge is **1.30 m from A**, beyond the idle allowance. For kneading, place Mallow inside the alcove at the back worktable, offset from its front edge by measured comfortable reach. Fit both palms to the work surface with feet planted. Release the work pose and use A for outdoor conversation and the inside of the half-door for tray service. Keep collision and prompts on the moving actor.
+- Read n = SITES.bakery.n, normalized from (−0.2510, 0.5100, −0.8227). From the centre go through q = norm(−0.5047796, 0.5771494, −0.6419472) to legs[3].points[18] on the orchard–home leg. Follow both shorter great-circle arcs in reverse on arrival. Keep the bend. Centre reference 7.71 m. On arrival stop at P after 4.32 m or the half-door after 6.56 m. From the cottage steps take HOME_BEND in reverse, then leg 3 back toward the orchard. Allow 26.3 seconds walking to P.
+- Face the bend. Set f = norm(q − n·dot(q,n)), right = cross(n,f). Map local (x,z) to norm(15n + x·right + z·f) and sample groundRise at each foot. Clearing radius 3.80, cottage edge gap 5.83, nearest reserved edge Nettle’s Gate 3.21. Leave that gap open.
+- Body x ±2.55, z −1.85 to +1.15. Reserve x ±2.80 and z −2.10 to +1.40 for roof and trim. Ridge 4.10, arch 2.50, lower door and sill 1.20. The 1.20 deep alcove runs from z −0.05 to +1.15. Keep the public stop at (0,1.15), never route through the body. Test a 1.16 × 0.50 bench at (−2.10,1.85), seat height 0.45. Keep door travel and oven tools out of the player lane.
+- Mallow A (−0.8,2.45), Juniper B (0.8,2.45), player P (0,3.45). Stay on the centreline from the bend to P, then branch to the marks. The public approach ends at the half-door. Keep a 1 m lane. Recenter before speech and bias idle motion away from bench and lane. Use (0,1.85) for a closer handover with Mallow inside the door. Check the tray against the upper panel, awning and player’s face.
+- The frontage is 1.30 from the line through A and B. For kneading, stand inside at the back worktable. Measure actual depth for the table, stance and oven door within the 1.20 alcove. Stagger oven and rolling actions if their sweeps overlap. Keep outdoor Talk at A and tray service at the half-door. Use the moving actor for prompts.
 
 ## Sheets and reusable pieces
 

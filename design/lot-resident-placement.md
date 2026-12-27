@@ -1,8 +1,8 @@
 # Lots and resident meeting places
 
-[Assignment](lot-resident-placement-spec-request.md) · main at b165eae · [World geometry](../game/src/core/world.js) · [Site survey](site-survey-reserved-clearings.md)
+[Assignment](lot-resident-placement-spec-request.md) · [current fit and travel audit](lot-fit.md) · [World geometry](../game/src/core/world.js) · [Site survey](site-survey-reserved-clearings.md)
 
-Keep all nine D-129 centres. Use the existing Moon Garden and orchard. A home anchor is where a routine starts or resumes. Residents may leave, visit another anchor or be away altogether. Only the Nest is a resident house.
+Keep eight D-129 centres and use the revised orchard-side Bakery. Use the existing Moon Garden and orchard. A home anchor is where a routine starts or resumes. Residents may leave, visit another anchor or be away altogether. Only the Nest is a resident house.
 
 The game supplies the centres, radii and existing routines. Use the approach directions, spurs, building limits, standing marks and meeting rules below for implementation.
 
@@ -11,7 +11,7 @@ The game supplies the centres, radii and existing routines. Use the approach dir
 Use metres on the 15 m sphere. Read each centre directly from SITES[key].n. These are the inputs to v.norm, in world XYZ order.
 
 ~~~
-bakery   0.5276, 0.6283, 0.5718
+bakery   -0.2510, 0.5100, -0.8227
 workshop   -0.0334, -0.2787, -0.9598
 lanternwood   0.1087, -0.8373, 0.5359
 whisperingGrove   0.8391, -0.2357, 0.4903
@@ -24,40 +24,40 @@ railway   -0.8107, 0.4612, 0.3607
 
 The join column gives two zero-based indices into legs[leg].points[sample] in world.js. Leg 0 goes from cottage to dock, 1 dock to hill, 2 hill to orchard, 3 orchard to the cut and 4 around the house on HOME_BEND. Expose those samples from the path builder. Using ways for the last bend would send walkers through the house.
 
-Walk from centre through the listed XYZ turns in order to the join. Normalize every turn and interpolate each segment along the shorter great circle. Reverse for arrivals. The front of each lot looks toward its first turn, or the join for a direct spur. With n the centre and q that first target, use f = norm(q − n·dot(q,n)), right = cross(n,f). Local (x,z) maps to norm(15n + x·right + z·f). Sample groundRise there for feet. Face entrances along +z. Keep this frame fixed when dressing the lot.
+For setting out the route, measure from centre through the listed XYZ turns in order to the join. Normalize every turn and interpolate each segment along the shorter great circle. Reverse for arrivals. The front of each lot looks toward its first turn, or the join for a direct spur. With n the centre and q that first target, use f = norm(q − n·dot(q,n)), right = cross(n,f). Local (x,z) maps to norm(15n + x·right + z·f). Sample groundRise there for feet. Face entrances along +z. Keep this frame fixed when dressing the lot.
 
 | SITES key | Radius / diameter | Build radius | Closest plot and edge gap | Cottage centre distance | Join | Spur m / walk s | Turns from centre |
 |---|---|---|---|---|---|---|---|
-| bakery | 3.8 / 7.6 | 2.90 | cot 3.67 | 13.37 | 0, 26 | 7.23 / 7.15 | 0.2552417, 0.7027606, 0.6640627 |
-| workshop | 3.8 / 7.6 | 2.90 | farMeadow 5.66 | 27.80 | 2, 21 | 4.88 / 4.83 | direct |
-| lanternwood | 4.6 / 9.2 | 3.70 | whisperingGrove 5.80 | 38.45 | 1, 29 | 6.87 / 6.81 | direct |
-| whisperingGrove | 4.4 / 8.8 | 3.50 | lanternwood 5.80 | 27.13 | 1, 21 | 5.62 / 5.56 | direct |
+| bakery | 3.8 / 7.6 | 3.50 | nettlesGate 3.21 | 15.53 | 3, 18 | 7.71 / 7.64 | -0.5047796, 0.5771494, -0.6419472 |
+| workshop | 3.8 / 7.6 | 2.90 | bakery 5.23 | 27.80 | 2, 21 | 4.88 / 4.83 | direct |
+| lanternwood | 4.6 / 9.2 | 4.20 | whisperingGrove 5.80 | 38.45 | 1, 29 | 6.87 / 6.81 | direct |
+| whisperingGrove | 4.4 / 8.8 | 3.85 | lanternwood 5.80 | 27.13 | 1, 21 | 5.62 / 5.56 | direct |
 | farMeadow | 5 / 10.0 | 4.10 | workshop 5.66 | 37.18 | 2, 29 | 7.30 / 7.23 | direct |
-| mushroomHollow | 3.4 / 6.8 | 2.50 | nettlesGate 5.78 | 17.59 | 1, 16 | 22.23 / 22.01 | 0.9591839, 0.2651726, 0.0982328 → 0.9373537, 0.247572, 0.2451046 → 0.8971037, 0.1218237, 0.4246928 → 0.8194157, 0.1358781, 0.5568618 → 0.7402861, 0.1961006, 0.643056 → 0.6781352, 0.1671091, 0.7156865 → 0.666755, 0.0715479, 0.7418347 |
+| mushroomHollow | 3.4 / 6.8 | 3.06 | nettlesGate 5.78 | 17.59 | 1, 16 | 22.23 / 22.01 | 0.9591839, 0.2651726, 0.0982328 → 0.9373537, 0.247572, 0.2451046 → 0.8971037, 0.1218237, 0.4246928 → 0.8194157, 0.1358781, 0.5568618 → 0.7402861, 0.1961006, 0.643056 → 0.6781352, 0.1671091, 0.7156865 → 0.666755, 0.0715479, 0.7418347 |
 | moonmirror | 3.6 / 7.2 | 2.70 | railway 6.47 | 29.60 | 1, 6 | 17.39 / 17.22 | -0.4434704, -0.3782608, 0.8125594 → -0.2826374, -0.2978398, 0.9118155 → -0.0717697, -0.1517324, 0.9858125 → 0.109964, -0.0557473, 0.992371 |
-| nettlesGate | 3.4 / 6.8 | 2.50 | workshop 5.70 | 17.32 | 3, 24 | 16.66 / 16.50 | 0.2120238, 0.5566636, -0.8032257 → 0.152014, 0.5921122, -0.791388 → -0.0653946, 0.6353374, -0.7694608 → -0.1862857, 0.6784566, -0.7106295 → -0.427805, 0.7431335, -0.5145245 |
+| nettlesGate | 3.4 / 6.8 | 2.50 | bakery 3.21 | 17.32 | 3, 13 | 21.79 / 21.58 | 0.0755907, 0.3727403, -0.9248517 → -0.1060129, 0.2419268, -0.9644857 → -0.327181, 0.2395892, -0.914084 → -0.4178749, 0.2712522, -0.8670656 → -0.5544631, 0.3647229, -0.7480294 |
 | railway | 3.6 / 7.2 | 2.70 | moon 0.32 | 16.37 | 4, 24 | 10.99 / 10.88 | -0.6498194, 0.7517966, 0.1119675 → -0.6265245, 0.7777457, 0.0507804 |
 
-Distances use world.dist, 15 × acos(clamped dot). Sum segments before dividing by WALK_SPEED (1.010036 m/s) or JOG_SPEED (2 m/s). Times cover the join to centre at steady speed. Cottage distances are direct arcs for scale, not routed journeys. The bakery is about 13.2 seconds from the cottage centre on that basis.
+Distances use world.dist, 15 × acos(clamped dot). Sum segments before dividing by WALK_SPEED (1.010036 m/s) or JOG_SPEED (2 m/s). Times cover the join to centre at steady speed. At the Bakery the centre is inside the body. Stop at the half-door after about 6.56 m (6.50 s), or at P for conversation. Cottage distances are direct arcs for scale, not routed journeys. Use the [walk audit](lot-fit.md) for door-to-destination times.
 
-**Footprint.** Keep permanent solids inside the build radius (r less 0.90 m), in the rear half z ≤ −0.30. Centre the front threshold at (0,−0.30). Fit every corner, roof projection and colliding prop inside that circle. For a rectangular block of depth D the maximum width is 2√(buildRadius² − (D+0.30)²). Use the same envelope for a woodland focal group, with low walkable planting elsewhere. Keep the front half open for work and conversation and a 1 m wide approach centred on the spur. Trim or relocate edge foliage locally before treating the rim as walkable. Preserve the bakery gap and leave the narrow strip beside the railway empty.
+**Footprint defaults.** For lots 01–05 use the [calculated exceptions and clearance checks](lot-fit.md) and their packet coordinates. The following generic rear envelope applies to the remaining sites. The table’s build radius includes the projected crown in the Grove and the fixed lantern bases in Lanternwood. Keep permanent solids inside the build radius (r less 0.90 m), in the rear half z ≤ −0.30. Centre the front threshold at (0,−0.30). Fit every corner, roof projection and colliding prop inside that circle. For a rectangular block of depth D the maximum width is 2√(buildRadius² − (D+0.30)²). Use the same envelope for a woodland focal group, with low walkable planting elsewhere. Keep the front half open for work and conversation and a 1 m wide approach centred on the spur. Trim or relocate edge foliage locally before treating the rim as walkable. Preserve the bakery gap and leave the narrow strip beside the railway empty.
 
-**What was checked.** Compared all 36 reserved pairs and each against cot (cottage 5.9), Nest (4.6) and moon (Moon Garden room 3.35). Tightest reserved pair is Workshop–Far Meadow at 5.66 m. The railway has just 0.32 m beyond the Moon Garden apron. The earlier survey used the bed diameter and did not report this gap.
+**What was checked.** Compared all 36 reserved pairs and each against cot (cottage 5.9), Nest (4.6) and moon (Moon Garden room 3.35). Tightest reserved pair is Bakery–Nettle’s Gate at 3.21 m. The railway has just 0.32 m beyond the Moon Garden apron. The earlier survey used the bed diameter and did not report this gap.
 
-To reproduce the route check, expose legs in a temporary copy of world.js and run buildDecor() once in a fresh module with default autumn settings. Test every segment against all 151 OBSTACLES including passable entries, other reserved circles, the three plots above and 0.35 m proxy discs at TREES and BUSHES. For endpoints a,b take t = norm(b − a·dot(a,b)). For each obstacle centre p clamp atan2(dot(p,t),dot(p,a)) to [0,dist(a,b)/15]. At this angle θ check dist(p,a cos θ + t sin θ) minus obstacle radius. All listed segments cleared 0.56 m after rounding and renormalizing waypoints. Separate spurs stayed over 1.2 m apart in samples spaced at most 0.03 m apart.
+Run `node design/check-lot-fit.mjs` from the repository root. The [audit](lot-fit.md) covers all nine spurs, the Bakery stop and Nettle’s revised approach. Keep the other seven spurs unchanged. Route from the loop to P before branching to a speaker. Stop short of building walls.
 
-This checks ground routes through existing scenery. Bush placement uses inClearing(p, −0.4), so leaves can enter the outer band. Recheck actual foliage, door swings, camera, avatar passing and prop bounds with each finished lot. Do not smooth a bend without repeating the segment test.
+This checks ground routes through existing scenery. Bushes can enter the outer band. The Bakery uses local transplants to preserve the original planting elsewhere. Recheck actual foliage, door swings, camera, avatar passing and prop bounds with each finished lot. Do not smooth a bend without repeating the segment test.
 
 ## Where people stand
 
-On each new lot place the host at A (−0.8,1), visitor at B (+0.8,1) and player approach at P (0,2). A and B face one another during a meeting. Otherwise face the player on approach. Both are about 1.28 m from P. All 27 marks cleared existing obstacle and proxy edges by at least 1.73 m. Start with a 0.25 m idle radius around A or B, returning to the mark before a paired clip. Travel uses the path network, independent of this small idle range. Keep P and the central lane free. Do not place two people on one mark.
+At Little Bakery use A (−0.8,2.45), B (+0.8,2.45) and P (0,3.45). End the public spur at (0,1.15). On every other new lot place the host at A (−0.8,1), visitor at B (+0.8,1) and player approach at P (0,2). A and B face one another during a meeting. Otherwise face the player on approach. Both are about 1.28 m from P. The revised Bakery marks clear existing proxies by at least 1.15 m. The other original marks cleared at least 1.73 m. Start with a 0.25 m idle radius around A or B, returning to the mark before a paired clip. Travel uses the path network, independent of this small idle range. Keep P and the central lane free. Do not place two people on one mark.
 
-[Living Rhythm §5](living-rhythm.md#5-residents-comings-and-goings) sets routine themes. The table gives the first shared scene for each new host. Each lowercase key is also the Hearthspeech ID. Use the host's A for work, B for the named guest and P for Talk. Reuse listed scenery where available. Future props are fitting targets pending asset review.
+[Living Rhythm §5](living-rhythm.md#5-residents-comings-and-goings) sets routine themes. The table gives the first shared scene for each new host. Each lowercase key is also the Hearthspeech ID. Use the host's A for conversation and the packet’s work position for work, B for the named guest and P for Talk. Reuse listed scenery where available. Future props are fitting targets pending asset review.
 
 | Host and home | Frequent stops and timing | First meeting and dressing |
 |---|---|---|
 | mothkeeper · lanternwood | Evening and night, rest or away by day. Visit the Hollow ring | Fern at B observing moths. Keep luminous planting behind them |
-| mallow · bakery | Prep, counter, rest, orchard errands | Juniper at B with apples. Counter faces A, keep delivery basket off lane |
+| mallow · bakery | Prep, counter, rest, orchard errands | Juniper at B with apples. Half-door faces the approach, keep delivery basket off lane |
 | bramble · workshop | Bench, material trips to Grove, breaks | Fern at B with gathered wood. Bench and tool sweep behind threshold |
 | fern · mushroomHollow | Fairy ring, Grove, weather-linked woodland outings | Clover at B. Reuse BOT-037 fungi modules around an open sightline. Allow selected evenings with moths |
 | clover · whisperingGrove | Short daylight nature walks to Hollow, then rest | Fern at B. Use fern clusters and a drawing stop clear of the lane |

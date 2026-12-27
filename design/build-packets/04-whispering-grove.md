@@ -2,6 +2,8 @@
 
 After [Workshop](03-workshop.md), build the Grove and fit CH-23. [Approved placement](../lot-resident-placement.md) makes this Clover’s daylight base. Fern lives at Mushroom Hollow, next in the build order. The Grove works solo. The sample layout and scene cuts below are proposals.
 
+[Five-lot dimensional check](../lot-fit.md) · Use the local positions below for blockout. All dimensions are in metres.
+
 ## Art references and fit
 
 LM-07 supplement r01: [Upstairs and downstairs](../../concept-art/places/LM-07-supplement-r01.png) · [How it's put together](../../concept-art/places/LM-07-supplement-r01-page-2.png) · [Looking up, looking down](../../concept-art/places/LM-07-supplement-r01-page-3.png)
@@ -10,7 +12,7 @@ Clover CH-23 [turnaround](../../concept-art/characters/CH-23-identity-turnaround
 
 Use the [T05 Whispering Tree turnaround](../../concept-art/environment/T05-species-turnaround-r01.png) for the Grove’s focal tree. Preserve its sweeping curve, broad mossy root arch and pale leaf undersides visible in a breeze. Place three worn root steps on the low bank and provide a continuous gentle route around them to the same destination. Walk both routes and check the arch against the camera and the tallest avatar.
 
-D-129 separates the two levels pictured on LM-07. Keep the upper bank and tree here and the shallow dip and broken BOT-037 ring in [Mushroom Hollow](05-mushroom-hollow.md). Carry the moss and root treatment between sites. Fit the tree and accessible route first. Check the small observation stump and fern estimates below at actual doll scale, including root spread. Refit the drawing stop if needed and leave the Hollow’s main stump there.
+D-129 separates the two levels pictured on LM-07. Keep the upper bank and tree here and the shallow dip and broken BOT-037 ring in [Mushroom Hollow](05-mushroom-hollow.md). Carry the moss and root treatment between sites. Fit the tree and accessible route first. Use the tree roots for observation. Keep the stump in the Hollow.
 
 All trial dimensions, reaches and sightlines need in-game verification. Defer phone benchmarks until [build-plan 8.8](../build-plan.md) resumes.
 
@@ -19,16 +21,16 @@ All trial dimensions, reaches and sightlines need in-game verification. Defer ph
 Use metres on the 15 m sphere in [world.js](../../game/src/core/world.js).
 
 - Read n = SITES.whisperingGrove.n, normalized from (0.8391, −0.2357, 0.4903). Face q = legs[1].points[21] on dock → hill. Follow the direct shorter arc between centre and join, 5.62 m or 5.56 s walking. Reverse for arrivals. Clearing radius 4.40, diameter 8.80. Lanternwood is the nearest reserved edge, 5.80 away.
-- Set f = norm(q − n·dot(q,n)), right = cross(n,f). Map (x,z) to norm(15n + x·right + z·f). Sample groundRise for each foot. Keep permanent solids within x² + z² ≤ 3.50² and z ≤ −0.30, including branch projections. Keep the 1 m approach centred on x = 0 open.
+- Set f = norm(q − n·dot(q,n)), right = cross(n,f). Map (x,z) to norm(15n + x·right + z·f). Sample groundRise for each foot. Keep the 1 m approach centred on x = 0 open.
 - Clover A (−0.80,1), Fern B (0.80,1), player P (0,2). Face P solo. Recenter after idle travel of at most 0.25 and face each other for visits. Keep the notebook on the outer side during idle. At maximum inward drift the actor origin clears the lane by only 0.05.
-- Trial layout — place the stump at (−1.30,−0.90), including roots within radius 0.45. Its front edge is at −0.45. Try fern clusters at (±2.30,−1.50), each within radius 0.65. Their outer reach is 3.40, with 0.066 between the left cluster and stump bounds. Check actual fronds and seasonal variants. Leave the middle open for a view from P.
-- Draw at (−1.30,0.35), outside the lane. The stump edge is 0.80 away, suitable for looking. For close inspection, measure crouched reach and move nearer along the same axis before lowering the hand. Return to A for paired speech. Keep the path back clear of roots.
+- Use the later T05 scale from [LM-07](../../concept-art/engine/plans/LM-07-supplement-r01.md). The 4.90 high tree spans 5.80. Centre its projected crown at (0,−0.95), radius 2.90, giving a 3.85 outer limit. Reserve a trunk and root core 2.60 × 1.60 at (0,−1.65). Shape the arch through it, 2.10 clear above the walking surface. Check low branches above P and the entire route. The 2 m stump belongs in the Hollow.
+- Draw at (−1.30,0.35) facing the roots. Keep tall fronds outside the view from P. For the 0.90 bank rise use 0.25 + 0.25 + 0.40 root steps. Trial a separate 1 m wide walk around the left side from (−2.10,1.50) via (−2.10,−2.40) and (−1.90,−3.10) to (0,−3.10). Round the corner, measure actual grade and test continuous walkability. No step or jump required. Keep the elevated path clear of the arch and recalculate headroom after sculpting the bank.
 
 ## Sheets, meshes and props
 
 | Reference | Reuse and checks |
 |---|---|
-| [LM-07 Grove and Hollow](../../concept-art/places/LM-07-grove-and-hollow.png) · [ground cover](../../concept-art/environment/trees-and-ground-cover.png) | Reuse woodland trees, fern clusters, stump and path-edge plants. BOT-027 is the broad fern catalogue entry. Confirm the actual export. Keep the fairy ring in the Hollow. |
+| [LM-07 Grove and Hollow](../../concept-art/places/LM-07-grove-and-hollow.png) · [ground cover](../../concept-art/environment/trees-and-ground-cover.png) | Reuse woodland trees, fern clusters and path-edge plants. BOT-027 is the broad fern catalogue entry. Confirm the actual export. Keep the fairy ring in the Hollow. |
 | [CH-23 Clover](../../concept-art/characters/CH-23-clover.png) · [Volume II §6](../narrative/Volume-II-Wider-Community.md) | Fit the young naturalist’s springy stance, crouch, toe bounce and whole-body lean. Reuse hand controls. Bind notebook and magnifier separately. Use a sketching implement only with the matching grip. |
 | [CH-25 Fern](../../concept-art/characters/CH-25-fern.png) | Reuse Fern’s observation pose when available. For the paired scene both actors must see the same irregular specimen. Keep it in place. |
 
@@ -36,7 +38,7 @@ Use metres on the 15 m sphere in [world.js](../../game/src/core/world.js).
 
 ## Pose checks before dressing the lot
 
-1. Scrub the last walking stride, skid, crouch and rise on the actual slope. Check soles, knees, clothing and clear space behind the hips. Keep the stump visible above the near fronds from player height.
+1. Scrub the last walking stride, skid, crouch and rise on the actual slope. Check soles, knees, clothing and clear space behind the hips. Keep the roots visible above the near fronds from player height.
 2. Test the page opening through the full sketch stroke. Check wrist contact and page corners against the torso and knees. Close and stow the notebook before switching to the magnifier. Check the rim against cheek and brow during the lean.
 3. Test a question lean and toe bounce with Fern at B and the player at P. Keep heads and props separate. Use Clover’s live eye height for the camera. Reduced motion can hold a still pose with the same subtitle.
 4. Reserve the raised-hand triumph for an eligible loose natural object. Never pick up wildlife. On interruption clear grip targets and restore one copy of each scene prop.
