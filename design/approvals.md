@@ -5,3 +5,4 @@
 - 2026-12-27 Serena: Hearthspeech revised voices approved, deployed to game.
 - 2026-12-27 Serena: Juniper Round 1 look-dev approved in Dev room.
 - 2026-12-27 Serena: lot/resident placement spec design/lot-resident-placement.md approved.
+- 2026-12-27 Serena approved the [revised layouts for lots 01–05](lot-fit.md) and [walking routes](lot-resident-placement.md) from `32c7393a`, including the orchard-side Bakery and revised approach to Nettle’s Gate. Keep the 15 m planet radius for the next playtest. Verify the finished buildings, camera views and walking experience in game.
