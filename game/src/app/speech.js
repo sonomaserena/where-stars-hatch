@@ -1,3 +1,4 @@
+import { feeling } from '../core/hearthspeech.js';
 // The speech card (D-089, design 10, "Talking, with their face still in view"). It sits where the walking controls were,
 // never above the bottom third. Two short lines at a time, and a tap anywhere turns the page. When they've finished, the
 // questions take the words' place. Captions and other cards wait until it has gone. core/speech.js splits the pages.
@@ -51,12 +52,12 @@ export function createSpeech({ size = '', game, play, closer, closerFor, settle,
     if (!e) from = document.activeElement;
     e = ev; at = 0; asking = false; group = 0;
     who.textContent = e.who; look.hidden = !closerFor(e.voice); el.setAttribute('aria-label', e.who);
-    el.hidden = false; shown(); cut(); draw(); tell(); hold(); play(e.voice);
+    el.hidden = false; shown(); cut(); draw(); tell(); hold(); play(e.voice, feeling(pages[at]?.text || e.text, at));
   }
   // a tap: the next page, then the questions, then back to the garden. A double tap doesn't run through two at once
   function turn() {
     if (!e || asking || performance.now() - since < 220) return;
-    if (at < pages.length - 1) { at++; draw(); tell(); hold(); play(e.voice); return; }
+    if (at < pages.length - 1) { at++; draw(); tell(); hold(); play(e.voice, feeling(pages[at]?.text || e.text, at)); return; }
     if (e.choices.length) { asking = true; draw(); tell(); hold(); return; }
     close();
   }

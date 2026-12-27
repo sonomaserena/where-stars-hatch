@@ -1,5 +1,6 @@
+import { rates } from '../core/hearthspeech.js';
 // Sound, made in the browser with Web Audio: an ambient pad with scattered plucked notes, and small
-// sounds for taps, discoveries, the frog and two invented voices. Original work for this game (D-009).
+// sounds for taps, discoveries, the frog and the Hearthspeech voices. Original work for this game (D-009).
 // Engine-independent. Working principles from design 10: a slow pulse, nothing sudden, warm low and
 // middle registers, room between phrases, no words. Music, sounds and voices each switch off alone.
 // Recorded ambience (D-058): real field recordings, looped seamlessly; the first is the hearth, a real fire
@@ -225,17 +226,35 @@ export function createAudio() {
     chirp: () => { const n = 2 + (Math.random() * 2 | 0), f0 = 2300 + Math.random() * 500; for (let i = 0; i < n; i++) voice(f0, { type: 'sine', attack: 0.006, release: 0.07, gain: 0.018, bus: sfxBus, cutoff: 5000, when: i * 0.11, glide: f0 * 1.25, toDelay: 0.2 }); },
     shuffle: () => { for (let i = 0; i < 2; i++) voice(110, { type: 'triangle', attack: 0.03, release: 0.2, gain: 0.04, bus: sfxBus, cutoff: 400, when: i * 0.25 }); },
   };
-  const VOICES = {
-    // low bubbly notes for the Angler, a soft trill for the hatchling (design 10, "Original voices")
-    angler: () => { const n = 4 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) voice(140 + Math.random() * 70, { type: 'sine', attack: 0.02, hold: 0.03, release: 0.12, gain: 0.11, bus: voiceBus, cutoff: 900, when: i * 0.13, glide: 120 + Math.random() * 80 }); },
-    // rounder and slower for the Gardener, a little tune with its last note let down gently (Volume II, 1B)
-    gardener: () => { const n = 3 + (Math.random() * 2 | 0), tune = [0, 4, 7, 5, 2]; for (let i = 0; i < n; i++) { const f = 262 * 2 ** ((tune[i] + Math.random() * 0.6) / 12); voice(f, { type: 'sine', attack: 0.035, hold: 0.06, release: 0.18, gain: 0.08, bus: voiceBus, cutoff: 1500, when: i * 0.19, glide: f * (i === n - 1 ? 0.9 : 1.06) }); } },
-    // brief rising whistles for Mrs. Birdsong: two or three soft notes, each gliding up
-    birdsong: () => { const n = 2 + (Math.random() * 2 | 0); for (let i = 0; i < n; i++) { const f = 620 + Math.random() * 120 + i * 40; voice(f, { type: 'sine', attack: 0.03, hold: 0.05, release: 0.16, gain: 0.05, bus: voiceBus, cutoff: 2600, when: i * 0.2, glide: f * 1.32 }); } },
-    // one or two quick high notes for Button
-    button: () => { const n = 1 + (Math.random() * 2 | 0), f0 = 1900 + Math.random() * 350; for (let i = 0; i < n; i++) voice(f0 + i * 180, { type: 'sine', attack: 0.006, hold: 0.015, release: 0.09, gain: 0.04, bus: voiceBus, cutoff: 5000, when: i * 0.12, glide: f0 * 1.4 }); },
-    trill: () => { for (let i = 0; i < 5; i++) voice(980 + (i % 2) * 160, { type: 'sine', attack: 0.01, release: 0.07, gain: 0.035, bus: voiceBus, when: i * 0.055 }); },
-  };
+  const calls = typeof HEARTHSPEECH === 'undefined' ? {} : HEARTHSPEECH;
+  const decoded = new Map();
+  let utterance = 0, lastCall, turn = 1;
+  async function say(key, opts) {
+    const id = ++utterance;
+    if (!decoded.has(key)) {
+      const bytes = Uint8Array.from(atob(calls[key]), c => c.charCodeAt(0));
+      decoded.set(key, ctx.decodeAudioData(bytes.buffer).then(buffer => {
+        const samples = buffer.getChannelData(0);
+        const rms = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
+        return { buffer, level: Math.min(0.38, 0.026 / Math.max(0.001, rms)) };
+      }));
+    }
+    const { buffer, level } = await decoded.get(key);
+    if (id !== utterance || !on.voices || ctx.state !== 'running') return;
+    const src = ctx.createBufferSource(), gain = ctx.createGain(), t = t0();
+    if (lastCall) lastCall.gain.setTargetAtTime(0, t, 0.012);
+    lastCall = gain;
+    src.buffer = buffer;
+    src.connect(gain); gain.connect(voiceBus);
+    gain.gain.value = level * (opts.gain ?? 1);
+    turn *= -1;
+    const [a, b, c] = rates(key, opts.mood, opts.stage, turn * (0.12 + Math.random() * 0.38));
+    src.playbackRate.setValueAtTime(a, t);
+    src.playbackRate.linearRampToValueAtTime(b, t + buffer.duration * 0.32);
+    src.playbackRate.linearRampToValueAtTime(c, t + buffer.duration * 0.72);
+    src.onended = () => { gain.disconnect(); if (lastCall === gain) lastCall = null; };
+    src.start(t, Math.random() * 0.012);
+  }
 
   // An iPhone lets sound begin only as a finger lifts, not as it lands, and a call, Siri or another app can take it away for good.
   // So once sound is wanted, every touch checks that it's really going, and starts it again if it isn't
@@ -260,6 +279,7 @@ export function createAudio() {
     },
     set(kind, value) {
       on[kind] = value;
+      if (kind === 'voices' && !value) { utterance++; lastCall?.gain.setTargetAtTime(0, t0(), 0.01); }
       if (!ctx) return;
       if (kind === 'music' || mode === 'faraway') announce();
       if (mode === 'faraway') { settle(0.9); for (const n of Object.keys(amb)) applyAmb(n); return; }
@@ -274,10 +294,16 @@ export function createAudio() {
       nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); nextSnore = t0() + 14; farShot = t0() + 8;
     },
     once, get farMusic() { return hasFar(); },
+    async listen(key, opts) {
+      if (!on.voices || !init()) return false;
+      if (ctx.state !== 'running') await ctx.resume();
+      await say(key, opts);
+      return true;
+    },
     play(name, opts = {}) {
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {
-        if (VOICES[name]) { if (on.voices) VOICES[name](); }
+        if (Object.hasOwn(calls, name)) { if (on.voices) say(name, opts).catch(() => decoded.delete(name)); }
         else if (SFX[name] && on.sounds) SFX[name](opts.gain);
       };
       opts.delay ? setTimeout(go, opts.delay * 1000) : go();
