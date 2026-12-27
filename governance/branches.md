@@ -70,7 +70,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/gifted-hypatia-f8vc41` | `e2693fce73ce73314f50ff9f7624d5dd1d2b42ed` | Included in main |
 | `claude/kind-noether-icxaud` | `0f34634ad901b08b8cecd54bafbf4a1f4e2cd1c1` | Included in main |
 | `claude/laughing-maxwell-pnvgzk` | `f820937737d80477a2dd3735c11d472ddccba5f8` | Included in main |
-| `claude/keen-knuth-mhsfs7` | `a5063a9aac55883f9cb5d20ab6dbf5b7cb8e90a3` | Private Garden includes the revised Hearthspeech mix (ba875523, Pilcrow #kl7qki and #qyaf41) alongside the doll trial, planting and Gardener poses. Serena’s listening review is pending. Retain pending integration. Check the deployed tag for live status. iPhone Safari playback remains unverified. |
+| `claude/keen-knuth-mhsfs7` | `ed60971f9cd05f1f281f5e496a1efdf0319ac61e` | Private Garden includes Hearthspeech pass three (55dd3f14, Pilcrow #r2mwlh) alongside the doll trial, planting and Gardener poses. Serena’s listening review is pending. Retain pending integration. Check the deployed tag for live status. iPhone Safari playback remains unverified. |
 | `claude/loving-darwin-tmpb0l` | `c0484db5c196a2fcebc5eadd2e3c59e9fe9cd1cc` | Included in main |
 | `claude/zealous-shannon-di8fbc` | `f5e37fccc9d3d101fd10ff30d15dc25917081239` | Included in main |
 | `codex/garden-doll` | `71aab5b059f303648850f24ab04a936cce90696c` | Doll preview included in the deployed branch. Retain pending integration. |
