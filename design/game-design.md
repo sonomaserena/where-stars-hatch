@@ -212,7 +212,7 @@ Optional pronouns for the creature, and free, reversible renaming, are part of i
 
 **Approved direction. Every growth stage is free.**
 
-The creature's life runs **egg, hatchling, budling, bloom**. First it grows, then it blooms into a small winged fairy version of its own family. Every stage is earned through play. Growth is never paid for, never timed and never lost, and the creature never shrinks back. There are no growth currencies, XP, daily streaks or mandatory real-world waiting periods. Missed visits never undo progress. The stage names follow a flower's life.
+The creature's life runs **egg, hatchling, budling, bloom**. First it grows, then it blooms into a small winged fairy version of its own family. Every stage is earned through play. Growth is never paid for, never made to wait and never lost, and the creature never shrinks back. The growing sleep under [the petal quilt](#the-petal-quilt) takes real time only for a player who chooses to sit up with it. There are no growth currencies, XP, daily streaks or mandatory real-world waiting periods. Missed visits never undo progress. The stage names follow a flower's life.
 
 ### Growth silhouettes and proportions
 
@@ -239,9 +239,19 @@ Use nose-to-rump axial body length (excluding gills, wings and tail), rather tha
 
 From the first visit, a pencil mark on the cottage doorframe shows the hatchling's height, beside the Certificate of Hatching. Above it, two faint dotted lines show how tall it will get, and at the top a soft shadow of its future shape, with its family's ears and tail and, unmistakably, wings. The silhouettes are there to make players curious, and play is all it takes to reach them. Each stage adds a dated pencil mark and a saved portrait in the Bond Book, so the player can revisit earlier appearances after growth. An unknown date is left off rather than guessed.
 
+### The petal quilt
+
+**Approved direction ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one), Serena, December 27, 2026).** What there is to look at while it grows. The egg's eight felt petals, in your two star colours, have been kept and sewn into a quilt. Nobody says who did the sewing.
+
+- **The growing sleep.** The little one drags the quilt over its head and the petals fold shut into a round, breathing bundle, with one foot sticking out. You can smooth the quilt or sit up beside it. Later on, the foot is bigger. It's never gone, only asleep where you can see it.
+- **You never have to wait.** Go to bed and it's morning, every time. Sitting up is a choice, nothing hurries it along, and going to bed misses nothing that matters. It doesn't wake without you.
+- **If you do sit up,** Hatchling to Budling takes about two real hours. Budling to Bloom takes about eight, on the eve of [the party](#the-party), once the cake is baked and while the neighbours hang lanterns. Both are starting guesses, to settle by playing. The hatching itself has no sleep.
+- **The two Moons shift it,** by up to a fifth either way, and the game never says so. A Fire Moon kicks the quilt off early. An Earth Moon wakes on the dot. With no certain Moon, it takes the ordinary time. Families differ in how they sleep, never in how long. Hard aspects never lengthen it.
+- **At the party,** the petals that close round the Budling are this same quilt. That change is seen through in one go, with no wait in the middle.
+
 ### Budling
 
-The hatchling becomes a budling once the players have found the bond book pages for all its quirks (three in nearly every garden). Understanding it lets it grow into itself. Pages found by either player in a shared garden count. Each quirk is discovered through a small encounter in the world: observe the behaviour, investigate or respond to it, then receive an illustrated Bond Book page explaining the actual chart connection with See the connection. Once the last page is found, the Hatchling becomes sleepy and gently leads the player home. It leads the player through the cottage door to its indoor ground-floor cushion; the player can tuck it in and choose a bedtime-to-morning scene transition, or see the awakening naturally on their next visit; no real-world wait or change to the real-sky clock is required. The growth itself occurs while the creature sleeps. It wakes with its familiar sleepy stretch, now bigger, and curiously examines its changed body and wing buds. Residents can notice and acknowledge the milestone; Mrs. Birdsong might remark that it needs a bigger sweater. Its ears come in fully (the bunny's flop all the way down, the bear's round out), its tail fills in and its markings come through. Its eyes, the way it moves and its own small sound now show its chart-made individuality. Two soft wing buds resembling unopened petals appear on its back, one in each player's colour, and they twitch when it's happy. Nothing explains them. The budling can now carry things. Discoveries are finite and saved, with repeatable, accessible opportunities to find any missed page. If uncertain birth data or an absence of qualifying hard aspects would leave the garden without a usable set of discoveries, supply enough clearly labelled symbolic personality encounters to give it a meaningful, completable milestone; never fabricate a chart contact. These are alternatives, not extra requirements for those gardens.
+The hatchling becomes a budling once the players have found the bond book pages for all its quirks (three in nearly every garden). Understanding it lets it grow into itself. Pages found by either player in a shared garden count. Each quirk is discovered through a small encounter in the world: observe the behaviour, investigate or respond to it, then receive an illustrated Bond Book page explaining the actual chart connection with See the connection. Once the last page is found, the Hatchling becomes sleepy and gently leads the player home. It leads the player through the cottage door to its indoor ground-floor cushion; the player can tuck it in and choose a bedtime-to-morning scene transition, or see the awakening naturally on their next visit; no real-world wait or change to the real-sky clock is required. The growth itself occurs while the creature sleeps, under [the petal quilt](#the-petal-quilt). It wakes with its familiar sleepy stretch, now bigger, and curiously examines its changed body and wing buds. Residents can notice and acknowledge the milestone; Mrs. Birdsong might remark that it needs a bigger sweater. Its ears come in fully (the bunny's flop all the way down, the bear's round out), its tail fills in and its markings come through. Its eyes, the way it moves and its own small sound now show its chart-made individuality. Two soft wing buds resembling unopened petals appear on its back, one in each player's colour, and they twitch when it's happy. Nothing explains them. The budling can now carry things. Discoveries are finite and saved, with repeatable, accessible opportunities to find any missed page. If uncertain birth data or an absence of qualifying hard aspects would leave the garden without a usable set of discoveries, supply enough clearly labelled symbolic personality encounters to give it a meaningful, completable milestone; never fabricate a chart contact. These are alternatives, not extra requirements for those gardens.
 
 ### The Bloom Day cake
 
@@ -257,7 +267,7 @@ Hard aspects make the fetching fussier, never the cake worse. Every ingredient i
 
 The players bake the cake in the cottage woodstove while the kettle goes. Make baking a short, tactile, forgiving interaction: pour ingredients into a ceramic bowl, stir with a circular gesture, decorate with the Venus petals and choose the positions of the two celestial candles. The Budling may sneak a taste and get flour on its nose. There is no ruined cake, time limit, score or penalty; offer equivalent tap actions for every gesture and an assisted/skip option that preserves completion.
 
-The Angler, Mrs. Birdsong and Button arrive at the lantern-and-ribbon-decorated garden. Two candles stand on the cake, one per person, in their colours. When the Budling blows them out, the two flames rise and circle it the way the two stars fell together to make the egg, so the opening plays back. Luminous petals close around it like a bud; its silhouette changes, then the petals open on the Bloom. It examines its wings, flutters awkwardly, lifts briefly into the air and lands beside the player (adapt to the family's movement). Reprise the hatching melody in a fuller arrangement if the exploratory Our Song feature is retained; otherwise use the game's hatching theme. Keep the reveal readable with sound off and offer a reduced-motion equivalent. Record the stage portrait and date once the transformation completes.
+The Angler, Mrs. Birdsong and Button arrive at the lantern-and-ribbon-decorated garden. Two candles stand on the cake, one per person, in their colours. When the Budling blows them out, the two flames rise and circle it the way the two stars fell together to make the egg, so the opening plays back. The luminous petals of [its own quilt](#the-petal-quilt) close around it like a bud; its silhouette changes, then the petals open on the Bloom. It examines its wings, flutters awkwardly, lifts briefly into the air and lands beside the player (adapt to the family's movement). Reprise the hatching melody in a fuller arrangement if the exploratory Our Song feature is retained; otherwise use the game's hatching theme. Keep the reveal readable with sound off and offer a reduced-motion equivalent. Record the stage portrait and date once the transformation completes.
 
 In an active shared garden each person lights their own candle, and the hatchling waits until both are lit, even if a day apart. A solo player lights both. A garden that has properly become solo (see 14) follows the solo rule. Losing touch with the other person must never block growth forever. Save ingredient discoveries, cake preparation, each candle's state and transformation completion so that interruptions and asynchronous visits cannot lose progress or duplicate the milestone.
 
@@ -320,6 +330,21 @@ Residents have days of their own, shaped by time, weather, season, personality a
 The returning-player rule: the world looks as though it carried on, without the game pretending it simulated every minute while closed.
 
 **Comings and goings: approved required direction (D-029, December 10, 2026).** [The Living Rhythm](living-rhythm.md#5-residents-comings-and-goings) gives each resident an individual schedule: engageable, busy, traveling and away. Away means absent from the whole planet without simulating an off-world location or adding resident houses. Mrs. Birdsong's Nest is the one exception (D-101): she can be at home. They leave naturally, may leave notes or traces, and return with stories or souvenirs. Keep dependable residents such as the Angler comparatively available (his day and his winter are set in [D-101](decisions.md#d-101--the-nest-and-where-the-angler-goes)); other residents may be gone for hours or days. Exact timing is tuned through playtesting. Missed guidance recurs or has a reliable alternative. No absence blocks necessary gameplay.
+
+### An afternoon out
+
+**Approved direction ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one), Serena, December 27, 2026).** Now and then the little one tags along with a neighbour, outdoors where you can find them both. It sits in Juniper's basket, or follows the Gardener's watering can. You can join them, fetch it, or leave them to it, and it comes home by itself.
+
+- **You hear about it afterwards,** from the neighbour, in a line or two. The Angler's whole report, as a sketch: *"Sat very still. Frightened nothing."* A report only ever tells what happened.
+- **It follows because it wants to.** Nobody is asked to mind it, and nothing is asked of you. Clover may have its company but is never left in charge of it.
+
+### A night at the Nest
+
+**Approved direction ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one), Serena, December 27, 2026).** Some evenings Mrs. Birdsong asks whether the little one might like to stop the night. Hers is the only resident house, so nobody else asks, and nobody gets a house for this.
+
+- **She asks. You don't book it.** About every week or two, as a starting guess, with no counter or cooldown shown. She doesn't ask when a growing sleep or Bloom Day is near. Say no and nothing happens. Change your mind at any hour and you can fetch it.
+- **While it's there,** its scarf hangs on a peg by her boots, or something else of its own if it has no scarf. The Nest's window stays empty, as [D-101](decisions.md#d-101--the-nest-and-where-the-angler-goes) needs. Ring on [the tin cups](#the-correspondence-book) and you may get a snuffle.
+- **In the morning she tells you about it.** Sketches: *"We read two chapters. It was awake for the dog and asleep for the uncle."* *"It had the good cushion. I had the other one."*
 
 ### The passing folk
 
@@ -688,15 +713,19 @@ A natural moment to introduce it: after a player places their first Orrery pair 
 
 **Planned premium offering. Price to be set by research.** One garden with the complete game is free. Players can keep more on one shelf, each with its own pair, hatchling and optional invite: a partner, a best friend, a sibling, a celebrity crush. The shelf is an illustrated collection of little universes, each shown as its own miniature globe with its hatchling, pair emblem, optional label and hatch date, without rendering several 3D worlds at once. Switching is simple and private, and gardens never mix birth data, memories, purchases or shared-garden permissions. Free backup and recovery of an existing garden is not the same thing and stays free.
 
+### Cousins to tea
+
+**Approved direction ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one), Serena, December 27, 2026).** For players who keep [more gardens](#more-gardens). A little one from another of your own gardens comes for the afternoon, and the two of them potter about together. Only its looks and its way of moving cross over, never birth details, names of people, or memories. If either garden is shared, the other person has to say yes first. Both little ones' growth stays free and untouched by it.
+
 ### Other offerings
 
 **Exploratory.** Further premium offerings are to be designed and evaluated proactively, within the protections. The candidates are listed in [commercial sustainability](commercial-sustainability.md#candidate-offerings).
 
-**Approved: the dressing-up box ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)).** Paid keepsakes to go with [the four gatherings](#the-four-gatherings), which are free themselves: carolling capes, a tiny scarf for the little one, handmade ornaments, a picnic set. You buy one once, keep it, and use it any day of the year. Prices are open.
+**Approved: the dressing-up box ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)).** Paid keepsakes to go with [the four gatherings](#the-four-gatherings), which are free themselves: carolling capes, a tiny scarf for the little one, handmade ornaments, a picnic set. For [nights at the Nest](#a-night-at-the-nest), a nightcap, tiny pyjamas and an overnight bag ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)), which Mrs. Birdsong never mentions. You buy one once, keep it, and use it any day of the year. Prices are open.
 
 ### What stays free, always
 
-Every growth stage. Privacy, accessibility, save recovery and security. A satisfying, complete core experience. Residents never sell anything or pitch a purchase, and nothing in the core is made inconvenient to push a sale.
+Every growth stage, the petal quilt included, with nothing sold beside it. Every afternoon out, night at the Nest and report. Privacy, accessibility, save recovery and security. A satisfying, complete core experience. Residents never sell anything or pitch a purchase, and nothing in the core is made inconvenient to push a sale.
 
 ## 16 · Later, and left out on purpose
 
@@ -711,8 +740,9 @@ Every growth stage. Privacy, accessibility, save recovery and security. A satisf
 - Rare chart-pattern markings, with one rule: every pair gets one signature mark, so no creature is the plain one.
 - Companion widgets for a native app.
 - Baths, tea and toys for the hatchling.
+- **A visitor by post** ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)). A friend sends a felt likeness of their little one. It stays the afternoon and leaves a diary line. The real one never leaves home, so nobody can lose it or keep it. It waits for letters between real people, and for a safe way to reach a friend who has a garden of their own. Never strangers.
 
-**Left out on purpose:** public garden showcases (moderation work and privacy risk for younger players); a wishing well (a second wish mechanic); a separate tailor, postmaster or travelling stargazer (Mrs. Birdsong and Button cover them); premium random rewards from travelling encounters; and "Astral Bloom" as an in-world term.
+**Left out on purpose:** a daycare, and babysitting between players ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)); public garden showcases (moderation work and privacy risk for younger players); a wishing well (a second wish mechanic); a separate tailor, postmaster or travelling stargazer (Mrs. Birdsong and Button cover them); premium random rewards from travelling encounters; and "Astral Bloom" as an in-world term.
 
 ## 17 · What this document does not decide
 

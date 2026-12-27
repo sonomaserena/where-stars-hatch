@@ -1553,3 +1553,17 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **Where the time goes.** In the garden, leaving out the people saved the most, 8 and 11 ms of about 38. In the cottage, leaving out its walls and roof saved 12 and 11.5 of about 44, and drawing half as fine saved 13.5 and 11.5. The other garden readings disagree between passes, so they don't settle anything.
 - **Graphics memory** was 434 MB at the start, 481 at Planet and 446 after, by the engine's count. The longest stop was 3.3 seconds, 15 seconds in, as the Moon Garden, the rooms and the Gardener arrived.
 - **Not read yet:** the frame rate beside the Gardener or Juniper. The test runs by the dock and the shore, never to the Moon Garden or the orchard.
+
+## D-153 · The petal quilt, and company for the little one
+
+**December 27, 2026. Founder direction.** Serena brought three rough ideas: a "cocoon" between growth phases, overnight babysitting by residents or other players, and a shared daycare. Claude gave a verdict on each and some alternatives, and she answered: "I approve of all of your recommendations add them to the plan." Nothing here is built.
+
+- **The cocoon became [the petal quilt](game-design.md#the-petal-quilt).** A forced wait of up to a day would break "never timed", and a full day away means opening the game twice to find a lump. So the sleep is something to watch, and morning is always one choice away. About two hours, then about eight, for someone who sits up.
+- **The timing varies quietly by the two Moons, not by family.** A slower family would soon be the worse one. It's a design rule and is never shown or explained to players.
+- **Babysitting became [a night at the Nest](game-design.md#a-night-at-the-nest).** Mrs. Birdsong asks, so there's no cooldown to show.
+- **No babysitting between players.** Two people in one garden share the same little one, so there's nothing to swap. Anything wider needs visits between gardens and protections we don't have, and makes a favour into a duty.
+- **No daycare.** It needs a new building, a new character, a server and a crowd of creatures the phone can't spare, and it suggests the little one is somewhere to be put. Its best part, hearing what it's like without you, went into [an afternoon out](game-design.md#an-afternoon-out) and the Nest.
+- **Later:** [cousins to tea](game-design.md#cousins-to-tea) between your own gardens, and a visitor by post from a friend.
+- **Free:** growth, the quilt, afternoons, nights and reports. **Paid:** a nightcap, pyjamas and an overnight bag in the dressing-up box, and cousins to tea as part of more gardens. Never a shorter sleep or an extra night.
+- **Where it goes:** 5.7, 6.12, 6.13, 9.5, 9.6 and 9.7 in the [build plan](build-plan.md).
+- **Still to settle in the build:** the exact times, how often she asks, and the quilt's look, which needs a sheet Serena approves. The quoted lines are sketches.

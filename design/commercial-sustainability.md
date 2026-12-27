@@ -38,7 +38,7 @@ These follow from the principles above and from the game's existing canon. They 
 
 Research may refine their packaging, price, presentation, contents and release timing. It does not remove them or make them free.
 
-**Seasonal gatherings (D-131, December 25, 2026).** The gatherings themselves are free. The keepsakes that go with them are paid: bought once, kept, and usable all year. They're never sold as a last chance. See [the game design](game-design.md#other-offerings).
+**Seasonal gatherings (D-131, December 25, 2026).** The gatherings themselves are free. The keepsakes that go with them are paid: bought once, kept, and usable all year. They're never sold as a last chance. A nightcap, tiny pyjamas and an overnight bag for nights at the Nest join them (D-153). The nights are free, and so is everything about growth, the petal quilt included. Nothing is sold beside a sleeping creature. See [the game design](game-design.md#other-offerings).
 
 ## Candidate offerings
 

@@ -140,6 +140,7 @@ From Budling to Bloom. It needs the cottage's woodstove and the garden's flowers
 | Step | What | Where it stands |
 | --- | --- | --- |
 | 5.1 | [How bodies change](game-design.md#growth-silhouettes-and-proportions) at each age, with the [axolotl's own path](game-design.md#axolotl-aquatic-evolution) | **Partly built.** Every age is drawn and approved. No Bloom has been made |
+| 5.7 | [The petal quilt](game-design.md#the-petal-quilt): what growing looks like, for both growing sleeps ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned.** Going to sleep on the cushion and waking bigger is already in the game (1.7). The quilt, the foot, sitting up and the Moons' timing aren't. It comes before the party, 5.3, which uses the same quilt. Its look needs a sheet, and its times go in the Test room |
 | 5.2 | [The Bloom Day cake](game-design.md#the-bloom-day-cake) and its ingredients | **Planned** |
 | 5.3 | [The party](game-design.md#the-party) | **Planned** |
 | 5.4 | [The Bloom](game-design.md#the-bloom): four winged models, flight, and what it can reach | **Planned** |
@@ -163,6 +164,8 @@ The rest of the village, one person at a time, each with somewhere to be.
 | 6.9 | [The Wandering Path](game-design.md#more-places): signposts, ribbons and lanterns, so you can find your way ([D-130](decisions.md#d-130--signposts-and-ribbons-on-the-paths)) | **Partly built.** Four signposts and six ribbon posts are in the garden, telescope board and all. Serena checked them on her phone on December 25, 2026: "good to go". Lantern posts, stepping stones, seats and the rest of the sheet are still to make |
 | 6.10 | [The passing folk](game-design.md#the-passing-folk): people who come and go, nod and keep walking ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)) | **Planned.** Serena approved [their sheet](../concept-art/characters/CH-36-overview-r01.png) on December 25, 2026. None are in the game yet. Next is making the four doll patterns, then a trial of how many the phone can carry |
 | 6.11 | [The four gatherings](game-design.md#the-four-gatherings): the Long Lunch, First Pastries, the carol walk and Paper Hearts ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)) | **Planned.** Free. Serena approved [their sheet](../concept-art/characters/CH-37-overview-r01.png) on December 25, 2026. Needs the passing folk, 6.10. The Long Lunch also needs Mallow and Far Meadow, and First Pastries needs Juniper and Mallow, 6.2 and 6.3 |
+| 6.12 | [An afternoon out](game-design.md#an-afternoon-out) with a neighbour, and what they say about it ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned.** Juniper and the Gardener are there for it now. It grows with neighbours who have days of their own, 4.7 |
+| 6.13 | [A night at the Nest](game-design.md#a-night-at-the-nest), when Mrs. Birdsong asks ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned.** Needs going inside the Nest, 2.9, and the tin cups, 6.8 |
 
 ## Phase 7 · Letters and company
 
@@ -205,7 +208,9 @@ What can sit on top once the free game is whole.
 | 9.2 | [More gardens](game-design.md#more-gardens) on one shelf | **Planned,** paid. Price open |
 | 9.3 | [Other offerings](game-design.md#other-offerings) | **Idea** |
 | 9.4 | [The later list](game-design.md#16--later-and-left-out-on-purpose): picnics, a lantern festival, the Lost and Found, knocks at the door | **Planned** in spirit, once what they need exists |
-| 9.5 | [The dressing-up box](game-design.md#other-offerings): capes, scarves, ornaments and a picnic set to go with the gatherings ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings)) | **Planned,** paid. Price open. Needs the gatherings, 6.11 |
+| 9.5 | [The dressing-up box](game-design.md#other-offerings): capes, scarves, ornaments and a picnic set to go with the gatherings, and a nightcap, pyjamas and an overnight bag for the Nest ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings), [D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned,** paid. Price open. Needs the gatherings, 6.11, and the Nest things need 6.13 |
+| 9.6 | [Cousins to tea](game-design.md#cousins-to-tea), between your own gardens ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned.** Comes with more gardens, 9.2. Needs a trial of two little ones at once on the phone |
+| 9.7 | [A visitor by post](game-design.md#16--later-and-left-out-on-purpose), a felt likeness from a friend ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned,** much later. Needs letters between real people, 7.5 |
 
 ## True in every phase
 
