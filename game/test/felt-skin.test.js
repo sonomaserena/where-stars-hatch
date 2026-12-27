@@ -3,9 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Mat4, Vec3, Frustum } from 'playcanvas';
-import { skinBounds, unpack, unpackHat, pack, TONE } from '../src/render/felt-skin.js';
+import { skinBounds, unpack, unpackHat, pack, redye, TONE } from '../src/render/felt-skin.js';
 import { readGlb } from '../src/core/creatures.js';
 import { BIRDSONG } from '../src/core/content.js';
+import { SKINS, TONE as YOURS } from '../src/core/you.js';
 const read = p => new Uint8Array(readFileSync(new URL(p, import.meta.url)));
 
 test('her skin file opens, is whole, and hangs on bones she has', () => {
@@ -45,4 +46,21 @@ test('a moving limb or a stray fibre at the edge keeps the skin in view', () => 
   assert.ok(camera.containsAabb(at(4)));
   bones[1].setIdentity();
   assert.equal(camera.containsAabb(at(4)), false);
+});
+
+test('the player’s one skin file takes every tone, face and hands together, and nothing else in it moves', () => {
+  const bytes = read('../../assets/residents/player-skin.bin'), before = bytes.slice(), was = unpack(bytes), n = was.pos.length / 3;
+  assert.equal(redye(bytes, YOURS, SKINS[0].tone), bytes);
+  // the middle colour of the plain skin, high on the head and down at the hands
+  const face = [], hands = [], cheeks = []; for (let i = 0; i < n; i++) { const [x, y, z] = was.pos.subarray(i * 3), plain = was.col[i * 4 + 1] / was.col[i * 4] > YOURS[1] / YOURS[0] * 0.97; if (y < 1.05) hands.push(i); else if (y > 1.35 && z > 0.2 && plain) face.push(i); else if (z > 0.2 && !plain && Math.abs(Math.abs(x) - 0.25) < 0.03 && Math.abs(y - 1.265) < 0.03) cheeks.push(i); }
+  assert.ok(hands.length > 50 && face.length > 50 && cheeks.length > 3);
+  const mid = (s, l, q) => l.map(i => s.col[i * 4 + q] / 255).sort((a, b) => a - b)[l.length >> 1];
+  for (const { label, tone } of SKINS.slice(1)) {
+    const s = unpack(redye(bytes, YOURS, tone)); for (const k of ['bones', 'pos', 'nor', 'jnt', 'wgt', 'idx', 'bald']) assert.deepEqual(s[k], was[k], k);
+    for (let i = 3; i < s.col.length; i += 4) assert.equal(s.col[i], was.col[i]);
+    for (const l of [face, hands]) for (const q of [1, 2]) assert.ok(Math.abs(mid(s, l, q) / mid(was, l, q) - tone[q] / YOURS[q]) < 0.03, `${label} ${q}`);
+    for (const l of [face, hands]) assert.ok(mid(s, l, 0) >= mid(s, l, 1) && mid(s, l, 1) >= mid(s, l, 2), label + ' has gone grey');
+    assert.ok(mid(s, cheeks, 1) / mid(s, cheeks, 0) < 0.92 * mid(s, face, 1) / mid(s, face, 0), label + ' has lost its blush');
+  }
+  assert.deepEqual(bytes, before);
 });

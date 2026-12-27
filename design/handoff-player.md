@@ -1,6 +1,6 @@
 # 2.3 · The player
 
-One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfdaac7c9855834d6fa1c04250](https://github.com/sonomaserena/where-stars-hatch/tree/a1f3451bbb3479bfdaac7c9855834d6fa1c04250) (27 December 2026). Source lines use that revision. Job 4 follows [D-159](decisions.md#d-159--yarn-coils-for-the-player). Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
+One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfdaac7c9855834d6fa1c04250](https://github.com/sonomaserena/where-stars-hatch/tree/a1f3451bbb3479bfdaac7c9855834d6fa1c04250) (27 December 2026). Source lines use that revision, so job 1 has moved some of them by a few lines. Job 4 follows [D-159](decisions.md#d-159--yarn-coils-for-the-player). Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
 
 [Build plan L81](build-plan.md#L81) is **Partly built**. Serena confirmed this body in her private garden. [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
@@ -12,29 +12,14 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 **Each session** — follow current AGENTS.md and governance/making-art.md. Run `node .claude/hooks/check-changes.mjs` once from root. For named tests it misses, use `cd game` then `node --test test/NAME.test.js` with the missing files. Update row 2.3 with that job. All new iPhone outcomes below are unconfirmed until Serena reports back. No paid calls.
 
-## 1 · Seven more tones, Deep first
+## 1 · Seven more tones: built, waiting for Serena's phone check
 
-**Match** [CH-10-player-base-and-skin-tones.png](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) for colour and blush. Follow [doll-skin.md](doll-skin.md) and [skin.md](../asset-foundry/felt-yarn-character/references/skin.md) for the accepted loose wool. Ignore the coarser grain on the two darkest swatches.
+Built December 27, 2026 ([D-160](decisions.md#d-160--eight-skins-from-one-file)). **Not accepted until she says so.** [All eight in the studio](../experiments/felt-player/eight-skins.jpg), against [CH-10](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png).
 
-1. In `core/you.js:4` add a tone lookup beside `TONE`. Reuse `look/textileRegistry.js:43` **SKIN_TONES** in sheet order. Prove Deep first on the new body. Keep Very light [.965,.790,.656] exactly (`experiments/felt-player/player.json:162–168`).
-2. In `app/main.js:331–338` (`begin` L186, newBody callback) pass the selected tone **and matching baked colour** to `loadResident` (`render/playcanvas.js:419,433`). `feltSkin` (`render/felt-skin.js:121–152`) reads RGBA from `assets/residents/player-skin.bin`. TONE alone leaves pale skin under darker fibres. For this player only, use `unpack/pack` (L260–272) to redye a copy’s RGB once before loading. Preserve alpha, weights, geometry, cheek and nose detail. Fit against daylight, with deeper rose on dark cheeks. Bypass for Very light. Reuse `files.skin` (main L129,137). One model and one skin download (`game/build.mjs:62–63`), no mask or per-tone files.
-3. **Test room** — restore **You → Your skin** with all eight string choices in `core/tryout.js:32–80,82–99` (`CHOICES`, `GROUPS`, `cleanChoices`). Very light first and fallback. Read `TRY?.skin` (main L64). Reuse `app/testroom.js:11–16,31–38`. Keep out of hatchling LOOKS and real saves.
-
-**Studio fits, Deep measured first.** The forehead fit from `asset-foundry/felt-yarn-character/scripts/skin.py:40–46` ran in a scratch copy with the shipped player GLB and Chromium/SwiftShader. Each rounded triple was remeasured within 3 levels per channel of its target. The viewer calls `measureSkin` (`render/felt-skin.js:217–244`) afresh. Matching these results after redyeing the packed bytes in the garden is **unconfirmed**.
-
-| Tone | Target | Fitted RGB (0–1) | Forehead (0–255) |
-| --- | --- | --- | --- |
-| Light | #f4c493 | `[0.858, 0.703, 0.529]` | 245, 196, 147 |
-| Light medium | #ecb27a | `[0.828, 0.630, 0.428]` | 237, 178, 121 |
-| Medium | #e2a367 | `[0.797, 0.578, 0.358]` | 229, 164, 103 |
-| Warm tan | #df9652 | `[0.783, 0.528, 0.277]` | 226, 151, 82 |
-| Brown | #bf7844 | `[0.659, 0.418, 0.232]` | 192, 120, 68 |
-| Dark brown | #a7673a | `[0.572, 0.358, 0.196]` | 168, 103, 57 |
-| Deep | #895537 | `[0.465, 0.295, 0.191]` | 137, 85, 55 |
-
-**Tests** — extend `you` and `tryout` for all eight, stale keys and shuffle isolation. Extend `felt-skin` to check face and hands change together, source bytes unchanged. Run those plus `voice`.
-
-**Serena’s iPhone** — at the Angler’s dock compare Deep and Very light at noon, late afternoon, sunset, dusk and night. No ash, grey hands, lost smile or pale glare. Check all eight in motion, then return to the unchanged garden.
+- `SKINS` and `toneOf` in `core/you.js` hold the eight tones. `redye` in `render/felt-skin.js` changes the colour in a copy of the one skin file. The newBody callback in `app/main.js` calls it before `loadResident`. Very light passes through untouched.
+- **Test room → You → Your skin.** Very light is first and the fallback. "Surprise me", the pretend garden's record and real saves never touch it. The offline doll ignores it.
+- **Measured:** every studio forehead within 1 level per channel of its swatch, redyed from the shipped file. In the hosted build at the dock, Deep at noon, late afternoon, sunset, dusk and night, and Very light at noon and night: no errors, one skin download. Not checked in the garden: the six tones between, movement, and a real phone.
+- **Seen, not changed:** the brows come from the model's own yarn and look ginger on Deep. The sheet's are dark brown. Hair dye is job 4, so settle the brows with it unless she asks sooner.
 
 ## 2 · Close around an apple and let go
 
@@ -70,6 +55,10 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 - **Checks** — run the kit tests and extend `you` and `tryout` for independent choices, fallbacks and the selected files. Run `felt-yarn`, `felt-skin`, `prepare-player`, `lens` and `voice`. Check the seven clips, especially behind the ears and above the collar.
 - **Serena’s iPhone** — turn each style in Look Closer. Check the silhouette walking away, close-up loops, visible roots and separation from Deep skin in noon, dusk and night light. No floating, grey haze, flashing edges or old bun fibres. Compare frame rate and memory with the original buns on the same route. Final fit, dye, phone performance and acceptance are **unconfirmed**. Stop after the two proofs.
 
-**Paste to start job 1**
+**Paste to start job 2, once Serena has accepted job 1**
 
-> Read current main AGENTS.md and design/handoff-player.md in sonomaserena/where-stars-hatch. Build only job 1 of 2.3. Prove Deep first, then finish all eight on the new body and restore Your skin. Keep the locks, spend no credits, run focused checks and tell me what to try on my iPhone. Stop before job 2.
+> Repository: sonomaserena/where-stars-hatch. I've accepted the eight skin tones (2.3, job 1) on my iPhone. Read current main AGENTS.md, then design/handoff-player.md: the shared locks and job 2 only. Record my acceptance of job 1, then build only job 2: the player's hands close around an apple and let go. Keep the locks and job 1's skins. No Meshy or ElevenLabs spending. Don't begin jobs 3 or 4, and leave experiments/player-yarn/ alone.
+>
+> Keep the session small. Use the handoff instead of repeating research, read only the functions it names, run focused tests, make one browser pass, no subagents. Validate and push following the repository instructions. Update the build plan and handoff, and leave acceptance pending until I confirm.
+>
+> At the end give me a short summary, exactly what to test on my iPhone, anything unresolved, and a self-contained prompt for a new Claude Code session to do job 3 after my acceptance. Put these same usage and handoff instructions in that prompt. Stop before job 3.

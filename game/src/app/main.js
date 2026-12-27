@@ -33,6 +33,7 @@ import { createPrint } from './print.js';
 import { LENS, rings, around, studio, studioFocus } from '../core/lens.js';
 import { clockText, season, moonTonight } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
+import { redye } from '../render/felt-skin.js';
 import { createRooms } from '../core/rooms.js';
 import { lead } from '../core/stage.js';
 import { createAudio } from '../platform/audio.js';
@@ -331,7 +332,8 @@ async function begin(g) {
   newBody.then(async files => {
     if (!files) return;
     try {
-      const you = await R.loadResident(files, { name: 'The player', tone: YOU.TONE, looks: YOU.LOOKS, dye: YOU.DYE, strides: ['Walk', 'Jog'], once: ['Sit', 'Greeting', 'KneelDown', 'Plant'] });
+      const tone = YOU.toneOf(TRY?.skin); files.skin = redye(files.skin, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
+      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, strides: ['Walk', 'Jog'], once: ['Sit', 'Greeting', 'KneelDown', 'Plant'] });
       mark('playerBuilt');
       you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
       if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');

@@ -15,6 +15,7 @@ import { newGarden } from './save.js';
 import { expressions } from './expressions.mjs';
 import { MOST_STRANDS } from './nest.js';
 import { NEIGHBOURS } from './faraway.js';
+import { SKINS } from './you.js';
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const COLOR = { fire: 'Peach', earth: 'Sage', air: 'Butter yellow', water: 'Lavender' };
@@ -33,6 +34,7 @@ export const CHOICES = {
   speaker: ['Voice', [...residents, ...animals].map(k => [k, k === 'birdsong' ? 'Mrs. Birdsong' : cap(k)])],
   feeling: ['Feeling', Object.keys(contours).map(k => [k, cap(k)])],
   callAge: ['Call', Object.keys(stages).map(k => [k, cap(k)])],
+  skin: ['Your skin', SKINS.map(s => [s.key, s.label])],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
@@ -81,6 +83,7 @@ export const CHOICES = {
 export const LOOKS = ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot'];      // what makes one little one look different from another
 export const GROUPS = [
   ['Where and when', ['place', 'season', 'weather', 'light', 'clock', 'moon', 'evening']],
+  ['You', ['skin']],
   ['The little one', ['family', 'age', 'mood', 'move', 'arrive', 'pages', 'habit']],
   ['How it looks', LOOKS],
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],

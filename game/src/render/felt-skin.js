@@ -271,6 +271,21 @@ export function unpack(bytes) {
   for (const k in PARTS) { const [at, len] = head.parts[k]; out[k] = new PARTS[k](b.buffer, 4 + n + at, len); } return out;
 }
 
+// The same baked skin in another dye (build plan 2.3): only the colour changes, so the wool, cheeks, nose, shade and bones stay
+// put, and the file passed in is left alone. from and to: the tone it was baked in and the one to wear. Every spot keeps its
+// distance from the plain skin. Red baked as bright as it goes has lost its true value, which lay about halfway to the green's.
+// On deeper skin the blush is lifted, so it glows as it does on the sheet (CH-10) instead of sinking into a shadow.
+export function redye(bytes, from, to) {
+  if (from.every((x, q) => x === to[q])) return bytes;
+  const skin = unpack(bytes), c = skin.col, depth = 1 - Math.min(1, lum(to) / 0.70);
+  for (let i = 0; i < c.length; i += 4) {
+    const k = [0, 1, 2].map(q => c[i + q] / 255 / from[q]); if (c[i] === 255) k[0] = Math.max(k[0], (k[0] + k[1]) / 2);
+    const rosy = k[0] ? clamp((0.96 - k[1] / k[0]) / 0.16, 0, 1) : 0, lift = 1 + 0.4 * depth * rosy;
+    for (let q = 0; q < 3; q++) c[i + q] = Math.round(255 * clamp(to[q] * k[q] * lift, 0, 1));
+  }
+  return pack(skin);
+}
+
 function soften(pos, nor, col, n, reach = 0.022) {
   const grid = new Map(), key = (x, y, z) => x * 73856093 ^ y * 19349663 ^ z * 83492791, cellOf = i => [0, 1, 2].map(q => Math.floor(pos[i * 3 + q] / reach));
   for (let i = 0; i < n; i++) { const k = key(...cellOf(i)); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); }

@@ -14,7 +14,7 @@ Founder approval: December 11, 2026 (D-042). The material that the faces, necks 
 > - The mouth as one strand of twisted yarn laid on the felt. Lashes, brows and closed eyes as single threads.
 > - Glasses that look like wrapped wire or waxed thread, thinner than a marker line.
 >
-> **Accepted on Mrs. Birdsong, December 23, 2026:** "Yes that is exactly what was missing." It's `game/src/render/felt-skin.js` (D-091). No deep tone has been tried yet, and the deepest comes first when the player gets it.
+> **Accepted on Mrs. Birdsong, December 23, 2026:** "Yes that is exactly what was missing." It's `game/src/render/felt-skin.js` (D-091). The player now has all eight tones, Deep proved first (D-160). They wait for Serena's phone check.
 >
 > The shape of the face, hair, clothes and light stay as they are. Done on Mrs. Birdsong ([rollout](visual-rollout.md), step 04P). The player is next, step 2.3 of the [build plan](build-plan.md).
 

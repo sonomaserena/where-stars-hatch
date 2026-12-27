@@ -60,3 +60,10 @@ test('a visit can start up the hill, facing Mrs. Birdsong', () => {
   const n = g.player.w.n, b = g.frame.birdsong, L = Math.hypot(...b.pos), to = b.pos.map((x, i) => x / L - n[i]);
   assert.ok(b.show && Math.hypot(...to) * RADIUS < 3.5); assert.ok(to.reduce((s, x, i) => s + x * g.player.w.f[i], 0) > 0);
 });
+
+test('your skin offers all eight, starts Very light, survives an old choice, and is never shuffled or saved', () => {
+  const keys = CHOICES.skin[1].map(([k]) => k); assert.equal(keys.length, 8); assert.equal(keys[0], 'very-light');
+  for (const k of keys) { assert.equal(cleanChoices({ skin: k }).skin, k); assert.equal(shuffleLooks(cleanChoices({ skin: k })).skin, k); }
+  for (const old of [undefined, 7, 'Deep', 'gone']) assert.equal(cleanChoices({ skin: old }).skin, 'very-light');
+  assert.ok(!LOOKS.includes('skin')); assert.deepEqual(tryoutGarden({ skin: 'deep' }).garden, tryoutGarden({}).garden);
+});
