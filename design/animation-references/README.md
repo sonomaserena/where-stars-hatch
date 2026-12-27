@@ -448,6 +448,65 @@ Files: [walking](CH-33-axolotl-bloom-01-walking-r01.mp4), [wings from behind](CH
 
 The axolotl Bloom has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
 
+## CH-35 Fox Bloom — Motion clips, six takes
+Files: [walking](CH-35-fox-bloom-01-walking-r01.mp4), [wings from behind](CH-35-fox-bloom-02-wings-from-behind-r01.mp4), [flying in place](CH-35-fox-bloom-03-flying-in-place-r01.mp4), [up and down again](CH-35-fox-bloom-04-up-and-down-again-r01.mp4), [faces](CH-35-fox-bloom-05-faces-r01.mp4) and [asleep under its wings](CH-35-fox-bloom-06-asleep-under-its-wings-r01.mp4). Each is 10 s, 640 × 360, 24 frames a second. Made by Serena in Google Flow, December 27, 2026, from [these prompts](../../research/google-flow/CH-35-fox-bloom.md). Stored unchanged, under their Drive names. Claude Code read all six from stills four times a second, and the walk, flutter, flight and lift-off eight to twelve times a second, against the pictures and the [expressions](../../concept-art/companions/CH-35-expressions-r02.png) r02. The sound wasn't checked. Times are approximate.
+
+**No retakes needed.** There are four wings, two ears and one tail throughout, and no claws. The wings keep their gold and coral when they close. Four things would send the build wrong if copied:
+
+1. **She grows by more than a third** in the first four and a half seconds of the walk. Take the steps, not the size.
+2. **She hovers sitting up**, 2.4–5.6 s of the up and down clip, with her paws tucked and her back feet showing. The sheet's First flight is level, with the tail behind, and so is the flying clip.
+3. **Her wings don't cover her when she sleeps.** One gold wing stands up behind her head, and the coral pair hangs to the floor on the other side. On the sheet's Sheltered sleep, a wing lies over her back like a blanket and her chin is down on her paws.
+4. **A pale square of paper** shows behind her in most clips. It came from the starting pictures.
+
+| Clip | Time | What happens |
+|---|---|---|
+| Walk | 1–3.8 s | A blink, then four steps with the front paws |
+| | 3.5–4.5 s | Stops, and the tail swings up and settles last |
+| | 7–8.7 s | Lifts her wings and chin a little, and the tail swishes once |
+| Wings | 0.5–2 s | The wings close behind her back |
+| | 2–3 s | They stay closed. The upper pair nearly touches |
+| | 3–4.5 s | They open |
+| | 5.9–7.2 s | Two quick flutters. The prompt asked for three |
+| | 8.2–9.7 s | The tail tip flips over to the other side and back |
+| Fly | 0–10 s | Flies in place, open-mouthed until 2.9 s, then smiling |
+| Up and down | 1–1.9 s | Crouches low, and the wings lift |
+| | 1.9–2.4 s | Springs up as they sweep down |
+| | 2.4–5.6 s | Hovers |
+| | 6–6.2 s | Front paws land, then the back paws, and her head and chest dip |
+| | 6.1–7 s | The tail stands straight up, then sinks as she sits |
+| | 8.2–10 s | A small shake of the wings, a blink and a tilt of the head |
+| Faces | 1–2.2 s | Curious |
+| | 3–4.9 s | Delighted, with the mouth open at 3.3–3.9 s |
+| | 5.1–5.9 s | Startled |
+| | 7.1–8.5 s | Bashful |
+| Sleep | 1–1.5 s | Blinks and turns to lie down |
+| | 1.5–3.3 s | The tail swings right round to the front |
+| | 4.3–4.8 s | The wings come down and the eyes close |
+| | 4.8–10 s | Asleep |
+
+**Borrow:**
+
+- **The walk.** One full stride takes about a second and a third, light and neat. A front paw and the back paw on the other side move almost together. It's nearly twice as quick as the axolotl Bloom's.
+- **The flight.** A little more than one wingbeat a second. The body rises and sinks once every two seconds, and the tail sweeps down and up in the same time.
+- **The spring.** The crouch is low and long, nearly a second, and the jump is over in half that. This is the best take-off in the companions' clips.
+- **The landing.** Front paws first, chest dips, tail shoots up like a bottle brush, then she sits. It's unmistakably a fox.
+- **The wings' hinge.** All four swing back until they stand upright behind her, with the lower pair a little wider apart.
+- **The two flutters**, about two thirds of a second each.
+- **Curious.** A big tilt with one ear high, held for most of a second.
+- **Startled.** Solid dark eyes, a small round mouth and ears straight up. Her front paws lift off the floor, which the sheet doesn't show. It's a lovely addition.
+- **The tail coming round** before sleep, in one long sweep along the floor, to lie across her front.
+- **The sleeping breath**, about one every two and a half seconds.
+
+**Don't copy:**
+
+- **Delighted's mouth**, which is a thin dark smile. The sheet's is open and coral inside.
+- **The white edges** on her eyes when she looks away in Bashful. They're solid dark.
+- **The coral wings turning brown** underneath in the sleep clip.
+
+**Not in any take:** the Playful pounce, the Sweeping plume walk, the Sleepy stretch, or the happy, sleepy, content, affectionate, mischievous, determined, confused, proud and pouty faces. Take those from the expression sheet.
+
+The fox Bloom has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
+
 ## CH-02 Mrs. Birdsong — Motion study, six takes
 Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
 

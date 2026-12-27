@@ -119,3 +119,9 @@ fec98e203fb498eaee4e0cac932debdae5245573088dc62e10c39ef8d0b1c009  CH-33-axolotl-
 aba75355dd0a5d26ad86a42de002484e2abd5cc6a5b2d9cdba9889bfa2afa924  CH-33-axolotl-bloom-04-up-and-down-again-r01.mp4
 4a7a794c7bc288b216d1b75da285b789fdc91392b016c8092a29336d2568d4f0  CH-33-axolotl-bloom-05-faces-r01.mp4
 5b86e3310f69f22455e0f0acc354efe4caf68108b852ce293d4dc78c13e0e9cd  CH-33-axolotl-bloom-06-asleep-under-its-wings-r01.mp4
+58b85459b0be6959b27990cafce2d59ae55c4ea4b7f8fb5d7e70a360c0580c93  CH-35-fox-bloom-01-walking-r01.mp4
+a509cddfea3dce8b55c81d217697e620b5b0609aa4f25974051e0056d4edf6ea  CH-35-fox-bloom-02-wings-from-behind-r01.mp4
+f31f8837ac2e34e6fe4312f8bb1fdb7919365ca192a062f03338dc181c9015ef  CH-35-fox-bloom-03-flying-in-place-r01.mp4
+58e74cd0e7ee60eaf498196222c87bf619d59dcf1712f0d9cfdff3e00a367621  CH-35-fox-bloom-04-up-and-down-again-r01.mp4
+fe0b89f215fa5883ce45b5198a3f5e25f9e75165c07339c03920237d89ff41e3  CH-35-fox-bloom-05-faces-r01.mp4
+36d4693fcacbcfab75648095f9ac014e0be5984ee9b25f811b1f994416eac154  CH-35-fox-bloom-06-asleep-under-its-wings-r01.mp4

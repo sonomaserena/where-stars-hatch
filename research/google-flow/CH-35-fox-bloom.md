@@ -2,6 +2,8 @@
 
 The Cinderveil. The first of the winged ones, and the test for the other three. Sheets: [turnaround](../../concept-art/companions/CH-35-turnaround-r01.png) and [expressions](../../concept-art/companions/CH-35-expressions-r02.png). The order, the budget and when to retake are in [the companions' plan](companions.md).
 
+**Done, December 27, 2026.** All six clips are filed, with [notes](../../design/animation-references/README.md#ch-35-fox-bloom--motion-clips-six-takes).
+
 Each clip is 10 seconds at 360p, 10 credits, 60 in all. Attach the one picture it names, from [this folder](CH-35-fox-bloom-uploads/), then paste the whole prompt. Attach nothing else.
 
 ## 1. Walking

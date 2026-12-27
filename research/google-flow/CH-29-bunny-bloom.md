@@ -76,7 +76,7 @@ Lifting off and landing. **Picture:** `front`
 > What happens:
 > 1. The rabbit sits facing us, wings open.
 > 2. It crouches, and its wings lift high.
-> 3. It floats up as the wings sweep down, and hovers for two seconds a little above the floor, paws tucked, its body level, not standing up like a person.
+> 3. It floats up as the wings sweep down, and hovers for two seconds a little above the floor, paws tucked.
 > 4. It drifts down slowly and lands on its back paws, then its front paws. The long ears drop last.
 > 5. As it lands, one single white dandelion seed comes loose from the edge of a wing and floats away upward. The rabbit watches it go.
 >
