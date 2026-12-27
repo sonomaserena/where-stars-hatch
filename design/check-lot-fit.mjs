@@ -88,6 +88,12 @@ for (const key of Object.keys(SITES)) {
     ],
     workshop: [[0, -1.3, 1.6, 1, 0]],
     whisperingGrove: [[0, -1.65, 1.3, 0.8, 0]],
+    nettlesGate: [
+      [0, -1.05, 1.92, 0.22, 0], // Gate, posts and hedge
+      [-0.82, -0.54, 0.24, 0.21, 0], // Path chair
+      [-0.82, -1.56, 0.24, 0.21, 0], // Garden chair
+      [0.76, -1.91, 0.5, 0.18, 0], // Wall and flower box
+    ],
     moonmirror: [[0, -2.32, 0.75, 0.24, 0]],
     mushroomHollow: [
       [-1.04, -1.25, 0, 0, 0.95],
@@ -102,10 +108,32 @@ for (const key of Object.keys(SITES)) {
   function clearance([x, z, w, h, d], [X, Z, W, H, D]) {
     return Math.hypot(Math.max(0, Math.abs(x - X) - w - W), Math.max(0, Math.abs(z - Z) - h - H)) - d - D;
   }
+  if (key === 'nettlesGate') {
+    // Sweep a 0.40 m body radius from A around the hedge to the garden chair.
+    const exit = [
+      [-0.8, 1],
+      [-2.48, 0.25],
+      [-2.48, -1.52],
+      [-2.35, -1.79],
+      [-1.54, -1.79],
+    ];
+    for (const [i, [x, z]] of exit.slice(1).entries()) {
+      const [a, b] = exit[i];
+      for (let j = 0; j <= 100; j++) {
+        const u = a + ((x - a) * j) / 100,
+          w = b + ((z - b) * j) / 100;
+        assert(Math.hypot(u, w) + 0.4 < r && minGap(at(u, w), blockers) > 0.42, 'Nettle exit scenery');
+        assert(
+          shapes.every((s) => clearance(s, [u, w, 0, 0, 0.4]) > 0.02),
+          'Nettle exit props',
+        );
+      }
+    }
+  }
   // Flush stepping stones may cross the walking lane. Only the raised seat blocks it.
   if (key === 'moonmirror') {
     const stones = Array.from({ length: 8 }, (_, i) => {
-      const angle = (2 * i + 1) * Math.PI / 8;
+      const angle = ((2 * i + 1) * Math.PI) / 8;
       return [2.05 * Math.sin(angle), 0.35 + 2.05 * Math.cos(angle), 0, 0, 0.45];
     });
     const gaps = stones.map((stone, i) => clearance(stone, stones[(i + 1) % stones.length]));
