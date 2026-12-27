@@ -41,8 +41,9 @@ export const ARMCHAIRS = [['chair', 0.45, [0.9, 0.81, 0.72]], ['otherChair', 0.3
 export const MOMENTS = {
   out: {},                                                                          // every evening so far: she's at the telescope, or in her chair
   reading: { home: true, lit: true, shadow: true, smoke: true, boots: true, weather: true },   // wet days, once the weather's in (build plan 4.5)
-  asked: { home: true, lit: true, smoke: true, boots: true },                       // now and then of an evening, she asks you in
+  asked: { home: true, lit: true, smoke: true, boots: true },                       // now and then of an evening, she asks you in (nestVisit.js)
   open: { home: true, lit: true, smoke: true, open: true },                         // the door, as she comes to it. Her boots are on her feet
+  goodnight: { home: true, lit: true, smoke: true, boots: true, open: true },       // the door again, as you leave. She's staying in
 };
 /** The strands friends' gifts leave in the yarn (D-105). One at a time, in the order they're given, and never fewer. */
 export const MOST_STRANDS = 13;

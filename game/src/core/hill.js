@@ -14,6 +14,7 @@ import { place } from './mesh.js';
 import { synastry, NAME } from './chart.js';
 import { stageOf } from './growth.js';
 import { GESTURES, faceTime } from './acting.js';
+import { asksTonight, floorRise, herQuat } from './nestVisit.js';
 
 const H = HILL;
 const at = (p) => H.at(p[0], p[1]);
@@ -30,15 +31,17 @@ export function chartOrder(C) {
 
 // stroll: how fast she walks, and how fast her walking clip runs to match
 // hold: the Test room asking for her longest story, or a line with every question she can be asked
-// home: she's in the Nest (D-101), so there's nobody on the hill to see, tap or talk to until dusk, when she comes out to her chair. For now only
-// the Test room asks for it: rain and invitations will, once they're built (build plan 4.5)
-export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace: 0.75, rate: 2.4 }, hold = '', home = '' }) {
+// home: she's in the Nest (D-101), so there's nobody on the hill to see, tap or talk to until dusk, when she comes out to her chair. A wet day
+// puts her there, and so does an evening she's asked you in (nestVisit.js), when she stays in
+// askable: whether tonight's a night for it, as far as the little one goes. inviting: the Test room's evening, when she asks straight away
+export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace: 0.75, rate: 2.4 }, hold = '', home = '', askable = () => true, inviting = false }) {
   const B = BIRDSONG, mem = garden.birdsong;
   const occ = garden.visits % 2 === 1 ? 'knit' : 'read';          // what's in her lap tonight
   const bird = {
     n: at(H.chair), f: viewDir(at(H.chair)), state: 'quiet', clip: 'Sit', rate: 1,
     move: null, adjustT: 0, nearT: 0, lastTalk: -99, tilt: 0, sway: rand() * 6,
   };
+  const mightAsk = inviting || asksTonight(garden);               // settled before tonight's first hello, so it's never the evening you meet
   const night = { metBirdsong: false, looked: false, invited: false, ambient: {}, sawCuff: false, sawDog: false, sawInterrupt: false,
     offers: null, personalDone: false, asked: [], talkCount: 0, mysteryRoll: rand() < 0.35 || hold === 'three', hatchlingLooked: false };
   visit.birdsong = night;
@@ -75,7 +78,20 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   }
   function sitDown() { bird.state = 'quiet'; bird.clip = 'Sit'; bird.f = viewDir(bird.n); }
   function toScope() { bird.state = 'rising'; walkTo(H.herSpot, () => { bird.state = 'scope'; bird.clip = 'Idle'; bird.f = viewDir(bird.n); bird.nearT = 0; }); }
-  function toChair() { if (bird.state === 'returning' || bird.state === 'quiet') return; bird.state = 'returning'; walkTo(H.chair, () => { sitDown(); caption(B.sitsDown); perform({ face: 'glad', seconds: 3 }); night.ambient.quiet = false; }); }
+  function toChair() { if (['returning', 'quiet', 'going'].includes(bird.state)) return; bird.state = 'returning'; walkTo(H.chair, () => { sitDown(); caption(mayAsk() && !night.asksIn ? B.nest.settles : B.sitsDown); perform({ face: 'glad', seconds: 3 }); night.ambient.quiet = false; }); }
+
+  // some evenings, once she's back in her chair after the telescope, she asks you in. It stands for the rest of the evening
+  const mayAsk = () => !indoors && mightAsk && bird.state === 'quiet' && (inviting || visit.hour >= EVENING.frog && (night.looked || night.invited)) && askable();
+  function askIn() {
+    night.asksIn = true; mem.nestAsked = garden.visits; mem.met = night.metBirdsong = true; bird.lastTalk = visit.time;
+    say(garden.hatched ? B.nest.ask.both : B.nest.ask.you, [{ id: 'nest:in', label: B.nest.go }, { id: 'later', label: B.notNow }], { beats: ['glad', 'doubt', 'glad'] }); emit('save');
+  }
+  /** Off to the Nest: to the doorstep, where the door opens, and in */
+  function goIn([door, inside], opens, gone) {
+    const leg = (from, to, then) => { bird.move = { from, to, t: 0, dur: Math.max(0.6, dist(from, to) / stroll.pace), then }; bird.clip = 'Walk'; };
+    talkUntil = -1; act = null; bird.state = 'going';
+    leg(bird.n, door, () => { opens(); leg(door, inside, () => { indoors = 'asked'; bird.state = 'quiet'; bird.clip = 'Idle'; gone(); }); });
+  }
 
   const talking = () => visit.time < talkUntil && !bird.move;
 
@@ -112,6 +128,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   }
   // the stable chart question goes first, whenever there are charts and she isn't at the telescope
   function withChart(list) {
+    if (night.asksIn && mayAsk()) list = [{ id: 'nest:in', label: B.nest.still }, { id: 'later', label: B.notNow }];
     if (!garden.charts) return list;
     return [{ id: 'bird:chart', label: B.chart.ask }, ...(list || [{ id: 'later', label: B.notNowTopic }])];
   }
@@ -139,6 +156,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
       return;
     }
     if (bird.state === 'ready') { invite(); return; }
+    if (mayAsk() && !night.asksIn && (inviting || night.metBirdsong)) { askIn(); return; }
     if (!night.metBirdsong) {
       night.metBirdsong = true;
       const familiar = mem.met;
@@ -183,7 +201,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   }
 
   // ---------- the telescope ----------
-  const canLook = () => visit.hour >= EVENING.frog && (bird.state === 'ready' || night.invited || night.looked);
+  const canLook = () => !indoors && visit.hour >= EVENING.frog && (bird.state === 'ready' || night.invited || night.looked);
   function eyepiece() {
     const target = telescopeTarget(new Date(now()));
     let title, line;
@@ -210,7 +228,7 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
     if (act) { act.t += dt; act.talk -= dt; if (act.t >= act.ends) { if (act.then) perform({ gesture: act.then }); else act = null; } }
     if (bird.move && act?.gesture) act = null;   // she doesn't wave a finger while she walks
     // dusk: she gets up and sets the telescope (unless she's mid-conversation, or has shown it tonight)
-    if (bird.state === 'quiet' && visit.hour >= EVENING.frog && !night.looked && !night.invited && !talking() && visit.time - bird.lastTalk > 6) toScope();
+    if (bird.state === 'quiet' && visit.hour >= EVENING.frog && !night.looked && !night.invited && !inviting && !talking() && visit.time - bird.lastTalk > 6) toScope();
     if (bird.move) {
       const m = bird.move; m.t = Math.min(1, m.t + dt / m.dur);
       const prev = bird.n; bird.n = v.norm(v.lerp(m.from, m.to, smooth(m.t)));
@@ -241,11 +259,11 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
 
   // ---------- what to draw ----------
   function frame() {
-    const q = basisQuat(bird.n, bird.f);
+    const going = bird.state === 'going', q = going ? herQuat(bird.n, bird.f) : basisQuat(bird.n, bird.f);
     const tf = H.frame, pivot = place(tf, H.telescope[0], H.pivot, H.telescope[1]);
     const dir = v.norm(v.add(v.mul(tf.u, Math.cos(H.tubeTilt + bird.tilt)), v.mul(rotate(tf.f, tf.u, bird.tilt * 2), -Math.sin(H.tubeTilt + bird.tilt))));
     return {
-      birdsong: { pos: surface(bird.n, groundRise(bird.n)), quat: q, clip: bird.clip, rate: bird.clip === 'Walk' ? stroll.rate : 1, held: bird.state === 'quiet' ? (occ === 'knit' ? 'knit' : 'book') : null, act, cuffOut: cuffOut(), atScope: bird.state === 'scope' },
+      birdsong: { pos: surface(bird.n, going ? floorRise(bird.n) : groundRise(bird.n)), quat: q, clip: bird.clip, rate: bird.clip === 'Walk' ? stroll.rate : 1, held: bird.state === 'quiet' ? (occ === 'knit' ? 'knit' : 'book') : null, act, cuffOut: cuffOut(), atScope: bird.state === 'scope' },
       telescope: { pos: pivot, quat: quatFromY(dir), tilt: bird.tilt },
       lamp: { pos: place(tf, H.lamp[0] + 0.28, H.lamp[2] - 0.13, H.lamp[1]), size: 0.9 },
       // the lamp's light in the evening haze above the hill: tall enough to show over the planet's curve
@@ -273,5 +291,5 @@ export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace
   const lookSpot = () => at(H.eyepiece);
   const telescopeTap = () => bird.state === 'scope' ? 'talk' : canLook() ? 'look' : 'capped';
 
-  return { bird, night, occ, get home() { return indoors; }, perform, talking, turnPage, hush() { talkUntil = -1; if (act?.gesture === 'listen') act = null; }, talk, answer, eyepiece, update, frame, action, targets, talkSpot, lookSpot, telescopeTap, toChair, canLook };
+  return { bird, night, occ, get home() { return indoors; }, goIn, mayAsk, perform, talking, turnPage, hush() { talkUntil = -1; if (act?.gesture === 'listen') act = null; }, talk, answer, eyepiece, update, frame, action, targets, talkSpot, lookSpot, telescopeTap, toChair, canLook };
 }

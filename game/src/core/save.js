@@ -37,7 +37,7 @@ export function newGarden(now = Date.now()) {
     juniper: { met: false, named: false, thought: null, pencil: false, lineCursor: 0, lastText: '', heard: {} },   // thought: the visit they lost the beginning of an idea on. pencil: whether you've seen them find it
     orchard: { shakes: 0, apples: 0, shared: 0, lines: {} },
     bond: { pages: {}, together: 0 },             // the Bond Book (D-032): quirk kind -> { foundAt, visit, together }; seconds together
-    birdsong: { met: false, heard: {}, lineCursor: 0, lastLine: -1, mysteryUsed: [], dockDebate: false, button: false, fleck: false, strands: 0 }, // heard: topic -> visit. strands: yarn from friends' gifts in the Nest's roof (nest.js)
+    birdsong: { met: false, heard: {}, lineCursor: 0, lastLine: -1, mysteryUsed: [], dockDebate: false, button: false, fleck: false, strands: 0, nestAsked: 0 }, // nestAsked: the visit she last asked you in (nestVisit.js). heard: topic -> visit. strands: yarn from friends' gifts in the Nest's roof (nest.js)
     flags: { satTogether: false, eveningsEnded: 0 },
     hints: [],                                    // hint ids already shown
     history: [],                                  // the last few evenings, briefly, for the results card

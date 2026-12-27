@@ -1589,3 +1589,17 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **The egg's manner comes from the pair's strongest contact,** and a later Bond Book page can point back to it.
 - **It's also how strangers meet the game,** so it comes before the founder's edition. The hatching is never sold.
 - **Browser or app isn't settled.** Serena: "I still haven't settled if it'll be browser based. We're making it in a browser because it's what I have to work with but I could very well end up making it app based for android and apple when it's fully ready". This keeps D-014's packaged app as the later route and adds Android. Until she decides, don't call this a browser game in plans or public words, and don't design anything that only works in a browser.
+
+## D-156 · Asked into the Nest
+
+**December 27, 2026. Claude's build of D-101's invitation, waiting for Serena's test.** Serena asked for 2.9's invitation and nothing else. These are the details D-101 left open. Any of them can change.
+
+- **When she asks.** After dusk, once the telescope's been offered and she's back in her chair. She looks over at the Nest, and asks when you next talk to her. Never on the evening you meet, never when the little one is ready for its growing sleep, and then every third evening at most.
+- **Saying no costs nothing.** She stays in her chair, and you can bring it up again that evening.
+- **What you see.** She walks to the door and goes in, then you, then the little one. The curtain and the glow are all that shows. The door shuts, her boots go out on the step, and the view stays on the lit window for about 25 seconds, or until you say goodnight.
+- **What you hear.** Her own recorded voice, dulled by the wall. The kettle and the spoon are only written, because D-057 asks for real recordings and there aren't any yet.
+- **She stays in afterwards,** with the window lit. You and the little one come out alone.
+- **The marmalade is only in the words.** Neither the sleeve nor the little one's face is painted.
+- **Mr. Birdsong stays unsolved.** One voice, no shadow, nobody else mentioned. A test keeps it that way.
+
+Test room, "The Nest": **She asks you in** and **The door opening again, as you leave**. The scene is `game/src/core/nestVisit.js`.

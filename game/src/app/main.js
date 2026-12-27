@@ -322,7 +322,7 @@ async function begin(g) {
     catch (err) { console.error(err); errors.push('The pond frog: ' + (err.message || err)); }
     parts.due.frog = false;
   });
-  if (starts === 'dock' || starts === 'hill' || starts === 'nest' && !TRY.nest) await Promise.race([starts === 'dock' ? himself : herself, new Promise(r => setTimeout(r, 6000))]);
+  if (starts === 'dock' || starts === 'hill' || starts === 'nest' && ['', 'invite'].includes(TRY.nest)) await Promise.race([starts === 'dock' ? himself : herself, new Promise(r => setTimeout(r, 6000))]);
   // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
@@ -696,6 +696,7 @@ function draw(f, dt = 1 / 60) {
   if (photo) f = photo.light(f, dt);
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
   P.player.set(f.player.pos, f.player.quat);
+  const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere;      // in the Nest, with the door shut
   P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0); if (f.player.lids && !P.player.live) P.player.lids(f.player.lids);
   P.player.live?.(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
@@ -758,7 +759,7 @@ function draw(f, dt = 1 / 60) {
   if (!away) P.flies.forEach((n, i) => { const x = f.fireflies[i]; n.show(!!x); if (x) { n.set(x.pos); n.brightness(x.bright * 1.6); } });
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
-  R.setCamera(c.pos, c.target, c.up, c.fov); P.player.entity && R.under(P.player, !f.player.lying);
+  R.setCamera(c.pos, c.target, c.up, c.fov); P.player.entity && R.under(P.player, !f.player.lying && !inThere);
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
@@ -798,7 +799,7 @@ function handleEvents() {
   const evs = game.events.splice(0).sort((a, b) => (b.type === 'say') - (a.type === 'say'));
   for (const e of evs) {
     if (e.type === 'save') { savePending = clock + 0.3; pocketState(); }
-    else if (e.type === 'sound') playCall(e.name, { gain: e.gain, delay: e.delay });
+    else if (e.type === 'sound') playCall(e.name, { gain: e.gain, delay: e.delay, muffled: e.muffled });
     else if (e.type === 'say') speech.show(e);
     else if (e.type === 'remark') setTimeout(() => showRemark(e), (e.delay || 0) * 1000);
     else if (e.type === 'caption') { if (game.button?.st.ask && e.from !== 'button') continue;   // one voice at a time

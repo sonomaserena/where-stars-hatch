@@ -241,7 +241,9 @@ export function createAudio() {
     if (lastCall) lastCall.gain.setTargetAtTime(0, t, 0.012);
     lastCall = gain;
     src.buffer = buffer;
-    src.connect(gain); gain.connect(voiceBus);
+    src.connect(gain);
+    // through a wall: the same voice, with only the low half of it left (nestVisit.js)
+    if (opts.muffled) { const wall = ctx.createBiquadFilter(); wall.type = 'lowpass'; wall.frequency.value = 480; wall.Q.value = 0.4; gain.connect(wall); wall.connect(voiceBus); } else gain.connect(voiceBus);
     // Per-clip loudness measured after encoding by assets/hearthspeech/render.py.
     gain.gain.value = calls[key].gain * (opts.gain ?? 1);
     turn *= -1;

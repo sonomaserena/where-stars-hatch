@@ -52,7 +52,7 @@ export const CHOICES = {
   wonder: ['The first small wonder', [['', 'Whatever the night brings'], ['star', 'A big shooting star'], ['shower', 'A shower of stars'], ['thread', 'Stars sewn together'], ['wake', 'Everybody wakes']]],
   sleepers: ['Who’s awake up there', [['', 'Whatever the night brings'], ['eye', 'The near planet opens an eye'], ['asleep', 'Everyone’s asleep']]],
   passing: ['Passing by', [['', 'Whatever the night brings'], ['nothing', 'Nobody'], ['post', 'The Starpost'], ['comet', 'The comet']]],
-  nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening']]],
+  nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening'], ['goodnight', 'The door opening again, as you leave'], ['invite', 'She asks you in: talk to her in her chair']]],
   house: ['The cottage', [['', 'Whatever the hour brings'], ['arrival', 'The door standing open']]],
   mailbox: ['The Starpost', [['', 'Nothing in it'], ['waiting', 'Flag up, a letter waiting'], ['open', 'Its door open, and the letter in it']]],
   cupboard: ['The little cupboard', [['', 'Shut'], ['open', 'Open']]],

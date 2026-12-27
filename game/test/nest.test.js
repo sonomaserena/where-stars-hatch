@@ -45,7 +45,7 @@ test('nothing stands in it, or between her chairs and her door', () => {
 });
 test('while she’s out nothing is lit and nothing smokes, and a shadow means she’s in', () => {
   assert.deepEqual(MOMENTS.out, {});
-  for (const m of Object.values(MOMENTS)) { if (!m.home) assert.ok(!m.lit && !m.smoke && !m.shadow && !m.boots); if (m.shadow) assert.ok(m.lit && m.home); if (m.open) assert.ok(!m.boots, 'her boots are on her feet'); }
+  for (const m of Object.values(MOMENTS)) { if (!m.home) assert.ok(!m.lit && !m.smoke && !m.shadow && !m.boots); if (m.shadow) assert.ok(m.lit && m.home); } assert.ok(!MOMENTS.open.boots, 'her boots are on her feet'); assert.ok(MOMENTS.goodnight.boots && !MOMENTS.goodnight.shadow);
 });
 test('friends’ yarn goes in one strand at a time, stays, and stops when the roof is full', () => {
   const g = newGarden(NOW); assert.equal(strandsOf(g), 0);
@@ -66,7 +66,7 @@ test('while she’s in she can’t be tapped or talk, and after a wet day she co
   const asked = play('asked'); asked.visit.hour = 20.5; run(asked, 3); assert.equal(asked.birdsong.home, 'asked', 'an evening she’s asked you in, she stays in');
 });
 test('every moment and every strand can be picked in the Test room', () => {
-  assert.deepEqual(CHOICES.nest[1].map(o => o[0]).filter(Boolean).sort(), Object.keys(MOMENTS).filter(m => m !== 'out').sort());
+  assert.deepEqual(CHOICES.nest[1].map(o => o[0]).filter(Boolean).sort(), [...Object.keys(MOMENTS).filter(m => m !== 'out'), 'invite'].sort());
   assert.equal(CHOICES.strands[1].length, MOST_STRANDS + 1);
   assert.equal(strandsOf(tryoutGarden(cleanChoices({ strands: '6' })).garden), 6);
 });

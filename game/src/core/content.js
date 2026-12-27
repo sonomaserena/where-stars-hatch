@@ -509,6 +509,19 @@ export const BIRDSONG = {
   scopeDone: 'She straightens from the eyepiece, pleased with something.',
   invite: 'There. Come and have a look. Mind the brass, it’s cold.',
   inviteAction: 'Have a look',
+  // some evenings, once the telescope's done with, she asks you into the Nest (nestVisit.js). You never see inside. New lines, for Serena to read.
+  // Nothing here may hint at anybody else in there, and nobody's shadow or voice is mentioned but hers (D-101)
+  nest: {
+    settles: 'She sits down again, but she doesn’t pick anything up. She’s looking over at the Nest.',
+    ask: { both: 'That’s me done with the sky. There’s a new jar of marmalade in there, and I can’t get through it alone. Come in for a bit, the pair of you.', you: 'That’s me done with the sky. There’s a new jar of marmalade in there, and I can’t get through it alone. Come in for a bit.' },
+    go: 'Go in with her', still: 'Is there still marmalade?', leave: 'Say goodnight',
+    outside: [
+      { at: 1.6, text: 'The door shuts. Her boots go out on the step, and the kettle goes on.' },
+      { at: 9, text: 'From out here it’s only a murmur, and a spoon going round a cup.', voice: true },
+      { at: 17, text: 'Mrs. Birdsong laughs at something. The lid goes back on the jar, and comes off again.', voice: true },
+    ],
+    marmalade: { both: 'You come out with marmalade on your sleeve. {n} has it on its whole face.', you: 'You come out with marmalade on your sleeve.' },
+  },
   notNow: 'Not now',
   lookAction: 'Look through the telescope',
   sitsDown: 'She settles back into her chair and picks up where she left off.',
