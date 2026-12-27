@@ -85,9 +85,9 @@ The Gardener, Mrs. Birdsong and Juniper were off. Cottage ground, furniture and 
 
 **What went in between the two tests** (6d4188e2 to 59ef2ce6, from the Git history). Serena named the first two as the ones to look at.
 
-1. **Inside the Nest** (2.9, D-156): e0c49ea0 and 7bf7d6f1. `game/src/core/nestVisit.js`, `hill.js`, `game.js`.
-2. **The marmalade pass:** a867f65b. `game/src/render/marmalade.js`, with hooks in `felt.js` and `playcanvas.js`. From reading the code, the jam on the sleeve and the face is made the first time it's wanted and switched off afterwards. Check on the phone that it really is off in the garden and cottage.
-3. **Garden voices:** 26a30c68. Sound only.
+1. **Inside the Nest** (2.9, D-156): e0c49ea2 and 7bf7d6f3. `game/src/core/nestVisit.js`, `hill.js`, `game.js`.
+2. **The marmalade pass:** a867f65f. `game/src/render/marmalade.js`, with hooks in `felt.js` and `playcanvas.js`. From reading the code, the jam on the sleeve and the face is made the first time it's wanted and switched off afterwards. Check on the phone that it really is off in the garden and cottage.
+3. **Garden voices:** 26a30c6f. Sound only.
 4. **The camera** (2.4, D-158): 59ef2ce6, the build tested here.
 
 Neither the Nest nor the marmalade has been timed on its own.
