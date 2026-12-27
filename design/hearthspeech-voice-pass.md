@@ -33,3 +33,7 @@ Existing residents straight into Garden; full set accessible in Test room for re
 
 ## Mix (Pilcrow #qyaf41 and #r2mwlh)
 Keep voices clearly audible beneath the music and ambience. Normalize at that lower level without changing the backing mix. Lower all 18 voices to quiet background chatter. Keep the six retained recordings intact and apply their level adjustments at playback.
+
+## Garden playback follow-up
+
+Serena reported that the third pass was hard to hear over music, especially the Angler. Lift Hearthspeech 3 dB from pass three, 5 dB total for the Angler. Leave the backing mix and recordings unchanged. On iPhone keep playback active while Voices is on, including when starting with Music off. Check with the ring switch silenced.

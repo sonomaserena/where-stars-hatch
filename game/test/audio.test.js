@@ -23,10 +23,31 @@ test('music asked for before a touch starts with the first one, in the Test room
   const asked = made.asked; touch(); assert.equal(made.asked, asked, 'and it is left alone while it plays');
   audio.close();
 });
-test('the iPhone is told it is music, so the ring switch leaves it alone, and only while Music is on', () => {
-  const session = { type: 'auto' }, was = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); Object.defineProperty(globalThis, 'navigator', { value: { audioSession: session }, configurable: true });
-  const audio = createAudio(); audio.start(); assert.equal(session.type, 'playback'); audio.set('music', false); assert.equal(session.type, 'ambient'); audio.set('sounds', false); audio.set('music', true); assert.equal(session.type, 'playback'); audio.close();
-  const quiet = createAudio(); quiet.set('music', false); quiet.start(); assert.equal(session.type, 'ambient'); quiet.close(); if (was) Object.defineProperty(globalThis, 'navigator', was); else delete globalThis.navigator;
+test('Safari keeps Garden voices audible with Music off, including a saved quiet start', () => {
+  const session = { type: 'auto' }, was = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { value: { audioSession: session }, configurable: true });
+  const audio = createAudio();
+  try {
+    audio.set('music', false);
+    audio.set('sounds', false);
+    audio.start();
+    assert.equal(session.type, 'playback', 'only Voices is enabled at startup');
+    audio.set('voices', false);
+    assert.equal(session.type, 'ambient');
+    audio.set('voices', true);
+    assert.equal(session.type, 'playback');
+    audio.set('music', true);
+    audio.set('music', false);
+    assert.equal(session.type, 'playback', 'toggling Music leaves Voices on');
+    audio.set('sounds', true);
+    audio.set('voices', false);
+    assert.equal(session.type, 'ambient', 'effects alone retain the Garden silent-switch behavior');
+    audio.set('music', true);
+    assert.equal(session.type, 'playback');
+  } finally {
+    audio.close();
+    if (was) Object.defineProperty(globalThis, 'navigator', was); else delete globalThis.navigator;
+  }
 });
 test('Planet has music of its own to turn off, and what is left still plays on a phone set to silent (D-141)', () => {
   const session = { type: 'auto' }, was = Object.getOwnPropertyDescriptor(globalThis, 'navigator'); Object.defineProperty(globalThis, 'navigator', { value: { audioSession: session }, configurable: true }); globalThis.window.__asset = async () => { throw new Error('none here'); };

@@ -13,7 +13,7 @@ Serena's Garden playtest superseded the first reel approval. See the [revised br
 
 The [ElevenLabs flow](https://elevenlabs.io/app/flows/2k7fYorCZAURIHL02prd) holds the original Sound Effects v2 takes. The three cropped mono masters and their prompts and take IDs are in `bases/`. Twelve residents use those masters. Button, Wisp and the four animals retain their original files and take IDs.
 
-Mallow starts at 12 seconds and Clover at 13.5. Mallow uses the feminine base with a slower tempo, a 1.7-semitone lift over Clover and a softer attack. The Angler and Peregrine have small pitch and timing changes after screening for animal-like sounds. The mix target is 6 dB below pass two. This is a listening target subject to iPhone review.
+Mallow starts at 12 seconds and Clover at 13.5. Mallow uses the feminine base with a slower tempo, a 1.7-semitone lift over Clover and a softer attack. The Angler and Peregrine have small pitch and timing changes after screening for animal-like sounds. After the third pass proved too quiet, the game adds 3 dB to all normalized calls and another 2 dB to the Angler. The reel retains the previous balance. Check the updated mix in the Garden.
 
 Edit the profiles in `render.py` and run `python3 assets/hearthspeech/render.py` with NumPy, SciPy and FFmpeg to rebuild the derived clips, reel and manifest. The game embeds only the 18 speaker clips and their gains. Each gain targets the loudest 400 ms at −46 LUFS mono with −2 to +1 dB of character trim, before emotional pitch contours and the master bus. The game keeps the existing stage and dialogue variations.
 

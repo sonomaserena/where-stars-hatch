@@ -109,7 +109,7 @@ titleState();
 // through the births and the egg (D-021)
 document.addEventListener('pointerdown', () => {
   if (started) return;
-  if (garden?.settings?.music === false) audio.set('music', false);
+  for (const key of ['music', 'voices']) if (garden?.settings?.[key] === false) audio.set(key, false);
   audio.mode('lullaby'); audio.start();
 }, { once: true });
 

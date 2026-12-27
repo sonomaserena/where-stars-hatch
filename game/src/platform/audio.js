@@ -35,10 +35,15 @@ export function createAudio() {
   const hasFar = () => on.farMusic ?? on.music, wants = name => AMBIENCE[name].music ? hasFar() : on.sounds;
   let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0, wanted = false, seen = [-1, 0];
 
-  // An iPhone counts a page's own sound as background noise and mutes it with the ring switch, however much is playing. While the
-  // music is wanted the page says it's playing music, which the switch leaves alone. With Music off it's background again: the
-  // switch works, and it can sit under someone's own songs. Only Safari knows about this; elsewhere nothing happens
-  function announce() { try { const s = navigator.audioSession, type = (mode === 'faraway' ? hasFar() || on.sounds || on.voices : on.music) ? 'playback' : 'ambient'; if (s && s.type !== type) s.type = type; } catch {} }
+  // Safari can silence ambient audio with the ring switch. Voices need playback
+  // even with Music off. Planet also keeps its environmental sounds audible.
+  function announce() {
+    const playback = on.voices || (mode === 'faraway' ? hasFar() || on.sounds : on.music);
+    try {
+      const session = navigator.audioSession, type = playback ? 'playback' : 'ambient';
+      if (session && session.type !== type) session.type = type;
+    } catch {}
+  }
   function init() {
     if (ctx) return true;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -245,7 +250,9 @@ export function createAudio() {
     // through a wall: the same voice, with only the low half of it left (nestVisit.js)
     if (opts.muffled) { const wall = ctx.createBiquadFilter(); wall.type = 'lowpass'; wall.frequency.value = 480; wall.Q.value = 0.4; gain.connect(wall); wall.connect(voiceBus); } else gain.connect(voiceBus);
     // Per-clip loudness measured after encoding by assets/hearthspeech/render.py.
-    gain.gain.value = calls[key].gain * (opts.gain ?? 1);
+    // Halfway back from the 6 dB reduction, with extra lift for the Angler.
+    const liftDB = key === 'angler' ? 5 : 3;
+    gain.gain.value = calls[key].gain * 10 ** (liftDB / 20) * (opts.gain ?? 1);
     turn *= -1;
     const [a, b, c] = rates(key, opts.mood, opts.stage, turn * (0.12 + Math.random() * 0.38));
     src.playbackRate.setValueAtTime(a, t);
@@ -280,7 +287,7 @@ export function createAudio() {
       on[kind] = value;
       if (kind === 'voices' && !value) { utterance++; lastCall?.gain.setTargetAtTime(0, t0(), 0.01); }
       if (!ctx) return;
-      if (kind === 'music' || mode === 'faraway') announce();
+      if (kind === 'music' || kind === 'voices' || mode === 'faraway') announce();
       if (mode === 'faraway') { settle(0.9); for (const n of Object.keys(amb)) applyAmb(n); return; }
       if (kind === 'sounds') for (const n of Object.keys(amb)) applyAmb(n);
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? LOUD : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
