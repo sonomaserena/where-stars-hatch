@@ -81,11 +81,20 @@ The Gardener, Mrs. Birdsong and Juniper were off. Cottage ground, furniture and 
 - **Long stops:** 1,486 ms at 1 s (doll ready, first picture), 686 ms at 20 s (Button ready), 382 ms at 199 s (nightcap), 1,240 ms at 200 s, 513 and 905 ms at 334 s, 482 ms at 342 s, 1,602 ms at 344 s indoors.
 - **Graphics memory:** 413 MB in the garden, 438 in Planet, 414 after each cottage visit. Nothing piles up.
 
-**What it may mean.** The cottage slowed even more than the garden, and half resolution now saves 74 to 77 ms there, against 9 to 12.5 in step 2. That points at drawing on the phone. A hot phone, Low Power Mode or a screen recording could each do that, and none was noted. It isn't proven, and one run can't rule out the build.
+**What it may mean.** The cottage slowed even more than the garden, and half resolution now saves 74 to 77 ms there, against 9 to 12.5 in step 2. That points at drawing on the phone. Serena confirmed the phone heated up. That makes heat the leading explanation, but it isn't proven, and more work for the phone could also be what heated it. Low Power Mode and screen recording weren't noted.
+
+**What went in between the two tests** (6d4188e2 to 59ef2ce6, from the Git history). Serena named the first two as the ones to look at.
+
+1. **Inside the Nest** (2.9, D-156): e0c49ea0 and 7bf7d6f1. `game/src/core/nestVisit.js`, `hill.js`, `game.js`.
+2. **The marmalade pass:** a867f65b. `game/src/render/marmalade.js`, with hooks in `felt.js` and `playcanvas.js`. From reading the code, the jam on the sleeve and the face is made the first time it's wanted and switched off afterwards. Check on the phone that it really is off in the garden and cottage.
+3. **Garden voices:** 26a30c68. Sound only.
+4. **The camera** (2.4, D-158): 59ef2ce6, the build tested here.
+
+Neither the Nest nor the marmalade has been timed on its own.
 
 **Checked against 2.4.** In Node on a cloud computer, the game's own sums took 0.04 to 0.05 ms a picture before and after 2.4, standing, walking, beside the Angler and on the bench. So the camera sums aren't the cause. What the stitched ring costs to draw on the phone wasn't measured.
 
-**First thing next time:** repeat the test on a cool phone, with Low Power Mode off and nothing recording, before changing any code. Then ask why the picture hadn't softened (`game/src/core/pace.js`) at these speeds.
+**First thing next time:** repeat the test on a cool phone, with Low Power Mode off and nothing recording, before changing any code. If it's still slow, compare builds from before and after the Nest and the marmalade, each from a cool start. Then ask why the picture hadn't softened (`game/src/core/pace.js`) at these speeds.
 
 ## Order
 
