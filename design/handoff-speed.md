@@ -44,7 +44,11 @@ From c9823acd. The phone's shell comparison includes other house parts beyond th
 
 6d4188e2 uses the ordinary cloth at full opacity and keeps the same partial fade. Chromium at 375 × 547, 1×, with the winter packs and instrumented stand-in materials, counted 8 enabled roof meshes (77,293 triangles before camera clipping) assigned fade materials at full opacity before, zero after. Partial fades at 0.45, 0.65 and 0.3 retained all eight and the roof switched off at zero. Two visits created 7 fade materials instead of 14. No wall, geometry, resolution or look setting changes. 35 focused cottage, rooms, stage and felt tests passed, as did the hosted build and change check.
 
-Private deployment 52107521324 passed including the closed gate, and remote deployed matched 6d4188e2. Local hosted build ID game-2d922c01e3. Await Serena's same two-minute test, preferably winter. Compare both visits and the two shell omissions with step 1. Check the roof fades out and back when zooming. Stop here until her results. Step 3 needs a fresh assignment.
+Private deployment 52107521324 passed including the closed gate, and remote deployed matched 6d4188e2. Serena’s iPhone confirmed build game-2d922c01e3.
+
+**Step 2 iPhone follow-up, winter.** Same screen and iOS. Cottage 23.9 / 22.6 fps (42 / 44 ms typical), up from 21.6 / 22.0. Both below 30. One run cannot isolate the roof change. Omitting the shell still saved 12.5 / 17.5 ms and half resolution saved 9 / 12.5 ms. Other cottage comparisons changed sign. Graphics memory held at 410 MB through both visits and returns. No errors. Roof fade appearance not reported.
+
+Garden 25.7 fps, player alone enabled at comparison (6.5 / 6 ms saved). Planet 59.0 fps. Two long pauses in free play deserve separate investigation. At 21 s, 5,073 ms coincided with Moon Garden, Gardener and rooms ready. At 62 s, 4,557 ms indoors with no cause identified. Stop here. Step 3 needs a fresh assignment.
 
 ## Order
 
