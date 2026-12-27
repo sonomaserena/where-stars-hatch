@@ -1649,7 +1649,7 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 
 **December 27, 2026. Built for 2.3, session 2. Serena hasn't accepted it on her phone yet.** The player's right hand closes round an apple as it's picked up, and opens when it's given away.
 
-- **The apple moved into the palm, with Serena's yes.** She had asked for it to keep its place, but that place was on top of the fingertips, and the thumb stopped 2.5 cm short of it. She was shown both in a picture and chose the palm. It moved about 13 cm. The apple's size and colour and the raised arm are unchanged.
+- **The apple moved into the palm, with Serena's yes.** She had asked for it to keep its place, but that place was on top of the fingertips, and the thumb stopped 2.5 cm short of it. She was shown both in a picture and chose the palm. It moved about 14 cm. The apple's size and colour and the raised arm are unchanged.
 - **The hand:** fingers curled 45 degrees, thumb 29, from the model's open pose. The soft wool gives by up to .018 around the fruit, inside the .02 allowed, so the hand looks wrapped round it. A fit that only touched looked like an apple leaning on a hand. The stem leans forward past the thumb.
 - **It can't stick.** Each frame is worked out from open, never from the last frame, and the open pose is written once on letting go. Kneeling and planting then drive the hand themselves. `handPose`, `handTurn` and `closing` are in `game/src/core/you.js`.
 - **Your hands** is under You in the Test room.
