@@ -2,6 +2,8 @@
 
 The Woodland Bear, plump and unhurried, with two leaf buds that aren't wings yet. Sheets: [turnaround](../../concept-art/companions/CH-30-turnaround-r01.png) and [expressions](../../concept-art/companions/CH-30-expressions-r01.png). The order, the budget and when to retake are in [the companions' plan](companions.md).
 
+**Made December 27, 2026, and all four kept.** [What each clip shows](../../design/animation-references/README.md#ch-30-bear-budling--motion-clips-four-takes).
+
 Each clip is 10 seconds at 360p, 10 credits, 40 in all. Attach the one picture it names, from [this folder](CH-30-bear-budling-uploads/), then paste the whole prompt. Attach nothing else.
 
 ## 1. Getting up and walking

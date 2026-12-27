@@ -1,12 +1,12 @@
 # The companions' last six, in Google Flow
 
-**Status:** Prompts and pictures ready, December 27, 2026. No clip made yet. Founder direction, the same day: Claude writes these prompts and chooses the order.
+**Status:** The Bear Budling is done, December 27, 2026: four clips made and all four kept. Prompts and pictures for the other five are ready. Founder direction, the same day: Claude writes these prompts and chooses the order.
 
-Bunny, bear, axolotl and fox Hatchlings are done, and so are the bunny and fox Budlings. Six are left. Serena has 733 Flow credits.
+Bunny, bear, axolotl and fox Hatchlings are done, and so are the bunny, fox and bear Budlings. Five are left. Serena had 733 Flow credits before the first of these six.
 
 | Order | Who | Clips | Credits | Left if none is retaken |
 |---|---|---|---|---|
-| 1 | [Bear Budling](CH-30-bear-budling.md) | 4 | 40 | 693 |
+| 1 | [Bear Budling](CH-30-bear-budling.md), done | 4 | 40 | 693 |
 | 2 | [Axolotl Budling](CH-32-axolotl-budling.md) | 5 | 50 | 643 |
 | 3 | [Fox Bloom](CH-35-fox-bloom.md) | 6 | 60 | 583 |
 | 4 | [Bunny Bloom](CH-29-bunny-bloom.md) | 6 | 60 | 523 |
@@ -17,8 +17,9 @@ That's 33 clips for 330 credits. Every one of them could be made twice and leave
 
 ## Pick up here
 
-- **Next:** Serena makes the four [Bear Budling](CH-30-bear-budling.md) clips and puts them in Drive under any names. The prompts are untested in Flow.
-- **When clips come back:** look at stills, compare them with the sheet, and name them as in [the motion study](../animation-workshop.md#the-motion-study). File them unchanged in `design/animation-references/` with their checksums, and add short notes to its README, as for the fox Budling (CH-34). Fix a prompt only if its clip shows a fault.
+- **Next:** Serena makes the five [Axolotl Budling](CH-32-axolotl-budling.md) clips and puts them in Drive under any names.
+- **What the bear showed** ([notes](../../design/animation-references/README.md#ch-30-bear-budling--motion-clips-four-takes)): one picture, one subject and the count in the prompt all worked. No tail, ear or bud was added or doubled. It did grow claws, so the [Bear Bloom](CH-31-bear-bloom.md) prompts now say it has none. The other prompts stay as they are.
+- **When clips come back:** look at stills, compare them with the sheet, and name them for their creature and subject, as `CH-30-bear-budling-03-faces-r01.mp4` is. File them unchanged in `design/animation-references/` with their checksums, and add short notes to its README, as for the fox Budling (CH-34). Fix a prompt only if its clip shows a fault.
 - **Keep it light** (Serena, December 27, 2026). Give her the math or the plan first and build only what she asked for. Pilcrow can cut pictures from sheets.
 - **No claude.ai artifact links.** Her iPhone can't open them. Send a file, or point to the page on GitHub.
 

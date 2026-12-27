@@ -104,3 +104,7 @@ eae95f3fa1dd60f888e996304d8305ff281139e9421f8349cc7a09945eea7221  CH-34-fox-budl
 d648be0ceec098bbba3700b610b5287d8ac4e3075e21e83149abf3996fcd122a  CH-34-fox-budling-motion-study-loop-trot-r01.mp4
 dea3d0b45d97f991a06467113334e034e4e9b0cc33e7088c9cbb85bc44cb3d83  CH-34-fox-budling-motion-study-r01.mp4
 d710e22c7778ff04a63e32c36782330c3faca97bd6dc443c3f46d369453db4cf  CH-34-fox-budling-motion-study-turnaround-r01.mp4
+b3058d6ee92ebe4ac9e8a94056c2c8281fd2f8b252db1d601fae882622ae7536  CH-30-bear-budling-01-getting-up-and-walking-r01.mp4
+3cf989f72d8148d199e2ae7d06ee8e62d7eda295724986d70c89fd2f0fc67b87  CH-30-bear-budling-02-practising-with-its-buds-r01.mp4
+01b75e98e9f19cb8bac7f0784b76d32a7f2f608ca47ae643066047306bccef8d  CH-30-bear-budling-03-faces-r01.mp4
+2d72e56bd3ffa18e7e7b4c1880d6e152d9893ec4c02af3c210795cf7384994c1  CH-30-bear-budling-04-stretch-yawn-sleep-r01.mp4

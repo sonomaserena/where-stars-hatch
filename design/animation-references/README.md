@@ -270,6 +270,62 @@ The ear patterns and bud colours change sides between moments. The charts set th
 
 **For the fox Bloom (CH-35), next:** the turnaround is the take to watch. Ask for exactly one tail in every frame and check it from the side view onward, then count the wings the same way. Four wings give the clip more to duplicate than two buds did. If the long study has to be extended, compare the eyes and size on either side of each join. Leave more room above the ears for the leaps.
 
+## CH-30 Bear Budling — Motion clips, four takes
+Files: [getting up and walking](CH-30-bear-budling-01-getting-up-and-walking-r01.mp4), [practising with its buds](CH-30-bear-budling-02-practising-with-its-buds-r01.mp4), [faces](CH-30-bear-budling-03-faces-r01.mp4) and [stretch, yawn, sleep](CH-30-bear-budling-04-stretch-yawn-sleep-r01.mp4). Each is 10 s, 640 × 360, 24 frames a second. Made in Google Flow, December 27, 2026, from [these prompts](../../research/google-flow/CH-30-bear-budling.md), and named in Drive by Pilcrow. Stored unchanged, under their Drive names. Claude Code read all four from stills three times a second, and the walk, buds, head turn, bashful face and lying down from four to twelve times a second, against the [turnaround](../../concept-art/companions/CH-30-turnaround-r01.png) and [expressions](../../concept-art/companions/CH-30-expressions-r01.png) r01. The sound wasn't checked. Times are approximate.
+
+**All four are usable, and no retake is needed.** In every still there are two ears, one tail and never more than two buds. The ears stay round, the eyes stay solid, and the bear stays in the picture. These are the steadiest companion clips so far. Four things would send the build wrong if copied:
+
+1. **Claws.** Small dark claws show on the paws in the walk and the yawn, and dark toe lines in the other front-paw poses. The sheets have none. Its front paws end in soft, rounded toes.
+2. **The bear grows as it lies down.** Asleep, its face is about a fifth bigger than when it sat. Use the pose and the timing. Take the size from the model.
+3. **The head turns too far.** In the buds clip it goes to a full side view while the body still faces away, and it looks past the buds, not at them. The sheet's Buds parting turns the body a little too, and the bear really looks. Follow the sheet.
+4. **A brown cord joins the two buds** in that same clip. It's a faint crease in the sheet. Leave it out.
+
+| Clip | Time | What happens |
+|---|---|---|
+| Walk | 0–0.9 s | Sits and breathes |
+| | 0.9–2.3 s | Leans, front paws down, hips up by about 1.7 s, and the head comes up last |
+| | 2.5–6.5 s | Walks |
+| | 6.5–7.4 s | Stops, with the near front paw still resting on its toes |
+| | 7.4–8.4 s | Sits back down, then blinks and stays still |
+| Buds | 1.4–2.7 s | The buds lift and sink |
+| | 3–6.5 s | They lift higher, ease to halfway and hold |
+| | 5.4–6 s | The head turns, with a blink on the way |
+| | 6.6–7.7 s | The buds lift highest of all, then drop |
+| | 8.2–8.7 s | The head turns back, with another blink |
+| | 8.6–10 s | The tail wags, and is still going at the end |
+| Faces | 0.9–2.5 s | Curious |
+| | 2.5–3.8 s | Delighted |
+| | 4–5 s | Startled, then a blink |
+| | 5.5–6.9 s | Bashful |
+| | 7.1–8.4 s | Calm |
+| | 8.5–10 s | Delighted again, which nobody asked for |
+| Sleep | 0.3–2.5 s | Paws pass the face, reach up, and a huge yawn |
+| | 2.6–3.3 s | Paws down, heavy eyes |
+| | 3.3–4.6 s | Turns a little to one side, front paws down, then tummy, then cheek. The eyes close last |
+| | 5–10 s | Asleep |
+
+**Borrow:**
+
+- **The walk.** One full stride takes about a second and a half, and the pattern repeats, so the timing can be trusted. The back paw lifts first, and the front paw on the same side follows just after. Then the other side goes. That gives the bear its slow roll. It walks on the spot, so its feet slide back under it. That makes it easy to loop, but the game has to move the bear forward to match its feet.
+- **Getting up and sitting down.** Weight goes onto the front paws first, then the hips rise, and the head is last.
+- **The buds' hinge.** They swing from their inner ends and only the outer tips rise. They do it three times the same way, and they stay closed.
+- **The tail's wag**, quick and small, side to side.
+- **A blink in the middle of each head turn**, as the hatchlings already do (D-072).
+- **Delighted and startled**, which match the sheet closely, and how each one arrives and leaves.
+- **The yawn**, which is the sheet's Sleepy stretch in motion, and the whole way down to sleep.
+- **The sleeping pose:** cheek on its paws, facing us, one back leg stretched out behind. The sheets don't draw one.
+
+**Don't copy:**
+
+- **The bashful face.** It smiles, with its paw beside its cheek. The sheet's bear has lowered lids, a small worried mouth and a paw near its chin.
+- **Curious**, for the mouth. The sheet gives it a small open one. The head tilt is good.
+- **The half-closed eyes** at 2.6–4.3 s of the sleep clip. They have heavy lids and pale glints beneath. The sheet's Sleepy is two simple closed curves.
+- **The sleeping breath.** The back moves by only a pixel or two, about once every three and a half seconds. Keep the slow pace and make the rise big enough to see on a phone. The ear twitch we asked for can't be made out.
+
+**Not in any take:** the Broad paw pat, carrying the basket, or the affectionate, mischievous, determined, confused, proud and pouty faces. Take those from the sheets. The bear faces right in the walk with the lavender bud nearest us. That comes from the sheet's own side view, which disagrees with its front and back. The charts set the colours, so it doesn't matter.
+
+The bear Budling has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
+
 ## CH-02 Mrs. Birdsong — Motion study, six takes
 Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
 

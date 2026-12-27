@@ -83,7 +83,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 | 2.6 | [Reasons to show off](game-design.md#reasons-to-show-off), part one: faces for what already happens (04B) | **Partly built.** The bear and fox have theirs. The bunny and axolotl don't. One fix: the bear looks bashful while the caption says he lifts his chin |
 | 2.10 | Part two: hide and seek, the tall step, the pebble, copycat and the pond (04C) | **Planned** |
 | 2.11 | Playing on the rug, one game first (D-102) | **Planned** |
-| 2.12 | The Budlings in felt with their own faces, and the same games grown up (04D) | **Partly built.** The fox and bunny are in the game but don't match their sheets. The bear and axolotl aren't made. [Prompts for their clips](../research/google-flow/companions.md) are ready |
+| 2.12 | The Budlings in felt with their own faces, and the same games grown up (04D) | **Partly built.** The fox and bunny are in the game but don't match their sheets. The bear and axolotl aren't made. The bear's [four motion clips](animation-references/README.md#ch-30-bear-budling--motion-clips-four-takes) are in, and [prompts for the axolotl's](../research/google-flow/companions.md) are ready |
 | 2.13 | The first three look back when you come near, with their name in gold stitch the first time (D-102) | **Planned** |
 | 2.14 | [The Angler's day and winter](decisions.md#d-101--the-nest-and-where-the-angler-goes): when the rod goes home | **Planned** |
 | 2.15 | More [affection](game-design.md#affection): brushing, and lying in the grass | **Partly built.** You can admire it, sit beside it and tuck it in |
