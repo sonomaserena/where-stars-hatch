@@ -145,6 +145,11 @@ const walkFiles = d => readdirSync(d).flatMap(f => { const p = join(d, f); retur
 const sources = ['package.json', 'package-lock.json', 'build.mjs', 'index.html', ...walkFiles('src').sort(), '../assets/places/places.json'];
 const digest = createHash('sha256');
 for (const f of sources) digest.update(f + '\0').update(readFileSync(f));
+// Keep the short calls available offline in both builds.
+const calls = new URL('../assets/hearthspeech/', import.meta.url);
+const hearthspeech = Object.fromEntries(JSON.parse(readFileSync(new URL('manifest.json', calls))).map(({ key, gain }) =>
+  [key, { gain, data: readFileSync(new URL(key + '.mp3', calls)).toString('base64') }]));
+digest.update(JSON.stringify(hearthspeech));
 const id = 'game-' + digest.digest('hex').slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
@@ -152,10 +157,6 @@ mkdirSync(OUT + '/a', { recursive: true });
 const manifest = { assets: {} };
 const blocks = [];
 const end = id => `<i id="${id}-end" hidden></i>`;
-// Keep the short calls available offline in both builds.
-const calls = new URL('../assets/hearthspeech/', import.meta.url);
-const hearthspeech = Object.fromEntries(JSON.parse(readFileSync(new URL('manifest.json', calls))).map(({ key, gain }) =>
-  [key, { gain, data: readFileSync(new URL(key + '.mp3', calls)).toString('base64') }]));
 const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
   target: ['safari16'], legalComments: 'eof', define: { HEARTHSPEECH: JSON.stringify(hearthspeech), BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
