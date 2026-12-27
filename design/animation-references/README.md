@@ -507,6 +507,61 @@ Files: [walking](CH-35-fox-bloom-01-walking-r01.mp4), [wings from behind](CH-35-
 
 The fox Bloom has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
 
+## CH-29 Bunny Bloom — Motion clips, six takes
+Files: [hopping](CH-29-bunny-bloom-01-hopping-r01.mp4), [wings from behind](CH-29-bunny-bloom-02-wings-from-behind-r01.mp4), [flying in place](CH-29-bunny-bloom-03-flying-in-place-r01.mp4), [up and down again](CH-29-bunny-bloom-04-up-and-down-again-r01.mp4), [faces](CH-29-bunny-bloom-05-faces-r01.mp4) and [asleep under its wings](CH-29-bunny-bloom-06-asleep-under-its-wings-r01.mp4). Each is 10 s, 640 × 360, 24 frames a second. Made by Serena in Google Flow, December 27, 2026, from [these prompts](../../research/google-flow/CH-29-bunny-bloom.md). Stored unchanged, under their Drive names. Claude Code read all six from stills four times a second, and the first hop, the closing wings and the landing eight to twelve times a second, against the pictures and the [expressions](../../concept-art/companions/CH-29-expressions-r01.png) r01. The sound wasn't checked. Times are approximate.
+
+She has two long ears, one round tail and no claws throughout. Four things would send the build wrong if copied:
+
+1. **She grows a second pair of wings** in the wings from behind clip. White streamers come off the edges at 0.9 s, and when the wings open again at 3.5 s there are four. They stay to the end. **Use only the first 3.4 s**, without the streamers. A retake isn't needed: opening is the same move backwards, and the fox and axolotl Blooms have the opening and the flutter.
+2. **Her sleeping wings are the wrong colours.** Both turn lavender on top with a peach layer below, and gain extra stars. On the sheet's Sheltered sleep, one wing is lavender and the other is peach. The tent shape is right.
+3. **Her peach wing goes out of sight after she lands**, from 7.1 s of the up and down clip, and the lavender one lies on the floor. Both should come back to rest, open.
+4. **A second shadow** slides up from the bottom of the flying clip at about 9.2 s. Stop before it.
+
+| Clip | Time | What happens |
+|---|---|---|
+| Hop | 1–2.4 s | First hop. The second takes off at about 3.4 s and the third at 5.6 s |
+| | 6.7–7.9 s | The ears swing forward and settle |
+| | 7.8–10 s | Sits with her eyes closed |
+| Wings | 0.7–2.2 s | The wings close behind her back |
+| | 2.2–3.3 s | They stay closed. The ears show on either side |
+| Fly | 0–9.2 s | Floats in place, facing us, smiling |
+| Up and down | 0.8–1.8 s | Closes her eyes and crouches. The wings lift |
+| | 1.8–2.3 s | Rises as the wings sweep down |
+| | 2.3–6.2 s | Hovers, with her back feet showing |
+| | 6.3–6.7 s | Back paws land, then front paws |
+| | 6.7–7.4 s | The ears come down last |
+| | 7.4–10 s | One dandelion seed lifts off, and she watches it go |
+| Faces | 1.1–2.1 s | Curious |
+| | 3–4.1 s | Delighted |
+| | 5.1–6.1 s | Startled |
+| | 7.1–8.6 s | Bashful |
+| Sleep | 1–2.2 s | Lies down, and the ears spread out on the floor |
+| | 3–4.5 s | The wings fold over her, and her eyes close |
+| | 4.5–10 s | Asleep |
+
+**Borrow:**
+
+- **The hop**, the best thing in the set. She dips for a third of a second, spends half a second in the air and lands on her front paws, then her back paws. She sits for most of a second before the next one. A hop comes about every two seconds.
+- **The ears in the hop.** They trail back as she rises, float above her head as she comes down, then drop, swing forward past her face and settle. They finish more than half a second after her paws.
+- **The flight.** One wingbeat about every second and a half, with the ears lifting and falling a little behind.
+- **The hover** in the up and down clip, tucked up with her back feet showing. The wings beat about once a second. She flies upright, as on the sheet.
+- **The seed.** It lifts off the lavender wing, drifts across in front of her and up to the other side, and her whole head follows it.
+- **Curious.** The upper ear swings out sideways as her head tilts.
+- **Delighted.** Both ears float out level.
+- **Startled.** Both ears fly straight up, then flop back down. The eyes stay solid dark.
+- **Lying down.** Chest first, chin on her paws, and the ears spread on the floor like a skirt.
+- **The tent.** Both wings swing up, over and down on either side of her face. It's Sheltered sleep, in motion.
+- **The sleeping breath**, about one every four seconds, the slowest of the Blooms so far.
+
+**Don't copy:**
+
+- **The eyelashes** in Bashful and when she sleeps. She has none.
+- **The tail hanging below her** in the hover, at 5.5–6.1 s. It belongs at her back.
+
+**Not in any take:** the Ear twitch, the Loaf with her eyes open and wings at rest, the Sleepy stretch, or the happy, sleepy, content, affectionate, mischievous, determined, confused, proud and pouty faces. Take those from the expression sheet.
+
+The bunny Bloom has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
+
 ## CH-02 Mrs. Birdsong — Motion study, six takes
 Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
 

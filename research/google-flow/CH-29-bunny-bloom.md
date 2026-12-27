@@ -2,6 +2,8 @@
 
 The Dandelion Fairy. The long ears are the thing to watch, along with the one seed it sheds. Sheets: [turnaround](../../concept-art/companions/CH-29-turnaround-r01.png) and [expressions](../../concept-art/companions/CH-29-expressions-r01.png). The order, the budget and when to retake are in [the companions' plan](companions.md).
 
+**Done, December 27, 2026.** All six clips are filed, with [notes](../../design/animation-references/README.md#ch-29-bunny-bloom--motion-clips-six-takes). Clip 2 grew extra wings, so its prompt is corrected in case it's ever made again. It doesn't need to be.
+
 Each clip is 10 seconds at 360p, 10 credits, 60 in all. Attach the one picture it names, from [this folder](CH-29-bunny-bloom-uploads/), then paste the whole prompt. Attach nothing else.
 
 ## 1. Hopping
@@ -35,7 +37,7 @@ How the wings open, close and hang from the back, without a risky full turn. **P
 > What happens:
 > 1. The rabbit sits with its back to us, both wings open.
 > 2. Slowly, the wings close toward each other behind its back until they nearly touch. Hold for a full second. Each wing keeps its own colour on both sides, front and back, even when it folds.
-> 3. Slowly, they open wide again, the fluffy edges trailing a little.
+> 3. Slowly, the same two wings open wide again, back to where they started. No other wings appear behind them.
 > 4. They give three quick, soft flutters, then come to rest open.
 > 5. The pom-pom tail wiggles once. The rabbit never turns round.
 >

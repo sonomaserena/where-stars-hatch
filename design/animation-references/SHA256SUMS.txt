@@ -125,3 +125,9 @@ f31f8837ac2e34e6fe4312f8bb1fdb7919365ca192a062f03338dc181c9015ef  CH-35-fox-bloo
 58e74cd0e7ee60eaf498196222c87bf619d59dcf1712f0d9cfdff3e00a367621  CH-35-fox-bloom-04-up-and-down-again-r01.mp4
 fe0b89f215fa5883ce45b5198a3f5e25f9e75165c07339c03920237d89ff41e3  CH-35-fox-bloom-05-faces-r01.mp4
 36d4693fcacbcfab75648095f9ac014e0be5984ee9b25f811b1f994416eac154  CH-35-fox-bloom-06-asleep-under-its-wings-r01.mp4
+17dcf68667f93101bef05bfdb55136aab7a9e4bf49a02468dd41ec31a72a18b2  CH-29-bunny-bloom-01-hopping-r01.mp4
+b42984be644986cb07976507c11ceea1fd173cc1fec132efc813817fa76742ed  CH-29-bunny-bloom-02-wings-from-behind-r01.mp4
+097c0a78e2e277956dfa6fa81cca11be8599d50b0fc8c394e4ceee6f7a76c9a5  CH-29-bunny-bloom-03-flying-in-place-r01.mp4
+1cf54987cc9ba9616e5bd39c9958a3c2bbd18b0a9c100037c0cdf991afcd94f4  CH-29-bunny-bloom-04-up-and-down-again-r01.mp4
+631d3f931324567a8d75366500c387d53d5394a950ef3b05c446f05155cd8bec  CH-29-bunny-bloom-05-faces-r01.mp4
+a16f8360e1c871410d285fe370a239ef9556e5ba90314ee0801f3343881083ea  CH-29-bunny-bloom-06-asleep-under-its-wings-r01.mp4
