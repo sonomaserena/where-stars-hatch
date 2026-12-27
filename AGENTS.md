@@ -45,6 +45,17 @@ Run the [read-only completion check](governance/branches.md) after fetching all 
 
 - **Test room (D-073, founder direction, December 22, 2026).** Anything that varies by player, animal, age, season or progress must be selectable in the private build's Test room (`game/src/core/tryout.js`), added in the same change that builds it.
 
+## Keep the session small
+
+Apply these rules to every assignment.
+
+- Read only the relevant headings or functions in large files. Never load all of `design/decisions.md`, `game/src/app/main.js`, `knowledge/snapshot/knowledge.json` or `knowledge/snapshot/Review.html` into chat. Reuse context unless you need to verify a change.
+- Limit broad search output with `| cut -c1-200 | head -30`, then narrow the search as needed.
+- Save noisy build, test and browser logs to temporary files. Show the result and relevant failures. Follow the focused testing rules below.
+- When visual checks apply, aim for one browser pass per finished change. Review one or two screenshots at 1× unless Serena needs presentation images or the assignment requires more evidence.
+- Use subagents only when Serena explicitly asks.
+- Keep one job per session. Finish and verify the assigned work, update the relevant plan or handoff, and leave the next job for a fresh session. Tell Serena briefly what changed, what to try and what remains open.
+
 ## Proportionate automated testing
 
 Founder direction, December 11, 2026, in force until the founder changes it: automated test runs consume the founder's usage allowance, so keep them proportionate. Write and run focused tests for new or changed code, and rerun only the existing tests of the modules actually changed. Do not run full Studio, agent or regression suites as a routine step, after every edit, or again for work already verified. Reserve a full suite for a deployment-ready checkpoint, a change to shared foundations (the project format, compositor or storage), or a specific failure that warrants it, and then run it once. Prefer one browser pass at the end of a feature to repeated screenshots. Report the tests actually run; do not imply a wider scope.

@@ -76,13 +76,4 @@ Do one, then stop for Serena's phone. Only her phone can give a frame rate: clou
 
 ## Keep the session small
 
-Everything read stays in the conversation and is sent again with each step, so what comes in matters more than what's written.
-
-- **Never open these whole:** `design/decisions.md` (250 KB), `game/src/app/main.js` (150 KB), and `knowledge.json` and `Review.html` in `knowledge/snapshot/` (over 1 MB each). Find the heading or function, then read only those lines.
-- **Cut long lines.** Many lines of code run to hundreds of characters. End searches with `| cut -c1-200 | head -30`.
-- **Send noisy output to a file** and print only the result: builds, tests, browser logs. For tests, pass or fail and the failures.
-- **Pictures are dear.** Take one browser pass per finished change, at 1× unless Serena will see it. Look at one or two pictures, not every one.
-- **Don't reread** what's already in the conversation, and don't use subagents unless Serena asks.
-- **Focused tests while working.** Run `node .claude/hooks/check-changes.mjs` once, before publishing.
-- **One job, one session.** When a step is done and Serena has her build, update this file, push, and suggest a fresh session for the next step.
-- **Short replies to Serena:** what changed, what to try, what's still open.
+Follow the [shared usage rules](../AGENTS.md#keep-the-session-small). After each speed step, update this handoff and push it with the verified work. Suggest a fresh session for the next step.
