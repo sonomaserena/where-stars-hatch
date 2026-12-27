@@ -1,0 +1,200 @@
+{
+  "name": "The player",
+  "source": "assets/player/rigged/CH-10-player-rigged-r01.glb",
+  "labelled": "experiments/felt-player/player-labelled.glb",
+  "out": "experiments/felt-player",
+  "file": "player",
+  "wear": [
+    {
+      "cloth": "cloth",
+      "material": "trousers"
+    },
+    {
+      "cloth": "shoe",
+      "material": "shoe"
+    },
+    {
+      "cloth": "shoe",
+      "material": "stitch"
+    },
+    {
+      "cloth": "shoe",
+      "material": "welt"
+    },
+    {
+      "cloth": "knit",
+      "material": "sweater"
+    },
+    {
+      "cloth": "hair",
+      "material": "yarn"
+    },
+    {
+      "cloth": "skin",
+      "material": "skin"
+    }
+  ],
+  "tone": {
+    "skin": [
+      252,
+      214,
+      175
+    ],
+    "hair": [
+      169,
+      103,
+      54
+    ],
+    "knit": [
+      198,
+      150,
+      166
+    ]
+  },
+  "headAbove": 1.071,
+  "fuzz": {
+    "cheeks": {
+      "x": 0.25,
+      "y": 1.256,
+      "rx": 0.1,
+      "ry": 0.08,
+      "minZ": 0.1
+    }
+  },
+  "blush": [
+    {
+      "at": [
+        0.25,
+        1.262,
+        0.082,
+        0.066
+      ],
+      "colour": [
+        232,
+        120,
+        92
+      ],
+      "both": true,
+      "strength": 0.8
+    },
+    {
+      "at": [
+        0,
+        1.306,
+        0.045,
+        0.04
+      ],
+      "colour": [
+        236,
+        150,
+        112
+      ],
+      "strength": 0.55
+    }
+  ],
+  "face": {
+    "eye": [
+      0.166,
+      1.361
+    ],
+    "eyeSize": [
+      1.05,
+      1.08
+    ],
+    "lashes": false,
+    "brow": [
+      [
+        0.135,
+        1.528
+      ],
+      [
+        0.15,
+        1.536
+      ],
+      [
+        0.168,
+        1.538
+      ],
+      [
+        0.188,
+        1.532
+      ],
+      [
+        0.206,
+        1.52
+      ],
+      [
+        0.222,
+        1.503
+      ]
+    ],
+    "browThick": 0.8,
+    "smile": [
+      1.238,
+      0.062,
+      0.026
+    ]
+  },
+  "browColour": [
+    122,
+    72,
+    38
+  ],
+  "art": [
+    "assets/player/reference/CH-10-r02-front.png",
+    "assets/player/reference/CH-10-r02-side.png",
+    "assets/player/reference/CH-10-r02-back.png"
+  ],
+  "looks": {
+    "knit": {
+      "glow": [
+        0.6,
+        0.43,
+        0.47
+      ],
+      "hollow": [
+        0.5,
+        0.34,
+        0.41
+      ]
+    }
+  },
+  "skin": {
+    "tone": [
+      0.965,
+      0.79,
+      0.656
+    ]
+  },
+  "grooves": {
+    "knit": 0.85,
+    "hair": 0.7
+  },
+  "dye": {
+    "0": [
+      16208.5666,
+      2.524,
+      1.292
+    ],
+    "1": [
+      0.8613,
+      1.2716,
+      2.3241
+    ],
+    "3": [
+      0.8999,
+      1.0438,
+      1.2789
+    ],
+    "5": [
+      0.8364,
+      1.3328,
+      1.6808
+    ],
+    "6": [
+      0.7185,
+      0.9143,
+      1.3025
+    ]
+  }
+}

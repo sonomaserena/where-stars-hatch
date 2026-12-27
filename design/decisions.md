@@ -1487,3 +1487,30 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **No watering in winter.** Getting up is the going-down movement played backwards.
 - **Planting isn't in this.** It stays in 6.4, and Serena is asked first.
 - **Not measured:** the frame rate on an iPhone. If it's slow, loose fibres and fuzz go first, never hair.
+
+## D-148 · The player gets a new body
+
+**December 26, 2026. Founder direction.** Serena: "I genuinely believe it's time we get rid of that doll and remake it in the likes of the residents with our upgraded stuff." It came up because planting needs a kneel, and the test doll has only four movements and hands that can't close. This replaces "keeps the test doll's shape" in D-103.
+
+- **A body of their own,** sculpted from CH-10 and made the way the residents were: body, bones, movements, felt, garden.
+- **Clothes don't have to come off as separate pieces.** Serena: that "was never a strict rule of mine." It had set hard over several sessions with different AIs. Don't treat it as hers. Changing clothes (3.7) can choose its own way when it's built.
+- **Keep the old doll's fabric where it's useful,** but not its hair.
+- **Very light skin and the sheet's yarn buns, for now.** Serena wants the Afro-textured hair done properly, in a session of its own: "I will get that hair eventually just not right now." Don't start it or carry over the old attempt.
+- **The planting (6.4) waits for this body,** so the kneel is made once. None of the planting is built.
+- **The old doll stays in the game** until Serena has seen both and says to switch.
+
+**So far:** all of it except her word. The sculpt (20 Meshy credits), bones, seven movements including the kneel and the planting pat, felt, yarn, a sewn face and very light skin. It's in the Test room under "Your body". Everyone else, and Serena's own garden, still has the old doll.
+
+- **The old doll's fabric wasn't needed.** The new sweater, trousers and shoes are sculpted and felted like the residents'. The approved cloths stay available for the wardrobe (3.7).
+- **Trousers and boots are separate at the ankle.** Joined, the cloth between them stretched into strings when a foot swung. The boot now has its own top, hidden up the trouser leg.
+- **The sweater is dyed slightly warmer in the garden** (`DYE` in `game/src/core/you.js`), because blue shade turned the sheet's mauve violet.
+- **Only the very light skin is made.** The other seven tones still work on the old doll. They have to be done on this body before it replaces the doll for players.
+
+## D-149 · Planting in the Moon Garden
+
+Serena confirmed the new doll in her private garden at `545c86c` and asked for planting to go live there next. This supersedes the Test room restriction for her own garden in D-148. The wider release still needs the remaining skin tones and Look Closer.
+
+- Walk to the stones and choose **Plant a seed**, or tap bare soil. The player walks round the rim, kneels, pats the soil and stands. A seed is saved at the first pat. Tapping a flower names its stage, Moon sign and colour.
+- The twelve plots are visual. A thirteenth planting starts another bed. Tap the centre stone to cycle through beds. There is no daily cap and nothing wilts.
+- Initial tuning for review is two leaves after 20 real hours, a bud at 44 and bloom at 68. The Test room offers the same growth in seconds and a guaranteed double, in its own temporary garden.
+- The planting record contains only the time, plot and Moon sign. The device checks whether the planting Moon was within seven degrees of either birth Moon to draw a double. A device without those charts shows a single bloom until it has the charts.

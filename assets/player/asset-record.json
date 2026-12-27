@@ -1,0 +1,101 @@
+{
+  "assetId": "CH-10-player",
+  "sourceRevision": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png sha256 7d71beea85a1064ab89013d8ff2d501eacdcd70c698718e15bcf665caf71e39a (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, three-quarter, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "legs separate to crotch",
+      "sweater hem clear of trousers all round",
+      "sleeves clear of torso",
+      "thumb clear of fingers"
+    ],
+    "allowedConnections": [
+      "hair to head",
+      "collar to neck",
+      "cuffs to wrists"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)"
+    ],
+    "rangeOfMotion": [
+      "stand, walk, jog, wave, sit",
+      "kneel and pat soil (LM-01-supplement-r01-page-3)"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "On screen every second: well under the Angler's 336,000 triangles. No phone reading yet."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 26, 2026. Serena asked for the new body (D-148). Views cut by cut_views.py 10-r02 with the legs moved apart.",
+      "evidence": [
+        "assets/player/reference/reference-r02.json"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Sculpt 01a2b470-6e01, 20 credits. join_player.py parts it into Head, Body (sweater hollow from the hem to under the arms) and Legs. player_prepare.py lightens it to about 115,000 triangles and removes a second thumb the sculptor gave each hand. Serena has been shown the sculpt; her word on the shape is still open.",
+      "evidence": [
+        "assets/player/meshy/01a2b470-6e01/gaps.txt",
+        "assets/player/evidence/clay-01a2b470-6e01.jpg",
+        "assets/player/evidence/beside-sheet-r01.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "player_moves.py: sixteen shared bones and fingers, thumb and grip on each hand. Five shared clips, KneelDown and Plant. In both, the patting hand is on the soil and the other on the rim within .001 and the lowest cloth stays between -.006 and 0. Measured against the garden heights at moonGarden.js, not yet seen in the garden.",
+      "evidence": [
+        "assets/player/evidence/kneeling-down-r01.jpg"
+      ]
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/player/joined/CH-10-player-joined-r02.glb",
+      "sha256": "37b6faec17b2b65d9bb8d908849c93b56241bee42715f90921815c1d8fdbbaeb"
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/player/meshy/01a2b470-6e01/model.glb",
+      "sha256": "a28b616e8fa0daa0871a6e54c05d54444f153b59fd96ec458dc44d8db4f0794f"
+    },
+    {
+      "path": "assets/player/joined/CH-10-player-joined-r01.glb",
+      "sha256": "3acef27c8701477ac5ad652f7d8ad1c6287dae7cae77c280f27b488bf0ca3da8"
+    },
+    {
+      "path": "assets/player/joined/CH-10-player-joined-r02.glb",
+      "sha256": "37b6faec17b2b65d9bb8d908849c93b56241bee42715f90921815c1d8fdbbaeb"
+    },
+    {
+      "path": "assets/player/rigged/CH-10-player-rigged-r01.glb",
+      "sha256": "18eb69af289b74ffc99cc24e543c68ad0d58490f03f65c40525cd83b618bb77c"
+    },
+    {
+      "path": "assets/residents/player.glb",
+      "sha256": "db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e"
+    }
+  ],
+  "failures": [
+    "Each hand came with a second thumb behind, seen only from underneath.",
+    "The first hollow reached the armpits and its lining showed through when the arm bent.",
+    "A palm laid flat on the soil needed too deep a bow. Pressing with the fingertips reached further.",
+    "Trousers and shoes in one piece stretched into strings at the ankle when the foot swung.",
+    "A dim glow copied from the Gardener turned the sweater violet in shade."
+  ],
+  "measurements": {},
+  "visual": {}
+}

@@ -16,7 +16,7 @@ export function moonGardenStudio(app, camera, pc, cloth, { layer, shade }) {
   root.setPosition(...F.o); root.setRotation(new pc.Quat(...q)); root.setLocalScale(scale, scale, scale); root.enabled = false; app.root.addChild(root);
   const drawn = [], groups = [], pending = new Set(), frustum = new pc.Frustum(), eye = new pc.Vec3(), sorted = new Float32Array(32).fill(NaN), inverse = new pc.Mat4(), view = new pc.Mat4(), box = new pc.BoundingBox(), matrix = new pc.Mat4();
   let model = null, near = 0, far = false, showing = true, time = 0, air = 0, winter = false, night = false, season = 1, dirty = true;
-  let stages = EMPTY, sway = false; const ages = Array(12).fill(9), opening = Array(12).fill(false);
+  let dyes, stages = EMPTY, sway = false; const ages = Array(12).fill(9), opening = Array(12).fill(false);
 
   // ---------- many of one shape ----------
   // Each kind of piece keeps one list of where every one of them is. What the camera can see is copied out of it, and the shadows are thrown by all of it
@@ -70,12 +70,12 @@ export function moonGardenStudio(app, camera, pc, cloth, { layer, shade }) {
     },
     // ---------- for whoever makes the planting (build plan 6.4) ----------
     /** What's in each plot, 0 to 5: moonGarden.js's STAGES, counting from 1. */
-    grow(row) { if (row.length !== 12 || row.some(s => !Number.isInteger(s) || s < 0 || s > 5)) throw new Error('a garden is twelve plots, each 0 to 5'); stages = [...row]; opening.fill(false); ages.fill(9); dirty = true; },
+    grow(row, colours) { dyes = colours; if (row.length !== 12 || row.some(s => !Number.isInteger(s) || s < 0 || s > 5)) throw new Error('a garden is twelve plots, each 0 to 5'); stages = [...row]; opening.fill(false); ages.fill(9); dirty = true; },
     get stages() { return [...stages]; },
     /** A little air through the flowers, on or off. */
     sway(on) { sway = !!on; },
     /** One plot's bud opens, and stays in bloom. */
-    openBud(i) { stages = stages.map((s, k) => (k === at(i) ? 4 : s)); opening[i] = true; ages[i] = 0; dirty = true; },
+    openBud(i, stage = 4) { stages = stages.map((s, k) => (k === at(i) ? stage : s)); opening[i] = true; ages[i] = 0; dirty = true; },
     /** One plot is planted, and its soil settles. */
     settle(i) { stages = stages.map((s, k) => (k === at(i) ? 1 : s)); opening[i] = false; ages[i] = 0; dirty = true; },
     /** late: whether it's night. quiet: motion turned down, so everything keeps still and is already where it was going */
@@ -86,7 +86,7 @@ export function moonGardenStudio(app, camera, pc, cloth, { layer, shade }) {
       let moving = false; for (let i = 0; i < 12; i++) if (ages[i] < 1.7) { ages[i] = quiet ? 9 : ages[i] + dt; moving = true; if (opening[i] && ages[i] >= 1.65) { opening[i] = false; ages[i] = 9; } }
       const want = sway && !quiet ? 1 : 0, was = air; air = quiet ? 0 : air + Math.max(-dt, Math.min(dt, want - air)); if (!quiet) time += dt;
       if (!showing) { dirty ||= moving || was !== air; return; }
-      if (dirty || moving || was !== air || air > 0 && stages.some(s => s > 1) && v.len(v.sub(here, F.o)) < ACROSS) { dirty = false; model.grow(stages, time, ages, opening, air); }
+      if (dirty || moving || was !== air || air > 0 && stages.some(s => s > 1) && v.len(v.sub(here, F.o)) < ACROSS) { dirty = false; model.grow(stages, time, ages, opening, air, dyes); }
     },
     get ready() { return !!model; }, get winter() { return winter; },
     /** What the last picture drew of it, without its shadows. */

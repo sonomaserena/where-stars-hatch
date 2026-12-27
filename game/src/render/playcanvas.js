@@ -1,3 +1,4 @@
+import { preparePlayer } from './prepare-player.js';
 import { boundsFor, clipRanges } from './ranges.js';
 // The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
@@ -406,9 +407,9 @@ export function createRenderer(canvas, textures, lightDetail = false) {
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
-    // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. sits: they
+    // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = '' }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {} }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
@@ -417,6 +418,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
       const [resource, weave] = await Promise.all([load('container', model, 'model/gltf-binary', name + '.glb'), grainReady ||= load('texture', grain, 'image/webp', 'felt-grain.webp').catch(e => { grainReady = null; throw e; })]);
       weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
       const holder = new Entity(name), who = wool.stand(resource, { grain: weave, looks }), e = who.entity, durations = {}; e.name = name;
+      for (const m of who.cloth) if (dye[m.name]) { const d = m.diffuse, k = dye[m.name]; m.diffuse = new Color(d.r * k[0], d.g * k[1], d.b * k[2]); m.update(); }
       e.addComponent('anim', { activate: true });
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !once.includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
@@ -432,7 +434,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
       // movements when she's knitting, and a blink every few seconds. lively: false when motion is reduced
       doll.live = (dt, { lively = true, knitting = false, act = null } = {}) => {
         if (!holder.enabled) { lapK = null; return; }
-        if (strides && doll.state.current === strides) { const r = e.findByName('Root'), at = r.getLocalPosition(); r.setLocalPosition(at.x, at.y, 0); }      // the game moves them along, not the clip
+        if (strides.includes(doll.state.current)) { const r = e.findByName('Root'), at = r.getLocalPosition(); r.setLocalPosition(at.x, at.y, 0); }      // the game moves them along, not the clip
         if (sits) { const r = e.findByName('Root'), at = r.getLocalPosition(); r.setLocalPosition(0, at.y, at.z); }
         const fresh = lapK == null, now = acts?.now || {}, away = Math.max(now.point || 0, now.fix || 0, now.knob || 0);
         const down = lap && doll.state.current === 'Sit' ? 1 : 0; lapK = lapK == null ? down : lapK + Math.max(-dt * 2.5, Math.min(dt * 1.6, down - lapK));
@@ -446,6 +448,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
+      doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
       // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang
       // in the air waiting for the rest of her

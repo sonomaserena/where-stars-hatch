@@ -55,6 +55,9 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'resident-gardener-skin': ['gardener-skin.bin', '4e82adf0c32e72c8cf3d4c74e72c46e825242af44ec6ad81ff8ba42d675a5b1f'],
   'resident-gardener-tools': ['gardener-tools.glb', '73de0a5640d922ed31a75b29162225fd8fb11022c9383398032449aca2d9d9d8'],
   'resident-gardener-paths': ['gardener-props.json', 'e88b5fd1a4e9f2d8c629399168b47aadbe246b0ddf5751cf31d154c2a4cc2597'],
+  // the player's new body (D-148), offered in the test room
+  'resident-player': ['player.glb', 'db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e'],
+  'resident-player-skin': ['player-skin.bin', '1879e057838e22654d86b275ed8f52a8a87c8a533048fa488f662cd12232737c'],
   'resident-button': ['button.glb', 'de7e0d14828e75b1cf91df06916e29f6b045174917d3e8def9ee407df2a91647'],
   'pond-frog': ['pond-frog.glb', '91045281f46572843709004ef3136c1fa119824a5839d8b2b2b8fdb7a10063e5'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],

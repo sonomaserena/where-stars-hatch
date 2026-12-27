@@ -32,6 +32,7 @@ export function newGarden(now = Date.now()) {
     journal: {},                                  // id -> { foundAt, visit }
     angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1, heard: {} }, // heard: topic -> visit it was told on
     hatchling: { diaryCursor: 0, returnCursor: 0, admireCursor: 0 },
+    seeds: [],
     gardener: { met: false, named: false, lineCursor: 0, lastLine: -1, heard: {} },   // named: whether you've been told who they are. heard: topic -> visit
     orchard: { shakes: 0, apples: 0, shared: 0, lines: {} },
     bond: { pages: {}, together: 0 },             // the Bond Book (D-032): quirk kind -> { foundAt, visit, together }; seconds together
@@ -72,6 +73,7 @@ export function validate(d) {
   if (d.hatched?.stage !== undefined && !['hatchling', 'budling', 'bloom'].includes(d.hatched.stage)) p.push('the hatchling’s stage is damaged');
   if (d.hatched?.quirks !== undefined && !(Array.isArray(d.hatched.quirks) && d.hatched.quirks.every(q => isObj(q) && typeof q.kind === 'string'))) p.push('the hatchling’s quirks are damaged');
   if (d.bond !== undefined && !(isObj(d.bond) && isObj(d.bond.pages) && Object.values(d.bond.pages).every(e => isObj(e) && typeof e.foundAt === 'string'))) p.push('the Bond Book is damaged');
+  if (!Array.isArray(d.seeds) || d.seeds.some((s, i) => !isObj(s) || !Number.isSafeInteger(s.at) || s.at < 0 || s.at > 8640000000000000 || ![s.plot, s.sign].every(n => Number.isInteger(n) && n >= 0 && n < 12) || d.seeds.slice(i - i % 12, i).some(other => other.plot === s.plot))) p.push("A planting is damaged");
   return p;
 }
 

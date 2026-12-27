@@ -12,6 +12,9 @@ export const TOOLS = Object.freeze({ Trowel: ['Dig', 'kneel'], Can: ['Water', 'w
 export const PACE = 1.4, STRIDE = 0.2933 / SECONDS.Walk;      // how fast the walk is played, and the metres a second its feet cover at 1
 const PATH = 2.62, TURN = 2.1, turned = ([x, y, z, w], p) => { const t = v.mul(v.cross([x, y, z], p), 2); return v.add(v.add(p, v.mul(t, w)), v.cross([x, y, z], t)); };
 
+// Short gestures for spoken lines. Keep Open for the seed tray.
+const replies = { gDoubt: 'Consider', gWrong: 'Consider', gRather: 'Consider', gShy: 'Cuff', gFlustered: 'Cuff' };
+
 // The round. back: the same clip run backwards, which is how they get up again
 const ROUND = [
   { to: 'kneel' }, { clip: 'KneelDown', face: 'gKneel' }, { clip: 'Dig', times: 3, face: 'gKneel' }, { clip: 'Kneel', times: 2, face: 'gPleased' }, { clip: 'Dig', times: 2, face: 'gKneel' }, { clip: 'KneelDown', back: true, face: 'gKneel' }, { clip: 'Cuff', face: 'gCuff' },
@@ -60,8 +63,13 @@ export function createGardener({ season = 'summer', held = '', reduced = false }
       if (!turnTo(toYou, dt) && Math.abs(wrap(toYou - S.heading)) > 0.12) stepping(dt);
       else if (!S.greeted && !told) { S.greeted = true; S.greeting = 0; S.clip = 'Greet'; S.at = 0; }
       else if (S.greeting != null && (S.greeting += dt) < SECONDS.Greet) { S.clip = 'Greet'; S.at = S.greeting; }
-      else { S.greeting = null; const c = told ? 'Open' : 'Idle'; if (S.clip !== c) S.t = 0; S.clip = c; S.t += dt; S.at = S.t % SECONDS[c]; }
-      S.face = told ? S.say || 'gWelcome' : 'gWelcome'; if (!told) S.t = 0;
+      else {
+        S.greeting = null;
+        S.clip = told && !reduced && S.talk > 0 ? replies[S.say] || 'Idle' : 'Idle';
+        S.at = S.bob % SECONDS[S.clip];
+      }
+      S.face = told ? S.say || 'gWelcome' : 'gWelcome';
+      S.t = 0;   // resume the garden task from its start, regardless of time spent talking
     } else if (b.to) {      // round to the next place: turn, walk along the grass, turn to the bed
       const g = STANDS[b.to], left = g.angle - S.angle, way = Math.sign(left), last = Math.abs(left) < 0.05, face = b.face || 'neutral'; S.face = face; S.greeting = null;
       if (last) { S.out += clamp(g.out - S.out, -dt * 0.4, dt * 0.4); S.place = b.to; if (turnTo(facing(g.angle, g.away), dt) && Math.abs(g.out - S.out) < 1e-3) { S.angle = g.angle; S.out = g.out; S.heading = facing(g.angle, g.away); next(); S.clip = 'Idle'; S.at = 0; } else stepping(dt); }

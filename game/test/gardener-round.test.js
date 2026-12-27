@@ -38,3 +38,21 @@ test('you can walk up, talk, and ask one question an evening', () => {
   if (game.opening) return; run(1); game.tap('gardener'); run(12); assert.equal(said[0]?.who, 'The Gardener'); assert.equal(said[0].voice, 'gardener'); assert.equal(garden.gardener.named, true);
   game.spoken?.(); run(1); game.act('gardener'); run(0.2); const asked = said.at(-1); assert.ok(asked.choices.some(c => c.id === 'gardener:more')); game.act('gardener:more'); run(0.2); assert.equal(garden.gardener.heard.more, garden.visits); assert.ok(said.at(-1).text.startsWith('Oh, I wouldn’t'));
 });
+
+test('standing replies relax between lines and never hold the arms-wide pose', () => {
+  for (const reduced of [false, true]) {
+    const g = createGardener({ reduced });
+    for (let i = 0; i < 1800 && g.S.clip !== 'Cuff'; i++) g.update(DT);
+    assert.equal(g.S.clip, 'Cuff');
+    const talk = () => g.update(DT, { you: [-3.5, 0.5], told: true });
+    for (let i = 0; i < 90; i++) talk();
+    for (const [face, clip] of [['gWelcome','Idle'], ['gDoubt','Consider'], ['gShy','Cuff'], ['gDelight','Idle']]) {
+      g.say('Oh, I wouldn’t say that.', face);
+      talk();
+      assert.equal(g.S.clip, reduced ? 'Idle' : clip);
+      assert.equal(g.S.face, face);
+      for (let i = 0; i < 150; i++) { talk(); assert.notEqual(g.S.clip, 'Open'); }
+      assert.equal(g.S.clip, 'Idle');
+    }
+  }
+});

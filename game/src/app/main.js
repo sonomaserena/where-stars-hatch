@@ -9,6 +9,7 @@ import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
 import * as HER from '../core/birdsong.js';
+import * as YOU from '../core/you.js';
 import { buttonParts, rig, shiver, FACES as BIRD, idle as idleBird, between as betweenBird } from '../core/felt-button.js';
 import * as POND from '../core/felt-frog.js';
 import { screenRay, project, pick } from '../core/movement.js';
@@ -127,9 +128,16 @@ const named = l => l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'ski
 const fetchFile = key => window.__asset(key).then(a => a.bytes);
 // the bumps in the ground (D-112), then the Angler, who you meet first, and his frog; then Mrs. Birdsong, and Button, who comes along with her
 const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])]).then(l => l?.[0]);
+const canPlant = () => liveBed && !!parts.moonGarden && !!parts.player?.clips?.includes('Plant');
+const liveBed = !TRY || !!TRY.planting;
+const useNewBody = !!TRY?.planting || YOU.useNewBody(HOST, TRY);
+const newBody = useNewBody ? later(first, ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']).then(l => { mark('playerFiles'); return named(l); }) : Promise.resolve(null);
 // the cottage first of all: it's the first thing you see (D-134). Its rooms come later, or as soon as somebody goes in
 let cottageBuilt = Promise.resolve(null);
-const cottageReady = later(first, () => ['cottage', 'cottage-' + SEASON, 'starpost', 'starpost-paint']);
+// Give the player a head start over the 5.8 MB cottage, without
+// holding up the rest of the garden if the player download stalls.
+const cottageStart = useNewBody ? first.then(() => Promise.race([newBody, new Promise(r => setTimeout(r, 5000))])) : first;
+const cottageReady = later(cottageStart, () => ['cottage', 'cottage-' + SEASON, 'starpost', 'starpost-paint']);
 const roomsReady = later(cottageReady, ['cottage-inside']).then(l => l?.[0]);      // and its rooms straight after, so the door's never waiting on them (D-135)
 const nearest = later(HOST === 'web' ? roomsReady : first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
 const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
@@ -215,8 +223,8 @@ async function begin(g) {
   cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile)).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
-  // the Moon Garden (D-144), after the cottage. In a real garden it's bare soil. Only the test room's has flowers in it
-  if (HOST === 'web') Promise.all([cottageBuilt, TRY?.place === 'moongarden' || second]).then(([h]) => h && R.buildMoonGarden(SEASON, fetchFile)).then(m => { if (!m) return; m.grow(growing(TRY)); m.sway(TRY?.gardenMotion === 'sway'); parts.moonGarden = m; mark('moonGardenReady'); }).catch(err => { console.error(err); errors.push('The Moon Garden: ' + (err.message || err)); });
+  // the Moon Garden (D-144), after the cottage. Sample arrangements stay in the Test room.
+  if (HOST === 'web') Promise.all([cottageBuilt, TRY?.place === 'moongarden' || second]).then(([h]) => h && R.buildMoonGarden(SEASON, fetchFile)).then(m => { if (!m) return; if (!liveBed) m.grow(growing(TRY)); m.sway(!TRY || TRY.gardenMotion === 'sway'); parts.moonGarden = m; mark('moonGardenReady'); }).catch(err => { console.error(err); errors.push('The Moon Garden: ' + (err.message || err)); });
   // the view from far away, laid over the garden (D-122). Its clouds come once everybody's in, and the rest when somebody looks
   if (HOST === 'web') {
     far = createFaraway({ R, fetchFile, season: SEASON, date: visitDate, moon: moonTonight(visitDate), about: () => ({ charts: garden.charts, colours: garden.hatched?.elements }), ask: TRY ? { neighbour: TRY.neighbour, mood: TRY.pair, sleep: TRY.sleepers, passing: TRY.passing, wonder: TRY.wonder } : {}, reduced, audio, keepMusic: on => { garden.settings.farMusic = on; savePending = clock + 0.1; },
@@ -281,7 +289,7 @@ async function begin(g) {
   // experiments/felt-gardener/gardener.json, and so is where their cheeks warm
   Promise.all([gardenerReady, starts === 'moongarden' ? null : himself, pictured]).then(async ([files]) => {
     if (files) try {
-      const them = await R.loadResident(files, { name: 'The Gardener', tone: [0.591, 0.365, 0.188], rose: [0.205, 1.245, 0.062, 0.05], strides: 'Walk', once: ['KneelDown', 'SitDown', 'Water', 'Tray', 'Greet'],
+      const them = await R.loadResident(files, { name: 'The Gardener', tone: [0.591, 0.365, 0.188], rose: [0.205, 1.245, 0.062, 0.05], strides: ['Walk'], once: ['KneelDown', 'SitDown', 'Water', 'Tray', 'Greet'],
         looks: { hair: { glow: [0.07, 0.062, 0.056], hollow: [0.30, 0.25, 0.23] }, hair2: { glow: [0.30, 0.28, 0.26], hollow: [0.36, 0.32, 0.30] }, knit: { glow: [0.20, 0.09, 0.05], hollow: [0.26, 0.10, 0.06] } } });
       them.show(false); parts.tools = await R.gardenerTools(files.tools, SEASON, fetchFile); parts.tools.paths = files.paths; parts.tools.show(false); R.stage.include(them); parts.gardener = them; parts.gardenerSeen = false; them.warm();
     } catch (err) { console.error(err); errors.push('The Gardener: ' + (err.message || err)); }
@@ -305,6 +313,17 @@ async function begin(g) {
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
   parts.apples = Array.from({ length: 4 }, () => { const n = R.node(appleMesh(), 'prop'); n.show(false); return n; });
+  // the new body walks on in the old one's place, holding whatever the old one held
+  newBody.then(async files => {
+    if (!files) return;
+    try {
+      const you = await R.loadResident(files, { name: 'The player', tone: YOU.TONE, looks: YOU.LOOKS, dye: YOU.DYE, strides: ['Walk', 'Jog'], once: ['Sit', 'Greeting', 'KneelDown', 'Plant'] });
+      mark('playerBuilt');
+      you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
+      if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
+      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); parts.player = you; mark('playerReady');
+    } catch (err) { console.error(err); errors.push('Your new body: ' + (err.message || err)); }
+  });
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
   player.attach(CARRY.apple.bone, parts.heldApple, CARRY.apple.at); parts.heldApple.local(null, null, [CARRY.apple.scale, CARRY.apple.scale, CARRY.apple.scale]); parts.carry = 0;
   parts.telescope = R.node(telescopeMesh(), 'prop');
@@ -312,7 +331,8 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = familyOf(garden);
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, gardener: TRY.gardener, frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
+  game = createGame({ garden, canPlant, trialPlanting: TRY?.planting,
+    reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, gardener: TRY.gardener, frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -499,7 +519,8 @@ function showNight(e) {
   const fam = parts.creatureFamily, next = fam && parts.creatureStage === 'hatchling' && modelFor(fam, 'budling').stage === 'budling'
     ? readyCreature(fam, 'budling').catch(err => { errors.push('budling: ' + (err.message || err)); return null; }) : null;
   setTimeout(async () => {
-    game = createGame({ garden, reducedMotion: reduced(), season: SEASON, morning: true, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime() + 864e5 } : {}) });
+    game = createGame({ garden, canPlant, trialPlanting: TRY?.planting,
+      reducedMotion: reduced(), season: SEASON, morning: true, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime() + 864e5 } : {}) });
     heldLight = false;
     lastAction = ''; lastSky = ''; parts.birdSeen = false; parts.carry = 0;
     audio.mode('garden');
@@ -661,7 +682,8 @@ function draw(f, dt = 1 / 60) {
   if (photo) f = photo.light(f, dt);
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
   P.player.set(f.player.pos, f.player.quat);
-  P.player.play(f.player.clip, f.player.rate); if (f.player.lids) P.player.lids(f.player.lids);
+  P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0); if (f.player.lids && !P.player.live) P.player.lids(f.player.lids);
+  P.player.live?.(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
   // both hands come up round the apple while it is carried (D-023)
   P.carry += ((f.player.holding === 'apple' ? 1 : 0) - P.carry) * Math.min(1, dt * 7);
@@ -861,6 +883,19 @@ const gardenerAct = (G, lively) => { const a = birdPose({ face: TRY?.gardenerfac
 // the test room's two movements that would otherwise be over in a moment, played again and again
 let gardenAgain = 0;
 function moonGardenTry(dt) {
+  if (liveBed) {
+    const row = game.flowerBed(), m = parts.moonGarden;
+    if (parts.flowers === row) return;
+    const before = parts.flowers;
+    parts.flowers = row;
+    if (before && row.stages.every((s,i) => s === before.stages[i] && row.dyes[i] === before.dyes[i])) return;
+    m.grow(row.stages, row.dyes);
+    if (before) row.stages.forEach((s,i) => {
+      if (s === 1 && before.stages[i] !== 1) m.settle(i);
+      if (s >= 4 && before.stages[i] === 3) m.openBud(i, s);
+    });
+    return;
+  }
   const what = TRY?.gardenMotion; if (what !== 'open' && what !== 'settle' || reduced() || (gardenAgain -= dt) > 0) return;
   gardenAgain = 5; const row = growing(TRY); parts.moonGarden.grow(row); row.forEach((s, i) => { if (s) parts.moonGarden[what === 'open' ? 'openBud' : 'settle'](i); });
 }

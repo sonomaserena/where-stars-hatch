@@ -1,0 +1,17 @@
+{
+ "name": "The player",
+ "source": "assets/player/joined/CH-10-player-joined-r02.glb",
+ "out": "assets/player/rigged/CH-10-player-rigged-r01.glb",
+ "raise": 0.952,
+ "joints": {"Pelvis": [0, 0.55, 0.03], "Spine": [0, 0.72, 0.03], "Head": [0, 1.09, 0.03], "UpperArm": [0.215, 0.945, 0.025], "Forearm": [0.42, 0.94, 0.022], "Hand": [0.645, 0.935, 0.018], "Thigh": [0.17, 0.49, 0.035], "Shin": [0.18, 0.31, 0.04], "Foot": [0.18, 0.15, 0.02]},
+ "pieces": {
+  "Head": {"bone": "Head"},
+  "Body": {"bends": {"legs": 0, "neck": [3, 3.1], "waist": [0.62, 0.86], "shoulder": [-0.10, 0.12], "armThick": [0.11, 0.22], "smooth": 26}},
+  "Legs": {"bends": {"neck": [3, 3.1], "shoulder": [3, 3.1], "hip": [0.40, 0.60], "waist": [0.70, 0.86], "knee": [0.22, 0.40], "ankle": [0.13, 0.18], "smooth": 8}}
+ },
+ "extra": [
+  {"name": "Fingers", "on": "Hand", "both": true, "at": [0.715, 0.965, 0.01], "pieces": ["Body"], "ramps": [[[1, 0, 0], 0.695, 0.755]], "smooth": 3},
+  {"name": "Thumb", "on": "Hand", "both": true, "at": [0.665, 0.905, 0.08], "pieces": ["Body"], "near": [[0.68, 0.89, 0.095], [0.72, 0.885, 0.095], 0.034, 0.05], "fromAll": true, "smooth": 3},
+  {"name": "Grip", "on": "Hand", "both": true, "at": [0.70, 0.875, 0.03], "pieces": []}
+ ]
+}

@@ -9,7 +9,8 @@
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
 import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE, MOON_GARDEN, COTTAGE_DOOR, DOORWAY, COTTAGE_FRAME, TREES, SPRUCE, NEST, WAYMARKS, dist, onWalkway, groundRise, upright } from './world.js';
-import { wayUp, besideYou, RAIL, SIZE } from './moonGarden.js';
+import { flowers, latestBed, sow } from './planting.js';
+import { SPOTS, wayUp, besideYou, RAIL, SIZE } from './moonGarden.js';
 import { createBirdsong } from './hill.js';
 import { MOMENTS, strandsOf } from './nest.js';
 import { createButton } from './songbird.js';
@@ -61,7 +62,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', gardener: heldGardener = '', frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', weather: heldWeather = 'dry', stroll }) {
+export function createGame({ garden, canPlant = () => false, trialPlanting = "", wallTime = Date.now, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null, button: heldButton = '', angler: heldAngler = '', gardener: heldGardener = '', frog: heldFrog = '', talk: heldTalk = '', nest: heldNest = '', weather: heldWeather = 'dry', stroll }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -231,6 +232,68 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const benchEnd = side => inGarden(wayUp(side)[0]).n, nearEnd = () => (dist(player.w.n, benchEnd(1)) < dist(player.w.n, benchEnd(-1)) ? 1 : -1);
   const littleOne = side => { const b = besideYou(side, snowy); return { from: inGarden(b.from).n, seat: inGarden(b.seat, b.face) }; };
   const lifted = s => v.len(s.pos) - RADIUS;
+  // Approach on the grass, following the outside of the wall. Joystick
+  // input can cancel the walk. The seed goes in only on the first pat.
+  let planting = null, plantingView, bed = latestBed(garden.seeds), row, refreshAt = 0;
+  const flowerTime = () => trialPlanting ? now + Math.round(visit.time * 1000) : wallTime();
+  function flowerBed() {
+    const time = flowerTime();
+    if (!row || time >= refreshAt) {
+      row = flowers(garden, bed, time, trialPlanting);
+      refreshAt = time + (trialPlanting ? 500 : 30000);
+    }
+    return row;
+  }
+  function requestSeed(wanted) {
+    if (!canPlant() || player.mode !== 'free' || player.auto || !near(M.n, 5)) return;
+    if (orchard.held) return caption('Put the apple down first.');
+    const used = new Set(garden.seeds.slice(12 * Math.floor(garden.seeds.length / 12)).map(s => s.plot));
+    const [x,z] = M.local(player.w.n), angle = Math.atan2(z,x);
+    const arc = i => Math.atan2(Math.sin(i * Math.PI / 6 - angle), Math.cos(i * Math.PI / 6 - angle));
+    const choices = SPOTS.plots.map((_, i) => i).filter(i => !used.has(i));
+    const clear = i => dist(M.spot(SPOTS.kneel[i]).n, gardener.at().n) > 0.72;
+    const available = choices.filter(clear);
+    const i = choices.includes(wanted) ? wanted : (available.length ? available : choices).sort((a,b) => Math.abs(arc(a)) - Math.abs(arc(b)))[0];
+    const delta = arc(i), steps = Math.ceil(Math.abs(delta) / 0.42);
+    const stand = M.spot(SPOTS.kneel[i]);
+    walkTo(stand.n, 'plant:' + i, clear(i) ? 0.24 : 0.8);
+    player.auto.way = Array.from({ length: steps > 1 ? steps + 1 : 0 }, (_, j) => {
+      const a = angle + delta * j / steps;
+      return M.at(3.34 * Math.cos(a), 3.34 * Math.sin(a));
+    });
+  }
+  function kneel(i) {
+    if (!canPlant()) return;
+    const [x,,z] = SPOTS.kneel[i].at;
+    // The bench covers the first plot's rim. Approach its open end.
+    const a = i === 0 ? 0.43 : Math.atan2(z,x);
+    const end = inGarden([1.92*Math.cos(a), 0.30, 1.92*Math.sin(a)]).pos;
+    const up = M.frame.u, forward = tangent(v.sub(M.spot(SPOTS.plots[i]).pos, end), up);
+    const side = v.cross(forward, up), target = v.add(end, v.add(v.mul(up, 0.58), v.mul(forward, 0.27)));
+    plantingView = { pos: v.add(target, v.add(v.mul(side, i === 11 ? -3 : 3), v.add(v.mul(up, 1.45), v.mul(forward, 0.6)))), target, up };
+    planting = { i, t: 0, from: surface(player.w.n, player.lift), end, forward, k: 0 };
+    player.mode = 'planting'; player.speed = 0; cam.override = 'plant'; player.waveUntil = 0;
+  }
+  function stepSeed(dt) {
+    const p = planting, t = p.t += dt;
+    const down = t < 1.5, rise = t >= 3.9;
+    p.k = smooth(clamp(Math.min(t, 5.4 - t) / 0.65, 0, 1));
+    const pos = v.lerp(p.from, p.end, p.k);
+    player.w.n = v.norm(pos); player.lift = v.len(pos) - RADIUS;
+    turnToward(player.w, tangent(p.forward, player.w.n), dt * 10);
+    setPlayerClip(down || rise ? 'KneelDown' : 'Plant', 0, false);
+    p.phase = clamp(down ? t / 1.5 : rise ? (5.4 - t) / 1.5 : (t - 1.5) / 2.4, 0, 1);
+    if (t >= 2.1 && !p.planted) {
+      p.planted = true;
+      garden.seeds.push(sow(p.i, flowerTime()));
+      bed = latestBed(garden.seeds); row = null;
+      emit('save'); emit('sound', { name: 'tap' });
+      caption(flowerBed().labels[p.i] + (bed && garden.seeds.length % 12 === 1 ? '. Tap the centre stone for earlier flowers.' : ''));
+    }
+    if (t >= 5.4) {
+      planting = null; player.mode = 'free'; cam.override = null; setPlayerClip('Idle');
+    }
+  }
   function sitInGarden() { if (player.mode === 'sitting' && player.perch) return; const side = nearEnd(); walkTo(benchEnd(side), 'gardenseat', 0.2); }
   function climbUp() {
     const side = nearEnd(), way = wayUp(side, snowy).map(p => inGarden(p).pos); way[0] = surface(player.w.n, player.lift);
@@ -650,9 +713,22 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     list.push(...birdsong.targets(), ...(birdsong.home ? [] : [button.target()]), ...orchard.targets());
     WAYMARKS.forEach((w, i) => { if (dist(w.n, player.w.n) < 16) list.push({ id: 'waymark:' + i, centre: surface(w.n, w.kind === 'sign' ? 1.3 : 0.7), radius: w.kind === 'sign' ? 0.55 : 0.4 }); });
     if (dist(player.w.n, M.n) < 14) list.push({ id: 'gardenbench', centre: inGarden([RAIL, SIZE.seat + 0.15, 0]).pos, radius: 0.5 * M.scale });
+    if (canPlant() && near(M.n, 5)) {
+      if (garden.seeds.length > 12) list.push({ id: 'beds', centre: inGarden([0,0.42,0]).pos, radius: 0.42 });
+      SPOTS.plots.forEach((p,i) => list.push({ id: 'soil:' + i, centre: M.spot(p).pos, radius: 0.29 }));
+    }
     return player.mode === 'sitting' ? list.filter(t => t.id !== (player.perch ? 'gardenbench' : 'bench')) : list;
   }
   function tap(id) {
+    if (planting) return;
+    if (id === 'beds') {
+      bed = bed ? bed - 1 : latestBed(garden.seeds); row = null;
+      return caption('Moon Garden · ' + (bed + 1) + ' of ' + (latestBed(garden.seeds) + 1));
+    }
+    if (id.startsWith('soil:')) {
+      const i = Number(id.slice(5)), label = flowerBed().labels[i];
+      return label ? caption(label) : requestSeed(i);
+    }
     if (opening) { if (id === 'egg') warmEgg(); return; }
     emit('sound', { name: 'tap' });
     if (id.startsWith('orchard:')) { orchardTap(id); return; }
@@ -734,6 +810,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
   // the one action the big button offers here, if any
   function action() {
+    if (planting) return null;
     if (opening) return opening.phase === 'egg' ? { id: 'egg', label: 'Warm the egg' } : null;
     if (quirkOpen() && (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting' && hatch.q.kind === 'stillness')) return { id: 'quirk', label: BOND.kinds[hatch.q.kind].respond };
     if (hatch.mode === 'cushion' && dist(player.w.n, CUSHION.n) < 2.8) return { id: 'tuck', label: 'Tuck it in' };
@@ -741,6 +818,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
     if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
+    if (player.mode === 'free' && !orchard.held && near(M.n, 3.65) && canPlant() && !near(benchEnd(nearEnd()), 0.85)) return { id: 'plant', label: 'Plant a seed' };
     if (byGardener(1.9) && gardener.free) return { id: 'gardener', label: 'Talk' };
     const b = birdsong.action(player.w.n); if (b) return b;
     const o = orchard.action(player.w.n, hatch.w.n); if (o) return grown() ? { ...o, label: budWord(o.label) } : o;
@@ -751,6 +829,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     return null;
   }
   function act(id) {
+    if (planting) return;
+    if (id === 'plant') return requestSeed();
     if (id === 'meet:done') return finishOpening();
     if (opening) { if (id === 'egg') warmEgg(); return; }
     if (id === 'stand') return standUp();
@@ -894,7 +974,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let ix = onCard ? 0 : input.x || 0, iy = onCard ? 0 : input.y || 0;
     let mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
     if (mag > 0.15 && (player.auto || player.mode === 'sitting')) { player.auto = null; if (player.mode === 'sitting') standUp(); }
-    if (player.perch) { stepPerch(dt); if (player.mode === 'sitting') visit.sitTime += dt; mag = 0;
+    if (planting) { stepSeed(dt); mag = 0; } else if (player.perch) { stepPerch(dt); if (player.mode === 'sitting') visit.sitTime += dt; mag = 0;
     } else if (player.mode === 'sitting' || player.mode === 'standing') {
       player.seatT = Math.min(1, player.seatT + dt / 0.45);
       const t = smooth(player.seatT);
@@ -905,9 +985,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       mag = 0;
     } else if (player.auto) {
       const a = player.auto, d = dist(player.w.n, a.point);
-      if (d < a.arrive) {
+      if (d < a.arrive || (a.then?.startsWith('plant:') && d < 0.86 && dist(a.point, gardener.at().n) < 0.7)) {
         player.auto = null; player.speed = 0;
-        if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown(); else if (a.then === 'gardenseat') climbUp();
+        if (a.then?.startsWith('plant:')) kneel(+a.then.slice(6)); else if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown(); else if (a.then === 'gardenseat') climbUp();
         else if (a.then === 'pet') pet(); else if (a.then === 'inside') goIn(); else if (a.then === 'doorstep') walkTo(DOORWAY, 'inside', 0.5); else if (a.then === 'quirk') respondQuirk(); else if (a.then === 'tuck') tuck();
         else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece(); else if (a.then === 'button') greetButton(); else if (a.then === 'gardener') { if (byGardener(2.4)) talkGardener(); }
         else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true); else if (a.then?.startsWith('waymark:')) readWaymark(a.then);
@@ -952,7 +1032,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     } else if (player.mode === 'free') { player.speed = 0; player.gait = 'Walk'; if (visit.time >= (player.waveUntil || 0)) setPlayerClip('Idle'); }
     if (!visit.beenOut && dist(player.w.n, COTTAGE_DOOR) > 6) visit.beenOut = true;
     const lift = groundLift(player.w.n);
-    if (!player.perch) player.lift += (lift - player.lift) * Math.min(1, dt * 12);
+    if (!player.perch && !planting) player.lift += (lift - player.lift) * Math.min(1, dt * 12);
 
     // ---- the Angler makes room when the hatchling comes near ----
     const nearBench = dist(player.w.n, at(D.bench.x, D.bench.z)) < 3.4;
@@ -1033,7 +1113,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : cam.held === 'garden' ? gardenPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'plant' ? plantingView : cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : cam.held === 'garden' ? gardenPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once
@@ -1557,8 +1637,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const P = frame.player;
     P.pos = surface(player.w.n, player.lift);
     // seated: the Sit clip moves the body 0.22 m back, so the feet stay in front of the seat
-    { const up = benchUp(player.w.n, player.perch ? smooth(player.perch.k) : 0); P.quat = basisQuat(up, tangent(player.w.f, up)); }
-    P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
+    { const up = benchUp(player.w.n, player.perch ? smooth(player.perch.k) : planting?.k || 0); P.quat = basisQuat(up, tangent(player.w.f, up)); }
+    P.phase = planting?.phase; P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);
     { // pitch tips it forward from its feet (nose down), roll leans it to one side
@@ -1662,7 +1742,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   return {
     comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
-    update, tap, act, targets, events, garden,
+    update, tap, act, targets, events, garden, flowerBed,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; }, get gardener() { return gardener; },
     get visit() { return visit; },

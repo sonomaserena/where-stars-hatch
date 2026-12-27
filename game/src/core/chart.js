@@ -41,6 +41,7 @@ export const elementOf = sign => ELEMENTS[sign % 4];
 const round4 = x => Math.round(x * 1e4) / 1e4;
 
 // apparent ecliptic longitude of each planet at an instant
+export const moonAt = at => norm(Astronomy.Ecliptic(Astronomy.GeoVector(BODY.moon, new Date(at), true)).elon);
 function longitudes(date) {
   const out = {};
   for (const p of PLANETS) out[p] = norm(Astronomy.Ecliptic(Astronomy.GeoVector(BODY[p], date, true)).elon);
