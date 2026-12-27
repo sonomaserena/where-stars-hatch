@@ -56,7 +56,7 @@ vec3 folkFinish(vec3 color) {
 }
 vec3 combineColor`;
 
-export function meadowStudio(app, camera, pc, layer, lightDetail) {
+export function meadowStudio(app, camera, pc, layer) {
   const { StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES } = pc;
   const device = app.graphicsDevice, stock = ShaderChunks.get(device, SHADERLANGUAGE_GLSL).get('combinePS'), made = [];
   if (!stock.includes('vec3 combineColor')) throw new Error('PlayCanvas changed how it mixes a colour');
@@ -135,7 +135,7 @@ export function meadowStudio(app, camera, pc, layer, lightDetail) {
     look() {
       if (!kinds.length) return;
       look(); const { eye, f: way } = view; if (last && Math.hypot(...eye.map((x, i) => x - last.eye[i])) < 0.1 && dot(way, last.f) > 0.9995 && view.across === last.across) return;
-      last = view; inSight(eye, ahead, seen, lightDetail ? 3.6 : 4.6); if (seen.every((x, i) => x === was[i])) return; was.set(seen);
+      last = view; inSight(eye, ahead, seen, 3.6); if (seen.every((x, i) => x === was[i])) return; was.set(seen);
       for (const k of kinds) for (const [part, want] of [[k.near, 2], [k.far, 1]]) {
         if (!part) continue; let n = 0;
         for (let i = 0; i < PATCHES; i++) if (seen[i] && ((seen[i] === 2 ? 2 : 1) === want || !k.far)) { const from = k.from[i], to = from + share(k, i, seen[i]); for (let id = from; id < to; id++) part.ids[n++] = id; }

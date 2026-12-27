@@ -24,7 +24,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
   // choices that wait on another: a first evening has nobody waiting, a grown one's book is already full
   const dim = () => {
     const c = choices, off = { feeling: animals.includes(c.speaker), callAge: !animals.includes(c.speaker),
-      body: !!c.planting, plots: !!c.planting, growth: !!c.planting, mood: ['egg', 'waking'].includes(c.age), move: !MOVES[c.family] || ['egg', 'waking'].includes(c.age), arrive: c.evening === 'first' || ['egg', 'waking'].includes(c.age), pages: c.age !== 'hatchling', habit: ['egg', 'waking', 'sleepy'].includes(c.age),
+      plots: !!c.planting, growth: !!c.planting, mood: ['egg', 'waking'].includes(c.age), move: !MOVES[c.family] || ['egg', 'waking'].includes(c.age), arrive: c.evening === 'first' || ['egg', 'waking'].includes(c.age), pages: c.age !== 'hatchling', habit: ['egg', 'waking', 'sleepy'].includes(c.age),
       evening: c.age === 'egg', light: c.age === 'waking', clock: c.age === 'waking', place: ['egg', 'waking'].includes(c.age) };
     for (const s of room.querySelectorAll('select')) { s.disabled = !!off[s.dataset.k]; if (s.dataset.k === 'move') for (const o of s.options) o.hidden = o.disabled = !!o.value && !MOVES[c.family]?.includes(o.value); }
   };
@@ -65,7 +65,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
   $('testroom-go').onclick = async () => {
     $('testroom-go').disabled = true;
     await beforeLeaving();   // the founder's own garden is saved before the page opens on a pretend one
-    try { sessionStorage.setItem(OPEN, JSON.stringify(choices)); localStorage.setItem(LAST, JSON.stringify({ ...choices, textures: 'original' })); }
+    try { sessionStorage.setItem(OPEN, JSON.stringify(choices)); localStorage.setItem(LAST, JSON.stringify(choices)); }
     catch { $('testroom-go').disabled = false; show('This browser is not letting the page remember choices, so the test room can’t open here.'); return; }
     location.reload();
   };

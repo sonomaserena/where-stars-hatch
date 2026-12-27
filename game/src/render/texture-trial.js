@@ -22,9 +22,9 @@ function run(encode) {
   };
 }
 
-// Everyday hosted gardens use compression. Only the Test room overrides it.
-export function textureTrial(app, hosted, textures = 'compressed') {
-  const requested = hosted && textures === 'compressed';
+// Hosted gardens use compression, the Test room's included: full-size pictures close the page on an iPhone (D-151).
+export function textureTrial(app, hosted) {
+  const requested = hosted;
   const device = app.graphicsDevice, pending = new Map();
   const report = { requested, converted: [], fallback: [], workerMs: 0 };
   let serial = 0, worker;

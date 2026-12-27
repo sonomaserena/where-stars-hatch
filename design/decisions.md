@@ -1527,3 +1527,12 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **The signpost** stands at (0, -1.98), half a metre behind the plan's player spot (0, -1.5) and in front of Juniper as you come from the hill. The plan didn't list it. It stays where it is, and the talking camera keeps clear of it.
 - **Later:** bakery errands with the bakery, Mallow's visits with Mallow, and shelter from the rain.
 - Everything is in the Test room under **The orchard**. `game/test/juniper.test.js` covers the routine.
+
+## D-151 · A tidier Test room
+
+**December 27, 2026. Founder direction.** Serena: “we should clean up test room and remove stuff that's been implemented I don't need the original anymore”. It's for “stuff the live game isn't supposed to do like different seasons and growth phases”. So once something is chosen for the garden, its old version leaves the Test room.
+
+- **Out:** Textures and Garden detail (compressed pictures and lighter trees are how everybody's garden looks), the original doll, Your skin (it only dyed that doll, and comes back when the new body has its other skin tones), the bare roof, the flowers held still, and the cottage's own daylight and twilight, which Light does.
+- **Why Original closed the page.** On the test machine the summer orchard's graphics memory peaked at 651 MB with full-size pictures and 381 with compressed ones. Original was also what the Test room opened on.
+- **Put right:** “Surprise me” and “Use my own hatchling's looks” had been changing the animal, age and face, because they went by the order of the sections.
+- **In a new order:** where and when comes first, then the little one, the places, the sky, and voices.

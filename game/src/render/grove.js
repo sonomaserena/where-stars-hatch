@@ -36,7 +36,7 @@ void getEmission() {
 }`;
 
 // land: the layer it's all drawn in. shade: one the camera doesn't draw but the sun does. Every tree has its lightest shape there, to throw a shadow with
-export function groveStudio(app, camera, pc, land, shade, lightDetail) {
+export function groveStudio(app, camera, pc, land, shade) {
   const { StandardMaterial, Entity, Mesh, MeshInstance, ShaderChunks, SHADERLANGUAGE_GLSL, CULLFACE_NONE, PRIMITIVE_TRIANGLES, DITHER_BAYER8, Color, Quat } = pc, device = app.graphicsDevice, stock = ShaderChunks.get(device, SHADERLANGUAGE_GLSL).get('combinePS');
   const cloth = dither => {
     const m = new StandardMaterial(), own = m.getShaderChunks(SHADERLANGUAGE_GLSL); m.name = dither ? 'grove, stepping aside' : 'grove'; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = true; m.useMetalness = true; m.metalness = 0; m.gloss = 0.06; m.cull = CULLFACE_NONE; if (dither) m.opacityDither = DITHER_BAYER8;
@@ -63,7 +63,7 @@ export function groveStudio(app, camera, pc, land, shade, lightDetail) {
     if (frames === 2) for (const p of plants) if (p.tree) fade(p, 0.999); if (frames === 3) for (const p of plants) if (p.tree) fade(p, 1);
     if (frames > 3 && wanted.length) { const [kind, k] = wanted.shift().split('|'); shape(kind, +k); builtAt = performance.now(); builtWhat = kind + ' level ' + k; for (const o of plants) if (o.kind === kind && !o.lods[k]) { o.lods[k] = piece(shape(kind, +k), o.body); o.lods[k].visible = false; fade(o, o.k); } force = true; }
     if (force || frames < 5 || !last || Math.hypot(eye[0] - last[0], eye[1] - last[1], eye[2] - last[2]) > 0.04) { last = eye;
-      const near = []; for (const p of plants) { p.seen = p.k > 0 && v.dot(p.n, up) > rim(high, p.high); p.far = v.len(v.sub(p.at, eye)); const [a, b, c] = NEAR[p.kind === 'nightcap' ? 'old' : p.tree ? 'tree' : 'bush'], slack = k => (p.level <= k ? 1.07 : 1) * (lightDetail && p.kind !== 'nightcap' ? 0.8 : 1); p.want = p.far < a * slack(0) ? 0 : p.far < b * slack(1) ? 1 : p.far < c * slack(2) ? 2 : 3; if (p.seen && p.tree && p.want === 0) near.push(p); }
+      const near = []; for (const p of plants) { p.seen = p.k > 0 && v.dot(p.n, up) > rim(high, p.high); p.far = v.len(v.sub(p.at, eye)); const [a, b, c] = NEAR[p.kind === 'nightcap' ? 'old' : p.tree ? 'tree' : 'bush'], slack = k => (p.level <= k ? 1.07 : 1) * (p.kind !== 'nightcap' ? 0.8 : 1); p.want = p.far < a * slack(0) ? 0 : p.far < b * slack(1) ? 1 : p.far < c * slack(2) ? 2 : 3; if (p.seen && p.tree && p.want === 0) near.push(p); }
       near.sort((p, q) => p.far - q.far).slice(CLOSEST).forEach(p => { p.want = 1; });
       for (const p of plants) {
         if (p.seen) { const key = p.kind + '|' + p.want; if (!p.lods[p.want] && !wanted.includes(key)) wanted.push(key); p.level = p.lods[p.want] ? p.want : p.want < 2 && p.lods[1] ? 1 : 2; }

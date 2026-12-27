@@ -9,8 +9,7 @@ import { SPOTS } from '../src/core/songbird.js';
 import { v } from '../src/core/math.js';
 import { createGame } from '../src/core/game.js';
 import { newGarden, migrate } from '../src/core/save.js';
-import { CHOICES, cleanChoices, tryoutGarden, toneOf } from '../src/core/tryout.js';
-import { SKIN_TONES } from '../src/look/textileRegistry.js';
+import { CHOICES, cleanChoices, tryoutGarden } from '../src/core/tryout.js';
 import { dollTriangles } from '../src/platform/doll.js';
 
 const run = (g, s) => { const out = []; for (let i = 0; i < s * 30; i++) { g.update(1 / 30, {}); out.push(...g.events.splice(0)); } return out; };
@@ -66,12 +65,9 @@ test('while she’s in she can’t be tapped or talk, and after a wet day she co
   g.visit.hour = 19.5; run(g, 2); assert.equal(g.birdsong.home, ''); assert.ok(g.birdsong.targets().some(t => t.id === 'birdsong'));
   const asked = play('asked'); asked.visit.hour = 20.5; run(asked, 3); assert.equal(asked.birdsong.home, 'asked', 'an evening she’s asked you in, she stays in');
 });
-test('every moment, every strand and every skin tone can be picked in the Test room', () => {
+test('every moment and every strand can be picked in the Test room', () => {
   assert.deepEqual(CHOICES.nest[1].map(o => o[0]).filter(Boolean).sort(), Object.keys(MOMENTS).filter(m => m !== 'out').sort());
   assert.equal(CHOICES.strands[1].length, MOST_STRANDS + 1);
-  assert.deepEqual(CHOICES.tone[1].map(o => o[0]).sort(), SKIN_TONES.map(t => t[0]).sort());
-  for (const [name, dye] of SKIN_TONES) assert.equal(toneOf(name), dye);
-  assert.equal(toneOf(cleanChoices({}).tone), '#895537', 'Deep, as the doll has always been');
   assert.equal(strandsOf(tryoutGarden(cleanChoices({ strands: '6' })).garden), 6);
 });
 test('the dressed doll is the same doll: every triangle and every movement', () => {

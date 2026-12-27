@@ -37,9 +37,9 @@ export const FOV = 50;
 const LIDS = 'Blink | both lids';
 const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is all the sun gone
 
-export function createRenderer(canvas, textures, lightDetail = false) {
+export function createRenderer(canvas) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
-  const trial = textureTrial(app, HOST === 'web', textures);
+  const trial = textureTrial(app, HOST === 'web');
   let grainReady, deep, held = false;
   const finest = Math.min(devicePixelRatio || 1, 2); app.graphicsDevice.maxPixelRatio = finest; app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
@@ -186,7 +186,7 @@ export function createRenderer(canvas, textures, lightDetail = false) {
 
   const felt = feltStudio(app, camera), lens = lensStudio({ RenderPassShaderQuad, ShaderUtils, RenderTarget, Texture, SEMANTIC_POSITION, PIXELFORMAT_RGBA8, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, ADDRESS_CLAMP_TO_EDGE }, app, camera, straight), level = new Vec2(), corner = new Vec3(), bone = new Mat4();
   const growing = { BLEND_NORMAL, StandardMaterial, Color, Entity, Mesh, MeshInstance, ShaderChunks, VertexBuffer, VertexFormat, Texture, Quat, SHADERLANGUAGE_GLSL, CULLFACE_NONE, BUFFER_DYNAMIC, PRIMITIVE_TRIANGLES, DITHER_BAYER8 };
-  const meadow = meadowStudio(app, camera, growing, land, lightDetail), grove = groveStudio(app, camera, growing, land, shade, lightDetail);
+  const meadow = meadowStudio(app, camera, growing, land), grove = groveStudio(app, camera, growing, land, shade);
 
   // the approved cloths and the storybook light (cloth.js), and the house made of them (nest.js), once somebody hands over their files
   const fine = { SEMANTIC_TEXCOORD1, SORTMODE_MANUAL, BLEND_PREMULTIPLIED, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, GAMMA_SRGB, Layer, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, ADDRESS_REPEAT, ADDRESS_CLAMP_TO_EDGE, Asset, BLEND_NORMAL, BLENDEQUATION_ADD, BLENDMODE_ONE, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_SRC_ALPHA, BlendState, Color, CULLFACE_NONE, Entity, LIGHTFALLOFF_LINEAR, Mat4, Mesh, MeshInstance, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, PRIMITIVE_LINES, PRIMITIVE_TRIANGLES, Quat, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_POSITION, SEMANTIC_TEXCOORD0, SHADERLANGUAGE_GLSL, ShaderChunks, ShaderMaterial, StandardMaterial, Texture, Vec2, Vec3, VertexBuffer, VertexFormat, BoundingBox, BoundingSphere, Frustum, calculateNormals, BUFFER_DYNAMIC };

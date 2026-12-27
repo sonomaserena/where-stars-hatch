@@ -1,7 +1,7 @@
 // The test room's pretend gardens: every choice makes a sound garden whose charts really give the chosen looks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHOICES, cleanChoices, settle, shuffleLooks, chartsFor, looksOf, choicesFrom, dateFor, tryoutGarden, HOUR } from '../src/core/tryout.js';
+import { CHOICES, GROUPS, LOOKS, cleanChoices, settle, shuffleLooks, chartsFor, looksOf, choicesFrom, dateFor, tryoutGarden, HOUR } from '../src/core/tryout.js';
 import { validate } from '../src/core/save.js';
 import { createGame } from '../src/core/game.js';
 import { stageOf } from '../src/core/growth.js';
@@ -17,6 +17,11 @@ test('the animal, colors, marks and ears always come out as chosen', () => {
     for (const k of ['markA', 'markB', 'earA', 'earB']) assert.equal(got[k], c[k], k);
     assert.ok(missed.every(k => ['tail', 'spot', 'habit'].includes(k)), missed.join());
   }
+});
+test('every choice is in one group, and “Surprise me” only changes how it looks', () => {
+  assert.deepEqual(GROUPS.flatMap(([, keys]) => keys).sort(), Object.keys(CHOICES).sort());
+  const c = cleanChoices({ family: 'fox', age: 'budling', season: 'winter' }), s = shuffleLooks(c, () => 0.99); for (const k in c) if (!LOOKS.includes(k)) assert.equal(s[k], c[k], k);
+  assert.deepEqual(Object.keys(choicesFrom(tryoutGarden(c).garden)).sort(), Object.keys(c).sort()); assert.equal(cleanChoices({ textures: 'original', body: 'old' }).textures, undefined);
 });
 test('two people with one color hatch that color’s animal, and the room says so', () => {
   const r = settle({ family: 'axolotl', coatA: 'fire', coatB: 'fire' });

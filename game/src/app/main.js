@@ -45,7 +45,7 @@ import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
 import { growing } from '../core/moonGarden.js';
 import { toolAt, TOOLS } from '../core/gardener.js';
 import { HOLDS } from '../core/juniper.js';
-import { lighterGarden, tryoutGarden, dateFor, HOUR, toneOf } from '../core/tryout.js';
+import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
 import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
 
@@ -131,7 +131,7 @@ const fetchFile = key => window.__asset(key).then(a => a.bytes);
 const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])]).then(l => l?.[0]);
 const canPlant = () => liveBed && !!parts.moonGarden && !!parts.player?.clips?.includes('Plant');
 const liveBed = !TRY || !!TRY.planting;
-const useNewBody = !!TRY?.planting || YOU.useNewBody(HOST, TRY);
+const useNewBody = YOU.useNewBody(HOST);
 const newBody = useNewBody ? later(first, ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']).then(l => { mark('playerFiles'); return named(l); }) : Promise.resolve(null);
 // the cottage first of all: it's the first thing you see (D-134). Its rooms come later, or as soon as somebody goes in
 let cottageBuilt = Promise.resolve(null);
@@ -194,7 +194,7 @@ async function begin(g) {
   say('Building the planet…', 55);
   mark('engineStart');
   $('game').classList.add('on');
-  R = createRenderer($('scene'), TRY?.textures, lighterGarden(TRY));
+  R = createRenderer($('scene'));
   const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
   const terrain = buildPlanet();
   R.meadow.ground(terrain, SEASON); R.meadow.plant(plantMeadow(), SEASON);
@@ -220,7 +220,7 @@ async function begin(g) {
   // A slow or failed resident load can leave either stand-in on screen.
   const retireSkin = () => { if (T.dollDressed && T.birdsongReady && T.anglerReady && T.gardenerReady && T.juniperReady) R.releaseDeep(); };
   // the player's clothes and skin, in the cloths Serena approved. Until they come, or on the single-page build, the plain painted ones
-  if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile, TRY ? toneOf(TRY.tone) : undefined)).then(dye => { parts.dye = dye; mark('dollDressed'); retireSkin(); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
+  if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile)).then(dye => { parts.dye = dye; mark('dollDressed'); retireSkin(); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile)).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
   cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile)).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
@@ -758,12 +758,12 @@ function draw(f, dt = 1 / 60) {
   const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
   R.setCamera(c.pos, c.target, c.up, c.fov); P.player.entity && R.under(P.player, !f.player.lying);
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
-  P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), bare: TRY?.vines === 'bare', waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
+  P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
   R.air(s.sky[2], indoors ? 0 : Math.min(1, Math.max(0, (RADIUS + 9 - v.len(c.pos)) / 4)));
-  if (indoors) R.room.light(Math.min(1, Math.max(0, (TRY?.house === 'twilight' ? 1 : TRY?.house === 'day' ? 0 : (s.glow - 0.5) / 0.5))));
+  if (indoors) R.room.light(Math.min(1, Math.max(0, (s.glow - 0.5) / 0.5)));
   skyCss(s);
   ambientPatch.show(!reduced() && (SEASON !== 'summer' || s.stars > 0.25));
   if (!reduced()) {
@@ -1667,7 +1667,7 @@ function showResults() {
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
     line('Free play' + (timing.full ? ', the last while' : ''), timing.recent()),
     line('The garden, 25 seconds', lastTest), (lastTest && far && !lastFar ? 'From far away: the pictures didn’t come in time' : line('From far away, 5 seconds', lastFar)) + (farShapes ? ', ' + farShapes + ' triangles' : ''),
-    ...(lastRooms.length ? lastRooms.map(([visit, door, r]) => line('The cottage, ' + visit + ' visit, ' + f(door) + ' ms at the door', r)) : [line('The cottage', null)]), costLine(lighterGarden(TRY) ? 'Garden, lighter' : 'Garden', lastCosts), costLine('Cottage', roomCosts), hitchLine(hitches.list), memoryLine(lastMemory), 'Textures: ' + (r => !r?.requested ? 'original' : !r.supported ? 'compressed asked for, not possible here' : r.converted.length + ' compressed, ' + r.fallback.length + ' original')(R.textureReport()),
+    ...(lastRooms.length ? lastRooms.map(([visit, door, r]) => line('The cottage, ' + visit + ' visit, ' + f(door) + ' ms at the door', r)) : [line('The cottage', null)]), costLine('Garden', lastCosts), costLine('Cottage', roomCosts), hitchLine(hitches.list), memoryLine(lastMemory), 'Textures: ' + (r => !r?.requested ? 'original' : !r.supported ? 'compressed asked for, not possible here' : r.converted.length + ' compressed, ' + r.fallback.length + ' original')(R.textureReport()),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
     'The hill: ' + (vis.birdsong ? 'Mrs. Birdsong ' + (vis.birdsong.metBirdsong ? 'met' : 'not met') + ', ' + (game.birdsong.occ === 'knit' ? 'knitting' : 'reading') + ' night, now ' + game.birdsong.bird.state + ', telescope ' + (vis.birdsong.looked ? 'looked through' : 'not looked through') + (vis.birdsong.asked.length ? ', asked: ' + vis.birdsong.asked.join(', ') : '') + (vis.birdsong.chartAsked ? ', chart question ' + vis.birdsong.chartAsked + '× (last: ' + vis.birdsong.lastContact + ')' : '') + ' · heard so far: ' + (Object.keys(garden.birdsong?.heard || {}).join(', ') || 'nothing yet') : 'not reached'),
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
@@ -1721,14 +1721,7 @@ const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour',
 setUpTestRoom({
   listen: (key, mood, stage) => audio.listen(key, { mood, stage }),
   now: TRY, ownGarden: () => (TRY ? own : garden),
-  note: () => {
-    const report = R?.textureReport();
-    const textures = !report?.requested ? '' : !report.supported ? 'Compression unavailable here. Showing originals.'
-      : report.fallback.length ? 'Some textures could not be compressed and use the originals.'
-      : report.converted.length ? 'Compressed textures in use.' : 'Preparing compressed textures.';
-    const mismatch = (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : '');
-    return [textures, mismatch].filter(Boolean).join(' ');
-  },
+  note: () => (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : ''),
   beforeLeaving: async () => { if (TRY || !garden || !started) return; writeSave(); await Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]); },
   enter: async () => {
     try { await begin(garden); } catch (err) { leaveTestRoom(); throw err; }   // the next opening is the founder's own garden

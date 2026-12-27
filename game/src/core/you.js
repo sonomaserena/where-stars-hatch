@@ -8,6 +8,5 @@ export const DYE = { Knit: [1.06, 1, 0.9] };
 // an apple held out in front, stem up, in the right hand's own space (CARRY's pose)
 export const APPLE = { at: [-0.1086, 0.1651, -0.0296], turn: [-0.5378, 0.1725, 0.4641, 0.6823] };
 
-// Private hosted garden. Keep the Test room's explicit comparison and the
-// offline build's bundled doll (it has no resident files).
-export const useNewBody = (host, trial) => host === 'web' && (!trial || trial.body === 'new');
+// The hosted garden. The offline build keeps the bundled doll, because it has no resident files.
+export const useNewBody = host => host === 'web';

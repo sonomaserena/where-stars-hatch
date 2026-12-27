@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sameView, boundsFor, behindPlanet, localPlanes, outside, selectRanges } from '../src/render/ranges.js';
 import { buildPlanet } from '../src/core/world.js';
-import { cleanChoices, lighterGarden } from '../src/core/tryout.js';
 
 const planes = new Float64Array(24);
 planes[0] = 1; // keep points on the positive side of x = 0
@@ -42,13 +41,6 @@ test('the occluder stays inside every ground triangle and cannot hide the near s
   assert.equal(behindPlanet(box(-15),eye),true);
   assert.equal(behindPlanet(box(15),eye),false);
   assert.equal(behindPlanet({...box(-15),b:30},eye),false);
-});
-
-test('everyday play and new trials use lighter detail, with an explicit original option', () => {
-  assert.equal(lighterGarden(null), true);
-  assert.equal(cleanChoices(null).detail, 'light');
-  assert.equal(lighterGarden(cleanChoices({detail:'normal'})), false);
-  assert.equal(lighterGarden(cleanChoices({detail:'other'})), true);
 });
 
 test('visibility reuse requires identical planes and selection, including in-place changes', () => {
