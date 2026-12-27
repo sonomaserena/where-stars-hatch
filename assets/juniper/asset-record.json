@@ -61,8 +61,8 @@
       ]
     },
     "runtime": {
-      "status": "pending",
-      "note": "December 27, 2026. In the game's orchard (D-150) with ten clips. 312,152 triangles. Checked in Chromium and as an emulated iPhone. Still needed: a frame rate from a real iPhone, and Serena's acceptance in the game.",
+      "status": "pass",
+      "note": "Serena, on an iPhone, December 27, 2026: “Summer orchard works now, Juniper approved in the game”. In the orchard (D-150) with ten clips and 312,152 triangles. No frame rate has been read on a phone.",
       "evidence": [
         "experiments/lookdev-room/juniper/README.md",
         "experiments/lookdev-room/juniper/beside-the-sheet.jpg",

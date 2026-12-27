@@ -1517,7 +1517,9 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 
 ## D-150 · Juniper moves into the orchard
 
-**December 27, 2026. Serena: “Juniper Round 1 approved. Graduate her into the orchard per design/lot-resident-placement.md, wire her Hearthspeech voice, iPhone check.”** Private garden only. Not accepted in the game yet.
+**December 27, 2026. Serena: “Juniper Round 1 approved. Graduate her into the orchard per design/lot-resident-placement.md, wire her Hearthspeech voice, iPhone check.”** Private garden only.
+
+**Accepted the same day.** Serena, on an iPhone: “Summer orchard works now, Juniper approved in the game”. No frame rate was read.
 
 - **Where.** Home is (-1, -0.6), as the [placement plan](lot-resident-placement.md) says. They work at (-0.17, 1.6), within 0.2 m of the plan's (0, 1.6), because that's how far their arm reaches. They use the orchard's own basket and fruit. No tree, fence, bench or music-box spot moved.
 - **The basket.** Its little roof is in the way of a hand on the rim, so a new movement, Basket, leans on the roof's edge instead.
