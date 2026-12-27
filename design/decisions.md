@@ -1567,3 +1567,16 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **Free:** growth, the quilt, afternoons, nights and reports. **Paid:** a nightcap, pyjamas and an overnight bag in the dressing-up box, and cousins to tea as part of more gardens. Never a shorter sleep or an extra night.
 - **Where it goes:** 5.7, 6.12, 6.13, 9.5, 9.6 and 9.7 in the [build plan](build-plan.md).
 - **Still to settle in the build:** the exact times, how often she asks, and the quilt's look, which needs a sheet Serena approves. The quoted lines are sketches.
+
+## D-154 · The paid work opens with the game
+
+**December 27, 2026. Founder direction.** Serena asked what's actually paid, and whether it could support its maker and future versions if the game does well. As planned it couldn't: the only priced thing was $5.99 once, and everything paid came after launch. Claude recommended four changes, and she answered "Yes". Nothing here is built, priced for good or on sale.
+
+- **Ready on opening day:** the Observatory and more gardens, moved from Phase 9 to Phase 8.
+- **A yearly membership,** around $29.99, with a new story or collection each season. This is what could pay for future versions. Both offerings can still be bought once instead.
+- **Gifts:** gardens to give, and printed certificates and books.
+- **A founder's edition** before launch, which also tests whether people will pay.
+- **Unchanged:** growth is free, the core is complete and free, residents never sell, and there are no ads, random rewards or paid skips.
+- **Decided along the way:** a member who stops keeps everything they made or received. A gift garden arrives empty, so the giver never enters somebody else's birth details.
+- **Where it is:** the terms and sums in [commercial sustainability](commercial-sustainability.md#the-opening-day-plan), and 8.12 to 8.17 in the [build plan](build-plan.md).
+- **Still to settle:** final prices, where the game is sold, what each season holds, and the founder's edition's promises. Setting live prices, taking money, choosing a printer and opening the doors each need Serena's word.

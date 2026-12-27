@@ -699,9 +699,9 @@ Players get a free, understandable way to keep and recover their garden across l
 
 ## 15 · Premium offerings
 
-**Approved direction: both offerings below are planned paid content. Their exact shape, price and release timing are open to commercial research.** The full principles, protections and research plan are in [commercial sustainability](commercial-sustainability.md).
+**Approved direction: the offerings below are planned paid content, and the first of them open on the same day as the game ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)). Their exact shape and price are open to commercial research.** The full principles, protections and research plan are in [commercial sustainability](commercial-sustainability.md).
 
-The core experience is complete and freely accessible. Premium offerings can accompany the game's public release, and they add genuinely desirable experiences on top of that core.
+The core experience is complete and freely accessible. Premium offerings add genuinely desirable experiences on top of that core.
 
 ### The Observatory
 
@@ -712,6 +712,14 @@ A natural moment to introduce it: after a player places their first Orrery pair 
 ### More gardens
 
 **Planned premium offering. Price to be set by research.** One garden with the complete game is free. Players can keep more on one shelf, each with its own pair, hatchling and optional invite: a partner, a best friend, a sibling, a celebrity crush. The shelf is an illustrated collection of little universes, each shown as its own miniature globe with its hatchling, pair emblem, optional label and hatch date, without rendering several 3D worlds at once. Switching is simple and private, and gardens never mix birth data, memories, purchases or shared-garden permissions. Free backup and recovery of an existing garden is not the same thing and stays free.
+
+### The yearly membership
+
+**Approved direction ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game), Serena, December 27, 2026).** Around $29.99 a year, a provisional price. It holds the Observatory, more gardens, and a new story or collection each season. Whatever a member made or received stays theirs if they stop, and nothing in the free game ever needs it. The Observatory and more gardens can each be bought once instead. [The terms](commercial-sustainability.md#the-opening-day-plan).
+
+### Gifts and printed keepsakes
+
+**Approved direction ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game), Serena, December 27, 2026).** A garden made from two people's charts is an anniversary present, or a birthday, or a thank-you to a friend. You buy one and send it empty, and the person who opens it enters the births and hatches the egg. Certificates and bound Bond Books can be printed, with a preview of exactly what goes to the printer.
 
 ### Cousins to tea
 

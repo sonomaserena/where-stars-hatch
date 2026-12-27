@@ -196,20 +196,24 @@ How a stranger comes in, and everything that has to be right before anyone does.
 | 8.8 | Speed, memory and battery on real phones, and a full accessibility pass | **Partly built.** The two-minute test repeats garden and cottage comparisons and tracks graphics memory ([D-140](decisions.md#d-140--measuring-the-slow-parts-and-a-quieter-cottage)). [Compressed textures](texture-review/README.md) are approved on iPhone and enabled by default for supported hosted gardens. Step 5 skips hidden geometry by default. Serena approved lighter trees and grass on iPhone for everyday play. Garden 28 fps, cottage 23.9 then 20.4 before the follow-up. Speed work is open again (Serena, December 27, 2026). [Garden people](handoff-speed.md) now skip off-camera skin and wool. Serena confirmed people appeared normally. The winter garden test averaged 28 fps on iPhone, still below 30. The solid cottage roof now skips fade shading. Phone timing pending. Battery and accessibility checks remain open. The page no longer reopens at Look Closer's camera or Planet on Serena's iPhone. The garden runs at about 26 frames a second there and the cottage at 20 to 23, under the aim of 30 ([D-152](decisions.md#d-152--one-copy-of-everything-so-the-phone-has-room)). |
 | 8.9 | Strangers playing it while someone watches | **Planned** |
 | 8.10 | Checking that the name is free to use | **Planned.** Before the logo is final |
-| 8.11 | Opening the doors | Only on Serena's word |
+| 8.12 | [The Observatory](game-design.md#the-observatory) (was 9.1) ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. $5.99 is provisional. Needs the Garden Orrery, 3.10. The Bloom flying up into it needs 5.4 |
+| 8.13 | [More gardens](game-design.md#more-gardens) on one shelf (was 9.2) ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. Price open |
+| 8.14 | Buying things, and getting them back on a new phone ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned.** Needs safe keeping, 7.2. Where the game is sold isn't decided |
+| 8.15 | [The yearly membership](game-design.md#the-yearly-membership), with its first four seasons planned ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. Around $29.99, provisional. Needs 8.12, 8.13 and 8.14 |
+| 8.16 | [Gift gardens and printed keepsakes](game-design.md#gifts-and-printed-keepsakes) ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. Prices open. Needs 8.13 and 8.14, and the certificate, 3.8. Bound books need 5.5. Printing needs a printer Serena approves |
+| 8.17 | [The founder's edition](commercial-sustainability.md#the-opening-day-plan), sold before launch ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid. Needs something lovely to show, the name check, 8.10, and Serena's word |
+| 8.11 | Opening the doors, with the paid work ready ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | Only on Serena's word |
 
 ## Phase 9 · Afterwards
 
-What can sit on top once the free game is whole.
+What can sit on top once the free game is whole. The Observatory and more gardens moved to Phase 8, as 8.12 and 8.13, so 9.1 and 9.2 are retired ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)).
 
 | Step | What | Where it stands |
 | --- | --- | --- |
-| 9.1 | [The Observatory](game-design.md#the-observatory) | **Planned,** paid. Price open |
-| 9.2 | [More gardens](game-design.md#more-gardens) on one shelf | **Planned,** paid. Price open |
 | 9.3 | [Other offerings](game-design.md#other-offerings) | **Idea** |
 | 9.4 | [The later list](game-design.md#16--later-and-left-out-on-purpose): picnics, a lantern festival, the Lost and Found, knocks at the door | **Planned** in spirit, once what they need exists |
 | 9.5 | [The dressing-up box](game-design.md#other-offerings): capes, scarves, ornaments and a picnic set to go with the gatherings, and a nightcap, pyjamas and an overnight bag for the Nest ([D-131](decisions.md#d-131--the-passing-folk-and-four-gatherings), [D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned,** paid. Price open. Needs the gatherings, 6.11, and the Nest things need 6.13 |
-| 9.6 | [Cousins to tea](game-design.md#cousins-to-tea), between your own gardens ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned.** Comes with more gardens, 9.2. Needs a trial of two little ones at once on the phone |
+| 9.6 | [Cousins to tea](game-design.md#cousins-to-tea), between your own gardens ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned.** Comes with more gardens, 8.13. Needs a trial of two little ones at once on the phone |
 | 9.7 | [A visitor by post](game-design.md#16--later-and-left-out-on-purpose), a felt likeness from a friend ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned,** much later. Needs letters between real people, 7.5 |
 
 ## True in every phase
