@@ -26,6 +26,7 @@ Flow can't see this repository, Drive or crosswalk. Serena uploads pictures of t
 - **Don't ask for a full turn.** Clover and Peregrine both jumped round to the back and came home by the same side, even when Peregrine's prompt named each edge to face. Ask for half a turn that ends with their back to us, and give it a picture of the back. Fern's came round smoothly.
 - **Ask for no whites and no lashes.** Clover's full-length clips grew both. Peregrine's prompts ruled them out, and the eyes stayed solid in all seven. Fern's grew whites again in three wide scenes, so the notes send the model to the sheet. Check each sheet first: Nettle has one small lash on each eye.
 - **Furniture tips when it's pushed.** Bramble's stool rocked instead of sliding. Keep the pushing small, or do without it.
+- **For animals, attach one picture and don't extend.** The fox Budling came back with two tails in its turnaround and a different face after the join in its long clip. The [companions' plan](companions.md) has what we changed, and prompts for the last six.
 
 **Don't write click-by-click steps.** The first version of this page did, from Google's help pages, and they didn't match the real screen.
 

@@ -1,0 +1,32 @@
+# The companions' last six, in Google Flow
+
+**Status:** Prompts and pictures ready, December 27, 2026. No clip made yet. Founder direction, the same day: Claude writes these prompts and chooses the order.
+
+Bunny, bear, axolotl and fox Hatchlings are done, and so are the bunny and fox Budlings. Six are left. Serena has 733 Flow credits.
+
+| Order | Who | Clips | Credits | Left if none is retaken |
+|---|---|---|---|---|
+| 1 | [Bear Budling](CH-30-bear-budling.md) | 4 | 40 | 693 |
+| 2 | [Axolotl Budling](CH-32-axolotl-budling.md) | 5 | 50 | 643 |
+| 3 | [Fox Bloom](CH-35-fox-bloom.md) | 6 | 60 | 583 |
+| 4 | [Bunny Bloom](CH-29-bunny-bloom.md) | 6 | 60 | 523 |
+| 5 | [Bear Bloom](CH-31-bear-bloom.md) | 6 | 60 | 463 |
+| 6 | [Axolotl Bloom](CH-33-axolotl-bloom.md) | 6 | 60 | 403 |
+
+That's 33 clips for 330 credits. Every one of them could be made twice and leave 73.
+
+**Why this order.** The bear and axolotl Budlings come first because the game needs them first: they're the two that build plan 2.12 is missing, and Blooms belong to phase 5. They're also cheaper and have no wings to go wrong. The fox leads the Blooms as the test for wings. The axolotl Bloom is last because frills, wings and tail all move at once.
+
+**What changed after the fox Budling** ([its notes](../../design/animation-references/README.md#ch-34-fox-budling--motion-study-six-takes)):
+
+- **Ten seconds each, and never extended.** The fox's long study changed at the join. Ten seconds is also the cheapest length: seconds 11 to 15 cost double.
+- **No turnaround.** It was the fox's worst clip, and the sheets already show every side. One clip starts from the back instead, and nobody turns round.
+- **One picture for each clip.** On the CH-29 to CH-35 turnaround sheets, the side view puts the other person's colour on the near bud or wing, so it disagrees with the front and back. The fox was made from four pictures at once. That may be why extra buds appeared. It isn't proven.
+- **One subject for each clip**, so that a nap gets four seconds and not one.
+- **The count is written into every prompt**: tails, wings, buds, frills.
+
+**When to retake.** Once, and only if there's an extra tail, wing or frill for more than a moment, or the main action never happens. Keep clips with swapped colours, slightly stepped movement or a face that's a little off. The charts set the colours, and the sheets settle the faces. Stop and check with Claude if a creature needs more than two retakes.
+
+**Check after the first creature, and after the fox Bloom's first two clips**, before making the rest. If a prompt has a fault, it's cheaper to find it there.
+
+360p is enough. Don't pay to make clips bigger. The pictures are cut from the approved turnaround and expression sheets, with only the paper behind them evened out.

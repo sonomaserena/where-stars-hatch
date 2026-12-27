@@ -83,7 +83,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 | 2.6 | [Reasons to show off](game-design.md#reasons-to-show-off), part one: faces for what already happens (04B) | **Partly built.** The bear and fox have theirs. The bunny and axolotl don't. One fix: the bear looks bashful while the caption says he lifts his chin |
 | 2.10 | Part two: hide and seek, the tall step, the pebble, copycat and the pond (04C) | **Planned** |
 | 2.11 | Playing on the rug, one game first (D-102) | **Planned** |
-| 2.12 | The Budlings in felt with their own faces, and the same games grown up (04D) | **Partly built.** The fox and bunny are in the game but don't match their sheets. The bear and axolotl aren't made |
+| 2.12 | The Budlings in felt with their own faces, and the same games grown up (04D) | **Partly built.** The fox and bunny are in the game but don't match their sheets. The bear and axolotl aren't made. [Prompts for their clips](../research/google-flow/companions.md) are ready |
 | 2.13 | The first three look back when you come near, with their name in gold stitch the first time (D-102) | **Planned** |
 | 2.14 | [The Angler's day and winter](decisions.md#d-101--the-nest-and-where-the-angler-goes): when the rod goes home | **Planned** |
 | 2.15 | More [affection](game-design.md#affection): brushing, and lying in the grass | **Partly built.** You can admire it, sit beside it and tuck it in |
@@ -143,7 +143,7 @@ From Budling to Bloom. It needs the cottage's woodstove and the garden's flowers
 | 5.7 | [The petal quilt](game-design.md#the-petal-quilt): what growing looks like, for both growing sleeps ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one)) | **Planned.** Going to sleep on the cushion and waking bigger is already in the game (1.7). The quilt, the foot, sitting up and the Moons' timing aren't. It comes before the party, 5.3, which uses the same quilt. Its look needs a sheet, and its times go in the Test room |
 | 5.2 | [The Bloom Day cake](game-design.md#the-bloom-day-cake) and its ingredients | **Planned** |
 | 5.3 | [The party](game-design.md#the-party) | **Planned** |
-| 5.4 | [The Bloom](game-design.md#the-bloom): four winged models, flight, and what it can reach | **Planned** |
+| 5.4 | [The Bloom](game-design.md#the-bloom): four winged models, flight, and what it can reach | **Planned.** [Prompts for their clips](../research/google-flow/companions.md) are ready |
 | 5.5 | [Book endings](game-design.md#book-endings): the journal's wall plate and the bound Bond Book | **Planned** |
 | 5.6 | Our Song, a tune from each pair's charts | **Idea** ([exploratory prototypes](game-design.md#exploratory-prototypes)) |
 
