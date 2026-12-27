@@ -10,7 +10,7 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 - `render/felt-skin.js:13–19,125–126,186–191,206` — K .42, 15,000 fibres, deep factor min(1,luminance/.70), dusk dim/warm 1.35/.75, lamplit [1.05,.99,.95]. Keep sewn eyes, thread and fibre rules.
 - `render/playcanvas.js:255–263` — SOFT day [1,.92,.85] intensity .5 height −.35, night [1,.84,.68] .75/+.35. Keep the existing fade. Stage L168–175 key/fill/ambient by day .75/.6/[.8,.78,.76], night .68/.55/[.6,.61,.72].
 
-**Each session** — follow current AGENTS.md and governance/making-art.md. Run `node .claude/hooks/check-changes.mjs` once from root. For named tests it misses, use `cd game` then `node --test test/NAME.test.js` with the missing files. Update row 2.3 with that job. All new iPhone outcomes below are unconfirmed until Serena reports back. No paid calls.
+**Each session** — follow current AGENTS.md and governance/making-art.md. Run `node .claude/hooks/check-changes.mjs` once from root. For named tests it misses, use `cd game` then `node --test test/NAME.test.js` with the missing files. Update row 2.3 with that job. All new iPhone outcomes below are unconfirmed until Serena reports back. Meshy and ElevenLabs are there whenever they genuinely help, within the allowances already approved in [Making and changing art](../governance/making-art.md). Avoid spending that isn't needed (Serena, December 27, 2026).
 
 ## 1 · Seven more tones: built, waiting for Serena's phone check
 
@@ -57,7 +57,7 @@ Built December 27, 2026 ([D-160](decisions.md#d-160--eight-skins-from-one-file))
 
 **Paste to start job 2, once Serena has accepted job 1**
 
-> Repository: sonomaserena/where-stars-hatch. I've accepted the eight skin tones (2.3, job 1) on my iPhone. Read current main AGENTS.md, then design/handoff-player.md: the shared locks and job 2 only. Record my acceptance of job 1, then build only job 2: the player's hands close around an apple and let go. Keep the locks and job 1's skins. No Meshy or ElevenLabs spending. Don't begin jobs 3 or 4, and leave experiments/player-yarn/ alone.
+> Repository: sonomaserena/where-stars-hatch. I've accepted the eight skin tones (2.3, job 1) on my iPhone. Read current main AGENTS.md, then design/handoff-player.md: the shared locks and job 2 only. Record my acceptance of job 1, then build only job 2: the player's hands close around an apple and let go. Keep the locks and job 1's skins. Meshy and ElevenLabs are available whenever genuinely useful, within existing approved allowances. Avoid unnecessary spending. Don't begin jobs 3 or 4, and leave experiments/player-yarn/ alone.
 >
 > Keep the session small. Use the handoff instead of repeating research, read only the functions it names, run focused tests, make one browser pass, no subagents. Validate and push following the repository instructions. Update the build plan and handoff, and leave acceptance pending until I confirm.
 >
