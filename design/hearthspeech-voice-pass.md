@@ -36,4 +36,6 @@ Keep voices clearly audible beneath the music and ambience. Normalize at that lo
 
 ## Garden playback follow-up
 
-Serena reported that the third pass was hard to hear over music, especially the Angler. Lift Hearthspeech 3 dB from pass three, 5 dB total for the Angler. Leave the backing mix and recordings unchanged. On iPhone keep playback active while Voices is on, including when starting with Music off. Check with the ring switch silenced.
+Serena reported that the third pass was hard to hear over music, especially the Angler. Lift Hearthspeech 3 dB from pass three, 5 dB total for the Angler. Leave the backing mix and recordings unchanged. On iPhone keep playback active while Voices is on, including when starting with Music off.
+
+**Accepted by Serena in game.** After deployment of `26a30c6f`, Serena confirmed the updated voice levels and independent Music and Voices controls with “Tested in game and works well.”
