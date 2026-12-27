@@ -43,6 +43,7 @@
       "model": "assets/budlings/budling-fox.glb",
       "sha256": "704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997",
       "target": "concept-art/companions/CH-34-turnaround-r01.png",
+      "motion": "design/animation-references/CH-34-fox-budling-motion-study-r01.mp4",
       "state": "drifted",
       "note": "Paler and yellower than the sheet, with no curls. The leafy felt ruff, the cream flame on the tail and the leaf buds are simplified. Eyes are violet-black."
     },

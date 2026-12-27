@@ -98,3 +98,9 @@ d0794781ad2db1d3b994425f7be9b766989dbb18158583ad53fb670c7b0ff109  CH-18-cartogra
 0cbcbe2fdd11552ff4d9089a3e94eef405000dbd98cb1816542c8af05cc8148f  CH-27-wisp-behind-the-tree-r01.mp4
 19bbddf8d112def94a81af6c1b9a4e1abb7923661bed7d8ae1f31a3a87340777  CH-27-wisp-little-while-together-r01.mp4
 8b70295b008ebc136efbc438e5e8632acc568c475e5cd2e51ab473a8b6d9cd72  CH-27-wisp-moth-nearby-r01.mp4
+15b0e9a8b94dc04f7a7adedac60e170c92f5dfd1b652c79737a5f95e38a091ef  CH-34-fox-budling-motion-study-face-r01.mp4
+38afac35e5bfecd1d158b4adddd1066d6e9cfe5ad3d4b52f46d54037737c263a  CH-34-fox-budling-motion-study-loop-breathing-r01.mp4
+eae95f3fa1dd60f888e996304d8305ff281139e9421f8349cc7a09945eea7221  CH-34-fox-budling-motion-study-loop-nap-r01.mp4
+d648be0ceec098bbba3700b610b5287d8ac4e3075e21e83149abf3996fcd122a  CH-34-fox-budling-motion-study-loop-trot-r01.mp4
+dea3d0b45d97f991a06467113334e034e4e9b0cc33e7088c9cbb85bc44cb3d83  CH-34-fox-budling-motion-study-r01.mp4
+d710e22c7778ff04a63e32c36782330c3faca97bd6dc443c3f46d369453db4cf  CH-34-fox-budling-motion-study-turnaround-r01.mp4

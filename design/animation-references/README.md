@@ -222,6 +222,54 @@ The ear patterns are on opposite sides in the loops and the other takes. The cha
 
 **The two fox sheets disagree, and the clips follow the turnaround.** The turnaround has cocoa paws, a small felt bib, stitched seams and thick ear rims. The expression sheets were drawn from the old game model: cream toes, a cream belly and no bib. For the build, take the body from the turnaround, which is the ledger's target, and only the faces and ear positions from the expression sheets.
 
+## CH-34 Fox Budling — Motion study, six takes
+Files: [the study](CH-34-fox-budling-motion-study-r01.mp4) (30 s, 1280 × 720), [the turnaround](CH-34-fox-budling-motion-study-turnaround-r01.mp4) (12 s), [the face](CH-34-fox-budling-motion-study-face-r01.mp4) (15 s), and three loops of 6 s each: [breathing](CH-34-fox-budling-motion-study-loop-breathing-r01.mp4), [hop](CH-34-fox-budling-motion-study-loop-trot-r01.mp4) and [nap](CH-34-fox-budling-motion-study-loop-nap-r01.mp4). Made by Serena in Google Flow, December 27, 2026, and handed over by Pilcrow, who reports they were made from the approved CH-34 turnaround r01 and expressions r02. 24 frames a second; every take but the study is 640 × 360. Stored unchanged. Claude Code read all six from stills two to six times a second (the study's quiet stretches once a second). Times are approximate.
+
+**Nothing here stops the build, and no retake is needed.** Three things would send it wrong if copied:
+
+1. **The turnaround grows a second tail.** It slides out from behind the first at about 4 seconds, and both stay in view until about 11: all of the back view and the whole second side. Extra wing buds appear from about 4 to 5.5 seconds too. Trust this take only for its first 3.9 seconds, and for the head, ears and body after that. The fox has one tail and two buds. Take the tail's root, its back view and the buds' places from the [sheet](../../concept-art/companions/CH-34-turnaround-r01.png).
+2. **The study is two takes joined, and the fox changes at the join.** The picture cross-fades at about 14.7–15 seconds. Afterwards the fox is smaller, slimmer and paler, its round eyes have irises and lashes, it has eyebrows, and its shoulders show more than two buds. Use everything after 15 seconds for movement only. Never match its size, colour, eyes or buds.
+3. **The body stretches in the air.** In the study's hops and the hop loop, the short round body goes long and level at the top of each leap. Keep the model's own proportions and get the reach from the legs and a small lean. Don't lengthen the spine to match.
+
+The study:
+
+| Time | What happens |
+|---|---|
+| 0–2 s | Rest, facing us, tail curled up at its side |
+| 2.2–6.5 s | Turns to three-quarter and makes three leaps, nearly on the spot |
+| 6.5–8 s | Sits, and the tail sinks to the floor |
+| 8.5–11 s | Turns round through the back view to the other three-quarter, with one tail throughout |
+| 11–14.7 s | Holds still |
+| 14.7–15 s | The join |
+| 15.2–16.3 s | One ear folds, then the other from 16.5 to 18.5 s |
+| 17.5–18.5 s | Sleepy, while the tail passes behind to the other side |
+| 18.8–20 s | Startled, ears out to the sides |
+| 21.5–24.7 s | Eyes closed, content, tail wrapped to the front |
+| 25–27 s | Tips over, curls up and naps, for only about a second |
+| 27–30 s | Wakes, shakes its head and sits |
+
+**Borrow:**
+
+- **The tail in the hop.** It trails low as the body rises, levels out as the body comes down, stands up just after the front paws land, then sinks. All three leaps in the study do it, and so do all three in the hop loop, so the timing can be trusted. The fox Hatchling's tail does the same, so it can stay a family habit.
+- **The hop loop from about 2.25 to 3.25 seconds**, for one full leap, landing to landing.
+- **The breathing loop.** It ends almost exactly where it starts. It also has a head tilt and a happy play bow with the tail thrown up (3–4.5 s). For breathing alone, use the first half second or so and the last second.
+- **The play bow** itself, which is close to the sheet's Playful pounce.
+- **The nap loop**, for the closed eyes and the tail tip lifting and settling. It closes cleanly.
+- **The face take** for curious, delighted, sleepy, startled and content.
+- **The ear folds** in the study, for where each ear bends.
+
+**Don't copy:**
+
+- **The hop loop as a whole.** It starts with the tail curled up and ends with it lying low, so the tail would jump at the repeat.
+- **The nap loop's pose.** The head stays propped up, and there are too many buds on the near shoulder. The sheet's fox lays its cheek down on its paws and tail.
+- **The bashful face** (10–11.5 s of the face take). It has heavy lids and lashes, and no paw at the mouth. Use the sheet.
+
+**Not in any take:** the opened-out buds in the sheet's Bud flutter, or the affectionate, mischievous, determined, confused, proud and pouty faces. Take those from the expression sheet. The ears leave the top of the picture at the height of the study's leaps and in the face take's head tilt, so read ear movement from the hop loop.
+
+The ear patterns and bud colours change sides between moments. The charts set those, so it doesn't matter.
+
+**For the fox Bloom (CH-35), next:** the turnaround is the take to watch. Ask for exactly one tail in every frame and check it from the side view onward, then count the wings the same way. Four wings give the clip more to duplicate than two buds did. If the long study has to be extended, compare the eyes and size on either side of each join. Leave more room above the ears for the leaps.
+
 ## CH-02 Mrs. Birdsong — Motion study, six takes
 Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
 
