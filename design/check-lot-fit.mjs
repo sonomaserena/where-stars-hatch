@@ -88,6 +88,7 @@ for (const key of Object.keys(SITES)) {
     ],
     workshop: [[0, -1.3, 1.6, 1, 0]],
     whisperingGrove: [[0, -1.65, 1.3, 0.8, 0]],
+    moonmirror: [[0, -2.32, 0.75, 0.24, 0]],
     mushroomHollow: [
       [-1.04, -1.25, 0, 0, 0.95],
       [1.04, -1.25, 0, 0, 1],
@@ -100,6 +101,19 @@ for (const key of Object.keys(SITES)) {
   }
   function clearance([x, z, w, h, d], [X, Z, W, H, D]) {
     return Math.hypot(Math.max(0, Math.abs(x - X) - w - W), Math.max(0, Math.abs(z - Z) - h - H)) - d - D;
+  }
+  // Flush stepping stones may cross the walking lane. Only the raised seat blocks it.
+  if (key === 'moonmirror') {
+    const stones = Array.from({ length: 8 }, (_, i) => {
+      const angle = (2 * i + 1) * Math.PI / 8;
+      return [2.05 * Math.sin(angle), 0.35 + 2.05 * Math.cos(angle), 0, 0, 0.45];
+    });
+    const gaps = stones.map((stone, i) => clearance(stone, stones[(i + 1) % stones.length]));
+    const seatGap = Math.min(...stones.map((stone) => clearance(stone, shapes[0])));
+    const extent = Math.max(...stones.map(([x, z]) => Math.hypot(x, z) + 0.45));
+    assert(Math.min(...gaps) > 0.66 && seatGap > 0.08 && extent < r, 'Moonmirror stone spacing');
+    assert(minGap(n, scenery) > 15 * Math.atan(extent / 15), 'Moonmirror ring clearance');
+    console.log('Moonmirror stone gap, seat gap, ring reach', Math.min(...gaps), seatGap, extent);
   }
   const radius = Math.max(...shapes.map(([x, z, w, h, d]) => Math.hypot(Math.abs(x) + w, Math.abs(z) + h) + d));
   const rim = r - radius;
