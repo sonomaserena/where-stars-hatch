@@ -12,8 +12,27 @@ export const toneOf = key => (SKINS.find(s => s.key === key) || SKINS[0]).tone;
 export const LOOKS = { knit: { glow: [0.60, 0.43, 0.47], hollow: [0.50, 0.34, 0.41] } };
 // the garden's shade is bluer than the studio's and turned the sheet's mauve sweater violet
 export const DYE = { Knit: [1.06, 1, 0.9] };
-// an apple held out in front, stem up, in the right hand's own space (CARRY's pose)
-export const APPLE = { at: [-0.1086, 0.1651, -0.0296], turn: [-0.5378, 0.1725, 0.4641, 0.6823] };
+// an apple settled in the right palm, its stem leaning out past the thumb, in that hand's own space (CARRY's pose, D-161)
+export const APPLE = { at: [0.0315, 0.0981, -0.0108], turn: [-0.199, 0.3525, 0.3478, 0.8457] };
+// The mitten closed round that apple: fingers curled 45 degrees, thumb 29, the way move.py's hold does it. The left is its mirror.
+// Open is how the model rests, so a pose is always worked out from there and never from wherever the last frame left the hand
+const RIGHT = { Fingers: [-0.2396, -0.0105, -0.2985, 0.9238], Thumb: [0.0966, -0.2232, -0.0697, 0.9675] };
+/** The fingers and thumb of one hand ('.L' or '.R'), from open (0) to closed (1). */
+export function handPose(side, k) {
+  const m = side === '.L' ? -1 : 1, out = {};
+  for (const n in RIGHT) { const [x, y, z, w] = RIGHT[n], a = Math.acos(w), s = Math.sin(a * k) / Math.sin(a); out[n + side] = [x * s, m * y * s, m * z * s, Math.cos(a * k)]; }
+  return out;
+}
+/** How far the hand has closed, a moment later: the same after a second whatever the frame rate. */
+export const closing = (k, holding, dt) => { const to = holding ? 1 : 0, next = to + (k - to) * Math.exp(-7 * dt); return Math.abs(next - to) < 0.004 ? to : next; };
+/** What to write on the hand this frame. Once it has let go it's opened a last time, then left to the clips, because only kneeling and planting move these bones. */
+export function handTurn(state, side, k) {
+  if (k > 0) { state.closed = true; return handPose(side, k); }
+  if (!state.closed) return null;
+  state.closed = false; return handPose(side, 0);
+}
+/** The Test room's Hands choice: whether an apple is in the hand now. Left alone, it's whatever the evening says. */
+export const holdsApple = (choice, holding, t) => choice === 'hold' || (choice === 'repeat' ? t % 4 < 2.4 : choice === 'open' ? false : holding === 'apple');
 
 // The hosted garden. The offline build keeps the bundled doll, because it has no resident files.
 export const useNewBody = host => host === 'web';

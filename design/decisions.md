@@ -1639,8 +1639,17 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 
 ## D-160 · Eight skins from one file
 
-**December 27, 2026. Built for 2.3, session 1. Serena hasn't accepted it yet.** The player's skin is baked once, in Very light. The other seven are that same file redyed on the phone as the player loads, so there is one model, one skin download and one wool for all eight.
+**December 27, 2026. Built for 2.3, session 1, and accepted by Serena on her iPhone the same day.** The player's skin is baked once, in Very light. The other seven are that same file redyed on the phone as the player loads, so there is one model, one skin download and one wool for all eight.
 
 - Each tone is fitted so the forehead matches its [CH-10](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) swatch in the studio's daylight. The numbers are in `game/src/core/you.js`.
 - **The blush lifts as the skin deepens.** Carried over unchanged, Deep's cheeks came out darker than the face, like a shadow. On the sheet they're brighter and rosier. `redye` in `game/src/render/felt-skin.js` lifts them by up to about a fifth on Deep, by a touch on Medium, and not at all on Light or Very light.
 - Material, fibre, eye, thread and light numbers are unchanged. **Your skin** is back in the Test room (removed in [D-151](#d-151--a-tidier-test-room)).
+
+## D-161 · The hand closes round the apple
+
+**December 27, 2026. Built for 2.3, session 2. Serena hasn't accepted it on her phone yet.** The player's right hand closes round an apple as it's picked up, and opens when it's given away.
+
+- **The apple moved into the palm, with Serena's yes.** She had asked for it to keep its place, but that place was on top of the fingertips, and the thumb stopped 2.5 cm short of it. She was shown both in a picture and chose the palm. It moved about 13 cm. The apple's size and colour and the raised arm are unchanged.
+- **The hand:** fingers curled 45 degrees, thumb 29, from the model's open pose. The soft wool gives by up to .018 around the fruit, inside the .02 allowed, so the hand looks wrapped round it. A fit that only touched looked like an apple leaning on a hand. The stem leans forward past the thumb.
+- **It can't stick.** Each frame is worked out from open, never from the last frame, and the open pose is written once on letting go. Kneeling and planting then drive the hand themselves. `handPose`, `handTurn` and `closing` are in `game/src/core/you.js`.
+- **Your hands** is under You in the Test room.

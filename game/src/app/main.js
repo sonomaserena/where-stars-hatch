@@ -337,7 +337,7 @@ async function begin(g) {
       mark('playerBuilt');
       you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
       if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
-      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); parts.player = you; mark('playerReady');
+      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); you.grips = {}; parts.player = you; mark('playerReady');
     } catch (err) { console.error(err); errors.push('Your new body: ' + (err.message || err)); }
   });
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
@@ -460,7 +460,7 @@ function drawOrchard(f) {
   // the shaken tree sways about the foot of its trunk and settles
   if (O.sway) trees.turn(O.sway.tree, O.sway.quat);
   P.apples.forEach((n, i) => { const a = O.apples[i]; n.show(!!a); if (a) n.set(a.pos, a.quat, [a.scale, a.scale, a.scale]); });
-  P.heldApple.show(f.player.holding === 'apple');
+  P.heldApple.show(P.holds);
 }
 
 // ---------- growing up (design 5) ----------
@@ -709,9 +709,11 @@ function draw(f, dt = 1 / 60) {
   P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0); if (f.player.lids && !P.player.live) P.player.lids(f.player.lids);
   P.player.live?.(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
-  // both hands come up round the apple while it is carried (D-023)
-  P.carry += ((f.player.holding === 'apple' ? 1 : 0) - P.carry) * Math.min(1, dt * 7);
-  if (P.carry > 0.01) P.player.hold(CARRY.bones, P.carry * P.carry * (3 - 2 * P.carry));
+  // the right arm comes up with the apple while it's carried (D-023), and the hand closes round it (D-161)
+  P.holds = YOU.holdsApple(TRY?.hands, f.player.holding, P.handClock = (P.handClock || 0) + dt);
+  P.carry = YOU.closing(P.carry, P.holds, dt); const held = P.carry * P.carry * (3 - 2 * P.carry);
+  if (held > 0) P.player.hold(CARRY.bones, held);
+  const hand = P.player.grips && YOU.handTurn(P.player.grips, '.R', held); if (hand) P.player.hold(hand, 1);
   P.angler.set(f.angler.pos, f.angler.quat);
   expecting(f, dt);
   P.angler.show(f.angler.show && !P.due.angler);

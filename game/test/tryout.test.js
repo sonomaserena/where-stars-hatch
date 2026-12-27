@@ -67,3 +67,9 @@ test('your skin offers all eight, starts Very light, survives an old choice, and
   for (const old of [undefined, 7, 'Deep', 'gone']) assert.equal(cleanChoices({ skin: old }).skin, 'very-light');
   assert.ok(!LOOKS.includes('skin')); assert.deepEqual(tryoutGarden({ skin: 'deep' }).garden, tryoutGarden({}).garden);
 });
+
+test('your hands start as the evening has them, survive an old choice, and never touch the garden', () => {
+  assert.deepEqual(CHOICES.hands[1].map(([k]) => k), ['', 'open', 'hold', 'repeat']);
+  for (const old of [undefined, 3, 'fist']) assert.equal(cleanChoices({ hands: old }).hands, '');
+  assert.ok(!LOOKS.includes('hands')); assert.deepEqual(tryoutGarden({ hands: 'hold' }).garden, tryoutGarden({}).garden);
+});

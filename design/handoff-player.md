@@ -1,6 +1,6 @@
 # 2.3 · The player
 
-One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfdaac7c9855834d6fa1c04250](https://github.com/sonomaserena/where-stars-hatch/tree/a1f3451bbb3479bfdaac7c9855834d6fa1c04250) (27 December 2026). Source lines use that revision, so job 1 has moved some of them by a few lines. Job 4 follows [D-159](decisions.md#d-159--yarn-coils-for-the-player). Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
+One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfdaac7c9855834d6fa1c04250](https://github.com/sonomaserena/where-stars-hatch/tree/a1f3451bbb3479bfdaac7c9855834d6fa1c04250) (27 December 2026). Source lines use that revision, so jobs 1 and 2 have moved some of them by a few lines. Job 4 follows [D-159](decisions.md#d-159--yarn-coils-for-the-player). Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
 
 [Build plan L81](build-plan.md#L81) is **Partly built**. Serena confirmed this body in her private garden. [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
@@ -12,26 +12,24 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 **Each session** — follow current AGENTS.md and governance/making-art.md. Run `node .claude/hooks/check-changes.mjs` once from root. For named tests it misses, use `cd game` then `node --test test/NAME.test.js` with the missing files. Update row 2.3 with that job. All new iPhone outcomes below are unconfirmed until Serena reports back. Meshy and ElevenLabs are there whenever they genuinely help, within the allowances already approved in [Making and changing art](../governance/making-art.md). Avoid spending that isn't needed (Serena, December 27, 2026).
 
-## 1 · Seven more tones: built, waiting for Serena's phone check
+## 1 · Seven more tones: accepted
 
-Built December 27, 2026 ([D-160](decisions.md#d-160--eight-skins-from-one-file)). **Not accepted until she says so.** [All eight in the studio](../experiments/felt-player/eight-skins.jpg), against [CH-10](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png).
+Built and accepted by Serena on her iPhone, December 27, 2026 ([D-160](decisions.md#d-160--eight-skins-from-one-file)). [All eight in the studio](../experiments/felt-player/eight-skins.jpg), against [CH-10](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png).
 
 - `SKINS` and `toneOf` in `core/you.js` hold the eight tones. `redye` in `render/felt-skin.js` changes the colour in a copy of the one skin file. The newBody callback in `app/main.js` calls it before `loadResident`. Very light passes through untouched.
 - **Test room → You → Your skin.** Very light is first and the fallback. "Surprise me", the pretend garden's record and real saves never touch it. The offline doll ignores it.
 - **Measured:** every studio forehead within 1 level per channel of its swatch, redyed from the shipped file. In the hosted build at the dock, Deep at noon, late afternoon, sunset, dusk and night, and Very light at noon and night: no errors, one skin download. Not checked in the garden: the six tones between, movement, and a real phone.
 - **Seen, not changed:** the brows come from the model's own yarn and look ginger on Deep. The sheet's are dark brown. Hair dye is job 4, so settle the brows with it unless she asks sooner.
 
-## 2 · Close around an apple and let go
+## 2 · Close around an apple and let go: built, waiting for Serena's phone check
 
-**Match** [CH-10-identity-turnaround-r01.png](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png), especially Reach and the round hand at the cuff. Exact grip angles are **unconfirmed**. Keep the shared locks and job 1 dye.
+Built December 27, 2026 ([D-161](decisions.md#d-161--the-hand-closes-round-the-apple)). **Not accepted until she says so.** [The hand in the garden](../experiments/felt-player/hand-and-apple.jpg), against [CH-10](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png).
 
-- In `experiments/resident-rigs/`, `player.json:13–15` gives both hands Fingers, Thumb and an unweighted Grip marker. Verified in `assets/residents/player.glb`. Use `move.py:61–78` (`reach/hold`, mirrored hand-local 88° curl and 38° thumb at full grip) to derive poses beside `APPLE` in `core/you.js:8–9`. Study `juniper_moves.py:14–18` for graded curl. Juniper has individual fingers.
-- Keep `core/props.js:173–182` CARRY and `app/main.js:338–342` Hand.R attachment with YOU.APPLE offset. Despite main L710’s comment, only the right arm holds this apple. Moving it to Grip.R would require a new offset. In `draw` (main L702–712), after play/live, blend **from a fixed open pose** to grip with eased P.carry. Reuse `render/playcanvas.js:214–220` puppet.hold with the computed pose at full weight. Write the open endpoint on release. Repeated blending from current rotation sticks because only KneelDown and Plant key these joints. Preserve those clips (`player_moves.py:17–31`) and gate on the loaded new body.
-- **Test room** — add You → Hands (normal, open, hold apple, repeat grip/release) in `core/tryout.js:32–93`. Drive `drawOrchard` (main L448–461) and draw from one override. Normal follows `core/game.js:1881` buildFrame’s frame.player.holding. Leave orchard state alone.
-
-**Tests** — extend and run `you` for both sides, repeated release and frame-rate independence, `tryout` for defaults, `orchard` for pickup (L60–82) and give/release (L46–55, game L792,834–836). Measure held contact within .02 throughout per [bones and movements](../asset-foundry/make-a-resident/references/bones-and-movements.md).
-
-**Serena’s iPhone** — pick up an autumn windfall, walk, jog, give it away, repeat. Thumb meets fingers around the fruit. No floating, piercing, cuff gap or stuck fist. Kneel and pat still work.
+- `APPLE`, `handPose`, `handTurn`, `closing` and `holdsApple` in `core/you.js`. `draw` in `app/main.js` sets `P.holds` and `P.carry` and writes the right hand. `drawOrchard` shows the apple from `P.holds`. `parts.player.grips` exists only on the new body, so the offline doll is untouched.
+- **The apple moved** from the fingertips into the palm, with Serena's yes. Her other locks held: arm pose, apple size, skins, clips and every material number.
+- **Test room → You → Your hands:** the evening's own, open and empty, holding an apple, or closing and letting go over and over.
+- **Measured on the rigged model:** fingers, thumb and palm all within .018 of the apple's skin, and the apple .044 clear of the sweater through Idle, Walk and Jog. **In the hosted build:** three full closes and releases, each back to exactly open, on Deep. Kneeling and planting still curl the fingers their own 8.8 degrees. No errors. Not checked: a windfall picked up and given away in the browser (the `orchard` tests cover the rules), night light, a real phone.
+- **For job 3:** the hand and apple keep drawing from `draw`. On the player's Look Closer page hide `parts.heldApple`, then let `draw` restore it.
 
 ## 3 · Your own Look Closer page
 
@@ -55,10 +53,26 @@ Built December 27, 2026 ([D-160](decisions.md#d-160--eight-skins-from-one-file))
 - **Checks** — run the kit tests and extend `you` and `tryout` for independent choices, fallbacks and the selected files. Run `felt-yarn`, `felt-skin`, `prepare-player`, `lens` and `voice`. Check the seven clips, especially behind the ears and above the collar.
 - **Serena’s iPhone** — turn each style in Look Closer. Check the silhouette walking away, close-up loops, visible roots and separation from Deep skin in noon, dusk and night light. No floating, grey haze, flashing edges or old bun fibres. Compare frame rate and memory with the original buns on the same route. Final fit, dye, phone performance and acceptance are **unconfirmed**. Stop after the two proofs.
 
-**Paste to start job 2, once Serena has accepted job 1**
+**Paste to start job 3, once Serena has accepted job 2**
 
-> Repository: sonomaserena/where-stars-hatch. I've accepted the eight skin tones (2.3, job 1) on my iPhone. Read current main AGENTS.md, then design/handoff-player.md: the shared locks and job 2 only. Record my acceptance of job 1, then build only job 2: the player's hands close around an apple and let go. Keep the locks and job 1's skins. Meshy and ElevenLabs are available whenever genuinely useful, within existing approved allowances. Avoid unnecessary spending. Don't begin jobs 3 or 4, and leave experiments/player-yarn/ alone.
+> Repository: sonomaserena/where-stars-hatch. I've accepted the hands closing around an apple (Phase 2.3, Job 2) on my iPhone. Build Phase 2.3, JOB 3 ONLY: the player's own Look Closer page.
 >
-> Keep the session small. Use the handoff instead of repeating research, read only the functions it names, run focused tests, make one browser pass, no subagents. Validate and push following the repository instructions. Update the build plan and handoff, and leave acceptance pending until I confirm.
+> Read current main AGENTS.md first and follow its startup requirements. Then read design/handoff-player.md: the shared locks and Job 3. Record my acceptance of Job 2 in the build plan, handoff and D-161.
 >
-> At the end give me a short summary, exactly what to test on my iPhone, anything unresolved, and a self-contained prompt for a new Claude Code session to do job 3 after my acceptance. Put these same usage and handoff instructions in that prompt. Stop before job 3.
+> Important:
+> - Match the CH-10 turnaround all the way round, and the CH-10 expressions sheet when I tap.
+> - Follow the handoff's approach: tap or hold the player to open it, reuse the existing Look Closer stage, and show appearance only. Never show birth data, charts, saved names, stats or edit controls.
+> - Closing returns the player to the same place, size and pose, still holding whatever they held.
+> - Keep Job 1's skins, Job 2's hands and the apple's place in the palm.
+> - Add the player's own Start to the Test room.
+> - Preserve all approved material, lighting and fabric numbers.
+> - Meshy and ElevenLabs are available whenever genuinely useful. Avoid unnecessary spending, and carry this wording into the next prompt instead of a blanket no-spending rule.
+> - Do not begin Job 4. Leave experiments/player-yarn/ alone.
+>
+> USAGE CONSERVATION: Keep this session small. Use the existing handoff instead of repeating research. Read only the functions and sections it names; some line numbers have moved by a few lines. Run focused tests, one browser pass, no full regression suites, no unnecessary screenshots, no repeated explanations, no subagents.
+>
+> Complete, validate and push the work following repository instructions, and confirm the private page has deployed. Update the build plan and handoff with actual progress. Leave founder acceptance pending until I confirm it.
+>
+> At completion, give me: 1. A short summary of what changed. 2. Exactly what to test on my iPhone. 3. Anything still unresolved. 4. A concise, self-contained, copy-and-paste prompt for a NEW Claude Code session to complete Job 4 (the Full Afro and Afro puffs in yarn) after my acceptance. Include these same usage-conservation and next-session handoff instructions in that prompt, and tell it to end the same way, by preparing the prompt for whatever the build plan puts next.
+>
+> Do not continue into the next job in this chat.

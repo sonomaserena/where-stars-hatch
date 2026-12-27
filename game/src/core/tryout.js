@@ -35,6 +35,7 @@ export const CHOICES = {
   feeling: ['Feeling', Object.keys(contours).map(k => [k, cap(k)])],
   callAge: ['Call', Object.keys(stages).map(k => [k, cap(k)])],
   skin: ['Your skin', SKINS.map(s => [s.key, s.label])],
+  hands: ['Your hands', [['', 'Whatever the moment brings'], ['open', 'Open and empty'], ['hold', 'Holding an apple'], ['repeat', 'Closing and letting go, over and over']]],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
@@ -83,7 +84,7 @@ export const CHOICES = {
 export const LOOKS = ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot'];      // what makes one little one look different from another
 export const GROUPS = [
   ['Where and when', ['place', 'season', 'weather', 'light', 'clock', 'moon', 'evening']],
-  ['You', ['skin']],
+  ['You', ['skin', 'hands']],
   ['The little one', ['family', 'age', 'mood', 'move', 'arrive', 'pages', 'habit']],
   ['How it looks', LOOKS],
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
