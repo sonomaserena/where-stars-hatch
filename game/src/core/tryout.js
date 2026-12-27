@@ -39,7 +39,7 @@ export const CHOICES = {
   coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
   markA: ['First Moon mark', list(MARK)], markB: ['Second Moon mark', [...list(MARK)].reverse()],
   earA: ['Left ear pattern', list(EAR)], earB: ['Right ear pattern', [...list(EAR)].reverse()],
-  body: ['Your body', [['old', 'The doll you have now'], ['new', 'The new one, very light skin only for now']]],
+  body: ['Your body', [['old', 'The original doll'], ['new', 'The new one, very light skin only for now']]],
   tone: ['Your skin', [...SKIN_TONES].reverse().map(([name]) => [name, name])],
   tail: ['Tail', [['curl', 'Curls up'], ['sweep', 'Long and sweeping'], ['short', 'Short and sweet']]],
   spot: ['Favourite spot', list(SPOT)],

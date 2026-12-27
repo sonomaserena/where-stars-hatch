@@ -124,13 +124,13 @@ const named = l => l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'ski
 const fetchFile = key => window.__asset(key).then(a => a.bytes);
 // the bumps in the ground (D-112), then the Angler, who you meet first, and his frog; then Mrs. Birdsong, and Button, who comes along with her
 const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])]).then(l => l?.[0]);
-// the player's new body (CH-10, D-148), only when the test room asks for it, until Serena says to switch
-const newBody = TRY?.body === 'new' ? later(first, ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']).then(l => { mark('playerFiles'); return named(l); }) : Promise.resolve(null);
+const useNewBody = YOU.useNewBody(HOST, TRY);
+const newBody = useNewBody ? later(first, ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']).then(l => { mark('playerFiles'); return named(l); }) : Promise.resolve(null);
 // the cottage first of all: it's the first thing you see (D-134). Its rooms come later, or as soon as somebody goes in
 let cottageBuilt = Promise.resolve(null);
-// Give the trial player a head start over the 5.8 MB cottage, without
+// Give the player a head start over the 5.8 MB cottage, without
 // holding up the rest of the garden if the player download stalls.
-const cottageStart = TRY?.body === 'new' ? first.then(() => Promise.race([newBody, new Promise(r => setTimeout(r, 5000))])) : first;
+const cottageStart = useNewBody ? first.then(() => Promise.race([newBody, new Promise(r => setTimeout(r, 5000))])) : first;
 const cottageReady = later(cottageStart, () => ['cottage', 'cottage-' + SEASON, 'starpost', 'starpost-paint']);
 const roomsReady = later(cottageReady, ['cottage-inside']).then(l => l?.[0]);      // and its rooms straight after, so the door's never waiting on them (D-135)
 const nearest = later(HOST === 'web' ? roomsReady : first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);

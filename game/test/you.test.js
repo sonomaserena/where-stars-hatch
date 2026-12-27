@@ -15,3 +15,11 @@ test('the test room offers both bodies, and opens on the old one until Serena sa
   assert.deepEqual(CHOICES.body[1].map(([k]) => k), ['old', 'new']);
   assert.equal(cleanChoices(null).body, 'old');
 });
+
+test('private garden uses the new player and Test room keeps both choices', () => {
+  assert.equal(YOU.useNewBody('web', null), true);
+  assert.equal(YOU.useNewBody('web', { body: 'old' }), false);
+  assert.equal(YOU.useNewBody('web', { body: 'new' }), true);
+  assert.equal(YOU.useNewBody('web', {}), false);
+  assert.equal(YOU.useNewBody('offline', null), false);
+});
