@@ -1,3 +1,4 @@
+import { residents, animals, contours, stages } from './hearthspeech.js';
 // The test room (founder direction, December 22, 2026): any hatchling, stage, season, light or evening, chosen
 // from a list and played in a pretend garden. It is for play testing only (build.mjs --players keeps it shut).
 // A pretend garden is a real garden record with two invented charts, found so that they really do give the
@@ -30,6 +31,9 @@ const ELEMENT_OF_MARK = flip(MARK_OF), ELEMENT_OF_SHAPE = flip(VENUS_SHAPE), ELE
 // every choice the room offers, in order: [value, label]; the first is the default
 const list = o => Object.entries(o);
 export const CHOICES = {
+  speaker: ['Voice', [...residents, ...animals].map(k => [k, k === 'birdsong' ? 'Mrs. Birdsong' : cap(k)])],
+  feeling: ['Feeling', Object.keys(contours).map(k => [k, cap(k)])],
+  callAge: ['Call', Object.keys(stages).map(k => [k, cap(k)])],
   detail: ['Garden detail', [['light', 'Lighter trees and grass'], ['normal', 'Original']]],
   textures: ['Textures', [['original', 'Original'], ['compressed', 'Compressed']]],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
@@ -85,6 +89,7 @@ export const GROUPS = [
   ['The cottage', ['house', 'vines', 'mailbox', 'cupboard']],
   ['The Moon Garden', ['plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The Nest', ['nest', 'strands']],
+  ['Hearthspeech', ['speaker', 'feeling', 'callAge']],
   ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
 ];
 export const LOOKS = GROUPS[1][1];

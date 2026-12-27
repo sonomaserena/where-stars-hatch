@@ -152,8 +152,12 @@ mkdirSync(OUT + '/a', { recursive: true });
 const manifest = { assets: {} };
 const blocks = [];
 const end = id => `<i id="${id}-end" hidden></i>`;
+// Keep the short calls available offline in both builds.
+const calls = new URL('../assets/hearthspeech/', import.meta.url);
+const hearthspeech = Object.fromEntries(JSON.parse(readFileSync(new URL('manifest.json', calls))).map(({ key }) =>
+  [key, readFileSync(new URL(key + '.mp3', calls)).toString('base64')]));
 const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
-  target: ['safari16'], legalComments: 'eof', define: { BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
+  target: ['safari16'], legalComments: 'eof', define: { HEARTHSPEECH: JSON.stringify(hearthspeech), BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
 const codeBytes = Buffer.from(r.outputFiles[0].contents);
 // each asset: inline as base85 text in the single page, or as its own gzip file beside the hosted page

@@ -64,6 +64,10 @@ const store = TRY ? createStore(null) : ownStore;
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
 let loaded = TRY ? { data: pretend.garden, status: 'pretend' } : store.load();
 let garden = loaded.data;
+function playCall(name, opts = {}, animal = garden?.hatched) {
+  if (name === 'trill') audio.play(animal?.family || 'bunny', { ...opts, stage: animal?.stage });
+  else audio.play(name, opts);
+}
 const audio = createAudio(), print = createPrint({ card: $('print'), img: $('print-img'), save: $('print-save'), close: $('print-close') }); let photo = null;
 // the account copy: each new build gets fresh page storage, so the garden is also kept with the player's
 // account and the newer of the two is played. The title waits for it (a few seconds at most).
@@ -757,7 +761,7 @@ function handleEvents() {
   const evs = game.events.splice(0).sort((a, b) => (b.type === 'say') - (a.type === 'say'));
   for (const e of evs) {
     if (e.type === 'save') { savePending = clock + 0.3; pocketState(); }
-    else if (e.type === 'sound') audio.play(e.name, { gain: e.gain, delay: e.delay });
+    else if (e.type === 'sound') playCall(e.name, { gain: e.gain, delay: e.delay });
     else if (e.type === 'say') speech.show(e);
     else if (e.type === 'remark') setTimeout(() => showRemark(e), (e.delay || 0) * 1000);
     else if (e.type === 'caption') { if (game.button?.st.ask && e.from !== 'button') continue;   // one voice at a time
@@ -897,7 +901,7 @@ function openCloser(who = '') {
   spotView('full', true);
   renderNotes();
   $('spotlight').hidden = false; $('closer-body').scrollTop = 0; $('spot-stage').focus({ preventScroll: true });
-  audio.play(who || 'trill');
+  playCall(who || 'trill', { mood: 'greeting' });
 }
 // the studio's backdrop: parchment or indigo. It starts as whichever suits the hour, and the button swaps it
 const CLOTHS = { day: ['#fff7e6', '#f3e7cf', '#e3d2b6'], night: ['#4c4a84', '#2f2d5a', '#201e42'] };
@@ -1163,7 +1167,7 @@ function bindCloser() {
   const up = e => {
     if (!spot.pointers.has(e.pointerId)) return;
     spot.pointers.delete(e.pointerId); spot.pinch = 0;
-    if (e.type === 'pointerup' && spot.moved < 6 && !spot.pointers.size) { spot.wiggle = 1; spot.earT = [0.01, 0.2]; spot.eyes = 0.2; spot.taps = (spot.taps || 0) + 1; spot.tapped = spot.t; audio.play(spot.who || 'trill'); }
+    if (e.type === 'pointerup' && spot.moved < 6 && !spot.pointers.size) { spot.wiggle = 1; spot.earT = [0.01, 0.2]; spot.eyes = 0.2; spot.taps = (spot.taps || 0) + 1; spot.tapped = spot.t; playCall(spot.who || 'trill', { mood: 'pleased' }, spot.preview || garden.hatched); }
   };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', e => { e.preventDefault(); spot.tZoom = Math.min(2, Math.max(0, spot.tZoom - Math.sign(e.deltaY) * 0.12)); if (reduced()) spot.zoom = spot.tZoom; }, { passive: false });
@@ -1181,7 +1185,7 @@ function card(cls, html) {
 }
 // The speech card (D-089): src/app/speech.js. While it's up the walking controls and the bottom menu are away
 const putAway = on => { $('game').classList.toggle('talking', on); if (!on) return; dropStick(); dropOffer(); hintCard?.remove(); hideRemark(); for (const b of document.querySelectorAll('[data-view]')) b.classList.remove('on'); if (performance.now() - captionAt < 1600) { const t = $('caption').textContent; speech.wait(() => showCaption(t)); } $('caption').classList.remove('on'); };
-const speech = createSpeech({ size: TRY?.words || '', game: () => game, play: voice => voice && audio.play(voice), closer: who => openCloser(who),
+const speech = createSpeech({ size: TRY?.words || '', game: () => game, play: (voice, mood) => voice && playCall(voice, { mood }), closer: who => openCloser(who),
   closerFor: voice => voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : voice === 'angler' && parts.angler?.live ? 'angler' : voice === 'gardener' && parts.gardener ? 'gardener' : '',
   settle: () => handleEvents(), shown: () => putAway(true), gone: () => putAway(false) });
 // narration, one line at a time. Lines held back by the speech card follow each other once it has gone
@@ -1643,6 +1647,7 @@ window.__wsh = { lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.tri
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
 setUpTestRoom({
+  listen: (key, mood, stage) => audio.listen(key, { mood, stage }),
   now: TRY, ownGarden: () => (TRY ? own : garden),
   note: () => {
     const report = R?.textureReport();
