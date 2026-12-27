@@ -70,10 +70,12 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/gifted-hypatia-f8vc41` | `e2693fce73ce73314f50ff9f7624d5dd1d2b42ed` | Included in main |
 | `claude/kind-noether-icxaud` | `0f34634ad901b08b8cecd54bafbf4a1f4e2cd1c1` | Included in main |
 | `claude/laughing-maxwell-pnvgzk` | `f820937737d80477a2dd3735c11d472ddccba5f8` | Included in main |
-| `claude/keen-knuth-mhsfs7` | (tip equals main) | Included in main with Serena's OK, December 26, 2026 (D-147): the Gardener is in the Moon Garden. Retain until cleanup is authorized |
+| `claude/keen-knuth-mhsfs7` | `f07f7e6c4dadfe3bc2e6f3f17b0c4ae27271c582` | D-147 Gardener included in main. Later doll, planting and Gardener poses are on the deployed private branch. Retain. Hearthspeech 8562c0bc needs integration with this live lineage before phone testing. |
 | `claude/loving-darwin-tmpb0l` | `c0484db5c196a2fcebc5eadd2e3c59e9fe9cd1cc` | Included in main |
-| `claude/zealous-shannon-di8fbc` | `56fe5a2bfbc1c982c78cf6510096462e925d7851` | Included in main |
-| `lookdev-pbr` | `66598aa7fa51556e1997740374b28b8eb4050969` | Active private room. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
+| `claude/zealous-shannon-di8fbc` | `f5e37fccc9d3d101fd10ff30d15dc25917081239` | Included in main |
+| `codex/garden-doll` | `71aab5b059f303648850f24ab04a936cce90696c` | Doll preview included in the deployed branch. Retain pending integration. |
+| `codex/gardener-dialogue` | `0916a0eed3ca4d30529d16c268fb6e9907bcd313` | Conversation poses included in the deployed branch. Retain pending integration. |
+| `lookdev-pbr` | `9bd4a7380841aa8a13acd487b2d1229583fee838` | Active private room. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
 | `observatory/obs-002` | `36b4d0626bfa5f23f385229a4eb470cf738112ac` | Separate history, retain for owner review |
 
 ## Ongoing ownership
