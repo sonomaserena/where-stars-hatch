@@ -1,10 +1,10 @@
 # 2.3 · The player
 
-One job per Claude Code session, in order. Rechecked [main at d12c494ff12acffbee74b4d5974e838868ff6f50](https://github.com/sonomaserena/where-stars-hatch/tree/d12c494ff12acffbee74b4d5974e838868ff6f50) (27 December 2026). All lines below use that revision. Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
+One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfdaac7c9855834d6fa1c04250](https://github.com/sonomaserena/where-stars-hatch/tree/a1f3451bbb3479bfdaac7c9855834d6fa1c04250) (27 December 2026). Source lines use that revision. Job 4 follows [D-159](decisions.md#d-159--yarn-coils-for-the-player). Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
 
-[Build plan L81](build-plan.md#L81) is **Partly built**. Serena confirmed this body in her private garden. [D-148](decisions.md#L1492)’s switch instructions, the planting handoff and the row’s old Test room wording are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
+[Build plan L81](build-plan.md#L81) is **Partly built**. Serena confirmed this body in her private garden. [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Locks for all three jobs** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
+**Locks for all four jobs** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
 - `render/felt-yarn.js:18–36` — bump/AO/sheen gloss for felt 1.8/1.5/.35, yarn .68/.7/.43. Gloss .12, metalness 0, fuzz glow 1.15, grain 5.32. Back light [1,.88,.76] at .75. Keep `core/you.js:3–7` size 1.7/1.9, knit glow [.60,.43,.47], hollow [.50,.34,.41], garden dye [1.06,1,.9].
 - `render/felt-skin.js:13–19,125–126,186–191,206` — K .42, 15,000 fibres, deep factor min(1,luminance/.70), dusk dim/warm 1.35/.75, lamplit [1.05,.99,.95]. Keep sewn eyes, thread and fibre rules.
@@ -60,6 +60,15 @@ One job per Claude Code session, in order. Rechecked [main at d12c494ff12acffbee
 **Tests** — run `tryout`, `game`, `lens` and `voice`. Add player hit and privacy assertions, then browser-check slow loading and reopening another character.
 
 **Serena’s iPhone** — tap or hold yourself, turn 360°, pinch from boots to stitches, tap for a reaction, swap parchment/indigo. Check Deep, reduced motion and mute. Close back to the same place and apple, without a jump or duplicate.
+
+## 4 · Afro-textured yarn, after Look Closer
+
+**One fresh session.** Use the [Blender workbench, palette and checks](../experiments/player-yarn/README.md). Match [CH-11 page 1](../concept-art/wardrobe/CH-11-collection-r01.png) at the same angle and size. Full Afro first, then two gathered Afro puffs. Compare their tight curls with the [roped buns on page 2](../concept-art/wardrobe/CH-11-collection-r01-page-2.png). Try natural black and dark brown on Deep first. Keep all shared locks.
+
+- **Fit off game first.** In a working copy of the CH-10 rig, replace only the yarn for the new variants. The existing yarn completes the head. Use the closed fitting guide to finish the underlying scalp, preserve the original face, ears and neck, then bind roots to Head. See `experiments/resident-rigs/player_colours.py:12–16` and `experiments/player-yarn/yarn.py` (`root`, `make`). Leave the buns intact on their own player. Never ship the guide.
+- **After visual proof**, add independent style and dye choices under You in `core/tryout.js:32–93`, alongside job 1’s skin. Default to the existing buns and original dye. In `app/main.js:129–137,331–338` select only the chosen geometry before loading. Keep job 1’s RGB copy. Check the model against its skin bake and loose wool indices (`render/felt-skin.js:181–182,249–258`) before registering any new payload in `game/build.mjs:62–63`. Preserve offline fallback and personal saves.
+- **Checks** — run the kit tests and extend `you` and `tryout` for independent choices, fallbacks and the selected files. Run `felt-yarn`, `felt-skin`, `prepare-player`, `lens` and `voice`. Check the seven clips, especially behind the ears and above the collar.
+- **Serena’s iPhone** — turn each style in Look Closer. Check the silhouette walking away, close-up loops, visible roots and separation from Deep skin in noon, dusk and night light. No floating, grey haze, flashing edges or old bun fibres. Compare frame rate and memory with the original buns on the same route. Final fit, dye, phone performance and acceptance are **unconfirmed**. Stop after the two proofs.
 
 **Paste to start job 1**
 

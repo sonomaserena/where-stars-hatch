@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "errors": [],
+  "meshes": [
+    {
+      "object": "CH-10 fit",
+      "vertices": 7156,
+      "faces": 14308,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 2,
+      "vertex_groups": [
+        "Scalp",
+        "Former seam",
+        "Protected"
+      ]
+    },
+    {
+      "object": "Coil",
+      "vertices": 2738,
+      "faces": 5472,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": []
+    },
+    {
+      "object": "Lock",
+      "vertices": 474,
+      "faces": 944,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": []
+    },
+    {
+      "object": "Braid",
+      "vertices": 1158,
+      "faces": 2304,
+      "components": 3,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": []
+    },
+    {
+      "object": "Twist",
+      "vertices": 1620,
+      "faces": 3232,
+      "components": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": []
+    },
+    {
+      "object": "Wave",
+      "vertices": 434,
+      "faces": 864,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": []
+    }
+  ],
+  "bones": [],
+  "blender": "4.3.2",
+  "embedded_python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "source": "experiments/player-yarn/workbench.blend",
+  "frame": 1,
+  "limits": "Base mesh only. Component count and boundary/nonmanifold edges are diagnostics, not proof of fusion, watertightness or motion clearance."
+}

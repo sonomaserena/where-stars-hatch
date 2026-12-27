@@ -1,0 +1,108 @@
+{
+  "assetId": "CH-10-scalp-fitting",
+  "sourceRevision": "a1f3451bbb3479bfdaac7c9855834d6fa1c04250 • CH-10 rigged r01, CH-11 and CH-14 collection r01",
+  "route": "Offline technical fitting fixtures, Python and Blender. No runtime replacement.",
+  "intent": {
+    "requiredGaps": [
+      "Face and ears stay exposed",
+      "Keep roots away from the eyes and brows",
+      "Keep yarn test pieces separate from the head and from each other"
+    ],
+    "allowedConnections": [
+      "Scalp to the original Head skin perimeter in bind space",
+      "Strands may meet within a sample"
+    ],
+    "movingParts": [
+      "Later, scalp and roots follow Head"
+    ],
+    "rangeOfMotion": [
+      "Static fitting only. Later test Idle, Walk, Jog, Greeting, Sit, KneelDown and Plant."
+    ],
+    "targetCamera": "Wander and Look Closer, all sides",
+    "budgetBasis": "Compare with original Head yarn, 61,759 triangles on the hosted player. No final device budget inferred."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "The existing rig provides a neutral rest pose. Use only the open skin perimeter for fitting. The approved sheets supply the construction references. No paid generation or hairstyle.",
+      "evidence": [
+        "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+        "concept-art/wardrobe/CH-11-collection-r01.png",
+        "concept-art/wardrobe/CH-11-collection-r01-page-2.png",
+        "concept-art/wardrobe/CH-14-collection-r01-page-2.png",
+        "experiments/resident-rigs/player_colours.py"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "Static technical form and separate strand samples only. The 416-edge opening is spanned. Verified 645 fixed positions, four permitted rays, one face rejection, no non-adjacent triangle crossings and unchanged GLB positions after reimport.",
+      "evidence": [
+        "experiments/player-yarn/inspect.json",
+        "experiments/player-yarn/plate.png",
+        "experiments/player-yarn/prepare.py",
+        "experiments/player-yarn/test_yarn.py"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "The fitting copy is static. Test finished roots and scalp on the actual rig in job 4.",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "No game payload. Hair and performance on device remain unconfirmed.",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "experiments/player-yarn/workbench.blend",
+      "sha256": "e46471f4d7ff0527cd27377e37d816a0cee11d4943b7ff05ca5b26166e484fc9"
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "experiments/player-yarn/fit.glb",
+      "sha256": "30709b34b34e13161c5c82b67cda25db8df2714c9302857e0d94dc787ee2b4c1"
+    },
+    {
+      "path": "experiments/player-yarn/plate.png",
+      "sha256": "76b55fef61d6ea9608882c660a702734c8fd01e09f288b8d8ec990ac4d5488a9"
+    },
+    {
+      "path": "experiments/player-yarn/palette.json",
+      "sha256": "3d842d9aec880c6c9f9e9d437f7930cdb3162077aab89dec7ab4aa0469fe6bc5"
+    }
+  ],
+  "failures": [
+    "An initial patch folded near the ear openings. Remove duplicate and collapsed source faces on the copy, relax the seam locally, then check non-adjacent crossings in Blender."
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-10 turnaround r01, CH-11 and CH-14 collections r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "Independent hair and skin. Palette medians are reference measurements only.",
+    "lightingProfile": "",
+    "comparisonEvidence": [
+      "experiments/player-yarn/plate.png"
+    ],
+    "deviceMeasurements": null
+  },
+  "input": {
+    "path": "assets/player/rigged/CH-10-player-rigged-r01.glb",
+    "sha256": "18eb69af289b74ffc99cc24e543c68ad0d58490f03f65c40525cd83b618bb77c"
+  }
+}

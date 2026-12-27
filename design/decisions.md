@@ -1629,3 +1629,10 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 - **Claude's addition:** from the dock's bench you can tap the frog and lean in to look without getting up. The view comes back by itself.
 - **Indoors** the camera still can't go behind the fireside chairs, because the house is open only at the front.
 - **The numbers she accepted** are in `HOLD`, `STEADY` and `SEAT` in `game/src/core/hold.js`, and `SLOWER` in `game/src/app/main.js`.
+
+## D-159 · Yarn coils for the player
+
+**December 27, 2026. Serena approved preparation for a separate hair session in 2.3.** This opens the work deferred in [D-148](#d-148--the-player-gets-a-new-body). The hair stays yarn. The shape of the coils, the roots and the spaces between strands must hold up from behind and in Look Closer.
+
+- First prove the Full Afro and Afro puffs from [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), in natural black and dark brown. Keep the original yarn buns for comparison. Hair, colour and skin are independent.
+- The [fitting copy and loose strand samples](../experiments/player-yarn/README.md) are ready for Claude. No hairstyle or game change in this preparation. Judge the first two on the phone before expanding the collection. The Dressing Table stays in 3.7.
