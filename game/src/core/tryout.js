@@ -58,7 +58,8 @@ export const CHOICES = {
   vines: ['What grows on the roof', [['', 'All of it'], ['bare', 'Nothing, to see the roof’s line']]],
   mailbox: ['The Starpost', [['', 'Nothing in it'], ['waiting', 'Flag up, a letter waiting'], ['open', 'Its door open, and the letter in it']]],
   cupboard: ['The little cupboard', [['', 'Shut'], ['open', 'Open']]],
-  plots: ['What’s growing in it', [['full', 'Nearly every plot'], ['half', 'About half of them'], ['sparse', 'A few'], ['empty', 'Bare soil, as in a real garden for now']]],
+  planting: ['Plant a seed', [['', 'Show the sample flowers'], ['fast', 'Grow in 68 seconds'], ['double', 'Double bloom in 68 seconds']]],
+  plots: ['What’s growing in it', [['full', 'Nearly every plot'], ['half', 'About half of them'], ['sparse', 'A few'], ['empty', 'Bare soil']]],
   growth: ['How grown they are', [['', 'All sorts'], ['1', 'Just planted'], ['2', 'Two leaves'], ['3', 'A thread of colour'], ['4', 'In bloom'], ['5', 'Two on one stem']]],
   gardenMotion: ['How they move', [['sway', 'Swaying a little'], ['still', 'Quite still'], ['open', 'Buds opening, over and over'], ['settle', 'Soil settling over a new seed, over and over']]],
   strands: ['Friends’ yarn in its roof', Array.from({ length: MOST_STRANDS + 1 }, (_, n) => [String(n), n ? n + (n > 1 ? ' strands' : ' strand') : 'None yet'])],
@@ -84,7 +85,7 @@ export const GROUPS = [
   ['The garden', ['season', 'weather', 'light', 'clock', 'moon']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
   ['The cottage', ['house', 'vines', 'mailbox', 'cupboard']],
-  ['The Moon Garden', ['plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
+  ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The Nest', ['nest', 'strands']],
   ['The evening', ['evening', 'angler', 'bird', 'button', 'frog', 'talk', 'words', 'arrive', 'pages', 'habit', 'place']],
 ];

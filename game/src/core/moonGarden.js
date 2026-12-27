@@ -2,7 +2,7 @@
 // like is look/moonGarden.js, and where it stands on the planet is core/world.js. x and z are the garden's own metres: its middle is 0, 0, and +x is
 // the bench, with its back to the cottage and the path. Heights count from the foot of the stones. Engine-free.
 //
-// Nothing here plants anything. Everybody's garden is bare soil until planting is made (build plan 6.4), and only the test room's has flowers in it.
+// The Test room uses fixed arrangements. Live flowers come from planting.js.
 // Never put a sign, a glyph or a number on a plot. A flower keeps the colour it opened with, and nothing wilts, in any season.
 
 /** Where it stands. at: metres from the middle of the cottage, to the right of its door and out in front of it. turn: degrees more than facing its bench's back to the door. scale: 1 is the size Serena approved. */

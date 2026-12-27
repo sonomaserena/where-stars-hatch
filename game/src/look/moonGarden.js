@@ -218,11 +218,11 @@ function* moonGarden({surface,dye,batch,applyTint}) {
   // Opaque wool casts the same silhouette in every dye. One sun-only
   // batch follows the same transforms as all six visible petal colours.
   const silhouette=add(petal(.65,3,6,false),gold,120,moving,'only');
-  const petals=Object.fromEntries(dyeBook.map(c=>[c,add(c==='#F4E6CE'?ivory:plush,dye(c),20,moving,false)]));
+  const petals=Object.fromEntries(dyeBook.map(c=>[c,add(c==='#F4E6CE'?ivory:plush,dye(c),120,moving,false)]));
   const buttonShape=(x,y,z,u,v)=>[x,y,z+.05*cos(x*11)*cos(y*12),u*.22,v*.33,.85+.15*z];
   const button=add(detail(puff(4,8,buttonShape),puff(7,12,buttonShape)),gold,24,moving,false);
   const stitch=add(little(puff(2,4)),dye('#FFD573'),384,moving,false);
-  const bud=add(puff(5,10,(x,y,z)=>[x*(1-.32*y),y,z]),stemDye,12,moving);
+  const bud=add(puff(5,10,(x,y,z)=>[x*(1-.32*y),y,z]),stemDye,24,moving);
   function flower(p,color,open){
     const draw=petals[color];
     if(open<1){
@@ -245,7 +245,7 @@ function* moonGarden({surface,dye,batch,applyTint}) {
     }
   }
   /** stages: 0 to 5, plot by plot. ages: seconds since each was planted or began to open. opening: which are opening now. sway: 0 still, 1 a little air */
-  function grow(stages,time,ages,opening,sway){
+  function grow(stages,time,ages,opening,sway,dyes){
     const settle=stages.map((s,i)=>s===1&&ages[i]<1?.021*Math.exp(-6*ages[i]):0);
     const now=stages.join()+'|'+settle.join();
     if(lastBed!==now){
@@ -257,13 +257,14 @@ function* moonGarden({surface,dye,batch,applyTint}) {
       lastBed=now;
     }
     plots.forEach(({angle,color},i)=>{
+      color=dyes?.[i]??color;
       const stage=stages[i];
       if(!stage)return;
       const p=roots[i];
       if(stage===1)return;
       const root=child(p,0,.024,0,0,-58+angle+22*sin(i*7),sway*4*sin(time*1.7+i*2.4));
       const t=Math.min(1,ages[i]/1.65),open=opening[i]?t*t*(3-2*t):stage===3?0:1;
-      const fork=stage===5 && !opening[i];
+      const fork=stage===5;
       const h=stage===2?.093:fork?.223+.037*sin(i*4):.29+.089*open+.057*sin(i*5);
       stalk(child(root,0,h/2,0,0,0,0,.022,h/2+.01,.022));
       for(const s of [-1,1])for(let j=0;j<(stage===2?1:2);j++){
@@ -278,7 +279,7 @@ function* moonGarden({surface,dye,batch,applyTint}) {
         const angle=s*(s===1?52:34),arm=child(root,0,h-.015,0,0,0,-angle),len=s===1?.263:.367;
         stalk(child(arm,0,len/2,0,0,0,0,.018,len/2+.006,.018));
         const head=child(root,len*sin(angle*rad),h-.015+len*cos(angle*rad),0,-46+s*6,s*9);
-        flower(child(head,0,0,0,0,0,i*31+s*17),color,1);
+        flower(child(head,0,0,0,0,0,i*31+s*17),color,open);
       }else flower(child(child(root,0,h,0,-90+open*(43+6*cos(i*5))),0,0,0,0,0,i*17),color,open);
     });
     moving.forEach(b=>b.flush());

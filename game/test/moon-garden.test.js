@@ -1,4 +1,4 @@
-// The Moon Garden (LM-01, D-144): room to walk all the way round it, bare soil for everybody, and flowers that keep their colour
+// The Moon Garden (LM-01, D-144): room to walk all the way round it, bare soil at first, and flowers that keep their colour
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -42,13 +42,13 @@ test('the ground is level under it, and the planet’s own past the grass', () =
 test('short grass round it and none in it', () => {
   for (const k of plantMeadow({ tufts: 30000 })) for (let i = 0; i < k.spots.length; i += 16) { const d = dist(v.norm([k.spots[i + 12], k.spots[i + 13], k.spots[i + 14]]), G.n); assert.ok(d > SIZE.outer - 0.02, k.name); if (['tall', 'middle'].includes(k.name)) assert.ok(d > G.room, k.name); }
 });
-test('a real garden has bare soil, and only the test room has flowers', () => {
-  assert.deepEqual([...growing(null)], Array(12).fill(0)); assert.equal(growing(null), EMPTY); assert.ok(!/moonGarden|plots/i.test(JSON.stringify(newGarden())));
+test('a new garden has bare soil and the Test room has sample flowers', () => {
+  assert.deepEqual([...growing(null)], Array(12).fill(0)); assert.equal(growing(null), EMPTY); assert.deepEqual(newGarden().seeds, []);
   const c = cleanChoices(null); assert.deepEqual([...growing(c)], [...FILLS.full]); assert.equal(FILLS.full.every(s => s >= 4), true);
   for (const [f] of CHOICES.plots[1]) for (const [g] of CHOICES.growth[1]) { const row = growing({ ...c, plots: f, growth: g }); assert.equal(row.length, 12); row.forEach((s, i) => assert.equal(!!s, !!FILLS[f][i])); if (g) assert.ok(row.every(s => !s || s === +g)); }
   assert.equal(CHOICES.growth[1].length - 1, STAGES.length);
 });
-test('a flower can’t change its colour', () => {
+test('sample flowers keep their colour', () => {
   'use strict'; assert.equal(new Set(PLOTS.map(p => p.moonSign)).size, 12); for (const p of PLOTS) { assert.equal(p.color, dyeOf(p.moonSign)); assert.throws(() => { p.color = '#000000'; }); }
   const drawn = readFileSync(new URL('../src/look/moonGarden.js', import.meta.url), 'utf8'); assert.match(drawn, /setParameter\('uSeasonTint',\[1,1,1\]\)/);
   const dress = drawn.slice(drawn.indexOf('function dress'), drawn.indexOf('return {grow,dress}')); assert.deepEqual([...dress.matchAll(/applyTint\((\w+)/g)].map(m => m[1]), ['moss']);
@@ -84,4 +84,63 @@ test('the Sit button is there at either end of the bench, and walking gets you u
     const g = evening(), n = G.at(2.6 * Math.cos(0.6), side * 2.6 * Math.sin(0.6)); g.player.w.n = n; g.player.w.f = tangent(g.player.w.f, n); run(g, 0.2); assert.deepEqual(g.frame.action, { id: 'gardenbench', label: 'Sit' });
     g.tap('gardenbench'); run(g, 1.6); assert.equal(g.player.perch?.side, side); run(g, 3, { x: 0, y: 1 }); assert.equal(g.player.mode, 'free'); assert.ok(dist(g.player.w.n, G.n) > G.solid + 0.29);
   }
+});
+
+import { flowers, latestBed, sow } from '../src/core/planting.js';
+import { moonAt, signOf } from '../src/core/chart.js';
+import { encode, decode, validate, migrate, VERSION } from '../src/core/save.js';
+
+test('old gardens start empty, plants survive reload, corrupted plots are rejected', () => {
+  const g = newGarden(), at = Date.UTC(2026, 11, 26);
+  delete g.seeds;
+  assert.deepEqual(migrate(VERSION, g).seeds, []);
+  g.seeds.push(sow(7, at));
+  assert.deepEqual(decode(encode(g, 1)).data.seeds, [{ plot: 7, at, sign: signOf(moonAt(at)) }]);
+  for (const bad of [{plot: 12}, {at: -1}, {sign: 12}, {plot: 7}]) {
+    assert.ok(validate({...g, seeds: [...g.seeds, {...g.seeds[0], ...bad}]}).length);
+  }
+});
+
+test('elapsed hours, the planting Moon and either birth Moon decide the flower', () => {
+  const at = Date.UTC(2026, 11, 26), lon = moonAt(at), seed = sow(2, at);
+  const chart = offset => ({ lon: { moon: (lon + offset) % 360 } });
+  const garden = { seeds: [seed], charts: { a: chart(15), b: chart(6) } };
+  const bed = h => flowers(garden, 0, at + h * 3600000);
+  for (const [h, stage] of [[0,1],[20,2],[44,3],[68,5],[5000,5]]) {
+    assert.equal(bed(h).stages[2], stage);
+    assert.equal(bed(h).dyes[2], dyeOf(seed.sign));
+  }
+  garden.charts.b = chart(8);
+  assert.equal(bed(68).stages[2], 4);
+  garden.charts.a = chart(1);
+  assert.equal(bed(68).stages[2], 5);
+  assert.deepEqual(Object.keys(seed).sort(), ['at','plot','sign']);
+});
+
+test('walk, kneel, plant once, stand and revisit earlier beds after twelve plants', () => {
+  const {garden} = tryoutGarden({place:'moongarden'});
+  let ready = false;
+  const g = createGame({garden, start:'moongarden', canPlant:()=>ready, trialPlanting:'double', season:'summer'});
+  g.act('plant'); assert.equal(g.player.auto, null);
+  ready = true;
+  assert.equal(g.update(.05,{}).action.id, 'plant');
+  g.act('plant'); g.update(.05,{x:1}); assert.equal(g.player.auto,null);
+  for (let count=1; count<=13; count++) {
+    g.act('plant');
+    const seen = new Set();
+    for (let i=0;i<450;i++) {
+      const f = g.update(.05,{});
+      seen.add(f.player.clip);
+      if (f.player.clip === 'Plant') g.act('plant');
+      if (!g.player.auto && g.player.mode === 'free') break;
+    }
+    assert.ok(seen.has('KneelDown') && seen.has('Plant'));
+    assert.equal(garden.seeds.length,count);
+    assert.deepEqual(validate(garden),[]);
+  }
+  assert.equal(latestBed(garden.seeds),1);
+  assert.equal(g.flowerBed().stages.filter(Boolean).length,1);
+  g.tap('beds');
+  assert.equal(g.flowerBed().stages.filter(Boolean).length,12);
+  assert.equal(g.flowerBed().stages[garden.seeds[0].plot],5);
 });

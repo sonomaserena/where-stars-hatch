@@ -1505,3 +1505,12 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **Trousers and boots are separate at the ankle.** Joined, the cloth between them stretched into strings when a foot swung. The boot now has its own top, hidden up the trouser leg.
 - **The sweater is dyed slightly warmer in the garden** (`DYE` in `game/src/core/you.js`), because blue shade turned the sheet's mauve violet.
 - **Only the very light skin is made.** The other seven tones still work on the old doll. They have to be done on this body before it replaces the doll for players.
+
+## D-149 · Planting in the Moon Garden
+
+Serena confirmed the new doll in her private garden at `545c86c` and asked for planting to go live there next. This supersedes the Test room restriction for her own garden in D-148. The wider release still needs the remaining skin tones and Look Closer.
+
+- Walk to the stones and choose **Plant a seed**, or tap bare soil. The player walks round the rim, kneels, pats the soil and stands. A seed is saved at the first pat. Tapping a flower names its stage, Moon sign and colour.
+- The twelve plots are visual. A thirteenth planting starts another bed. Tap the centre stone to cycle through beds. There is no daily cap and nothing wilts.
+- Initial tuning for review is two leaves after 20 real hours, a bud at 44 and bloom at 68. The Test room offers the same growth in seconds and a guaranteed double, in its own temporary garden.
+- The planting record contains only the time, plot and Moon sign. The device checks whether the planting Moon was within seven degrees of either birth Moon to draw a double. A device without those charts shows a single bloom until it has the charts.
