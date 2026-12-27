@@ -1618,7 +1618,7 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 
 ## D-158 · The camera keeps hold of someone
 
-**December 27, 2026. Built at Serena's word ("complete the next phase which is 2.4"), from D-089 and D-106. Waiting for her to try it.**
+**December 27, 2026. Built at Serena's word ("complete the next phase which is 2.4"), from D-089 and D-106. Accepted by Serena on her iPhone the same day.** Of holding on to the Angler: "Yes absolutely it does everything needed, makes it easier to navigate, zoom in, follow and be in control as well as better for taking screen records and screen shots." The pond-side view is the picture she wanted, and the turning speed with nobody held is "Right".
 
 - **Holding on.** A tap on any of the people, your little one, Button, the telescope or a flower you've grown still does what it did, and the view now stays with them as well. It stands back as far as it needs to so you're both in the picture. Drag to circle them, pinch to come closer. A tap on the ground or the sky lets go, and so does walking about seven metres off, sitting down or going indoors.
 - **The ring** is running stitch in gold wool. It goes away in Photo mode, and while Button flies or sits on her hat.
@@ -1628,4 +1628,4 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 - **Only Stand up gets you up,** on the dock's bench, the Moon Garden's and the chairs by the fire. This replaces "or just walk" in D-145. A tap on something you'd have to walk to does nothing while you sit. **Go inside** in the bottom bar still takes you home.
 - **Claude's addition:** from the dock's bench you can tap the frog and lean in to look without getting up. The view comes back by itself.
 - **Indoors** the camera still can't go behind the fireside chairs, because the house is open only at the front.
-- **Not known:** how the drag speed feels under a real thumb. The numbers are in `HOLD`, `STEADY` and `SEAT` in `game/src/core/hold.js`, and `SLOWER` in `game/src/app/main.js`.
+- **The numbers she accepted** are in `HOLD`, `STEADY` and `SEAT` in `game/src/core/hold.js`, and `SLOWER` in `game/src/app/main.js`.

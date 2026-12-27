@@ -50,6 +50,43 @@ Private deployment 52107521324 passed including the closed gate, and remote depl
 
 Garden 25.7 fps, player alone enabled at comparison (6.5 / 6 ms saved). Planet 59.0 fps. Two long pauses in free play deserve separate investigation. At 21 s, 5,073 ms coincided with Moon Garden, Gardener and rooms ready. At 62 s, 4,557 ms indoors with no cause identified. Stop here. Step 3 needs a fresh assignment.
 
+## Winter phone test after 2.4, December 27, 2026
+
+For a later speed pass, at Serena's word. Nothing was changed because of it. Build game-46300f81c2, main 59ef2ce6. Same phone, iOS 18.7, 375 × 547 at 2×, drawing 750 × 1094, so not softened when the report was made. PlayCanvas 2.24.2, music on, 49 compressed textures and no original ones, no errors. Her births, companion and play history are left out, because this repository is public.
+
+| Place | Pictures a second | Typical | Slowest 5% | Worst | Slower than 30 fps | Step 2 run, same day |
+| --- | --- | --- | --- | --- | --- | --- |
+| Free play, 403 s | 12.8 | 52 ms | 183 ms | 1,602 ms | 81.5% | |
+| Garden, 25 s | 14.0 | 67 ms | 111 ms | 128 ms | 100% | 25.7 |
+| Planet, 5 s | 54.4 | 16 ms | 22 ms | 328 ms | 1.5% | 59.0 |
+| Cottage, first visit | 8.6 | 98 ms | 157 ms | 1,602 ms | 100% | 23.9 |
+| Cottage, second visit | 6.4 | 159 ms | 193 ms | 213 ms | 100% | 22.6 |
+
+Milliseconds saved by leaving something out, two passes:
+
+| Left out | Saved | Full picture |
+| --- | --- | --- |
+| Garden: all the people | 42.0 / 46.5 | 103.3 |
+| Garden: the player (279,110 triangles) | 18.0 / 14.0 | 105.0 |
+| Garden: the Angler (355,024 triangles) | 15.5 / 18.0 | 110.8 |
+| Garden: doll shade | 6.0 / 6.5 | 112.8 |
+| Garden: half resolution | 27.0 / 33.5 | 110.2 |
+| Cottage: room shade | -5.5 / 14.0 | 170.8 |
+| Cottage: half resolution | 77.0 / 74.0 | 173.0 |
+
+The Gardener, Mrs. Birdsong and Juniper were off. Cottage ground, furniture and shell had too few frames to compare.
+
+- **Scene:** world 179,131 triangles, grass and moss in view 8,932, 112 trees, 269 draw calls, 4,526 triangles in Planet.
+- **Loading:** title at 2,056 ms, doll unpacked at 2,185 ms, dolls prepared in 2,057 ms, Play to first picture 11,483 ms. Cottage door 1,800 ms, then 366 ms.
+- **Long stops:** 1,486 ms at 1 s (doll ready, first picture), 686 ms at 20 s (Button ready), 382 ms at 199 s (nightcap), 1,240 ms at 200 s, 513 and 905 ms at 334 s, 482 ms at 342 s, 1,602 ms at 344 s indoors.
+- **Graphics memory:** 413 MB in the garden, 438 in Planet, 414 after each cottage visit. Nothing piles up.
+
+**What it may mean.** The cottage slowed even more than the garden, and half resolution now saves 74 to 77 ms there, against 9 to 12.5 in step 2. That points at drawing on the phone. A hot phone, Low Power Mode or a screen recording could each do that, and none was noted. It isn't proven, and one run can't rule out the build.
+
+**Checked against 2.4.** In Node on a cloud computer, the game's own sums took 0.04 to 0.05 ms a picture before and after 2.4, standing, walking, beside the Angler and on the bench. So the camera sums aren't the cause. What the stitched ring costs to draw on the phone wasn't measured.
+
+**First thing next time:** repeat the test on a cool phone, with Low Power Mode off and nothing recording, before changing any code. Then ask why the picture hadn't softened (`game/src/core/pace.js`) at these speeds.
+
 ## Order
 
 1. **People in the garden.** Find out what each one costs, and whether anybody out of sight or far away is still being drawn or shaded in full. Loose fibres and fuzz go first, never hair.
