@@ -243,6 +243,7 @@ export function feltStudio(app, camera) {
         },
         show(on) { holder.enabled = on; },
         /** Marmalade all over its face, made the first time it's wanted */
+        get jamEnabled() { return !!jam?.enabled; },
         marmalade(on) { if (on && !jam) { jam = feltJam(P, { shape, draw, material, VERT, skin: skin(n), AIR: cloth.AIR || AIR, chin: cloth.chin }).e; jam.render.layers = [...holder.findByName('coat').render.layers]; } if (jam && jam.enabled !== !!on) jam.enabled = !!on; },
         /** Where their coat is right now, as [height above the floor, distance from their middle]. One point in nine, and the longest wool */
         outline(floor) {

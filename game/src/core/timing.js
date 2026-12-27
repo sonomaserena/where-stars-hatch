@@ -10,6 +10,8 @@ export function createTiming(keep = KEEP) {
   const ring = new Float32Array(keep); let n = 0, own = null;
   return {
     push(s) { ring[n++ % keep] = s; own?.push(s); },
+    get frames() { return own?.length || 0; },
+    peek: () => own && stats(own),
     get size() { return Math.min(n, keep); }, get full() { return n > keep; },
     /** Ordinary play, in no order */
     recent: () => stats(ring.subarray(0, Math.min(n, keep))),

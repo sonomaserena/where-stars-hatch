@@ -241,6 +241,7 @@ export function createRenderer(canvas, { lost } = {}) {
       // a resident out of sight is switched off, which also stops its skinning and animation
       show(on) { if (holder.enabled !== on) holder.enabled = on; },
       /** Marmalade on their sleeve, made the first time it's wanted and laid on whatever they're wearing */
+      get jamEnabled() { return !!jam?.enabled; },
       marmalade(on) { if (on) jam ??= sleeveJam(app, felt, holder, JAM); if (jam && jam.enabled !== on) jam.enabled = on; },
       entity: holder,
     };
@@ -509,6 +510,7 @@ export function createRenderer(canvas, { lost } = {}) {
           if (chest && bones[chest[0]]) { const k = chest[1], s0 = restScale[chest[0]]; bones[chest[0]].setLocalScale(s0.x * k[0], s0.y * k[1], s0.z * k[2]); }
         },
         show(on) { holder.enabled = on; },
+        get jamEnabled() { return !!jam?.enabled; },
         marmalade(on) { if (on) jam ??= paintedJam(app, felt, holder, fit.face, JAM); if (jam && jam.enabled !== on) jam.enabled = on; },
         entity: holder,
       };

@@ -96,6 +96,18 @@ Neither the Nest nor the marmalade has been timed on its own.
 
 **First thing next time:** update the test (step 1 under [Order](#order)). Then repeat it on a cool phone, with Low Power Mode off and nothing recording, before changing how the game draws. If it's still slow, compare builds from before and after the Nest and the marmalade, each from a cool start. Then ask why the picture hadn't softened (`game/src/core/pace.js`) at these speeds.
 
+## Updated phone tests · December 27, 2026
+
+Step 1 from main 1fe5f3b3. Hosted game-f6f5043b95 and the repository change check passed. An accelerated Chromium walkthrough of the long route with WebGL draw calls suppressed reached both visits, both residents, the Nest and the repeat. Both marmalade flags read off, on after the visit, then off after reset. This checked the route before final reporting tweaks, not performance. No change to the game's drawing or its pace settings.
+
+**Next, on a cool iPhone.** Leave Low Power Mode and recording off. Open Garden → For the founder → Run the two-minute test. Keep the game in view. Tap Copy speed report, then Return to my game. The tab reloads into a disposable winter garden at 18:00 and reloads again to return. The test has no persistent store or account writes. It leaves any Test room choices in place. Only ordinary saved progress survives a reload.
+
+- The first six seconds of the same walk repeat at the end. Compare both drawing sizes and rates. A slowdown can suggest heat but cannot prove it. The walk, Planet and both cottage visits keep their original schedule. Each comparison takes at least 0.6 seconds, extending to eight frames or 2.4 seconds on slow phones.
+- The report records play time before launch, setup, drawing sizes, changes of scale, comparisons, hitches and graphics memory. It leaves out personal history. Use this report instead of Results and questions.
+- On a separate cool start, Long speed test adds the Gardener, Juniper and the actual Nest visit. Check sleeve and face before the visit, after leaving (marmalade lasts that evening), and after resetting the garden. Both tests are also in Test room → More.
+
+Stop for the phone report. No iPhone measurements of this build yet. Compare builds only if the new baseline warrants it.
+
 ## Order
 
 Serena set step 1 on December 27, 2026. The people and the roof, the old steps 1 and 2, have had their first pass (above).

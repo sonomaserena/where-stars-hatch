@@ -43,11 +43,12 @@ import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
 import { testCamera } from './test-camera.js';
-import { ANIMAL } from '../core/live-tests.js';
+import { ANIMAL, SPEED_CHECK } from '../core/live-tests.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
 import { growing } from '../core/moonGarden.js';
 import { toolAt, TOOLS } from '../core/gardener.js';
 import { HOLDS } from '../core/juniper.js';
+import { speedChoices, speedStop, sampling } from '../core/speed.js';
 import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
 import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
@@ -64,7 +65,19 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // ---------- the garden on this device ----------
 // In the test room (testroom.js) the garden is a pretend one, kept in memory only: the store below has nowhere
 // to write, the account copy is never opened, and the founder's own garden is only read, for its settings.
-const TRY = openChoices(), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY ? ownStore.load().data : null;
+// A one-use request, independent of any existing Test room choices.
+const SPEED_KEY = 'wsh-speed-run';
+const speed = (() => {
+  if (!TEST_ROOM) return null;
+  try {
+    const raw = sessionStorage.getItem(SPEED_KEY);
+    sessionStorage.removeItem(SPEED_KEY);
+    const request = JSON.parse(raw);
+    if (Number.isSafeInteger(request?.seconds) && request.seconds >= 0) return request;
+  } catch {}
+  return null;
+})();
+const TRY = speed ? speedChoices : openChoices(), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed ? ownStore.load().data : null;
 const testLens = TRY && testCamera();
 let liveDrawer, changeDye;
 const store = TRY ? createStore(null) : ownStore;
@@ -674,9 +687,10 @@ let test = null, lastTest = null, lastFar = null, lastRooms = [], lastMemory = [
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
   clock += dt;
+  if (!document.hidden && !firstFrame) played += real;
   if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
   else if (!document.hidden) { timing.push(real); hitches.see(real, clock, () => lately(real)); }
-  if (!far?.up && !spot.open && !document.hidden && !costing) { const fine = pace.tick(real); if (fine) R.fine(fine); }      // struggling: a slightly softer picture, if that helps
+  if (!far?.up && !spot.open && !document.hidden && !costing) { const fine = pace.tick(real); if (fine) { R.fine(fine); test?.resized(); } }      // struggling: a slightly softer picture, if that helps
   fpsAcc.push(real);
   if (clock - fpsShown > 0.5) { $('fps').textContent = Math.round(fpsAcc.length / fpsAcc.reduce((a, b) => a + b, 0)) + ' fps'; fpsAcc = []; fpsShown = clock; }
 
@@ -1561,7 +1575,7 @@ function bindInput() {
   $('birth-sync').onchange = e => { garden.birthSync = e.target.checked; savePending = clock + 0.1; };
   $('menu-btn').onclick = openMenu;
   for (const b of document.querySelectorAll('.veil [data-close]')) b.onclick = () => { b.closest('.veil').hidden = true; };
-  for (const el of document.querySelectorAll('.veil')) el.addEventListener('click', e => { if (e.target === el) el.hidden = true; });
+  for (const el of document.querySelectorAll('.veil')) el.addEventListener('click', e => { if (e.target === el && !(speed && el.id === 'results')) el.hidden = true; });
   for (const box of document.querySelectorAll('[data-set]')) box.onchange = () => {
     const k = box.dataset.set; garden.settings[k] = box.checked;
     if (['music','voices','sounds'].includes(k)) audio.set(k, box.checked);
@@ -1575,7 +1589,10 @@ function bindInput() {
   $('import-check').onclick = checkImport;
   $('title-btn').onclick = reopen;
   $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
-  $('test-btn').onclick = () => { $('menu').hidden = true; startTest(); };
+  if (TEST_ROOM) $('speed-note').textContent = SPEED_CHECK;
+  $('test-btn').hidden = $('long-test').hidden = !TEST_ROOM;
+  $('test-btn').onclick = () => startTest();
+  $('long-test').onclick = () => startTest(true);
   // for the founder's tests only: the Bond Book's pace takes evenings, so this lets the next habit show now
   $('habit-btn').onclick = () => { $('menu').hidden = true; showHabit(); };
   // for the founder's tests only: growing up waits on every Bond Book page; this makes it sleepy now. It is for
@@ -1597,9 +1614,9 @@ function bindInput() {
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('report').textContent); $('copy').textContent = 'Copied'; }
     catch { const r = document.createRange(); r.selectNodeContents($('report')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it'; }
-    setTimeout(() => { $('copy').textContent = 'Copy results'; }, 2500);
+    setTimeout(() => { $('copy').textContent = speed ? 'Copy speed report' : 'Copy results'; }, 2500);
   };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSave(); audio.suspend(); } else audio.resume(); stamp = 0; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (speed) interrupted = true; writeSave(); audio.suspend(); } else audio.resume(); stamp = 0; });
   addEventListener('pagehide', () => writeSave());
 }
 function showHabit() {
@@ -1644,31 +1661,86 @@ function checkImport() {
   };
 }
 
-// ---------- timing: free play and the scripted 30-second test ----------
+// ---------- timing: free play and the two speed routes ----------
 const line = (label, r) => r ? `${label}: ${r.frames} frames over ${Math.round(r.seconds)} s, average ${r.fps.toFixed(1)} fps, typical frame ${r.median.toFixed(1)} ms, slowest 5% ${r.p95.toFixed(1)} ms, worst ${r.worst.toFixed(1)} ms, ${(r.slow * 100).toFixed(1)}% of frames slower than 30 fps` : label + ': not run yet';
 const weigh = when => lastMemory.push([when, R.memory()]);
 let gettingReady = false;
-async function startTest() {
-  if (test || gettingReady || moving || game.opening) return;
-  if (indoors) await leaveCottage(); if (far?.up) far.close({ clouds: false }); if (spot.open) return;
-  // Planet's pictures come first, so the test times the drawing and never the line (Serena's phone, December 26, 2026: it moved on without them)
-  gettingReady = true; try { if (far) { const word = setTimeout(() => showCaption('A few pictures to fetch first. Then the walk begins.'), 700); await Promise.race([far.fetch().catch(() => {}), blink(40000)]); clearTimeout(word); } } finally { gettingReady = false; } if (test || moving || indoors || spot.open || far?.up) return;
+async function startTest(long = false) {
+  if (!TEST_ROOM || speed || gettingReady || moving) return;
+  gettingReady = true;
+  try {
+    if (savePending) { savePending = 0; writeSave(); }
+    await Promise.race([lastPush, blink(3000)]);
+    sessionStorage.setItem(SPEED_KEY, JSON.stringify({ long, seconds: Math.round(played) }));
+    location.reload();
+  } catch {
+    gettingReady = false;
+    showHint('Allow tab storage to run a speed test.');
+  }
+}
+
+let played = 0, interrupted = false;
+async function runSpeed() {
+  const notes = [], changes = [];
+  let missing = false;
+  const skipped = label => { notes.push(label); missing = true; };
+  const detail = (label, result) => {
+    const { width, height } = R.stats();
+    if (!result) missing = true;
+    notes.push(line(label, result) + ' · ' + width + ' × ' + height + ' at ' + Math.round(100 * pace.fine) + '%');
+  };
+  const reset = place => {
+    ({ game, garden } = speedStop(place, { reducedMotion: reduced(), stroll: HER.STROLL }));
+    game.rooms.open = !!parts.cottage;
+    stamp = 0;
+  };
+  const jam = label => {
+    const state = model => model?.jamEnabled == null ? 'unavailable' : model.jamEnabled ? 'ON' : 'off';
+    if (parts.player?.jamEnabled == null || parts.creature?.jamEnabled == null) missing = true;
+    notes.push(label + ' marmalade · sleeve ' + state(parts.player) + ', face ' + state(parts.creature));
+  };
+  const waitFor = async (ready, seconds) => {
+    const until = performance.now() + seconds * 1000;
+    while (!ready() && performance.now() < until) await blink(100);
+    return ready();
+  };
+  $('game').inert = true;
+  await pictured;
+  if (!await waitFor(() => parts.cottage && T.anglerReady && T.playerReady, 25)) {
+    skipped('Some models were still loading at the start.');
+  }
+  // Fetch Planet before the clock starts.
+  if (far) {
+    const word = setTimeout(() => showCaption('A few pictures to fetch first. Then the walk begins.'), 700);
+    try { await Promise.race([far.fetch().catch(() => {}), blink(40000)]); }
+    finally { clearTimeout(word); }
+  }
+  reset('garden');
+  let firstLap = null, repeat = false;
   lastTest = lastFar = null; lastRooms = []; lastMemory = []; farShapes = 0; weigh('garden'); timing.open(); let t = 0, busy = false; const span = s => blink(s * 1000);
   // 0–12 s jog toward the dock, 12–20 s the camera circles, 20–25 s close-up, five seconds from far away, then twice into the cottage, up to the
   // loft and down again. Each is counted by itself, and so is the wait at the door
-  // Up to 56 windows of 0.8 s, about 45 s in addition to walking and visits.
+  // The shortest sample still covers 0.6 seconds.
   const measure = async keys => {
     costing = true;
     try {
       return await compareCosts(keys, async key => {
         const restore = key === 'half resolution' ? (R.fine(0.5), () => R.fine(pace.fine)) : R.without(key);
-        try { await span(0.2); timing.open(); await span(0.6); return timing.take(); }
-        finally { restore(); }
+        try {
+          await span(0.2);
+          timing.open();
+          const from = performance.now();
+          await span(0.6);
+          while (sampling(performance.now() - from, timing.frames)) await blink(40);
+          return timing.take();
+        } finally { restore(); }
       });
     } finally { costing = false; }
   };
   const rest = async () => {
-    lastTest = timing.take(); weigh('after the walk');
+    lastTest = timing.take(); detail('Garden walk', lastTest);
+    if (speed.long) jam('Garden');
+    weigh('after the walk');
     if (game.camera.view === 'closer') game.setView('closer');      // choosing it again puts it back
     roomCosts = []; lastCosts = [];
     await span(1);
@@ -1678,20 +1750,89 @@ async function startTest() {
     if (far) far.open({ clouds: false }); else game.setView('planet');
     for (let i = 0; i < 60 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // being put together
     if (far && !far.up) far.giveUp();
-    if (!far || far.up) { await span(0.6); timing.open(); await span(5); lastFar = timing.take(); farShapes = far?.view?.triangles || 0; weigh('from far away'); }
+    if (!far || far.up) { await span(0.6); timing.open(); await span(5); lastFar = timing.take(); detail('Planet', lastFar); farShapes = far?.view?.triangles || 0; weigh('from far away'); }
     if (far?.up) far.close({ clouds: false }); else if (game.camera.view === 'planet') game.setView('planet'); await span(1.5); stamp = 0;
     for (const visit of ['first', 'second']) {
       if (!game.rooms.open) break; const from = performance.now(); await enterCottage(); if (!indoors) break; const door = performance.now() - from;
-      timing.open(); await span(1); rooms.act('room:stairs'); await span(7); rooms.act('room:stairs'); await span(7); lastRooms.push([visit, door, timing.take()]); weigh('cottage, ' + visit + ' visit');
+      timing.open(); await span(1); rooms.act('room:stairs'); await span(7); rooms.act('room:stairs'); await span(7); const result = timing.take();
+      lastRooms.push([visit, door, result]);
+      detail('Cottage ' + visit + ' · door ' + Math.round(door) + ' ms', result);
+      if (speed.long) jam('Cottage ' + visit);
+      weigh('cottage, ' + visit + ' visit');
       if (indoors && visit === 'first') roomCosts = await measure(['ground', 'furniture', 'shell', 'room shade', 'half resolution']);
       if (indoors) await leaveCottage(); await span(2); weigh('garden again');
     }
+    if (speed.long) {
+      for (const [place, name] of [['moongarden', 'The Gardener'], ['orchard', 'Juniper']]) {
+        reset(place);
+        await span(2);
+        const drawn = () => R.gardenPeople().find(p => p.name === name && p.triangles > 0);
+        if (!await waitFor(drawn, 15)) { skipped(name + ' not drawn'); continue; }
+        timing.open(); await span(10); detail(name, timing.take());
+        notes.push(costLine(name, await measure([name])));
+      }
+      parts.callHer?.();
+      reset('hill');
+      const invited = await waitFor(() => parts.nest && game.birdsong.mayAsk(), 15);
+      if (invited) game.act('nest:in');
+      if (invited && await waitFor(() => game.nestVisit.phase === 'inside', 35)) {
+        timing.open(); await span(10); detail('Inside the Nest', timing.take());
+        game.act('nest:out');
+        await waitFor(() => !game.nestVisit.on, 20);
+        jam('After the Nest (expected on)');
+      } else skipped('Nest visit unavailable');
+    }
+    reset('garden');
+    t = 0; repeat = true; busy = false; timing.open();
   };
-  const over = () => { timing.take(); test = null; showResults(); };
-  test = { tick(dt, inp) {
-    if (busy) return; t += dt; if (t < 12) inp.dir = game.testHeading(); else if (t < 20) game.turnCamera(dt * Math.PI * 2 / 8, 0); else if (t < 25) { if (game.camera.view !== 'closer') game.setView('closer'); }
-    else { busy = true; rest().catch(err => { console.error(err); errors.push('The timed test: ' + (err.message || err)); }).then(over); }
-  } };
+  const over = failed => {
+    timing.take(); test = null;
+    // Only timing, device and rendering diagnostics belong here. Never copy the general results.
+    const report = [
+      'Where Stars Hatch · ' + (speed.long ? 'long' : 'short') + ' speed test · ' + BUILD_ID,
+      R.name + ' ' + R.version + ' · ' + navigator.userAgent,
+      innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · winter, dry, 18:00',
+      'Play before launch: ' + speed.seconds + ' s · preparation after reload: ' + Math.round(prepared) + ' s',
+      'First picture after reload: ' + T.firstFrame + ' ms · music ' + (audio.info().playing ? 'on' : 'off'),
+      'Drawing scale changes since walk began: ' + (changes.join(', ') || 'none'),
+      ...notes, costLine('Garden', lastCosts), costLine('Cottage', roomCosts),
+      'Garden triangles: ' + peopleDrawn.map(p => p.name + ' ' + (p.enabled ? p.triangles : 'off')).join(', '),
+      'Planet triangles: ' + farShapes, memoryLine(lastMemory),
+      'Hitches (ms at seconds): ' + hitches.list.map(h => h.ms + ' at ' + h.at).join(', '),
+      'Errors: ' + errors.length,
+      failed || interrupted || missing || !lastTest || !lastFar || lastRooms.length !== 2 ? 'Incomplete or interrupted. Please repeat.' : 'A slower repeat can suggest heat. Temperature is unavailable.'
+    ];
+    $('game').inert = false;
+    $('report').textContent = report.join('\n');
+    $('results').querySelector('.ask').hidden = true;
+    $('results').querySelector('h2').textContent = 'Speed report';
+    $('copy').textContent = 'Copy speed report';
+    const back = $('results').querySelector('[data-close]');
+    back.textContent = 'Return to my game';
+    back.onclick = () => location.reload();
+    $('results').hidden = false;
+  };
+  const prepared = played;
+  test = {
+    resized() { changes.push(Math.round(played - prepared) + ' s ' + Math.round(100 * pace.fine) + '%'); },
+    tick(dt, inp) {
+      if (busy) return;
+      t += dt;
+      if (t >= 6 && (repeat || !firstLap)) {
+        if (repeat) {
+          const finalLap = timing.take();
+          detail('Garden repeat, first six seconds', finalLap);
+          if (firstLap && finalLap) notes.push('Change from start: ' + (finalLap.fps - firstLap.fps).toFixed(1) + ' fps');
+          if (speed.long) jam('Fresh garden after Nest');
+          over(false); return;
+        }
+        firstLap = timing.peek();
+        detail('Garden start, first six seconds', firstLap);
+      }
+      if (t < 12) inp.dir = game.testHeading(); else if (t < 20) game.turnCamera(dt * Math.PI * 2 / 8, 0); else if (t < 25) { if (game.camera.view !== 'closer') game.setView('closer'); }
+      else { busy = true; rest().catch(err => { console.error(err); over(true); }); }
+    }
+  };
 }
 function showResults() {
   noteEvening();
@@ -1799,8 +1940,17 @@ async function applyTrial(next, place) {
   return message;
 }
 
-setUpTestRoom({
+if (speed) begin(garden).then(runSpeed).catch(err => {
+  console.error(err);
+  $('game').inert = false;
+  const message = 'Speed test could not start. Reload to return.';
+  $('loading-text').textContent = message;
+  $('error').hidden = false;
+  $('error').textContent = message;
+});
+else setUpTestRoom({
   live: {
+    runSpeed: startTest,
     camera: testLens, speed: rate => R.playback(rate), apply: applyTrial,
     ready(drawer) { liveDrawer = drawer; testLens.bind($('scene')); },
   },

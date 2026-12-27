@@ -1,6 +1,6 @@
 import { CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
-import { FEATURE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
+import { SPEED_CHECK, FEATURE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
 const tabs = ['You', 'Animals', 'Folk', 'World', 'Places', 'More'];
 const views = ['Play', 'Body', 'Face', 'Hand', 'Animal', 'Resident', 'Lock'];
@@ -28,7 +28,7 @@ const choose = (label, options, value, change) => {
 const row = (...children) => { const r = el('div', '', 'tr-row'); r.append(...children); return r; };
 const title = k => CHOICES[k][0];
 
-export function testDrawer({ now, apply, camera, speed, remember, pref, advanced, launch, note, leave }) {
+export function testDrawer({ now, apply, camera, speed, remember, pref, advanced, launch, note, leave, runSpeed }) {
   const panel = el('section'), toggle = document.getElementById('testroom-btn');
   panel.id = 'live-tests'; panel.setAttribute('aria-label', 'Test room'); panel.hidden = true;
   document.body.append(panel);
@@ -144,6 +144,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       panel.append(grid);
     } else {
       if (FEATURE) panel.append(row(btn(step >= 0 ? 'End checklist' : 'Test ' + FEATURE.title.toLowerCase(), () => step >= 0 ? guide(-1) : launch(FEATURE.start, true))));
+      panel.append(row(btn('Two-minute speed test', () => runSpeed(false)), btn('Long speed test', () => runSpeed(true))), el('p', SPEED_CHECK));
       panel.append(row(btn('All choices', () => advanced(now)), btn('Restart garden', () => launch(now))), row(btn('Back to my garden', leave)));
     }
     const tools = row(choose('Camera', views.map(v => [v, v === 'Play' ? 'Camera' : v === 'Lock' ? 'Lock view' : v]), view, v => { lens(v); render(); }),

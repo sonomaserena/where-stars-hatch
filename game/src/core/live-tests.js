@@ -1,6 +1,9 @@
 // One current check, replaced after the founder accepts it. The permanent choices stay in tryout.
 import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 
+// Alongside the current art check, both automated routes use a fresh pretend garden.
+export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
+
 export const FEATURE = {
   id: 'apple-grip', title: 'Player hands', tab: 'You',
   start: cleanChoices({ season: 'autumn', place: 'orchard', planting: 'fast', family: 'bunny', weather: 'dry', light: 'noon' }),
