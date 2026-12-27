@@ -15,6 +15,15 @@ Bunny, bear, axolotl and fox Hatchlings are done, and so are the bunny and fox B
 
 That's 33 clips for 330 credits. Every one of them could be made twice and leave 73.
 
+## Pick up here
+
+- **Next:** Serena makes the four [Bear Budling](CH-30-bear-budling.md) clips and puts them in Drive under any names. The prompts are untested in Flow.
+- **When clips come back:** look at stills, compare them with the sheet, and name them as in [the motion study](../animation-workshop.md#the-motion-study). File them unchanged in `design/animation-references/` with their checksums, and add short notes to its README, as for the fox Budling (CH-34). Fix a prompt only if its clip shows a fault.
+- **Keep it light** (Serena, December 27, 2026). Give her the math or the plan first and build only what she asked for. Pilcrow can cut pictures from sheets.
+- **No claude.ai artifact links.** Her iPhone can't open them. Send a file, or point to the page on GitHub.
+
+## Why it's planned this way
+
 **Why this order.** The bear and axolotl Budlings come first because the game needs them first: they're the two that build plan 2.12 is missing, and Blooms belong to phase 5. They're also cheaper and have no wings to go wrong. The fox leads the Blooms as the test for wings. The axolotl Bloom is last because frills, wings and tail all move at once.
 
 **What changed after the fox Budling** ([its notes](../../design/animation-references/README.md#ch-34-fox-budling--motion-study-six-takes)):
