@@ -45,7 +45,7 @@ export function createNestVisit({ player, hatch, birdsong, emit, clip, name }) {
   function to(phase) { S.phase = phase; S.t = 0; }
   function comeOut() {
     to('out'); S.moment = 'goodnight';
-    S.you.way = [fromDoor(3.5), NEST.at(0.15, 4.6)]; if (S.little) S.little.way = [fromDoor(3.5), NEST.at(0.8, 5.05)];
+    S.you.way = [fromDoor(3.5), NEST.at(-0.3, 4.15)]; if (S.little) S.little.way = [fromDoor(3.5), NEST.at(-1.05, 4.3)];
   }
   return {
     get on() { return !!S; }, get phase() { return S?.phase || ''; }, get moment() { return S?.moment || ''; },
