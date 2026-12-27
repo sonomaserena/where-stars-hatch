@@ -79,10 +79,10 @@ test('you can sit on the bench with the little one beside you, and get up again'
     assert.equal(g.garden.flags.satTogether || false, false, 'only the dock is sitting with the Angler');
   }
 });
-test('the Sit button is there at either end of the bench, and walking gets you up, even halfway', () => {
+test('the Sit button is there at either end of the bench, and only Stand up gets you off it, even halfway', () => {
   for (const side of [1, -1]) {
     const g = evening(), n = G.at(2.6 * Math.cos(0.6), side * 2.6 * Math.sin(0.6)); g.player.w.n = n; g.player.w.f = tangent(g.player.w.f, n); run(g, 0.2); assert.deepEqual(g.frame.action, { id: 'gardenbench', label: 'Sit' });
-    g.tap('gardenbench'); run(g, 1.6); assert.equal(g.player.perch?.side, side); run(g, 3, { x: 0, y: 1 }); assert.equal(g.player.mode, 'free'); assert.ok(dist(g.player.w.n, G.n) > G.solid + 0.29);
+    g.tap('gardenbench'); run(g, 1.6); assert.equal(g.player.perch?.side, side); run(g, 3, { x: 0, y: 1 }); assert.equal(g.player.mode, 'sitting', 'the stick only turns the view (D-106)'); g.act('stand'); run(g, 3); assert.equal(g.player.mode, 'free'); assert.ok(dist(g.player.w.n, G.n) > G.solid + 0.29);
   }
 });
 

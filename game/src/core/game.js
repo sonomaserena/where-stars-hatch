@@ -23,6 +23,7 @@ import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose, inTheWay } from './movement.js';
 import { everyday } from './lens.js';
+import { HOLD, STEADY, SEAT, hidden, clearTurn, holdPose, seated, seatPose } from './hold.js';
 import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, mixSky, MORNING, inWeather, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
@@ -229,6 +230,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
 
   function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
+  /** Sat down. Only "Stand up" gets you off a bench (D-106), so a tap that would mean walking somewhere does nothing. */
+  const settled = () => player.mode === 'sitting';
   function walkTo(point, then, arrive = 0.35) { player.auto = { point, then, arrive }; if (player.mode === 'sitting') standUp(); }
 
   // ---------- the Moon Garden's bench ----------
@@ -303,7 +306,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function sitInGarden() { if (player.mode === 'sitting' && player.perch) return; const side = nearEnd(); walkTo(benchEnd(side), 'gardenseat', 0.2); }
   function climbUp() {
     const side = nearEnd(), way = wayUp(side, snowy).map(p => inGarden(p).pos); way[0] = surface(player.w.n, player.lift);
-    player.mode = 'sitting'; player.speed = 0; player.perch = { side, way, k: 0, first: player.w.n }; cam.override = 'garden'; emit('sound', { name: 'tap' });
+    player.mode = 'sitting'; player.speed = 0; player.perch = { side, way, k: 0, first: player.w.n }; cam.override = 'garden'; seat = seated(); letGo(); emit('sound', { name: 'tap' });
   }
   function stepPerch(dt) {
     const p = player.perch, up = player.mode === 'sitting'; p.k = clamp(p.k + (up ? dt : -dt) / (reducedMotion ? 0.3 : 1.7), 0, 1);
@@ -322,7 +325,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function goToNest() {
     if (player.mode !== 'free' || !birdsong.mayAsk() || !near(birdsong.bird.n, 4)) return;
     if (hatch.mode === 'quirk') endQuirk(false);
-    glide = { from: cam.lastPose, t: 0 }; cam.view = 'wander'; cam.override = 'nest'; greetT = 0; birdsong.hush();
+    letGo(); slide(); cam.view = 'wander'; cam.override = 'nest'; greetT = 0; birdsong.hush();
     nestVisit.start(!!garden.hatched && COMES.includes(hatch.mode) && dist(hatch.w.n, player.w.n) < 8);
   }
   function stepNest(dt, moving) {
@@ -457,13 +460,15 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   // ---------- the frog ----------
   function lookAtFrog() {
     if (!frog.visible) { caption(visit.heardFrog ? ANGLER.emptyPad : FROG.notYet); return; }
+    if (settled()) { if (!player.perch) inspectFrog(); return; }      // from the dock's bench you lean over and look, and stay sitting
     walkTo(at(D.lookSpot[0], D.lookSpot[1]), 'inspect', 0.2);
   }
   function inspectFrog() {
     const lily = at(D.lily[0], D.lily[1]);
-    turnToward(player.w, toward(player.w, lily), Math.PI);
+    if (!settled()) turnToward(player.w, toward(player.w, lily), Math.PI);
     frog.asked = frog.away >= 0; if (frog.asked) return;   // off its lily: it comes home first, then you lean in
-    cam.heading = toward(player.w, lily); cam.view = 'look'; cam.override = 'frog';
+    letGo(); if (settled()) { slide(); frogUntil = visit.time + 6; } else { cam.heading = toward(player.w, lily); cam.view = 'look'; }
+    cam.override = 'frog';
     sing();
     emit('sound', { name: 'croak' });
     if (!garden.journal.pondFrog) {
@@ -483,7 +488,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       frog.away += dt; if (wanted || chatting) frog.away = homeward(frog.away);
       if (frog.away < TRIP) return;
       frog.away = -1; frog.hopIn = heldFrog === 'hop' ? 1.5 : 14 + hopRand() * 12;
-      if (frog.asked) { frog.asked = false; if (player.mode === 'free' && !player.auto && dist(player.w.n, at(D.lookSpot[0], D.lookSpot[1])) < 1.1) inspectFrog(); }
+      if (frog.asked) { frog.asked = false; if (settled() && !player.perch) inspectFrog(); else if (player.mode === 'free' && !player.auto && dist(player.w.n, at(D.lookSpot[0], D.lookSpot[1])) < 1.1) inspectFrog(); }
     } else if (wanted || chatting) frog.hopIn = Math.max(frog.hopIn, 5);
     else if (!reducedMotion && !['still', 'croak'].includes(heldFrog) && visit.time - frog.sangAt > 1.5 && (frog.hopIn -= dt) < 0) frog.away = 0;
   }
@@ -495,21 +500,19 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     walkTo(benchFront(), 'sitdown', 0.18);
   }
   function sitDown() {
-    const seat = seatPoint(D.seats.player);
-    player.mode = 'sitting'; player.seatT = 0; player.from = player.w.n; player.to = seat;
+    player.mode = 'sitting'; player.seatT = 0; player.from = player.w.n; player.to = seatPoint(D.seats.player);
     setPlayerClip('Sit', 1, false);
     visit.satTogether = true;
     if (!garden.flags.satTogether) { garden.flags.satTogether = true; emit('save'); }
-    cam.override = 'bench';
+    cam.override = 'bench'; seat = seated(); letGo();
     emit('sound', { name: 'tap' });
   }
   function standUp() {
     if (player.mode !== 'sitting') return;
-    if (player.perch) { player.mode = 'standing'; cam.override = null; cam.heading = tangent(v.mul(M.frame.r, -1), player.w.n); return; }
+    if (player.perch) { player.mode = 'standing'; facingOn(); cam.override = null; return; }
     player.mode = 'standing'; player.seatT = 0; player.from = player.w.n; player.to = benchFront();
     setPlayerClip('Idle');
-    cam.override = null;
-    cam.heading = facePond(player.w.n);
+    facingOn(); cam.override = null;
   }
 
   // ---------- the hatchling ----------
@@ -727,7 +730,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function goIn() {
     if (hatch.mode === 'cushion') { tuck(); return; }
     if (!rooms.open) return goInside();
-    player.auto = null; player.speed = 0; setPlayerClip('Idle'); emit('indoors', { with: COMES.includes(hatch.mode) });
+    letGo(); player.auto = null; player.speed = 0; setPlayerClip('Idle'); emit('indoors', { with: COMES.includes(hatch.mode) });
   }
   const COMES = ['follow', 'bench', 'garden', 'favourite', 'lead', 'quirk', 'hollow', 'apple'], rooms = { open: false };
   /** Back out on the mat, facing the garden, with the little one beside you if it came in. */
@@ -777,11 +780,13 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       return caption('Moon Garden · ' + (bed + 1) + ' of ' + (latestBed(garden.seeds) + 1));
     }
     if (id.startsWith('soil:')) {
-      const i = Number(id.slice(5)), label = flowerBed().labels[i];
+      const i = Number(id.slice(5)), label = flowerBed().labels[i]; if (label && !settled()) takeHold(id);
       return label ? caption(label) : requestSeed(i);
     }
     if (opening) { if (id === 'egg') warmEgg(); return; }
+    if (settled() && !(['hatchling', 'angler', 'frog'].includes(id) && !player.perch || id === 'hatchling' || id === 'gardener' && byGardener(2.1) || id.startsWith('waymark:'))) return;
     emit('sound', { name: 'tap' });
+    if (!settled()) { if (holdable(id)) takeHold(id); else if (['frog', 'bench', 'gardenbench', 'door'].includes(id) || id.startsWith('waymark:')) letGo(); }
     if (id.startsWith('orchard:')) { orchardTap(id); return; }
     if (id === 'hatchling' && hatch.mode === 'cushion') { tuck(); return; }
     if (id === 'hatchling' && orchard.held && dist(player.w.n, hatch.w.n) < 2.5) { orchardTap('orchard:give'); return; }
@@ -908,7 +913,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (id === 'closer:preview') return !!garden.hatched && !opening;   // the founder's look at another family's budling: the little one needn't sit for it
     if (id === 'admire') return admire();
     if (id === 'sleep:night') return goInside();
-    if (id === 'home') { if (opening) return; tap('door'); return; }
+    if (id === 'home') { if (opening) return; if (settled()) standUp(); tap('door'); return; }      // Go inside, in the bar, is a plain choice to go
     if (id === 'closer:close') return closeCloser();
     if (id.startsWith('gardener:')) return answerGardener(id.slice(9));
     if (id.startsWith('juniper:')) return answerJuniper(id.slice(8));
@@ -1030,7 +1035,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // ---- player movement ----
     let ix = onCard ? 0 : input.x || 0, iy = onCard ? 0 : input.y || 0;
     let mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
-    if (mag > 0.15 && (player.auto || player.mode === 'sitting')) { player.auto = null; if (player.mode === 'sitting') standUp(); }
+    if (mag > 0.15 && player.auto) player.auto = null;
+    if (mag > 0.15 && settled()) { lookRound(); push.x -= ix * SEAT.stick[0] * dt; push.y -= iy * SEAT.stick[1] * dt; }      // sitting down, the stick turns the view
     if (planting) { stepSeed(dt); mag = 0; } else if (nestVisit.on) { stepNest(dt, mag > 0.15); mag = 0; } else if (player.perch) { stepPerch(dt); if (player.mode === 'sitting') visit.sitTime += dt; mag = 0;
     } else if (player.mode === 'sitting' || player.mode === 'standing') {
       player.seatT = Math.min(1, player.seatT + dt / 0.45);
@@ -1082,11 +1088,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       player.speed += (target - player.speed) * Math.min(1, dt * 10);
       walk(player.w, player.w.f, player.speed * dt);
       cam.heading = tangent(cam.heading, player.w.n);
-      const behind = signedAngle(tangent(cam.heading, player.w.n), player.w.f, player.w.n);
-      cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, behind * Math.min(1, dt * 0.9 * mag));
+      // walk on a moment and it drifts round behind you. Not while it's holding someone, and hardly at all when you're coming toward it, or it would spin
+      cam.walked = Math.min(9, (cam.walked || 0) + dt); const behind = signedAngle(cam.heading, player.w.f, player.w.n);
+      if (!held) cam.heading = rotate(cam.heading, player.w.n, Math.sin(behind) * dt * STEADY.drift * mag * smooth(clamp((cam.walked - STEADY.rest) / 0.8, 0, 1)));
       if (player.gait === 'Jog') setPlayerClip('Jog', Math.max(0.5, player.speed / JOG_SPEED));
       else setPlayerClip('Walk', WALK_RATE * Math.max(0.5, player.speed / WALK_SPEED));
-    } else if (player.mode === 'free') { player.speed = 0; player.gait = 'Walk'; if (visit.time >= (player.waveUntil || 0)) setPlayerClip('Idle'); }
+    } else if (player.mode === 'free') { player.speed = 0; cam.walked = 0; player.gait = 'Walk'; if (visit.time >= (player.waveUntil || 0)) setPlayerClip('Idle'); }
     if (!visit.beenOut && dist(player.w.n, COTTAGE_DOOR) > 6) visit.beenOut = true;
     const lift = groundLift(player.w.n);
     if (!player.perch && !planting && !nestVisit.on) player.lift += (lift - player.lift) * Math.min(1, dt * 12);
@@ -1142,7 +1149,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     updateHatchling(dt, nearBench);
 
     // ---- camera ----
-    turnBy(dt);
+    turnBy(dt); stepHold(dt);
     const goal = VIEWS[cam.view], k = Math.min(1, dt * 3.5);
     for (const key of ['distance', 'pitch', 'lift']) cam[key] += (goal[key] - cam[key]) * k;
     if (cam.view === 'closer') { const front = v.mul(player.w.f, -1), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, front, player.w.n) * k); }
@@ -1150,23 +1157,24 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // a habit starting: turn, gently, to look past you at the little one (walking takes the camera back)
     if (dir) cam.aimUntil = 0;
     // side-on to the two of you, so neither hides the other; whichever side is the shorter turn
-    if (cam.aimUntil > visit.time && !cam.override && dist(player.w.n, hatch.w.n) > 0.4) {
+    if (cam.aimUntil > visit.time && !cam.override && !held && dist(player.w.n, hatch.w.n) > 0.4) {
       const h = tangent(cam.heading, player.w.n), to = toward(player.w, hatch.w.n);
       const sides = [1.15, -1.15].map(a => signedAngle(h, rotate(to, player.w.n, a), player.w.n)), turn = Math.abs(sides[0]) < Math.abs(sides[1]) ? sides[0] : sides[1];
       cam.heading = rotate(h, player.w.n, turn * Math.min(1, dt * 2.2));
     }
     if (cam.override === 'shake' && visit.time > shakeView.until) cam.override = null;
     if (cam.override === 'waymark' && visit.time > reading.until) cam.override = null;
+    if (cam.override === 'frog' && settled() && visit.time > frogUntil) lookRound();
     if (player.perch && player.mode === 'sitting' && !cam.override) cam.override = 'garden';      // back to the flowers, after a look at something else
     // someone talking: round to one side of them, their face above the speech card and you off to the other side (D-089)
     if (greetT > 0) greetT -= dt;
     const greeting = greetT > 0 && player.mode === 'free' && !player.auto && cam.view === 'wander' && !button.flying;
     if (greeting && !teller() && !cam.override) cam.override = 'button'; else if (!greeting && cam.override === 'button') cam.override = null;
     const told = teller(), telling = told && ['free', 'sitting'].includes(player.mode) && !player.auto && cam.view === 'wander' && dist(player.w.n, speaker(told).n) < 4;
-    if (telling && (cam.override !== 'talk' || talk0.who !== told)) { if (cam.blend > 0.3) glide = { from: cam.lastPose, t: 0 }; cam.override = 'talk'; talk0 = { who: told, side: null, far: player.mode === 'sitting' ? 4.5 : undefined }; }
-    else if (!telling && cam.override === 'talk') { cam.override = player.mode === 'sitting' ? player.perch ? 'garden' : 'bench' : null; if (cam.override) glide = { from: cam.lastPose, t: 0 }; }
+    if (telling && (cam.override !== 'talk' || talk0.who !== told)) { if (cam.blend > 0.3) slide(); cam.override = 'talk'; talk0 = { who: told, side: null, far: player.mode === 'sitting' ? 4.5 : undefined }; }
+    else if (!telling && cam.override === 'talk') { cam.override = player.mode === 'sitting' ? player.perch ? 'garden' : 'bench' : null; if (cam.override) slide(); }
     cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
-    beside(dt); const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
+    beside(dt); const follow = held?.on ? heldPose() : cameraPose({ n: player.w.n, f: player.w.f }, cam);
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
@@ -1182,6 +1190,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (seen.length && dist(hatch.w.n, player.w.n) < 6 && !(hatch.mode === 'hollow' && hatch.hollowT)) seen.push(surface(hatch.w.n, 0.3));
     if (nestVisit.on) seen.push(surface(fromDoor(2.3), 1.2));
     const shaken = cam.held === 'shake' && cam.blend > 0.15 ? TREES.findIndex(t => t.n === ORCHARD.treeInfo?.[shakeView.i]?.n) : -1;
+    if (held && seen.length) seen.push(held.face);
+    if (settled() && seen.length) seen.push(...sitters());
     if (telling) seen.push(surface(speaker(told).n, speaker(told).eye));   // and whoever is talking
     if (shaken >= 0 && seen.length) seen.push(surface(TREES[shaken].n, TREES[shaken].crown));   // and whatever hides the tree itself
     const hidden = treesInTheWay(player.w.n, pose.pos, seen);
@@ -1203,7 +1213,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
   // stood still with the little one to one side of you, the picture makes room for it, slowly. Walking off lets it go again
   function beside(dt) {
-    const still = player.speed < 0.05 && player.mode === 'free' && !player.auto && cam.view === 'wander' && !cam.override, by = v.sub(surface(hatch.w.n, 0), surface(player.w.n, 0)), off = v.sub(by, v.mul(player.w.n, v.dot(by, player.w.n))), side = v.norm(v.cross(tangent(cam.heading, player.w.n), player.w.n));
+    const still = player.speed < 0.05 && player.mode === 'free' && !player.auto && cam.view === 'wander' && !cam.override && !held, by = v.sub(surface(hatch.w.n, 0), surface(player.w.n, 0)), off = v.sub(by, v.mul(player.w.n, v.dot(by, player.w.n))), side = v.norm(v.cross(tangent(cam.heading, player.w.n), player.w.n));
     const want = still && v.len(off) < 2.6 && !leaves(cam.lastPose?.pos || player.w.n) ? Math.max(-0.42, Math.min(0.42, v.dot(off, side) * 0.5)) : 0; cam.aside += (want - cam.aside) * Math.min(1, dt * (still ? 1.1 : 1.6)); cam.shift = Math.abs(cam.aside) < 0.002 ? null : v.mul(side, cam.aside);
   }
 
@@ -1226,13 +1236,90 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function greetWay(s) { const n = button.n, to = tangent(v.sub(player.w.n, n), n); return v.norm(v.add(v.mul(to, 0.70), v.mul(v.cross(n, to), 0.72 * s))); }
   // which side has the clearer view of him: away from the little one, and not through Mrs. Birdsong
   function room(s) { const n = button.n, w = greetWay(s), clear = q => Math.min(...[0.5, 1, 1.6].map(d => dist(v.norm(v.add(n, v.mul(w, d / RADIUS))), q))); return Math.min(clear(hatch.w.n), button.st.at === 'hat' ? 9 : clear(birdsong.bird.n)); }
-  function benchPose() {
-    const fr = D.frame, up = at(-0.6, 0.6);
-    return { pos: place(fr, -0.72, 3.1, 5.3), target: place(fr, -0.75, 0.2, -0.6), up };
+  const benchOpens = { pos: place(D.frame, -0.72, 3.1, 5.3), target: place(D.frame, -0.75, 0.2, -0.6), up: at(-0.6, 0.6) };
+  const benchPose = () => seatPose(benchOpens, seatMiddle(), seat);
+
+  // ---------- keeping hold of someone, and looking round from a seat (build plan 2.4, hold.js) ----------
+  let held = null, seat = seated(), frogUntil = 0, rodSeen = null;      // rodSeen: where the Angler's own rod is drawn, once they're the ones holding it
+  const PEOPLE = ['angler', 'gardener', 'juniper', 'birdsong'], holdable = id => PEOPLE.includes(id) || ['hatchling', 'button', 'telescope'].includes(id);
+  /** Whoever or whatever this is, for the camera: where they stand (feet), their middle (aim), their face, how far off suits them (base) and how wide their ring is. null: not there now */
+  function subject(id) {
+    if (PEOPLE.includes(id)) {
+      if (id === 'juniper' && juniper.gone || id === 'birdsong' && birdsong.home) return null;
+      const { n, eye } = speaker(id); return { feet: surface(n, groundLift(n)), aim: surface(n, eye - 0.32), face: surface(n, eye), base: 3.9, ring: 0.4 };
+    }
+    if (id === 'hatchling') { if (hatch.mode === 'waiting') return null; const k = STAGE_SCALE[stageOf(garden.hatched)], n = hatch.w.n; return { feet: surface(n, hatch.lift), aim: surface(n, hatch.lift + 0.26 * k), face: surface(n, hatch.lift + 0.38 * k), base: 3.1, ring: 0.36 * k }; }
+    if (id === 'button') { if (birdsong.home) return null; const c = button.target().centre; return { feet: v.sub(c, v.mul(v.norm(c), 0.12)), aim: c, face: c, base: 2.3, ring: button.flying || button.st.at === 'hat' ? 0 : 0.2 }; }
+    if (id === 'telescope') { const n = HILL.at(...HILL.telescope); return { feet: surface(n, groundLift(n)), aim: surface(n, 1.15), face: surface(n, HILL.pivot), base: 4, ring: 0.62 }; }
+    const s = M.spot(SPOTS.plots[Number(id.slice(5))]), up = v.norm(s.pos); return { feet: s.pos, aim: v.add(s.pos, v.mul(up, 0.28)), face: v.add(s.pos, v.mul(up, 0.4)), base: 2.4, ring: 0.17 };
+  }
+  function takeHold(id) {
+    const s = subject(id); if (!s || held?.id === id) return; if (cam.view !== 'wander') cam.view = 'wander';
+    if (held?.on) slide(); held = { id, on: false, from: dist(player.w.n, v.norm(s.feet)), wait: 0, round: 0, step: false, ...s };
+  }
+  /** The ring to draw, if there's one */
+  const ring = () => (held?.ring && !cam.tripod && cam.view !== 'planet' ? { id: held.id, pos: held.feet, size: held.ring } : null);
+  function letGo() { if (!held) return; if (held.on) slide(); held = null; }
+  /** The next view starts from what's on the screen now, and goes to its place from there */
+  function slide() { if (cam.lastPose) glide = { from: cam.lastPose, t: 0 }; }
+  /** The view goes on facing the way the picture was, whatever was holding it */
+  function facingOn() { const p = cam.lastPose; if (p) cam.heading = tangent(v.sub(p.target, p.pos), player.w.n); }
+  const post = (n, low, high, r) => ({ a: surface(n, low), b: surface(n, high), r });
+  // what might stand between you and whoever's held: you, the little one, and the furniture round them. Trees step aside by themselves
+  function around(id) {
+    const L = [post(player.w.n, player.lift + 0.15, player.lift + 1.2, 0.3)]; if (id !== 'hatchling' && hatch.mode !== 'waiting') L.push(post(hatch.w.n, hatch.lift + 0.1, hatch.lift + 0.45, 0.2));
+    if (id === 'angler' || id === 'hatchling') L.push(post(at(D.lantern[0], D.lantern[1]), 0, D.lantern[2], 0.09));
+    if (dist(player.w.n, PLACES.hill) < 11) {
+      if (id !== 'telescope') { const n = HILL.at(...HILL.telescope); L.push(post(n, 0, HILL.pivot, 0.14)); } L.push(post(HILL.at(HILL.lamp[0], HILL.lamp[1]), 0, HILL.lamp[2], 0.09));
+      if (id !== 'birdsong' && !birdsong.home) L.push(post(birdsong.bird.n, 0.15, id === 'button' && button.st.at === 'hat' ? 1.0 : 1.3, 0.28));
+      for (const c of [HILL.chair, HILL.otherChair]) if (!(id === 'button' && button.st.at === 'chair')) L.push(post(HILL.at(c[0], c[1] + 0.28), 0, 0.72, 0.2));
+    }
+    for (const w of WAYMARKS) if (dist(w.n, player.w.n) < 9) { L.push(post(w.n, 0, w.kind === 'sign' ? 2.1 : 1.1, 0.1)); if (w.kind === 'sign') L.push(post(w.n, 0.95, 1.7, 0.5)); }
+    if (id === 'juniper') for (const n of orchard.trunks) L.push(post(n, 0, 1.6, 0.2));
+    return L;
+  }
+  const heldPose = () => { const w = VIEWS.wander; return holdPose({ aim: held.aim, base: held.base }, surface(player.w.n, player.lift + 0.75), { heading: cam.heading, pitch: cam.pitch, zoom: clamp(w.distance / 4.2, 0.45, 1.8) }); };
+  function stepHold(dt) {
+    const was = cam.wasOver; cam.wasOver = cam.override;
+    if (!held) return;
+    const s = subject(held.id), far = s && dist(player.w.n, v.norm(s.feet)); if (!s || cam.view !== 'wander' || opening) { letGo(); return; } Object.assign(held, s);
+    held.from = Math.min(held.from, far); if (far > Math.max(HOLD.far, held.from + 3)) { letGo(); return; }
+    if (was && !cam.override && was !== 'bench') facingOn();      // back from a closer look: stay on the side it left you
+    held.wait = Math.max(0, held.wait - dt); if (!held.on) {
+      if (far < HOLD.near) { held.on = true; slide(); held.step = true; }
+      else if (!held.wait) { const h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, toward(player.w, v.norm(s.feet)), player.w.n) * Math.min(1, dt * (reducedMotion ? 60 : 1.8))); return; } else return;
+    }
+    if (held.wait || cam.override) return;      // your finger has it, or something else does
+    const things = around(held.id), pose = heldPose(), out = turn => { const p = pose.look(turn); return v.add(p.target, v.mul(v.sub(p.pos, p.target), 1.25)); };
+    if (!held.step && !hidden(out(0), [s.face], things)) return;
+    held.step = true; const turn = clearTurn(out, [s.face], things); if (Math.abs(turn) < 0.01) { held.step = false; held.round = 0; return; }
+    if (reducedMotion && !glide) slide();
+    held.round += (Math.sign(turn) * 1.1 - held.round) * Math.min(1, dt * 4); const u = v.norm(held.aim); cam.heading = rotate(tangent(cam.heading, u), u, reducedMotion ? turn : Math.sign(turn) * Math.min(Math.abs(turn), Math.abs(held.round) * dt));
+  }
+  // the faces of whoever's on the bench with you, and the middle of them
+  function sitters() {
+    const mine = surface(player.w.n, player.lift + 0.98), L = [mine]; if (player.perch) L[0] = inGarden([RAIL, SIZE.seat + 0.68, player.perch.side * 0.31]).pos; else L.push(anglerHead());
+    if (['bench', 'garden'].includes(hatch.mode)) L.push(surface(hatch.w.n, hatch.lift + 0.38 * STAGE_SCALE[stageOf(garden.hatched)])); return L;
+  }
+  function seatMiddle() { return player.perch || cam.held === 'garden' ? inGarden([RAIL - 0.1, SIZE.seat + 0.42, 0]).pos : surface(seatPoint([-0.85, 1.2]), 0.78); }
+  /** A drag or the stick while you're sitting: whatever else the view was on, it comes back to the two of you */
+  function lookRound() {
+    const own = player.perch ? 'garden' : 'bench'; if (cam.override === own || onCard) return; birdsong.hush(); angler.toldUntil = -1; gardenerTold = juniperTold = -1;
+    slide(); cam.override = own;
+  }
+  // sitting still, it comes round a little if the rod or the lantern's post is across a face
+  function turnSeat(dt, k) {
+    const p = player.perch ? gardenPose() : benchPose(), tilt = p.high + seat.tilt;
+    if (Math.abs(push.x) + Math.abs(push.y) > 1e-3) seat.still = 0; else seat.still = (seat.still || 0) + dt;
+    seat.turn += push.x * k; seat.turn = Math.atan2(Math.sin(seat.turn), Math.cos(seat.turn)); seat.tilt = clamp(tilt + push.y * k, SEAT.low, SEAT.high) - p.high; seat.zoom = clamp(seat.zoom * Math.exp(push.z * k), SEAT.near, SEAT.back);
+    if (player.perch || seat.still < 0.4 || Math.abs(seat.turn) < 0.5 || cam.override !== 'bench') return;
+    const r = rodSeen || frame.rod, things = [post(at(D.lantern[0], D.lantern[1]), 0, D.lantern[2], 0.08)]; if (r.grip && r.tip) things.push({ a: r.grip, b: r.tip, r: 0.05 });
+    const look = sitters(), eye = turn => seatPose(benchOpens, seatMiddle(), { ...seat, turn: seat.turn + turn }).pos, turn = clearTurn(eye, look, things, { most: 0.8, spare: 0.1 });
+    if (hidden(eye(0), look, things, 0.06)) seat.turn += Math.sign(turn) * Math.min(Math.abs(turn), dt * (reducedMotion ? 9 : 0.35));
   }
   // the two of you on the Moon Garden's bench, from behind and to one side, with the flowers and the meadow beyond
   function gardenPose() {
-    const s = player.perch?.side ?? 1, k = M.scale; return { pos: place(M.frame, 5.1 * k, 2.95 * k, s * 0.7 * k), target: place(M.frame, 0.1 * k, 0.3 * k, -s * 0.08 * k), up: M.frame.u };
+    const s = player.perch?.side ?? 1, k = M.scale; return seatPose({ pos: place(M.frame, 5.1 * k, 2.95 * k, s * 0.7 * k), target: place(M.frame, 0.1 * k, 0.3 * k, -s * 0.08 * k), up: M.frame.u }, seatMiddle(), seat);
   }
   // low, from the path a little to one side of the cushion, with the door and its jamb beyond
   function cushionPose() {
@@ -1792,6 +1879,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     frame.nest = { moment: nestVisit.moment || (heldNest && heldNest !== 'invite' ? (birdsong.home || !MOMENTS[heldNest]?.home ? heldNest : 'out') : birdsong.home || 'out'), strands: strandsOf(garden) };
     frame.button = button.frame(); frame.button.show = frame.birdsong.show;
     frame.orchard = orchard.frame(); frame.player.holding = orchard.held ? 'apple' : null;
+    frame.held = ring();
     frame.action = action();
     frame.hour = visit.hour;
   }
@@ -1800,8 +1888,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   // it's on its tripod it doesn't turn at all
   const push = { x: 0, y: 0, z: 0 };
   function turnBy(dt) {
-    if (Math.abs(push.x) + Math.abs(push.y) + Math.abs(push.z) < 1e-5) return; const k = 1 - Math.exp(-dt * (reducedMotion ? 30 : 9)), V = VIEWS[cam.view];
-    cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, push.x * k); V.pitch = clamp(V.pitch + push.y * k, 0.02, cam.view === 'planet' ? 1.5 : 1.25);
+    if (Math.abs(push.x) + Math.abs(push.y) + Math.abs(push.z) < 1e-5 && !settled()) return; const k = 1 - Math.exp(-dt * (reducedMotion ? 30 : 6)), V = VIEWS[cam.view];
+    if (settled()) { turnSeat(dt, k); for (const a in push) push[a] *= 1 - k; return; }
+    cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, push.x * k); const [low, high] = cam.view === 'planet' ? [0.02, 1.5] : [Math.min(V.pitch, STEADY.low), STEADY.high]; V.pitch = clamp(V.pitch + push.y * k, low, high);
     const lim = cam.view === 'planet' ? [RADIUS * 1.7, RADIUS * 5.7] : [1.2, 9]; V.distance = clamp(V.distance * Math.exp(push.z * k), lim[0], lim[1]); for (const a in push) push[a] *= 1 - k;
   }
   return {
@@ -1812,7 +1901,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     get visit() { return visit; },
     get player() { return player; },
     get camera() { return cam; },
-    setView(name) { if (player.mode !== 'sitting' && !nestVisit.on) cam.view = cam.view === name ? 'wander' : name; return cam.view; },
+    setView(name) { if (player.mode !== 'sitting' && !nestVisit.on) letGo(); if (player.mode !== 'sitting' && !nestVisit.on) cam.view = cam.view === name ? 'wander' : name; return cam.view; },
     /** Standing still, you turn to look at pos (the camera), or back the way you were facing. Gives whether you can: not sitting down, or on the move */
     gaze(pos, dt) {
       if (player.mode !== 'free' || player.auto || player.speed > 0.01) { gazed = null; return player.mode === 'free'; }
@@ -1820,8 +1909,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       else if (gazed) { const was = tangent(gazed, player.w.n); turnToward(player.w, was, dt * 5); if (v.dot(was, player.w.f) > 0.9999) gazed = null; } return true;
     },
     turnCamera(dx, dy) {
-      if (player.mode === 'sitting' || onCard) return;
-      if (!cam.tripod) { push.x += dx; push.y += dy; }
+      if (onCard || cam.tripod) return; if (settled()) lookRound(); if (held) { held.wait = 0.7; held.step = false; } cam.walked = 0; push.x += dx; push.y += dy;
     },
     zoom(f) { if (!cam.tripod) push.z += Math.log(f); },
     // for the scripted performance test: walk toward a place at full push
@@ -1833,8 +1921,10 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       if (visit.testLeg === 'shore' && dist(player.w.n, shore) < 0.6) visit.testLeg = 'hill';
       return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
     },
-    birdsong, orchard, button, speak, spoken, nestVisit,
+    birdsong, orchard, button, speak, spoken, nestVisit, letGo, rodAt(grip, tip) { rodSeen = { grip, tip }; },
+    /** Who or what the camera has hold of, by the name it's tapped by, or null */
+    get held() { return held?.id || null; },
     get stage() { return stageOf(garden.hatched); },
-    debug: { talkFrom: (side, far) => { talk0.side = side; talk0.far = far; }, get talkSide() { return talk0.side; }, OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, orchard, offers: () => personalChoices(), quirk: kind => { visit.pagesFound = 0; startQuirk(kind); }, respond: () => { if (hatch.q) hatch.q.t = Math.max(hatch.q.t, 1); respondQuirk(); }, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
+    debug: { talkFrom: (side, far) => { talk0.side = side; talk0.far = far; }, get talkSide() { return talk0.side; }, get seat() { return seat; }, faces: () => sitters(), get hold() { return held; }, OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, orchard, offers: () => personalChoices(), quirk: kind => { visit.pagesFound = 0; startQuirk(kind); }, respond: () => { if (hatch.q) hatch.q.t = Math.max(hatch.q.t, 1); respondQuirk(); }, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
   };
 }

@@ -1615,3 +1615,17 @@ Test room, "The Nest": **She asks you in** and **The door opening again, as you 
 - **Not known:** how it looks and runs on a phone. It has only been drawn in a desktop browser, in software.
 
 Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade.js` and the look is in `game/src/render/marmalade.js`.
+
+## D-158 · The camera keeps hold of someone
+
+**December 27, 2026. Built at Serena's word ("complete the next phase which is 2.4"), from D-089 and D-106. Waiting for her to try it.**
+
+- **Holding on.** A tap on any of the people, your little one, Button, the telescope or a flower you've grown still does what it did, and the view now stays with them as well. It stands back as far as it needs to so you're both in the picture. Drag to circle them, pinch to come closer. A tap on the ground or the sky lets go, and so does walking about seven metres off, sitting down or going indoors.
+- **The ring** is running stitch in gold wool. It goes away in Photo mode, and while Button flies or sits on her hat.
+- **A clear view.** If you, the little one, a chair or a post is across their face, the view steps round to the nearer clear side and stays there. It never does while your finger is turning it. Trees still fade. So you never fade yourself, which the design had left open.
+- **Nobody held.** The same drag turns the view about a quarter less than before, and it takes longer to settle. It tilts only so far down or up. It waits about a second after you set off before drifting behind you, and it no longer spins when you walk toward it.
+- **Sitting.** The bench opens on the same view of the water. Drag or use the stick to go right round. From the pond side it stands further back to fit all of you in. If the Angler's rod is across a face, the view shifts until it isn't.
+- **Only Stand up gets you up,** on the dock's bench, the Moon Garden's and the chairs by the fire. This replaces "or just walk" in D-145. A tap on something you'd have to walk to does nothing while you sit. **Go inside** in the bottom bar still takes you home.
+- **Claude's addition:** from the dock's bench you can tap the frog and lean in to look without getting up. The view comes back by itself.
+- **Indoors** the camera still can't go behind the fireside chairs, because the house is open only at the front.
+- **Not known:** how the drag speed feels under a real thumb. The numbers are in `HOLD`, `STEADY` and `SEAT` in `game/src/core/hold.js`, and `SLOWER` in `game/src/app/main.js`.

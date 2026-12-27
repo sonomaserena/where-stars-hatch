@@ -218,6 +218,17 @@ export function rugMesh() {
   return mb.finish();
 }
 
+// The ring under whoever the camera has hold of (D-089): running stitch in thick gold wool, as if somebody had sewn round their feet. One metre
+// across the middle of it from side to side is two of its own units, so it's set to the size of whoever's standing in it
+export function holdRingMesh(stitches = 18) {
+  const mb = new MeshBuilder(), gold = hex('#f3c667'), pale = hex('#ffe7b0');
+  for (let i = 0; i < stitches; i++) {
+    const a = i / stitches * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), fr = { o: [c, 0, s], r: [-s, 0, c], u: [0, 1, 0], f: [c, 0, s] };
+    ellipsoid(mb, fr, [0, 0.03, 0], [0.115, 0.05, 0.05], i % 2 ? gold : mix(gold, pale, 0.45), 10);
+  }
+  return mb.finish();
+}
+
 // ---------- growing up (design 5) ----------
 // A wing bud (design 5; CH-34's "wing buds, folded"): a small folded wing of four almond feathers fanned
 // from the shoulder blade, each in the person's colour softened toward cream felt, with a deeper edge and

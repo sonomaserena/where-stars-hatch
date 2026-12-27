@@ -142,7 +142,8 @@ export function createRooms({ fov = 50 } = {}) {
     moment(dt, input, aspect) {
       shape = aspect; const ix = input.x || 0, iy = input.y || 0; let mag = Math.min(1, Math.hypot(ix, iy)), dir = null, most = Infinity;
       if (w.bed) { if (mag > 0.6 && !w.bed.out) up(); }
-      else if (mag > 0.15) { if (w.seat) stand(); auto = null; cam.leave(); const h = cam.yaw, x = Math.cos(h) * ix - Math.sin(h) * iy, z = -Math.sin(h) * ix - Math.cos(h) * iy, l = Math.hypot(x, z); dir = [x / l, z / l]; }
+      else if (mag > 0.15 && w.seat) cam.turn(ix * 1.2 * dt, -iy * 0.5 * dt);      // sat by the fire the stick turns the view, as on every seat (D-106)
+      else if (mag > 0.15) { auto = null; cam.leave(); const h = cam.yaw, x = Math.cos(h) * ix - Math.sin(h) * iy, z = -Math.sin(h) * ix - Math.cos(h) * iy, l = Math.hypot(x, z); dir = [x / l, z / l]; }
       else if (auto && !w.seat) {
         if (w.floor === 'stair' && auto.way[0]?.p && auto.way[1]?.climb) auto.way.shift(); const n = auto.way[0]; mag = 1;
         if (!n) { const t = auto.then; auto = null; t?.(); }
@@ -176,6 +177,7 @@ export function createRooms({ fov = 50 } = {}) {
     },
     /** Does it. 'out' comes back for the page to see to */
     act(id) {
+      if (w.seat && id !== 'room:stand' && !id.startsWith('nook:')) return null;      // only "Stand up" gets you up
       if (id === 'room:out') { if (near(DOOR, 0.8)) return 'out'; go(...DOOR, 'ground', () => { R.leaving = true; }); } else if (id === 'room:bed') { if (w.floor === 'loft' && near(BEDSIDE, 0.12)) lieDown(); else go(...BEDSIDE, 'loft', lieDown); } else if (id === 'room:up') up(); else if (id === 'room:stand') stand(); else if (id === 'room:stairs') w.floor === 'loft' ? go(1.55, 1.15, 'ground') : go(-0.2, -1.12, 'loft');
       else if (id.startsWith('room:sit')) { const i = +id.slice(8); if (near(chairs[i].front, 0.35)) sit(i); else go(...chairs[i].front, 'ground', () => sit(i)); } else if (id === 'nook:') cam.leave(); else if (id.startsWith('nook:')) cam.look(id.slice(5)); return null;
     },
@@ -183,7 +185,7 @@ export function createRooms({ fov = 50 } = {}) {
     targets: () => w.bed ? [] : [...(w.floor === 'loft' ? [{ id: 'room:bed', centre: toWorld(B.at[0], L.deck + 0.45, B.at[2]), radius: 0.6 }] : []), { id: 'room:out', centre: toWorld(0, 1.0, 3.6), radius: 0.35 }, ...chairs.map((c, i) => ({ id: 'room:sit' + i, centre: toWorld(c.x, 0.5, c.z), radius: 0.36 })), { id: 'room:stairs', centre: toWorld(2.95, 1.0, 0.35), radius: 0.55 }],
     /** ray: { o, d } in the world. Walks to the board under a tap, on whichever floor it lands on */
     tapFloor(ray) {
-      if (w.bed) return false;
+      if (w.bed || w.seat) return false;
       const o = v.sub(ray.o, F.o), h = v.dot(o, F.u) - PLAN.up, dn = v.dot(ray.d, F.u); if (dn > -1e-3) return false; const hit = y => { const t = (y - h) / dn, p = v.add(o, v.mul(ray.d, t)); return [v.dot(p, F.r), v.dot(p, F.f)]; };
       const a = hit(L.deck); if (h > L.deck && a[1] < L.edge && Math.hypot(...a) < 3.3) { go(...a, 'loft'); cam.leave(); return true; } const b = hit(0); if (Math.hypot(...b) > 3.7) return false; go(...b, 'ground'); cam.leave(); return true;
     },

@@ -18,7 +18,7 @@ import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, twigMesh, strapButtonMesh, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
+import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, twigMesh, strapButtonMesh, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END } from '../core/content.js';
@@ -341,6 +341,7 @@ async function begin(g) {
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
   player.attach(CARRY.apple.bone, parts.heldApple, CARRY.apple.at); parts.heldApple.local(null, null, [CARRY.apple.scale, CARRY.apple.scale, CARRY.apple.scale]); parts.carry = 0;
   parts.telescope = R.node(telescopeMesh(), 'prop');
+  parts.ring = R.node(holdRingMesh(), 'felt'); parts.ring.entity.render.castShadows = false; parts.ring.show(false); parts.ringIn = 0;
   // the sculpted creature of the family the two charts chose (D-016, D-024), as its stage's model; if anything
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
@@ -692,6 +693,12 @@ function expecting(f, dt) {
 // Indoors nothing out in the garden is on the screen. The first frame in there puts it all away, and after that it's left alone (D-140)
 let gardenAway = false;
 const ABED = [['UpperArm.L', [0, 0, 1], 28], ['UpperArm.R', [0, 0, 1], -28], ['Head', [0, 1, 0], 22]];
+/** The stitched ring under whoever the camera has hold of. It opens out from their feet and draws in again, and it isn't in photographs */
+function drawRing(f, dt) {
+  const P = parts, h = !indoors && !photo?.on ? f.held : null; if (h) { if (P.ringFor !== h.id) P.ringIn = 0; P.ringFor = h.id; P.ringAt = h; } else if (!P.ringAt) return;
+  P.ringIn = reduced() || photo?.on || indoors ? (h ? 1 : 0) : Math.min(1, Math.max(0, P.ringIn + (h ? dt / 0.35 : -dt / 0.2))); P.ring.show(P.ringIn > 0.01); if (P.ringIn <= 0) { P.ringAt = P.ringFor = null; return; }
+  const { pos, size } = P.ringAt, n = v.norm(pos), side = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], k = size * smooth(P.ringIn); P.ring.set(v.add(pos, v.mul(n, 0.012)), basisQuat(n, tangent(side, n)), [k, 0.4, k]);
+}
 function draw(f, dt = 1 / 60) {
   if (photo) f = photo.light(f, dt);
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
@@ -717,6 +724,7 @@ function draw(f, dt = 1 / 60) {
   if (P.button) drawButton(f.button);
   if (!P.moves) { P.knitting.show(herSeen && Bd.held === 'knit'); P.book.show(herSeen && Bd.held === 'book'); }
   if (!away) P.telescope.set(f.telescope.pos, f.telescope.quat);
+  drawRing(f, dt);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
   const H = f.hatchling, S = standIn(H.stage), hs = H.scale.map(x => x * S);   // a stand-in hatchling is drawn bigger for the stage it stands in for
   P.hatch.set(H.pos, H.quat, hs);
@@ -883,7 +891,7 @@ function drawAngler(f, dt) {
   him.play(A.clip, 1, timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
   him.live(dt, { lively, act: { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw } });
   const want = A.clip === 'Button' ? 1 : 0; P.rodDown = fresh ? want : P.rodDown + clamp(want - P.rodDown, -dt * 2.2, dt * 2.2);
-  const rod = rodAt(him.bone(ROD.bone), A, P.rodDown), k = smooth(P.rodDown); P.rod.set(rod.pos, rod.quat);
+  const rod = rodAt(him.bone(ROD.bone), A, P.rodDown), k = smooth(P.rodDown); P.rod.set(rod.pos, rod.quat); game.rodAt(rod.pos, rod.tip);      // so the view from the bench can keep it off people's faces
   const up = v.norm(A.pos), snag = him.bone(BUTTON_AT.bone, BUTTON_AT.p).pos, hang = corkAt(snag, A);
   const cork = v.lerp(f.rod.float, hang, k); P.float.set(cork, f.rod.floatQuat, [0.7, 0.7, 0.7]); P.dangle.show(k > 0.5);
   // one line all the way: tip to cork, or tip to button and on down to the cork
@@ -1481,7 +1489,7 @@ function bindInput() {
   // calm camera gestures (founder test, P3-04A): a 12 px dead zone, an 8% pinch threshold; a short
   // touch that barely moves is a tap on whatever is under the finger
   const touches = new Map(); let pinch = null, holdTimer = 0;
-  const DEAD = 12, TURN = 0.0045, TILT = 0.003;
+  const DEAD = 12, TURN = 0.0045, TILT = 0.003, SLOWER = 0.72;      // with nobody held and nowhere to sit, it turns less for the same finger (D-089)
   canvas.addEventListener('pointerdown', e => {
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), live: false, tap: touches.size === 0, left: e.pointerType === 'touch' && e.clientX < innerWidth / 2 });      // indoors the left thumb walks and the right one looks
     for (const t of touches.values()) { t.sx = t.x; t.sy = t.y; t.live = false; if (touches.size > 1) t.tap = false; }
@@ -1495,7 +1503,7 @@ function bindInput() {
     const px = t.x, py = t.y; t.x = e.clientX; t.y = e.clientY;
     if (touches.size === 1) {
       if (!t.live) { if (Math.hypot(t.x - t.sx, t.y - t.sy) < DEAD) return; t.live = true; t.tap = false; t.lead = lead(3); t.lead.start(t.x, t.y); return; }
-      if (indoors && t.left) return; const m = t.lead.pull(t.x, t.y); if (!m) return; if (indoors) rooms.cam.turn(m[0] * TURN, m[1] * TILT); else game.turnCamera(m[0] * TURN, m[1] * TILT);
+      if (indoors && t.left) return; const m = t.lead.pull(t.x, t.y); if (!m) return; if (indoors) rooms.cam.turn(m[0] * TURN, m[1] * TILT); else { const k = game.held || game.player.mode === 'sitting' ? 1 : SLOWER; game.turnCamera(m[0] * TURN * k, m[1] * TILT * k); }
     } else if (touches.size === 2) {
       const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
       if (!pinch) { pinch = { start: d, last: d, live: false }; return; }
@@ -1587,7 +1595,7 @@ function tapAt(x, y) {
   if (photo.tapped(x / innerWidth, y / innerHeight)) return;
   // indoors one tap walks somewhere or sits you down, and two look closely at a thing, so the first waits a moment to see if there's a second
   if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
-  const hit = pickAt(x, y); if (hit) game.tap(hit.id);
+  const hit = pickAt(x, y); if (hit) game.tap(hit.id); else game.letGo();      // the ground, or the sky: the camera lets go of whoever it had
 }
 function openMenu() {
   writeSave();
