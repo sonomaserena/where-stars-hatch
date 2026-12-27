@@ -4,24 +4,28 @@ The Moonveil Dragon, last because it's the hardest: frills, wings and a silk tai
 
 Each clip is 10 seconds at 360p, 10 credits, 60 in all. Attach the one picture it names, from [this folder](CH-33-axolotl-bloom-uploads/), then paste the whole prompt. Attach nothing else.
 
+**New pictures, December 27, 2026.** The first ones were cut from the turnaround sheet, which draws four frills on each side in the front, side and flying views. The plan, the first approved sheet and these prompts all have three. The sheet also starts the tail at the neck in the back view, and leaves a long stretch of body behind the hind legs in the side view. These are [helper pictures](../../design/decisions.md#d-133--helper-pictures-from-elevenlabs) made from the sheet with ElevenLabs, from [these inputs](../../experiments/axolotl-bloom-views/inputs/). They have three frills on each side, the hind legs under the hips and the tail growing from the rump. The axolotl now faces left in the side and flying views, so that the sage wing is on its left, as in the front and back. The sheet itself is unchanged.
+
+For the build, take the number of frills, the wings' places, the hips and the tail's root from these pictures, once Serena approves them. Use the expression sheet only for faces.
+
 ## 1. Walking
 
 The land walk, and how much of the tail trails behind. **Picture:** `side`
 
 > Make one new video with Omni Flash: 10 seconds, wide 16:9, 360p, one version. The video starts in exactly the pose in the attached picture.
 >
-> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin.
+> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, it has two rounded see-through wings like silk fins. The near one is sage green with a gold crescent. The lavender one is on the far side, hidden in this view. It has one long, flowing pink silk tail fin, which grows from its rump, never from its neck.
 >
 > What happens:
-> 1. The axolotl sits in profile, facing right, and breathes for one second.
-> 2. It gets up onto all four legs and walks to the right across the empty floor: at least four slow, smooth steps. The wings stay half folded along its back.
+> 1. The axolotl sits in profile, facing left, and breathes for one second.
+> 2. It gets up onto all four legs and walks to the left across the empty floor: at least four slow, smooth steps. The wings stay half folded along its back.
 > 3. The long tail fin slides along behind it in one soft wave, always a little later than the body.
 > 4. It stops. The frills swing forward and settle, then the wings, and the tail last.
 > 5. It stands still in profile.
 >
 > The animation is fluid and lifelike, 24 new positions every second, with soft, natural motion blur. The axolotl moves like something under water, slow and graceful, even in the air. The frills, wings and tail follow the body late, like silk, and settle one after another.
 >
-> In every frame the axolotl has exactly six frills on its head, three on each side, two wings on its back, four legs and one tail fin. The frills and wings never join together. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
+> We see the axolotl from the side for the whole video, so in every frame we see exactly three frills, one wing and one tail fin. The other three frills and the other wing stay hidden on its far side. It has four legs. The frills and wings never join together. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
 >
 > Plain warm cream background and floor, with a soft shadow under the character. Soft, even light. The camera doesn't move or zoom. One continuous shot with no cuts or fades. All of the axolotl stays inside the picture, with space above and on both sides. No other characters. No speech, no music, no text.
 
@@ -31,7 +35,7 @@ How the wings open, close and hang from the back, without a risky full turn. **P
 
 > Make one new video with Omni Flash: 10 seconds, wide 16:9, 360p, one version. The video starts in exactly the pose in the attached picture.
 >
-> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin.
+> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin, which grows from its rump, never from its neck.
 >
 > What happens:
 > 1. The axolotl sits with its back to us, both wings open.
@@ -52,7 +56,7 @@ The wingbeat, repeated enough times to trust. **Picture:** `flying`
 
 > Make one new video with Omni Flash: 10 seconds, wide 16:9, 360p, one version. The video starts in exactly the pose in the attached picture.
 >
-> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin.
+> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin, which grows from its rump, never from its neck.
 >
 > What happens:
 > 1. The axolotl is already in the air, drifting a little above the floor, facing the way it does in the picture.
@@ -72,7 +76,7 @@ Lifting off and landing. **Picture:** `front`
 
 > Make one new video with Omni Flash: 10 seconds, wide 16:9, 360p, one version. The video starts in exactly the pose in the attached picture.
 >
-> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin.
+> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin, which grows from its rump, never from its neck.
 >
 > What happens:
 > 1. The axolotl sits facing us, wings open.
@@ -93,7 +97,7 @@ How each face arrives and leaves. The sheet already has the faces themselves. **
 
 > Make one new video with Omni Flash: 10 seconds, wide 16:9, 360p, one version. The video starts in exactly the pose in the attached picture.
 >
-> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin.
+> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin, which grows from its rump, never from its neck.
 >
 > What happens:
 > 1. The axolotl looks at us with a small, calm smile and breathes softly for one second.
@@ -115,7 +119,7 @@ The folding wings and the resting shape. **Picture:** `front`
 
 > Make one new video with Omni Flash: 10 seconds, wide 16:9, 360p, one version. The video starts in exactly the pose in the attached picture.
 >
-> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin.
+> The character is a grown axolotl with fin-shaped wings in a computer-animated family film. The axolotl is long, soft and cuddly, pink all over like brushed felt, with a cream chest and tummy and four sturdy legs with rounded, webbed paws. It has no scales, horns or claws. It has a broad, low, smiling face, rosy cheeks with tiny lavender freckles, solid dark oval eyes with one small highlight, no white around them and no eyelashes, and six soft pink frills around its head, three on each side, long and flowing like silk petals with thin gold edges. On its upper back, well behind the frills, are two rounded see-through wings like silk fins, one on each side, one sage green and one lavender, each with a gold crescent. It has one long, flowing pink silk tail fin, which grows from its rump, never from its neck.
 >
 > What happens:
 > 1. The axolotl blinks slowly, and its frills begin to droop.
