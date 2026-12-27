@@ -16,7 +16,7 @@ export const COTTAGE_CLOTHS = ['MAT_FELT_BODY', 'MAT_WOOD_PAINTED', 'MAT_WOOD_PL
 // layers: which layers to draw in, if not the everyday one. air: the layer smoke goes in. tint: takes green out of the lamplight, for the garden, which turns amber to lemon
 export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, layers = null, air = null, tint = [1, 1, 1], clip = null, post: stand = null }) {
   // every cloth is remembered with how it was made, so the roof's can be made again as ones that thin away
-  const dyed = new Map(), sew = make; make = (id, o) => { const m = sew(id, o); dyed.set(m, [id, o]); return m; };
+  const dyed = new Map(), fades = new Map(), sew = make; make = (id, o) => { const m = sew(id, o); dyed.set(m, [id, o]); return m; };
   const device = app.graphicsDevice, S = shapes.spec, root = new pc.Entity('the cottage'), G = {}, seasons = {}, smoke = [], pieces = [], wanted = []; parent.addChild(root);
   let now = {}, level = 0, open = 0, lift = 0, mail = { flag: 0, door: 0 }, ajar = 0, peek = 0, clock = 0, rooms = false, built = false, faded = 1, thin = null;
   const E = (name, parent = root, at = [0, 0, 0]) => { const e = new pc.Entity(name); e.setLocalPosition(...at); parent.addChild(e); return e; };
@@ -144,9 +144,20 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
     show({ state = 'day', season = 'summer', lifted = false, opened = false, bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, roofless = false } = {}) { now = { state, season, lifted, opened, bare, waiting, mailbox, washroom, cupboard, ajar, roofless }; dressed(now); if (thin) thinned(); },
     /** how much detail to draw: 0 close by, 3 far off */
     weight(k) { if (k !== level) { level = k; wanted.length = 0; for (const t of pieces) t.aim(k); } }, get level() { return level; },
-    /** The roof, thinned away to nothing (0) or whole (1), for looking down into the rooms. null: it's an ordinary roof again, which is quicker to draw. */
+    /** null outdoors, 1 whole, 0 gone. Only a partial roof needs the shader with discard. */
     fade(k) {
-      if (k === faded && !!thin === (k !== null)) return; if (k === null) { if (thin) for (const t of pieces) if (t.thinned) { t.thinned = false; t.wear(t.material); } thin = null; faded = 1; } else { thin ||= new Map(); faded = k; thinned(); for (const m of thin.values()) m.setParameter('uMelt', k); }
+      const next = k ?? 1;
+      if (next === faded && G.roof.enabled === (next > 0.01 && !now.roofless)) return;
+      faded = next;
+      if (faded > 0.01 && faded < 1) {
+        // Reuse these cloths across zooms and visits. The felt library retains every material made.
+        thin = fades;
+        thinned();
+        for (const m of thin.values()) m.setParameter('uMelt', faded);
+      } else if (thin) {
+        for (const t of pieces) if (t.thinned) { t.thinned = false; t.wear(t.material); }
+        thin = null;
+      }
       G.roof.enabled = faded > 0.01 && !now.roofless; for (const n of ['panesRoof', 'skylight', 'moons']) for (const t of pieces) if (t.name === n) t.e.enabled = faded > 0.5;
     },
     step(dt, camera, snap, quiet) {
