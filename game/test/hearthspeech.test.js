@@ -9,7 +9,7 @@ test('each speaker has a distinct clip and every contour changes the reading', (
   assert.deepEqual(manifest.map(x => x.key), [...residents, ...animals]);
   const sources = JSON.parse(readFileSync(new URL('bases/sources.json', files)));
   const groups = {
-    feminine: ['birdsong', 'gardener', 'juniper', 'clover', 'mothkeeper'],
+    feminine: ['birdsong', 'gardener', 'juniper', 'clover', 'mothkeeper', 'mallow'],
     'soft-tenor': ['angler', 'bramble', 'peregrine', 'fern', 'nettle'],
     neutral: ['cartographer'],
   };

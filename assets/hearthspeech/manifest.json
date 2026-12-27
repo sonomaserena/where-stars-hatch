@@ -3,13 +3,13 @@
     "id": "01-angler",
     "key": "angler",
     "base": "soft-tenor",
-    "gain": 0.047315
+    "gain": 0.02541
   },
   {
     "id": "02-mrs-birdsong",
     "key": "birdsong",
     "base": "feminine",
-    "gain": 0.06166
+    "gain": 0.030903
   },
   {
     "id": "03-button",
@@ -22,74 +22,67 @@
       "igrR79s4PjFE4ucxZgfF",
       "FGsbTokLl3g0yBtxhoqF"
     ],
-    "gain": 0.160325
+    "gain": 0.080353
   },
   {
     "id": "17-gardener",
     "key": "gardener",
     "base": "feminine",
-    "gain": 0.053088
+    "gain": 0.026607
   },
   {
     "id": "18-cartographer",
     "key": "cartographer",
     "base": "neutral",
-    "gain": 0.038459
+    "gain": 0.019275
   },
   {
     "id": "19-mothkeeper",
     "key": "mothkeeper",
     "base": "feminine",
-    "gain": 0.047315
+    "gain": 0.023714
   },
   {
     "id": "20-juniper",
     "key": "juniper",
     "base": "feminine",
-    "gain": 0.039355
+    "gain": 0.019724
   },
   {
     "id": "21-bramble",
     "key": "bramble",
     "base": "soft-tenor",
-    "gain": 0.04217
+    "gain": 0.021135
   },
   {
     "id": "22-mallow",
     "key": "mallow",
-    "prompt": "Sweet slow plush pillowy rounded coo. One expressive fantasy creature utterance, two wordless syllables, tactile felt texture. Under one second. Dry close mic. No speech, music or ambience.",
-    "selected": "4Quch9y7I9Pfmtw7DdjX",
-    "takes": [
-      "L07s7Nn3FFtBR6pg7A7T",
-      "rKOjTKgIuHFhlyLqWJo7",
-      "4Quch9y7I9Pfmtw7DdjX",
-      "T2ymD6FrS06clf7P9beq"
-    ],
-    "gain": 0.123027
+    "base": "feminine",
+    "gain": 0.020184
   },
   {
     "id": "23-clover",
     "key": "clover",
     "base": "feminine",
-    "gain": 0.05188
+    "gain": 0.026002
   },
   {
     "id": "24-peregrine",
     "key": "peregrine",
     "base": "soft-tenor",
-    "gain": 0.047863
+    "gain": 0.023442
   },
   {
     "id": "25-fern",
     "key": "fern",
     "base": "soft-tenor",
-    "gain": 0.042658
+    "gain": 0.02138
   },
   {
     "id": "26-nettle",
     "key": "nettle",
     "base": "soft-tenor",
-    "gain": 0.051286
+    "gain": 0.025704
   },
   {
     "id": "27-wisp",
@@ -102,7 +95,7 @@
       "6GilRnyaHr6Js7yEUwgd",
       "sei6oxt8rkl6bE4jKE66"
     ],
-    "gain": 0.048417
+    "gain": 0.024266
   },
   {
     "id": "fox",
@@ -115,7 +108,7 @@
       "gDWpqX1wTeNay4wRVk2L",
       "FUirE18nmt9Yb7bSBeV3"
     ],
-    "gain": 0.064565
+    "gain": 0.032359
   },
   {
     "id": "bear",
@@ -128,7 +121,7 @@
       "d0snmi0JZS13GCf8n5qM",
       "N8YOmb3NDBctlco7rhAX"
     ],
-    "gain": 0.063096
+    "gain": 0.031623
   },
   {
     "id": "bunny",
@@ -141,7 +134,7 @@
       "yRHtnCHfOYhs3MxB2JG5",
       "McTLJuKw8PZXfWKOmYSq"
     ],
-    "gain": 0.053703
+    "gain": 0.026915
   },
   {
     "id": "axolotl",
@@ -154,6 +147,6 @@
       "J5VglVblSeGZIOYAfQ4q",
       "GEZjLiplCLlN6Yt5s8lP"
     ],
-    "gain": 0.093325
+    "gain": 0.046774
   }
 ]
