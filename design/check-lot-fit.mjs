@@ -89,6 +89,7 @@ for (const key of Object.keys(SITES)) {
     workshop: [[0, -1.3, 1.6, 1, 0]],
     whisperingGrove: [[0, -1.65, 1.3, 0.8, 0]],
     // Both possible blanket positions are reserved. Only one blanket appears at a time.
+    railway: [[0, -1.05, 2.15, 0.38, 0]], // Combined portal shells and track bed
     farMeadow: [
       [0, -1.85, 0, 0, 0.75],
       [-1.85, -1.85, 0.9, 0.9, 0],
@@ -114,10 +115,32 @@ for (const key of Object.keys(SITES)) {
   function clearance([x, z, w, h, d], [X, Z, W, H, D]) {
     return Math.hypot(Math.max(0, Math.abs(x - X) - w - W), Math.max(0, Math.abs(z - Z) - h - H)) - d - D;
   }
+  if (key === 'railway') {
+    // Straight, level blockout. Clip only behind the portal faces.
+    const body = 0.5 + 2 * 0.38 + 2 * 0.04;
+    const visible = 2 * 1.55;
+    const speed = (visible + body) / 45;
+    const side = (0.44 - 0.3) / 2,
+      top = 0.5 - 0.38;
+    assert(side >= 0.06 && top >= 0.1 && body < visible, 'Train and portal fit');
+    assert(1.95 > visible / 2 && 1.95 < shapes[0][2], 'Hidden clip plane');
+    // From P the two speakers can mask the mouths. Test a second voluntary viewing point.
+    for (const sign of [-1, 1]) {
+      const ray = segment(at(0, 0.35), at(sign * 1.55, -1.05));
+      assert(
+        ray.every((p) => minGap(p, blockers) > 0.5 && marks.slice(0, 2).every((m) => dist(m, p) > 0.8)),
+        'Lookout to portal sightline',
+      );
+    }
+    console.log('Railway length, speed, side and top margins', body, speed, side, top);
+  }
   if (key === 'farMeadow') {
     // A separate performance pose replaces the conversation pose at A.
     const sweep = [-1.7, 0.5, 0, 0, 0.9];
-    assert(shapes.every((s) => clearance(sweep, s) > 0.2), 'Lute and picnic clearance');
+    assert(
+      shapes.every((s) => clearance(sweep, s) > 0.2),
+      'Lute and picnic clearance',
+    );
     assert(clearance(sweep, [0, 2.5, 0.5, 2.5, 0]) > 0.25, 'Lute and approach');
     assert(minGap(at(sweep[0], sweep[1]), blockers) > sweep[4], 'Lute and scenery');
   }
