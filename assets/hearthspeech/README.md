@@ -9,7 +9,7 @@
 | 0:12 | Mallow, Clover, Peregrine, Fern, Nettle, Wisp |
 | 0:21 | Fox, bear, bunny, axolotl |
 
-Serena's Garden playtest superseded the first reel approval. See the [revised brief](../../design/hearthspeech-voice-pass.md) and Pilcrow #r2mwlh. The third pass awaits listening on iPhone Safari. In Test room → Hearthspeech, choose Voice and Feeling or Call, then Listen.
+Serena's Garden playtest superseded the first reel approval. See the [revised brief](../../design/hearthspeech-voice-pass.md) and Pilcrow #r2mwlh. Serena confirmed that pass three works for her and approved deployment. The private Garden was already running this mix at `ed60971f` (build `game-fdb7ee9f00`). In Test room → Hearthspeech, choose Voice and Feeling or Call, then Listen.
 
 The [ElevenLabs flow](https://elevenlabs.io/app/flows/2k7fYorCZAURIHL02prd) holds the original Sound Effects v2 takes. The three cropped mono masters and their prompts and take IDs are in `bases/`. Twelve residents use those masters. Button, Wisp and the four animals retain their original files and take IDs.
 
