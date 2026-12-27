@@ -13,3 +13,4 @@ python3 -c "h=open('page.html').read();open('dist/index.html','w').write(h);open
 bash moon-garden/check.sh
 bash moon-garden/build.sh
 bash gardener/build.sh
+bash juniper/build.sh
