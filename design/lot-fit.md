@@ -32,7 +32,7 @@ These estimates use the shorter direction around the loop, then the planned spur
 
 The larger cases recompute the loop curves and home bend in memory with the same angular landmarks and speeds. They exclude scenery generation and spur refitting. A larger sphere adds daily walking and increases the area to dress. First try a Bakery errand, a longer walk to the Workshop and a full circuit without jogging. If distant places still reveal themselves together from the normal camera, compare an 18 m prototype before committing to a resize. Keep an eye on the Railway beside the Moon Garden, where the reserved apron gap is just 0.32 m.
 
-## Seven footprint checks
+## Eight footprint checks
 
 Local metres, with +z toward the first turn. Keep the 1.70 m reference doll beside the actual rig for comparison. Each packet gives coordinates. The following are calculated bounds for the listed shapes. The outer margin subtracts the ground bounds from the reserved radius, conservatively using flat coordinates.
 
@@ -45,6 +45,7 @@ Local metres, with +z toward the first turn. Keep the 1.70 m reference doll besi
 | [Mushroom Hollow](build-packets/05-mushroom-hollow.md) | 3.056 | 0.344 | Rounded log ends behind separate ring and stump. The 0.13 gap between them is for scenery only. |
 | [Moonmirror](build-packets/06-moonmirror.md) | 2.668 | 0.932 | Raised seat only. The flush ring reaches 2.827 and leaves 0.087 to the seat. |
 | [Nettle’s Gate](build-packets/07-nettles-gate.md) | 2.440 | 0.960 | Wall and box set the limit. Check the 0.40 m retreat radius with the full coat and both chairs. |
+| [Far Meadow](build-packets/08-far-meadow.md) | 3.889 | 1.111 | Alternative blanket positions. Test the 0.90 lute sweep off the approach and check the crown separately. |
 
 For the Bakery the original rear alignment put a body corner at 4.17. Moving the threshold to z = 1.15 and moving A, B and P together retains full scale. End the public walk at the door. Allow for curved ground under flat floors. At 3.50 tangent metres the bare sphere falls about 0.39 below a centre tangent plane. Fit foundations to sampled ground and blend the approach without a floating step.
 

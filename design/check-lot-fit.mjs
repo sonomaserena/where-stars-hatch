@@ -88,6 +88,12 @@ for (const key of Object.keys(SITES)) {
     ],
     workshop: [[0, -1.3, 1.6, 1, 0]],
     whisperingGrove: [[0, -1.65, 1.3, 0.8, 0]],
+    // Both possible blanket positions are reserved. Only one blanket appears at a time.
+    farMeadow: [
+      [0, -1.85, 0, 0, 0.75],
+      [-1.85, -1.85, 0.9, 0.9, 0],
+      [1.85, -1.85, 0.9, 0.9, 0],
+    ],
     nettlesGate: [
       [0, -1.05, 1.92, 0.22, 0], // Gate, posts and hedge
       [-0.82, -0.54, 0.24, 0.21, 0], // Path chair
@@ -107,6 +113,13 @@ for (const key of Object.keys(SITES)) {
   }
   function clearance([x, z, w, h, d], [X, Z, W, H, D]) {
     return Math.hypot(Math.max(0, Math.abs(x - X) - w - W), Math.max(0, Math.abs(z - Z) - h - H)) - d - D;
+  }
+  if (key === 'farMeadow') {
+    // A separate performance pose replaces the conversation pose at A.
+    const sweep = [-1.7, 0.5, 0, 0, 0.9];
+    assert(shapes.every((s) => clearance(sweep, s) > 0.2), 'Lute and picnic clearance');
+    assert(clearance(sweep, [0, 2.5, 0.5, 2.5, 0]) > 0.25, 'Lute and approach');
+    assert(minGap(at(sweep[0], sweep[1]), blockers) > sweep[4], 'Lute and scenery');
   }
   if (key === 'nettlesGate') {
     // Sweep a 0.40 m body radius from A around the hedge to the garden chair.
