@@ -94,14 +94,22 @@ Neither the Nest nor the marmalade has been timed on its own.
 
 **Checked against 2.4.** In Node on a cloud computer, the game's own sums took 0.04 to 0.05 ms a picture before and after 2.4, standing, walking, beside the Angler and on the bench. So the camera sums aren't the cause. What the stitched ring costs to draw on the phone wasn't measured.
 
-**First thing next time:** repeat the test on a cool phone, with Low Power Mode off and nothing recording, before changing any code. If it's still slow, compare builds from before and after the Nest and the marmalade, each from a cool start. Then ask why the picture hadn't softened (`game/src/core/pace.js`) at these speeds.
+**First thing next time:** update the test (step 1 under [Order](#order)). Then repeat it on a cool phone, with Low Power Mode off and nothing recording, before changing how the game draws. If it's still slow, compare builds from before and after the Nest and the marmalade, each from a cool start. Then ask why the picture hadn't softened (`game/src/core/pace.js`) at these speeds.
 
 ## Order
 
-1. **People in the garden.** Find out what each one costs, and whether anybody out of sight or far away is still being drawn or shaded in full. Loose fibres and fuzz go first, never hair.
-2. **The cottage's walls and roof,** seen from inside.
+Serena set step 1 on December 27, 2026. The people and the roof, the old steps 1 and 2, have had their first pass (above).
+
+1. **Update the two-minute test,** before her cool-phone run, so that run is the new starting point. Keep the walk, the look from far away and both cottage visits as they are, so old and new numbers can be compared. The test is `startTest` in `game/src/app/main.js`.
+   - **Tell heat from a slow game.** Repeat a short stretch of the garden at the very end. If the garden has slowed by then, heat is a likely reason. A web page can't read the phone's temperature.
+   - **Don't give up when it's slow.** Each comparison lasts 0.6 s, which is three or four pictures at the cottage's worst. Wait for enough pictures instead, with a sensible limit.
+   - **Start from the same place.** Same spot, season and hour every time, then put back everything of hers as it was. The test must never change her saved garden.
+   - **Say more in the report.** How long she had been playing before the test, and how finely the game was drawing at each stop, not only at the end.
+   - **A speed report of its own to copy,** without births, companion or evenings, so it's safe in this public repository.
+   - **A separate, longer test** for the inside of the Nest, the Gardener and Juniper. It also checks that the marmalade is really off in the garden and cottage. The everyday test stays short.
+2. **Serena's cool-phone run,** then the comparison across the Nest and marmalade builds if it's still slow.
 3. **The long stop while loading.**
-4. Add stops beside the Gardener and Juniper to the timed test.
+4. **People and the cottage again,** wherever the new numbers point. Loose fibres and fuzz go first, never hair.
 
 Do one, then stop for Serena's phone. Only her phone can give a frame rate: cloud Chromium draws in software. Batch the changes for each phone run.
 
