@@ -4,6 +4,8 @@ The Moonveil Dragon, last because it's the hardest: frills, wings and a silk tai
 
 Each clip is 10 seconds at 360p, 10 credits, 60 in all. Attach the one picture it names, from [this folder](CH-33-axolotl-bloom-uploads/), then paste the whole prompt. Attach nothing else.
 
+**Done, December 27, 2026.** All six clips are filed, with [notes](../../design/animation-references/README.md#ch-33-axolotl-bloom--motion-clips-six-takes). Serena is finished with this set.
+
 **New pictures, December 27, 2026.** The first ones were cut from the turnaround sheet, which draws four frills on each side in the front, side and flying views. The plan, the first approved sheet and these prompts all have three. The sheet also starts the tail at the neck in the back view, and leaves a long stretch of body behind the hind legs in the side view. These are [helper pictures](../../design/decisions.md#d-133--helper-pictures-from-elevenlabs) made from the sheet with ElevenLabs, from [these inputs](../../experiments/axolotl-bloom-views/inputs/). They have three frills on each side, the hind legs under the hips and the tail growing from the rump. The axolotl now faces left in the side and flying views, so that the sage wing is on its left, as in the front and back. The sheet itself is unchanged.
 
 For the build, take the number of frills, the wings' places, the hips and the tail's root from these pictures, once Serena approves them. Use the expression sheet only for faces.

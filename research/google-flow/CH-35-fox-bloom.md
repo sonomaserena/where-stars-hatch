@@ -21,7 +21,7 @@ The walk on four legs, with the wings held and the tail following. **Picture:** 
 >
 > The animation is fluid and lifelike, 24 new positions every second, with soft, natural motion blur. The fox is light and quick on its feet, and its body keeps its short, round shape even in the air. The tail follows the body a moment late, then settles.
 >
-> In every frame the fox has exactly four wings, two on each side, two ears, four legs and one tail. The tail is always joined at the same place. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
+> From the side we see only the two wings nearest to us. In every frame the fox has exactly four wings, two on each side, two ears, four legs and one tail. The tail is always joined at the same place. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
 >
 > Plain warm cream background and floor, with a soft shadow under the character. Soft, even light. The camera doesn't move or zoom. One continuous shot with no cuts or fades. All of the fox stays inside the picture, with space above and on both sides. No other characters. No speech, no music, no text.
 
@@ -35,7 +35,7 @@ How the wings open, close and hang from the back, without a risky full turn. **P
 >
 > What happens:
 > 1. The fox sits with its back to us, all four wings open.
-> 2. Slowly, the wings close toward each other behind its back until they nearly touch. Hold for a full second.
+> 2. Slowly, the wings close toward each other behind its back until they nearly touch. Hold for a full second. Each wing keeps its own colour on both sides, front and back, even when it folds.
 > 3. Slowly, they open wide again. The upper wings lead and the lower wings follow.
 > 4. They give three quick, soft flutters, then come to rest open.
 > 5. The tail tip curls once. The fox never turns round.
@@ -77,7 +77,7 @@ Lifting off and landing. **Picture:** `front`
 > What happens:
 > 1. The fox sits facing us, wings open.
 > 2. It crouches low and its wings lift high.
-> 3. It springs straight up as the wings sweep down, and hovers for two seconds a little above the floor, paws tucked. Its ears stay inside the picture.
+> 3. It springs straight up as the wings sweep down, and hovers for two seconds a little above the floor, paws tucked, its body level, not standing up like a person. Its ears stay inside the picture.
 > 4. It comes down slowly. The front paws touch first, then the back paws, and the knees bend to take the landing. The tail stands up as it lands, then sinks.
 > 5. It sits, gives its wings one small shake, and looks at us.
 >
@@ -120,7 +120,7 @@ The folding wings and the resting shape. **Picture:** `front`
 > What happens:
 > 1. The fox blinks slowly and lies down, facing us.
 > 2. Its one tail curls round to the front, and it lays its chin on it.
-> 3. The wings fold forward and down over its back like a soft blanket.
+> 3. The wings fold forward and down over its back like a soft blanket. They stay folded down until the end. Each wing keeps its own colour on both sides, front and back, even when it folds.
 > 4. Its eyes close. For the last four seconds it sleeps, the wings rising and falling slowly with its breath. It doesn't wake up.
 >
 > The animation is fluid and lifelike, 24 new positions every second, with soft, natural motion blur. The fox is light and quick on its feet, and its body keeps its short, round shape even in the air. The tail follows the body a moment late, then settles.

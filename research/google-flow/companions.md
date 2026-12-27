@@ -1,8 +1,8 @@
 # The companions' last six, in Google Flow
 
-**Status:** The Bear and Axolotl Budlings are done, December 27, 2026. All nine clips are kept. Prompts and pictures for the four Blooms are ready. Founder direction, the same day: Claude writes these prompts and chooses the order.
+**Status:** The Bear and Axolotl Budlings and the Axolotl Bloom are done, December 27, 2026. All fifteen clips are kept. Prompts and pictures for the other three Blooms are ready. Founder direction, the same day: Claude writes these prompts and chooses the order.
 
-Bunny, bear, axolotl and fox Hatchlings are done, and so are all four Budlings. The four Blooms are left. Serena had 733 Flow credits before the first of these six.
+Bunny, bear, axolotl and fox Hatchlings are done, and so are all four Budlings and the Axolotl Bloom. Three Blooms are left: fox, bunny and bear. Serena had 733 Flow credits before the first of these six.
 
 | Order | Who | Clips | Credits | Left if none is retaken |
 |---|---|---|---|---|
@@ -11,15 +11,16 @@ Bunny, bear, axolotl and fox Hatchlings are done, and so are all four Budlings. 
 | 3 | [Fox Bloom](CH-35-fox-bloom.md) | 6 | 60 | 583 |
 | 4 | [Bunny Bloom](CH-29-bunny-bloom.md) | 6 | 60 | 523 |
 | 5 | [Bear Bloom](CH-31-bear-bloom.md) | 6 | 60 | 463 |
-| 6 | [Axolotl Bloom](CH-33-axolotl-bloom.md) | 6 | 60 | 403 |
+| 6 | [Axolotl Bloom](CH-33-axolotl-bloom.md), done early | 6 | 60 | 403 |
 
 That's 33 clips for 330 credits. Every one of them could be made twice and leave 73.
 
 ## Pick up here
 
-- **Next:** the [Fox Bloom](CH-35-fox-bloom.md), whenever Serena wants to start on the Blooms. She puts the clips in Drive under any names.
+- **Next:** the [Fox Bloom](CH-35-fox-bloom.md), whenever Serena wants to go on. She puts the clips in Drive under any names.
 - **What the bear showed** ([notes](../../design/animation-references/README.md#ch-30-bear-budling--motion-clips-four-takes)): one picture, one subject and the count in the prompt all worked. No tail, ear or bud was added or doubled. It did grow claws, so the [Bear Bloom](CH-31-bear-bloom.md) prompts now say it has none.
 - **What the axolotl showed** ([notes](../../design/animation-references/README.md#ch-32-axolotl-budling--motion-clips-five-takes)): with the right pictures, the frills, buds and tail kept their number in all five. It was startled with white, staring eyes, so the four Blooms' Startled line now says the eyes stay solid dark brown. Serena is finished with this set, so don't ask for retakes.
+- **What the axolotl Bloom showed** ([notes](../../design/animation-references/README.md#ch-33-axolotl-bloom--motion-clips-six-takes)): the solid eyes held. The wings lost their colours when they folded and didn't stay down for sleep, and it stood up like a person to fly. The other three Blooms' prompts now guard against that. Their pictures were counted against their prompts the same day, and the wings, ears and tails agree.
 - **The axolotl's pictures were wrong, not the tools.** Its sheet draws four frills on each side and the prompts said three, so every tool was given two different animals. The [Budling](CH-32-axolotl-budling.md) and the [Bloom](CH-33-axolotl-bloom.md) now have new pictures and matching prompts.
 - **Before attaching any picture**, count its parts against the prompt.
 - **When clips come back:** look at stills, compare them with the sheet, and name them for their creature and subject, as `CH-30-bear-budling-03-faces-r01.mp4` is. File them unchanged in `design/animation-references/` with their checksums, and add short notes to its README, as for the fox Budling (CH-34). Fix a prompt only if its clip shows a fault.
@@ -28,7 +29,7 @@ That's 33 clips for 330 credits. Every one of them could be made twice and leave
 
 ## Why it's planned this way
 
-**Why this order.** The bear and axolotl Budlings come first because the game needs them first: they're the two that build plan 2.12 is missing, and Blooms belong to phase 5. They're also cheaper and have no wings to go wrong. The fox leads the Blooms as the test for wings. The axolotl Bloom is last because frills, wings and tail all move at once.
+**Why this order.** The bear and axolotl Budlings come first because the game needs them first: they're the two that build plan 2.12 is missing, and Blooms belong to phase 5. They're also cheaper and have no wings to go wrong. The fox leads the Blooms as the test for wings. The axolotl Bloom was planned last because frills, wings and tail all move at once. Serena did it early, to get the hardest one out of the way.
 
 **What changed after the fox Budling** ([its notes](../../design/animation-references/README.md#ch-34-fox-budling--motion-study-six-takes)):
 

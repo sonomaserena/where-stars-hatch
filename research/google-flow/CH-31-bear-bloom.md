@@ -21,7 +21,7 @@ The heavier, grown-up walk, with the wings along its sides. **Picture:** `side`
 >
 > The animation is fluid and lifelike, 24 new positions every second, with soft, natural motion blur. The bear is heavy and gentle: slow to start, with its weight settling softly into each paw. The wings bend like thick, soft leaves.
 >
-> In every frame the bear has exactly two wings, one on each side, two ears, four legs, one clover crown and one pom-pom tail. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
+> From the side we see only the wing nearest to us. In every frame the bear has exactly two wings, one on each side, two ears, four legs, one clover crown and one pom-pom tail. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
 >
 > Plain warm cream background and floor, with a soft shadow under the character. Soft, even light. The camera doesn't move or zoom. One continuous shot with no cuts or fades. All of the bear stays inside the picture, with space above and on both sides. No other characters. No speech, no music, no text.
 
@@ -35,7 +35,7 @@ How the wings open, close and hang from the back, without a risky full turn. **P
 >
 > What happens:
 > 1. The bear sits with its back to us, both wings open.
-> 2. Slowly, the wings close toward each other behind its back until they nearly touch. Hold for a full second.
+> 2. Slowly, the wings close toward each other behind its back until they nearly touch. Hold for a full second. Each wing keeps its own colour on both sides, front and back, even when it folds.
 > 3. Slowly, they open wide again, bending softly at the tips.
 > 4. They give three small shakes, like leaves in a breeze, then come to rest open.
 > 5. The pom-pom tail wiggles once. The bear never turns round.
@@ -119,7 +119,7 @@ The folding wings and the resting shape. **Picture:** `front`
 >
 > What happens:
 > 1. The bear blinks slowly and lies down on its tummy, facing us, one cheek on its front paws.
-> 2. Both wings fold forward and down over its back like a leaf tent, leaving its face showing.
+> 2. Both wings fold forward and down over its back like a leaf tent, leaving its face showing. They stay folded down until the end. Each wing keeps its own colour on both sides, front and back, even when it folds.
 > 3. Its eyes close.
 > 4. For the last five seconds it sleeps, the wings rising and falling slowly with its breath. It doesn't wake up.
 >

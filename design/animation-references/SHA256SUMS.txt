@@ -113,3 +113,9 @@ b3058d6ee92ebe4ac9e8a94056c2c8281fd2f8b252db1d601fae882622ae7536  CH-30-bear-bud
 c2a713fb79b05c2f1d2cb927daec9aadf1527d2f56b1142dbfb8dbc34b625dea  CH-32-axolotl-budling-03-practising-with-its-buds-r01.mp4
 a9f87c91cebc3807e3ac9dc127f442d4c508d6c2c91db7049a10523df8b18a8c  CH-32-axolotl-budling-04-faces-r01.mp4
 ed9ca49acf57bf0d8c874d974ce83b13924487110238452e0093df15a46281a3  CH-32-axolotl-budling-05-settling-to-sleep-r01.mp4
+80fecf4b043f8f18eacf2cb54696b462cc99da239e8ee5c513cc26e1e253fb12  CH-33-axolotl-bloom-01-walking-r01.mp4
+8085a2a23d0a95ff5c917d81fea943682e865050bc568cdbb0be8e871af11a33  CH-33-axolotl-bloom-02-wings-from-behind-r01.mp4
+fec98e203fb498eaee4e0cac932debdae5245573088dc62e10c39ef8d0b1c009  CH-33-axolotl-bloom-03-drifting-in-place-r01.mp4
+aba75355dd0a5d26ad86a42de002484e2abd5cc6a5b2d9cdba9889bfa2afa924  CH-33-axolotl-bloom-04-up-and-down-again-r01.mp4
+4a7a794c7bc288b216d1b75da285b789fdc91392b016c8092a29336d2568d4f0  CH-33-axolotl-bloom-05-faces-r01.mp4
+5b86e3310f69f22455e0f0acc354efe4caf68108b852ce293d4dc78c13e0e9cd  CH-33-axolotl-bloom-06-asleep-under-its-wings-r01.mp4

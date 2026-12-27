@@ -20,7 +20,7 @@ The hop on the ground, with the ears streaming and landing late. **Picture:** `s
 >
 > The animation is fluid and lifelike, 24 new positions every second, with soft, natural motion blur. The rabbit is soft and almost weightless. The long ears are heavy: they follow the body late, swing, then settle.
 >
-> In every frame the rabbit has exactly two wings, one on each side, two long hanging ears, four legs and one pom-pom tail. The ears stay the same length and hang in front of the wings. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
+> From the side we see only the wing and the ear nearest to us. In every frame the rabbit has exactly two wings, one on each side, two long hanging ears, four legs and one pom-pom tail. The ears stay the same length and hang in front of the wings. Nothing is added, doubled or lost, and its size, colours and markings stay the same from the first frame to the last.
 >
 > Plain warm cream background and floor, with a soft shadow under the character. Soft, even light. The camera doesn't move or zoom. One continuous shot with no cuts or fades. All of the rabbit stays inside the picture, with space above and on both sides. No other characters. No speech, no music, no text.
 
@@ -34,7 +34,7 @@ How the wings open, close and hang from the back, without a risky full turn. **P
 >
 > What happens:
 > 1. The rabbit sits with its back to us, both wings open.
-> 2. Slowly, the wings close toward each other behind its back until they nearly touch. Hold for a full second.
+> 2. Slowly, the wings close toward each other behind its back until they nearly touch. Hold for a full second. Each wing keeps its own colour on both sides, front and back, even when it folds.
 > 3. Slowly, they open wide again, the fluffy edges trailing a little.
 > 4. They give three quick, soft flutters, then come to rest open.
 > 5. The pom-pom tail wiggles once. The rabbit never turns round.
@@ -76,7 +76,7 @@ Lifting off and landing. **Picture:** `front`
 > What happens:
 > 1. The rabbit sits facing us, wings open.
 > 2. It crouches, and its wings lift high.
-> 3. It floats up as the wings sweep down, and hovers for two seconds a little above the floor, paws tucked.
+> 3. It floats up as the wings sweep down, and hovers for two seconds a little above the floor, paws tucked, its body level, not standing up like a person.
 > 4. It drifts down slowly and lands on its back paws, then its front paws. The long ears drop last.
 > 5. As it lands, one single white dandelion seed comes loose from the edge of a wing and floats away upward. The rabbit watches it go.
 >
@@ -119,7 +119,7 @@ The folding wings and the resting shape. **Picture:** `front`
 > What happens:
 > 1. The rabbit blinks slowly and lies down on its tummy, facing us, chin on its front paws.
 > 2. Its long ears settle on the floor on either side of its face.
-> 3. Both wings fold forward and down over its back like a little tent, leaving its face showing.
+> 3. Both wings fold forward and down over its back like a little tent, leaving its face showing. They stay folded down until the end. Each wing keeps its own colour on both sides, front and back, even when it folds.
 > 4. Its eyes close. For the last four seconds it sleeps, the wings rising and falling slowly with its breath. It doesn't wake up.
 >
 > The animation is fluid and lifelike, 24 new positions every second, with soft, natural motion blur. The rabbit is soft and almost weightless. The long ears are heavy: they follow the body late, swing, then settle.

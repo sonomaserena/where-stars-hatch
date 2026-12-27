@@ -388,6 +388,66 @@ Files: [walking](CH-32-axolotl-budling-01-walking-r01.mp4), [paddling](CH-32-axo
 
 The axolotl Budling has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
 
+## CH-33 Axolotl Bloom — Motion clips, six takes
+Files: [walking](CH-33-axolotl-bloom-01-walking-r01.mp4), [wings from behind](CH-33-axolotl-bloom-02-wings-from-behind-r01.mp4), [drifting in place](CH-33-axolotl-bloom-03-drifting-in-place-r01.mp4), [up and down again](CH-33-axolotl-bloom-04-up-and-down-again-r01.mp4), [faces](CH-33-axolotl-bloom-05-faces-r01.mp4) and [asleep under its wings](CH-33-axolotl-bloom-06-asleep-under-its-wings-r01.mp4). Each is 10 s, 640 × 360, 24 frames a second. Made by Serena in Google Flow, December 27, 2026, from [these prompts](../../research/google-flow/CH-33-axolotl-bloom.md) and their corrected pictures. Stored unchanged, under their Drive names. Claude Code read all six from stills three times a second, and the walk, wings, drift, lift-off and falling asleep six to eight times a second, against those pictures and the [expressions](../../concept-art/companions/CH-33-expressions-r01.png) r01. The sound wasn't checked. Times are approximate.
+
+**Serena is finished with this set, so don't ask for retakes.** The frills stay three on each side, the two wings stay two and separate, there is one tail, and there are no claws. Five things would send the build wrong if copied:
+
+1. **The wings lose their colours when they fold or she lies down.** From behind, both backs turn green. Asleep, both turn grey. Each wing keeps its own colour, front and back.
+2. **She doesn't sleep under her wings.** The near one folds down over her back at 2.9–4.6 s, then lifts off again and stays up. Follow the sheet's Sheltered sleep: a wing arched over her like a canopy, and the tail brought round in front.
+3. **She stands up like a person to fly**, 1.3–6.5 s of the up and down clip, with her tail between her back legs, shrinking to a scrap. She should lift off level, as in the drifting clip, with the tail streaming out behind.
+4. **The tail turns into a thick lizard's tail** with a fin along its edge in the sleep clip. It's layered silk from the rump to the tip.
+5. **The felt looks cracked** close up, mostly on the head, as the Budling's does. Take the surface from the sheet.
+
+| Clip | Time | What happens |
+|---|---|---|
+| Walk | 0.7–1.5 s | A blink, then the hips rise and she's standing |
+| | 2–6.6 s | Walks almost on the spot, with the tail trailing on the floor |
+| | 7–7.8 s | Stops and blinks. The tail lifts, then settles last |
+| Wings | 0.8–2 s | The wings close behind her back |
+| | 2–3.4 s | They stay closed |
+| | 3.5–4.8 s | They open |
+| | 6.2–7.3 s | All six frills curl in, then open again |
+| | 7.2–9.3 s | The tail sweeps to one side, back past the middle, and rests |
+| Drift | 0–10 s | One slow wingbeat after another, with a blink at 2.3 and 9.3 s |
+| Up and down | 0.9–1.5 s | Front paws leave the floor, then the back paws |
+| | 1.5–6.2 s | Hovers |
+| | 6.3–7 s | Back paws land, then front paws, and she sits |
+| | 7–8.3 s | The tail sweeps out from behind her and settles |
+| Faces | 0.9–2.5 s | Curious |
+| | 2.6–4.8 s | Delighted. The mouth closes first and the eyes stay happy |
+| | 5–6.4 s | Startled |
+| | 6.5–8.2 s | Bashful, with a blink as the paw comes down |
+| | 8.3–10 s | Calm |
+| Sleep | 0.6 s | A slow blink |
+| | 1–2 s | Front paws slide forward and her chest goes down |
+| | 2–3 s | Her back end swings out to one side, and she stretches out long |
+| | 3.9–4.2 s | The eyes close |
+| | 5.6–10 s | Asleep |
+
+**Borrow:**
+
+- **The walk.** One full stride takes about two and a half seconds, and it repeats, so the timing can be trusted. A front paw goes first, then the back paw on the other side. The other front paw and the other back paw follow almost together. It's slower and grander than the bear's.
+- **The tail on the floor**, dragging a little behind every step. It's the last thing to stop.
+- **The wings' hinge.** They swing back from the shoulders until they stand upright, nearly touching, behind her back. They take a little over a second each way.
+- **The drift**, the best thing in the set. The wings rise and sink about once every second and a half. The body barely bobs, and one long wave runs down the tail about every two and a half seconds. The two rhythms don't match, which is what makes it look like floating.
+- **The landing.** Back paws, front paws, sit, and then the tail arrives.
+- **Curious.** A big, slow tilt of the whole head, held for a full second. It's bolder than the sheet's and suits her.
+- **Startled.** The eyes stay solid and the mouth is a small round O.
+- **Bashful.** The head dips, and a paw comes up beside the cheek as on the sheet.
+- **Lying down.** Front paws first, then she turns onto her side and stretches out. It shows how long she is.
+- **The sleeping breath**, about one every three and a half seconds. It can loop.
+
+**Don't copy:**
+
+- **The size of the wingbeat** in the drift, if it looks like flapping in the game. The sheets have her drifting more than flying. The far wing also disappears behind her head on each downbeat.
+- **Delighted's mouth**, which is wide and nearly black. The sheet's is small and round, with a coral tongue.
+- **The white edges** on her eyes when she looks down in Bashful. They're solid dark brown.
+
+**Not in any take:** the Splash hop, the Happy wiggle, the arms-up Sleepy stretch, or the happy, sleepy, content, affectionate, mischievous, determined, confused, proud and pouty faces. Take those from the expression sheet, but not its number of frills.
+
+The axolotl Bloom has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
+
 ## CH-02 Mrs. Birdsong — Motion study, six takes
 Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
 
