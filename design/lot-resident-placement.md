@@ -1,0 +1,87 @@
+# Lots and resident meeting places
+
+[Assignment](lot-resident-placement-spec-request.md) · main at b165eae · [World geometry](../game/src/core/world.js) · [Site survey](site-survey-reserved-clearings.md)
+
+Keep all nine D-129 centres. Use the existing Moon Garden and orchard. A home anchor is where a routine starts or resumes. Residents may leave, visit another anchor or be away altogether. Only the Nest is a resident house.
+
+The centres, radii and existing routines below come from the game. **Proposed for blockout** are the approach directions, spurs, building limits, new standing marks and meeting rules. They let the builder test placement before fitting a rig. Serena has yet to choose the final layouts and encounters.
+
+## Set out the lots
+
+Use metres on the 15 m sphere. Read each centre directly from SITES[key].n. These are the inputs to v.norm, in world XYZ order.
+
+~~~
+bakery   0.5276, 0.6283, 0.5718
+workshop   -0.0334, -0.2787, -0.9598
+lanternwood   0.1087, -0.8373, 0.5359
+whisperingGrove   0.8391, -0.2357, 0.4903
+farMeadow   -0.5077, -0.7882, -0.3477
+mushroomHollow   0.9079, 0.3875, -0.1597
+moonmirror   -0.7295, -0.3918, 0.5607
+nettlesGate   0.4208, 0.4044, -0.8121
+railway   -0.8107, 0.4612, 0.3607
+~~~
+
+The join column gives two zero-based indices into legs[leg].points[sample] in world.js. Leg 0 goes from cottage to dock, 1 dock to hill, 2 hill to orchard, 3 orchard to the cut and 4 around the house on HOME_BEND. Expose those samples from the path builder. Using ways for the last bend would send walkers through the house.
+
+Walk from centre through the listed XYZ turns in order to the join. Normalize every turn and interpolate each segment along the shorter great circle. Reverse for arrivals. The front of each lot looks toward its first turn, or the join for a direct spur. With n the centre and q that first target, use f = norm(q − n·dot(q,n)), right = cross(n,f). Local (x,z) maps to norm(15n + x·right + z·f). Sample groundRise there for feet. Face entrances along +z. Keep this frame fixed when dressing the lot.
+
+| SITES key | Radius / diameter | Build radius | Closest plot and edge gap | Cottage centre distance | Join | Spur m / walk s | Turns from centre |
+|---|---|---|---|---|---|---|---|
+| bakery | 3.8 / 7.6 | 2.90 | cot 3.67 | 13.37 | 0, 26 | 7.23 / 7.15 | 0.2552417, 0.7027606, 0.6640627 |
+| workshop | 3.8 / 7.6 | 2.90 | farMeadow 5.66 | 27.80 | 2, 21 | 4.88 / 4.83 | direct |
+| lanternwood | 4.6 / 9.2 | 3.70 | whisperingGrove 5.80 | 38.45 | 1, 29 | 6.87 / 6.81 | direct |
+| whisperingGrove | 4.4 / 8.8 | 3.50 | lanternwood 5.80 | 27.13 | 1, 21 | 5.62 / 5.56 | direct |
+| farMeadow | 5 / 10.0 | 4.10 | workshop 5.66 | 37.18 | 2, 29 | 7.30 / 7.23 | direct |
+| mushroomHollow | 3.4 / 6.8 | 2.50 | nettlesGate 5.78 | 17.59 | 1, 16 | 22.23 / 22.01 | 0.9591839, 0.2651726, 0.0982328 → 0.9373537, 0.247572, 0.2451046 → 0.8971037, 0.1218237, 0.4246928 → 0.8194157, 0.1358781, 0.5568618 → 0.7402861, 0.1961006, 0.643056 → 0.6781352, 0.1671091, 0.7156865 → 0.666755, 0.0715479, 0.7418347 |
+| moonmirror | 3.6 / 7.2 | 2.70 | railway 6.47 | 29.60 | 1, 6 | 17.39 / 17.22 | -0.4434704, -0.3782608, 0.8125594 → -0.2826374, -0.2978398, 0.9118155 → -0.0717697, -0.1517324, 0.9858125 → 0.109964, -0.0557473, 0.992371 |
+| nettlesGate | 3.4 / 6.8 | 2.50 | workshop 5.70 | 17.32 | 3, 24 | 16.66 / 16.50 | 0.2120238, 0.5566636, -0.8032257 → 0.152014, 0.5921122, -0.791388 → -0.0653946, 0.6353374, -0.7694608 → -0.1862857, 0.6784566, -0.7106295 → -0.427805, 0.7431335, -0.5145245 |
+| railway | 3.6 / 7.2 | 2.70 | moon 0.32 | 16.37 | 4, 24 | 10.99 / 10.88 | -0.6498194, 0.7517966, 0.1119675 → -0.6265245, 0.7777457, 0.0507804 |
+
+Distances use world.dist, 15 × acos(clamped dot). Sum segments before dividing by WALK_SPEED (1.010036 m/s) or JOG_SPEED (2 m/s). Times cover the join to centre at steady speed. Cottage distances are direct arcs for scale, not routed journeys. The bakery is about 13.2 seconds from the cottage centre on that basis.
+
+**Footprint.** Keep permanent solids inside the build radius (r less 0.90 m), in the rear half z ≤ −0.30. Centre the front threshold at (0,−0.30). Fit every corner, roof projection and colliding prop inside that circle. For a rectangular block of depth D the maximum width is 2√(buildRadius² − (D+0.30)²). Use the same envelope for a woodland focal group, with low walkable planting elsewhere. Keep the front half open for work and conversation and a 1 m wide approach centred on the spur. Trim or relocate edge foliage locally before treating the rim as walkable. Preserve the bakery gap and leave the narrow strip beside the railway empty.
+
+**What was checked.** Compared all 36 reserved pairs and each against cot (cottage 5.9), Nest (4.6) and moon (Moon Garden room 3.35). Tightest reserved pair is Workshop–Far Meadow at 5.66 m. The railway has just 0.32 m beyond the Moon Garden apron. The earlier survey used the bed diameter and did not report this gap.
+
+To reproduce the route check, expose legs in a temporary copy of world.js and run buildDecor() once in a fresh module with default autumn settings. Test every segment against all 151 OBSTACLES including passable entries, other reserved circles, the three plots above and 0.35 m proxy discs at TREES and BUSHES. For endpoints a,b take t = norm(b − a·dot(a,b)). For each obstacle centre p clamp atan2(dot(p,t),dot(p,a)) to [0,dist(a,b)/15]. At this angle θ check dist(p,a cos θ + t sin θ) minus obstacle radius. All listed segments cleared 0.56 m after rounding and renormalizing waypoints. Separate spurs stayed over 1.2 m apart in samples spaced at most 0.03 m apart.
+
+This checks ground routes through existing scenery. Bush placement uses inClearing(p, −0.4), so leaves can enter the outer band. Recheck actual foliage, door swings, camera, avatar passing and prop bounds with each finished lot. Do not smooth a bend without repeating the segment test.
+
+## Where people stand
+
+On each new lot place the host at A (−0.8,1), visitor at B (+0.8,1) and player approach at P (0,2). A and B face one another during a meeting. Otherwise face the player on approach. Both are about 1.28 m from P. All 27 marks cleared existing obstacle and proxy edges by at least 1.73 m. Start with a 0.25 m idle radius around A or B, returning to the mark before a paired clip. Travel uses the path network, independent of this small idle range. Keep P and the central lane free. Do not place two people on one mark.
+
+[Living Rhythm §5](living-rhythm.md#5-residents-comings-and-goings) sets routine themes. The table gives a proposed first shared scene for each new host. Each lowercase key is also the Hearthspeech ID. Use the host's A for work, B for the named guest and P for Talk. Reuse listed scenery where available. Future props are fitting targets pending asset review.
+
+| Host and home | Frequent stops and timing | First meeting and dressing |
+|---|---|---|
+| mothkeeper · lanternwood | Evening and night, rest or away by day. Visit the Hollow ring | Fern at B observing moths. Keep luminous planting behind them |
+| mallow · bakery | Prep, counter, rest, orchard errands | Juniper at B with apples. Counter faces A, keep delivery basket off lane |
+| bramble · workshop | Bench, material trips to Grove, breaks | Fern at B with gathered wood. Bench and tool sweep behind threshold |
+| fern · mushroomHollow provisionally | Fairy ring, Grove, weather-linked woodland outings | Clover at B. Reuse BOT-037 fungi modules around an open sightline. Allow selected evenings with moths |
+| clover · whisperingGrove provisionally | Short daylight nature walks to Hollow, then rest | Fern at B. Use fern clusters and a drawing stop clear of the lane |
+| wisp · moonmirror | Celestial conditions, irregular returns. Quiet observation at A | Mothkeeper at B only when both present. Keep the viewing axis open |
+| nettle · nettlesGate | Selective visits, retreat through gate | Mallow at B for a delivery. Hedge, gate and glimpsed wall with window box only. Provide a clear exit behind the gate |
+| peregrine · farMeadow | Music visits, picnic stop, multi-day absences | Cartographer at B. Place picnic things behind the performers, leave room for the instrument |
+| cartographer · railway lookout | Map the loop, visit Meadow, occasional trips away | Peregrine at B. Map stop outside the track. Preserve voluntary viewing and both portal sightlines |
+
+### Keep the two existing places
+
+- **gardener** — [Moon Garden](../game/src/core/moonGarden.js) SITE at cottage offsets (−6.70,7.60), turn 0°, scale 1. Bed radius 2.15, diameter 4.30, room diameter 6.70. Keep the west-facing bench free. Use MOON_GARDEN and [gardener.js](../game/src/core/gardener.js) standing/STANDS, with no random jitter. Start kneeling 195°/2.47 m, water 120°/2.47, tray 150°/2.47, rest facing out 210°/2.32. Follow PATH 2.62. Reuse fitted trowel, can and tray. Omit winter watering. Preserve the current radial Talk approach from the cottage side via open grass. Pause visits during tool transitions. Poor-weather shelter is a design goal. Do not add planting here.
+- **juniper** — PLACES.orchard at fromLatLon(8,235), on the loop. Use ORCHARD.at with +z toward cottage. No separate circular reservation. Preserve four trees at x ±1.75, z 0.55 and 2.65, their 0.95 shake offsets, basket (−1,1.6), bench (1.05,1.6), fences and future music box (−2.35,1.6). Proposed daytime home (−1,−0.6), guest Mallow (1,−0.6), player (0,−1.5). Keep idle within 0.20 m. Face the basket when working. Visit (0,1.6) briefly for gathering, yielding to through traffic. Reuse orchard fruit and basket, avoid duplicating props. Take the loop to the bakery spur for errands. Reconcile with Claude's fitted poses before moving anything.
+
+## Wiring and release checks
+
+1. Model engageable, busy, travelling and away separately. Busy gives a short acknowledgement. Away removes the model and all prompts. Restore the appropriate current scene on return. Leave important guidance available elsewhere. No exhaustive player timetable.
+2. For a shared scene require both schedules, weather and story flags to allow it. Reserve A and B together. Route the visitor via their spur, loop and host spur. Yield on single-file sections. Start only after both reach their marks and neither is speaking or holding an incompatible prop. Release the reservation on departure or interruption. Keep a visit flag to prevent immediate repeats. Let the player join or walk past.
+3. Follow [game.js](../game/src/core/game.js) byGardener, talkGardener and speaker. Use the moving actor's position, heading and eye height. Gardener offers Talk under 1.9 m when free, acts directly under 2.1 m and rechecks under 2.4 m after walking. Use these as initial player thresholds for new actors, separate from NPC scene triggers. Revalidate presence and availability on arrival. Preserve dialogue cooldowns and choices.
+4. Put authored lines beside GARDENER in core/content.js. Pass the row key as voice through the speech card, speaker, teller and spoken lifecycle. Match it in [hearthspeech.js](../game/src/core/hearthspeech.js) residents and [main.js](../game/src/app/main.js) createSpeech, playCall and closerFor. Add live actor loading and facial timing following loadResident and gardenerAct. Switch speaker per line. Keep unbuilt voices in Test room. Follow the [voice revision](hearthspeech-voice-pass.md), including Wisp's retained recording and iPhone listening review.
+5. Preserve existing Birdsong, Angler and Button routines. Test day, dusk, night, wet weather, winter, absence, simultaneous arrivals, a player blocking P and save/reopen. Walk each approach both ways on device. Check camera, tool reach, subtitles, voice and frame rate before graduating each resident.
+
+## Decisions for Serena
+
+- [Build plan](build-plan.md) and D-132 put Gardener acceptance and iPhone performance first, then Juniper. Pilcrow proposes Lanternwood, Bakery, Workshop, Grove, Hollow, Moonmirror, Gate, Meadow and Railway after that. Confirm order before commissioning work. Fit the place before its resident. Recheck the four early sculpts against current approval records.
+- Pilcrow pairs Fern with Grove and Clover with Hollow. Living Rhythm explicitly puts Fern in Hollow and woodland, and gives Clover short outings without a fixed base. The provisional table prioritizes Fern's ring encounters. Swap the two host assignments if desired and retain both visiting routes.
+- Confirm the railway lookout as a Cartographer stop. [Midnight Railway](midnight-railway.md) leaves track geometry and portal scale unresolved. The measured spur is pedestrian access only. The Wandering Path is a route for encounters and consumes no extra lot.
+- Approve final frontages, building depths, guest pairings, idle ranges, schedule windows, cooldowns and any shelter or departure scenes after blockout. No new clock times or dialogue are established here.
