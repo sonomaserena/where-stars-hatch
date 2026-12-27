@@ -123,8 +123,10 @@ const models = {}, creatureFile = key => { const p = models[key] || readDoll(key
 if (garden?.charts || garden?.hatched) try { const { key } = modelFor(familyOf(garden), garden.hatched?.stage); models[key] = readDoll(key); models[key].catch(() => {}); } catch { /* asked for again, and reported, when the garden opens */ }
 const first = Promise.allSettled([dollReady, ...Object.values(models)]);
 const later = (after, keys) => HOST !== 'web' ? Promise.resolve(null) : (typeof after === 'function' ? Promise.resolve().then(after) : after).then(() => Promise.all((typeof keys === 'function' ? keys() : keys).map(k => window.__asset(k)))).then(l => l.map(a => a.bytes)).catch(err => { console.error(err); return null; });
+// a file that's been unpacked, let go of. Its promise lasts as long as the page, and would keep it (D-152)
+const spent = l => { if (l) for (const k of Object.keys(l)) if (l[k] instanceof Uint8Array) l[k] = null; };
 const HERS = [HER.FILE, 'felt-grain', 'draco-js', 'draco-wasm', HER.FILE + '-skin'], HIS = ['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'];
-const named = l => l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'skin', 'rod'].map((k, i) => [k, l[i]])), hillFirst = ['hill', 'nest'].includes(TRY?.place);
+const named = l => { const o = l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'skin', 'rod'].map((k, i) => [k, l[i]])); spent(l); return o; }, hillFirst = ['hill', 'nest'].includes(TRY?.place);
 // The doll's cloths, right after the doll (D-126), and the Nest once the people are in. Each file is asked for when something first needs it
 const fetchFile = key => window.__asset(key).then(a => a.bytes);
 // the bumps in the ground (D-112), then the Angler, who you meet first, and his frog; then Mrs. Birdsong, and Button, who comes along with her
@@ -139,7 +141,7 @@ let cottageBuilt = Promise.resolve(null);
 // holding up the rest of the garden if the player download stalls.
 const cottageStart = useNewBody ? first.then(() => Promise.race([newBody, new Promise(r => setTimeout(r, 5000))])) : first;
 const cottageReady = later(cottageStart, () => ['cottage', 'cottage-' + SEASON, 'starpost', 'starpost-paint']);
-const roomsReady = later(cottageReady, ['cottage-inside']).then(l => l?.[0]);      // and its rooms straight after, so the door's never waiting on them (D-135)
+const roomsReady = later(cottageReady, ['cottage-inside']);      // and its rooms straight after, so the door's never waiting on them (D-135)
 const nearest = later(HOST === 'web' ? roomsReady : first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
 const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
 const gardenerReady = later(TRY?.place === 'moongarden' ? first : second, ['resident-gardener', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-gardener-skin', 'resident-gardener-tools', 'resident-gardener-paths']).then(l => l && { model: l[0], grain: l[1], js: l[2], wasm: l[3], skin: l[4], tools: l[5], paths: JSON.parse(new TextDecoder().decode(l[6])) });
@@ -194,7 +196,7 @@ async function begin(g) {
   say('Building the planet…', 55);
   mark('engineStart');
   $('game').classList.add('on');
-  R = createRenderer($('scene'));
+  R = createRenderer($('scene'), { lost: startAgain });
   const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
   const terrain = buildPlanet();
   R.meadow.ground(terrain, SEASON); R.meadow.plant(plantMeadow(), SEASON);
@@ -210,7 +212,7 @@ async function begin(g) {
   R.addStatic(decor.glow, 'glow');
   // the real trees (D-115) are asked for with the title, so they're nearly always here by now. On a slow line plain ones stand in, and
   // the real ones take their places when they come
-  const planted = await Promise.race([groveReady, new Promise(r => setTimeout(r, 5000, 'late'))]), plantTrees = b => { const plain = trees; trees = R.plantGrove(openGrove(b), haloMesh()); plain?.remove(); applyGardenDecor(); game?.frame.trees.forEach((k, i) => trees.fade(i, k)); mark('treesPlanted'); }, sorry = err => { console.error(err); errors.push('The trees: ' + (err.message || err)); };
+  const planted = await Promise.race([groveReady, new Promise(r => setTimeout(r, 5000, 'late'))]), plantTrees = l => { const plain = trees; trees = R.plantGrove(openGrove(l[0]), haloMesh()); spent(l); plain?.remove(); applyGardenDecor(); game?.frame.trees.forEach((k, i) => trees.fade(i, k)); mark('treesPlanted'); }, sorry = err => { console.error(err); errors.push('The trees: ' + (err.message || err)); };
   if (planted && planted !== 'late') try { plantTrees(planted); } catch (err) { trees = null; sorry(err); }
   if (!trees) { trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)), decor.bushes); if (planted === 'late') groveReady.then(b => b && plantTrees(b)).catch(sorry); }
   mark('worldReady');
@@ -221,8 +223,8 @@ async function begin(g) {
   const retireSkin = () => { if (T.dollDressed && T.birdsongReady && T.anglerReady && T.gardenerReady && T.juniperReady) R.releaseDeep(); };
   // the player's clothes and skin, in the cloths Serena approved. Until they come, or on the single-page build, the plain painted ones
   if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile)).then(dye => { parts.dye = dye; mark('dollDressed'); retireSkin(); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
-  nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile)).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
-  cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile)).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
+  nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile).finally(() => spent(b))).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
+  cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile).finally(() => spent(b))).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
   // the Moon Garden (D-144), after the cottage. Sample arrangements stay in the Test room.
@@ -273,7 +275,7 @@ async function begin(g) {
       parts.knob = R.node(HER.knobMesh(), 'prop'); parts.knob.set(v.mul(spotN, RADIUS), basisQuat(spotN, tangent(v.mul(HILL.frame.f, -1), spotN)));
       her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady'); retireSkin();
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
-    parts.due.birdsong = false;
+    spent(files); parts.due.birdsong = false;
   });
   // The Angler himself (CH-01), in his own felt and yarn. "looks" is his straw, curls and jersey, from his character file
   // (experiments/felt-angler/angler.json): the shared settings turned his dark curls dusty
@@ -285,7 +287,7 @@ async function begin(g) {
       const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
       parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); retireSkin();
     } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
-    parts.due.angler = false;
+    spent(files); parts.due.angler = false;
   });
   // The Gardener (CH-17, D-146), after the Moon Garden and the two you can already meet. "looks" is their curls, silver and wool, from
   // experiments/felt-gardener/gardener.json, and so is where their cheeks warm
@@ -295,7 +297,7 @@ async function begin(g) {
         looks: { hair: { glow: [0.07, 0.062, 0.056], hollow: [0.30, 0.25, 0.23] }, hair2: { glow: [0.30, 0.28, 0.26], hollow: [0.36, 0.32, 0.30] }, knit: { glow: [0.20, 0.09, 0.05], hollow: [0.26, 0.10, 0.06] } } });
       them.show(false); parts.tools = await R.gardenerTools(files.tools, SEASON, fetchFile); parts.tools.paths = files.paths; parts.tools.show(false); R.stage.include(them); parts.gardener = them; parts.gardenerSeen = false; them.warm();
     } catch (err) { console.error(err); errors.push('The Gardener: ' + (err.message || err)); }
-    mark('gardenerReady'); retireSkin();
+    spent(files); mark('gardenerReady'); retireSkin();
   });
   // Juniper (CH-20) in the orchard, last of all, because the orchard is the last place on the way home. Their looks are from experiments/felt-juniper/juniper.json
   Promise.all([juniperReady, starts === 'orchard' ? null : tending, pictured]).then(async ([files]) => {
@@ -305,7 +307,7 @@ async function begin(g) {
       parts.twig = R.node(twigMesh(files.twig), 'prop'); them.attach('Grip.L', parts.twig, [0, 0, 0], HOLDS.twig); parts.twig.show(false);
       them.show(false); R.stage.include(them); parts.juniper = them; parts.juniperSeen = false; them.warm();
     } catch (err) { console.error(err); errors.push('Juniper: ' + (err.message || err)); }
-    mark('juniperReady'); retireSkin();
+    spent(files); mark('juniperReady'); retireSkin(); setTimeout(() => window.__asset.forget?.(), 5000);      // the last to come, so whatever was kept for sharing can go
   });
   // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
   herself.then(() => buttonReady).then(async bytes => {
@@ -359,7 +361,7 @@ async function begin(g) {
   R.start(step);
   sceneTris = (terrain.indices.length + decor.motes.indices.length + decor.cozy.indices.length + decor.festive.indices.length) / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
   dollTris = dollTriangles(doll.bytes);
-  dollInfo = doll;
+  dollInfo = doll; doll.bytes = null;      // unpacked, and it's 10 MB
 }
 // the test room's light: held where it was chosen, or let go to pass as an evening does
 let heldLight = false;
@@ -421,7 +423,7 @@ const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creature
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
 const SEASON = (() => { try { const override = !TRY && localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
 // the season's trees and bushes, beside the doll: they're in the first picture
-const groveReady = later(Promise.resolve(), ['grove-' + SEASON]).then(l => l?.[0]);
+const groveReady = later(Promise.resolve(), ['grove-' + SEASON]);
 // her hat for the season
 const hatReady = later(first, [HER.FILE + '-hat-' + SEASON]).then(l => l?.[0]);
 const nearFull = moonTonight(visitDate).lit >= 0.995;
@@ -1329,8 +1331,8 @@ const blink = ms => new Promise(r => setTimeout(r, ms));
 const indoorFolk = () => { R.room.include(parts.player.entity); R.room.include((parts.creature || parts.hatch).entity); if (R.meadow.earth) R.room.include(R.meadow.earth); };
 /** The furniture, and then a run-through out of sight, in the first still moment, so going in later is only going in */
 let furnishing = null;
-const furnishHouse = (h, bytes) => furnishing ||= (async () => {
-  await h.furnish(bytes || await roomsReady || await fetchFile('cottage-inside')); mark('roomsReady');
+const furnishHouse = (h, files) => furnishing ||= (async () => {
+  const l = files || await roomsReady; await h.furnish(l?.[0] || await fetchFile('cottage-inside')); spent(l); mark('roomsReady');
   // each of the three drawings waits until you're standing still with nothing under your finger (D-140). It used to give up waiting after twelve
   // seconds and draw them while you walked. If you never stop, they're made behind the fade at the door instead
   const settled = () => !indoors && !moving && !test && !far?.up && !spot.open && !document.hidden && stillFor > 0.5 && handsOff();
@@ -1413,6 +1415,12 @@ function openJournal() {
 let lastSaveNote = '';
 let saves = { ok: 0, failed: 0 }, lastPush = Promise.resolve();
 // reopen the page once the account copy has the latest garden (or after three seconds)
+// The phone's graphics have forgotten the garden, which can happen while you're in another app. There's no second copy to send them (D-152),
+// so it's saved and opened again. Not twice in a row, or a phone that can't manage would go round and round
+function startAgain() {
+  writeSave(); let last = 0; try { last = +sessionStorage.getItem('wsh-again') || 0; sessionStorage.setItem('wsh-again', Date.now()); } catch { /* no storage, no memory of it */ }
+  if (Date.now() - last > 60000) location.reload(); else { errors.push('the garden’s pictures were lost'); showError(); }
+}
 const reopen = () => { writeSave(); if (TRY) leaveTestRoom(); Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]).then(() => location.reload()); };
 // a short note of each evening, kept with the garden, so the results card can show what carried over
 function noteEvening() {

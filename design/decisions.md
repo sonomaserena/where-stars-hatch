@@ -1487,6 +1487,7 @@ Button keeps his one small question, without a card, because he doesn't speak. T
 - **No watering in winter.** Getting up is the going-down movement played backwards.
 - **Planting isn't in this.** It stays in 6.4, and Serena is asked first.
 - **Not measured:** the frame rate on an iPhone. If it's slow, loose fibres and fuzz go first, never hair.
+- **Accepted in the game.** Serena, December 27, 2026: “The gardener was approved already I think it just wasn't written down”.
 
 ## D-148 · The player gets a new body
 
@@ -1538,3 +1539,13 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **Why Original closed the page.** On the test machine the summer orchard's graphics memory peaked at 651 MB with full-size pictures and 381 with compressed ones. Original was also what the Test room opened on.
 - **Put right:** “Surprise me” and “Use my own hatchling's looks” had been changing the animal, age and face, because they went by the order of the sections.
 - **In a new order:** where and when comes first, then the little one, the places, the sky, and voices.
+
+## D-152 · One copy of everything, so the phone has room
+
+**December 27, 2026.** On Serena's iPhone the page reopened at three moments: the camera in Look Closer, the first tap on Planet, and partway through the two-minute test. Planet then worked on the second try. Each of those suddenly needs more memory, and Safari reopens a page that runs out. Safari can't be tested here, so that's the likely cause and not a proven one.
+
+- **What was filling it.** The engine keeps its own copy of every picture and shape after sending it to the graphics chip. The page was also holding on to files it had already unpacked. On the test machine, with everybody in the garden, that came to 359 MB of ordinary memory before anything was opened.
+- **Now a copy goes** once it's been on the chip a few seconds, and a file goes once it's unpacked. The same garden holds 133 MB. A shape that's wanted again is read back from the chip. How it works: `game/src/render/spare.js`.
+- **Nothing looks different.** The pictures, models, and the size of a saved photograph are the same.
+- **What it costs.** If the phone clears the graphics while you're in another app, there's no copy to redraw from. The garden is saved and opens again from the title. If that happens twice in a minute it stops and says so.
+- **Still to do:** Serena's iPhone has to confirm it, and give the frame rate.

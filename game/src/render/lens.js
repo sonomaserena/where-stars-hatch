@@ -99,7 +99,10 @@ export function lensStudio(pc, app, camera, straight) {
             const data = pixels(S.out, w, h); if (gl.getError() !== gl.NO_ERROR) throw new Error('too big');
             // a picture that came back empty is a picture that didn't fit
             let seen = false; for (let i = 0; i < data.length && !seen; i += 4 * 997) seen = data[i + 3] > 0; if (!seen) throw new Error('too big');
-            cam.renderTarget = null; clear(); const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), I = g.createImageData(w, h), row = w * 4; for (let y = 0; y < h; y++) I.data.set(data.subarray((h - 1 - y) * row, (h - y) * row), y * row); g.putImageData(I, 0, 0); return c;
+            cam.renderTarget = null; clear(); sky.canvas.width = sky.canvas.height = 1;      // everything it needed goes before the picture's own canvas is made (D-152)
+            // the chip draws from the bottom up, so it's turned over where it lies, a row at a time
+            const row = w * 4, held = new Uint8Array(row); for (let y = 0; y < h >> 1; y++) { const a = y * row, b = (h - 1 - y) * row; held.set(data.subarray(a, a + row)); data.copyWithin(a, b, b + row); data.set(held, b); }
+            const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.buffer), w, h), 0, 0); return c;
           } catch (err) { if (gl.isContextLost()) return null; cam.renderTarget = null; clear(); console.warn('a still at ' + w + ' by ' + h + ' didn’t work out: ' + err.message); }
         }
         return null;

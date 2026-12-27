@@ -128,7 +128,7 @@
       "sha256": "1fb3b3d6f6117368a81d3d2212aabc249f4f93d9d1a8ce742140c0ed40943ec9",
       "target": "concept-art/characters/CH-17-identity-turnaround-r01.png",
       "state": "matches",
-      "note": "Serena, on the look-dev page, December 26, 2026: “The Gardener is approved — she's lovely.” That was the look and the standing moves. The kneeling, sitting and tool movements made for the Moon Garden the same day haven't been accepted yet. Known differences from the sheet: soft ribs on the sweater where the sheet has braided stitches, and curls on the back of the head where the sheet has cloth."
+      "note": "Serena, on the look-dev page, December 26, 2026: “The Gardener is approved — she's lovely.” That was the look and the standing moves. On December 27, 2026, about the Gardener in the game: “The gardener was approved already I think it just wasn't written down”. Known differences from the sheet: soft ribs on the sweater where the sheet has braided stitches, and curls on the back of the head where the sheet has cloth."
     },
     {
       "id": "gardener-tools",
@@ -136,7 +136,7 @@
       "sha256": "73de0a5640d922ed31a75b29162225fd8fb11022c9383398032449aca2d9d9d8",
       "target": "concept-art/characters/CH-17-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "Trowel, watering can and seed tray, in the game from December 26, 2026. Serena hasn't seen them yet. The can is held in one hand where the sheet shows two."
+      "note": "Trowel, watering can and seed tray, in the game from December 26, 2026. Serena accepted the Gardener in the game on December 27, but hasn't mentioned the tools by themselves, so they stay unchecked. The can is held in one hand where the sheet shows two."
     },
     {
       "id": "juniper",

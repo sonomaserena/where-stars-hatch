@@ -6,7 +6,7 @@ import { boundsFor, clipRanges } from './ranges.js';
 import {
   ADDRESS_REPEAT, Application, Asset, BoundingBox, BoundingSphere, Frustum, calculateNormals, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, SEMANTIC_TEXCOORD1, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED } from 'playcanvas';
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, BUFFER_STATIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, SEMANTIC_TEXCOORD1, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED } from 'playcanvas';
 import { textureTrial } from './texture-trial.js';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
@@ -28,6 +28,7 @@ import { farawayStudio } from './faraway.js';
 import { waymarkStudio, WAYMARK_CLOTHS } from './waymarks.js';
 import { moonGardenStudio, MOON_GARDEN_CLOTHS } from './moon-garden.js';
 import { lensStudio } from './lens.js';
+import { spareStudio } from './spare.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -37,7 +38,7 @@ export const FOV = 50;
 const LIDS = 'Blink | both lids';
 const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is all the sun gone
 
-export function createRenderer(canvas) {
+export function createRenderer(canvas, { lost } = {}) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
   const trial = textureTrial(app, HOST === 'web');
   let grainReady, deep, held = false;
@@ -47,6 +48,8 @@ export function createRenderer(canvas) {
   const device = app.graphicsDevice, making = createMaking(), useShader = device.setShader.bind(device); let aside = false;
   device.setShader = shader => { if (shader.ready || shader.failed) making.done(shader); else if (aside) making.add(shader); useShader(shader, aside); };
   const straight = fn => { const was = aside; aside = false; try { fn(); } finally { aside = was; } };
+  // second copies of what the graphics chip already holds go, once it has them (D-152)
+  const spare = lost ? spareStudio(app, BUFFER_STATIC, lost) : null;
   const allMade = () => making.all(s => s.ready || s.failed || s.impl?.isLinked(device));
   app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
   app.setCanvasResolution(RESOLUTION_AUTO);
@@ -378,7 +381,7 @@ export function createRenderer(canvas) {
       const asset = new Asset('doll', 'container', { url, filename: 'doll.glb' }, {}, options);
       app.assets.add(asset);
       await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
-      URL.revokeObjectURL(url);
+      URL.revokeObjectURL(url); asset.options = {};
       const durations = {};
       for (const a of asset.resource.animations) durations[a.resource.name] = a.resource.duration;
       dolls = Array.from({ length: count }, (_, i) => {
@@ -413,7 +416,7 @@ export function createRenderer(canvas) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
-        await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); }); URL.revokeObjectURL(url); return asset.resource;
+        await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); }); URL.revokeObjectURL(url); asset.options = {}; return asset.resource;      // the options hold the whole file (D-152)
       };
       const [resource, weave] = await Promise.all([load('container', model, 'model/gltf-binary', name + '.glb'), grainReady ||= load('texture', grain, 'image/webp', 'felt-grain.webp').catch(e => { grainReady = null; throw e; })]);
       weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
@@ -613,6 +616,8 @@ export function createRenderer(canvas) {
     },
     /** For checks: what each layer's shadows are made of, heaviest first */
     casters() { return app.scene.layers.layerList.filter(l => l.shadowCasters?.length).map(l => { const by = {}; let all = 0; for (const m of l.shadowCasters) { let n = m.node, name = ''; while (n && !name) { name = (n.name || '').replace(/\d+$/, ''); if (/^(Untitled|render|)$/.test(name)) name = ''; n = n.parent; } const k = m.mesh.primitive[0].count / 3 * (m.instancingCount || 1); by[name] = (by[name] || 0) + k; all += k; } return [l.name, l.shadowCasters.length, Math.round(all), Object.entries(by).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([k, v]) => k + ' ' + Math.round(v)).join(', ')]; }); },
+    /** What's been let go of so far, in bytes, and how many shapes were asked for again */
+    get spare() { return spare?.let_go; },
     /** What the pictures and the shapes take up, in bytes, by PlayCanvas's own count. Not what Safari itself is using */
     memory() { const m = device._vram; return { pictures: m.tex, shapes: m.vb + m.ib + m.ub }; },
     stats() { return { drawCalls: app.stats?.drawCalls?.total, width: app.graphicsDevice.width, height: app.graphicsDevice.height }; },

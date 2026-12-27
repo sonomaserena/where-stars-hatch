@@ -72,7 +72,7 @@
     },
     "runtime": {
       "status": "pending",
-      "note": "Drawn in PlayCanvas on the look-dev page in desktop Chromium and an emulated iPhone 14. Not yet run on a real iPhone. Not in the game. Look approved; frame rate on her phone not recorded.",
+      "note": "Drawn in PlayCanvas on the look-dev page in desktop Chromium and an emulated iPhone 14. In the game from December 26, 2026 (D-147), and accepted there by Serena on December 27: \"The gardener was approved already I think it just wasn't written down\". Frame rate on an iPhone not recorded.",
       "evidence": [
         "experiments/lookdev-room/gardener/README.md",
         "experiments/lookdev-room/gardener/faces.jpg"
