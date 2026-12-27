@@ -176,9 +176,22 @@ Still to settle: which contact wins when a pair has several, in a way that holds
 
 Two stars, one in each person's colour, fall from the real sky over the garden by the cottage door. They spiral around each other, trails braiding, and land as one egg with a soft flash and a little bounce. The egg is felt and stitching, with the two colours braided or spiralled together and pale speckles. Its look never reveals which family is inside.
 
-The player warms it three times. First a faint inner glow and a wobble, then a stitched crack, then light leaking through the seams. On the third warming the felt shell opens like petals in soft light, and the hatchling is there. At that moment a constellation spells out its name.
+In the game now, the player warms it three times. First a faint inner glow and a wobble, then a stitched crack, then light leaking through the seams. On the third warming the felt shell opens like petals in soft light, and the hatchling is there. At that moment a constellation spells out its name.
 
-**The opening of the game (founder, December 8, 2026).** On a first play, once the two births are entered, the hatching is the first thing that happens: it is how every garden begins. The Astral Bloom prototype's version is one of the best things to carry forward: the two stars falling from the real sky, the felt egg with eight plush bands in the two star colours, the three warmings and the eight petals folding open into a lotus, which the founder approved and accepted on iPhone on November 28, 2026 ([D-016](decisions.md)). It starts from there and should become more fun. **Exploratory, needs brainstorming:** more for the player to do and feel during the warmings, small reactions from the egg that hint at personality without giving away the family, and a bigger, more delightful first moment with the creature once it is out.
+**The opening of the game (founder, December 8, 2026).** On a first play, once the two births are entered, the hatching is the first thing that happens: it is how every garden begins. The Astral Bloom prototype's version is one of the best things to carry forward: the two stars falling from the real sky, the felt egg with eight plush bands in the two star colours, the three warmings and the eight petals folding open into a lotus, which the founder approved and accepted on iPhone on November 28, 2026 ([D-016](decisions.md)). It starts from there and becomes [the egg that answers](#the-egg-answers).
+
+### The egg answers
+
+**Approved direction ([D-155](decisions.md#d-155--the-egg-answers-and-apps-when-its-ready), Serena, December 27, 2026).** The next version of the hatching. The egg does something back.
+
+- **The fall.** The pair's strongest contact shapes how the two stars come down. For a conjunction they fall side by side. For a square one dashes ahead, stops, and waits for the other.
+- **First, you hold it.** It goes very still, as if caught at something, then leans into your palm.
+- **Second, you listen.** Two small heartbeats, out of step, one glowing in each star's colour. Then they fall into time. The glow carries it with the sound off.
+- **Third, you let go.** You take your hands away and the egg shuffles after them. That's when it hatches. A sketch: *"You take your hands away. The egg would rather you didn't."*
+- **The held petal.** Seven petals open. The eighth stays shut, because somebody is holding it from the inside. You lift the edge and there are two enormous eyes. It won't give the petal back, and comes out dragging it. This is the first piece of [the petal quilt](#the-petal-quilt), and nobody says so.
+- **The first step goes wrong.** The fox is startled by his own tail. The bear sits down and considers the matter closed. The bunny hops straight past you. The axolotl slides out like wet soap. Then it comes back and sits on your foot, and the stars shuffle into its name, one of them running late.
+- **It was already itself.** How the egg answers your hands comes from the same strongest contact: one knocks back twice, another leans to one hand and then the other. It hints at a temperament, never at the family. Much later a Bond Book page can say *"It did this in the egg, too."*, and **See the connection** opens the contact. With no certain contact it uses the garden's symbolic one, labelled as such on the page.
+- **Always gentle.** No waits, score or way to do it wrong. Every hold has a tap version, and there's a reduced-motion version. No decorating the egg, and no shaking the phone. It's free, always, and nothing is offered for sale until well after the name.
 
 ### "Why did my hatchling do that?"
 
@@ -241,7 +254,7 @@ From the first visit, a pencil mark on the cottage doorframe shows the hatchling
 
 ### The petal quilt
 
-**Approved direction ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one), Serena, December 27, 2026).** What there is to look at while it grows. The egg's eight felt petals, in your two star colours, have been kept and sewn into a quilt. Nobody says who did the sewing.
+**Approved direction ([D-153](decisions.md#d-153--the-petal-quilt-and-company-for-the-little-one), Serena, December 27, 2026).** What there is to look at while it grows. The egg's eight felt petals, in your two star colours, have been kept and sewn into a quilt. The first is the one it [wouldn't let go of](#the-egg-answers). Nobody says who kept the other seven, or who did the sewing.
 
 - **The growing sleep.** The little one drags the quilt over its head and the petals fold shut into a round, breathing bundle, with one foot sticking out. You can smooth the quilt or sit up beside it. Later on, the foot is bigger. It's never gone, only asleep where you can see it.
 - **You never have to wait.** Go to bed and it's morning, every time. Sitting up is a choice, nothing hurries it along, and going to bed misses nothing that matters. It doesn't wake without you.
@@ -758,7 +771,7 @@ Every growth stage, the petal quilt included, with nothing sold beside it. Every
 
 **Open technical decisions**, recorded as decisions when made:
 
-- Whether there's ever a native app beside the browser game.
+- When and how the game becomes an app for iPhone and Android, which is Serena's plan for when it's fully ready, and whether a browser version stays beside it. Not settled ([D-155](decisions.md#d-155--the-egg-answers-and-apps-when-its-ready)).
 - How player clothes and hair are made to swap.
 - How the shared garden is hosted, how saves survive a lost phone, and how purchases are verified and restored.
 - Performance budgets and quality settings for phones.

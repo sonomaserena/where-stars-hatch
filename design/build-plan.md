@@ -189,7 +189,7 @@ How a stranger comes in, and everything that has to be right before anyone does.
 | 8.1 | [The title screen](game-design.md#the-title-screen), Where Wonder Sleeps | **Planned.** All the art is approved. The next step is a working visual prototype |
 | 8.2 | [The Book of Two Stars](game-design.md#the-book-of-two-stars), the illustrated birth pages | **Partly built.** The births work. The art is approved and not yet in |
 | 8.3 | [The first minutes](game-design.md#the-first-minutes), and [learning through play](game-design.md#learning-through-play) | **Partly built.** Hints and a sample couple are in |
-| 8.4 | A hatching that's more fun | **Idea.** Needs a brainstorm |
+| 8.4 | [The egg answers](game-design.md#the-egg-answers): a hatching that's more fun ([D-155](decisions.md#d-155--the-egg-answers-and-apps-when-its-ready)) | **Planned.** Comes before the founder's edition, 8.17, and before the petal quilt, 5.7, which starts with its held petal. If it's built in pieces, letting go and the held petal come first |
 | 8.5 | The original lullaby, the garden music and the portrait theme | **Partly built.** The title plays a different tune from the one Serena chose |
 | 8.6 | [Books, charts and cards as real objects](game-design.md#interface-as-objects) | **Partly built.** The Bond Book, the speech card and Look Closer have their look |
 | 8.7 | Look Closer without its buttons ([D-104](decisions.md#d-104--look-closer-without-the-buttons)) | **Planned** |
@@ -198,10 +198,11 @@ How a stranger comes in, and everything that has to be right before anyone does.
 | 8.10 | Checking that the name is free to use | **Planned.** Before the logo is final |
 | 8.12 | [The Observatory](game-design.md#the-observatory) (was 9.1) ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. $5.99 is provisional. Needs the Garden Orrery, 3.10. The Bloom flying up into it needs 5.4 |
 | 8.13 | [More gardens](game-design.md#more-gardens) on one shelf (was 9.2) ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. Price open |
-| 8.14 | Buying things, and getting them back on a new phone ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned.** Needs safe keeping, 7.2. Where the game is sold isn't decided |
+| 8.14 | Buying things, and getting them back on a new phone ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned.** Needs safe keeping, 7.2. Where the game is sold isn't decided, and apps for iPhone and Android are the likely home ([D-155](decisions.md#d-155--the-egg-answers-and-apps-when-its-ready)) |
 | 8.15 | [The yearly membership](game-design.md#the-yearly-membership), with its first four seasons planned ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. Around $29.99, provisional. Needs 8.12, 8.13 and 8.14 |
 | 8.16 | [Gift gardens and printed keepsakes](game-design.md#gifts-and-printed-keepsakes) ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid, for opening day. Prices open. Needs 8.13 and 8.14, and the certificate, 3.8. Bound books need 5.5. Printing needs a printer Serena approves |
-| 8.17 | [The founder's edition](commercial-sustainability.md#the-opening-day-plan), sold before launch ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid. Needs something lovely to show, the name check, 8.10, and Serena's word |
+| 8.17 | [The founder's edition](commercial-sustainability.md#the-opening-day-plan), sold before launch ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | **Planned,** paid. Needs the new hatching, 8.4, the name check, 8.10, and Serena's word |
+| 8.18 | Apps for iPhone and Android ([D-155](decisions.md#d-155--the-egg-answers-and-apps-when-its-ready)) | **Planned,** once the game is fully ready. Not settled. The route is to package the game as it is ([D-014](decisions.md#d-014--playcanvas-as-the-production-engine-browser-first)) |
 | 8.11 | Opening the doors, with the paid work ready ([D-154](decisions.md#d-154--the-paid-work-opens-with-the-game)) | Only on Serena's word |
 
 ## Phase 9 · Afterwards

@@ -1580,3 +1580,12 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **Decided along the way:** a member who stops keeps everything they made or received. A gift garden arrives empty, so the giver never enters somebody else's birth details.
 - **Where it is:** the terms and sums in [commercial sustainability](commercial-sustainability.md#the-opening-day-plan), and 8.12 to 8.17 in the [build plan](build-plan.md).
 - **Still to settle:** final prices, where the game is sold, what each season holds, and the founder's edition's promises. Setting live prices, taking money, choosing a printer and opening the doors each need Serena's word.
+
+## D-155 · The egg answers, and apps when it's ready
+
+**December 27, 2026. Founder direction.** The hatching needed a brainstorm (8.4). Claude's starting point was that the player taps three times and the egg never does anything back. Serena: "I approve of your recommendations". Nothing here is built. The hatching in the game stays as it is until this replaces it.
+
+- **[The egg answers](game-design.md#the-egg-answers).** You hold it, listen to it, then let go, and it comes after your hands. It holds the last petal shut and won't give it back, which is where [the petal quilt](game-design.md#the-petal-quilt) begins.
+- **The egg's manner comes from the pair's strongest contact,** and a later Bond Book page can point back to it.
+- **It's also how strangers meet the game,** so it comes before the founder's edition. The hatching is never sold.
+- **Browser or app isn't settled.** Serena: "I still haven't settled if it'll be browser based. We're making it in a browser because it's what I have to work with but I could very well end up making it app based for android and apple when it's fully ready". This keeps D-014's packaged app as the later route and adds Android. Until she decides, don't call this a browser game in plans or public words, and don't design anything that only works in a browser.
