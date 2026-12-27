@@ -108,3 +108,8 @@ b3058d6ee92ebe4ac9e8a94056c2c8281fd2f8b252db1d601fae882622ae7536  CH-30-bear-bud
 3cf989f72d8148d199e2ae7d06ee8e62d7eda295724986d70c89fd2f0fc67b87  CH-30-bear-budling-02-practising-with-its-buds-r01.mp4
 01b75e98e9f19cb8bac7f0784b76d32a7f2f608ca47ae643066047306bccef8d  CH-30-bear-budling-03-faces-r01.mp4
 2d72e56bd3ffa18e7e7b4c1880d6e152d9893ec4c02af3c210795cf7384994c1  CH-30-bear-budling-04-stretch-yawn-sleep-r01.mp4
+6f7bca625b5a9ec7664272389efbfefacb77763d5a422c5f0af790900745e9fd  CH-32-axolotl-budling-01-walking-r01.mp4
+5a59248c49ac59511eddc037456e868f3506031c3979db692d3d02c40424b430  CH-32-axolotl-budling-02-paddling-r01.mp4
+c2a713fb79b05c2f1d2cb927daec9aadf1527d2f56b1142dbfb8dbc34b625dea  CH-32-axolotl-budling-03-practising-with-its-buds-r01.mp4
+a9f87c91cebc3807e3ac9dc127f442d4c508d6c2c91db7049a10523df8b18a8c  CH-32-axolotl-budling-04-faces-r01.mp4
+ed9ca49acf57bf0d8c874d974ce83b13924487110238452e0093df15a46281a3  CH-32-axolotl-budling-05-settling-to-sleep-r01.mp4

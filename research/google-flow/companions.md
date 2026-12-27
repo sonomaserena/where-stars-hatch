@@ -1,13 +1,13 @@
 # The companions' last six, in Google Flow
 
-**Status:** The Bear Budling is done, December 27, 2026: four clips made and all four kept. Prompts and pictures for the other five are ready. Founder direction, the same day: Claude writes these prompts and chooses the order.
+**Status:** The Bear and Axolotl Budlings are done, December 27, 2026. All nine clips are kept. Prompts and pictures for the four Blooms are ready. Founder direction, the same day: Claude writes these prompts and chooses the order.
 
-Bunny, bear, axolotl and fox Hatchlings are done, and so are the bunny, fox and bear Budlings. Five are left. Serena had 733 Flow credits before the first of these six.
+Bunny, bear, axolotl and fox Hatchlings are done, and so are all four Budlings. The four Blooms are left. Serena had 733 Flow credits before the first of these six.
 
 | Order | Who | Clips | Credits | Left if none is retaken |
 |---|---|---|---|---|
 | 1 | [Bear Budling](CH-30-bear-budling.md), done | 4 | 40 | 693 |
-| 2 | [Axolotl Budling](CH-32-axolotl-budling.md) | 5 | 50 | 643 |
+| 2 | [Axolotl Budling](CH-32-axolotl-budling.md), done | 5 | 50 | 643 |
 | 3 | [Fox Bloom](CH-35-fox-bloom.md) | 6 | 60 | 583 |
 | 4 | [Bunny Bloom](CH-29-bunny-bloom.md) | 6 | 60 | 523 |
 | 5 | [Bear Bloom](CH-31-bear-bloom.md) | 6 | 60 | 463 |
@@ -17,8 +17,9 @@ That's 33 clips for 330 credits. Every one of them could be made twice and leave
 
 ## Pick up here
 
-- **Next:** Serena makes the five [Axolotl Budling](CH-32-axolotl-budling.md) clips and puts them in Drive under any names.
+- **Next:** the [Fox Bloom](CH-35-fox-bloom.md), whenever Serena wants to start on the Blooms. She puts the clips in Drive under any names.
 - **What the bear showed** ([notes](../../design/animation-references/README.md#ch-30-bear-budling--motion-clips-four-takes)): one picture, one subject and the count in the prompt all worked. No tail, ear or bud was added or doubled. It did grow claws, so the [Bear Bloom](CH-31-bear-bloom.md) prompts now say it has none.
+- **What the axolotl showed** ([notes](../../design/animation-references/README.md#ch-32-axolotl-budling--motion-clips-five-takes)): with the right pictures, the frills, buds and tail kept their number in all five. It was startled with white, staring eyes, so the four Blooms' Startled line now says the eyes stay solid dark brown. Serena is finished with this set, so don't ask for retakes.
 - **The axolotl's pictures were wrong, not the tools.** Its sheet draws four frills on each side and the prompts said three, so every tool was given two different animals. The [Budling](CH-32-axolotl-budling.md) and the [Bloom](CH-33-axolotl-bloom.md) now have new pictures and matching prompts.
 - **Before attaching any picture**, count its parts against the prompt.
 - **When clips come back:** look at stills, compare them with the sheet, and name them for their creature and subject, as `CH-30-bear-budling-03-faces-r01.mp4` is. File them unchanged in `design/animation-references/` with their checksums, and add short notes to its README, as for the fox Budling (CH-34). Fix a prompt only if its clip shows a fault.

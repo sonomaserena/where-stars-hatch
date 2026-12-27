@@ -99,7 +99,7 @@ How each face arrives and leaves. The sheet already has the faces themselves. **
 > 1. The fox looks at us with a small, calm smile and breathes softly for one second.
 > 2. Curious: the fox tilts its head slowly to one side, eyes wide, and holds it for a full second. The head comes back up.
 > 3. Delighted: the eyes close into two happy upward curves and the mouth opens in a big smile. The wings lift a little. Hold for a full second, then back to calm.
-> 4. Startled: the eyes open wide and the mouth makes a small round O. The ears stand straight up and the wings flick open. Hold for a full second, then relax.
+> 4. Startled: the eyes open wide, still solid dark brown all over with no white, and the mouth makes a small round O. The ears stand straight up and the wings flick open. Hold for a full second, then relax.
 > 5. Bashful: it dips its head, looks down, and lifts one front paw to its cheek. Hold for a full second, then the paw goes back down.
 > 6. It ends calm, looking at us, in the pose it started in.
 >

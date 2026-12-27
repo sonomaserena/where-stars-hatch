@@ -326,6 +326,68 @@ Files: [getting up and walking](CH-30-bear-budling-01-getting-up-and-walking-r01
 
 The bear Budling has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
 
+## CH-32 Axolotl Budling — Motion clips, five takes
+Files: [walking](CH-32-axolotl-budling-01-walking-r01.mp4), [paddling](CH-32-axolotl-budling-02-paddling-r01.mp4), [practising with its buds](CH-32-axolotl-budling-03-practising-with-its-buds-r01.mp4), [faces](CH-32-axolotl-budling-04-faces-r01.mp4) and [settling to sleep](CH-32-axolotl-budling-05-settling-to-sleep-r01.mp4). Each is 10 s, 640 × 360, 24 frames a second. Made by Serena in Google Flow, December 27, 2026, from [these prompts](../../research/google-flow/CH-32-axolotl-budling.md) and their corrected pictures. Stored unchanged, under their Drive names. Claude Code read all five from stills three times a second, and the main actions six to eight times a second, against those pictures and the [expressions](../../concept-art/companions/CH-32-expressions-r01.png) r01. The sound wasn't checked. Times are approximate.
+
+**Serena is finished with this set, so don't ask for retakes.** The body is right at last. In every still it has three frills on each side (three in all from the side), one tail growing from the rump, rounded paws and no claws. Everything below that went wrong can be put right in the build. Five things would send it wrong if copied:
+
+1. **Startled has white eyes** with tiny pupils, 5.1–6.1 s of the faces clip. The sheet keeps its solid dark eyes and a very small round mouth. Take the little hop, and nothing from the face.
+2. **The bud in the paddling clip is a different bud.** It sits halfway down the back like an open water lily, with its crescent perched on top. Ignore it. The buds stay closed, just behind the neck, with the crescent stitched on the side.
+3. **The buds grow green stems** when they lift in the buds clip, and their tips open far enough to show a dark inside. Keep the lift small. The buds loosen at the tips, stay closed and have no stems.
+4. **The tail blanket comes away from the body.** At 2.7–3.4 s of the sleep clip the tail folds into a separate-looking cone, and it covers only one front paw. Keep the idea and build it from the real tail, still joined at the rump, across both paws.
+5. **The felt looks cracked** close up, like dry earth. Take the surface from the sheet.
+
+| Clip | Time | What happens |
+|---|---|---|
+| Walk | 0.6–1 s | A blink as it pushes up onto its feet |
+| | 1.3–6.2 s | Walks on the spot, the tail held off the floor |
+| | 6.3–7 s | Dips its head, blinks and sits. The tail is still up |
+| | 7–7.4 s | The head comes up and the tail settles last. Then it's still |
+| Paddle | 0.6–3.9 s | Paddles |
+| | 4–5.3 s | Glides, front paws stretched ahead and back paws trailing |
+| | 5.7–6.3 s | The eyes close, then curve into two happy arcs |
+| | 6.3–10 s | Floats, smiling |
+| Buds | 1.1–1.4 s | The buds pop up and drop back |
+| | 1.6–2 s | A much smaller flutter |
+| | 2.2–6.2 s | They lift, hold, then drop back quickly |
+| | 4.2–4.4 s | All six frills fold in |
+| | 4.5–4.9 s | They spring out wide, and have relaxed by about 6 s |
+| | 7.1–8.7 s | The tail swings to one side and back, and the hips go with it |
+| Faces | 1–2.4 s | Curious, with a blink going in and another coming back |
+| | 3–4.2 s | Delighted, up on its back legs |
+| | 5–6.2 s | Startled |
+| | 7–8.4 s | Sleepy |
+| | 8.5–10 s | Calm |
+| Sleep | 0.3 s | A slow blink |
+| | 0.9–1.7 s | Front paws lift, reach forward and land. The tummy goes down |
+| | 1.9–3.4 s | Heavy eyes, while the tail swings round to the front |
+| | 3.5–10 s | Asleep |
+
+**Borrow:**
+
+- **The frills' flare** in the buds clip, the best thing in the set. They fold in first, spring out past their resting place, then relax. It can serve for any big feeling.
+- **The end of the walk.** Head down, body down, head up, and the tail lands last.
+- **The paddle.** Each front paw reaches forward, sweeps down and back, and starts again after about a second and a half. The two front paws take turns. Then the long glide with its front paws stretched out.
+- **The happy float**, for whenever it's in the pond.
+- **Delighted.** It bounces up off its front paws, then drops back. The closed, curved eyes match the sheet.
+- **Sleepy.** The head tips a little to one side and sinks, and the top frills droop with it.
+- **Lying down.** Front paws reach out first, then the tummy.
+- **The sleeping breath.** About one every three seconds, with the head and frills rising and sinking just enough to see. It can loop.
+- **The tail as a blanket.** It belongs to this animal alone.
+
+**Don't copy:**
+
+- **The order of its feet in the walk.** The front and back paws drift out of step with each other. The [bear's walk](#ch-30-bear-budling--motion-clips-four-takes) has a pattern that can be trusted. Use that, with shorter steps and a waddle, which can't be seen from the side here.
+- **The stiff tail** in the walk and the paddle. It hardly moves. It should sway a little later than the body, and sweep from side to side in water. The hatchling's [paddle](axolotl-paddle.mp4) shows that better.
+- **How high it floats.** Its whole back and half its tummy are dry. The hatchling sits lower in the water.
+- **Curious**, for the eyes. They show white at the edge as it looks sideways. The sheet's tilt is bigger, with solid eyes.
+- **Delighted's mouth**, which is wide and nearly black. The sheet's is small and round, with a coral tongue.
+- **The half-closed eyes** at 1.9–3.4 s of the sleep clip. They look cross. The sheet's Sleepy is two simple closed curves.
+
+**Not in any take:** the Splash hop, the Happy wiggle, the arms-up Sleepy stretch, or the happy, affectionate, mischievous, determined, bashful, confused, proud and pouty faces. Take those from the expression sheet, but not its number of frills. It draws four on each side.
+
+The axolotl Budling has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
+
 ## CH-02 Mrs. Birdsong — Motion study, six takes
 Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
 

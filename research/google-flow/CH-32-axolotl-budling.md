@@ -4,6 +4,8 @@ The Pond Blossom. It gets one extra clip, because it has to move well in water a
 
 Each clip is 10 seconds at 360p, 10 credits, 50 in all. Attach the one picture it names, from [this folder](CH-32-axolotl-budling-uploads/), then paste the whole prompt. Attach nothing else.
 
+**Done, December 27, 2026.** All five clips are filed, with [notes](../../design/animation-references/README.md#ch-32-axolotl-budling--motion-clips-five-takes). Serena is finished with this set.
+
 **New pictures, December 27, 2026.** The first ones were cut straight from the turnaround sheet, which draws four frills on each side while the prompts ask for three. Three is right: the plan, the first approved sheet and the Hatchling all have three. The sheet's back view also starts the tail between the shoulders, and its side view puts the other person's bud and frill edging on the side it shows. These are [helper pictures](../../design/decisions.md#d-133--helper-pictures-from-elevenlabs) made from the sheet with ElevenLabs, from [these inputs](../../experiments/axolotl-budling-views/inputs/). They have three frills on each side, the buds high on the back and the tail growing from the rump. The axolotl now faces left in the side view, so that its colours agree with the front and back. The sheet itself is unchanged.
 
 For the build, take the number of frills, the buds' places and the tail's root from these pictures, once Serena approves them. The expression sheet has the extra frills too, so use it only for faces.
