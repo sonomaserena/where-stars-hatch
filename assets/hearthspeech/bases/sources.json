@@ -1,0 +1,32 @@
+{
+  "feminine": {
+    "prompt": "Gentle adult feminine mid-high voice, clear rounded lilting and mellow. Human mouth making a friendly wordless \"mm-buh, mm-hm\" mumble, two short soft voiced pulses in one second. Close dry studio. No words, animals, whistles or music.",
+    "selected": "ukWALc38lI0FxvKmQyU4",
+    "takes": [
+      "NhoVDuVxw1cv7JQ23nFe",
+      "ukWALc38lI0FxvKmQyU4",
+      "NXYwiwf3UUW4vvuIp9n2",
+      "n6vijj3BeTX4lhb8LtOh"
+    ]
+  },
+  "soft-tenor": {
+    "prompt": "Light adult masculine tenor, warm soft mid register, never bass. Human mouth making a friendly wordless \"mm-buh, mm-hm\" mumble, two short soft voiced pulses in one second. Close dry studio. No words, animals, whistles or music.",
+    "selected": "EHcpZFNAWbw4jlq96Jnk",
+    "takes": [
+      "DJrDwqhAB6nsNdldJPzY",
+      "h6aCKTr1GhitjSx9ObPS",
+      "krhb6coZhxKOUckLQNI4",
+      "EHcpZFNAWbw4jlq96Jnk"
+    ]
+  },
+  "neutral": {
+    "prompt": "Androgynous adult middle register, delicate precise and thoughtful. Human mouth making a friendly wordless \"mm-buh, mm-hm\" mumble, two short soft voiced pulses in one second. Close dry studio. No words, animals, whistles or music.",
+    "selected": "QZjeoe5Va5RoHZ518HDr",
+    "takes": [
+      "fwLuhCxaIVuOdm3y8j48",
+      "TaDwSMfQR5wIIPVy0mQ0",
+      "QZjeoe5Va5RoHZ518HDr",
+      "JsOUxdnELURUWvNLiXQJ"
+    ]
+  }
+}

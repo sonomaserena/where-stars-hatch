@@ -1,28 +1,34 @@
-# Hearthspeech voice pass — spec for Codex
+# Hearthspeech voice pass — revised plan (supersedes r01 palette)
 
-Approved by Serena 2026-12-26 (brainstorm with Pilcrow). Goal: replace generic in-game voices (pre-ElevenLabs, indistinguishable) with per-character nonliteral voices: Animal Crossing / Charlie Brown adult-mumble inspiration, but Celestial Storybook / Hearthspeech original — no words, no trombone, no AC copy.
+Serena playtested 2026-12-27 and does not like the 18-voice palette: Mrs. Birdsong sounds like a wild parrot, Gardener too deep, Angler inaudible, others similar issues. Do NOT keep regenerating 18 unique ElevenLabs voices.
 
-## Principle
-Pitch contour = emotion, timbre = person. Short syllable chirps/mumbles per dialogue beat, varied so never identical loop. Felt/wood/music-box texture. Generate with ElevenLabs (Serena's account, ChatGPT plugin available to Codex), small palette per character: greeting, pleased, puzzled, sleepy, plus neutral talk loop variants. Keep clips short; regenerate single character cheaply if design changes. Do ALL residents + little ones now, even not yet in game, so each arrives sounding like themselves.
+## Keep as-is
+Little ones (species calls), Button (animal), Wisp (nonhuman), Mallow (fitting). These are keepers, NOT templates for others.
 
-## Residents (approved)
-- Angler CH-01: low, slow, watery hum-chirps, long pauses, reed flute underwater
-- Mrs. Birdsong CH-02: bright trilling warble, musical, a little formal
-- Button CH-03: tiny peeps, quick, round, smallest voice
-- Gardener CH-17: warm low alto mumble, unhurried, soil-and-tea
-- Cartographer CH-18: measured, thoughtful, pencil-tap rhythm
-- Mothkeeper CH-19: soft breathy whisper-chirps, nocturnal
-- Juniper CH-20: bright, fast, counting cadence
-- Bramble CH-21: gruff-warm, woody, short phrases
-- Mallow CH-22: soft, sweet, slow, marshmallow round
-- Clover CH-23: gentle, lucky-chime lightness
-- Peregrine CH-24: clear, far-carrying, wind-bright
-- Fern CH-25: quiet, green, shy, apologetic dips
-- Nettle CH-26: dry, prickly-warm, spare
-- Wisp CH-27: barely-there, echoing, moonlit
+## New approach: few base voices, varied per resident
+Generate 3 careful human-ish base voices via ElevenLabs, then vary per resident by processing: pitch, speed, rhythm, softness/attack, reverb, loudness. Tuning a resident = changing numbers, no regeneration. Loudness-normalize all so nobody is inaudible or screeching.
 
-## Little ones (do not talk; cute species calls, Celestial style)
-Fox yip, bear hum, bunny squeak, axolotl bubble-pop; each phase (hatchling/budling/grown) slightly deeper/rounder as they grow.
+Voice register implies from appearance; residents are NOT gendered in game text/dialogue. Register is voice direction only.
 
-## Codex task
-Generate palette via ElevenLabs, file assets with clear naming, wire triggers/variation in game replacing generic voices, verify on iPhone Safari. Scoped chunk: respect Codex 5-hour limit — palette generation first, wiring second, report after each. Serena final approval by ear.
+### Feminine base, varied
+- Mrs. Birdsong: soft songbird, musical, formal — NOT parrot/screech
+- Gardener: pleasant, elderly, warm, slower, softer attack — NOT deep
+- Juniper: bright, young, fast, counting cadence
+- Clover: gentle, light, chime-soft
+- Mothkeeper: breathy, nocturnal, whisper-soft
+
+### Masculine-soft base, varied (not deep/manly)
+- Angler: soft low, slow, clear within the softer mix
+- Bramble: gruff-warm, woody, short phrases
+- Peregrine: clear, far-carrying, wind-bright
+- Fern: quiet, shy, apologetic dips
+- Nettle: dry, prickly-warm, spare
+
+### Neutral base
+- Cartographer: measured, thoughtful, pencil-tap rhythm
+
+## Placement (unchanged)
+Existing residents straight into Garden; full set accessible in Test room for residents not in game yet. Serena approves by ear on iPhone.
+
+## Mix (Pilcrow #qyaf41)
+Keep voices clearly audible beneath the music and ambience. Normalize at that lower level without changing the backing mix. Keep the seven retained recordings intact and apply their level adjustments at playback.
