@@ -118,12 +118,17 @@ export function skinBounds(skin, wool) {
   };
 }
 
+function threadColours(tone) {
+  const L = lum(tone), deep = Math.min(1, L / 0.70);   // below 1 only for skin a good deal deeper than Mrs. Birdsong's: no cream in its fibres, and darker thread in its face
+  const pale = tone.map((x, i) => { const k = 0.72 * clamp(L * 1.25, 0.1, 1) * deep; return Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + CREAM[i] / 255 * k); });   // on deep skin a fibre is a lighter thread of the same dye, never grey
+  return { pale, deep };
+}
+
 export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null, hats = [], rose = null } = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7], S = 1024, mats = [];
   const tile = tiles.get(gd) || new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
   tiles.set(gd, tile);
-  const L = lum(tone), deep = Math.min(1, L / 0.70);   // below 1 only for skin a good deal deeper than Mrs. Birdsong's: no cream in its fibres, and darker thread in its face
-  const pale = tone.map((x, i) => { const k = 0.72 * clamp(L * 1.25, 0.1, 1) * deep; return Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + CREAM[i] / 255 * k); });   // on deep skin a fibre is a lighter thread of the same dye, never grey
+  const { pale, deep } = threadColours(tone);
   const cloth = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => { const m = new ShaderMaterial({ uniqueName: 'felt-skin-' + name, vertexGLSL, fragmentGLSL, attributes }); if (o.blend) { m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE; } if (o.both) m.cull = CULLFACE_NONE; m.setParameter('uTex', tile); m.setParameter('uPale', pale); m.update(); mats.push(m); return m; };
   const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
 
@@ -207,7 +212,28 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   }
   const blush = k => { if (rose) set('uRose', k); }; blush(0);
   step();
-  return { step, blush, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
+  // Test room only. The seeded wool always grows in the same places. Reuse both buffers
+  // and every bone, changing just the two colour streams and the matching sewn threads.
+  function retint(bytes, next) {
+    const { pale, deep } = threadColours(next), col = unpack(bytes).col;
+    const dye = grow({ pos: F, nor: G, col, jnt: J8, wgt: W8, idx, eyes, smile, pale, tone: next }, fibres);
+    function paint(vb, index, colours) {
+      const dst = new Uint8Array(vb.lock()), { offset, stride } = vb.format.elements[index];
+      for (let i = 0, j = offset; i < colours.length; i += 4, j += stride) {
+        dst[j] = colours[i]; dst[j+1] = colours[i+1]; dst[j+2] = colours[i+2]; dst[j+3] = colours[i+3];
+      }
+      vb.unlock();
+    }
+    paint(coat.mesh.vertexBuffer, 2, col);
+    paint(each.vb, 3, dye.tone);
+    set('uPale', pale);
+    eye.setParameter('uDeep', deep);
+    sewn.smile.setParameter('uTone', [0.50, 0.30, 0.225].map(x => x * deep));
+    sewn.lash.setParameter('uTone', [0.36, 0.22, 0.165].map(x => x * deep));
+    sewn.fluff.setParameter('uTone', next.map((x, i) => (x + pale[i]) / 2));
+    hand.setParameter('uTone', next);
+  }
+  return { step, blush, retint, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
 }
 
 // What her skin is made of: its shape and bones, the blush baked into her picture, and which of her old short fibres lay on

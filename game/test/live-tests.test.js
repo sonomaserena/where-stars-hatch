@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
+import { createGame } from '../src/core/game.js';
+import { FEATURE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
+import { testCamera } from '../src/app/test-camera.js';
+
+const start = cleanChoices({ place: 'orchard', season: 'autumn', family: 'bunny', planting: 'fast' });
+function trial(c, personal = false) {
+  const { garden } = tryoutGarden(c);
+  if (personal) delete garden.pretend;
+  return createGame({ garden, season: c.season, start: c.place, trialPlanting: c.planting });
+}
+
+test('the current checklist starts once and every step after launch can run live', () => {
+  if (!FEATURE) return;
+  let c = FEATURE.start;
+  for (const {patch, place} of FEATURE.steps) {
+    const next = settle({ ...c, ...patch, ...(place ? { place } : {}) }).choices;
+    assert.equal(needsRestart(c, next), false);
+    for (const k in patch) assert.equal(next[k], patch[k]);
+    if (place) assert.ok(PLACES[place]);
+    c = next;
+  }
+});
+
+test('cycling wraps, respects each family and leaves other controls alone', () => {
+  const c = { ...start, hands: 'repeat' }, seen = new Set();
+  for (let i = 0; i < 8; i++) { seen.add(c.skin); c.skin = nextValue(c, 'skin', 1); }
+  assert.equal(seen.size, 8); assert.equal(c.skin, 'very-light'); assert.equal(c.hands, 'repeat');
+  assert.equal(nextValue(c, 'skin', -1), 'deep');
+  assert.equal(optionsFor(c, 'move').length, 1);
+  assert.ok(optionsFor({ ...c, family: 'fox' }, 'move').some(([k]) => k === 'swish'));
+  for (const patch of [{ age: 'budling' }, { family: 'fox' }, { weather: 'wet' }, { light: 'night' }, { hands: 'repeat' }])
+    assert.equal(needsRestart(c, { ...c, ...patch }), false);
+  for (const patch of [{ age: 'egg' }, { season: 'winter' }, { planting: '' }, { place: 'bed' }, { evening: 'snag' }])
+    assert.equal(needsRestart(c, { ...c, ...patch }), true);
+});
+
+test('travel and resident choices keep the same visit, orchard and companion, and only exist in pretend gardens', () => {
+  const own = trial(start, true);
+  assert.equal(own.jump, undefined); assert.equal(own.rehearse, undefined);
+  const g = trial(start), { visit, orchard, garden } = g;
+  const frame = () => g.update(1/30, { x: 0, y: 0 });
+  frame();
+  for (const place of Object.keys(PLACES).filter(k => k !== 'cottage')) {
+    assert.ok(g.jump(place), place);
+    const f = frame(), expected = trial({ ...start, place }).update(1/30, { x: 0, y: 0 });
+    assert.deepEqual(f.player.pos, expected.player.pos);
+    assert.ok(f.camera.pos.every(Number.isFinite));
+  }
+  for (const [key,[,place]] of Object.entries(FOLK)) {
+    assert.ok(g.jump(place));
+    for (const [value] of optionsFor(start,key)) {
+      g.rehearse({ [key]: value }, [key]);
+      frame();
+    }
+  }
+  g.rehearse({ weather: 'wet' }, ['weather']);
+  assert.equal(frame().weather.fall, 1);
+  g.rehearse({ weather: 'dry' }, ['weather']);
+  assert.equal(frame().weather.fall, 0);
+  assert.equal(g.garden, garden); assert.equal(g.orchard, orchard); assert.equal(g.visit, visit);
+  assert.ok(visit.time > 0);
+  g.player.mode = 'sitting'; assert.equal(g.jump('hill'), false);
+});
+
+test('the inspection camera can lock a moving subject and release the unmodified garden camera', () => {
+  const camera = testCamera(), f = trial(start).update(1/60, { x: 0, y: 0 });
+  const base = f.camera, take = () => camera.frame(base, f, { player: {} }, 'juniper', 0.51);
+  camera.set('Body'); const shot = take();
+  assert.ok(shot.pos.every(Number.isFinite));
+  camera.set('Lock'); f.player.pos[0] += 1;
+  assert.deepEqual(take(), shot);
+  camera.set('Play'); assert.equal(take(), base);
+});

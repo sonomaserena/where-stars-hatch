@@ -1653,3 +1653,13 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 - **The hand:** fingers curled 45 degrees, thumb 29, from the model's open pose. The soft wool gives by up to .018 around the fruit, inside the .02 allowed, so the hand looks wrapped round it. A fit that only touched looked like an apple leaning on a hand. The stem leans forward past the thumb.
 - **It can't stick.** Each frame is worked out from open, never from the last frame, and the open pose is written once on letting go. Kneeling and planting then drive the hand themselves. `handPose`, `handTurn` and `closing` are in `game/src/core/you.js`.
 - **Your hands** is under You in the Test room.
+
+## D-162 · Live Test room
+
+**December 27, 2026. Founder direction, 1.11.** Starting the garden over for each comparison meant Serena couldn't easily finish the phone checks. Keep D-073's private, disposable garden. Cross the save boundary once on entry and once on exit. Keep the game and camera running while she compares looks, movements, light and weather or visits different places. Start a new pretend garden explicitly for a change of season, a story setup such as hatching, or a fresh run.
+
+**Test room → Test player hands** starts at noon in the autumn orchard with planting enabled. Compare Very light and Deep, then watch the grip loop. Drag to turn and pinch to zoom. Next restores natural hands and folds the controls away. Try the windfalls twice, then tap Test and Next to go to the Moon Garden and plant. Reopen Test to finish. This is the first checklist and still needs Serena's iPhone check.
+
+**Test room → Open live controls** uses the last choices. You has eight swatches and a cycle. Animals offers each family's available movements and markings. Age previews reuse the existing larger hatchling wherever a Budling model is missing. Folk visits residents. World changes light or precipitation. Places jumps within the visit. More holds the full choices by section, restart and the way home. Reset releases poses, camera and playback overrides. It leaves the visit in progress.
+
+Keep one current checklist. Give each step its starting choices, view and one short instruction. Replace it after acceptance without building a history of old versions. A private inspection view does not count as the player's own Look Closer page in 2.3.

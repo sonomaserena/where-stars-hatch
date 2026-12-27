@@ -43,7 +43,7 @@ Run the [read-only completion check](governance/branches.md) after fetching all 
   - Before saying a feature isn't approved, open the approved sheet and look. If part of a look she asked for will be left out, tell her in the same message, in plain words. Never leave it only in a log.
   - When the shape itself is wrong, rebuild it. Don't decorate a model that can't become the target. Show each round beside the target at the same angle and size.
 
-- **Test room (D-073, founder direction, December 22, 2026).** Anything that varies by player, animal, age, season or progress must be selectable in the private build's Test room (`game/src/core/tryout.js`), added in the same change that builds it.
+- **Test room (D-073, founder direction, December 22, 2026).** Anything that varies by player, animal, age, season or progress must be selectable in the private build's Test room (`game/src/core/tryout.js`), added in the same change that builds it. For phone checks, expose repeatable comparisons in the [live drawer](game/src/app/test-drawer.js) and supply the current one-tap checklist in [live-tests.js](game/src/core/live-tests.js) (D-162). Retire the checklist once Serena accepts the feature. Keep its controls. Label changes that need a fresh pretend garden.
 
 ## Keep the session small
 

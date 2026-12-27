@@ -455,6 +455,7 @@ export function createRenderer(canvas, { lost } = {}) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
+      doll.retint = skin.retint;
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
       // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang
@@ -490,6 +491,7 @@ export function createRenderer(canvas, { lost } = {}) {
         const m = mi.material; m.glossInvert = false; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35;
         napParts(m, NAP_COAT); m.setParameter('nap_k', 0); m.update();
       }
+      holder.once('destroy', () => { app.assets.remove(asset); asset.unload(); });
       const nap = growNap(e); let jam;
       const bones = {}, rest = {}, restScale = {};
       e.forEach(n => { if (n.name) { bones[n.name] = n; rest[n.name] = n.getLocalRotation().clone(); restScale[n.name] = n.getLocalScale().clone(); } });
@@ -563,6 +565,7 @@ export function createRenderer(canvas, { lost } = {}) {
     },
     get house() { return house; },
     halos: list => halos(fine, app, list, [app.scene.layers.getLayerByName('World').id]),
+    playback(rate) { app.timeScale = rate; },
     start(step) {
       // the trees stand still, so the shade under them is drawn every other frame
       let turn = 0; app.on('update', dt => { if (landSun.enabled) landSun.light.shadowUpdateMode = held || turn++ & 1 ? SHADOWUPDATE_NONE : SHADOWUPDATE_THISFRAME; step(dt); });

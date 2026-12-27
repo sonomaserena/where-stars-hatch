@@ -81,15 +81,18 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `codex/gardener-dialogue` | `0916a0eed3ca4d30529d16c268fb6e9907bcd313` | Conversation poses included in the deployed branch. Retain pending integration. |
 | `claude/inspiring-gauss-jnlvw7` | `c6fdf853fcd937b05f753e5a2e54c6d91c0568da` | 0 / 0 | Marmalade (D-157) | Included in main. Retain until cleanup is authorized. |
 | `claude/wonderful-cannon-j0habo` | `3e7a935ad9f79df52b937b61daba66d92d6bb5ec` | 0 / 0 | Juniper in the orchard (D-150), the tidier Test room (D-151), phone memory (D-152), and the handoff for speed work, December 27, 2026; session branch required by the Claude Code cloud environment | Merged into `main` with Serena's OK, December 27, 2026. The branch holds nothing main lacks. Retain until cleanup is authorized. |
-| `claude/focused-maxwell-n7df79` | `0e07e64af6a4ed1653b93a70502e5e263e8c2eab` | 0 / 0 | The player's eight skins (2.3 session 1, D-160), December 27, 2026; session branch required by the Claude Code cloud environment | Fast-forwarded into `main` the same day; the tip adds this row. Serena accepted the work on December 27, 2026. Retain until cleanup is authorized. |
-| `claude/kind-bell-3ra1pk` | `ca27c7e887559133eb2da35b1fa055fd1e797d06` | 0 / 0 | The player's hand closes round an apple (2.3 session 2, D-161), December 27, 2026; session branch required by the Claude Code cloud environment | Fast-forwarded into `main` the same day; the tip adds this row. Awaiting Serena's phone check of the work itself. Retain until cleanup is authorized. |
+| `claude/focused-maxwell-n7df79` | `53b6921cbf301fc1e949a3ac217d263756cff25c` | 0 / 0 | The player's eight skins (2.3 session 1, D-160), December 27, 2026; session branch required by the Claude Code cloud environment | Fast-forwarded into `main` the same day; the tip clarifies the approved tools. Serena accepted the work on December 27, 2026. Retain until cleanup is authorized. |
+| `claude/kind-bell-3ra1pk` | `e89c425878ee0183142e114db15976879d96f3c5` | 0 / 0 | The player's hand closes round an apple (2.3 session 2, D-161), December 27, 2026; session branch required by the Claude Code cloud environment | Fast-forwarded into `main` the same day; the tip corrects the notes on the apple. Awaiting Serena's phone check of the work itself. Retain until cleanup is authorized. |
 | `lookdev-pbr` | `28614b706e8e31c8afd606da94b6494a67856b66` | Active private room. Juniper look-dev round 1 is on this branch. Included through 67ad83bb. Codex maintains the branch-only preview for c4tgwp at founder request. |
 | `observatory/obs-002` | `36b4d0626bfa5f23f385229a4eb470cf738112ac` | Separate history, retain for owner review |
 
-## Additional head observed at f5c01c19
+## Additional heads checked at e89c425
 
-| Branch | Pinned tip | Disposition |
-| --- | --- | --- |
+| Branch | Pinned tip | Commits / differing paths | Purpose | Disposition |
+| --- | --- | --- | --- | --- |
+| `claude/gallant-noether-w5903h` | `f7b83bedc915b2de8b62be6633a84b526f3ec69f` | 0 / 0 | Two-minute performance test notes | Tip already on main at `e89c425`. Retain until cleanup is authorised. |
+| `claude/pensive-dijkstra-206kya` | `b714167dc77698f40b79f24fe2d4f1f5bffe96e9` | 0 / 0 | Companion clips handoff | Tip already on main at `e89c425`. Retain until cleanup is authorised. |
+| `claude/relaxed-noether-axwzwz` | `8480eb6e14b6c203bd5a7b4f973040690545c35c` | 0 / 0 | Bear Bloom motion clips and notes | Tip already on main at `e89c425`. Retain until cleanup is authorised. |
 
 ## Ongoing ownership
 

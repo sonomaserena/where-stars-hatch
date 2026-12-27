@@ -91,18 +91,26 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const doorStep = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, 2.0 / RADIUS)));
   // the test room can start a visit up the hill instead, a few steps in front of Mrs. Birdsong
   // or on the path to the dock, just before the Angler sees you coming
-  const uphill = start === 'hill' || start === 'nest', begins = start === 'nest' ? NEST.at(-1.2, 4.7) : uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : start === 'doorstep' ? COTTAGE.at(0.35, 9.2) : start === 'orchard' ? ORCHARD.at(0.9, -1.0) : start === 'moongarden' ? MOON_GARDEN.at(-2.75 * MOON_GARDEN.scale, -0.7 * MOON_GARDEN.scale) : doorStep, faces = start === 'nest' ? NEST.n : uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : start === 'doorstep' ? COTTAGE.n : start === 'moongarden' ? MOON_GARDEN.n : start === 'orchard' ? ORCHARD.at(-1, -0.7) : PLACES.dock;
-  const player = { w: walker(begins, tangent(v.sub(faces, begins), begins)), speed: 0, gait: 'Walk',
+  function arrival(start) {
+    const uphill = start === 'hill' || start === 'nest', begins = start === 'nest' ? NEST.at(-1.2, 4.7) : uphill ? HILL.at(1.7, -1.6) : start === 'dock' ? at(-3.7, 0.9) : start === 'spruce' ? SPRUCE.stand : start === 'doorstep' ? COTTAGE.at(0.35, 9.2) : start === 'orchard' ? ORCHARD.at(0.9, -1.0) : start === 'moongarden' ? MOON_GARDEN.at(-2.75 * MOON_GARDEN.scale, -0.7 * MOON_GARDEN.scale) : doorStep, faces = start === 'nest' ? NEST.n : uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : start === 'dock' ? at(0, -0.9) : start === 'spruce' ? SPRUCE.n : start === 'doorstep' ? COTTAGE.n : start === 'moongarden' ? MOON_GARDEN.n : start === 'orchard' ? ORCHARD.at(-1, -0.7) : PLACES.dock;
+    const walkerHere = walker(begins, tangent(v.sub(faces, begins), begins));
+    const beside = v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13)));
+    const heading = rotate(walkerHere.f, walkerHere.n, ['nest', 'doorstep', 'moongarden'].includes(start) ? -0.1 : uphill ? 0.34 : -0.38);
+    return { uphill, walkerHere, beside, heading };
+  }
+  const { uphill, walkerHere, beside: nearby, heading } = arrival(start);
+  const player = { w: walkerHere, speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   let gazed = null;      // the way you were facing, while you look at the camera (Photo mode's Look here)
-  const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
+  const hatch = { w: walker(nearby, player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
   const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0, toldUntil: -1 };
-  const gardener = createGardener({ season, held: heldGardener, reduced: reducedMotion }); let gardenerTold = -1, askedGardener = false;
+  const makeGardener = () => createGardener({ season, held: heldGardener, reduced: reducedMotion });
+  let gardener = makeGardener(); let gardenerTold = -1, askedGardener = false;
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
   const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
-  const cam = { heading: rotate(player.w.f, player.w.n, ['nest', 'doorstep', 'moongarden'].includes(start) ? -0.1 : uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null, near: 0, aside: 0, shift: null };
+  const cam = { heading, ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null, near: 0, aside: 0, shift: null };
   const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
     scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [],
@@ -162,15 +170,18 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
   if (garden.hatched?.growth?.sleepy && !garden.hatched.growth.tucked && stageOf(garden.hatched) === 'hatchling') visit.sleepyAt = 12;
   // Mrs. Birdsong's evening on the hill (hill.js); the game's clock is tonight's real date for her telescope
-  const weather = createWeather({ date: new Date(now), visits: heldNest ? 0 : garden.visits, held: heldNest ? '' : heldWeather });
+  const makeWeather = () => createWeather({ date: new Date(now), visits: heldNest ? 0 : garden.visits, held: heldNest ? '' : heldWeather });
+  let weather = makeWeather();
   // at home is the Test room's word for now; every ordinary evening she's out, and the house is dark (nest.js)
   const birdsong = createBirdsong({ garden, visit, emit, rand, stroll, hold: heldTalk, home: MOMENTS[heldNest]?.home ? heldNest : weather.wet ? 'reading' : '', inviting: heldNest === 'invite', askable: () => !growthPending() && visit.sleepyAt == null && (!garden.hatched || COMES.includes(hatch.mode)), now: () => now + visit.time * 1000 });
   // Button, who rides on her hat and does as he pleases (songbird.js)
-  const button = createButton({ garden, visit, emit, rand, season, birdsong, reducedMotion, hold: heldButton });
+  const makeButton = () => createButton({ garden, visit, emit, rand, season, birdsong, reducedMotion, hold: heldButton });
+  let button = makeButton();
   // the orchard on the path home, in the real season (D-023)
   const orchard = createOrchard({ garden, visit, emit, rand, season });
   // Juniper, who looks after it by day (juniper.js). An apple that gets away from them is an ordinary windfall, and yours if you want it
-  const juniper = createJuniper({ season, held: heldJuniper, reduced: reducedMotion, wet: weather.falling, late: openingHour >= DARK, drop: (n, dir) => orchard.letGo(n, dir) }); let juniperTold = -1, askedJuniper = false;
+  const makeJuniper = (hour = visit.hour) => createJuniper({ season, held: heldJuniper, reduced: reducedMotion, wet: weather.falling, late: hour >= DARK, drop: (n, dir) => orchard.letGo(n, dir) });
+  let juniper = makeJuniper(openingHour); let juniperTold = -1, askedJuniper = false;
   let hill = { close: false, idleNearChair: false }, knitIdle = 0, favIdle = 0, favNext = 20, favSaid = false;
   // quirks: getting to know it takes a while (founder, December 9, 2026: two pages an evening was too fast,
   // and the Bond Book is what leads to the Budling). One page an evening at most, never the evening it
@@ -1893,7 +1904,33 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, push.x * k); const [low, high] = cam.view === 'planet' ? [0.02, 1.5] : [Math.min(V.pitch, STEADY.low), STEADY.high]; V.pitch = clamp(V.pitch + push.y * k, low, high);
     const lim = cam.view === 'planet' ? [RADIUS * 1.7, RADIUS * 5.7] : [1.2, 9]; V.distance = clamp(V.distance * Math.exp(push.z * k), lim[0], lim[1]); for (const a in push) push[a] *= 1 - k;
   }
+  // Only the disposable garden gets these controls. Keep its clock, orchard, player and
+  // journal intact when changing a resident's rehearsal or stepping to another landmark.
+  function rehearse(c, changes) {
+    if (changes.includes('weather')) { heldWeather = c.weather; weather = makeWeather(); }
+    if (changes.includes('gardener')) { heldGardener = c.gardener; gardener = makeGardener(); }
+    if (changes.includes('juniper')) { heldJuniper = c.juniper; juniper = makeJuniper(); }
+    if (changes.includes('button')) { heldButton = c.button; button = makeButton(); }
+    if (changes.includes('angler')) heldAngler = c.angler;
+    if (changes.includes('frog')) {
+      heldFrog = c.frog;
+      Object.assign(frog, { away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, croakT: 0, nextCroak: 2.5 });
+    }
+  }
+  function jump(place) {
+    if (opening || nestVisit.on || player.mode !== 'free' || player.auto || planting || cam.tripod) return false;
+    const { walkerHere, beside, heading } = arrival(place);
+    held = null; gazed = null;
+    Object.assign(player, { w: walkerHere, speed: 0, lift: 0 });
+    Object.assign(cam, VIEWS.wander, { heading, view: 'wander', lastPose: null, shift: null, override: null, blend: 0 });
+    if (garden.hatched && !hatch.holding) {
+      Object.assign(hatch, { w: walker(beside, walkerHere.f), mode: 'follow', speed: 0, lift: 0, q: null, jump: null, asleep: false, still: false });
+    }
+    return true;
+  }
+
   return {
+    ...(garden.pretend ? { rehearse, jump } : {}),
     comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
     update, tap, act, targets, events, garden, flowerBed,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
@@ -1921,7 +1958,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       if (visit.testLeg === 'shore' && dist(player.w.n, shore) < 0.6) visit.testLeg = 'hill';
       return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
     },
-    birdsong, orchard, button, speak, spoken, nestVisit, letGo, rodAt(grip, tip) { rodSeen = { grip, tip }; },
+    birdsong, orchard, get button() { return button; }, speak, spoken, nestVisit, letGo, rodAt(grip, tip) { rodSeen = { grip, tip }; },
     /** Who or what the camera has hold of, by the name it's tapped by, or null */
     get held() { return held?.id || null; },
     get stage() { return stageOf(garden.hatched); },

@@ -65,6 +65,7 @@ Row numbers are names, not the order. Work down the rows as they're listed, and 
 | 1.8 | [Look Closer](game-design.md#the-spotlight-stage) as a lit stage | **Done** for the hatchling, Button, Mrs. Birdsong and the Angler. The player's page is 2.3 |
 | 1.9 | Chart, door and Bond Book [one tap away](game-design.md#core-actions-within-reach) | **Done.** The map joins them at 6.1 |
 | 1.10 | The private page, playtester links, and the Test room | **Done** |
+| 1.11 | [Live Test room](decisions.md#d-162--live-test-room) and the current iPhone checklist | **To try.** Start with Test player hands in the private garden. |
 
 ## Phase 2 · The first friends
 

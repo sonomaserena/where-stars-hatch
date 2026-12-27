@@ -1,10 +1,12 @@
 import { animals } from '../core/hearthspeech.js';
-// The test room's door and its list of choices (core/tryout.js makes the pretend garden). Choosing reopens the
+import { FEATURE, needsRestart } from '../core/live-tests.js';
+import { testDrawer } from './test-drawer.js';
+// Only crossing the save boundary or starting a different scenario needs a new
 // page on that garden; a mark in this tab's session storage says which one, so closing the tab, or Back to my
 // garden, always returns to the founder's own. Play testing only: a build made with --players keeps it shut.
 import { CHOICES, GROUPS, LOOKS, MOVES, cleanChoices, choicesFrom, shuffleLooks, settle } from '../core/tryout.js';
 
-const OPEN = 'wsh-testroom', LAST = 'wsh-testroom-last', $ = id => document.getElementById(id);
+const PREF = 'wsh-live-test', OPEN = 'wsh-testroom', LAST = 'wsh-testroom-last', $ = id => document.getElementById(id);
 const read = (s, k) => { try { return JSON.parse(globalThis[s].getItem(k)); } catch { return null; } };
 
 // the choices this page is open on, or null in the founder's own garden
@@ -15,27 +17,37 @@ export function openChoices() {
 }
 export function leaveTestRoom() { try { sessionStorage.removeItem(OPEN); } catch {} }
 
-export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, enter }) {
+export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, enter, live }) {
   if (!TEST_ROOM) return;
   const room = $('testroom');
-  let choices = null;
+  let choices = null, drawer;
+  const groups = [], pick = $('testroom-section');
+  const selectGroup = i => { pick.value = String(i); groups.forEach((g,j) => g.hidden = i !== j); };
+  pick.onchange = () => selectGroup(Number(pick.value));
+  const go = $('testroom-go');
+  const label = () => {
+    go.hidden = false;
+    go.textContent = !now ? 'Play this' : needsRestart(now, choices) ? 'Restart garden' : 'Apply live';
+  };
   const show = text => { $('testroom-note').textContent = text; $('testroom-note').hidden = !text; };
-  const fill = () => { for (const s of room.querySelectorAll('select')) s.value = choices[s.dataset.k]; dim(); };
+  const fill = () => { for (const s of room.querySelectorAll('select[data-k]')) s.value = choices[s.dataset.k]; dim(); label(); };
   // choices that wait on another: a first evening has nobody waiting, a grown one's book is already full
   const dim = () => {
     const c = choices, off = { feeling: animals.includes(c.speaker), callAge: !animals.includes(c.speaker),
       plots: !!c.planting, growth: !!c.planting, mood: ['egg', 'waking'].includes(c.age), move: !MOVES[c.family] || ['egg', 'waking'].includes(c.age), arrive: c.evening === 'first' || ['egg', 'waking'].includes(c.age), pages: c.age !== 'hatchling', habit: ['egg', 'waking', 'sleepy'].includes(c.age),
       evening: c.age === 'egg', light: c.age === 'waking', clock: c.age === 'waking', place: ['egg', 'waking'].includes(c.age) };
-    for (const s of room.querySelectorAll('select')) { s.disabled = !!off[s.dataset.k]; if (s.dataset.k === 'move') for (const o of s.options) o.hidden = o.disabled = !!o.value && !MOVES[c.family]?.includes(o.value); }
+    for (const s of room.querySelectorAll('select[data-k]')) { s.disabled = !!off[s.dataset.k]; if (s.dataset.k === 'move') for (const o of s.options) o.hidden = o.disabled = !!o.value && !MOVES[c.family]?.includes(o.value); }
   };
   for (const [title, keys] of GROUPS) {
-    const h = document.createElement('h3'); h.textContent = title; $('testroom-list').append(h);
+    const group = document.createElement('div');
+    pick.append(new Option(title, groups.length)); groups.push(group); $('testroom-list').append(group);
+    if (keys === LOOKS) group.append($('testroom-own'));
     for (const k of keys) {
       const [label, options] = CHOICES[k], row = document.createElement('label'), s = document.createElement('select');
       row.className = 'pick'; row.append(label, s); s.dataset.k = k;
       for (const [value, text] of options) s.append(new Option(text, value));
       s.onchange = () => { const r = settle({ ...choices, [k]: s.value }); choices = r.choices; fill(); show(r.note); };
-      $('testroom-list').append(row);
+      group.append(row);
     }
     if (keys.includes('speaker')) {
       const b = document.createElement('button');
@@ -44,31 +56,72 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
         try { show(await listen(choices.speaker, choices.feeling, choices.callAge) ? '' : 'Turn on Voices to listen.'); }
         catch { show('This voice could not play.'); }
       };
-      $('testroom-list').append(b);
+      group.append(b);
     }
     if (keys === LOOKS) {
       const b = document.createElement('button'), row = document.createElement('div');
       b.type = 'button'; b.textContent = 'Surprise me'; b.onclick = () => { choices = shuffleLooks(choices); fill(); show(''); };
-      row.className = 'row'; row.append(b); $('testroom-list').append(row);
+      row.className = 'row'; row.append(b); group.append(row);
     }
   }
-  for (const b of room.querySelectorAll('[data-place]')) b.onclick = () => { const age = ['egg', 'waking'].includes(choices.age) ? 'hatchling' : choices.age; choices = settle({ ...choices, age, place: b.dataset.place }).choices; $('testroom-go').click(); };      // straight there
-  const open = () => {
-    choices = now || cleanChoices(read('localStorage', LAST) || choicesFrom(ownGarden()));
-    fill(); show(now ? note() : ''); $('testroom-leave').hidden = !now; room.hidden = false;
+  const remember = pref => {
+    try {
+      sessionStorage.setItem(OPEN, JSON.stringify(now));
+      sessionStorage.setItem(PREF, JSON.stringify(pref));
+      localStorage.setItem(LAST, JSON.stringify(now));
+    } catch { /* Live changes still work if the phone cannot remember them. */ }
   };
+  async function launch(c, feature = false) {
+    if (feature) c = { ...c, ...FEATURE.steps[0].patch };
+    if (go.disabled) return;
+    go.disabled = true;
+    await beforeLeaving();
+    const pref = read('sessionStorage', PREF) || {};
+    try {
+      sessionStorage.setItem(PREF, JSON.stringify(feature ?
+        { tab: FEATURE.tab, feature: FEATURE.id, step: 0 } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','faraway','bed'].includes(c.place) }));
+      sessionStorage.setItem(OPEN, JSON.stringify(c));
+    } catch { go.disabled = false; show('This browser cannot remember your choices.'); return; }
+    try { localStorage.setItem(LAST, JSON.stringify(c)); } catch {}
+    location.reload();
+  }
+  function advanced(c, key = 'place') {
+    choices = c; drawer?.hide(); fill();
+    selectGroup(Math.max(0, GROUPS.findIndex(([, keys]) => keys.includes(key))));
+    $('testroom-config').hidden = false; $('testroom-welcome').hidden = true;
+    show(now ? note() : ''); room.hidden = false;
+  }
+  function open() {
+    go.hidden = true; choices = cleanChoices(read('localStorage', LAST) || choicesFrom(ownGarden()));
+    $('testroom-config').hidden = true; $('testroom-welcome').hidden = false;
+    room.hidden = false; show('');
+  }
+  const leave = () => { leaveTestRoom(); location.reload(); };
   for (const id of ['testroom-btn', 'testroom-title']) { $(id).hidden = false; $(id).onclick = open; }
   $('testroom-btn').classList.toggle('on', !!now);
-  $('testroom-close').onclick = () => { room.hidden = true; };
-  room.addEventListener('click', e => { if (e.target === room) room.hidden = true; });
-  $('testroom-own').onclick = () => { choices = { ...choices, ...Object.fromEntries(['family', ...LOOKS].map(k => [k, choicesFrom(ownGarden())[k]])) }; fill(); show(''); };
-  $('testroom-go').onclick = async () => {
-    $('testroom-go').disabled = true;
-    await beforeLeaving();   // the founder's own garden is saved before the page opens on a pretend one
-    try { sessionStorage.setItem(OPEN, JSON.stringify(choices)); localStorage.setItem(LAST, JSON.stringify(choices)); }
-    catch { $('testroom-go').disabled = false; show('This browser is not letting the page remember choices, so the test room can’t open here.'); return; }
-    location.reload();
+  $('testroom-leave').hidden = !now;
+  $('testroom-start').onclick = () => launch(choices);
+  $('testroom-custom').onclick = () => advanced(choices);
+  if (FEATURE) {
+    const b = $('testroom-feature'); b.hidden = false; b.textContent = 'Test ' + FEATURE.title.toLowerCase();
+    b.onclick = () => launch(FEATURE.start, true);
+  }
+  const close = () => { room.hidden = true; drawer?.show(); };
+  $('testroom-close').onclick = close;
+  room.addEventListener('click', e => { if (e.target === room) close(); });
+  $('testroom-own').onclick = () => { const own = choicesFrom(ownGarden()); choices = { ...choices, ...Object.fromEntries(['family', ...LOOKS].map(k => [k, own[k]])) }; fill(); show(''); };
+  go.onclick = () => {
+    if (drawer && !needsRestart(now, choices)) {
+      close(); drawer.change(choices, choices.place !== now.place ? choices.place : null);
+    } else launch(choices);
   };
-  $('testroom-leave').onclick = () => { leaveTestRoom(); location.reload(); };
-  if (now) enter();
+  $('testroom-leave').onclick = leave;
+  if (now) {
+    $('testroom-btn').hidden = true;
+    enter().then(() => {
+      $('testroom-btn').hidden = false;
+      drawer = testDrawer({ now, ...live, launch, advanced, leave, remember, pref: read('sessionStorage', PREF) || {}, note });
+      live.ready(drawer);
+    });
+  }
 }

@@ -218,6 +218,37 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pick{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;border-bottom:1px solid var(--line)}
 .pick select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--paper2);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 8px;width:58%;text-overflow:ellipsis}
 .pick:has(select:disabled){opacity:.45}
+#testroom-welcome button{flex:1 1 auto}
+#testroom-list .pick select{white-space:normal}
+#testroom-own{min-height:44px;background:transparent;border:0;text-decoration:underline}
+#live-tests{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,460px);z-index:18;color:var(--ink);background:var(--paper);border-radius:23px 23px 0 0;padding:0 12px max(6px,env(safe-area-inset-bottom));box-shadow:0 -5px 28px #24163838;max-height:54dvh;overflow:auto;overscroll-behavior:contain;font-size:14px;line-height:1.2}
+.tr-grip{height:21px;display:grid;place-items:center;touch-action:none}
+.tr-grip:before{content:"";width:42px;border-radius:9px;height:4px;background:#51436252}
+.tr-row{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.tr-row strong{flex:1;font-weight:800}
+#live-tests :is(button,select){border:1px solid var(--line);background:var(--paper2);border-radius:13px;min-height:44px;font-weight:800;color:inherit;padding:3px 8px;flex:1;min-width:0}
+#live-tests select{flex:2.5;font:700 16px Nunito,system-ui,sans-serif;text-align:center;text-overflow:ellipsis}
+#live-tests strong~button{flex:0 0 44px;font-size:23px}
+#live-tests strong+button:last-child{flex:0 0 auto;font-size:14px}
+#live-tests button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#live-tests .tr-tabs{gap:0;background:var(--paper2);border-radius:14px}
+#live-tests .tr-tabs button{padding:0 3px;border:0;font-size:clamp(12px,3.5vw,14px);flex:auto}
+#live-tests .tr-swatches{gap:0}
+#live-tests .tr-swatches button{padding:0;background:none;border:0;display:grid;place-items:center}
+.tr-swatches button:before{content:"";width:clamp(26px,8vw,34px);aspect-ratio:1;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #49274922}
+.tr-swatches button[aria-pressed=true]:before{outline:2px solid var(--ink);outline-offset:2px}
+.tr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-block:6px}
+.tr-tools{border-top:1px solid var(--line);padding-top:6px}
+#live-tests .tr-tools select{flex:1.7}
+.tr-guide span{flex:5;font-weight:700;font-size:13px}
+#live-tests .tr-guide button:last-child{background:var(--ink);color:var(--paper)}
+.tr-msg:not(:empty){padding:5px;font-size:13px}
+#live-tests .tr-hide{width:100%;background:none;border:0;min-height:36px}
+#live-tests[aria-busy=true] :is(button,select){pointer-events:none}
+body.testing #game :is(#pocket,#stick,.pad,#cards,#caption,#photo-btn,#menu-btn,#remark,#named){visibility:hidden;pointer-events:none}
+body.testing #game #menu-btn{display:none}
+@media(max-height:680px){#live-tests .tr-hide{display:none}.tr-grip{height:15px}}
+@media(max-height:480px){#live-tests{max-height:66dvh}}
 #testroom{position:fixed;z-index:30}
 #testroom .foot{position:sticky;bottom:-18px;background:var(--paper);margin:10px -18px -18px;padding:8px 18px 14px;border-top:1px solid var(--line)}
 #testroom-note{background:var(--paper2);border-radius:10px;padding:10px}
@@ -347,11 +378,16 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 
 <div class="veil" id="testroom" hidden><div class="sheet" role="dialog" aria-label="Test room">
   <h2 class="name">Test room</h2>
-  <p class="soft">Pick what you want to see and play it in a pretend garden. Your own garden stays just as you left it, and nothing in here is saved to it.</p>
-  <div class="row"><button type="button" data-place="doorstep">Outside the Cottage</button><button type="button" data-place="cottage">Inside the Cottage</button></div>
-  <div class="row"><button type="button" data-place="moongarden">Beside the Moon Garden</button><button type="button" data-place="orchard">In the orchard</button></div>
-  <div class="row"><button type="button" id="testroom-own">Use my own hatchling’s looks</button></div>
-  <div id="testroom-list"></div>
+  <div id="testroom-welcome">
+    <p class="soft">Try things as you play. Nothing in this pretend garden changes your own.</p>
+    <div class="row"><button class="primary" id="testroom-feature" hidden></button></div>
+    <div class="row"><button id="testroom-start">Open live controls</button><button id="testroom-custom">Set up a garden</button></div>
+  </div>
+  <div id="testroom-config" hidden>
+    <label class="pick">Section<select id="testroom-section"></select></label>
+    <button type="button" id="testroom-own">Use my own hatchling’s looks</button>
+    <div id="testroom-list"></div>
+  </div>
   <div class="foot"><p id="testroom-note" role="status" hidden></p>
   <div class="row"><button class="primary" id="testroom-go">Play this</button><button id="testroom-leave" hidden>Back to my garden</button><button id="testroom-close">Close</button></div></div>
 </div></div>
