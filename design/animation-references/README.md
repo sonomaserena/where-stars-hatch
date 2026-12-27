@@ -562,6 +562,65 @@ She has two long ears, one round tail and no claws throughout. Four things would
 
 The bunny Bloom has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
 
+## CH-31 Bear Bloom — Motion clips, six takes
+Files: [getting up and walking](CH-31-bear-bloom-01-getting-up-and-walking-r01.mp4), [wings from behind](CH-31-bear-bloom-02-wings-from-behind-r01.mp4), [flying in place](CH-31-bear-bloom-03-flying-in-place-r01.mp4), [up and down again](CH-31-bear-bloom-04-up-and-down-again-r01.mp4), [faces](CH-31-bear-bloom-05-faces-r01.mp4) and [asleep under its wings](CH-31-bear-bloom-06-asleep-under-its-wings-r01.mp4). Each is 10 s, 640 × 360, 24 frames a second. Made by Serena in Google Flow, December 27, 2026, from [these prompts](../../research/google-flow/CH-31-bear-bloom.md). Stored unchanged, under their Drive names. Claude Code read all six from stills four times a second, and the walk, the landing and the end of the flight eight or more times a second, against the pictures and the [expressions](../../concept-art/companions/CH-31-expressions-r01.png) r01. The sound wasn't checked. Times are approximate.
+
+He has two round ears and one pom-pom tail throughout. Six things would send the build wrong if copied:
+
+1. **He has claws** in every clip but the faces, though the prompts said none. The sheet's paws are soft and round.
+2. **His wings turn into layers** when they open in the wings from behind clip. From 3.5 s a plain green leaf covers the leafy green wing, and it stays to the end. **Use only the first 3.4 s.** A retake isn't needed: opening is the same move backwards.
+3. **The wings change colour.** In the flying clip the lavender wing gets a green leafy edge and a green tip. In the walk, the near wing is lavender on one face and green on the other. Green is one wing and lavender is the other, front and back.
+4. **The flying clip cuts to his back** for its last four frames, at 9.8 s. Stop before it.
+5. **His wings flap at every step of the walk.** They should rest along his sides and only bob.
+6. **He ends the walk about a third bigger** than he began.
+
+| Clip | Time | What happens |
+|---|---|---|
+| Walk | 0.9–2.1 s | Leans forward, puts his front paws down and gets up |
+| | 2.2–6.7 s | Walks |
+| | 7.4–8.4 s | Stands still |
+| | 8.5–9.4 s | Sits back down |
+| Wings | 0.8–2.2 s | The wings close behind his back |
+| | 2.2–3.3 s | They stay closed |
+| Fly | 0–9.8 s | Hovers, facing us, upright from about 2 s |
+| Up and down | 0.5–1.5 s | Looks up, then gets onto all fours |
+| | 1.5–2.1 s | The wings lift |
+| | 2.1–2.4 s | Pushes off as they sweep down |
+| | 2.4–5.8 s | Hovers with his paws dangling |
+| | 5.9 s | Both back paws land |
+| | 6.8–7.3 s | Wobbles on one foot |
+| | 7.3–7.7 s | Sits down with a bump |
+| Faces | 1–2.4 s | Curious |
+| | 3–4.1 s | Delighted |
+| | 5.4–6.1 s | Startled |
+| | 7.1–8.6 s | Bashful |
+| Sleep | 1.2–2.2 s | Lies down on his tummy, chin on his paws |
+| | 2.3–3.9 s | The wings lift, curl at the tips and come down over him |
+| | 4.3–4.5 s | The eyes close |
+| | 4.5–10 s | Asleep |
+
+**Borrow:**
+
+- **Getting up.** Head down, paws out, then his bottom comes up last. It takes over a second and looks like effort.
+- **The walk.** The two legs on one side swing together, then the two on the other, so he rolls from side to side. One full stride takes about two seconds.
+- **The weight of the flight.** One big, slow wingbeat about every two seconds, with the wing tips bending late. The body sinks deeply and rises again each time.
+- **The landing**, the best thing in the set. Both back paws land and he stands there, wings sweeping down past him. Then one foot comes up, his arms go out, he tips over backwards and lands on his bottom.
+- **Delighted.** Both arms fly open, with an open mouth.
+- **Startled.** Arms out, a small round mouth and solid dark eyes.
+- **Bashful.** One paw to his cheek, with his wings pulled in round him like a cloak. The sheet doesn't show the wings doing that, and it suits him.
+- **Lying down**, and **the leaf tent**: green on one side, lavender on the other, as on the sheet.
+- **The sleeping breath**, about one every three and a half seconds. The tent rises and falls with it.
+
+**Don't copy:**
+
+- **The stalk** standing up from the top of the tent. On the sheet the two wings meet in a smooth dome.
+- **The thin ruff** in the up and down and faces clips. The sheet's is deep and layered.
+- **The wings hanging behind him** between faces, at 4.2–5.3 s. They rest open.
+
+**Not in any take:** the Broad paw pat, the Belly sit, the Sleepy stretch, or the happy, sleepy, content, affectionate, mischievous, determined, confused, proud and pouty faces. Take those from the expression sheet.
+
+The bear Bloom has no model in the game yet, so it isn't in [the looks ledger](../looks.json).
+
 ## CH-02 Mrs. Birdsong — Motion study, six takes
 Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
 

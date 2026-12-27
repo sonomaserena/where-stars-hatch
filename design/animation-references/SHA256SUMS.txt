@@ -131,3 +131,9 @@ b42984be644986cb07976507c11ceea1fd173cc1fec132efc813817fa76742ed  CH-29-bunny-bl
 1cf54987cc9ba9616e5bd39c9958a3c2bbd18b0a9c100037c0cdf991afcd94f4  CH-29-bunny-bloom-04-up-and-down-again-r01.mp4
 631d3f931324567a8d75366500c387d53d5394a950ef3b05c446f05155cd8bec  CH-29-bunny-bloom-05-faces-r01.mp4
 a16f8360e1c871410d285fe370a239ef9556e5ba90314ee0801f3343881083ea  CH-29-bunny-bloom-06-asleep-under-its-wings-r01.mp4
+8617674a6443634ece3c304fb6ae29cd2f3f8ed2b063c8df47c4329541697f16  CH-31-bear-bloom-01-getting-up-and-walking-r01.mp4
+e1b2e267987868d46c457765280e53774716e565e3c908c0e7e1c92a6415f92d  CH-31-bear-bloom-02-wings-from-behind-r01.mp4
+e483efd8fa260759ebc8e8e10de754c694fe3c888733eb1bb9815515d5caa4d3  CH-31-bear-bloom-03-flying-in-place-r01.mp4
+e3e3fbb0fabd4b1b7fbfaa1343af79bd0d3eaade04cc249d7594fc6343e5992e  CH-31-bear-bloom-04-up-and-down-again-r01.mp4
+91b368abfa18a54355eec04b56d337df14cfb6c1cda8e9fac7b82fce76742eee  CH-31-bear-bloom-05-faces-r01.mp4
+7410b6ec10798a0ae5e24eaca75e71d8471811f15a1a0b01353e372c5b6d39a1  CH-31-bear-bloom-06-asleep-under-its-wings-r01.mp4

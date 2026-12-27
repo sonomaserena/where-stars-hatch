@@ -2,6 +2,8 @@
 
 The Clover Guardian. The same slow bear, now with leaf wings that have some real weight to lift. Sheets: [turnaround](../../concept-art/companions/CH-31-turnaround-r01.png) and [expressions](../../concept-art/companions/CH-31-expressions-r01.png). The order, the budget and when to retake are in [the companions' plan](companions.md).
 
+**Done, December 27, 2026.** All six clips are filed, with [notes](../../design/animation-references/README.md#ch-31-bear-bloom--motion-clips-six-takes).
+
 Each clip is 10 seconds at 360p, 10 credits, 60 in all. Attach the one picture it names, from [this folder](CH-31-bear-bloom-uploads/), then paste the whole prompt. Attach nothing else.
 
 ## 1. Getting up and walking
