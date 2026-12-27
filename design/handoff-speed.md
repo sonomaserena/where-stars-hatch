@@ -38,6 +38,14 @@ The same two-minute test uses the scenery comparison slots for individual people
 - Planet 58.7 fps. Cottage 21.6 / 22.0 fps. Omitting the shell saved 13.5 / 19.0 ms. Largest hitch 1,251 ms at 1 s. Graphics memory returned to 427 MB after both visits.
 - Stop here. Next assignment, if authorized in a fresh session, is step 2. No visual changes approved.
 
+## Step 2 on main, December 27, 2026
+
+From c9823acd. The phone's shell comparison includes other house parts beyond the walls and roof. At the default indoor angle the front wall is already off. Both back wall and plaster remain, with no evidence either can safely go. The full roof still used a shader with conditional discard, which can prevent early rejection of hidden pixels even when the fade removes nothing. This is a possible cost, not an isolated phone measurement.
+
+6d4188e2 uses the ordinary cloth at full opacity and keeps the same partial fade. Chromium at 375 × 547, 1×, with the winter packs and instrumented stand-in materials, counted 8 enabled roof meshes (77,293 triangles before camera clipping) assigned fade materials at full opacity before, zero after. Partial fades at 0.45, 0.65 and 0.3 retained all eight and the roof switched off at zero. Two visits created 7 fade materials instead of 14. No wall, geometry, resolution or look setting changes. 35 focused cottage, rooms, stage and felt tests passed, as did the hosted build and change check.
+
+Private deployment 52107521324 passed including the closed gate, and remote deployed matched 6d4188e2. Local hosted build ID game-2d922c01e3. Await Serena's same two-minute test, preferably winter. Compare both visits and the two shell omissions with step 1. Check the roof fades out and back when zooming. Stop here until her results. Step 3 needs a fresh assignment.
+
 ## Order
 
 1. **People in the garden.** Find out what each one costs, and whether anybody out of sight or far away is still being drawn or shaded in full. Loose fibres and fuzz go first, never hair.
