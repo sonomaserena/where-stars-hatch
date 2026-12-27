@@ -24,6 +24,8 @@ One phone run, D-152. iOS 18.7, 375 × 547 at 2×, build game-c47db955d0, autumn
 
 ## Step 1 on main, December 27, 2026
 
+Private build game-ac96197947, main 991ccc05. Deployment 52104407785 passed the private gate and the deployed tag matched. Focused skin and timing tests, hosted build and change check passed. Chromium at the dock counted 252,950 player triangles, zero looking away with the player still enabled. The player layer restored after omission. This checks drawing only. Resume in a fresh session with Serena’s results.
+
 Measured before editing at 3e7a935a. Triangles in each source GLB and its replacement skin, respectively (not additive or phone timings): player 249,342 / 5,746, Mrs. Birdsong 301,957 / 8,580, Angler 335,877 / 7,292, Gardener 311,341 / 15,147, Juniper 312,152 / 27,358. Each adds up to 90,000 fine wool triangles. Distance already thins these fibres to as little as 14%. Clothing and loose wool can still draw at full detail. Outside Planet the distance cutoffs are 9 for Birdsong and Angler, 13 for Gardener and 11 for Juniper. Warm-up temporarily overrides hiding.
 
 Skin and fine wool bypassed camera checks even behind the camera. Both now skip drawing only when a padded box around all posed skin and fibres misses the view. No changes to hair, look settings, hats or shadows. No visible simplifications approved.
