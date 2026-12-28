@@ -249,7 +249,7 @@ Percentages after the times are ending drawing size. The repeat is the fairest p
 
 ## Light neighbours
 
-D-171, December 28, 2026 · 8.8. Mrs. Birdsong (`mrs-birdsong-r02`), the Gardener and Juniper. Serena saw full beside light and said yes. Not yet timed on her phone. Pictures: [Mrs. Birdsong](../experiments/walking-copies/neighbours-birdsong.jpg), [Gardener](../experiments/walking-copies/neighbours-gardener.jpg), [Juniper](../experiments/walking-copies/neighbours-juniper.jpg), [hats, knitting and telescope](../experiments/walking-copies/neighbours-garden-birdsong.jpg), [tools, twig and strap buttons](../experiments/walking-copies/neighbours-garden-gardener-juniper.jpg).
+D-171, December 28, 2026 · 8.8. Mrs. Birdsong (`mrs-birdsong-r02`), the Gardener and Juniper. Serena saw full beside light and said yes. [Timed on her phone](#long-run-with-the-light-neighbours). Pictures: [Mrs. Birdsong](../experiments/walking-copies/neighbours-birdsong.jpg), [Gardener](../experiments/walking-copies/neighbours-gardener.jpg), [Juniper](../experiments/walking-copies/neighbours-juniper.jpg), [hats, knitting and telescope](../experiments/walking-copies/neighbours-garden-birdsong.jpg), [tools, twig and strap buttons](../experiments/walking-copies/neighbours-garden-gardener-juniper.jpg).
 
 | | Triangles | Shadow | File |
 | --- | --- | --- | --- |
@@ -271,4 +271,25 @@ Checked in desktop Chromium, full beside light: every side close to, walking, si
 
 The Angler has 351 of those flat triangles in his cloth, all with corners that move almost together, and was baked without the pinning. Nothing has been seen wrong with him. Look there first if a nick ever shows.
 
-**Next for speed:** the slower loading, in a chat of its own. Its notes are in [the cool run](#cool-run-with-the-light-dolls).
+## Long run with the light neighbours
+
+December 28, 2026. Serena, game-7e8c002065 (efa3ae1e), winter long route, cool phone, iPhone Safari 18.7.5, 375 × 547 at 2×. Zero errors, complete. Low Power Mode and charging not stated. The only earlier complete long run is game-9bbf332fac, on a phone that warmed as it went.
+
+| Scene | Before: fps | Now: fps (median / p95 ms) | Slower than 30 fps |
+| --- | --- | --- | --- |
+| Beside the Gardener | 19.0 | 28.5 (36 / 40) 70% | 58.9% |
+| Beside Juniper | 18.2 | 27.2 (37 / 42) 70% | 72.4% |
+| Inside the Nest | 20.5 | 30.9 (32 / 37) 70% | 25.4% |
+| Garden repeat | 15.7 at 70% | 31.1 (32 / 40) 70% | 29.4% |
+
+The gain can't be credited to the light neighbours alone. The phone was cooler, and passes 2 and 3 and the light player and Angler all landed in between. The repeat matches the short cool run (31.6), as it should with the neighbours switched off. Leaving out the Gardener now saves 3.5 / 6 ms and Juniper 7.5 / 11. Nobody measured that with the full dolls. Mrs. Birdsong was never timed alone.
+
+- **Opening and first walk:** 11.9 and 16.0 fps, against 16.1 and 27.4 in the short cool run. Part of the walk was drawn at full size, and people were still arriving: Mrs. Birdsong was ready 5 s into it, Button 12 s in.
+- **Cottage:** 21.5 (85%) then 24.1 (70%). With the garden near 30, it's now the slowest place once everything has loaded. Shell 14.5 / 18 ms, furniture 8 / 18.5, half resolution 15.5 / 8.5.
+- **Memory:** peak 410 MB, settled at 375, against 428 and 394 in the short cool run.
+- **Loading is still slow, a second time.** First picture 20.3 s, then 30.1 to walk. The wait for the stand-in doll repeated (landscape 2.29 s, doll 9.47). Companion fibres took 4.3 s and player files to built 18.7.
+- **Long pauses:** 3.7 s at the first picture, 3.3 s in the walk with birdsongReady the nearest event, 2.2 and 1.0 s on going into the Nest. Earlier builds also paused as people arrived, so this doesn't show the light copies caused it or rule it out.
+
+The short test isn't needed after this. It hides all three neighbours.
+
+**Next for speed:** loading, in a chat of its own. Start with the stand-in doll question in [the cool run](#cool-run-with-the-light-dolls), then the pause when Mrs. Birdsong arrives and the one at the Nest door. The cottage comes after.
