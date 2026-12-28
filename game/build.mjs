@@ -42,8 +42,8 @@ const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, file
 // the recordings: the single page has no room for them and keeps the stand-in doll.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
   // Mrs. Birdsong's second body (D-103). Her first one's files stay in the folder and no longer ship
-  'mrs-birdsong-r02': ['mrs-birdsong-r02.glb', '26ab26c61f0d30a17891e4ace76775b7b73b29d115df06de58617c0520fb387a'],
-  'mrs-birdsong-r02-skin': ['mrs-birdsong-r02-skin.bin', '0cc26e7a0a9beb11dfa709bdf6d65764d74bc18b599f18cda610f7a54570eeed'],
+  'mrs-birdsong-r02': ['light/mrs-birdsong-r02.glb', '9a50daf2aadf6c9af0eebe19ff9020ed91328ad76f6b2576a9622bafc056127c'], 'mrs-birdsong-r02-shade': ['light/mrs-birdsong-r02-shade.bin', '632e267c78631bec7539b64df1f577aefc1324084f4b035184ab961c149c6708'],
+  'mrs-birdsong-r02-skin': ['light/mrs-birdsong-r02-skin.bin', '192a2432ebeb513697dc406d574e220a254c72df07db1c0bf25e3f77965ca944'],
   'mrs-birdsong-r02-hat-autumn': ['mrs-birdsong-r02-hat-autumn.bin', '9e6c789051e5ee881d18afd86e16902769e78c4438c4635433d7f6c5a5d3b492'],
   'mrs-birdsong-r02-hat-winter': ['mrs-birdsong-r02-hat-winter.bin', 'a906387347789e8071856a33ab40a17f35dcf921916483949c696cd90d365691'],
   'mrs-birdsong-r02-hat-spring': ['mrs-birdsong-r02-hat-spring.bin', 'e32f700bfd3ec0182d81ccea7fcdc3c2a5a5880264c86727a3a151548aef490c'],
@@ -51,12 +51,12 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'resident-angler': ['light/angler.glb', 'ec27182f3d7185eb80c69a3c302696185bc7bbf044e958bb24418bbc9a6a37ed'], 'resident-angler-shade': ['light/angler-shade.bin', '054590943fd7b46a3ebe2d412ad5e32abc5a9e3ee4f41cb8e2d186d4831c147b'],
   'resident-angler-skin': ['light/angler-skin.bin', '468d5587995a7c477f4e1d2ab97f3a9189f22c37987e852aaeaed0401821fee1'],
   'resident-angler-rod': ['angler-rod.glb', '35a3c106045503ce5d7598a4811b6939d76c92b71273fcc30b9947d17b6b9981'],
-  'resident-gardener': ['gardener.glb', '1fb3b3d6f6117368a81d3d2212aabc249f4f93d9d1a8ce742140c0ed40943ec9'],
-  'resident-gardener-skin': ['gardener-skin.bin', '4e82adf0c32e72c8cf3d4c74e72c46e825242af44ec6ad81ff8ba42d675a5b1f'],
+  'resident-gardener': ['light/gardener.glb', '412d202bc0f2b1b8409e437af93cc89800d718dda126a5af0634b3d0d3a6b6f6'], 'resident-gardener-shade': ['light/gardener-shade.bin', '98e7acefcf8432c51f158375432f0e2eea6f569c02151c72a6fcfc3c54e72963'],
+  'resident-gardener-skin': ['light/gardener-skin.bin', '47b8efc7aad4c371795f299046a20376a3166a85b8945063e7a1a4c75735d2d3'],
   'resident-gardener-tools': ['gardener-tools.glb', '73de0a5640d922ed31a75b29162225fd8fb11022c9383398032449aca2d9d9d8'],
   'resident-gardener-paths': ['gardener-props.json', 'e88b5fd1a4e9f2d8c629399168b47aadbe246b0ddf5751cf31d154c2a4cc2597'],
-  'resident-juniper': ['juniper.glb', '0681f646914d340ff691dd8e84c25a2eae17f8e9210cb656e2e7bd48b052f3de'],
-  'resident-juniper-skin': ['juniper-skin.bin', '845ff4e35a8ea35dc41a537779d78a472455dc10bfa83b950ebdb84d8e03b325'],
+  'resident-juniper': ['light/juniper.glb', 'dfd4cd802c6a579bb1666267467e7ee3aebd6f326457ea1cf73f898904ccb038'], 'resident-juniper-shade': ['light/juniper-shade.bin', '476b86830d4cc080b5617242591183db49c61b7fb068648f84c402e7569a0fab'],
+  'resident-juniper-skin': ['light/juniper-skin.bin', '826451c4baa0a971237f8403dcbb6a3ff41b3f7b1612ceaad77de3ba301156b4'],
   'resident-juniper-twig': ['juniper-twig.glb', '35caf51ff5ba562b3ab089b933c803d0dcd5e597cb9aad6fd0854408e7631632'],
   // the player's new body (D-148), offered in the test room
   'resident-player': ['light/player.glb', 'ea6eecbd97f0e8ea22f6464fedf98a2f91d87b515b665fe7ed924c8bd2ac7845'], 'resident-player-shade': ['light/player-shade.bin', '341e579b55ca6146d49c81924defd957d4b3e7490cbbaae59549eaf5131eb3bd'],

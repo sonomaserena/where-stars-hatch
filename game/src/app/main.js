@@ -319,7 +319,7 @@ async function begin(g) {
       const L = parts.lap = { piece: R.node(HER.pieceMesh(), 'prop'), L: R.node(HER.needleMesh(), 'prop'), R: R.node(HER.needleMesh(), 'prop'), book: R.node(HER.openBookMesh(), 'prop'), leaf: R.node(HER.leafMesh(), 'prop') }; for (const k in L) L[k].show(false);
       parts.knitting.show(false); parts.book.show(false); parts.moves = HER.createMoves(her.durations); const spotN = HILL.at(...HILL.herSpot);
       parts.knob = R.node(HER.knobMesh(), 'prop'); parts.knob.set(v.mul(spotN, RADIUS), basisQuat(spotN, tangent(v.mul(HILL.frame.f, -1), spotN)));
-      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady'); retireSkin();
+      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady'); await lightShadows().catch(console.error); retireSkin();
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
     spent(files); parts.due.birdsong = false;
   });
@@ -341,7 +341,7 @@ async function begin(g) {
     if (files) try {
       const them = await R.loadResident(files, { name: 'The Gardener', tone: [0.591, 0.365, 0.188], rose: [0.205, 1.245, 0.062, 0.05], strides: ['Walk'], once: ['KneelDown', 'SitDown', 'Water', 'Tray', 'Greet'],
         looks: { hair: { glow: [0.07, 0.062, 0.056], hollow: [0.30, 0.25, 0.23] }, hair2: { glow: [0.30, 0.28, 0.26], hollow: [0.36, 0.32, 0.30] }, knit: { glow: [0.20, 0.09, 0.05], hollow: [0.26, 0.10, 0.06] } } });
-      them.show(false); parts.tools = await R.gardenerTools(files.tools, SEASON, fetchFile); parts.tools.paths = files.paths; parts.tools.show(false); R.stage.include(them); parts.gardener = them; parts.gardenerSeen = false; them.warm();
+      them.show(false); parts.tools = await R.gardenerTools(files.tools, SEASON, fetchFile); parts.tools.paths = files.paths; parts.tools.show(false); R.stage.include(them); parts.gardener = them; parts.gardenerSeen = false; them.warm(); await lightShadows().catch(console.error);
     } catch (err) { console.error(err); errors.push('The Gardener: ' + (err.message || err)); }
     spent(files); mark('gardenerReady'); retireSkin();
   });
@@ -351,7 +351,7 @@ async function begin(g) {
       const them = await R.loadResident(files, { name: 'Juniper', tone: [0.92, 0.66, 0.46], rose: [0.168, 1.225, 0.064, 0.05], strides: ['Walk'], once: [], looks: {hair: {glow: [0.42, 0.15, 0.06], hollow: [0.4, 0.13, 0.06]}} });
       const brass = strapButtonMesh(); for (const { at, turn } of HOLDS.buttons) { const b = R.node(brass, 'prop'), m = b.entity.render.meshInstances[0].material; m.gloss = 0.62; m.metalness = 0.35; m.update(); them.attach('Spine', b, at, quatMul(turn, quatAxis([1, 0, 0], Math.PI / 2))); }
       parts.twig = R.node(twigMesh(files.twig), 'prop'); them.attach('Grip.L', parts.twig, [0, 0, 0], HOLDS.twig); parts.twig.show(false);
-      them.show(false); R.stage.include(them); parts.juniper = them; parts.juniperSeen = false; them.warm();
+      them.show(false); R.stage.include(them); parts.juniper = them; parts.juniperSeen = false; them.warm(); await lightShadows().catch(console.error);
     } catch (err) { console.error(err); errors.push('Juniper: ' + (err.message || err)); }
     spent(files); mark('juniperReady'); retireSkin(); setTimeout(() => window.__asset.forget?.(), 5000);      // the last to come, so whatever was kept for sharing can go
   });
@@ -1975,11 +1975,11 @@ window.__wsh = { tryout: applyTrial, lookAtMoonGarden, NEST, HILL, errors, grass
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
-// Light shapes for your shadow and the Angler's (D-171). Without them each casts its own, which looks the same and costs more
+// Light shapes for everyone's shadows, yours and the neighbours' (D-171). Without them each casts its own, which looks the same and costs more
 async function lightShadows() {
   if (HOST !== 'web') return;
   const style = YOU.hairOf(parts.player?.style).file || '', body = 'resident-player' + (style ? '-bare' : '');
-  for (const [who, own, hair] of [[parts.player?.grips && parts.player, body, style], [parts.angler, 'resident-angler', '']]) {
+  for (const [who, own, hair] of [[parts.player?.grips && parts.player, body, style], [parts.angler, 'resident-angler', ''], [parts.bird, 'mrs-birdsong-r02', ''], [parts.gardener, 'resident-gardener', ''], [parts.juniper, 'resident-juniper', '']]) {
     if (!who?.shadeWith || who.shaded === own + hair) continue;
     who.shaded = own + hair;
     if (!who.shadeWith(...await Promise.all([own, hair].map(k => k && fetchFile(k + '-shade'))))) throw new Error(own + ' has no light shadow that fits.');
