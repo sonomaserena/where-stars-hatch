@@ -65,13 +65,13 @@ export function project(pose, fovDeg, aspect, p) {
 }
 // nearest target sphere hit by the ray, with a little forgiveness for fingers
 export function pick(ray, targets, slack = 0.12) {
-  let best = null, bt = Infinity;
+  let best = null, bt = Infinity, gives = false;
   for (const t of targets) {
     const oc = v.sub(t.centre, ray.o), along = v.dot(oc, ray.d);
     if (along <= 0) continue;
     const miss = Math.sqrt(Math.max(0, v.dot(oc, oc) - along * along));
-    const r = t.radius + slack * along / 4;
-    if (miss <= r && along < bt) { bt = along; best = t; }
+    const r = t.radius + (t.last ? 0 : slack * along / 4), edge = !!t.last && miss > r * 0.7, sooner = best && gives !== edge ? !edge : along < bt;      // last: no slack, and its edges give way to anything else under the finger
+    if (miss <= r && sooner) { bt = along; best = t; gives = edge; }
   }
   return best;
 }

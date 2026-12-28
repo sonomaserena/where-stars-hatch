@@ -27,12 +27,12 @@ test('the Gardener can rest their eyes, frown, half smile and grin', () => {
   g.move('gKneel'); assert.equal(g.told['Eye.L'].up, -1); assert.equal(g.on.Smile, true);
 });
 test('Mrs. Birdsong and the Angler have none of those shapes, and none of their faces ask for them', () => {
-  for (const [k, f] of Object.entries(FACES)) if (!/^[gj][A-Z]/.test(k)) for (const n of OWN) assert.ok(!(n in f), `${k} ${n}`);
-  for (const g of Object.values(GESTURES)) for (let t = 0; t < g.seconds; t += 0.2) { assert.ok(!/^[gj][A-Z]/.test(g.face(t))); for (const n of OWN) assert.ok(!(n in g.hands(t))); }
+  for (const [k, f] of Object.entries(FACES)) if (!/^[gjp][A-Z]/.test(k)) for (const n of OWN) assert.ok(!(n in f), `${k} ${n}`);
+  for (const g of Object.values(GESTURES)) for (let t = 0; t < g.seconds; t += 0.2) { assert.ok(!/^[gjp][A-Z]/.test(g.face(t))); for (const n of OWN) assert.ok(!(n in g.hands(t))); }
   for (const file of ['mrs-birdsong-r02', 'angler']) {
     const names = shapes(`assets/residents/${file}.glb`), s = sitter(names);
     for (const list of Object.values(names)) for (const n of OWN) assert.ok(!list.includes(n), `${file} ${n}`);
-    for (const k of Object.keys(FACES)) if (!/^[gj][A-Z]/.test(k)) for (const shut of [0, 0.4, 1]) {   // exactly what they were told before the Gardener and Juniper came
+    for (const k of Object.keys(FACES)) if (!/^[gjp][A-Z]/.test(k)) for (const shut of [0, 0.4, 1]) {   // exactly what they were told before the Gardener, Juniper and the player came
       s.move(k, shut); const p = pose({ face: k }), left = 1 - shut, w = n => p[n] || 0, level = Math.max(w('level'), Math.min(1, w('open') * 6));
       assert.deepEqual(s.told['Eye.L'], { blink: shut, half: w('half') * left, mend: w('mend') * left, laugh: w('laugh') * left, side: w('side') * left, up: w('up') * left }, `${file} ${k}`);
       assert.equal(s.on.Mouth, w('open') > 0.12); if (w('open') <= 0.12) assert.deepEqual(s.told.Smile, { level, wide: w('wide') * (1 - level), small: w('small') * (1 - level) }); else assert.deepEqual(s.told.Mouth, { open: w('open'), ah: w('ah') });

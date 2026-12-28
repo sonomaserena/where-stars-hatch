@@ -41,6 +41,13 @@ export const FACES = {
   jListening: { browUp: 0.3, wide: 0.1, side: 0.2, yaw: 5, roll: 2 },
   // with a whole pose, which already turns their head
   jWave: { grin: 0.85, browUp: 0.8, rose: 0.3 }, jSilently: { rest: 1, browUp: 0.45, oh: 0.7 }, jCount: { oh: 0.85, browWorry: 0.5, browUp: 0.5, side: 0.5, up: 0.3 }, jPockets: { up: -1, small: 0.1 }, jBranches: { up: 1, side: 0.7, browUp: 0.5, small: 0.2 },
+  // yours (CH-10), by the names on the sheet. Its small round mouth is `open`, the nearest your face has
+  pCurious: { browUpL: 1, browWorryR: 0.9, side: 0.9, up: 0.3, smirk: 0.6, yaw: 8, roll: -8 },
+  pDelighted: { laugh: 1, browUp: 0.7, wide: 0.7 },
+  pWorried: { browWorry: 1, browUp: 0.25, frown: 1, pitch: 3 },
+  pSleepy: { mend: 0.7, browUp: 0.6, browWorry: 0.6, up: -0.5, level: 1, pitch: 7 },
+  pSurprised: { browUp: 1, open: 1, ah: 1, pitch: -3 },
+  pContent: { half: 0.6, browUp: 0.7, side: 0.5, wide: 0.5, roll: 3 },
   jApple: { grin: 0.6, browUp: 0.8, browWorry: 0.3 }, jPencil: { browWorry: 0.9, browUp: 0.4, side: -0.6, up: 0.4, small: 0.3, rose: 0.6 }, jWalk: { wide: 0.4, browUp: 0.2 },
 };
 

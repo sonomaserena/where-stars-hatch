@@ -79,7 +79,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
     const pref = read('sessionStorage', PREF) || {};
     try {
       sessionStorage.setItem(PREF, JSON.stringify(feature ?
-        { tab: FEATURE.tab, feature: FEATURE.id, step: 0 } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','faraway','bed'].includes(c.place) }));
+        { tab: FEATURE.tab, feature: FEATURE.id, step: 0 } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','you','faraway','bed'].includes(c.place) }));
       sessionStorage.setItem(OPEN, JSON.stringify(c));
     } catch { go.disabled = false; show('This browser cannot remember your choices.'); return; }
     try { localStorage.setItem(LAST, JSON.stringify(c)); } catch {}

@@ -1647,7 +1647,7 @@ Test room, "The Nest": **Marmalade**. The shapes are in `game/src/core/marmalade
 
 ## D-161 · The hand closes round the apple
 
-**December 27, 2026. Built for 2.3, session 2. Serena hasn't accepted it on her phone yet.** The player's right hand closes round an apple as it's picked up, and opens when it's given away.
+**December 27, 2026. Built for 2.3, session 2. Accepted by Serena on her iPhone, December 28, 2026.** The player's right hand closes round an apple as it's picked up, and opens when it's given away.
 
 - **The apple moved into the palm, with Serena's yes.** She had asked for it to keep its place, but that place was on top of the fingertips, and the thumb stopped 2.5 cm short of it. She was shown both in a picture and chose the palm. It moved about 14 cm. The apple's size and colour and the raised arm are unchanged.
 - **The hand:** fingers curled 45 degrees, thumb 29, from the model's open pose. The soft wool gives by up to .018 around the fruit, inside the .02 allowed, so the hand looks wrapped round it. A fit that only touched looked like an apple leaning on a hand. The stem leans forward past the thumb.
@@ -1684,3 +1684,14 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 - **Clothes in two parts.** Six outfits (2.19), then twelve with the shoes, accessories and capes (3.13).
 - **Skin, hair and hair colour are never sold.** Being able to look like yourself isn't an extra. Paid clothes, if there are any, come on top of these.
 - **Still to settle in the build:** how clothes change on the body, and how much hair and cloth a phone can carry. Only what's being worn should be loaded.
+
+## D-165 · Your own Look Closer page
+
+**December 28, 2026. Built for 2.3, session 3. Serena hasn't accepted it on her phone yet.** Tap yourself and choose Look closer, or press and hold.
+
+- **Your middle is you, and your edges give way.** You stand in the centre of the picture, in front of things. A tap squarely on your head or body finds you. Near your outline, a neighbour wins. Something nearer the camera always wins.
+- **Six faces, one for each tap,** from the [CH-10 expressions sheet](../concept-art/wardrobe/CH-10-expressions-r01.png): delighted with a wave, curious, surprised, content, worried, sleepy. They use shapes your face already had, so the model didn't change.
+- **The page says only what can be seen:** hair, face, jumper, trousers, shoes, and marmalade while it's on your sleeve. It never reads the garden's record.
+- **You have no voice on the page.** Nobody has chosen one, so arriving and tapping are silent.
+- **Closing** puts back your size, and the moment of whatever movement you were in. The next frame restores your place, your hand and the apple.
+- **Looking closer at yourself** is a Start in the Test room. The offline doll has no page.

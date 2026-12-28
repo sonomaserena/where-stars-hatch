@@ -5,14 +5,13 @@ import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
 export const FEATURE = {
-  id: 'apple-grip', title: 'Player hands', tab: 'You',
+  id: 'look-closer-you', title: 'Your own page', tab: 'You',
   start: cleanChoices({ season: 'autumn', place: 'orchard', planting: 'fast', family: 'bunny', weather: 'dry', light: 'noon' }),
   steps: [
-    { title: 'Check the cuff and the back of the hand.', view: 'Hand', patch: { hands: 'hold', skin: 'very-light' } },
-    { title: 'Check the same grip in Deep.', view: 'Hand', patch: { hands: 'hold', skin: 'deep' } },
-    { title: 'Watch the fingers open fully each time.', view: 'Hand', patch: { hands: 'repeat' } },
-    { title: 'Shake a tree. Pick up, walk, jog and give twice.', place: 'orchard', patch: { hands: '' }, play: true },
-    { title: 'Plant a seed and watch the patting.', place: 'moongarden', patch: { hands: '' }, play: true },
+    { title: 'Tap yourself, then Look closer. Turn right round and pinch in.', patch: { hands: 'hold', skin: 'very-light' }, play: true },
+    { title: 'Press and hold on yourself. Six taps for six faces.', patch: { hands: 'hold', skin: 'deep' }, play: true },
+    { title: 'Close the page. Same spot, same size, apple still in hand.', patch: { hands: 'hold' }, play: true },
+    { title: 'Sit at the dock and look closer. You should still be sitting after.', place: 'dock', patch: { hands: '' }, play: true },
   ],
 };
 export const FOLK = {

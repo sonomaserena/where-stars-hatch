@@ -4,6 +4,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as YOU from '../src/core/you.js';
 import { SKIN_TONES } from '../src/look/textileRegistry.js';
+import { FACES } from '../src/core/acting.js';
+import { YOU as PAGE } from '../src/core/content.js';
+import { tryoutGarden, cleanChoices } from '../src/core/tryout.js';
+import { createGame } from '../src/core/game.js';
+import { pick } from '../src/core/movement.js';
+import { v } from '../src/core/math.js';
 
 test('the game wears the same skin and wool as the character file', () => {
   const c = JSON.parse(readFileSync(new URL('../../experiments/felt-player/player.json', import.meta.url)));
@@ -51,4 +57,43 @@ test('the Test room can hold your hand open, closed or repeating, and otherwise 
   assert.equal(YOU.holdsApple('', 'apple', 0), true); assert.equal(YOU.holdsApple(undefined, null, 0), false);
   assert.equal(YOU.holdsApple('open', 'apple', 0), false); assert.equal(YOU.holdsApple('hold', null, 0), true);
   assert.deepEqual([0, 2, 3, 4.5].map(t => YOU.holdsApple('repeat', null, t)), [true, true, false, true]);
+});
+
+test('coming back from your page picks up a movement where it was left', () => {
+  const d = { Idle: 2, Sit: 1.5 };
+  assert.equal(YOU.partWay({ current: 'Idle', time: 5 }, d, YOU.ONCE), 0.5);
+  assert.ok(YOU.partWay({ current: 'Sit', time: 40 }, d, YOU.ONCE) > 0.99, 'sat down stays sat down');
+  assert.equal(YOU.partWay({ current: '', time: 0 }, d, YOU.ONCE), 0);
+});
+test('every face a tap brings is one the game knows', () => {
+  assert.equal(new Set(YOU.MOODS.map(m => m[0])).size, 6);
+  for (const [face, seconds, clip] of YOU.MOODS) { assert.ok(FACES[face], face); assert.ok(seconds > 0 || clip); }
+});
+test('your page is only what can be seen', () => {
+  const words = JSON.stringify(PAGE);
+  assert.doesNotMatch(words, /born|birth|chart|\bsun\b|\bmoon\b|rising|level|score|\d|edit|rename/i);
+  const main = readFileSync(new URL('../src/app/main.js', import.meta.url), 'utf8'), at = main.indexOf('function playerNotes()'), notes = main.slice(at, main.indexOf('\n}', at));
+  assert.ok(at > 0); assert.doesNotMatch(notes, /garden|birth|chart|TRY|input|button/i);
+});
+test('you can be tapped squarely, and near your edges anything else under the finger comes first', () => {
+  const { garden } = tryoutGarden(cleanChoices({ place: 'orchard', season: 'autumn' })), g = createGame({ garden, season: 'autumn', start: 'orchard' });
+  const f = g.update(1 / 30, { x: 0, y: 0 }), mine = g.targets().filter(t => t.id === 'player'); assert.equal(mine.length, 2);
+  const ray = { o: f.camera.pos, d: v.norm(v.sub(mine[0].centre, f.camera.pos)) };
+  assert.equal(pick(ray, mine).id, 'player');
+  const edge = { ...mine[0], centre: v.add(mine[0].centre, v.mul(v.norm(v.cross(ray.d, [0.3, 1, 0.2])), mine[0].radius * 0.85)) };
+  assert.equal(pick(ray, [edge]).id, 'player');
+  const behind = { id: 'frog', centre: v.add(mine[0].centre, v.mul(ray.d, 3)), radius: 0.3 };
+  for (const l of [[...mine, behind], [behind, ...mine]]) assert.equal(pick(ray, l).id, 'player', 'nobody can see what is right behind you');
+  for (const l of [[edge, behind], [behind, edge]]) assert.equal(pick(ray, l).id, 'frog');
+  const nearer = { ...behind, centre: v.sub(mine[0].centre, v.mul(ray.d, 1)) };
+  for (const l of [[...mine, nearer], [nearer, ...mine]]) assert.equal(pick(ray, l).id, 'frog');
+  const wide = { ...mine[0], centre: v.add(mine[0].centre, v.mul(v.norm(v.cross(ray.d, [0.3, 1, 0.2])), mine[0].radius + 0.05)) };
+  assert.equal(pick(ray, [wide]), null, 'nothing to spare round you');
+  g.player.mode = 'planting'; assert.ok(!g.targets().some(t => t.id === 'player'));
+  const egg = createGame({ garden: tryoutGarden(cleanChoices({ age: 'egg' })).garden }); egg.update(1 / 30, { x: 0, y: 0 }); assert.ok(!egg.targets().some(t => t.id === 'player'));
+});
+test('your model has every shape your faces ask for', () => {
+  const b = readFileSync(new URL('../../assets/residents/player.glb', import.meta.url)), has = new Set(JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12))).meshes.flatMap(m => m.extras?.targetNames || []));
+  const shape = { browUp: 'up', browUpL: 'up', browWorry: 'worry', browWorryR: 'worry' }, turns = ['pitch', 'yaw', 'roll'];
+  for (const [face] of YOU.MOODS) for (const k in FACES[face]) assert.ok(turns.includes(k) || has.has(shape[k] || k), `${face} ${k}`);
 });

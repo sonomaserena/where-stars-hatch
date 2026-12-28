@@ -4,7 +4,7 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 [Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Partly built**. Serena confirmed this body in her private garden. [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** Start with Test player hands for Job 2. Keep the drawer and live changes working when extending the player. Job 3 still owns the actual Look Closer page. See `game/src/core/live-tests.js` for the current phone checklist and replace it when the hands are accepted. Find functions by name as the lines have moved.
+**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The current phone checklist is Job 3's, Test your own page, in `game/src/core/live-tests.js`. Replace it once she accepts the page. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
 
 **Locks for all four jobs** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
@@ -23,28 +23,24 @@ Built and accepted by Serena on her iPhone, December 27, 2026 ([D-160](decisions
 - **Measured:** every studio forehead within 1 level per channel of its swatch, redyed from the shipped file. In the hosted build at the dock, Deep at noon, late afternoon, sunset, dusk and night, and Very light at noon and night: no errors, one skin download. Not checked in the garden: the six tones between, movement, and a real phone.
 - **Seen, not changed:** the brows come from the model's own yarn and look ginger on Deep. The sheet's are dark brown. Hair dye is job 4, so settle the brows with it unless she asks sooner.
 
-## 2 · Close around an apple and let go: built, waiting for Serena's phone check
+## 2 · Close around an apple and let go: accepted
 
-Built December 27, 2026 ([D-161](decisions.md#d-161--the-hand-closes-round-the-apple)). **Not accepted until she says so.** [The hand in the garden](../experiments/felt-player/hand-and-apple.jpg), against [CH-10](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png).
+Built December 27, 2026 and accepted by Serena on her iPhone, December 28 ([D-161](decisions.md#d-161--the-hand-closes-round-the-apple)). [The hand in the garden](../experiments/felt-player/hand-and-apple.jpg), against [CH-10](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png).
 
 - `APPLE`, `handPose`, `handTurn`, `closing` and `holdsApple` in `core/you.js`. `draw` in `app/main.js` sets `P.holds` and `P.carry` and writes the right hand. `drawOrchard` shows the apple from `P.holds`. `parts.player.grips` exists only on the new body, so the offline doll is untouched.
 - **The apple moved** from the fingertips into the palm, with Serena's yes. Her other locks held: arm pose, apple size, skins, clips and every material number.
 - **Test room → You → Your hands:** the evening's own, open and empty, holding an apple, or closing and letting go over and over.
 - **Measured on the rigged model:** fingers, thumb and palm all within .018 of the apple's skin, and the apple .044 clear of the sweater through Idle, Walk and Jog. **In the hosted build:** three full closes and releases, each back to exactly open, on Deep. Kneeling and planting still curl the fingers their own 8.8 degrees. No errors. Not checked: a windfall picked up and given away in the browser (the `orchard` tests cover the rules), night light, a real phone.
-- **For job 3:** the hand and apple keep drawing from `draw`. On the player's Look Closer page hide `parts.heldApple`, then let `draw` restore it.
 
-## 3 · Your own Look Closer page
+## 3 · Your own Look Closer page: built, waiting for Serena's phone check
 
-**Match** the [CH-10 turnaround](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png) all around and [CH-10-expressions-r01.png](../concept-art/wardrobe/CH-10-expressions-r01.png) on tap. Keep all locks above. [Spotlight rules](game-design.md#the-spotlight-stage) call for appearance only.
+Built December 28, 2026 ([D-165](decisions.md#d-165--your-own-look-closer-page)). **Not accepted until she says so.** [All round, and the six faces](../experiments/felt-player/look-closer.jpg), against the [turnaround](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png) and the [expressions](../concept-art/wardrobe/CH-10-expressions-r01.png).
 
-- Add a visible player hit to `core/game.js:756–775` targets. In `app/main.js` route `bindInput` L1499 (550 ms hold) and `tapAt` L1591–1598 to direct opening and a Look closer offer respectively. Adapt `offerCloser` L843–850 without its birth check. Protect nearby taps, dragging and hidden states.
-- In `openCloser` L960–972 branch on player before the hatchling fallback. Require the prepared player (L336–338 already includes it on stage), reuse `closer:preview` (game L913), label the stage. Player voice is **unconfirmed**. Guard arrival and tap calls (L971,1254) against a missing cue.
-- Dispatch from `spotTick` L1005–1014 and `renderNotes` L1122–1128. Model new functions on `juniperStage/juniperNotes` L1094–1106. Reuse parts.player, Idle/Greeting, `spotCamera` L1035–1041 and `bindCloser` L1220–1254. Measure the player’s face framing. Hide props. Show only current visible features, never birth data, charts, names from saves, stats or edit controls. In `closeCloser` L990–997 restore YOU.SIZE, visibility, pose and prop state before resuming draw.
-- **Test room** — add a separate player Start in `core/tryout.js:79`. In main’s `setUpTestRoom` enter callback L1747–1753 wait for the prepared player at L338 (L137 only fetches files) and the first lit frame. Skip failed loads and offline fallback. Keep hatchling Start and egg/waking guards.
-
-**Tests** — run `tryout`, `game`, `lens` and `voice`. Add player hit and privacy assertions, then browser-check slow loading and reopening another character.
-
-**Serena’s iPhone** — tap or hold yourself, turn 360°, pinch from boots to stitches, tap for a reaction, swap parchment/indigo. Check Deep, reduced motion and mute. Close back to the same place and apple, without a jump or duplicate.
+- `playerStage`, `playerNotes`, `offerYou` and the `player` branches of `openCloser` and `closeCloser` in `app/main.js`. `MOODS` and `partWay` in `core/you.js`, the `p…` faces in `core/acting.js`, the words in `YOU` in `core/content.js`, the two targets in `core/game.js`, and `last` in `pick`, `core/movement.js`.
+- **Test room → Where and when → Start → Looking closer at yourself.** It waits for the new body and a lit frame. If the body never comes, you're in the garden.
+- **Checked in the hosted build on a phone-sized screen:** Start with the body's file held back six seconds, tap, hold, six faces, all four sides, the hatchling's page afterwards, sitting at the dock, reduced motion with Very light on indigo. Holding an apple, place, size, arm and fingers were identical before and after. No errors. Not checked: the marmalade line on the page, a real phone, pinching by hand.
+- **Seen, not changed:** the sheet's surprised mouth is an open ring, and yours is a small filled round. The sheet's celebration has both arms up, and yours is the wave you already had. The worried pause with hands to the chest and the lean have no movement of their own yet. The brows still look ginger on Deep (job 4).
+- **For job 4:** the page's Hair line describes the buns. Give each style its own.
 
 ## 4 · Afro-textured yarn, after Look Closer
 
@@ -55,26 +51,28 @@ Built December 27, 2026 ([D-161](decisions.md#d-161--the-hand-closes-round-the-a
 - **Checks** — run the kit tests and extend `you` and `tryout` for independent choices, fallbacks and the selected files. Run `felt-yarn`, `felt-skin`, `prepare-player`, `lens` and `voice`. Check the seven clips, especially behind the ears and above the collar.
 - **Serena’s iPhone** — turn each style in Look Closer. Check the silhouette walking away, close-up loops, visible roots and separation from Deep skin in noon, dusk and night light. No floating, grey haze, flashing edges or old bun fibres. Compare frame rate and memory with the original buns on the same route. Final fit, dye, phone performance and acceptance are **unconfirmed**. Stop after the two proofs.
 
-**Paste to start job 3, once Serena has accepted job 2**
+**Paste to start job 4, once Serena has accepted job 3**
 
-> Repository: sonomaserena/where-stars-hatch. I've accepted the hands closing around an apple (Phase 2.3, Job 2) on my iPhone. Build Phase 2.3, JOB 3 ONLY: the player's own Look Closer page.
+> Repository: sonomaserena/where-stars-hatch. I've accepted my own Look Closer page (Phase 2.3, Job 3) on my iPhone. Build Phase 2.3, JOB 4 ONLY: the Full Afro, then the Afro puffs, in yarn.
 >
-> Read current main AGENTS.md first and follow its startup requirements. Then read design/handoff-player.md: the shared locks and Job 3. Record my acceptance of Job 2 in the build plan, handoff and D-161.
+> Read current main AGENTS.md first and follow its startup requirements. Then read design/handoff-player.md: the shared locks and Job 4. Read governance/making-art.md and experiments/player-yarn/README.md before touching the hair. Record my acceptance of Job 3 in the build plan, handoff and D-165.
 >
 > Important:
-> - Match the CH-10 turnaround all the way round, and the CH-10 expressions sheet when I tap.
-> - Follow the handoff's approach: tap or hold the player to open it, reuse the existing Look Closer stage, and show appearance only. Never show birth data, charts, saved names, stats or edit controls.
-> - Closing returns the player to the same place, size and pose, still holding whatever they held.
-> - Keep Job 1's skins, Job 2's hands and the apple's place in the palm.
-> - Add the player's own Start to the Test room.
-> - Preserve all approved material, lighting and fabric numbers.
+> - Match CH-11 page 1 at the same angle and size. Full Afro first, then two gathered Afro puffs. Compare the tight curls with the roped buns on page 2.
+> - Try natural black and dark brown on Deep first. The hair must stay clearly separate from Deep skin.
+> - Fit the hair outside the game first, and show it beside the sheet. Bring it into the game only once it matches.
+> - Then add hair style and hair colour as separate choices under You in the Test room, next to my skin. The buns and their colour stay the default. Load only the hair being worn.
+> - Settle the brows with the hair colour. They look ginger on Deep, and the sheet's are dark brown.
+> - Give each style its own Hair line on my Look Closer page, and replace the phone checklist in game/src/core/live-tests.js.
+> - Keep Job 1's skins, Job 2's hands, the apple's place in the palm, and Job 3's page and faces. Leave the buns intact.
+> - Preserve all approved material, lighting and fabric numbers, my personal saves and the offline doll.
 > - Meshy and ElevenLabs are available whenever genuinely useful. Avoid unnecessary spending, and carry this wording into the next prompt instead of a blanket no-spending rule.
-> - Do not begin Job 4. Leave experiments/player-yarn/ alone.
+> - Stop after these two styles. The other ten are 2.18.
 >
-> USAGE CONSERVATION: Keep this session small. Use the existing handoff instead of repeating research. Read only the functions and sections it names; some line numbers have moved by a few lines. Run focused tests, one browser pass, no full regression suites, no unnecessary screenshots, no repeated explanations, no subagents.
+> USAGE CONSERVATION: Keep this session small. Use the existing handoff instead of repeating research. Read only the functions and sections it names; some line numbers have moved, so find functions by name. Run focused tests, one browser pass, no full regression suites, no unnecessary screenshots, no repeated explanations, no subagents.
 >
 > Complete, validate and push the work following repository instructions, and confirm the private page has deployed. Update the build plan and handoff with actual progress. Leave founder acceptance pending until I confirm it.
 >
-> At completion, give me: 1. A short summary of what changed. 2. Exactly what to test on my iPhone. 3. Anything still unresolved. 4. A concise, self-contained, copy-and-paste prompt for a NEW Claude Code session to complete Job 4 (the Full Afro and Afro puffs in yarn) after my acceptance. Include these same usage-conservation and next-session handoff instructions in that prompt, and tell it to end the same way, by preparing the prompt for whatever the build plan puts next.
+> At completion, give me: 1. A short summary of what changed. 2. Exactly what to test on my iPhone. 3. Anything still unresolved. 4. A concise, self-contained, copy-and-paste prompt for a NEW Claude Code session to do whatever the build plan puts next, after my acceptance. Include these same usage-conservation and next-session handoff instructions in that prompt, and tell it to end the same way, by preparing the prompt for whatever comes after that.
 >
 > Do not continue into the next job in this chat.

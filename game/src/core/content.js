@@ -725,3 +725,18 @@ export const BOND = {
   some: (k, total) => `${k} of ${total} pages found.`,
   none: n => `Nothing here yet. Keep ${n} company. It has a few habits of its own to show you.`,
 };
+
+// Your own Look Closer page: only what anyone could see by looking (game design, the spotlight stage). Never a name, a birthday or a chart.
+// It describes the one outfit there is. Getting dressed (2.17) will need a line for each
+export const YOU = {
+  name: 'You',
+  sub: 'Just as you are',
+  look: [
+    ['Hair', 'Two buns of brown yarn, wound round and round. A few curls wouldn’t go in.'],
+    ['Face', 'Soft wool, warmer at the cheeks. The smile is one small piece of brown thread.'],
+    ['Jumper', 'Mauve, in a good thick knit, with the collar folded over.'],
+    ['Trousers', 'Plum felt, with gold stitching down both sides.'],
+    ['Shoes', 'Brown felt, sewn all the way round in gold.'],
+  ],
+  jam: ['Sleeve', 'A little marmalade, from tea with Mrs. Birdsong.'],      // only while it's there
+};

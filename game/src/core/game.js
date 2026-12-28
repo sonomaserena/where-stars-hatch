@@ -782,6 +782,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       if (garden.seeds.length > 12) list.push({ id: 'beds', centre: inGarden([0,0.42,0]).pos, radius: 0.42 });
       SPOTS.plots.forEach((p,i) => list.push({ id: 'soil:' + i, centre: M.spot(p).pos, radius: 0.29 }));
     }
+    // you: head and body, with nothing to spare round them. You're in the middle of the picture, so near your edges anything else under the finger comes first
+    if (['free', 'sitting'].includes(player.mode) && !planting && !nestVisit.on && !cam.tripod) { const low = player.lift - (player.mode === 'sitting' ? 0.25 : 0); for (const [up, radius] of [[1.28, 0.46], [0.5, 0.36]]) list.push({ id: 'player', centre: surface(player.w.n, low + up), radius, last: true }); }
     return player.mode === 'sitting' ? list.filter(t => t.id !== (player.perch ? 'gardenbench' : 'bench')) : list;
   }
   function tap(id) {

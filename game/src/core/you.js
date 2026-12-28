@@ -34,5 +34,11 @@ export function handTurn(state, side, k) {
 /** The Test room's Hands choice: whether an apple is in the hand now. Left alone, it's whatever the evening says. */
 export const holdsApple = (choice, holding, t) => choice === 'hold' || (choice === 'repeat' ? t % 4 < 2.4 : choice === 'open' ? false : holding === 'apple');
 
+// Your own Look Closer page (build plan 2.3): what a tap brings, in turn, from the CH-10 expressions sheet. [face, seconds, clip]. No clip: standing as you are
+export const MOODS = [['pDelighted', 0, 'Greeting'], ['pCurious', 3], ['pSurprised', 2.4], ['pContent', 3.2], ['pWorried', 3], ['pSleepy', 3.4]];
+/** How far through its clip a body was when it was called away, so it can go on from there. A clip that plays once stays at its end. */
+export const partWay = ({ current, time }, durations, once = []) => { const d = durations[current]; return !(d > 0) || !(time > 0) ? 0 : once.includes(current) ? Math.min(0.999, time / d) : time % d / d; };
+export const ONCE = ['Sit', 'Greeting', 'KneelDown', 'Plant'];
+
 // The hosted garden. The offline build keeps the bundled doll, because it has no resident files.
 export const useNewBody = host => host === 'web';

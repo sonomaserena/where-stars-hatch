@@ -22,7 +22,7 @@ import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, twigMesh, strapButtonMesh, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
-import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END } from '../core/content.js';
+import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
 import { createPace } from '../core/pace.js';
 import { compareCosts, costLine, createTiming, createHitches, hitchLine, memoryLine } from '../core/timing.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
@@ -358,11 +358,11 @@ async function begin(g) {
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
   parts.apples = Array.from({ length: 4 }, () => { const n = R.node(appleMesh(), 'prop'); n.show(false); return n; });
   // the new body walks on in the old one's place, holding whatever the old one held
-  newBody.then(async files => {
+  parts.bodyIn = newBody.then(async files => {
     if (!files) return;
     try {
       const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
-      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, strides: ['Walk', 'Jog'], once: ['Sit', 'Greeting', 'KneelDown', 'Plant'] });
+      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, strides: ['Walk', 'Jog'], once: YOU.ONCE });
       mark('playerBuilt');
       you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
       if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
@@ -902,6 +902,13 @@ function offerButton(e) {
   el.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; dropOffer(); if (b.dataset.ask) game.act('button:' + b.dataset.ask); else openCloser('button'); };
   setTimeout(() => { if (closerOffer === el) dropOffer(); }, 8500);
 }
+// Tapping yourself: a closer look, and nothing else to choose
+function offerYou() {
+  if (speech.open || spot.open || closerOffer) return;
+  const el = closerOffer = card('ask', '<div class="row"><button data-look>Look closer</button></div>');
+  el.onclick = ev => { if (!ev.target.closest('button')) return; dropOffer(); openCloser('player'); };
+  setTimeout(() => { if (closerOffer === el) dropOffer(); }, 8500);
+}
 function dropOffer() { closerOffer?.remove(); closerOffer = null; }
 addEventListener('pointerdown', e => { if (closerOffer && !closerOffer.contains(e.target)) dropOffer(); }, true);
 // The stage (D-031): the evening pauses and the little one sits on a felt rug in a pool of light,
@@ -1007,8 +1014,8 @@ const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice
 function openCloser(who = '') {
   if (spot.open) return;
   liveDrawer?.hide();
-  if (who === 'juniper' ? !parts.juniper || !game.act('closer:preview') : who === 'gardener' ? !parts.gardener || !game.act('closer:preview') : who === 'angler' ? !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
-  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'juniper' ? 'Juniper on a felt rug. Drag to turn them round.' : who === 'gardener' ? 'The Gardener on a felt rug. Drag to turn them round.' : who === 'angler' ? 'The Angler on a felt rug. Drag to turn them round.' : who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
+  if (who === 'player' ? !parts.player?.grips || lastFrame?.player.hidden || !game.act('closer:preview') : who === 'juniper' ? !parts.juniper || !game.act('closer:preview') : who === 'gardener' ? !parts.gardener || !game.act('closer:preview') : who === 'angler' ? !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
+  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'player' ? 'You, on a felt rug. Drag to turn round.' : who === 'juniper' ? 'Juniper on a felt rug. Drag to turn them round.' : who === 'gardener' ? 'The Gardener on a felt rug. Drag to turn them round.' : who === 'angler' ? 'The Angler on a felt rug. Drag to turn them round.' : who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
   closerOffer?.remove(); closerOffer = null;
   R.lens.look(null); $('game').classList.add('spot');
   hangCloth(spot.cloth ?? ((lastFrame?.sky?.stars ?? 0) > 0.5 ? 'night' : 'day'));
@@ -1016,7 +1023,8 @@ function openCloser(who = '') {
   spotView('full', true);
   renderNotes();
   $('spotlight').hidden = false; $('closer-body').scrollTop = 0; $('spot-stage').focus({ preventScroll: true });
-  playCall(who || 'trill', { mood: 'greeting' });
+  if (who === 'player') { const you = parts.player; spot.taps = 0; spot.left = [you.state.current, YOU.partWay(you.state, you.durations, YOU.ONCE)]; you.hold(YOU.handPose('.R', 0), 1); parts.heldApple.show(false); }
+  else playCall(who || 'trill', { mood: 'greeting' });      // nobody has given you a voice yet
 }
 // the studio's backdrop: parchment or indigo. It starts as whichever suits the hour, and the button swaps it
 const CLOTHS = { day: ['#fff7e6', '#f3e7cf', '#e3d2b6'], night: ['#4c4a84', '#2f2d5a', '#201e42'] };
@@ -1039,7 +1047,10 @@ function closeCloser() {
   if (!spot.open) return;
   spot.open = false; spot.pointers.clear();
   $('spotlight').hidden = true; $('game').classList.remove('spot');
-  R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (spot.who === 'angler') { parts.angler.size(1); parts.rodDown = null; } if (spot.who === 'gardener') { parts.gardener.size(1); parts.gardenerSeen = false; } if (spot.who === 'juniper') { parts.juniper.size(1); parts.juniperSeen = false; } if (!spot.who) game.act('closer:close');
+  R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (spot.who === 'angler') { parts.angler.size(1); parts.rodDown = null; } if (spot.who === 'gardener') { parts.gardener.size(1); parts.gardenerSeen = false; } if (spot.who === 'juniper') { parts.juniper.size(1); parts.juniperSeen = false; }
+  // you, exactly as you were: the same size, the same moment of whatever you were doing. draw() puts back your place, your hand and your apple
+  if (spot.who === 'player') { const you = parts.player; you.size(YOU.SIZE); you.live(0, { lively: false, act: {} }); if (spot.left[0]) you.play(spot.left[0], 1, spot.left[1], 0); }
+  if (!spot.who) game.act('closer:close');
   endPreview();
   stamp = 0;   // the evening picks up where it paused, without a jump
 }
@@ -1054,6 +1065,7 @@ function spotTick(dt) {
   dt = Math.min(dt, 0.1);
   const still = reduced(), k = still ? 1 : Math.min(1, dt * 6), P = parts;
   spot.t += dt; spot.yaw += (spot.tYaw - spot.yaw) * k; spot.zoom += (spot.tZoom - spot.zoom) * k; spot.lift += (spot.tLift - spot.lift) * k;
+  if (spot.who === 'player') return playerStage(dt);
   if (spot.who === 'button') return buttonStage(dt);
   if (spot.who === 'birdsong') return birdsongStage(dt);
   if (spot.who === 'angler') return anglerStage(dt);
@@ -1152,6 +1164,19 @@ function juniperNotes() {
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(JUNIPER.name)}</h2><p class="sub">${esc(N.sub)}</p>
     <dl>${row('Usual place', N.place)}${row('Right now', J?.gone ? N.gone : N.now[J?.clip] || N.now.other)}${row('To look at', N.look)}${row('Likes', N.likes)}${h.fun ? row('For fun', N.fun) : ''}</dl>`;
 }
+// You on the same rug. Each tap brings the next face from your sheet, and the first one waves
+function playerStage(dt) {
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), you = P.player, a = spot.t - (spot.tapped ?? -9), [face, seconds, clip] = YOU.MOODS[((spot.taps || 1) - 1) % YOU.MOODS.length], busy = a < (seconds || you.durations[clip]);
+  P.creature?.show(false); P.button?.show(false); P.pebble?.show(false); you.show(true); you.size(SMALL);
+  if (busy && clip && !still) you.play(clip, 1, a / you.durations[clip], 0.3); else you.play('Idle', still ? 0 : 1, null, 0.4);
+  you.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
+  you.live(dt, { lively: !still, act: birdPose({ face: busy ? face : 'neutral', t: spot.t }, { lively: !still }) });
+  spotCamera({ at: 0.43, tall: 0.42, out: 0.12 }, floor, [you], dt);
+}
+function playerNotes() {
+  $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(PLAYER.name)}</h2><p class="sub">${esc(PLAYER.sub)}</p>
+    <dl>${[...PLAYER.look, ...(parts.player.jamEnabled ? [PLAYER.jam] : [])].map(([t, d]) => `<dt>${esc(t)}</dt><dd><p>${esc(d)}</p></dd>`).join('')}</dl>`;
+}
 function anglerNotes() {
   const N = ANGLER.notes, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(ANGLER.name)}</h2><p class="sub">${esc(N.sub)}</p>
@@ -1168,6 +1193,7 @@ function buttonNotes() {
     <dl>${row('Right now', N.now[game.button.now()])}${row('To look at', N.look)}${row('Usual haunts', N.haunts)}${row('Likes', N.likes)}${row('Mrs. Birdsong', N.her)}${garden.birdsong.fleck ? row('And you', N.fleck) : ''}</dl>`;
 }
 function renderNotes(formOpen = false) {
+  if (spot.who === 'player') return playerNotes();
   if (spot.who === 'button') return buttonNotes();
   if (spot.who === 'birdsong') return birdsongNotes();
   if (spot.who === 'angler') return anglerNotes();
@@ -1299,7 +1325,7 @@ function bindCloser() {
   const up = e => {
     if (!spot.pointers.has(e.pointerId)) return;
     spot.pointers.delete(e.pointerId); spot.pinch = 0;
-    if (e.type === 'pointerup' && spot.moved < 6 && !spot.pointers.size) { spot.wiggle = 1; spot.earT = [0.01, 0.2]; spot.eyes = 0.2; spot.taps = (spot.taps || 0) + 1; spot.tapped = spot.t; playCall(spot.who || 'trill', { mood: 'pleased' }, spot.preview || garden.hatched); }
+    if (e.type === 'pointerup' && spot.moved < 6 && !spot.pointers.size) { spot.wiggle = 1; spot.earT = [0.01, 0.2]; spot.eyes = 0.2; spot.taps = (spot.taps || 0) + 1; spot.tapped = spot.t; if (spot.who !== 'player') playCall(spot.who || 'trill', { mood: 'pleased' }, spot.preview || garden.hatched); }
   };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
   stage.addEventListener('wheel', e => { e.preventDefault(); spot.tZoom = Math.min(2, Math.max(0, spot.tZoom - Math.sign(e.deltaY) * 0.12)); if (reduced()) spot.zoom = spot.tZoom; }, { passive: false });
@@ -1544,7 +1570,7 @@ function bindInput() {
     pinch = null; canvas.setPointerCapture(e.pointerId);
     // press and hold on the hatchling, the Angler, Mrs. Birdsong or Button opens Look Closer (D-031); an ordinary tap keeps its meaning
     clearTimeout(holdTimer);
-    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', angler: 'angler', gardener: 'gardener', juniper: 'juniper', button: 'button' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
+    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', angler: 'angler', gardener: 'gardener', juniper: 'juniper', button: 'button', player: 'player' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
   });
   canvas.addEventListener('pointermove', e => {
     const t = touches.get(e.pointerId); if (!t) return;
@@ -1639,14 +1665,14 @@ function showHabit() {
   showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
 }
 function rayAt(x, y) { const c = $('scene').getBoundingClientRect(), p = photo?.state.pose || (indoors ? room.camera : game.tripod || game.frame.camera); return screenRay(p, p.fov || R.wide, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height); }
-const pickAt = (x, y) => (indoors ? null : pick(rayAt(x, y), game.targets()));
+const pickAt = (x, y) => { const hit = indoors ? null : pick(rayAt(x, y), game.targets()); return hit?.id === 'player' && (!parts.player?.grips || photo?.on) ? null : hit; };      // the old doll has no page of its own
 let tapped = null;
 function tapAt(x, y) {
   if (speech.open) { speech.turn(); return; }
   if (photo.tapped(x / innerWidth, y / innerHeight)) return;
   // indoors one tap walks somewhere or sits you down, and two look closely at a thing, so the first waits a moment to see if there's a second
   if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
-  const hit = pickAt(x, y); if (hit) game.tap(hit.id); else game.letGo();      // the ground, or the sky: the camera lets go of whoever it had
+  const hit = pickAt(x, y); if (hit?.id === 'player') offerYou(); else if (hit) game.tap(hit.id); else game.letGo();      // the ground, or the sky: the camera lets go of whoever it had
 }
 function openMenu() {
   writeSave();
@@ -1989,6 +2015,8 @@ else setUpTestRoom({
     if (TRY.habit && ['hatchling', 'budling'].includes(TRY.age)) setTimeout(showHabit, 7000);
     if (['cottage', 'bed'].includes(TRY.place) && !['egg', 'waking'].includes(TRY.age)) { $('fade').classList.add('full'); await cottageBuilt; await enterCottage(); if (TRY.place === 'bed') rooms.act('room:bed'); }
     if (TRY.place === 'faraway') setTimeout(() => far?.open(), 600);
+    // you, once your new body has walked on and the garden has been lit with it there. If it never comes, you're simply in the garden
+    if (TRY.place === 'you' && !['egg', 'waking'].includes(TRY.age)) parts.bodyIn?.then(async () => { while (parts.player?.grips && !lastFrame) await new Promise(r => setTimeout(r, 50)); setTimeout(() => { if (!indoors && !far?.up && !speech.open) openCloser('player'); }, 600); });
     if (TRY.place === 'closer' && !['egg', 'waking'].includes(TRY.age)) setTimeout(openCloser, 600);   // once a frame has set the light
   },
 });
