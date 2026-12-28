@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "407eaf9cb8e75cc8bd265feac7756e560ef933dcadb85fafa0a5cde4dcb31075",
+   "sha256": "2a7d6240ae07270c6b917338e9915fcea8101317d118a6283374dd7a81ffc96d",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "06e9c124db534fbbff7935694e2d622b65e4c78b31fe219aa1ee44646d65099c"
   },
   "plans": {
-   "count": 241,
-   "sha256": "537709b730a3360293f26d5f6cd02270b89e1a8768299befe992ecc17acfe064"
+   "count": 242,
+   "sha256": "c7b6dceb068e89a671d08d9927b4274b5da026f0aa814842bc78028a93488bda"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -4989,6 +4989,23 @@
    "hold": null,
    "dependsOn": [],
    "layout": "object-turnaround@1"
+  },
+  "UI-003-getting-dressed": {
+   "plans": [
+    {
+     "id": "UI-003-getting-dressed-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/UI-003-getting-dressed-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "interface-states@1"
   }
  },
  "holds": [],

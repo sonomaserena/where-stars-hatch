@@ -75,7 +75,7 @@ test('the six founder-approved title-screen concepts retain the revised plans an
 });
 
 test('the five accepted Book of Two Stars assignments link exactly eight original pages', () => {
-  const ui = states.filter(s => s.assignment.code.startsWith('UI-'));
+  const ui = states.filter(s => ['UI-001', 'UI-002'].includes(s.assignment.code));
   const counts = {'UI-001-birth-entry': 2, 'UI-001-chart-confirmation': 2,
     'UI-001-responsive-accessibility': 2, 'UI-001-guide-illustration': 1, 'UI-002-celestial-icons': 1};
   assert.equal(ui.length, 5);
@@ -88,6 +88,13 @@ test('the five accepted Book of Two Stars assignments link exactly eight origina
     assert.equal(s.destination, '2d');
   }
   assert.equal(new Set(ui.flatMap(s => s.output)).size, 8);
+});
+
+test('the dressing tray has its own pending plan and no delivered art', () => {
+  const tray = st('UI-003-getting-dressed');
+  assert.equal(tray.plan.status, 'awaiting-approval');
+  assert.equal(tray.stage, 'plan-draft');
+  assert.deepEqual(tray.output, []);
 });
 
 test('nine newly accepted Starpost studies link exactly ten original pages', () => {

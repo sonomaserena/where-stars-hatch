@@ -2289,6 +2289,14 @@
       "referencePaths": [
         "concept-art/interface/UI-002-celestial-icons-r01.png"
       ]
+    },
+    {
+      "id": "UI-003",
+      "name": "Getting dressed",
+      "category": "interface",
+      "kind": "system",
+      "identityStatus": "reserved",
+      "specification": "design/game-design.md"
     }
   ],
   "collections": [
@@ -8124,6 +8132,30 @@
         "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md"
       ],
       "note": "D-163 · Two stars at the window. Plan only."
+    },
+    {
+      "id": "UI-003-getting-dressed",
+      "code": "UI-003",
+      "purpose": "getting-dressed",
+      "category": "interface",
+      "subjects": [
+        "UI-003",
+        "CH-10",
+        "CH-11",
+        "CH-12",
+        "CH-14",
+        "CH-15",
+        "FUR-018"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "awaiting-approval",
+      "specification": "design/game-design.md",
+      "planPaths": [
+        "concept-art/engine/plans/UI-003-getting-dressed-r01.md"
+      ],
+      "note": "D-163 and D-164 · Getting dressed. Plan only."
     }
   ],
   "legacyReferences": [

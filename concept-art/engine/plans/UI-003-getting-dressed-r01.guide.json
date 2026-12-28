@@ -1,0 +1,449 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "UI-003-getting-dressed-r01",
+  "planSha256": "929d6adcf3d4d33ad2b865efaf8ef579c0774d97f0907c9f17433cc7c3fd7b32",
+  "family": "interface-states@1",
+  "author": "Codex",
+  "layout": {
+    "counts": {},
+    "hiddenPages": []
+  },
+  "consistency": "Continue UI-001 from the births into the same open book. Keep a live, directly visible CH-10 on the nook rug above a thumb tray. Use three equal tabs in any order, You, Hair and Clothes. Keep Undo, Surprise me and I’m ready reachable from the first frame. Repeat the sewn collar label in reach. Use “You can change your mind at the mirror.” as a copy sketch. Keep the indigo star cloth, gold stitch rule, warm parchment, dark serif headings and readable live body text. Felt discs, thread cards, wound yarn and honey pegs are distinct by silhouette. Match CH-14 page 3 skeins by eye to the original yarn samples, never to the page trim. Flat interface. Separate transparent ornament, thumbnail, live type, editable vector controls and focus outline. Keep the collar shortcut clear of the chin and safe insets clear of controls. Make every gesture available through labelled taps. Check thumb reach with either hand.",
+  "swatches": {
+    "states.materials.swatch-1": {
+      "name": "Paper",
+      "hex": "#FFF1D6",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "states.materials.swatch-2": {
+      "name": "Ink",
+      "hex": "#322338",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "states.materials.swatch-3": {
+      "name": "Indigo",
+      "hex": "#233366",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "states.materials.swatch-4": {
+      "name": "Gold",
+      "hex": "#D5A355",
+      "valueSource": "Proposed print key only. Match the attached art."
+    }
+  },
+  "references": [
+    {
+      "id": "ref1",
+      "path": "concept-art/interface/UI-001-birth-entry-r01-page-1.png",
+      "role": "UI 001 birth entry r01 page 1",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/interface/UI-001-birth-entry-r01-page-2.png",
+      "role": "UI 001 birth entry r01 page 2",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/interface/UI-001-responsive-accessibility-r01-page-1.png",
+      "role": "UI 001 responsive accessibility r01 page 1",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/interface/UI-001-responsive-accessibility-r01-page-2.png",
+      "role": "UI 001 responsive accessibility r01 page 2",
+      "required": true
+    },
+    {
+      "id": "ref5",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "CH 10 player base and skin tones",
+      "required": true
+    },
+    {
+      "id": "ref6",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "CH 10 identity turnaround r01",
+      "required": true
+    },
+    {
+      "id": "ref7",
+      "path": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "role": "CH 11 collection r01",
+      "required": true
+    },
+    {
+      "id": "ref8",
+      "path": "concept-art/wardrobe/CH-11-collection-r01-page-2.png",
+      "role": "CH 11 collection r01 page 2",
+      "required": true
+    },
+    {
+      "id": "ref9",
+      "path": "concept-art/wardrobe/CH-14-collection-r01-page-3.png",
+      "role": "CH 14 collection r01 page 3",
+      "required": true
+    },
+    {
+      "id": "ref10",
+      "path": "concept-art/wardrobe/CH-12-collection-r01.png",
+      "role": "CH 12 collection r01",
+      "required": true
+    },
+    {
+      "id": "ref11",
+      "path": "concept-art/wardrobe/CH-15-collection-r01.png",
+      "role": "CH 15 collection r01",
+      "required": true
+    },
+    {
+      "id": "ref12",
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "role": "FUR 018 dressing nook r01",
+      "required": true
+    }
+  ],
+  "text": {
+    "states.header.title": "Getting dressed",
+    "states.header.kicker": "UI-003 · R01",
+    "states.footer.status": "Concept only · awaiting approval",
+    "states.sidebar.screen-text": "Births → dressing → egg",
+    "states.sidebar.data-text": "Local nickname only",
+    "states.sidebar.access-text": "Named taps and visible focus",
+    "states.sidebar.sources-text": "D-163 and D-164 · UI-003 r01",
+    "states.fields.title": "SEWN NAME AND THREADS",
+    "states.edge.title": "CHOICE CARDS",
+    "responsive.consent.title": "LOOK AND NAME",
+    "responsive.production-notes.title": "READ AND REACH",
+    "responsive.production-notes.text": "Count eight tones, twelve cuts, nine skeins and six looks. Read each label aloud with state. Test visible focus, undo and immediate exit on every stop. Target 4.5 to 1 text contrast and 3 to 1 controls. Verify later on devices."
+  },
+  "groups": {},
+  "panels": {
+    "states.screens.screen-1": {
+      "mode": "generate",
+      "label": "You",
+      "required": true,
+      "subject": "Tall phone. Lay out eight named felt discs over two paged rows. Very light, Light, Light medium, Medium, Warm tan, Brown, Dark brown, Deep. Put thread choices directly after them.",
+      "purpose": "You",
+      "from": "UI-003-getting-dressed-r01 §01 You",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref5",
+        "ref6",
+        "ref12"
+      ]
+    },
+    "states.screens.screen-2": {
+      "mode": "generate",
+      "label": "Hair",
+      "required": true,
+      "subject": "Show the active head front and back with a Turn button. The player pats the new hair. Offer the skeins underneath and keep the footer fixed.",
+      "purpose": "Hair",
+      "from": "UI-003-getting-dressed-r01 §02 Hair",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref6",
+        "ref7",
+        "ref8",
+        "ref9"
+      ]
+    },
+    "states.screens.screen-3": {
+      "mode": "generate",
+      "label": "Clothes",
+      "required": true,
+      "subject": "Whole looks hang on separate pegs. Select the cardigan. Above, the player looks down at the sleeves without hiding the hem.",
+      "purpose": "Clothes",
+      "from": "UI-003-getting-dressed-r01 §03 Clothes",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref6",
+        "ref10",
+        "ref11"
+      ]
+    },
+    "states.screens.screen-4": {
+      "mode": "generate",
+      "label": "One tap away",
+      "required": true,
+      "subject": "Random opening look, collar label and mirror reminder visible. Show I’m ready active without visiting a tab. The two stars still wait.",
+      "purpose": "One tap away",
+      "from": "UI-003-getting-dressed-r01 §04 One tap away",
+      "references": [
+        "ref2",
+        "ref5",
+        "ref12"
+      ]
+    },
+    "states.fields.field": {
+      "mode": "generate",
+      "label": "Collar label",
+      "required": true,
+      "subject": "Magnify the cloth tag sewn inside the back neckline. Mirror it below as “Your name · Pip” with an Edit action. Pip comes from a fictional birth page.",
+      "purpose": "Collar label",
+      "from": "UI-003-getting-dressed-r01 §05 Collar label",
+      "references": [
+        "ref1",
+        "ref6"
+      ]
+    },
+    "states.fields.focus": {
+      "mode": "generate",
+      "label": "Editing",
+      "required": true,
+      "subject": "Show Pip selected, visible caret, keyboard, Save and Cancel. Keep the footer above the keyboard. Save affects only what the game calls you.",
+      "purpose": "Editing",
+      "from": "UI-003-getting-dressed-r01 §06 Editing",
+      "references": [
+        "ref3",
+        "ref4"
+      ]
+    },
+    "states.fields.error": {
+      "mode": "generate",
+      "label": "Empty name",
+      "required": true,
+      "subject": "Retain the previous name. Tie “What shall we call you?” to the field and mark the error with text and an outline. Allow Cancel.",
+      "purpose": "Empty name",
+      "from": "UI-003-getting-dressed-r01 §07 Empty name",
+      "references": [
+        "ref3",
+        "ref4"
+      ]
+    },
+    "states.fields.search": {
+      "mode": "generate",
+      "label": "Thread card",
+      "required": true,
+      "subject": "Match CH-10 bottom row. Freckles and Beauty mark each have On and Off. Brows offer Arched, Straight and Thick. Preserve the exact side of the mark, eyes, blush and smile.",
+      "purpose": "Thread card",
+      "from": "UI-003-getting-dressed-r01 §08 Thread card",
+      "references": [
+        "ref5"
+      ]
+    },
+    "states.edge.edge-1": {
+      "mode": "generate",
+      "label": "First six heads",
+      "required": true,
+      "subject": "Six named thumbnails in reading order. Full Afro, Afro puffs, locs, box braids, cornrows, short coily crop. Retain coil, loc and braid construction at the rear.",
+      "purpose": "First six heads",
+      "from": "UI-003-getting-dressed-r01 §09 First six heads",
+      "references": [
+        "ref7"
+      ]
+    },
+    "states.edge.edge-2": {
+      "mode": "generate",
+      "label": "Next six heads",
+      "required": true,
+      "subject": "Repeat for loose curls, soft waves, bob, long straight, fade and shaved head. Pair each with a separate rear inset, as for the first six.",
+      "purpose": "Next six heads",
+      "from": "UI-003-getting-dressed-r01 §10 Next six heads",
+      "references": [
+        "ref7",
+        "ref8"
+      ]
+    },
+    "states.edge.edge-3": {
+      "mode": "generate",
+      "label": "Six pegs",
+      "required": true,
+      "subject": "Star sweater, embroidered cardigan, green overalls, golden pinafore, star hoodie and blue jumpsuit. Keep each complete approved combination together.",
+      "purpose": "Six pegs",
+      "from": "UI-003-getting-dressed-r01 §11 Six pegs",
+      "references": [
+        "ref10",
+        "ref11"
+      ]
+    },
+    "states.artwork.artwork": {
+      "mode": "generate",
+      "label": "Nine skeins",
+      "required": true,
+      "subject": "Isolated yarn strip in CH-14 order. Natural black, soft black-brown, ash brown, chestnut, copper red, golden blonde, silver-grey, lilac and rose. Any colour on any cut.",
+      "purpose": "Nine skeins",
+      "from": "UI-003-getting-dressed-r01 §12 Nine skeins",
+      "references": [
+        "ref9"
+      ]
+    },
+    "states.icons.icon-1": {
+      "mode": "generate",
+      "label": "Undo",
+      "required": true,
+      "subject": "Returning thread arrow with text. Show one tap restoring the previous full selection after Surprise me.",
+      "purpose": "Undo",
+      "from": "UI-003-getting-dressed-r01 §13 Undo",
+      "references": [
+        "ref3"
+      ]
+    },
+    "states.icons.icon-2": {
+      "mode": "generate",
+      "label": "Surprise me",
+      "required": true,
+      "subject": "Two stars swapping places with live label. Keep the selection announcement short and the name unchanged.",
+      "purpose": "Surprise me",
+      "from": "UI-003-getting-dressed-r01 §14 Surprise me",
+      "references": [
+        "ref1",
+        "ref3"
+      ]
+    },
+    "states.icons.icon-3": {
+      "mode": "generate",
+      "label": "I’m ready",
+      "required": true,
+      "subject": "Indigo primary button with cream lettering. Show rest, pressed and focus outlines clear of the gold trim.",
+      "purpose": "I’m ready",
+      "from": "UI-003-getting-dressed-r01 §15 I’m ready",
+      "references": [
+        "ref1",
+        "ref3"
+      ]
+    },
+    "states.icons.icon-4": {
+      "mode": "generate",
+      "label": "Selected",
+      "required": true,
+      "subject": "Tick, double seam and text survive greyscale. Show the neighbouring unselected card and a distinct outer keyboard focus ring.",
+      "purpose": "Selected",
+      "from": "UI-003-getting-dressed-r01 §16 Selected",
+      "references": [
+        "ref3",
+        "ref4"
+      ]
+    },
+    "responsive.devices.phone-portrait": {
+      "mode": "generate",
+      "label": "Small phone",
+      "required": true,
+      "subject": "320 × 568. Allow 320 above and 248 below. Use four 48-high rows for tabs, a paged choice, name and actions with 8 gaps and 32 total padding. Wrap type by borrowing stage space when enlarged.",
+      "purpose": "Small phone",
+      "from": "UI-003-getting-dressed-r01 §17 Small phone",
+      "references": [
+        "ref3",
+        "ref5",
+        "ref12"
+      ]
+    },
+    "responsive.devices.phone-landscape": {
+      "mode": "generate",
+      "label": "Phone sideways",
+      "required": true,
+      "subject": "844 × 390. Figure left, thumb column right. At keyboard open shrink the stage and scroll only choices. Keep edits and exit reachable.",
+      "purpose": "Phone sideways",
+      "from": "UI-003-getting-dressed-r01 §18 Phone sideways",
+      "references": [
+        "ref3",
+        "ref4"
+      ]
+    },
+    "responsive.devices.tablet-portrait": {
+      "mode": "generate",
+      "label": "Tablet upright",
+      "required": true,
+      "subject": "834 × 1194. Preserve a centred small tray. Compare 100 and 150 percent type. Add named Turn left, Turn right, Closer and Further controls beside the tray.",
+      "purpose": "Tablet upright",
+      "from": "UI-003-getting-dressed-r01 §19 Tablet upright",
+      "references": [
+        "ref3",
+        "ref6"
+      ]
+    },
+    "responsive.devices.tablet-landscape": {
+      "mode": "generate",
+      "label": "Tablet sideways",
+      "required": true,
+      "subject": "1194 × 834. Use two panes and a bounded grid. At 200 percent reflow the grid into a list and let long names wrap.",
+      "purpose": "Tablet sideways",
+      "from": "UI-003-getting-dressed-r01 §20 Tablet sideways",
+      "references": [
+        "ref3",
+        "ref4"
+      ]
+    },
+    "responsive.devices.desktop": {
+      "mode": "generate",
+      "label": "Wide screen",
+      "required": true,
+      "subject": "1440 wide. Centre the spread with rug left and choices right. Keep written names below thumbnails and show keyboard navigation independent of hover.",
+      "purpose": "Wide screen",
+      "from": "UI-003-getting-dressed-r01 §21 Wide screen",
+      "references": [
+        "ref1",
+        "ref3"
+      ]
+    },
+    "responsive.consent.consent": {
+      "mode": "generate",
+      "label": "Your name stays",
+      "required": true,
+      "subject": "Show a long fictional nickname wrapping on the tag and again after a random look. No second birth entry or sharing prompt.",
+      "purpose": "Your name stays",
+      "from": "UI-003-getting-dressed-r01 §22 Your name stays",
+      "references": [
+        "ref2",
+        "ref4"
+      ]
+    },
+    "responsive.consent.sample": {
+      "mode": "generate",
+      "label": "Look again",
+      "required": true,
+      "subject": "Sample saved look returning on the same tab and page. A returning garden may skip the one-time invitation.",
+      "purpose": "Look again",
+      "from": "UI-003-getting-dressed-r01 §23 Look again",
+      "references": [
+        "ref2",
+        "ref5"
+      ]
+    },
+    "responsive.access.focus-order": {
+      "mode": "generate",
+      "label": "Focus route",
+      "required": true,
+      "subject": "Number tabs, choices, turn and zoom, name, Undo, Surprise me and I’m ready. Arrow through peers. Return focus after edits. Announce “Afro puffs, selected” once.",
+      "purpose": "Focus route",
+      "from": "UI-003-getting-dressed-r01 §24 Focus route",
+      "references": [
+        "ref3",
+        "ref4",
+        "ref7"
+      ]
+    },
+    "responsive.access.contrast": {
+      "mode": "generate",
+      "label": "Threads on felt",
+      "required": true,
+      "subject": "Enlarge as a labelled proof grid. Repeat each of the five approved features on all eight named skins at fixed face size, Very light to Deep. Check mark visibility and brow shape at phone size. Flag losses for review without moving stitches.",
+      "purpose": "Threads on felt",
+      "from": "UI-003-getting-dressed-r01 §25 Threads on felt",
+      "references": [
+        "ref5",
+        "ref6"
+      ]
+    },
+    "responsive.access.static": {
+      "mode": "generate",
+      "label": "Quiet changes",
+      "required": true,
+      "subject": "Small phone at 200 percent type. Stack named actions above safe inset, keep a compact live figure and a scrollable list. Tap swaps front and rear stills. No spin, pat or sleeve flourish.",
+      "purpose": "Quiet changes",
+      "from": "UI-003-getting-dressed-r01 §26 Quiet changes",
+      "references": [
+        "ref3",
+        "ref4",
+        "ref6"
+      ]
+    }
+  },
+  "open": []
+}
