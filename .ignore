@@ -1,0 +1,15 @@
+# Machine-made files that agents' searches should skip (ripgrep reads this, and Claude Code and Codex search with it).
+# They stay in Git and open normally by path. To search one anyway: rg --no-ignore <words> <path>
+# Never list a source, decision, plan or handoff here.
+/knowledge/snapshot/
+/concept-art/studio/library/index.json
+/concept-art/studio/library/planner.json
+/concept-art/studio/library/production.json
+/concept-planner/runs/*/context.json
+/research/master-prompt-coverage/phase-1/coverage.json
+/research/studio-prompt-refinement/prompts-before.txt
+/research/studio-prompt-refinement/prompts-after.txt
+/experiments/phase-3/**/evidence/**/*.json
+package-lock.json
+node_modules/
+dist/

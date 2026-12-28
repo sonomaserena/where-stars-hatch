@@ -51,7 +51,8 @@ Apply these rules to every assignment.
 
 - Read only the relevant headings or functions in large files. Never load all of `design/decisions.md`, `game/src/app/main.js`, `knowledge/snapshot/knowledge.json` or `knowledge/snapshot/Review.html` into chat. Reuse context unless you need to verify a change.
 - Limit broad search output with `| cut -c1-200 | head -30`, then narrow the search as needed.
-- Save noisy build, test and browser logs to temporary files. Show the result and relevant failures. Follow the focused testing rules below.
+- Searches skip the machine-made files listed in [.ignore](.ignore). They still open by path. Add new generated indexes and logs there, never a source, plan or decision.
+- Save noisy build, test and browser logs to temporary files. Show the result and relevant failures. In handoffs, give the exact failing command instead of its log, so the next session can reproduce the error and fix its cause. Follow the focused testing rules below.
 - When visual checks apply, aim for one browser pass per finished change. Review one or two screenshots at 1× unless Serena needs presentation images or the assignment requires more evidence.
 - Use subagents only when Serena explicitly asks.
 - Keep one job per session. Finish and verify the assigned work, update the relevant plan or handoff, and leave the next job for a fresh session. Tell Serena briefly what changed, what to try and what remains open.
@@ -105,6 +106,10 @@ The [build plan](design/build-plan.md) is the one place for order and status (D-
 - **Anything new goes in whichever phase it fits best,** in the same change that writes it down: what it is in the game design or its own page, and a row in the build plan. Choose by what it needs and what it belongs with, then tell the founder where it went. Don't ask her to pick.
 - **Update the row in the same change as the work.** **Done** needs her acceptance. If something is missing, it's **Partly built**, and the row says what.
 - `game/test/build-plan.test.js` fails if a part of the game design has no row.
+
+## Before touching what can't be remade
+
+Before changing how gardens are saved (`game/src/core/save.js` and anything that reads an older save), the Studio's or a Worker's stored data, sign-in, or billing, write a way back of about five lines: what could be lost, how you'd notice, how to undo it, and the copy or old version you'd return to. Put it in the commit message or the handoff. For a save change, show that a garden saved before it still opens after it. If there's no way back, ask Serena first.
 
 ## Current boundaries
 
