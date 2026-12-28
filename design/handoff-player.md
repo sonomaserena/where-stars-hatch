@@ -2,11 +2,11 @@
 
 One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfdaac7c9855834d6fa1c04250](https://github.com/sonomaserena/where-stars-hatch/tree/a1f3451bbb3479bfdaac7c9855834d6fa1c04250) (27 December 2026). Source lines use that revision, so jobs 1 and 2 have moved some of them by a few lines. Job 4 follows [D-159](decisions.md#d-159--yarn-coils-for-the-player). Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
 
-[Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Partly built**. Serena confirmed this body in her private garden. [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
+[Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Done**: all four jobs are accepted. Serena confirmed this body in her private garden. The hair goes on in [2.18](#218--the-first-twelve-hairstyles). [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The current phone checklist is Job 4's, Test your new hair, in `game/src/core/live-tests.js`. Replace it once she accepts the hair. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
+**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The current phone checklist is 2.18's, Locs and box braids, in `game/src/core/live-tests.js`. Replace it once she accepts them. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
 
-**Locks for all four jobs** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
+**Locks for all four jobs, and for 2.18** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
 - `render/felt-yarn.js:18–36` — bump/AO/sheen gloss for felt 1.8/1.5/.35, yarn .68/.7/.43. Gloss .12, metalness 0, fuzz glow 1.15, grain 5.32. Back light [1,.88,.76] at .75. Keep `core/you.js:3–7` size 1.7/1.9, knit glow [.60,.43,.47], hollow [.50,.34,.41], garden dye [1.06,1,.9].
 - `render/felt-skin.js:13–19,125–126,186–191,206` — K .42, 15,000 fibres, deep factor min(1,luminance/.70), dusk dim/warm 1.35/.75, lamplit [1.05,.99,.95]. Keep sewn eyes, thread and fibre rules.
@@ -41,9 +41,9 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-165](decisions
 - **Checked in the hosted build on a phone-sized screen:** Start with the body's file held back six seconds, tap, hold, six faces, all four sides, the hatchling's page afterwards, sitting at the dock, reduced motion with Very light on indigo. Holding an apple, place, size, arm and fingers were identical before and after. No errors. Not checked: the marmalade line on the page, a real phone, pinching by hand.
 - **Seen, not changed:** the sheet's surprised mouth is an open ring, and yours is a small filled round. The sheet's celebration has both arms up, and yours is the wave you already had. The worried pause with hands to the chest and the lean have no movement of their own yet.
 
-## 4 · The Full Afro and Afro puffs: built, waiting for Serena's phone check
+## 4 · The Full Afro and Afro puffs: accepted
 
-Built December 28, 2026 ([D-166](decisions.md#d-166--the-full-afro-and-afro-puffs)). **Not accepted until she says so.** [Beside CH-11](../experiments/player-yarn/look.jpg), with the buns for comparison. How to make a style, or change one: [the workbench](../experiments/player-yarn/README.md#make-a-style).
+Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions.md#d-166--the-full-afro-and-afro-puffs)). [Beside CH-11](../experiments/player-yarn/look.jpg), with the buns for comparison. How to make a style, or change one: [the workbench](../experiments/player-yarn/README.md#make-a-style).
 
 - `HAIR`, `HAIR_COLOURS` and `filesFor` in `core/you.js`. `wearHair` and `dyeHair` in `render/player-hair.js`. `loadResident` in `render/playcanvas.js` takes `hair` and `hairDye`, and gives back `dyeHair` and `changeHair`. `newBody`, `bodyIn`, `changeHair` and `playerNotes` in `app/main.js`. The page's Hair lines are `YOU.hair` in `core/content.js`.
 - **Test room → You → Hair, Hair colour.** Colour changes live, and so does swapping the Afro and the puffs. Going to or from the buns opens the garden again, because they belong to a different body file.
@@ -53,4 +53,16 @@ Built December 28, 2026 ([D-166](decisions.md#d-166--the-full-afro-and-afro-puff
 - **Not checked:** a real phone, frame rate and memory, dusk in the garden, the six skins between, walking away in the garden.
 - **Seen, not changed:** pinched right in, the sheet's wool is softer and frizzier than these ropes, and the ropes' edges show a few straight facets. Dark brown on Deep is close to the skin at night, though the edge still reads. Natural black is clearer.
 
-**After she accepts it,** 2.3 is **Done** unless she raises something. [The build plan](build-plan.md#phase-2--the-first-friends) has the next row.
+## 2.18 · The first twelve hairstyles
+
+**Batch 1, locs and box braids: built, waiting for Serena's phone check.** Built December 28, 2026 ([D-167](decisions.md#d-167--locs-and-box-braids)). **Not accepted until she says so.** [Beside CH-11](../experiments/player-yarn/look-locs-braids.jpg).
+
+- **How to make one:** [the workbench](../experiments/player-yarn/README.md#make-a-style). `hanging`, `part`, `Swing` and `wrap` in `hair.py` are ready for other hair that hangs. `swayHair` in `render/player-hair.js` moves it, with the rules in `core/hair-sway.js`. Hair without `Sway` bones is left alone.
+- **Files:** locs .59 MB and 64,000 triangles, braids .79 MB and 97,000, loose wool and gold included. The Afro is 94,000.
+- **Checked in the studio:** both on Deep in natural black and dark brown, both on Very light, from behind, and in the wave, the kneel and the jog.
+- **Measured through all seven movements** (`sway.mjs`): nothing goes into the sweater, collar or hands, except in the wave. As the arm comes up, for a moment about 1 point in 5,000 is inside the sleeve or hand.
+- **Checked in the hosted build on a phone-sized screen:** your page with the locs, braids at dusk from behind while running, locs to braids live, and the buns. Each visit asked only for its own hair. No page errors. The swing takes under .1 ms a frame on a desktop.
+- **Not checked:** a real phone, frame rate and memory, sitting at the dock, the six skins between, honey brown on these two.
+- **Seen, not changed:** the sheet's locs stand a little further apart and flick out more at the back. An ear shows between its braids, and yours is covered. Its gold looks like metal, and yours is thread. Loose fibres look cut from ribbon when pinched right in.
+
+**Batch 2, once she accepts batch 1:** cornrows, then the short coily crop, both CH-11 page 1. Cornrows lie on the scalp, so skin shows between the rows: the parting strip in `bare.py` is the only scalp there is today, and the rest of the bare head needs skin under it. Then loose curls and soft waves, bob and long straight, fade and shaved head (which need the same scalp), and the other six of the nine colours.

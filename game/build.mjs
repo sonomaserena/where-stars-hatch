@@ -66,6 +66,8 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'resident-player-bare-skin': ['player-bare-skin.bin', 'c0b9cbd439e71164d159e45cd4da9e502ef1e1b0f05efd1aa59ad5672171136c'],
   'player-hair-afro': ['player-hair-afro.glb', '296cfe524c6d6a35fef1523f8d04394a3c7515e5618b157807e1b7e5f30bfc71'],
   'player-hair-puffs': ['player-hair-puffs.glb', '106170ba5261d036a8ae9c68a7b6bbfb3a06e148c0b1c348e33aa50ede0fc7b3'],
+  'player-hair-locs': ['player-hair-locs.glb', 'd8679862ab3498f7faf7ce1ebcf1b007910233a94bfeca0ab7f4bd372e0a6d75'],      // 2.18
+  'player-hair-braids': ['player-hair-braids.glb', 'e1a2dd6a647cc288663e9b3f4dd8f857b5f107a10d8fd456151a7d2d8773861f'],
   'resident-button': ['button.glb', 'de7e0d14828e75b1cf91df06916e29f6b045174917d3e8def9ee407df2a91647'],
   'pond-frog': ['pond-frog.glb', '91045281f46572843709004ef3136c1fa119824a5839d8b2b2b8fdb7a10063e5'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],

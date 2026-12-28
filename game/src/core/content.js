@@ -735,6 +735,8 @@ export const YOU = {
     buns: 'Two buns of yarn, wound round and round. A few curls wouldn’t go in.',
     afro: 'A big round Afro, all in tight curls of yarn. It’s wider than your shoulders.',
     puffs: 'Two Afro puffs, with a neat parting between them. A few curls got away.',
+    locs: 'Locs, thick and soft, down past your chin. A few have gold thread wound round them.',
+    braids: 'Box braids, three strands each, over and under. Most are tied off with gold thread.',
   },
   look: [
     ['Face', 'Soft wool, warmer at the cheeks. The smile is one small piece of brown thread.'],

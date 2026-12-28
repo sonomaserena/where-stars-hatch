@@ -5,14 +5,15 @@ import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
 export const FEATURE = {
-  id: 'afro-yarn', title: 'Your new hair', tab: 'You',
-  start: cleanChoices({ season: 'autumn', place: 'orchard', planting: 'fast', family: 'bunny', weather: 'dry', light: 'noon', skin: 'deep', hair: 'afro', haircolour: 'natural-black' }),
+  id: 'locs-braids', title: 'Locs and box braids', tab: 'You',
+  start: cleanChoices({ season: 'autumn', place: 'garden', planting: 'fast', family: 'bunny', weather: 'dry', light: 'noon', skin: 'deep', hair: 'locs', haircolour: 'natural-black' }),
   steps: [
-    { title: 'Full Afro. Tap yourself, Look closer, turn round, pinch in.', patch: { hair: 'afro', haircolour: 'natural-black', skin: 'deep', light: 'noon' }, play: true },
-    { title: 'Dark brown. Clear of your skin? Walk away and watch the shape.', patch: { haircolour: 'dark-brown' }, play: true },
-    { title: 'Afro puffs. Look closer at the parting and behind the ears.', patch: { hair: 'puffs' }, play: true },
-    { title: 'Dusk. Can you still tell hair from skin?', patch: { light: 'dusk' }, play: true },
-    { title: 'Night, in black, at the dock. Sit down and look again.', place: 'dock', patch: { light: 'night', haircolour: 'natural-black' }, play: true },
+    { title: 'Locs. Tap yourself, Look closer, turn all the way round, pinch in.', patch: { hair: 'locs', haircolour: 'natural-black', skin: 'deep', light: 'noon' }, play: true },
+    { title: 'Dark brown. Run, stop, run back. Do they swing and settle?', patch: { haircolour: 'dark-brown' }, play: true },
+    { title: 'Box braids. Look closer: three strands, and gold at the ends.', patch: { hair: 'braids', haircolour: 'natural-black' }, play: true },
+    { title: 'Tap yourself on the page for the wave. Does the hair make room?', patch: { haircolour: 'dark-brown' }, play: true },
+    { title: 'Dusk, by the dock. Sit down. Can you still tell hair from skin?', place: 'dock', patch: { light: 'dusk' }, play: true },
+    { title: 'Very light skin, black locs, noon. Kneel to plant something.', place: 'garden', patch: { skin: 'very-light', hair: 'locs', haircolour: 'natural-black', light: 'noon' }, play: true },
   ],
 };
 export const FOLK = {

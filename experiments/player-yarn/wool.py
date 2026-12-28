@@ -18,8 +18,18 @@ def fibres(count, seed, length, thick, bright):
 
 def blur(a, s): f = np.exp(-2 * (np.pi * s) ** 2 * (np.fft.fftfreq(S)[:, None] ** 2 + np.fft.rfftfreq(S)[None] ** 2)); return np.fft.irfft2(np.fft.rfft2(a) * f, (S, S))
 def png(a): b = io.BytesIO(); Image.fromarray(np.round(np.clip(a, 0, 1) * 255).astype('u1')).save(b, 'PNG'); return b.getvalue()
-def pictures():
-    h, a = fibres(3000, 5, 150, 2, lambda z, c, r: (.34 + .62 * z * z * c)); h2, a2 = fibres(420, 9, 170, 1, lambda z, c, r: 1.15); a = np.maximum(a, a2 * (h2 > 0)); h = blur(np.maximum(h, h2 * 1.05), .8)
-    a = np.maximum(blur(a, .8), 0); a = a / a.mean() * .55; warm = np.stack([a ** .92, a, a ** 1.06], -1)
-    k = 2.4; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k; n = np.stack([-dx, dy, np.ones_like(h)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
+def loc():
+    """Wool rubbed into a loc: no direction left in it, only short hairs felted down every way, a few of them pale."""
+    def lay(count, seed, long, bright, lift):
+        r = np.random.default_rng(seed); h = np.zeros((S, S)); a = np.zeros((S, S)); x0, y0, z = r.uniform(0, S, count), r.uniform(0, S, count), r.uniform(.3, 1, count); way = r.uniform(0, np.pi, count); bend = r.normal(0, 2.4, count); L = r.uniform(.45, 1, count) * long
+        for i in np.argsort(z):
+            t = np.arange(0, 1, .7 / L[i]); w = way[i] + bend[i] * (t - .5); x = x0[i] + np.cumsum(np.cos(w)) * .42; y = y0[i] + np.cumsum(np.sin(w)) * .84
+            for d in (-1, 0, 1): ix, iy = x.astype(int) % S, (y + d).astype(int) % S; v = lift * (z[i] * .6 + .4 * (1 - .5 * abs(d))); m = v > h[iy, ix]; h[iy[m], ix[m]] = v; a[iy[m], ix[m]] = bright(z[i])
+        return h, a
+    h, a = lay(5200, 21, 70, lambda z: .40 + .42 * z * z, 1); h2, a2 = lay(330, 22, 90, lambda z: 1.05, 1.04); a = np.maximum(a, a2); return blur(np.maximum(h, h2), .8), a, .85, .46
+def spun():
+    h, a = fibres(3000, 5, 150, 2, lambda z, c, r: (.34 + .62 * z * z * c)); h2, a2 = fibres(420, 9, 170, 1, lambda z, c, r: 1.15); a = np.maximum(a, a2 * (h2 > 0)); return blur(np.maximum(h, h2 * 1.05), .8), a, 1, .55
+def pictures(kind=spun):
+    h, a, deep, mean = kind(); a = np.maximum(blur(a, .8), 0); a = a / a.mean() * mean; warm = np.stack([a ** .92, a, a ** 1.06], -1)
+    k = 2.4 * deep; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k; n = np.stack([-dx, dy, np.ones_like(h)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
     return png(warm), png(n * .5 + .5)

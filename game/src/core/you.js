@@ -10,7 +10,8 @@ const FITTED = [TONE, [0.858, 0.703, 0.529], [0.828, 0.630, 0.428], [0.797, 0.57
 export const SKINS = SKIN_TONES.map(([label], i) => ({ key: label.toLowerCase().replace(' ', '-'), label, tone: FITTED[i] }));
 export const toneOf = key => (SKINS.find(s => s.key === key) || SKINS[0]).tone;
 // Your hair (CH-11). file: a style made on its own, worn with the body that has no buns. The buns are part of the body they came with
-export const HAIR = [{ key: 'buns', label: 'Two buns' }, { key: 'afro', label: 'Full Afro', file: 'player-hair-afro' }, { key: 'puffs', label: 'Afro puffs', file: 'player-hair-puffs' }];
+export const HAIR = [{ key: 'buns', label: 'Two buns' }, { key: 'afro', label: 'Full Afro', file: 'player-hair-afro' }, { key: 'puffs', label: 'Afro puffs', file: 'player-hair-puffs' },
+  { key: 'locs', label: 'Locs', file: 'player-hair-locs' }, { key: 'braids', label: 'Box braids', file: 'player-hair-braids' }];
 // What each dye is, in linear light. asMade: the buns keep the dye they were made in. The brows go with the hair, dark brown as on CH-10.
 // Fitted on Deep in the studio: dark brown to CH-11's yarn ball, natural black to CH-14's
 export const HAIR_COLOURS = [

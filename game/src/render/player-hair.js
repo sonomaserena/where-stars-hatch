@@ -1,15 +1,30 @@
 // The player's hair (CH-11, build plan 2.3): a style made on its own, hung from the Head bone, and the dye for any style, the buns
 // included. Cloth, light and shade are felt-yarn.js's own. The styles come from experiments/player-yarn/hair.py.
 import { glowFor } from './felt-yarn.js';
+import { createSway, solidsFrom } from '../core/hair-sway.js';
 
 const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+const apart = new WeakSet();      // the pieces of a style made on its own, not the buns
 const pieces = e => e.findComponents('render').flatMap(r => r.meshInstances.map(mi => ({ mi, m: mi.material, who: r.entity.name })));
 
 /** Hangs a style from the head. wool: feltYarn's. Its points hold the shade between the curls, and no colour. */
 export function wearHair(wool, body, resource) {
   const hair = resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
-  for (const { m } of pieces(hair)) if (m.name === 'Hair yarn') { m.diffuseVertexColor = false; m.aoVertexColor = true; m.aoVertexColorChannel = 'r'; }
+  for (const { mi, m } of pieces(hair)) { apart.add(mi); if (m.name === 'Hair yarn') { m.diffuseVertexColor = false; m.aoVertexColor = true; m.aoVertexColorChannel = 'r'; } }
   wool.dress(hair); body.findByName('Head').addChild(hair); return hair;
+}
+
+/** For a style that hangs: moves its bones, once a frame, after the body has its pose. Null for one that doesn't. size: how big they stand
+ *  now, because the swing is worked out at the model's own size. still: motion is reduced, so it hangs without swinging. */
+export function swayHair(pc, body, hair) {
+  const bones = []; for (let i = 0, a; (a = hair.findByName(`Sway ${i} a`)); i++) bones.push(['a', 'b', 'c'].map(k => k === 'a' ? a : hair.findByName(`Sway ${i} ${k}`))); if (!bones.length) return null;
+  const sum = (p, q) => p.map((x, i) => x + q[i]), at = e => { const p = e.getLocalPosition(); return [p.x, p.y, p.z]; }, head = body.findByName('Head'), v = new pc.Vec3(), q = new pc.Quat(), named = {};
+  const sway = createSway(bones.map(([a, b, c]) => { const p = at(a), r = sum(p, at(b)); return { a: p, b: r, c: sum(r, at(c)) }; })); let size = 0;
+  return (dt, still = false) => {
+    const big = head.getWorldTransform().getScale(v).x; if (Math.abs(big - size) > 1e-4) { sway.reset(); size = big; }
+    const spot = (n, p) => { (named[n] ||= body.findByName(n)).getWorldTransform().transformPoint(v.set(p[0], p[1], p[2]), v); return [v.x / big, v.y / big, v.z / big]; }, r = head.getRotation(), quat = [r.x, r.y, r.z, r.w], u = body.up;
+    sway.step(dt, { pos: spot('Head', [0, 0, 0]), quat }, solidsFrom(spot, quat), { still, up: [u.x, u.y, u.z] }).forEach((turns, i) => turns.forEach((t, k) => bones[i][k].setLocalRotation(q.set(t[0], t[1], t[2], t[3]))));
+  };
 }
 
 /** Dyes the hair, the loose wool lying in it and the brows. yarn: the colour the wool takes, in linear light.
@@ -18,9 +33,9 @@ export function dyeHair(pc, body, { yarn, brow, asMade }) {
   for (const { mi, m, who } of pieces(body)) {
     if (/^Brow/.test(who)) repaint(pc, mi, null, brow);
     else if (m.name === 'Hair yarn') {
-      const was = made(m), bun = !!mi.skinInstance, own = bun && asMade, c = own ? was.linear : bun ? was.linear.map((x, i) => x * yarn[i] / BUNS[i]) : yarn, glow = own ? was.sheen : glowFor('hair', c);
+      const was = made(m), bun = !apart.has(mi), own = bun && asMade, c = own ? was.linear : bun ? was.linear.map((x, i) => x * yarn[i] / BUNS[i]) : yarn, glow = own ? was.sheen : glowFor('hair', c);
       m.diffuse = new pc.Color(...c.map(x => x ** (1 / 2.2))); m.sheen = new pc.Color(...glow); m.update();
-    } else if (m.name === 'Loose wool' && !mi.skinInstance) { m.diffuse = new pc.Color(...loose(yarn).map(x => x ** (1 / 2.2))); m.update(); }
+    } else if (m.name === 'Loose wool' && apart.has(mi)) { m.diffuse = new pc.Color(...loose(yarn).map(x => x ** (1 / 2.2))); m.update(); }
     else if (m.name === 'Loose wool') repaint(pc, mi, 'Head', !asMade && loose(yarn));
   }
 }

@@ -1,11 +1,11 @@
-"""Sculpts the player's Afro-textured hair in yarn (CH-11, page 1; build plan 2.3). From the repository root:
+"""Sculpts the player's Afro-textured hair in yarn (CH-11, page 1; build plan 2.3 and 2.18). From the repository root:
 
-  python3 experiments/player-yarn/hair.py afro|puffs OUT.glb
+  python3 experiments/player-yarn/hair.py afro|puffs|locs|braids OUT.glb
 
 Every curl is a short thick rope wound round on itself, set on a rounded volume fitted to the head in fit.py. Coordinates are the
 game's, measured from the player's Head bone, so the finished piece hangs from that bone with nothing to undo. The shade between the
 curls is worked out here and kept in the points (red), so one small picture of spun wool serves every style. No colour is kept: dye
-is the game's. Needs numpy, scipy, scikit-image, trimesh and embreex."""
+is the game's. Hair that hangs (locs, box braids) also gets a ring of small bones, so the game can let it swing. Needs numpy, scipy, scikit-image, trimesh and embreex."""
 import json, struct, sys
 from pathlib import Path
 import numpy as np, trimesh
@@ -38,13 +38,13 @@ def scatter(m, gap, seed=3):
 
 class Piece:
     """Points, faces and, along each rope, how far along it a point is and how far round."""
-    def __init__(self): self.v, self.f, self.uv, self.n, self.at = [], [], [], [], 0
-    def add(self, v, f, uv, n): self.v.append(v); self.f.append(f + self.at); self.uv.append(uv); self.n.append(n); self.at += len(v)
-    def rope(self, path, radii, sides, start=0.):
+    def __init__(self): self.v, self.f, self.uv, self.n, self.at, self.way, self.phi = [], [], [], [], 0, 0., []          # way: which side of the head the rope being made hangs on
+    def add(self, v, f, uv, n): self.phi.append(np.full(len(v), self.way)); self.v.append(v); self.f.append(f + self.at); self.uv.append(uv); self.n.append(n); self.at += len(v)
+    def rope(self, path, radii, sides, start=0., ends=((.62, .78), (.98, .15))):
         p = np.asarray(path, float); r = np.broadcast_to(radii, len(p)); t, x, y = yarn.frames(p); a = np.linspace(0, 2 * np.pi, sides + 1)
         ring = np.cos(a)[:, None] * x[:, None] + np.sin(a)[:, None] * y[:, None]; s = np.r_[0, np.linalg.norm(np.diff(p, axis=0), axis=1).cumsum()] + start
         # round ends: two more rings, drawn in, and a point
-        def end(i, d): return [(p[i] + d * t[i] * r[i] * u + ring[i] * r[i] * w, unit(ring[i] * w + d * t[i] * u), s[i] + d * r[i] * u) for u, w in ((.62, .78), (.98, .15))]
+        def end(i, d): return [(p[i] + d * t[i] * r[i] * u + ring[i] * r[i] * w, unit(ring[i] * w + d * t[i] * u), s[i] + d * r[i] * u) for u, w in ends]
         rows = [*end(0, -1)[::-1], *[(p[i] + ring[i] * r[i], ring[i], s[i]) for i in range(len(p))], *end(-1, 1)]
         k = sides + 1; v = np.vstack([q[0] for q in rows]); n = np.vstack([q[1] for q in rows]); around = max(1, round(2 * np.pi * np.max(r) / wool.WIDE))
         uv = np.stack([np.repeat([q[2] for q in rows], k) / wool.LONG, np.tile(a / (2 * np.pi) * around, len(rows))], 1)
@@ -66,8 +66,8 @@ def spiral(out, guide, r, wide, pitch, sides=6):
     out.rope(g + (np.cos(th) * grow)[:, None] * x + (np.sin(th) * grow)[:, None] * y, r * np.linspace(1, .72, len(g)), sides, rng.uniform(0, wool.LONG))
 
 
-def finish(ropes, under, head, out, wisps, style):
-    v, f, uv, n = (np.vstack(q) for q in (ropes.v, ropes.f, ropes.uv, ropes.n)); solid = trimesh.util.concatenate([trimesh.Trimesh(v, f, process=False), under, head]); ray = trimesh.ray.ray_pyembree.RayMeshIntersector(solid)
+def finish(ropes, under, head, out, wisps, style, tile=wool.spun, swing=None, gold=None, long=(.022, .062), lift=.42, deep=1.6, curly=.5):
+    v, f, uv, n = (np.vstack(q) for q in (ropes.v, ropes.f, ropes.uv, ropes.n)); phi = np.concatenate(ropes.phi); solid = trimesh.util.concatenate([trimesh.Trimesh(v, f, process=False), under, head]); ray = trimesh.ray.ray_pyembree.RayMeshIntersector(solid)
     def open_sky(p, q, reach, rays):          # how much of the sky each point sees, and whether it can be seen from far away at all
         d = unit(np.random.default_rng(1).normal(size=(rays, 3))); sky = np.zeros(len(p)); total = np.zeros(len(p)); far = np.zeros(len(p), bool)
         for w in d:
@@ -75,39 +75,48 @@ def finish(ropes, under, head, out, wisps, style):
             far[i[dist > 8]] = True; sky[i] += c[i] * np.clip(dist / reach, 0, 1); total[i] += c[i]
         return sky / np.maximum(total, 1e-6), far
     ao, far = open_sky(v, n, .16, 96); c = v[f].mean(1); fn = unit(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])); far2 = open_sky(c, fn, .16, 96)[1]
-    ao = np.clip((ao - .14) / .60, 0, 1) ** 1.6          # the tops of the curls stay clean, the gaps between go deep
-    keep = far[f].any(1) | far2; print('kept', keep.sum(), 'of', len(f)); f = f[keep]; ids, inv = np.unique(f, return_inverse=True); v, uv, n, ao, f = v[ids], uv[ids], n[ids], ao[ids], inv.reshape(-1, 3)
+    ao = np.clip((ao - .14) / .60, 0, 1) ** deep          # the tops of the curls stay clean, the gaps between go deep
+    keep = far[f].any(1) | far2; print('kept', keep.sum(), 'of', len(f)); f = f[keep]; ids, inv = np.unique(f, return_inverse=True); v, uv, n, ao, phi, f = v[ids], uv[ids], n[ids], ao[ids], phi[ids], inv.reshape(-1, 3)
     uao = open_sky(under.vertices, under.vertex_normals, .16, 96)[0] * .6; uf = under.faces; ids, inv = np.unique(uf, return_inverse=True); uv2 = np.stack([under.vertices[ids] @ [1, .6, 0], under.vertices[ids] @ [0, .5, 1]], 1) / [wool.LONG, wool.WIDE]
     V, N, U, A = np.vstack([v, under.vertices[ids]]), np.vstack([n, under.vertex_normals[ids]]), np.vstack([uv, uv2]), np.r_[ao, uao[ids] * .8]; F = np.vstack([f, inv.reshape(-1, 3) + len(v)])
     # loose wool: short fibres lying along the ropes, their ends lifting off
     area = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) * np.clip(ao[f].mean(1) - .25, 0, 1); pick = rng.choice(len(f), wisps, p=area / area.sum()); w = rng.dirichlet([1, 1, 1], wisps)[..., None]
-    root = (v[f[pick]] * w).sum(1); up = unit((n[f[pick]] * w).sum(1)); lie = unit(np.cross(up, rng.normal(size=(wisps, 3)))); L = rng.uniform(.022, .062, wisps)[:, None]; bend = rng.uniform(-.5, .5, wisps)[:, None]; side = np.cross(up, lie); wide = .00085
+    root = (v[f[pick]] * w).sum(1); up = unit((n[f[pick]] * w).sum(1)); lie = unit(np.cross(up, rng.normal(size=(wisps, 3)))); L = rng.uniform(*long, wisps)[:, None]; bend = rng.uniform(-curly, curly, wisps)[:, None]; side = np.cross(up, lie); wide = .00085
     WV, WN, WF, WA = [], [], [], []
-    for k in range(4): s = k / 3; p = root + lie * L * s * .9 + side * L * bend * s * s + up * (.001 + L * .42 * s * s); WV += ([p + side * wide * (1 - .5 * s), p - side * wide * (1 - .5 * s)] if k < 3 else [p]); WN += [up] * (2 if k < 3 else 1)
+    for k in range(4): s = k / 3; p = root + lie * L * s * .9 + side * L * bend * s * s + up * (.001 + L * lift * s * s); WV += ([p + side * wide * (1 - .5 * s), p - side * wide * (1 - .5 * s)] if k < 3 else [p]); WN += [up] * (2 if k < 3 else 1)
     b = np.arange(wisps); at = lambda k: b + k * wisps
     for q in ((0, 1, 2), (1, 3, 2), (2, 3, 4), (3, 5, 4), (4, 5, 6)): WF.append(np.stack([at(i) for i in q], 1))
-    light = rng.uniform(.55, 1, wisps); write(out, style, [('Hair yarn', V, N, F, U, A), ('Loose wool', np.vstack(WV), np.vstack(WN), np.vstack(WF), None, np.tile(light, 7))]); print(style, 'yarn', len(F), 'loose', wisps * 5, 'triangles; lowest', V[:, 1].min().round(3))
+    light = rng.uniform(.55, 1, wisps); still = np.full(len(under.vertices[ids]), np.nan); parts = [('Hair yarn', V, N, F, U, A, np.r_[phi, still]), ('Loose wool', np.vstack(WV), np.vstack(WN), np.vstack(WF), None, np.tile(light, 7), np.tile(phi[f[pick, 0]], 7))]
+    if gold: g = [np.vstack(q) for q in (gold.v, gold.n, gold.f)]; parts.append(('Thread', *g, None, np.clip(.35 + open_sky(g[0], g[1], .05, 64)[0], 0, 1), np.concatenate(gold.phi)))
+    write(out, style, parts, tile, swing); print(style, 'yarn', len(F), 'loose', wisps * 5, 'gold', len(parts[2][3]) if gold else 0, 'triangles; lowest', V[:, 1].min().round(3))
 
 
-def write(path, style, pieces):
+def write(path, style, pieces, tile, swing):
     blob, views, acc, prims = bytearray(), [], [], []
     def put(a, kind, comp, target, norm=False, box=False):
         blob.extend(b'\0' * (-len(blob) % 4)); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': a.nbytes, 'target': target}); blob.extend(a.tobytes()); q = {'bufferView': len(views) - 1, 'componentType': comp, 'count': a.size if kind == 'SCALAR' else len(a), 'type': kind}
         if norm: q['normalized'] = True
         if box: q.update(min=a.min(0).tolist(), max=a.max(0).tolist())
         acc.append(q); return len(acc) - 1
-    for k, (name, v, n, f, uv, ao) in enumerate(pieces):
+    for k, (name, v, n, f, uv, ao, phi) in enumerate(pieces):
         c = np.full((len(v), 4), 255, 'u1'); c[:, :3] = np.round(np.clip(ao, 0, 1) * 255).astype('u1')[:, None]
         a = {'POSITION': put((v - BONE).astype('<f4'), 'VEC3', 5126, 34962, box=True), 'NORMAL': put(n.astype('<f4'), 'VEC3', 5126, 34962), 'COLOR_0': put(c, 'VEC4', 5121, 34962, True)}
         if uv is not None: a['TEXCOORD_0'] = put(uv.astype('<f4'), 'VEC2', 5126, 34962)
+        if swing: j, w = swing.hold(v, phi); a['JOINTS_0'] = put(j, 'VEC4', 5121, 34962); a['WEIGHTS_0'] = put(w, 'VEC4', 5121, 34962, True)
         prims.append({'attributes': a, 'indices': put(f.astype('<u4').ravel(), 'SCALAR', 5125, 34963), 'material': k})
     pics = []
-    for b in wool.pictures(): blob.extend(b'\0' * (-len(blob) % 4)); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b)}); blob.extend(b); pics.append(len(views) - 1)
+    for b in wool.pictures(tile): blob.extend(b'\0' * (-len(blob) % 4)); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b)}); blob.extend(b); pics.append(len(views) - 1)
     blob.extend(b'\0' * (-len(blob) % 4)); rough = {'metallicFactor': 0, 'roughnessFactor': 1}
     G = {'asset': {'version': '2.0', 'generator': 'experiments/player-yarn/hair.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'Hair ' + style, 'mesh': 0}], 'meshes': [{'name': 'Hair ' + style, 'primitives': prims}],
          'materials': [{'name': 'Hair yarn', 'pbrMetallicRoughness': {**rough, 'baseColorTexture': {'index': 0}}, 'normalTexture': {'index': 1}}, {'name': 'Loose wool', 'doubleSided': True, 'pbrMetallicRoughness': rough}],
          'textures': [{'source': 0, 'sampler': 0}, {'source': 1, 'sampler': 0}], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}], 'images': [{'name': n, 'mimeType': 'image/png', 'bufferView': b} for n, b in zip(('Wool colour', 'Wool normal'), pics)],
          'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    if any(p[0] == 'Thread' for p in pieces): G['materials'].append({'name': 'Thread', 'pbrMetallicRoughness': {**rough, 'baseColorFactor': [*GOLD, 1]}})
+    if swing:
+        at = swing.joints - BONE; first = 1; up = np.arange(len(at)) - 1; n = len(at) // 3; G['nodes'][0]['skin'] = 0; G['nodes'].append({'name': 'Sway', 'children': [2 + 3 * i for i in range(n)]}); G['scenes'][0]['nodes'] = [0, 1]
+        for i, p in enumerate(at): G['nodes'].append({'name': f'Sway {i // 3} {"abc"[i % 3]}', 'translation': (p if i % 3 == 0 else p - at[i - 1]).tolist(), **({'children': [i + 3]} if i % 3 < 2 else {})})
+        inv = np.tile(np.eye(4, dtype='<f4'), (1 + len(at), 1, 1)); inv[1:, 3, :3] = -at; G['skins'] = [{'joints': list(range(1, 2 + len(at))), 'skeleton': 1, 'inverseBindMatrices': put(inv.reshape(-1, 16), 'MAT4', 5126, None)}]; views[-1].pop('target')
+        blob.extend(b'\0' * (-len(blob) % 4)); G['buffers'][0]['byteLength'] = len(blob)
     js = json.dumps(G, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); Path(path).write_bytes(struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(blob)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(blob), 0x004E4942) + blob)
 
 
@@ -163,5 +172,89 @@ def puffs(out):
     finish(ropes, cap, H, out, 2600, 'puffs')
 
 
+# --- hair that hangs: locs, and box braids
+GOLD = (.50, .20, .035)
+class Swing:
+    """A ring of little bones the hair hangs from, two to a place and a mark at the tip. The game turns them (core/hair-sway.js).
+    On the head the hair keeps still. Below ABOVE it goes with the first, and below BEND with the second."""
+    WAYS = np.array([-155, -130, -105, -80, -55, 55, 80, 105, 130, 155, 180.]); ABOVE, BEND = (1.47, 1.33), (1.27, 1.15)
+    def __init__(self, lines):          # lines: [(way, points)]
+        self.joints = []
+        for w in self.WAYS:
+            near = [p for q, p in lines if abs((q - w + 180) % 360 - 180) < 16]; mean = lambda y: np.mean([np.hypot(*p[np.argmin(np.abs(p[len(p) // 3:, 1] - y)) + len(p) // 3][[0, 2]]) for p in near]); low = np.mean([p[-1, 1] for p in near]); a = np.radians(w)
+            for y in (1.42, 1.21, low): r = mean(y); self.joints.append([np.sin(a) * r, y, np.cos(a) * r])
+        self.joints = np.array(self.joints)
+    def hold(self, v, phi):
+        n, W = len(self.WAYS), self.WAYS; ring = np.argsort(W); lo = np.zeros(len(v), int); hi = lo.copy(); k = np.zeros(len(v)); p = np.nan_to_num(phi)
+        i = np.clip(np.searchsorted(W, p), 0, n - 1); lo = np.where(p <= W[0], n - 1, np.maximum(i - 1, 0)); hi = np.where(p <= W[0], 0, i); a = np.where(lo == n - 1, -180., W[lo]); front = (p > W[4]) & (p < W[5]); k = np.clip((p - a) / np.maximum(W[hi] - a, 1e-6), 0, 1); k = np.where(front, (p > 0) * 1., k)
+        ramp = lambda q: np.clip((q[0] - v[:, 1]) / (q[0] - q[1]), 0, 1); s = lambda t: t * t * (3 - 2 * t); one, two = s(ramp(self.ABOVE)) * ~np.isnan(phi), s(ramp(self.BEND)); f = np.stack([one * (1 - two) * (1 - k), one * (1 - two) * k, one * two * (1 - k), one * two * k], 1)
+        j = np.stack([1 + 3 * lo, 1 + 3 * hi, 2 + 3 * lo, 2 + 3 * hi], 1); spare = 1 - f.sum(1); q = np.argmin(f, 1); r = np.arange(len(v)); j[r, q] = np.where(spare > 1e-6, 0, j[r, q]); f[r, q] = np.where(spare > 1e-6, spare, f[r, q])
+        b = np.floor(f * 255).astype(int); b[r, np.argmax(f, 1)] += 255 - b.sum(1); return np.where(b > 0, j, 0).astype('u1'), b.astype('u1')
+
+
+def part(lines, thick, H, still=6, rounds=110):
+    """Lets the locs push each other aside until none is inside another or the head, keeping each at its own length and its root where it was."""
+    n = len(lines[0]); P = np.stack(lines); rest = P.copy(); L = np.linalg.norm(np.diff(P, axis=1), axis=2, keepdims=True); own = np.repeat(np.arange(len(P)), n); R = np.repeat(thick, n) * np.tile(np.interp(np.arange(n) / n, [0, .25, 1], [.62, 1, 1]), len(P)); hold = np.clip(np.arange(n) / still, 0, 1)[None, :, None]
+    for k in range(rounds):
+        q = P.reshape(-1, 3); a, b = cKDTree(q).query_pairs(2 * max(thick), output_type='ndarray').T; m = own[a] != own[b]; a, b = a[m], b[m]; d = q[a] - q[b]; l = np.linalg.norm(d, axis=1); gap = (R[a] + R[b]) * .93 - l; m = gap > 0; a, b, push = a[m], b[m], unit(d[m]) * gap[m, None] * .5; move = np.zeros_like(q); count = np.zeros(len(q)); np.add.at(move, a, push); np.add.at(move, b, -push); np.add.at(count, a, 1); np.add.at(count, b, 1)
+        P = P + (move / np.maximum(count, 1)[:, None] * 1.3).reshape(P.shape) * hold; P[:, 1:-1] += .5 * ((P[:, :-2] + P[:, 2:]) / 2 - P[:, 1:-1]) * hold[:, 1:-1]; P[:, -1] += .6 * (2 * P[:, -2] - P[:, -3] - P[:, -1]); P += .025 * (rest - P)
+        if k % 6 == 5:
+            q = P.reshape(-1, 3); near = np.flatnonzero((q[:, 1] > 1.0)); c, dist, tri = trimesh.proximity.closest_point(H, q[near]); out_ = np.einsum('ij,ij->i', q[near] - c, H.face_normals[tri]); s = np.where(out_ < 0, -dist, dist); low = s < R[near] * .9; q[near[low]] = c[low] + H.face_normals[tri[low]] * R[near[low], None] * .9; P = q.reshape(P.shape)
+        for i in range(1, n): e = P[:, i] - P[:, i - 1]; P[:, i] = P[:, i - 1] + unit(e) * L[:, i - 1]
+    return P
+
+
+def hanging(H, d, thick, across, low):
+    """Where every loc or braid goes: out of the middle parting (and, at the back, out of the crown), over the head and down. Then a second and
+    a third row growing lower, which show between them. Returns [(which side it hangs on, points)]."""
+    C = np.array([0, 1.42, 0]); ray = trimesh.ray.ray_pyembree.RayMeshIntersector(H); lines, ways = [], []
+    def on(q, lift): q = unit(q); hit, i, _ = ray.intersects_location(np.tile(C, (len(q), 1)), q, multiple_hits=False); o = np.empty_like(q); o[i] = hit; return o + q * np.reshape(lift, (-1, 1))
+    toward = lambda way, up: np.array([np.sin(np.radians(way)) * np.cos(np.radians(up)), np.sin(np.radians(up)), np.cos(np.radians(way)) * np.cos(np.radians(up))])
+    def one(root, way, lift, tip, edge=6., flick=0., sunk=.5):
+        a, b = unit(root), toward(way, edge); w = np.arccos(np.clip(a @ b, -1, 1)); k = np.linspace(0, 1, 26)[:, None]; over = on((np.sin((1 - k) * w) * a + np.sin(k * w) * b) / np.sin(w), thick * np.interp(k[:, 0], [0, .3, 1], [sunk, .5 + lift, .6 + lift]))
+        e = over[-1]; out_ = np.array([np.sin(np.radians(way)), 0, np.cos(np.radians(way))]); back = np.clip((abs(way) - 50) / 70, 0, 1); h = np.linspace(.02, 1, 26)[:, None]; H_ = e[1] - tip; down = e - [0, 1, 0] * h * H_ + out_ * (.03 + .11 * back * rng.uniform(.6, 1.3) + flick) * np.sin(h * 1.9)
+        p = np.vstack([over, down])
+        for _ in range(10): p[1:-1] += .5 * ((p[:-2] + p[2:]) / 2 - p[1:-1])
+        s = np.r_[0, np.linalg.norm(np.diff(p, axis=0), axis=1).cumsum()]; lines.append(np.stack([np.interp(np.linspace(0, s[-1], 44), s, c) for c in p.T], 1)); ways.append(way)
+    root = lambda t, x: np.array([x, np.sin(np.radians(t)), np.cos(np.radians(t))]); n = across
+    for s in (1, -1):
+        for i in range(n): k = i / (n - .5); one(root(48 + 66 * k ** .9, s * .06 * (1 - k ** 3)), s * (57 + 116 * k), 1.0 + .6 * (i % 2), low + rng.uniform(-.02, .03), sunk=.05)
+        for i in range(n - 1): k = (i + .6) / (n - .5); one(toward(s * (60 + 120 * k), 44 + 10 * (i % 2)), s * (60 + 120 * k), .55, low + rng.uniform(-.01, .05) + .11 * (i in (3, 5)), 2, .05 * (i in (3, 5)), -.5)          # two of them shorter, and flicking out
+        for i in range(n - 2): k = (i + 1.2) / (n - .5); one(toward(s * (70 + 110 * k), 14), s * (70 + 110 * k), .3, low + .03 + rng.uniform(-.01, .05), -10, 0, -.5)
+    one(root(122, 0), 180, 1.2, low, sunk=.05)
+    P = part(lines, np.full(len(lines), thick), H)
+    for _ in range(12): P[:, 1:-1] += .5 * ((P[:, :-2] + P[:, 2:]) / 2 - P[:, 1:-1]); P[:, -1] = 2 * P[:, -2] - P[:, -3]          # no kinks left at the ends
+    return [(np.degrees(np.arctan2(*p[-14:, [0, 2]].mean(0))), p) for p in P]
+
+
+def wrap(gold, p, at, wide, turns, cord=.0085):
+    """Gold thread wound round a loc, a few times over."""
+    s = np.r_[0, np.linalg.norm(np.diff(p, axis=0), axis=1).cumsum()]; k = np.linspace(0, 1, turns * 8 + 1); q = s[-1] * at + (k - .5) * turns * cord * 1.75; g = np.stack([np.interp(q, s, c) for c in p.T], 1); line = np.stack([np.interp(np.linspace(q[0], q[-1], 5), s, c) for c in p.T], 1); t = unit(line[-1] - line[0]); x = unit(np.cross(t, [.3, .2, 1])); y = np.cross(t, x); th = k * turns * 2 * np.pi
+    gold.rope(g + (wide + cord * .35) * (np.cos(th)[:, None] * x + np.sin(th)[:, None] * y), cord, 5)
+
+
+def smooth(p, n): s = np.r_[0, np.linalg.norm(np.diff(p, axis=0), axis=1).cumsum()]; from scipy.interpolate import CubicSpline; return CubicSpline(s, p)(np.linspace(0, s[-1], n))
+def outer(lines, way, y):
+    """The one furthest out on that side: the one a gold band would show on."""
+    near = [p for w, p in lines if abs((w - way + 180) % 360 - 180) < 11]; return max(near, key=lambda p: np.hypot(*p[np.argmin(np.abs(p[12:, 1] - y)) + 12][[0, 2]]))
+def locs(out):
+    H, cap, _, d = head(); r = .039; lines = hanging(H, d, r, 9, 1.03); ropes, gold = Piece(), Piece()
+    for i, (way, p) in enumerate(lines):
+        g = smooth(p, 38); k = np.linspace(0, 1, 38); lump = 1 + .045 * np.sin(k * rng.uniform(16, 24) + rng.uniform(0, 6)) + .035 * np.sin(k * rng.uniform(35, 50) + rng.uniform(0, 6))
+        w = r * np.interp(k, [0, .12, .4, .93, 1], [.66, .88, 1, 1.05, 1.05]) * lump * rng.uniform(.94, 1.05); ropes.way = way; ropes.rope(g, w, 11, rng.uniform(0, wool.LONG), ((.36, .93), (.68, .73), (.91, .41), (1, .08)))
+    for way, y, turns in ((-72, 1.24, 3), (-98, 1.30, 4), (64, 1.17, 3), (118, 1.28, 3), (-150, 1.22, 3)): p = outer(lines, way, y); s = np.r_[0, np.linalg.norm(np.diff(p, axis=0), axis=1).cumsum()]; gold.way = [w for w, q in lines if q is p][0]; wrap(gold, p, s[np.argmin(np.abs(p[12:, 1] - y)) + 12] / s[-1], r * 1.05, turns)
+    finish(ropes, cap, H, out, 4600, 'locs', wool.loc, Swing(lines), gold, (.016, .042), .10, 2.3, 1.3)
+
+
+def braids(out):
+    H, cap, _, d = head(); r = .0136; thick = .040; lines = hanging(H, d, thick, 9, 1.03); ropes, gold = Piece(), Piece()
+    for i, (way, p) in enumerate(lines):
+        ropes.way = gold.way = way; n = len(p); body = p[:n - 3]; plies = yarn.strands(smooth(body, 90), 'braid', r, .152, handed=1 if way > 0 else -1, phase=rng.uniform(0, 6), samples=13); mid = np.mean(plies, 0)          # three strands, over and under each other, drawn in at the root and under the band
+        for line in plies: k = np.linspace(0, 1, len(line)); ropes.rope(mid + (line - mid) * np.interp(k, [0, .05, .93, .985, 1], [.6, 1, 1, .42, .4])[:, None], r * 1.36 * np.interp(k, [0, .06, .94, 1], [.6, 1, 1, .7]), 6, rng.uniform(0, wool.LONG))
+        end = np.linspace(0, 1, 5); end = np.stack([np.polyval(np.polyfit(end, c, 2), np.linspace(0, 1, 7)) for c in p[n - 5:].T], 1); ropes.rope(end, thick * np.array([.5, .58, .62, .72, .78, .74, .55]), 9, rng.uniform(0, wool.LONG))          # the loose end, under the band
+        if i % 3 != 1 or abs(way) < 75: wrap(gold, p, (n - 3.6) / (n - 1), thick * .74, 3)
+    finish(ropes, cap, H, out, 2600, 'braids', wool.spun, Swing(lines), gold, deep=2)
+
+
 if __name__ == '__main__':
-    {'afro': afro, 'puffs': puffs}[sys.argv[1]](sys.argv[2])
+    {'afro': afro, 'puffs': puffs, 'locs': locs, 'braids': braids}[sys.argv[1]](sys.argv[2])

@@ -70,7 +70,7 @@
       "sha256": "db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e",
       "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "Two more styles, the Full Afro and Afro puffs, go on player-bare.glb and wait for Serena's phone check (D-166). The brows are now dark brown, as on the sheet. The player's new body (D-148), in the Test room from December 26, 2026. Serena confirmed it in her private garden. Known differences from the sheet: very light skin, by her choice. The buns are looser coils than the sheet's tight braid, the gold stitching is only down the trouser sides and round the shoes, and there is no stitching across the shoe tops. In the garden's shade the trousers go nearly brown."
+      "note": "Two more styles, the Full Afro and Afro puffs, go on player-bare.glb and are accepted (D-166). The brows are now dark brown, as on the sheet. The player's new body (D-148), in the Test room from December 26, 2026. Serena confirmed it in her private garden. Known differences from the sheet: very light skin, by her choice. The buns are looser coils than the sheet's tight braid, the gold stitching is only down the trouser sides and round the shoes, and there is no stitching across the shoe tops. In the garden's shade the trousers go nearly brown."
     },
     {
       "id": "player-bare",
@@ -78,23 +78,39 @@
       "sha256": "9d9848db4991629d9df0c6ca4d72380eb18ed24f0413ec0f6804db2898c25d17",
       "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "The same body without its buns, worn under every other hairstyle (D-166). Waiting for Serena's phone check with the hair."
+      "note": "The same body without its buns, worn under every other hairstyle (D-166). Serena accepted the Full Afro and Afro puffs on it, on her iPhone, December 28, 2026. The body's own differences from the sheet are under player."
     },
     {
       "id": "player-hair-afro",
       "model": "assets/residents/player-hair-afro.glb",
       "sha256": "296cfe524c6d6a35fef1523f8d04394a3c7515e5618b157807e1b7e5f30bfc71",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
-      "state": "unchecked",
-      "note": "The Full Afro, page 1 (D-166). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look.jpg. Known differences: right up close the sheet's wool is softer and frizzier, and the ropes show a few straight edges."
+      "state": "matches",
+      "note": "The Full Afro, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: right up close the sheet's wool is softer and frizzier, and the ropes show a few straight edges."
     },
     {
       "id": "player-hair-puffs",
       "model": "assets/residents/player-hair-puffs.glb",
       "sha256": "106170ba5261d036a8ae9c68a7b6bbfb3a06e148c0b1c348e33aa50ede0fc7b3",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "matches",
+      "note": "Afro puffs, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: as the Afro, and the sheet has more loose curls falling across the forehead."
+    },
+    {
+      "id": "player-hair-locs",
+      "model": "assets/residents/player-hair-locs.glb",
+      "sha256": "d8679862ab3498f7faf7ce1ebcf1b007910233a94bfeca0ab7f4bd372e0a6d75",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "unchecked",
-      "note": "Afro puffs, page 1 (D-166). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look.jpg. Known differences: as the Afro, and the sheet has more loose curls falling across the forehead."
+      "note": "Locs, page 1 (D-167). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: the sheet's stand a little further apart and flick out more at the back, and its gold is metal where this is thread."
+    },
+    {
+      "id": "player-hair-braids",
+      "model": "assets/residents/player-hair-braids.glb",
+      "sha256": "e1a2dd6a647cc288663e9b3f4dd8f857b5f107a10d8fd456151a7d2d8773861f",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "unchecked",
+      "note": "Box braids, page 1 (D-167). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: an ear shows between the sheet's braids, and its gold is metal where this is thread."
     },
     {
       "id": "angler",

@@ -362,7 +362,7 @@ async function begin(g) {
     if (!files) return;
     try {
       const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
-      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE });
+      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced });
       you.style = YOU.hairOf(TRY?.hair).key; mark('playerBuilt');
       you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
       if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');

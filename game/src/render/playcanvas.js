@@ -1,7 +1,7 @@
 import { startWorker } from '../app/landscape.js';
 import { preparePlayer, warmResident } from './prepare-player.js';
-import { wearHair, dyeHair } from './player-hair.js';
-const DYES = { Color, SEMANTIC_COLOR, SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT, TYPE_FLOAT32, TYPE_UINT16 };
+import { wearHair, dyeHair, swayHair } from './player-hair.js';
+const DYES = { Color, Vec3, Quat, SEMANTIC_COLOR, SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT, TYPE_FLOAT32, TYPE_UINT16 };
 import { boundsFor, clipRanges } from './ranges.js';
 // The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
@@ -418,9 +418,9 @@ export function createRenderer(canvas, { lost } = {}) {
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
-    // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. sits: they
+    // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. calm: whether motion is reduced, for hair that swings. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {} }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, calm = () => false }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
@@ -430,14 +430,15 @@ export function createRenderer(canvas, { lost } = {}) {
       weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
       const holder = new Entity(name), who = wool.stand(resource, { grain: weave, looks }), e = who.entity, durations = {}; e.name = name;
       for (const m of who.cloth) if (dye[m.name]) { const d = m.diffuse, k = dye[m.name]; m.diffuse = new Color(d.r * k[0], d.g * k[1], d.b * k[2]); m.update(); }
-      const hairFrom = bytes => load('container', bytes, 'model/gltf-binary', name + ' hair.glb'); let worn = hair && await hairFrom(hair), on = worn && wearHair(wool, e, worn);      // the player's, chosen apart from their body
+      const hairFrom = bytes => load('container', bytes, 'model/gltf-binary', name + ' hair.glb'); let worn = hair && await hairFrom(hair), on = worn && wearHair(wool, e, worn), swing = on && swayHair(DYES, e, on), passed = 0;      // the player's, chosen apart from their body
       if (hairDye) dyeHair(DYES, e, hairDye);
       e.addComponent('anim', { activate: true });
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !once.includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
       const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [], rose });
-      app.on('prerender', () => { if (!holder.enabled) return; skin.light(felt.at(e.getPosition())); skin.step(); });
+      if (hair) app.on('update', dt => { passed += dt; });
+      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; skin.light(felt.at(e.getPosition())); skin.step(); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;
@@ -465,7 +466,7 @@ export function createRenderer(canvas, { lost } = {}) {
       // one style off and another on, for the Test room. The one that came off is let go of
       doll.changeHair = async (bytes, colour) => {
         const next = await hairFrom(bytes), layers = on.findComponents('render')[0].layers, old = [on, worn];
-        worn = next; on = wearHair(wool, e, next); for (const r of on.findComponents('render')) r.layers = layers; dyeHair(DYES, e, colour); old[0].destroy(); old[1].destroy();
+        worn = next; on = wearHair(wool, e, next); swing = swayHair(DYES, e, on); for (const r of on.findComponents('render')) r.layers = layers; dyeHair(DYES, e, colour); old[0].destroy(); old[1].destroy();
       };
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at

@@ -1698,10 +1698,20 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 
 ## D-166 · The Full Afro and Afro puffs
 
-**December 28, 2026. Built for 2.3, session 4. Serena hasn't accepted it on her phone yet.** The first two styles from [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), made in yarn on the player's own head. [Beside the sheet](../experiments/player-yarn/look.jpg).
+**December 28, 2026. Built for 2.3, session 4, and accepted by Serena on her iPhone the same day.** The first two styles from [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), made in yarn on the player's own head. [Beside the sheet](../experiments/player-yarn/look.jpg).
 
 - **Each curl is a short thick rope wound round on itself,** hundreds of them on a rounded shape fitted to the head. The puffs are two balls of the same curls, gathered by twisted strands from a real parting.
 - **Hair is a piece of its own,** hung from the head bone. The buns stay inside the body they were made with. The new styles go on a copy of that body without them. A visit downloads only the hair being worn.
 - **Style, colour and skin are separate choices.** Dark brown is matched to CH-11's yarn ball and natural black to CH-14's. The buns and their honey brown stay the default, and both new colours work on the buns too.
 - **Brows go with the hair, dark brown as on CH-10.** Honey brown and dark brown share one brow, and natural black has a darker one. This also changes the brows in her own garden, where they looked ginger on Deep.
+- No material, light or fabric number changed. No Meshy or ElevenLabs credits were spent.
+
+## D-167 · Locs and box braids
+
+**December 28, 2026. Built for 2.18, batch 1. Serena hasn't accepted it on her phone yet.** Both are on [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), page 1. CH-14 has neither. [Beside the sheet](../experiments/player-yarn/look-locs-braids.jpg).
+
+- **A loc is one thick rope of wool, rubbed until no direction is left in it,** with a round end and a slightly uneven width. It has a felt picture of its own. **A braid is three separate strands** that really go over and under each other, drawn in under a band, with a loose end below.
+- **Both grow in rows from a middle parting** and from the crown at the back, with lower rows showing between. Each loc or braid is moved aside until it's outside its neighbours and the head.
+- **The gold on the sheet is gold thread,** wound round five of the locs and most of the braids. It keeps its colour whatever the hair is dyed.
+- **Hanging hair swings.** Eleven pairs of small bones round the head lag when you set off, settle when you stop and fall forward when you kneel. A raised arm moves the hair behind it. With reduced motion it hangs without swinging. The Afro, puffs and buns don't have these bones and don't change.
 - No material, light or fabric number changed. No Meshy or ElevenLabs credits were spent.
