@@ -164,7 +164,7 @@ People saved 15 / 15.5 ms (player 6 / 5, Angler 8 / 5), generated loose body woo
 ## Order
 
 1. **First batch, game-9bbf332fac from 482c87d0.** The first logged scale changes came at 65 and 59 seconds. During preparation a failed trial could block scaling until a scene change. No pre-walk scale history was recorded to prove that happened here. Below 25 fps the game can now test the existing 70% step against the original baseline if 85% falls short, and retry once after two slow windows. Keep the 7% benefit requirement and restore the previous setting otherwise. No new drawing sizes or art changes. Hosted downloads now decompress as they arrive. The test rechecks the cottage, player and warmed Angler after fetching Planet, allows up to 15 more seconds, names anything missing and keeps an incomplete flag. It lists startup milestones and withholds the repeat difference at mismatched sizes.
-2. **Next phone check, game-c6e5669d36.** One cool short run, recording and Low Power Mode off. Check creatureFibres / buttonFibres or fallback, first picture, time to walk, the 20–24 s hitch cluster, both doors and visits, repeat and drawing sizes. Check for pauses, softness or missing details. Use the long route only after a promising short run.
+2. **Superseded by [the cool run with the light dolls](#cool-run-with-the-light-dolls).** Planned for game-c6e5669d36: one cool short run, recording and Low Power Mode off. Check creatureFibres / buttonFibres or fallback, first picture, time to walk, the 20–24 s hitch cluster, both doors and visits, repeat and drawing sizes. Check for pauses, softness or missing details. Use the long route only after a promising short run.
 3. **Sustained rendering.** Aim for typical frames ≤33.3 ms and fewer slow frames. Use matching probes to target hidden work first. Keep the approved look. Never add omission savings.
 
 **Pass 1 local checks.** Both builds compiled. The repository change check passed (build plan, gate, meadow, pace, speed and voice). A Node check fed the hosted loader all 180 assets in chunks and matched every unpacked SHA-256 against the manifest. See the phone follow-up above.
@@ -226,6 +226,42 @@ The hair keeps more than the first walking copies did, because these are seen in
 
 - `tools/bake-light.mjs` makes the files, `core/shade.js` holds the shadow format, `render/shade.js` puts the shadow on.
 - **Phone run, game-2ce745ff0e, December 28.** iPhone, iOS 18.7.5, very hot, after 213 s of play with the full dolls. Marked incomplete because the Angler and cottage were still loading when the walk began. In the garden the typical frame went from 157 to 130 ms and from 174 to 128 ms with the copies, about 36 ms shorter. The slowest frames there overlap loading hitches. In the cottage the pairs were 64 / 65 and 117 / 128 ms, no gain, while the phone slowed by nearly half within the comparison. Walk 7.1 fps against 18.4 in the previous recorded run, first picture 58.6 s against 8.0, title 2.6 s against 0.75. The title comes before any doll loads, so the whole phone was already slow. Low Power Mode isn't known. Don't compare this run with cool ones.
-- **Next phone check:** one short run from cool, before any play, Low Power Mode off, not charging. Compare it with game-79855e3b5e and game-c6e5669d36, not with the hot run.
-- **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. Mrs. Birdsong, the Gardener and Juniper are next.
+- **Cool phone run, game-4ea5e9f656, December 28.** See [the comparison](#cool-run-with-the-light-dolls).
+- **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. Serena said yes to the same treatment for Mrs. Birdsong, the Gardener and Juniper, in a fresh chat. Start at [the neighbours](#next-the-three-neighbours).
 - **Found in passing, and older than this change:** a pretend garden that starts at the dock can log "The Nest: Cannot read properties of undefined (reading 'show')".
+
+## Cool run with the light dolls
+
+December 28, 2026. Serena, game-4ea5e9f656 (05a81841), winter short route, iPhone Safari 18.7.5, 375 × 547 at 2×. Zero errors, complete. The phone lay on a very cold counter, so this is close to a best case for heat. Low Power Mode and charging not stated. Compared with game-79855e3b5e, the last recorded cool run, where the phone also stayed cool. No phone run was recorded for game-c6e5669d36.
+
+| Scene | Before: fps (median / p95 ms) | Light dolls | Slower than 30 fps |
+| --- | --- | --- | --- |
+| Opening six seconds | 16.7 (49 / 126) 85% | 16.1 (47 / 158) 70% | – / 94.0% |
+| Garden walk | 18.4 (45 / 86) 70% | 27.4 (32 / 58) 70% | 93.2 → 34.8% |
+| Planet | 58.6 (17 / 17) 70% | 59.4 (17 / 17) 70% | – / 0.3% |
+| Cottage first | 26.1 (40 / 51) 70% | 26.5 (39 / 46) 70% | 56.9 → 73.1% |
+| Cottage second | 22.0 (47 / 51) 70% | 25.2 (40 / 47) 70% | 93.1 → 87.1% |
+| Garden repeat | 27.3 (37 / 45) 70% | 31.6 (32 / 42) 70% | 68.3 → 34.2% |
+
+Percentages after the times are ending drawing size. The repeat is the fairest pair: same size throughout, everything loaded, 5 ms shorter. The walk flatters the change, because the earlier one spent its first 8 seconds at larger sizes and this one was at 70% from the start. Leaving people out now saves 11 / 11.5 ms against 15 / 15.5. The first cottage visit is level. The second held its speed this time, which fits a cooler phone as well as it fits lighter dolls. Graphics memory peaked at 428 MB against 440 and settled at 394 against 411. Several other changes landed between the two builds (new hair, D-168 to D-170), so not all of this is the dolls.
+
+**Loading got slower.** First picture 18.0 s against 8.0, then 32.9 s to walk against 14.6. Title was level at 0.69 s. The saved landscape was ready at 1.06 s, then everything waited for the stand-in doll (`doll`, 3.4 MB packed) until 11.03 s, against 4.13 before. That file didn't change. The new player's files followed 64 ms later, so they were probably already on the phone. Companion fibres took 3.2 s, against at most 1.3. Player files to built took 14.6 s against 8.1. Pauses of 4.3 s at the first picture and 5.8 s near cottageReady, moonGardenReady and roomsReady. Cause not found, and one run can't show whether it repeats. First question for a loading session: does the garden need the stand-in doll at all before opening, when the felt player replaces it?
+
+## Next: the three neighbours
+
+Serena, December 28, 2026: “yes we should do the remaining residents but in a different chat.” Same treatment as D-171, for Mrs. Birdsong (`mrs-birdsong-r02`, not the older `mrs-birdsong`), the Gardener and Juniper.
+
+| | Triangles now | File | Most of it |
+| --- | --- | --- | --- |
+| Mrs. Birdsong | 301,957 | 4.81 MB | loose wool 72,220 · honey yarn 44,538 · knit 33,406 · fuzz on it 29,536 |
+| Gardener | 311,341 | 4.82 MB | cloth 95,032 · loose wool 69,120 · hair 48,064 |
+| Juniper | 312,152 | 5.79 MB | hair 100,660 · loose wool 69,120 · cloth 31,404 · shoes 27,415 |
+
+1. Add the three names to `MODELS` in `game/tools/bake-light.mjs` and bake. All three skin files keep `bald` last, as the tool needs. Her “Fuzz.2 Honey yarn” would be dropped by the present rule and it's a sizeable part of her hair, so look at that first.
+2. Point their `RESIDENTS.files` entries in `game/build.mjs` at `light/`, with new hashes, and add a `KEY-shade` entry for each. Her four hat files stay as they are. Update their entries in `design/looks.json`.
+3. Add them to the list in `lightShadows()` in `game/src/app/main.js` and call it after each one is ready, as the Angler does.
+4. Compare full and light at the same angle and size, close to, front and back, with her in each season's hat. Check that Button still sits on it. Earlier faults to look for: pointed ends on ropes and braids, flattened coils, streaks and specks in cloth, an angular button, fibres gone thin. Tighten the setting for that cloth when one shows.
+5. Check greeting, sitting, blinking, her knitting and telescope, the Gardener's tools and paths, Juniper's twig and strap buttons. Extend `game/test/light-people.test.js`.
+6. The full models stay in `assets/residents/`. Show Serena the pictures and tell her in plain words what looks different.
+
+The short test's garden view has all three switched off, so its garden number may not move. Judge them where they stand, near the Nest, the Moon Garden and the orchard.
