@@ -1730,13 +1730,14 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 
 **December 28, 2026. Founder approved.** After a ninth-generation iPad refreshed and then reported graphics loss, start large touch screens at up to 900,000 drawing pixels and earn detail back during smooth play. Keep controls, artwork and grass density intact. Reserve close grass buffers only for reachable patches. Keep bounded startup and loss notes in the private test tab. The cause of the device failure remains open. [Evidence and device check](handoff-speed.md#tablet-startup)
 
-## D-171 · Lighter copies of people at walking distance
+## D-171 · Lighter dolls of you and the Angler
 
-**December 28, 2026. Founder accepted.** Serena couldn't tell the light dolls from the full ones in the pictures and approved them, so they're the everyday game now. She's open to replacing the full dolls entirely if it helps. That isn't done or decided. You and the Angler can each be drawn with a shorter list of triangles over the model's own points, so the cloth, colours, dye, bones, blink and hair swing are the same ones. A separate, much shorter list casts the shadow. Up close, in Look Closer and in portraits, the full model is back.
+**December 28, 2026. Founder accepted.** The game carries light copies of the player, all five hairstyles and the Angler in place of the full ones. Serena couldn't tell them apart in the pictures, then said yes to replacing them everywhere, with the loc tips kept round.
 
-- Nothing is remodelled. No look number, picture or model file changed. The lists are baked by `game/tools/bake-walking.mjs`, and a test fails if a model changes without them.
-- The face, eyes, brows and mouth keep every triangle. Loose wool keeps about a third of its strands, each one whole. The outer of the two fuzz layers on knitting goes. Hair keeps between a fifth and a half of its triangles, and the edges can sit very slightly inside or outside the full ones.
-- The test room can still choose light even up close, or full detail everywhere. The speed test runs on the everyday light dolls and no longer compares the two. It no longer weighs hair, coat fibres and knit fuzz one by one.
-- The live checklist still belongs to the locs and box braids, which Serena hasn't accepted yet, so this switch sits beside the speed test.
+- The full dolls stay in `assets/residents/`, untouched, and are what the next change starts from. The game's copies are in `assets/residents/light/`, made by `game/tools/bake-light.mjs`. A test fails if a full doll changes without its light one.
+- Every point kept is where it was, with its own colour, wool and bones. The face, eyes, brows and mouth keep every triangle. No strand is thickened, and no look number changed.
+- What goes: about two thirds of the loose wool, always whole strands; the outer of the two fuzz layers on knitting; the old skin fibres the game already hid; and points on hair and cloth that don't change the shape by eye. Locs are held much closer than the other hair because a thick rope shows its corners at the end, and keep more of their loose fibres.
+- A much shorter list of triangles over the same points casts the shadow.
+- There's nothing to choose any more, so the test room's switch is gone.
 
-[Pictures, counts and the phone check](handoff-speed.md#walking-copies).
+[Pictures, counts and the phone check](handoff-speed.md#light-dolls).

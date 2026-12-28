@@ -1,6 +1,5 @@
 import { startWorker } from '../app/landscape.js';
-import { walkingCopy } from './walking.js';
-import { lighter } from '../core/walking.js';
+import { lightShade } from './shade.js';
 import { preparePlayer, warmResident } from './prepare-player.js';
 import { wearHair, dyeHair, swayHair } from './player-hair.js';
 const DYES = { Color, Vec3, Quat, SEMANTIC_COLOR, SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT, TYPE_FLOAT32, TYPE_UINT16 };
@@ -453,19 +452,10 @@ export function createRenderer(canvas, { lost } = {}) {
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
       const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [], rose });
       if (hair) app.on('update', dt => { passed += dt; });
-      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; skin.light(felt.at(e.getPosition())); skin.step(); lighten(); });
+      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; skin.light(felt.at(e.getPosition())); skin.step(); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
-      // drawn lighter at walking distance (D-171), once somebody hands over the lists. '' is never, 'far' is from a little way off, 'always' is for comparing
-      let lists = [], lightly = '';
-      const headAt = e.findByName('Head');
-      function lighten() {
-        if (!lists.length || warming) return;
-        const h = headAt.getPosition(), eye = camera.getPosition(), feet = e.getPosition(), tall = h.distance(feet) * 1.4;
-        const share = tall / (2 * Math.max(0.1, eye.distance(h)) * Math.tan(camera.camera.fov * Math.PI / 360)), on = lightly === 'always' || lightly === 'far' && !staged && lighter(share, lists[0].on);
-        for (const l of lists) l.use(on);
-      }
-      const inFull = fn => { for (const l of lists) l.use(false); return fn(); };      // for whatever reads or repaints the model itself
+      let shades = [];      // light shapes for their shadow (D-171), once somebody hands them over
       const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;
       const doll = puppet(holder, e, durations), acts = actor(e, { Quat, Vec3 });
       const fore = [e.findByName('Forearm.L'), e.findByName('Forearm.R')];
@@ -487,23 +477,18 @@ export function createRenderer(canvas, { lost } = {}) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
-      doll.retint = skin.retint; doll.dyeHair = c => inFull(() => dyeHair(DYES, e, c));
-      const jammed = doll.marmalade, cast = doll.shadows; doll.shadows = want => inFull(() => cast(want)); doll.marmalade = want => want && !doll.jamEnabled ? inFull(() => jammed(want)) : jammed(want);
-      /** mode: '', 'far' or 'always'. own, style: the lists for the body and for a style of hair made on its own */
-      doll.walkLight = (mode, own, style) => {
-        lightly = mode;
-        if (mode && own && !lists.length) {
-          const all = [walkingCopy(e, resource, own), on && style ? walkingCopy(on, worn, style) : null].filter(Boolean);
-          if (all.length < (on ? 2 : 1)) { for (const l of all) l.destroy(); throw new Error(name + ' has no walking copy that fits.'); }
-          lists = all;
-        }
-        if (!mode) for (const l of lists) l.use(false);
+      doll.retint = skin.retint; doll.dyeHair = c => dyeHair(DYES, e, c);
+      const cast = doll.shadows; doll.shadows = want => { cast(want); for (const l of shades) l.settle(); };
+      /** own, style: the shapes for the body and for a style of hair made on its own. False if one was made for another model, and nothing changes */
+      doll.shadeWith = (own, style) => {
+        for (const l of shades) l.destroy();
+        const all = [lightShade(e, resource, own), on && style ? lightShade(on, worn, style) : null].filter(Boolean), fits = all.length === (on ? 2 : 1);
+        if (!fits) for (const l of all) l.destroy();
+        shades = fits ? all : []; return fits;
       };
-      /** How it's being drawn now */
-      doll.walking = () => lists.some(l => l.on);
       // one style off and another on, for the Test room. The one that came off is let go of
       doll.changeHair = async (bytes, colour) => {
-        const next = await hairFrom(bytes); for (const l of lists) l.destroy(); lists = []; const layers = on.findComponents('render')[0].layers, old = [on, worn];
+        const next = await hairFrom(bytes); for (const l of shades) l.destroy(); shades = []; doll.shaded = ''; const layers = on.findComponents('render')[0].layers, old = [on, worn];
         worn = next; on = wearHair(wool, e, next); swing = swayHair(DYES, e, on); for (const r of on.findComponents('render')) r.layers = layers; dyeHair(DYES, e, colour); old[0].destroy(); old[1].destroy();
       };
       doll.preparePlayer = () => preparePlayer(app, holder, e);

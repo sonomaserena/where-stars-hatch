@@ -184,7 +184,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   for (const { mi } of old) mi.visible = false;
   for (const { mi, name } of all) if (/^Fuzz\.\d Skin felt/.test(name)) mi.visible = false;
   const loose = all.find(x => x.name === 'Loose wool' && x.mi.skinInstance);
-  if (loose) { const ix = [], keep = [], m = loose.mi.mesh; m.getIndices(ix); for (let i = 0; i < ix.length; i += 3) { const r = Math.floor(ix[i] / 5); if (!(skin.bald[r >> 3] >> (r & 7) & 1)) keep.push(ix[i], ix[i + 1], ix[i + 2]); } m.setIndices(keep); m.update(PRIMITIVE_TRIANGLES); }
+  if (loose && skin.bald.length) { const ix = [], keep = [], m = loose.mi.mesh; m.getIndices(ix); for (let i = 0; i < ix.length; i += 3) { const r = Math.floor(ix[i] / 5); if (!(skin.bald[r >> 3] >> (r & 7) & 1)) keep.push(ix[i], ix[i + 1], ix[i + 2]); } m.setIndices(keep); m.update(PRIMITIVE_TRIANGLES); }
 
   // ---- her face, sewn ----
   const at = { vertex_position: SEMANTIC_POSITION, vertex_normal: SEMANTIC_NORMAL }, thread = (id, uTone, uTwist, uFine = 0, uFlat = 0, uNear = 0) => { const m = cloth(id, PIECE_VS, YARN_FS, at, { both: true }); m.setParameter('uTone', uTone); m.setParameter('uTwist', uTwist); m.setParameter('uFine', uFine); m.setParameter('uFlat', uFlat); m.setParameter('uNear', uNear); return m; };

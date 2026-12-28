@@ -87,6 +87,10 @@
     {
       "path": "assets/residents/player.glb",
       "sha256": "db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e"
+    },
+    {
+      "path": "assets/residents/light/player.glb",
+      "sha256": "ea6eecbd97f0e8ea22f6464fedf98a2f91d87b515b665fe7ed924c8bd2ac7845"
     }
   ],
   "failures": [

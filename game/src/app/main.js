@@ -331,7 +331,7 @@ async function begin(g) {
       const him = await R.loadResident(files, { name: 'The Angler', sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
         looks: { hair2: { glow: [0.07, 0.032, 0.013], hollow: [0.30, 0.18, 0.10] }, hair: { glow: [0.40, 0.33, 0.22], hollow: [0.42, 0.28, 0.15] }, knit: { glow: [0.22, 0.20, 0.13], hollow: [0.22, 0.19, 0.10] } } });
       const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
-      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); await walkLight(TRY?.walking).catch(console.error); retireSkin();
+      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); await lightShadows().catch(console.error); retireSkin();
     } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
     spent(files); parts.due.angler = false;
   });
@@ -391,7 +391,7 @@ async function begin(g) {
         if (YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
         changeHair = key => you.dyeHair(YOU.hairColourOf(key)); changeHair(TRY.haircolour);
       }
-      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); you.grips = {}; parts.player = you; mark('playerReady'); await walkLight(TRY?.walking).catch(console.error);
+      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); you.grips = {}; parts.player = you; mark('playerReady'); await lightShadows().catch(console.error);
     } catch (err) { console.error(err); errors.push('Your new body: ' + (err.message || err)); }
   });
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
@@ -1975,17 +1975,15 @@ window.__wsh = { tryout: applyTrial, lookAtMoonGarden, NEST, HILL, errors, grass
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
-// You and the Angler with fewer triangles at walking distance (D-171). mode: 'far' for everyday, 'always' or 'full'. True if anybody has a copy to wear
-async function walkLight(mode = 'far') {
-  if (HOST !== 'web') return false;
-  if (mode === 'full') mode = '';
-  let any = false;
-  const file = YOU.hairOf(parts.player?.style).file, you = parts.player?.grips && parts.player.walkLight ? ['walking-player' + (file ? '-bare' : ''), file && 'walking-' + file] : null;
-  for (const [who, keys] of [[parts.player, you], [parts.angler, ['walking-angler']]]) {
-    if (!who?.walkLight || !keys) continue;
-    who.walkLight(mode, ...mode ? await Promise.all(keys.map(k => k && fetchFile(k))) : []); any = true;
+// Light shapes for your shadow and the Angler's (D-171). Without them each casts its own, which looks the same and costs more
+async function lightShadows() {
+  if (HOST !== 'web') return;
+  const style = YOU.hairOf(parts.player?.style).file || '', body = 'resident-player' + (style ? '-bare' : '');
+  for (const [who, own, hair] of [[parts.player?.grips && parts.player, body, style], [parts.angler, 'resident-angler', '']]) {
+    if (!who?.shadeWith || who.shaded === own + hair) continue;
+    who.shaded = own + hair;
+    if (!who.shadeWith(...await Promise.all([own, hair].map(k => k && fetchFile(k + '-shade'))))) throw new Error(own + ' has no light shadow that fits.');
   }
-  return any;
 }
 async function applyTrial(next, place) {
   if (!TRY || !game.rehearse || spot.open || far?.up || moving) throw new Error('Come back to the garden first.');
@@ -2021,13 +2019,12 @@ async function applyTrial(next, place) {
   }
   if (changes.includes('hair') && useNewBody) {
     if (!parts.player?.changeHair) throw new Error('You’re still arriving.');
-    await parts.player.changeHair(await fetchFile(YOU.hairOf(next.hair).file), YOU.hairColourOf(next.haircolour)); parts.player.style = next.hair; await walkLight(next.walking);
+    await parts.player.changeHair(await fetchFile(YOU.hairOf(next.hair).file), YOU.hairColourOf(next.haircolour)); parts.player.style = next.hair; await lightShadows();
   }
   if (changes.includes('haircolour')) {
     changeHair?.(next.haircolour);
     if (!useNewBody) message = 'Hair colours need the hosted garden.';
   }
-  if (changes.includes('walking')) { if (!await walkLight(next.walking)) message = 'Walking copies need the hosted garden, once you’ve arrived.'; }
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
   Object.assign(TRY, next);

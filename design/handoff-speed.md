@@ -206,23 +206,26 @@ Hosted game-95b1b5ba22 reached first frame in software Chromium with a winter or
 
 Try Play Test once on the ninth-generation iPad. Check whether the garden appears and walking works. If it reloads, capture the title or error in that tab. A previous loading step can also reflect an ordinary early reload. Only a WebGL loss event writes the separate loss note. Memory numbers are PlayCanvas estimates. No device result yet.
 
-## Walking copies
+## Light dolls
 
-D-171, December 28, 2026 · 8.8. Accepted by Serena and on by default. [Side by side](../experiments/walking-copies/side-by-side.jpg) and [up close](../experiments/walking-copies/up-close.jpg).
+D-171, December 28, 2026 · 8.8. Accepted by Serena and in the game. [At walking distance](../experiments/walking-copies/side-by-side.jpg), [close to](../experiments/walking-copies/up-close.jpg) and [heads, full build beside light build](../experiments/walking-copies/heads.jpg).
 
-| Triangles in the model | Now | Walking copy | Shadow now | Shadow copy |
-| --- | --- | --- | --- | --- |
-| Player with buns | 249,342 | 76,455 | 122,026 | 12,515 |
-| Player's body, for the other styles | 159,060 | 55,558 | 60,098 | 8,196 |
-| Afro / puffs / locs / braids | 94,180 / 91,457 / 63,777 / 96,545 | 34,491 / 24,191 / 16,207 / 52,896 | 81,180 / 78,457 / 40,777 / 83,545 | 4,041 / 3,753 / 2,016 / 4,077 |
-| Angler | 335,877 | 96,257 | 234,180 | 20,140 |
+| | Triangles | Shadow | File |
+| --- | --- | --- | --- |
+| Player with buns | 249,342 → 95,503 | 122,026 → 7,261 | 4.00 → 3.12 MB |
+| Player's body, for the other styles | 159,060 → 69,290 | 60,098 → 3,588 | 2.83 → 2.19 MB |
+| Afro | 94,180 → 58,747 | 81,180 → 2,774 | 0.68 → 0.52 MB |
+| Puffs | 91,457 → 45,616 | 78,457 → 2,044 | 0.62 → 0.44 MB |
+| Locs | 63,777 → 33,034 | 40,777 → 1,293 | 0.59 → 0.48 MB |
+| Braids | 96,545 → 73,352 | 83,545 → 3,966 | 0.79 → 0.68 MB |
+| Angler | 335,877 → 110,879 | 234,180 → 10,635 | 4.53 → 3.50 MB |
 
-The felt fibres made at run time come on top. Desktop counts at 375 × 547, winter, dock, every pass added up: about 1.6 million triangles a frame now and about 770,000 with both copies. Garden, player alone: about 1.2 million and 800,000. Cottage: 534,000 and 258,000. These are counts, not timings.
+The felt fibres made at run time come on top. By the engine's own count, a garden visit with locs in desktop Chromium held 18 MB less in shapes and 10 MB less in pictures. These are counts, not timings.
 
-- `core/walking.js` holds the file format and the distance rule, `render/walking.js` swaps the lists. `lighter` measures how much of the screen's height they fill: walking about is 0.35, beside the Angler 0.65, and the full model returns at 0.75.
-- The lists download with the dolls. That's 1.9 MB before compression with buns.
+The hair keeps more than the first walking copies did, because these are seen in Look Closer too. The first setting left braid ends pointed and coils flat.
+
+- `tools/bake-light.mjs` makes the files, `core/shade.js` holds the shadow format, `render/shade.js` puts the shadow on.
 - **Phone run, game-2ce745ff0e, December 28.** iPhone, iOS 18.7.5, very hot, after 213 s of play with the full dolls. Marked incomplete because the Angler and cottage were still loading when the walk began. In the garden the typical frame went from 157 to 130 ms and from 174 to 128 ms with the copies, about 36 ms shorter. The slowest frames there overlap loading hitches. In the cottage the pairs were 64 / 65 and 117 / 128 ms, no gain, while the phone slowed by nearly half within the comparison. Walk 7.1 fps against 18.4 in the previous recorded run, first picture 58.6 s against 8.0, title 2.6 s against 0.75. The title comes before any doll loads, so the whole phone was already slow. Low Power Mode isn't known. Don't compare this run with cool ones.
-- **Next phone check:** one short run from cool, before any play, Low Power Mode off, on the build with the copies on.
-- **Replacing the full dolls:** the copies need 78,000 of the player's 221,000 points and 96,000 of the Angler's 279,000. Dropping the rest would make smaller files, quicker unpacking and less memory. It wouldn't draw fewer triangles at walking distance. The visible cost is up close, mainly rounder loc tips going slightly angular. Masters stay in the repository.
+- **Next phone check:** one short run from cool, before any play, Low Power Mode off, not charging. Compare it with game-79855e3b5e and game-c6e5669d36, not with the hot run.
 - **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. Mrs. Birdsong, the Gardener and Juniper are next.
 - **Found in passing, and older than this change:** a pretend garden that starts at the dock can log "The Nest: Cannot read properties of undefined (reading 'show')".

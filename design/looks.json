@@ -66,60 +66,60 @@
     },
     {
       "id": "player",
-      "model": "assets/residents/player.glb",
-      "sha256": "db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e",
+      "model": "assets/residents/light/player.glb",
+      "sha256": "ea6eecbd97f0e8ea22f6464fedf98a2f91d87b515b665fe7ed924c8bd2ac7845",
       "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "Two more styles, the Full Afro and Afro puffs, go on player-bare.glb and are accepted (D-166). The brows are now dark brown, as on the sheet. The player's new body (D-148), in the Test room from December 26, 2026. Serena confirmed it in her private garden. Known differences from the sheet: very light skin, by her choice. The buns are looser coils than the sheet's tight braid, the gold stitching is only down the trouser sides and round the shoes, and there is no stitching across the shoe tops. In the garden's shade the trousers go nearly brown."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Two more styles, the Full Afro and Afro puffs, go on player-bare.glb and are accepted (D-166). The brows are now dark brown, as on the sheet. The player's new body (D-148), in the Test room from December 26, 2026. Serena confirmed it in her private garden. Known differences from the sheet: very light skin, by her choice. The buns are looser coils than the sheet's tight braid, the gold stitching is only down the trouser sides and round the shoes, and there is no stitching across the shoe tops. In the garden's shade the trousers go nearly brown."
     },
     {
       "id": "player-bare",
-      "model": "assets/residents/player-bare.glb",
-      "sha256": "9d9848db4991629d9df0c6ca4d72380eb18ed24f0413ec0f6804db2898c25d17",
+      "model": "assets/residents/light/player-bare.glb",
+      "sha256": "59a3316fa63019002a2ce7bfbf6f400f532c8935b691f6113303342b4693fa80",
       "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "The same body without its buns, worn under every other hairstyle (D-166). Serena accepted the Full Afro and Afro puffs on it, on her iPhone, December 28, 2026. The body's own differences from the sheet are under player."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. The same body without its buns, worn under every other hairstyle (D-166). Serena accepted the Full Afro and Afro puffs on it, on her iPhone, December 28, 2026. The body's own differences from the sheet are under player."
     },
     {
       "id": "player-hair-afro",
-      "model": "assets/residents/player-hair-afro.glb",
-      "sha256": "296cfe524c6d6a35fef1523f8d04394a3c7515e5618b157807e1b7e5f30bfc71",
+      "model": "assets/residents/light/player-hair-afro.glb",
+      "sha256": "f0a1d9857ee4f39a737cf45ff5f10d51185801decb5871667326143a3814cf57",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
-      "note": "The Full Afro, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: right up close the sheet's wool is softer and frizzier, and the ropes show a few straight edges."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. The Full Afro, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: right up close the sheet's wool is softer and frizzier, and the ropes show a few straight edges."
     },
     {
       "id": "player-hair-puffs",
-      "model": "assets/residents/player-hair-puffs.glb",
-      "sha256": "106170ba5261d036a8ae9c68a7b6bbfb3a06e148c0b1c348e33aa50ede0fc7b3",
+      "model": "assets/residents/light/player-hair-puffs.glb",
+      "sha256": "e46a4d7124cb6f547a55e70bbde52276d13da35a59e96031bb1cedfbcb0fff39",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
-      "note": "Afro puffs, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: as the Afro, and the sheet has more loose curls falling across the forehead."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Afro puffs, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: as the Afro, and the sheet has more loose curls falling across the forehead."
     },
     {
       "id": "player-hair-locs",
-      "model": "assets/residents/player-hair-locs.glb",
-      "sha256": "d8679862ab3498f7faf7ce1ebcf1b007910233a94bfeca0ab7f4bd372e0a6d75",
+      "model": "assets/residents/light/player-hair-locs.glb",
+      "sha256": "8024b7efded93ed88079d3434d50eb578abb080e62e653ca80a731e8f2558663",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "unchecked",
-      "note": "Locs, page 1 (D-167). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: the sheet's stand a little further apart and flick out more at the back, and its gold is metal where this is thread."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Locs, page 1 (D-167). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: the sheet's stand a little further apart and flick out more at the back, and its gold is metal where this is thread."
     },
     {
       "id": "player-hair-braids",
-      "model": "assets/residents/player-hair-braids.glb",
-      "sha256": "e1a2dd6a647cc288663e9b3f4dd8f857b5f107a10d8fd456151a7d2d8773861f",
+      "model": "assets/residents/light/player-hair-braids.glb",
+      "sha256": "ac9ad7d4c87517bb818882250eea97006a5237ece1c8d94cb958054ff14255d5",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "unchecked",
-      "note": "Box braids, page 1 (D-167). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: an ear shows between the sheet's braids, and its gold is metal where this is thread."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Box braids, page 1 (D-167). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: an ear shows between the sheet's braids, and its gold is metal where this is thread."
     },
     {
       "id": "angler",
-      "model": "assets/residents/angler.glb",
-      "sha256": "9d37bb97df2bf8feb38391697006594e3ef67485dc992450434bbabb6ca10071",
+      "model": "assets/residents/light/angler.glb",
+      "sha256": "ec27182f3d7185eb80c69a3c302696185bc7bbf044e958bb24418bbc9a6a37ed",
       "target": "concept-art/characters/CH-01-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-01-angler-motion-study-r01.mp4",
       "state": "matches",
-      "note": "Serena, after playing with him in the game, December 23, 2026: “He looks great”, “he's perfect, you did well.” Known differences from the sheet: curls fewer and rounder, shoes yellower."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Serena, after playing with him in the game, December 23, 2026: “He looks great”, “he's perfect, you did well.” Known differences from the sheet: curls fewer and rounder, shoes yellower."
     },
     {
       "id": "angler-rod",

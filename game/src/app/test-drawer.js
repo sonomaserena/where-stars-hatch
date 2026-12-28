@@ -145,7 +145,6 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       panel.append(grid);
     } else {
       if (FEATURE) panel.append(row(btn(step >= 0 ? 'End checklist' : 'Test ' + FEATURE.title.toLowerCase(), () => step >= 0 ? guide(-1) : launch(FEATURE.start, true))));
-      panel.append(picker('walking'), el('small', 'You and the Angler. The first is the everyday game.'));
       panel.append(row(btn('Two-minute speed test', () => runSpeed(false)), btn('Long speed test', () => runSpeed(true))), el('p', SPEED_CHECK));
       panel.append(row(btn('All choices', () => advanced(now)), btn('Restart garden', () => launch(now))), row(btn('Back to my garden', leave)));
     }
