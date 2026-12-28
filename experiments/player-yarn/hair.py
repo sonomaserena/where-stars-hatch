@@ -286,16 +286,51 @@ def plait(out, path, up, wide, pitch, scale, sides=11, step=.0055, phase=0.):
 
 
 def cornrows(out):
-    K = Skull(); ropes = Piece(); wide = .0355; B = np.array([0, 1.275, -.452]); R = np.array([.200, .186, .172]); base = unit(np.array([0, 1.285, -.36]) - K.C); r0, r1, r2, r3 = [], [], [], []
+    K = Skull(); ropes = Piece(); B = np.array([0, 1.275, -.452]); R = np.array([.200, .186, .172]); base = unit(np.array([0, 1.285, -.36]) - K.C); r0, r1, r2, r3 = [], [], [], []
     line = lambda w: np.interp(abs(w), [0, 20, 35, 50, 65, 78, 92], [1.655, 1.645, 1.610, 1.558, 1.496, 1.444, 1.428])
-    rows = [(s * w, line(w), s * e, .34) for s in (1, -1) for w, e in ((8, 9), (25, 27), (42, 45), (58, 62), (73, 80), (90, 102))] + [(s * w, y, s * e, .02) for s in (1, -1) for w, y, e in ((112, 1.345, 122), (128, 1.225, 140), (150, 1.150, 163))]
-    for way, y, enter, arch in rows:
-        a = unit(K.at(way, y) - K.C); e = np.radians(enter); right = np.array([1., 0, 0]); over = unit(np.cross(base, right)); over = over * np.sign(over[1]); b = unit(base + .30 * (np.sin(e) * right + np.cos(e) * over)); m = unit(unit(a + b) + np.array([0, arch, 0])); k = np.linspace(0, 1, 40)[:, None]
-        g, n = K.on((1 - k) ** 2 * a + 2 * k * (1 - k) * m * 1.05 + k ** 2 * b); L = np.linalg.norm(np.diff(g, axis=0), axis=1).sum(); grow = min(.45, .10 / L); plait(ropes, g + n * wide * np.interp(k, [0, grow, 1], [.02, .34, .42]), n, wide * rng.uniform(.96, 1.04), .122, ([0, grow * .4, grow, .75, 1], [.34, .66, 1, 1, .84]), phase=rng.uniform(0, 6))
-        # the hairs drawn in from the parting on either side
-        c = int(L * 360); q = rng.uniform(0, 1, c) ** 1.15; i = q * 39; j = np.minimum(i.astype(int), 38); f = (i - j)[:, None]; o = g[j] * (1 - f) + g[j + 1] * f; u = unit(n[j] * (1 - f) + n[j + 1] * f); t = unit(g[j + 1] - g[j]); side = np.cross(t, u) * rng.choice([-1, 1], c)[:, None]; far = wide * rng.uniform(.80, 1.34, c)[:, None] * np.interp(q, [0, grow * .5, grow, 1], [.20, .62, 1, .95])[:, None]
-        start = K.on(o + side * far - t * .018 - K.C)[0]; end = o + side * far * .62 + t * rng.uniform(.016, .034, c)[:, None] + u * .004; r0.append(start); r1.append(u); r2.append(end - start); r3.append(rng.uniform(.06, .34, c))
-        c = 34; tip = K.on(g[0] - unit(g[3] - g[0]) * rng.uniform(.0, .022, c)[:, None] + np.cross(unit(g[3] - g[0]), n[0]) * rng.normal(0, .006, c)[:, None] - K.C)[0]; end = g[4] + n[4] * .006 + rng.normal(0, .004, (c, 3)); r0.append(tip); r1.append(np.tile(n[0], (c, 1))); r2.append((end - tip) * rng.uniform(.5, 1, c)[:, None]); r3.append(rng.uniform(.10, .5, c))          # and the short ones at the hairline
+    # Start angle, angle at the bun, arch, then half widths in thousandths.
+    # The middle rows fan out over the crown. The shorter rows pinch together
+    # above the ears, then the spacing opens out again at the nape.
+    front = [
+        (7, 6, .34, [35, 44, 56, 59, 44, 27]),
+        (21, 18, .34, [36, 44, 54, 56, 42, 27]),
+        (34, 31, .34, [36, 42, 48, 49, 38, 26]),
+        (46, 45, .34, [35, 38, 39, 40, 33, 25]),
+        (59, 61, .32, [33, 37, 38, 37, 30, 24]),
+        (73, 79, .28, [31, 34, 31, 30, 27, 23]),
+        (91, 100, .15, [30, 32, 24, 26, 26, 23]),
+    ]
+    back = [
+        (108, 120, 1.352, [32, 36, 27, 24, 22, 21]),
+        (120, 136, 1.270, [38, 42, 31, 26, 21, 20]),
+        (135, 152, 1.190, [42, 49, 40, 31, 24, 21]),
+        (158, 170, 1.150, [50, 57, 49, 40, 30, 23]),
+    ]
+    stops = [0, .09, .30, .53, .76, 1]
+    rows = [(w, e, arch, line(w), widths) for w, e, arch, widths in front]
+    rows += [(w, e, .02, y, widths) for w, e, y, widths in back]
+    right = np.array([1., 0, 0])
+    over = unit(np.cross(base, right))
+    over *= np.sign(over[1])
+    k = np.linspace(0, 1, 40)[:, None]
+    for sign in (1, -1):
+        for way, enter, arch, y, widths in rows:
+            a = unit(K.at(sign * way, y) - K.C)
+            e = np.radians(sign * enter)
+            b = unit(base + .30 * (np.sin(e) * right + np.cos(e) * over))
+            m = unit(unit(a + b) + np.array([0, arch, 0]))
+            g, n = K.on((1 - k) ** 2 * a + 2 * k * (1 - k) * m * 1.05 + k ** 2 * b)
+            lengths = np.linalg.norm(np.diff(g, axis=0), axis=1)
+            L = lengths.sum()
+            along = np.r_[0, lengths.cumsum()] / L
+            radius = np.array(widths) / 1000
+            wide = np.interp(along, stops, radius)[:, None]
+            lift = np.interp(along * L, [0, .04, L], [.12, .34, .42])[:, None]
+            plait(ropes, g + n * wide * lift, n, 1., .142, (stops, radius), phase=rng.uniform(0, 6))
+            # the hairs drawn in from the parting on either side
+            c = int(L * 360); q = rng.uniform(0, 1, c) ** 1.15; i = q * 39; j = np.minimum(i.astype(int), 38); f = (i - j)[:, None]; o = g[j] * (1 - f) + g[j + 1] * f; u = unit(n[j] * (1 - f) + n[j + 1] * f); t = unit(g[j + 1] - g[j]); side = np.cross(t, u) * rng.choice([-1, 1], c)[:, None]; far = np.interp(i, np.arange(len(g)), wide[:, 0])[:, None] * rng.uniform(.80, 1.16, c)[:, None]
+            start = K.on(o + side * far - t * .018 - K.C)[0]; end = o + side * far * .62 + t * rng.uniform(.016, .034, c)[:, None] + u * .004; r0.append(start); r1.append(u); r2.append(end - start); r3.append(rng.uniform(.06, .34, c))
+            c = 34; tip = K.on(g[0] - unit(g[3] - g[0]) * rng.uniform(.0, .022, c)[:, None] + np.cross(unit(g[3] - g[0]), n[0]) * rng.normal(0, .006, c)[:, None] - K.C)[0]; end = g[4] + n[4] * .006 + rng.normal(0, .004, (c, 3)); r0.append(tip); r1.append(np.tile(n[0], (c, 1))); r2.append((end - tip) * rng.uniform(.5, 1, c)[:, None]); r3.append(rng.uniform(.10, .5, c))          # and the short ones at the hairline
     # the bun: one long plait wound round and round, and its end tucked into the middle
     ax = unit(np.array([0, -.10, -1.])); x = np.array([1., 0, 0]); yy = np.cross(ax, x); T = 4.9; k = np.linspace(0, 1, 260); lat = np.radians(134 - 129 * k ** .93); a = k * T * 2 * np.pi + .10 * np.sin(k * 37); d = np.sin(lat)[:, None] * (np.cos(a)[:, None] * x + np.sin(a)[:, None] * yy) + np.cos(lat)[:, None] * ax
     lump = 1 + .035 * np.sin(a * 2.3 + 1) * np.sin(lat * 5); p = B + d * R * lump[:, None] * .90; plait(ropes, p, unit(d / R), .0430, .142, ([0, .03, .93, 1], [.7, 1, 1, .6]), phase=1)
