@@ -1,6 +1,6 @@
 # FUR-018 · Two stars at the window · r01
 
-- Status: `awaiting-approval`
+- Status: `approved` (2026-12-28)
 - Category · furniture · D-163 · build row 2.17
 - Subjects · FUR-018 FUR-002 DEC-018 CH-10. First revision of this assignment. All earlier sheets stand.
 - [Structured brief](FUR-018-getting-dressed-scene-r01.json) · [Panel guide](FUR-018-getting-dressed-scene-r01.guide.json) · `object-turnaround@1`
@@ -80,4 +80,6 @@ Repository artwork inspected. Attach the listed originals at full resolution aft
 
 ## Approval
 
-Brief compiler run for field checks. Await Serena’s explicit approval of this saved r01 and guide. Record it here with date, evidence and commit before ChatGPT makes pictures. No credit spend, external reference transfer, production acceptance or game changes authorised by this plan.
+Serena replied “Approved” on 2026-12-28 to the combined request for all four r01 plans and guides (Crosswalk #f7jcj2). The approved plan, brief and panel guide are preserved at `60fd98f05ff544703482432c92abaea3a11b6016`. The brief compiler passed.
+
+Next step is artwork by ChatGPT using the pinned references. Artwork review, credit spend, external transfers and production acceptance remain separate.

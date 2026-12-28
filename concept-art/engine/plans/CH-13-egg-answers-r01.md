@@ -1,6 +1,6 @@
 # CH-13 · The egg answers · r01
 
-- Status: `awaiting-approval`
+- Status: `approved` (2026-12-28)
 - Category · companion · D-155 and D-163 · build row 8.4
 - Subjects · CH-13 CH-10 CH-04:Hatchling CH-05:Hatchling CH-06:Hatchling CH-07:Hatchling. First revision of this assignment. All earlier sheets stand.
 - [Structured brief](CH-13-egg-answers-r01.json) · [Panel guide](CH-13-egg-answers-r01.guide.json) · `motion-storyboard@1`
@@ -83,4 +83,6 @@ Repository artwork inspected. Attach the listed originals at full resolution aft
 
 ## Approval
 
-Brief compiler run for field checks. Await Serena’s explicit approval of this saved r01 and guide. Record it here with date, evidence and commit before ChatGPT makes pictures. No credit spend, external reference transfer, production acceptance or game changes authorised by this plan.
+Serena replied “Approved” on 2026-12-28 to the combined request for all four r01 plans and guides (Crosswalk #f7jcj2). The approved plan, brief and panel guide are preserved at `0a431081c0ecdfcc5dffe61776ac6df7c31641b2`. The brief compiler passed.
+
+Next step is artwork by ChatGPT using the pinned references. Artwork review, credit spend, external transfers and production acceptance remain separate.

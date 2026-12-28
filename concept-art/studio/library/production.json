@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "8e041678155a3deffd3263416330847e9ecd80661d5509c70c2042589baf161d",
+   "sha256": "8f9603b8e8f67591c9e56a7175517307bfbd9e8e2d62c0ce2557af8b38f5322e",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,7 +14,7 @@
   },
   "plans": {
    "count": 244,
-   "sha256": "738c768f969f3dea3e2928c3022897a8a42fb22b997ead3612d15311bde01eeb"
+   "sha256": "7dc36ff7d284ed67003b9352aebe7bcb1440b803d9d2be592ff43567e2b76083"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -4978,8 +4978,8 @@
     {
      "id": "FUR-018-getting-dressed-scene-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": null,
+     "status": "approved",
+     "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md",
      "review": null
     }
@@ -4995,8 +4995,8 @@
     {
      "id": "UI-003-getting-dressed-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": null,
+     "status": "approved",
+     "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/UI-003-getting-dressed-r01.md",
      "review": null
     }
@@ -5012,8 +5012,8 @@
     {
      "id": "CH-13-egg-answers-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": null,
+     "status": "approved",
+     "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/CH-13-egg-answers-r01.md",
      "review": null
     }
@@ -5029,8 +5029,8 @@
     {
      "id": "PRP-033-petal-quilt-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": null,
+     "status": "approved",
+     "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/PRP-033-petal-quilt-r01.md",
      "review": null
     }

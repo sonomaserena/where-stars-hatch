@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "FUR-018-getting-dressed-scene-r01",
-  "planSha256": "6f8f096eddab0d2d0299ec806ce579cdaaebed3977d2a0f396c336d15af21843",
+  "planSha256": "00f64f2aaa999294b9dfe6fecac69bd49a7f4172798c9c928343a611ae81082c",
   "family": "object-turnaround@1",
   "author": "Codex",
   "layout": {
@@ -89,7 +89,7 @@
   "text": {
     "object.header.title": "Two stars at the window",
     "object.header.kicker": "FUR-018 · R01",
-    "object.footer.status": "Concept only · awaiting approval",
+    "object.footer.status": "Plan approved · concept only",
     "object.sidebar.identity-text": "Same nook, before the egg",
     "object.sidebar.use-text": "Stand and turn on the knit rug",
     "object.sidebar.family-text": "FUR-002 · DEC-018 · CH-10",

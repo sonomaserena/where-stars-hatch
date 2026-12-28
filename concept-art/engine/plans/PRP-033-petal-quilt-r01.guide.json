@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "PRP-033-petal-quilt-r01",
-  "planSha256": "27296e84429176949ba7c86faaad215e377870f94f4fa896f51b58c789ded095",
+  "planSha256": "f5ef4a1bc0634fca53d29511871e21d59931795c57fc917c443461ed98d49fb4",
   "family": "object-turnaround@1",
   "author": "Codex",
   "layout": {
@@ -127,7 +127,7 @@
   "text": {
     "object.header.title": "The petal quilt",
     "object.header.kicker": "PRP-033 · R01",
-    "object.footer.status": "Concept only · awaiting approval",
+    "object.footer.status": "Plan approved · concept only",
     "object.sidebar.identity-text": "Eight petals from CH-13",
     "object.sidebar.use-text": "Pull, fold and smooth",
     "object.sidebar.family-text": "Two sleeps · four families",

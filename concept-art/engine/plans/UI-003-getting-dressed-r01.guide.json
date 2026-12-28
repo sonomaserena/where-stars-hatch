@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "UI-003-getting-dressed-r01",
-  "planSha256": "929d6adcf3d4d33ad2b865efaf8ef579c0774d97f0907c9f17433cc7c3fd7b32",
+  "planSha256": "daa57d09e105abc1a768703435af5e31dfe63decfa17198a9e47f21c2c9c9b08",
   "family": "interface-states@1",
   "author": "Codex",
   "layout": {
@@ -109,7 +109,7 @@
   "text": {
     "states.header.title": "Getting dressed",
     "states.header.kicker": "UI-003 · R01",
-    "states.footer.status": "Concept only · awaiting approval",
+    "states.footer.status": "Plan approved · concept only",
     "states.sidebar.screen-text": "Births → dressing → egg",
     "states.sidebar.data-text": "Local nickname only",
     "states.sidebar.access-text": "Named taps and visible focus",

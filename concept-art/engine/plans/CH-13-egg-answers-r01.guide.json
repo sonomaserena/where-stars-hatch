@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-13-egg-answers-r01",
-  "planSha256": "d2fd0928ab09effbc1bc730448745bf4cf7ea77008c1e70124821d3108262366",
+  "planSha256": "ca748c7923114af1a109d6e106493cbe12428c85f34302ce6ec74721de831b44",
   "family": "motion-storyboard@1",
   "author": "Codex",
   "layout": {
@@ -105,7 +105,7 @@
   "text": {
     "studies.header.title": "The egg answers",
     "studies.header.kicker": "CH-13 · R01",
-    "studies.footer.status": "Concept only · awaiting approval",
+    "studies.footer.status": "Plan approved · concept only",
     "studies.sidebar.motion-text": "Hold · listen · let go",
     "studies.sidebar.timing-text": "Player led. No countdown.",
     "studies.sidebar.reduced-text": "Tap between held poses",

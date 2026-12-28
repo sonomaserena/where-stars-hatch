@@ -90,11 +90,13 @@ test('the five accepted Book of Two Stars assignments link exactly eight origina
   assert.equal(new Set(ui.flatMap(s => s.output)).size, 8);
 });
 
-test('the dressing tray has its own pending plan and no delivered art', () => {
-  const tray = st('UI-003-getting-dressed');
-  assert.equal(tray.plan.status, 'awaiting-approval');
-  assert.equal(tray.stage, 'plan-draft');
-  assert.deepEqual(tray.output, []);
+test('the dressing, hatching and quilt plans await artwork after plan approval', () => {
+  for (const id of ['FUR-018-getting-dressed-scene', 'UI-003-getting-dressed', 'CH-13-egg-answers', 'PRP-033-petal-quilt']) {
+    const sheet = st(id);
+    assert.equal(sheet.plan.status, 'approved', id);
+    assert.equal(sheet.stage, 'awaiting-generation', id);
+    assert.deepEqual(sheet.output, [], id);
+  }
 });
 
 test('nine newly accepted Starpost studies link exactly ten original pages', () => {

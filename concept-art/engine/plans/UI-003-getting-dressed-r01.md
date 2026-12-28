@@ -1,6 +1,6 @@
 # UI-003 · Getting dressed · r01
 
-- Status: `awaiting-approval`
+- Status: `approved` (2026-12-28)
 - Category · interface · D-163 and D-164 · build row 2.17
 - Subjects · UI-003 CH-10 CH-11 CH-12 CH-14 CH-15 FUR-018. First revision of this assignment. All earlier sheets stand.
 - [Structured brief](UI-003-getting-dressed-r01.json) · [Panel guide](UI-003-getting-dressed-r01.guide.json) · `interface-states@1`
@@ -90,4 +90,6 @@ Repository artwork inspected. Attach the listed originals at full resolution aft
 
 ## Approval
 
-Brief compiler run for field checks. Await Serena’s explicit approval of this saved r01 and guide. Record it here with date, evidence and commit before ChatGPT makes pictures. No credit spend, external reference transfer, production acceptance or game changes authorised by this plan.
+Serena replied “Approved” on 2026-12-28 to the combined request for all four r01 plans and guides (Crosswalk #f7jcj2). The approved plan, brief and panel guide are preserved at `a8af2846a4ccb7c95bb72f34a727f00d08982dc0`. The brief compiler passed.
+
+Next step is artwork by ChatGPT using the pinned references. Artwork review, credit spend, external transfers and production acceptance remain separate.

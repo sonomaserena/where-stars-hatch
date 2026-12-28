@@ -36368,8 +36368,8 @@
    "revision": 1,
    "category": "companion",
    "title": "The egg answers",
-   "status": "awaiting-approval",
-   "statusDate": null,
+   "status": "approved",
+   "statusDate": "2026-12-28",
    "markdown": "concept-art/engine/plans/CH-13-egg-answers-r01.md",
    "json": "concept-art/engine/plans/CH-13-egg-answers-r01.json",
    "references": [
@@ -36463,8 +36463,8 @@
    "purpose": "egg-answers",
    "assignment": "CH-13-egg-answers",
    "sha256": {
-    "json": "9097e803168e6ad949b5f158ec949e5cb4eb358cb59d0444d2406c424876dcce",
-    "markdown": "d2fd0928ab09effbc1bc730448745bf4cf7ea77008c1e70124821d3108262366"
+    "json": "94a905378ddc21fd3acabd0904cf9a074af88c2d5261843aab3be9665e73abe8",
+    "markdown": "ca748c7923114af1a109d6e106493cbe12428c85f34302ce6ec74721de831b44"
    },
    "spec": {
     "identity": "Supplement both CH-13 hatching pages. Keep their evening cottage threshold, opaque round spiral egg, eight alternating felt petals joined at the base, raised braided cords and seed stitches. D-155 governs the new sequence in place of the three warming taps. Until the edge lifts, exclude all faces, ears, shadows of anatomy, family colours, tail shapes and family-specific movement.",
@@ -36478,13 +36478,13 @@
    "palette": [],
    "guide": {
     "path": "concept-art/engine/plans/CH-13-egg-answers-r01.guide.json",
-    "sha256": "700521153f8eba44cf8ff758ef393fdeb0976d5580e7421b219c8d230fbcc743",
+    "sha256": "bb9560450a0b30847c2bbff4f85f5fcee7e3142f23d6dfb5033090f8993c174d",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "CH-13-egg-answers-r01",
-     "planSha256": "d2fd0928ab09effbc1bc730448745bf4cf7ea77008c1e70124821d3108262366",
+     "planSha256": "ca748c7923114af1a109d6e106493cbe12428c85f34302ce6ec74721de831b44",
      "family": "motion-storyboard@1",
      "author": "Codex",
      "layout": {
@@ -36587,7 +36587,7 @@
      "text": {
       "studies.header.title": "The egg answers",
       "studies.header.kicker": "CH-13 · R01",
-      "studies.footer.status": "Concept only · awaiting approval",
+      "studies.footer.status": "Plan approved · concept only",
       "studies.sidebar.motion-text": "Hold · listen · let go",
       "studies.sidebar.timing-text": "Player led. No countdown.",
       "studies.sidebar.reduced-text": "Tap between held poses",
@@ -77003,8 +77003,8 @@
    "revision": 1,
    "category": "furniture",
    "title": "Two stars at the window",
-   "status": "awaiting-approval",
-   "statusDate": null,
+   "status": "approved",
+   "statusDate": "2026-12-28",
    "markdown": "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md",
    "json": "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.json",
    "references": [
@@ -77097,8 +77097,8 @@
    "purpose": "getting-dressed-scene",
    "assignment": "FUR-018-getting-dressed-scene",
    "sha256": {
-    "json": "86fdf40b3ebd896678040b7c4f2cf24ba8a68442f3657064685c73c62ccf86e2",
-    "markdown": "6f8f096eddab0d2d0299ec806ce579cdaaebed3977d2a0f396c336d15af21843"
+    "json": "0f8f68659b78a7b7ee83c6dd0162f57f20bda197edcb31c0ecaca45979955e41",
+    "markdown": "00f64f2aaa999294b9dfe6fecac69bd49a7f4172798c9c928343a611ae81082c"
    },
    "spec": {
     "identity": "Return to the Dressing Nook under the stair. Frame the standing player directly, slightly left of the round window so the two waiting stars clear the hair. Keep the sloping cupboard at right, the willow nest beneath the sill and the turned pegs above it. Only the small companion would see itself in that mirror.",
@@ -77112,13 +77112,13 @@
    "palette": [],
    "guide": {
     "path": "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.guide.json",
-    "sha256": "e9cb95a308ff432f19b77b1c8251ed5e97353716e2e6afa99f8bebf155a6a779",
+    "sha256": "e295a85744119a91694df846e44f2c29c17acf7a0ceac4ff9a1a4e6cdf31dbf9",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "FUR-018-getting-dressed-scene-r01",
-     "planSha256": "6f8f096eddab0d2d0299ec806ce579cdaaebed3977d2a0f396c336d15af21843",
+     "planSha256": "00f64f2aaa999294b9dfe6fecac69bd49a7f4172798c9c928343a611ae81082c",
      "family": "object-turnaround@1",
      "author": "Codex",
      "layout": {
@@ -77205,7 +77205,7 @@
      "text": {
       "object.header.title": "Two stars at the window",
       "object.header.kicker": "FUR-018 · R01",
-      "object.footer.status": "Concept only · awaiting approval",
+      "object.footer.status": "Plan approved · concept only",
       "object.sidebar.identity-text": "Same nook, before the egg",
       "object.sidebar.use-text": "Stand and turn on the knit rug",
       "object.sidebar.family-text": "FUR-002 · DEC-018 · CH-10",
@@ -87911,8 +87911,8 @@
    "revision": 1,
    "category": "prop",
    "title": "The petal quilt",
-   "status": "awaiting-approval",
-   "statusDate": null,
+   "status": "approved",
+   "statusDate": "2026-12-28",
    "markdown": "concept-art/engine/plans/PRP-033-petal-quilt-r01.md",
    "json": "concept-art/engine/plans/PRP-033-petal-quilt-r01.json",
    "references": [
@@ -88031,8 +88031,8 @@
    "purpose": "petal-quilt",
    "assignment": "PRP-033-petal-quilt",
    "sha256": {
-    "json": "0e1e0d29e37ac3c42e6717bd37ff7b561e80b39a71859a9f228e81e6ef6c6c91",
-    "markdown": "27296e84429176949ba7c86faaad215e377870f94f4fa896f51b58c789ded095"
+    "json": "68cc61c10390be1fe334c7e6bad8d50366251d95e843d24a5355a9241d946887",
+    "markdown": "f5ef4a1bc0634fca53d29511871e21d59931795c57fc917c443461ed98d49fb4"
    },
    "spec": {
     "identity": "Follow the eighth petal from the first meeting to both growing sleeps. Use exactly eight CH-13 felt lobes, four in each star colour. Keep the original twist, pale seed stitches and raised braided binding. Sew the roots together into a flower with soft overlaps. Keep the maker unseen. No sewing scene and no sleep at hatching.",
@@ -88046,13 +88046,13 @@
    "palette": [],
    "guide": {
     "path": "concept-art/engine/plans/PRP-033-petal-quilt-r01.guide.json",
-    "sha256": "7e3c10f49117621060a06e909cb903ea4fb5b4860341dd0d4265a10c68c5efcb",
+    "sha256": "8aa569f3343e3ec684516d30f7102bf836fa3a1c3db1bb27061a6fa8b699c949",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "PRP-033-petal-quilt-r01",
-     "planSha256": "27296e84429176949ba7c86faaad215e377870f94f4fa896f51b58c789ded095",
+     "planSha256": "f5ef4a1bc0634fca53d29511871e21d59931795c57fc917c443461ed98d49fb4",
      "family": "object-turnaround@1",
      "author": "Codex",
      "layout": {
@@ -88177,7 +88177,7 @@
      "text": {
       "object.header.title": "The petal quilt",
       "object.header.kicker": "PRP-033 · R01",
-      "object.footer.status": "Concept only · awaiting approval",
+      "object.footer.status": "Plan approved · concept only",
       "object.sidebar.identity-text": "Eight petals from CH-13",
       "object.sidebar.use-text": "Pull, fold and smooth",
       "object.sidebar.family-text": "Two sleeps · four families",
@@ -93004,8 +93004,8 @@
    "revision": 1,
    "category": "interface",
    "title": "Getting dressed",
-   "status": "awaiting-approval",
-   "statusDate": null,
+   "status": "approved",
+   "statusDate": "2026-12-28",
    "markdown": "concept-art/engine/plans/UI-003-getting-dressed-r01.md",
    "json": "concept-art/engine/plans/UI-003-getting-dressed-r01.json",
    "references": [
@@ -93119,8 +93119,8 @@
    "purpose": "getting-dressed",
    "assignment": "UI-003-getting-dressed",
    "sha256": {
-    "json": "968424315f83a4ac00100fd14d7dbfc5b8966692644bd724309f709a3c75fa5d",
-    "markdown": "929d6adcf3d4d33ad2b865efaf8ef579c0774d97f0907c9f17433cc7c3fd7b32"
+    "json": "ce4d8f824d042826973214275921014733e4082673f2cfbae119ac109566e48f",
+    "markdown": "daa57d09e105abc1a768703435af5e31dfe63decfa17198a9e47f21c2c9c9b08"
    },
    "spec": {
     "identity": "Continue UI-001 from the births into the same open book. Keep a live, directly visible CH-10 on the nook rug above a thumb tray. Use three equal tabs in any order, You, Hair and Clothes. Keep Undo, Surprise me and I’m ready reachable from the first frame. Repeat the sewn collar label in reach. Use “You can change your mind at the mirror.” as a copy sketch.",
@@ -93134,13 +93134,13 @@
    "palette": [],
    "guide": {
     "path": "concept-art/engine/plans/UI-003-getting-dressed-r01.guide.json",
-    "sha256": "84acd38cc234741edfb592cdef54f82602ab4d369a75320f2da0a4809011d61d",
+    "sha256": "a540800036f848fec1d9f5cbbf6d5e6ff2fa0e467489c14227efad49b5ea4ac7",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "UI-003-getting-dressed-r01",
-     "planSha256": "929d6adcf3d4d33ad2b865efaf8ef579c0774d97f0907c9f17433cc7c3fd7b32",
+     "planSha256": "daa57d09e105abc1a768703435af5e31dfe63decfa17198a9e47f21c2c9c9b08",
      "family": "interface-states@1",
      "author": "Codex",
      "layout": {
@@ -93247,7 +93247,7 @@
      "text": {
       "states.header.title": "Getting dressed",
       "states.header.kicker": "UI-003 · R01",
-      "states.footer.status": "Concept only · awaiting approval",
+      "states.footer.status": "Plan approved · concept only",
       "states.sidebar.screen-text": "Births → dressing → egg",
       "states.sidebar.data-text": "Local nickname only",
       "states.sidebar.access-text": "Named taps and visible focus",
@@ -100502,7 +100502,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "8e041678155a3deffd3263416330847e9ecd80661d5509c70c2042589baf161d",
+  "sha256": "8f9603b8e8f67591c9e56a7175517307bfbd9e8e2d62c0ce2557af8b38f5322e",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -108639,7 +108639,7 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "awaiting-approval",
+    "status": "plan-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md"
@@ -108663,7 +108663,7 @@
     "approach": "system",
     "requirement": "required",
     "revision": 1,
-    "status": "awaiting-approval",
+    "status": "plan-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/UI-003-getting-dressed-r01.md"
@@ -108686,7 +108686,7 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "awaiting-approval",
+    "status": "plan-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/CH-13-egg-answers-r01.md"
@@ -108713,7 +108713,7 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "awaiting-approval",
+    "status": "plan-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/PRP-033-petal-quilt-r01.md"

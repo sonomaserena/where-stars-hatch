@@ -8134,7 +8134,7 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "awaiting-approval",
+      "status": "plan-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md"
@@ -8158,7 +8158,7 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "awaiting-approval",
+      "status": "plan-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/UI-003-getting-dressed-r01.md"
@@ -8181,7 +8181,7 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "awaiting-approval",
+      "status": "plan-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/CH-13-egg-answers-r01.md"
@@ -8208,7 +8208,7 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "awaiting-approval",
+      "status": "plan-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/PRP-033-petal-quilt-r01.md"
