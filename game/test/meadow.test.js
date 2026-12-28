@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildPlanet, buildDecor, pathDistance, nearPathDistance, dist, OBSTACLES, TREES, BUSHES, COTTAGE_DOOR, RADIUS, NEST, groundRise, SITES, PLACES } from '../src/core/world.js';
 import { onStep } from '../src/core/nest.js';
-import { plantMeadow, inSight, share, PATCHES } from '../src/core/meadow.js';
+import { plantMeadow, inSight, share, PATCHES, NEAR, nearCapacity } from '../src/core/meadow.js';
 import { v } from '../src/core/math.js';
 
 buildDecor({ season: 'summer' });
@@ -69,5 +69,20 @@ test('short-range path search keeps every distance used by grass and ground', ()
     const y = 1 - i / 4096, r = Math.sqrt(1 - y*y), a = i * 2.399963;
     const p = [r * Math.cos(a), y, r * Math.sin(a)];
     assert.equal(Math.min(1.3, nearPathDistance(p)), Math.min(1.3, pathDistance(p)));
+  }
+});
+
+test('close buffers fit every near patch even without camera clipping', () => {
+  const split = kinds.filter(k => k.far !== k.near).map(k => ({ k, capacity: nearCapacity(k.from) }));
+  assert.ok(split.some(({ k, capacity }) => capacity < k.spots.length / 32));
+  for (let i = 0; i <= 300; i++) {
+    const y = 1 - i / 150, r = Math.sqrt(1 - y * y), a = i * 2.4;
+    const eye = v.mul([r * Math.cos(a), y, r * Math.sin(a)], RADIUS + (i % 6) * 0.45);
+    const seen = inSight(eye, () => true, new Uint8Array(PATCHES), NEAR);
+    for (const { k, capacity } of split) {
+      let count = 0;
+      for (let j = 0; j < PATCHES; j++) if (seen[j] === 2) count += share(k, j, 2);
+      assert.ok(count <= capacity, k.name);
+    }
   }
 });

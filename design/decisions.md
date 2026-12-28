@@ -1725,3 +1725,7 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 ## D-169 · Keep a local copy of the landscape
 
 **December 28, 2026. Founder direction.** In the hosted game, reuse the last landscape when the build, season and seat placement match. The engine lab found that restoring a local copy took less time and temporary memory than rebuilding it in desktop Chromium, with no extra landscape download on the first visit. Keep the generator for a missing or unusable copy. The cache contains scenery only and can be discarded without touching a player's garden. [Checks and limits](handoff-speed.md#reuse-the-landscape-on-repeat-visits).
+
+## D-170 · Give tablets a smaller first picture
+
+**December 28, 2026. Founder approved.** After a ninth-generation iPad refreshed and then reported graphics loss, start large touch screens at up to 900,000 drawing pixels and earn detail back during smooth play. Keep controls, artwork and grass density intact. Reserve close grass buffers only for reachable patches. Keep bounded startup and loss notes in the private test tab. The cause of the device failure remains open. [Evidence and device check](handoff-speed.md#tablet-startup)

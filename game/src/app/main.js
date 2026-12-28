@@ -24,6 +24,7 @@ import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatc
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
+import { graphicsLog } from '../platform/graphics-log.js';
 import { createPace } from '../core/pace.js';
 import { compareCosts, costLine, createTiming, createHitches, hitchLine, memoryLine } from '../core/timing.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
@@ -57,7 +58,14 @@ import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
 
 window.__wshRunning = true;
 const $ = id => document.getElementById(id);
-const T = { nav: 0 }; const mark = k => { T[k] = Math.round(performance.now()); };
+const graphics = TEST_ROOM ? graphicsLog($('scene'), BUILD_ID) : null;
+if (graphics?.note()) {
+  const note = document.createElement('p');
+  note.className = 'note'; note.textContent = graphics.note();
+  $('start').appendChild(note);
+}
+const T = { nav: 0 }; const mark = k => { T[k] = Math.round(performance.now()); graphics?.step(k); };
+const veils = [...document.querySelectorAll('.veil')];
 const errors = [];
 addEventListener('error', e => { errors.push(String(e.message || e.error)); showError(); });
 addEventListener('unhandledrejection', e => { errors.push(String(e.reason?.message || e.reason)); showError(); });
@@ -204,6 +212,7 @@ function applyGardenDecor() {
   festiveLayer.show(layers.festive);
 }
 async function begin(g) {
+  graphics?.start();
   garden = g; started = true;
   $('births').hidden = true;
   audio.start();
@@ -231,6 +240,8 @@ async function begin(g) {
   mark('engineStart');
   $('game').classList.add('on');
   R = createRenderer($('scene'), { lost: startAgain });
+  graphics?.ready(R);
+  mark('rendererReady');
   const terrain = prepared?.terrain ?? buildPlanet();
   R.meadow.ground(terrain, SEASON);
   const meadow = prepared?.meadow ?? plantMeadow();
@@ -405,6 +416,8 @@ async function begin(g) {
   $('title').hidden = true;
   $('fps').hidden = !/[?&#]fps/.test(location.href);
   R.start(step);
+  // Allow the later arrivals to leave a checkpoint too. An interrupted load alone does not imply graphics loss.
+  if (graphics) pictured.then(() => setTimeout(graphics.finish, 30000));
   if (cacheKey && !cached) scheduleScenery(pictured, mark, cacheKey, decor, terrain, meadow);
   sceneTris = (terrain.indices.length + decor.motes.indices.length + decor.cozy.indices.length + decor.festive.indices.length) / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
   dollTris = dollTriangles(doll.bytes);
@@ -711,6 +724,7 @@ function step(dt) {
   if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
   else if (!document.hidden) { timing.push(real); hitches.see(real, clock, () => lately(real)); }
   if (!far?.up && !spot.open && !document.hidden && !costing) { const fine = pace.tick(real); if (fine) { R.fine(fine); test?.resized(); } }      // struggling: a slightly softer picture, if that helps
+  R.sharpen(real, !document.hidden && !far?.up && !spot.open && !photo?.on && !test && !speed && !costing && !game.opening && veils.every(el => el.hidden));
   fpsAcc.push(real);
   if (clock - fpsShown > 0.5) { $('fps').textContent = Math.round(fpsAcc.length / fpsAcc.reduce((a, b) => a + b, 0)) + ' fps'; fpsAcc = []; fpsShown = clock; }
 
@@ -1510,7 +1524,7 @@ let saves = { ok: 0, failed: 0 }, lastPush = Promise.resolve();
 // so it's saved and opened again. Not twice in a row, or a phone that can't manage would go round and round
 function startAgain() {
   writeSave(); let last = 0; try { last = +sessionStorage.getItem('wsh-again') || 0; sessionStorage.setItem('wsh-again', Date.now()); } catch { /* no storage, no memory of it */ }
-  if (Date.now() - last > 60000) location.reload(); else { errors.push('the garden’s pictures were lost'); showError(); }
+  if (Date.now() - last > 60000) location.reload(); else { errors.push('the garden’s pictures were lost' + (graphics?.note() ? ' · ' + graphics.note() : '')); showError(); }
 }
 const reopen = () => { writeSave(); if (TRY) leaveTestRoom(); Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]).then(() => location.reload()); };
 // a short note of each evening, kept with the garden, so the results card can show what carried over
@@ -1850,6 +1864,7 @@ async function runSpeed() {
       innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · winter, dry, 18:00',
       'Play before launch: ' + speed.seconds + ' s · first picture to walk: ' + (walkStart - T.firstFrame) + ' ms',
       launchLine(T, walkStart),
+      ...(graphics?.report() || []),
       'First picture after reload: ' + T.firstFrame + ' ms · music ' + (audio.info().playing ? 'on' : 'off'),
       'Drawing scale changes since walk began: ' + (changes.join(', ') || 'none'),
       ...notes, costLine('Garden', lastCosts), costLine('Cottage', roomCosts),
@@ -1899,6 +1914,7 @@ function showResults() {
     'Where Stars Hatch · first playable slice · two births, the hatching, the dock and the hill',
     'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID + (HOST === 'claude' ? '' : ' (' + HOST + ')'),
     'Device: ' + navigator.userAgent,
+    ...(graphics?.report() || []),
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
     'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, grass and moss in view ' + Math.round(R.meadow.triangles).toLocaleString('en-US') + ', ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
     'Sound: ' + audio.info().state + (audio.info().playing ? ', music on' : ', music off'),

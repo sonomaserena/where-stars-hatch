@@ -65,6 +65,16 @@ function cushion(seed, sprigs, N = 22) {
 
 // ---------- where things grow ----------
 export const PATCHES = Math.round(220 * (RADIUS / 7) ** 2);      // each one about as big as a rug
+// Patch centres descend in equal steps of 2R / PATCHES along the y axis.
+// Every near centre lies in a band of height 2 * (NEAR + patch radius), in any camera pose.
+// Bound the busiest such band using the existing prefix sums.
+export const NEAR = 3.6;
+export function nearCapacity(from) {
+  const span = Math.ceil((NEAR + SPREAD * RADIUS) * PATCHES / RADIUS) + 1;
+  let most = 0;
+  for (let i = 0; i < PATCHES; i++) most = Math.max(most, from[Math.min(i + span, PATCHES)] - from[i]);
+  return most;
+}
 const patchOf = (() => { const g = Math.PI * (3 - Math.sqrt(5)), at = Array.from({ length: PATCHES }, (_, i) => { const y = 1 - (i + 0.5) / PATCHES * 2, r = Math.sqrt(1 - y * y); return [Math.cos(i * g) * r, y, Math.sin(i * g) * r]; });
   return { at, near(p) { let best = 0, d = -2; const mid = (1 - p[1]) / 2 * PATCHES, reach = 2 * Math.sqrt(PATCHES) + 2; for (let i = Math.max(0, Math.floor(mid - reach)); i < Math.min(PATCHES, mid + reach); i++) { const k = v.dot(p, at[i]); if (k > d) { d = k; best = i; } } return best; } }; })();
 // somewhere a person, a chair or a thing already is. The ground under it stays bare

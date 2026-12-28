@@ -197,3 +197,11 @@ Look for `landscapeCached` in the short report on a hit. After generation, `land
 The isolated lab measured 1,454 ms to generate and 59 ms to restore the winter landscape in desktop Chromium, medians of six. These cover only preparation. For phone timing compare the same build and season, one generated and one cached visit. Check first picture, time to walk, pauses around the write, signs, tree shaking and entry to the cottage. Keep the first-launch iPad graphics loss investigation separate. No change to drawing resolution, materials or resident routines.
 
 Local check for game-add2d94fa1. In a synthetic winter orchard visit in software-rendered Chromium (240 × 350, 1×), landscape ready after reload was 2,841 ms on generation and 601 ms on reuse. First frames were 8,791 and 8,815 ms respectively. This pair shows no first-picture improvement. Both had 118 trees and matching orchard links. Build, season and seat invalidation, transaction rollback, low quota and rejection of a malformed record passed in browser storage checks. No Apple hardware results yet.
+
+## Tablet startup
+
+D-170, main from 770a01cd. Touch screens with a short side of at least 600 CSS pixels start at up to 900,000 drawing pixels. After 12 seconds of play with at least 90% of frames under 20 ms and none at or above 100 ms, allow 20% more pixels, up to the original 2× ceiling. The existing pace adjustment still applies. Speed runs hold the startup budget.
+
+Hosted game-95b1b5ba22 reached first frame in software Chromium with a winter orchard and Afro hair at 810 × 1080, touch, 2×. Canvas writes went through 821 × 1095, 821 × 821 and 1095 × 821 on rotation. An injected WebGL loss at playerReady appeared on the title after reload. A generated winter meadow at seatFront 0.17 reserved 43,512 fewer close instances (2.66 MiB of matrices and 0.33 MiB of indices). The bound includes patch spread. This measures capacity, not total device memory or frame rate.
+
+Try Play Test once on the ninth-generation iPad. Check whether the garden appears and walking works. If it reloads, capture the title or error in that tab. A previous loading step can also reflect an ordinary early reload. Only a WebGL loss event writes the separate loss note. Memory numbers are PlayCanvas estimates. No device result yet.

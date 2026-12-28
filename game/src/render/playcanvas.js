@@ -7,7 +7,7 @@ import { boundsFor, clipRanges } from './ranges.js';
 // Presentation modules can use the engine directly (D-168).
 import {
   ADDRESS_REPEAT, Application, Asset, BoundingBox, BoundingSphere, Frustum, calculateNormals, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
-  FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
+  FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_FIXED, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, BUFFER_STATIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, SEMANTIC_TEXCOORD1, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED , SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT, TYPE_FLOAT32, TYPE_UINT16 } from 'playcanvas';
 import { textureTrial } from './texture-trial.js';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
@@ -24,6 +24,7 @@ import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
 import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
 import { COTTAGE_FRAME } from '../core/world.js';
+import { drawingSurface } from '../core/surface.js';
 import { createMaking } from '../core/making.js';
 import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
 import { underfoot } from './underfoot.js';
@@ -45,7 +46,7 @@ export function createRenderer(canvas, { lost } = {}) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
   const trial = textureTrial(app, HOST === 'web');
   let grainReady, deep, held = false;
-  const finest = Math.min(devicePixelRatio || 1, 2); app.graphicsDevice.maxPixelRatio = finest; app.maxDeltaTime = 0.25;
+  app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
   // ready, a few frames later. Not before the first picture, which should have everything in it
   const device = app.graphicsDevice, making = createMaking(), useShader = device.setShader.bind(device); let aside = false;
@@ -54,9 +55,22 @@ export function createRenderer(canvas, { lost } = {}) {
   // second copies of what the graphics chip already holds go, once it has them (D-152)
   const spare = lost ? spareStudio(app, BUFFER_STATIC, lost) : null;
   const allMade = () => making.all(s => s.ready || s.failed || s.impl?.isLinked(device));
+  const surface = drawingSurface();
+  function resize(k) {
+    const w = innerWidth, h = innerHeight;
+    if (!w || !h) return;
+    const ratio = surface.size(w, h, devicePixelRatio, navigator.maxTouchPoints > 0, k, Math.min(screen.width, screen.height));
+    device.maxPixelRatio = ratio;
+    // PlayCanvas sets width first. Shrink height before widening on rotation
+    // so the intermediate buffer never has two long sides.
+    const height = Math.floor(h * ratio);
+    if (Math.floor(w * ratio) > canvas.width && height < canvas.height) canvas.height = height;
+    app.setCanvasResolution(RESOLUTION_FIXED, w, h);
+    app.resizeCanvas();
+  }
   app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
-  app.setCanvasResolution(RESOLUTION_AUTO);
-  addEventListener('resize', () => app.resizeCanvas());
+  resize();
+  addEventListener('resize', () => resize());
 
   const camera = new Entity('camera');
   camera.addComponent('camera', { clearColor: new Color(0, 0, 0, 0), fov: FOV, nearClip: 0.05, farClip: 200, toneMapping: TONEMAP_ACES, gammaCorrection: GAMMA_SRGB });
@@ -635,7 +649,12 @@ export function createRenderer(canvas, { lost } = {}) {
       };
     },
     /** How finely to draw, 1 the finest this phone was given (core/pace.js) */
-    fine(k) { device.maxPixelRatio = finest * k; app.resizeCanvas(); },
+    fine: resize,
+    sharpen(dt, playing) {
+      if (!surface.tick(dt, playing)) return false;
+      resize();
+      return true;
+    },
     /** From now on, make shaders off to one side */
     aside() { aside = true; }, get made() { return allMade(); },
     // draw what the camera sees now, at once, and keep the middle square of it as a small JPEG on a
