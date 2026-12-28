@@ -115,10 +115,10 @@
     {
       "id": "player-hair-cornrows",
       "model": "assets/residents/light/player-hair-cornrows.glb",
-      "sha256": "cbc616f8fc83ee1eedb3c3c55d37d8a6be85b613bf9a4935932733ae9dc17f3d",
+      "sha256": "62d80805b3f2cccddb2d84aa0dde175914dfce9ecd8990a5d05e06ecb0b51f76",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
-      "state": "drifted",
-      "note": "The light copy (D-172), page 1. Accepted by Serena, December 28, 2026, beside the sheet: \"Put them in game as they are if the triangles or whatever aren't too much.\" Side by side in experiments/player-yarn/look-cornrows.jpg. Known differences: the bun shows about half as far at the sheet's angle, and the plaits are smoother close up. Serena, December 28, 2026, approving it for now: \"it looks like the doll is balding because the gaps between the braids are too wide.\" To refine: design/handoff-player.md, 2.18."
+      "state": "matches",
+      "note": "Closer cornrows (D-172), CH-11 page 1. Serena, December 28, 2026: \"That did the trick! Approved\" See experiments/player-yarn/cornrows-review/comparison.jpg. The ends are blunter, the yarn smoother and the bun less visible at three-quarter."
     },
     {
       "id": "player-hair-crop",

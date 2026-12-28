@@ -65,21 +65,21 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **Not checked:** a real phone, frame rate and memory, sitting at the dock, the six skins between, honey brown on these two.
 - **Seen, not changed:** the sheet's locs stand a little further apart and flick out more at the back. An ear shows between its braids, and yours is covered. Its gold looks like metal, and yours is thread. Loose fibres look cut from ribbon when pinched right in.
 
-**Batch 2, cornrows and the short coily crop: in the game ([D-172](decisions.md#d-172--cornrows-and-the-short-coily-crop)).** December 28, 2026. Accepted by Serena the same day, with one refinement to make to the cornrows, below. Beside CH-11: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg). The pictures were made before the last thinning.
+**Batch 2, cornrows and the short coily crop: in the game ([D-172](decisions.md#d-172--cornrows-and-the-short-coily-crop)).** December 28, 2026. Accepted by Serena the same day, including the closer cornrows below. Original batch beside CH-11: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg). The pictures were made before the last thinning.
 
 - **The head:** [`scalp.py`](../experiments/player-yarn/scalp.py) closes the skin over the whole skull and gives it new ears, because the old ones were a crescent made to sit in hair. It writes `player-scalp-skin.bin` (.38 MB, .16 more than the skin it replaces). Accepted styles keep `player-bare-skin.bin` and their old ears. Skin more than doubles in area, so pass `feltSkin` `fibres: FIBRES * 2.1` with it, or the wool thins on the face.
-- **Hair files, light:** cornrows .53 MB and 65,000 triangles, crop .61 MB and 81,000.
+- **Original hair files, light:** cornrows .53 MB and 65,000 triangles, crop .61 MB and 81,000.
 - **Checked:** the four accepted styles rebuild byte for byte. In all seven movements (`sway.mjs`, which now takes hair without bones) nothing goes into the sweater or hands, except about 1 point in 10,000 for a moment as you sit.
 - **Checked in the hosted build on a phone-sized screen:** both in the garden, on your page from the front and back, the live change between them, and hair colours changed live. No page errors.
 - **Not checked:** a real phone, frame rate and memory, the six skins between.
 - **If the phone struggles with the crop:** its coils hide most of the scalp's wool, so that wool could go.
 - **Different from the sheet:** the bun shows less from the three-quarter view. The sheet's coils and plaits are fuzzier close up. Its hair has darker gaps and brighter tops. The sheet shows only one view, so the front, side and back are our reading.
 
-**Closer cornrows · awaiting Serena’s review outside the game.** [CH-11 page 1 beside Deep, Light and Very light](../experiments/player-yarn/cornrows-review/comparison.jpg). The accepted D-172 files are still in the game. Serena said of the [earlier pictures](../experiments/player-yarn/look-cornrows.jpg), "currently it looks like the doll is balding because the gaps between the braids are too wide."
+**Closer cornrows · accepted and in the game.** [CH-11 page 1 beside Deep, Light and Very light](../experiments/player-yarn/cornrows-review/comparison.jpg). Serena, December 28, 2026, on the revised rows: "That did the trick! Approved" Serena said of the [earlier pictures](../experiments/player-yarn/look-cornrows.jpg), "currently it looks like the doll is balding because the gaps between the braids are too wide."
 
 - In `cornrows` in [hair.py](../experiments/player-yarn/hair.py), fourteen plaits now start along the hairline and eight behind the ears and at the nape. They start fuller, widen across the crown and narrow as they meet the bun. Keep the thin scalp lines, clear ears, short hairs drawn into each row, three strands and low wound bun. No changes to the scalp or other styles.
 - The sheet gives one three-quarter view. The model shows less bun at that angle. Its braid ends are blunter and the yarn looks smoother. Some partings disappear near the bun, especially on Deep.
 - From main `f245171c`, sculpted and packed, then baked with the existing cornrows settings in isolation. [Review files](../experiments/player-yarn/cornrows-review/) include the full hair, light hair and its matching shade. The light hair is 73,099 triangles (0.58 MB) against 73,352 for box braids. Studio views use that light hair in dark brown. In `sway.mjs` on the packed hair, only Sit registered an overlap at 0.67 s (rounds to 0.00% of sampled points). No phone test.
-- After Serena approves, copy the three reviewed files to the matching paths under `assets/residents/`, update the hair and shade hashes in `game/build.mjs` and the hair hash in `design/looks.json`, then check the private build.
+- The three files in `assets/residents/` and its `light/` folder match the review files byte for byte.
 
 **After that:** loose curls and soft waves, bob and long straight, fade and shaved head (which use the same scalp), and the other six of the nine colours.
