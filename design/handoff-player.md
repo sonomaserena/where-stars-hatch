@@ -65,7 +65,7 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **Not checked:** a real phone, frame rate and memory, sitting at the dock, the six skins between, honey brown on these two.
 - **Seen, not changed:** the sheet's locs stand a little further apart and flick out more at the back. An ear shows between its braids, and yours is covered. Its gold looks like metal, and yours is thread. Loose fibres look cut from ribbon when pinched right in.
 
-**Batch 2, cornrows and the short coily crop: in the game ([D-172](decisions.md#d-172--cornrows-and-the-short-coily-crop)).** December 28, 2026. Serena approved both from the pictures. She hasn't seen them on her phone yet, and the live checklist walks her through it. Beside CH-11: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg). The pictures were made before the last thinning.
+**Batch 2, cornrows and the short coily crop: in the game ([D-172](decisions.md#d-172--cornrows-and-the-short-coily-crop)).** December 28, 2026. Accepted by Serena the same day, with one refinement to make to the cornrows, below. Beside CH-11: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg). The pictures were made before the last thinning.
 
 - **The head:** [`scalp.py`](../experiments/player-yarn/scalp.py) closes the skin over the whole skull and gives it new ears, because the old ones were a crescent made to sit in hair. It writes `player-scalp-skin.bin` (.38 MB, .16 more than the skin it replaces). Accepted styles keep `player-bare-skin.bin` and their old ears. Skin more than doubles in area, so pass `feltSkin` `fibres: FIBRES * 2.1` with it, or the wool thins on the face.
 - **Hair files, light:** cornrows .53 MB and 65,000 triangles, crop .61 MB and 81,000.
@@ -74,5 +74,14 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **Not checked:** a real phone, frame rate and memory, the six skins between.
 - **If the phone struggles with the crop:** its coils hide most of the scalp's wool, so that wool could go.
 - **Different from the sheet:** the bun shows less from the three-quarter view. The sheet's coils and plaits are fuzzier close up. Its hair has darker gaps and brighter tops. The sheet shows only one view, so the front, side and back are our reading.
+
+**Refinement for later: close the gaps between the cornrows.** Not started. Serena means to give this to Codex. Her words, December 28, 2026, on [the cornrows beside the sheet](../experiments/player-yarn/look-cornrows.jpg): "currently it looks like the doll is balding because the gaps between the braids are too wide."
+
+- **What's wrong:** from the front, the rows start as short, separate stubs along the hairline, with bare scalp as wide as a braid between them. From the back, wide wedges of scalp run up to the crown. It shows most on light skin. On [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), page 1, the rows are fat and close, and the scalp is a thin line between them.
+- **Where:** `cornrows` in `experiments/player-yarn/hair.py`. `rows` holds each row's starting angle round the head, its height and where it meets the bun. Twelve start at the hairline, six at the nape and behind the ears. `wide` (.0355) is how thick they are, and the `[.34, .66, 1, 1, .84]` in the `plait` call thins the first part of each one, which opens the gaps at the front.
+- **Try first:** more rows, fatter plaits and a quicker swell at the hairline, until only a narrow parting shows from the front, the side, the back and above. Keep the parting visible, so they still read as cornrows. The skin underneath is finished and needn't change.
+- **Keep:** the three-strand plait, the bun, the drawn-in hairs, the crop, and every other style.
+- **Weight:** now 65,000 triangles. Try to stay near the box braids' 73,000. Thinning is set in `NEAR` in `game/tools/bake-light.mjs`.
+- **Then:** sculpt, pack and run `sway.mjs` ([the workbench](../experiments/player-yarn/README.md#make-a-style)), then `node tools/bake-light.mjs player-hair-cornrows` from `game/`. Put the new hashes for the hair and its shade in `game/build.mjs`, and the hair's in `design/looks.json`. Show Serena front, side, back and three-quarter beside the sheet, on deep and light skin, before it replaces the one in the game.
 
 **After that:** loose curls and soft waves, bob and long straight, fade and shaved head (which use the same scalp), and the other six of the nine colours.

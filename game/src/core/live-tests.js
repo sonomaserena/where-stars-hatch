@@ -5,17 +5,8 @@ import { hairOf } from './you.js';
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
-// The next feature puts its own { id, title, tab, start, steps } here
-export const FEATURE = {
-  id: 'cornrows-crop', title: 'Cornrows and the short coily crop', tab: 'You',
-  start: cleanChoices({ season: 'autumn', place: 'garden', planting: 'fast', family: 'bunny', weather: 'dry', light: 'noon', skin: 'deep', hair: 'cornrows', haircolour: 'natural-black' }),
-  steps: [
-    { title: 'Cornrows. Tap yourself, Look closer, turn all the way round, pinch in.', patch: { hair: 'cornrows', haircolour: 'natural-black', skin: 'deep', light: 'noon' }, play: true },
-    { title: 'Very light skin. Look between the rows. Is it skin all the way?', patch: { skin: 'very-light', haircolour: 'dark-brown' }, play: true },
-    { title: 'The crop. Look closer, then see it from the back.', patch: { hair: 'crop', skin: 'deep', haircolour: 'dark-brown' }, play: true },
-    { title: 'Dusk, by the dock. Run about, then sit down. Does it stay smooth?', place: 'dock', patch: { light: 'dusk' }, play: true },
-  ],
-};
+// Nothing is waiting for her now. The next feature puts { id, title, tab, start, steps } here.
+export const FEATURE = null;
 export const FOLK = {
   juniper: ['Juniper', 'orchard', 'juniperface'], gardener: ['Gardener', 'moongarden', 'gardenerface'],
   angler: ['Angler', 'dock'], frog: ['Pond frog', 'dock'], bird: ['Mrs. Birdsong', 'hill'], button: ['Button', 'hill'],
