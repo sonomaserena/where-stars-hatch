@@ -8156,6 +8156,29 @@
         "concept-art/engine/plans/UI-003-getting-dressed-r01.md"
       ],
       "note": "D-163 and D-164 · Getting dressed. Plan only."
+    },
+    {
+      "id": "CH-13-egg-answers",
+      "code": "CH-13",
+      "purpose": "egg-answers",
+      "category": "companion",
+      "subjects": [
+        "CH-13",
+        "CH-10",
+        "CH-04:Hatchling",
+        "CH-05:Hatchling",
+        "CH-06:Hatchling",
+        "CH-07:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "awaiting-approval",
+      "specification": "design/game-design.md",
+      "planPaths": [
+        "concept-art/engine/plans/CH-13-egg-answers-r01.md"
+      ],
+      "note": "D-155 and D-163 · The egg answers. Plan only."
     }
   ],
   "legacyReferences": [

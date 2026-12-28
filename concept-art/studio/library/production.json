@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "2a7d6240ae07270c6b917338e9915fcea8101317d118a6283374dd7a81ffc96d",
+   "sha256": "91a001d4b10741b38a758a28b1cfc4f62e1ef1323e3d758469fd7c224c89f7e4",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "06e9c124db534fbbff7935694e2d622b65e4c78b31fe219aa1ee44646d65099c"
   },
   "plans": {
-   "count": 242,
-   "sha256": "c7b6dceb068e89a671d08d9927b4274b5da026f0aa814842bc78028a93488bda"
+   "count": 243,
+   "sha256": "12d1fb4e86d547b2bf201d255aa2e5c52b094d225de3fa90565e213e1469c242"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -5006,6 +5006,23 @@
    "hold": null,
    "dependsOn": [],
    "layout": "interface-states@1"
+  },
+  "CH-13-egg-answers": {
+   "plans": [
+    {
+     "id": "CH-13-egg-answers-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-13-egg-answers-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "motion-storyboard@1"
   }
  },
  "holds": [],

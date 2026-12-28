@@ -52,6 +52,7 @@ export const PURPOSE_LAYOUTS = {
   'interface:celestial-icons': 'wordmark-identity@1',
   'interface:guide-illustration': 'layered-graphic@1', 'wardrobe:collection': 'wardrobe-fitting@1', 'decor:overview': 'collection-lineup@1',
   'architecture:atmosphere': 'atmosphere-phases@1',
+  'companion:egg-answers': 'motion-storyboard@1',
 };
 
 // The family for one register sheet assignment: an explicit purpose override; otherwise a group or system

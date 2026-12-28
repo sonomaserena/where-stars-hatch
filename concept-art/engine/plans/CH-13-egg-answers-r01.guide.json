@@ -1,0 +1,420 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-13-egg-answers-r01",
+  "planSha256": "d2fd0928ab09effbc1bc730448745bf4cf7ea77008c1e70124821d3108262366",
+  "family": "motion-storyboard@1",
+  "author": "Codex",
+  "layout": {
+    "counts": {},
+    "hiddenPages": []
+  },
+  "consistency": "Supplement both CH-13 hatching pages. Keep their evening cottage threshold, opaque round spiral egg, eight alternating felt petals joined at the base, raised braided cords and seed stitches. D-155 governs the new sequence in place of the three warming taps. Until the edge lifts, exclude all faces, ears, shadows of anatomy, family colours, tail shapes and family-specific movement. Match sage and butter felt with pale stitches and a soft amber edge. Separate cloth and cord relief, stitch map, palm occlusion, two independent masked lights and contact shadow. Keep the fibres visible at peak light. Use the approved coat, seams, eye glints and proportions for each first step. Keep a clear pocket beneath the lifted lip and air between mitten thumbs and shell. Seven lobes bend independently around the common base. The eighth stays pinned by a hidden grip. Show the release only after reveal. Check ear, frill, limb and tail paths clear of cords. No later growth, buds or wings.",
+  "swatches": {
+    "studies.materials.swatch-1": {
+      "name": "Sage",
+      "hex": "#95A370",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "studies.materials.swatch-2": {
+      "name": "Butter",
+      "hex": "#F2C267",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "studies.materials.swatch-3": {
+      "name": "Cord",
+      "hex": "#F6DBA0",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "studies.materials.swatch-4": {
+      "name": "Seed",
+      "hex": "#FFF1CD",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "studies.materials.swatch-5": {
+      "name": "Sky",
+      "hex": "#29304F",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "studies.materials.swatch-6": {
+      "name": "Wood",
+      "hex": "#A26140",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "studies.materials.swatch-7": {
+      "name": "Rose",
+      "hex": "#DB8780",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "studies.materials.swatch-8": {
+      "name": "Shadow",
+      "hex": "#573D44",
+      "valueSource": "Proposed print key only. Match the attached art."
+    }
+  },
+  "references": [
+    {
+      "id": "ref1",
+      "path": "concept-art/companions/CH-13-hatching-r01.png",
+      "role": "CH 13 hatching r01",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/companions/CH-13-hatching-r01-page-2.png",
+      "role": "CH 13 hatching r01 page 2",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "CH 10 player base and skin tones",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "CH 10 identity turnaround r01",
+      "required": true
+    },
+    {
+      "id": "ref5",
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "role": "CH 04 hatchling turnaround r01",
+      "required": true
+    },
+    {
+      "id": "ref6",
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "role": "CH 05 hatchling turnaround r01",
+      "required": true
+    },
+    {
+      "id": "ref7",
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "role": "CH 06 hatchling turnaround r01",
+      "required": true
+    },
+    {
+      "id": "ref8",
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "role": "CH 07 hatchling turnaround r01",
+      "required": true
+    }
+  ],
+  "text": {
+    "studies.header.title": "The egg answers",
+    "studies.header.kicker": "CH-13 · R01",
+    "studies.footer.status": "Concept only · awaiting approval",
+    "studies.sidebar.motion-text": "Hold · listen · let go",
+    "studies.sidebar.timing-text": "Player led. No countdown.",
+    "studies.sidebar.reduced-text": "Tap between held poses",
+    "studies.sidebar.sources-text": "D-155 and D-163 · CH-13 r01",
+    "studies.baseline.title": "TWO EYES UNDER A FELT PETAL",
+    "studies.states.title": "UNDER THE EDGE",
+    "studies.layers.title": "CONSTRUCTION",
+    "storyboard.beats-a.title": "THE HANDS",
+    "storyboard.beats-b.title": "FOUR FIRST STEPS",
+    "storyboard.alt-b.title": "THE FALL AND THE ANSWER",
+    "storyboard.timing.title": "THE FIRST MEETING"
+  },
+  "groups": {},
+  "panels": {
+    "studies.baseline.baseline": {
+      "mode": "generate",
+      "label": "Two eyes under a felt petal",
+      "required": true,
+      "subject": "Hero. At paw height, frame a gently arched felt edge, the lifted corner resting on a Deep mitten and two huge dark eyes looking straight back. Preserve CH-06 eye spacing and highlights. Hide muzzle and ears in the crop. Nothing competes with the eyes.",
+      "purpose": "Two eyes under a felt petal",
+      "from": "CH-13-egg-answers-r01 §01 Two eyes under a felt petal",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref7"
+      ]
+    },
+    "studies.states.state-1": {
+      "mode": "generate",
+      "label": "Seven open",
+      "required": true,
+      "subject": "Overhead key. Count lobes clockwise from twelve. One through seven lie open and eight folds back over the centre. Its underside conceals the occupant completely.",
+      "purpose": "Seven open",
+      "from": "CH-13-egg-answers-r01 §02 Seven open",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "studies.states.state-2": {
+      "mode": "generate",
+      "label": "Caught inside",
+      "required": true,
+      "subject": "Low profile. A thumb meets the cord. The lip tents slightly against resistance. No identifying detail yet.",
+      "purpose": "Caught inside",
+      "from": "CH-13-egg-answers-r01 §03 Caught inside",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "studies.states.state-3": {
+      "mode": "generate",
+      "label": "Mine",
+      "required": true,
+      "subject": "After the eye reveal, the cream bunny backs away gripping petal eight. Its tip trails on the ground. Keep the seven at the base.",
+      "purpose": "Mine",
+      "from": "CH-13-egg-answers-r01 §04 Mine",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref7"
+      ]
+    },
+    "studies.states.state-4": {
+      "mode": "generate",
+      "label": "Root release",
+      "required": true,
+      "subject": "Enlarged side section after reveal. Show the loop seated and slipped, with intact bound edges ready to sew. Keep any engineering marks outside the scene.",
+      "purpose": "Root release",
+      "from": "CH-13-egg-answers-r01 §05 Root release",
+      "references": [
+        "ref1"
+      ]
+    },
+    "studies.layers.layer-1": {
+      "mode": "generate",
+      "label": "Closed shell",
+      "required": true,
+      "subject": "Matched front, profile, rear and three-quarter strip on one ground line. Continue the spiral behind the egg. No cracks or peepholes.",
+      "purpose": "Closed shell",
+      "from": "CH-13-egg-answers-r01 §06 Closed shell",
+      "references": [
+        "ref1"
+      ]
+    },
+    "studies.layers.layer-2": {
+      "mode": "generate",
+      "label": "Palm gap",
+      "required": true,
+      "subject": "Open technical view with removable hands, cord clearance and no creature. Show thumb in front, supporting palm behind.",
+      "purpose": "Palm gap",
+      "from": "CH-13-egg-answers-r01 §07 Palm gap",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "studies.layers.layer-3": {
+      "mode": "generate",
+      "label": "Twin lights",
+      "required": true,
+      "subject": "Compare off, left only, right only and together through the same cloth. Use position and brightness to distinguish matching star colours.",
+      "purpose": "Twin lights",
+      "from": "CH-13-egg-answers-r01 §08 Twin lights",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "studies.layers.layer-4": {
+      "mode": "generate",
+      "label": "Shared scale",
+      "required": true,
+      "subject": "Line up the open flower, four seated Hatchlings and player shoe on one baseline. Respect the bunny ears and the axolotl’s lateral span.",
+      "purpose": "Shared scale",
+      "from": "CH-13-egg-answers-r01 §09 Shared scale",
+      "references": [
+        "ref1",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7",
+        "ref8"
+      ]
+    },
+    "storyboard.beats-a.beat-1": {
+      "mode": "generate",
+      "label": "Hold",
+      "required": true,
+      "subject": "Closed egg sits motionless between Deep hands. Ground it with a soft shadow. Keep the silhouette centred against the cottage door.",
+      "purpose": "Hold",
+      "from": "CH-13-egg-answers-r01 §10 Hold",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "storyboard.beats-a.beat-2": {
+      "mode": "generate",
+      "label": "Lean",
+      "required": true,
+      "subject": "Tip toward the supporting palm. Show weight compressing felt at just one contact. Keep the other hand close.",
+      "purpose": "Lean",
+      "from": "CH-13-egg-answers-r01 §11 Lean",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "storyboard.beats-a.beat-3": {
+      "mode": "generate",
+      "label": "Listen",
+      "required": true,
+      "subject": "Matched exposures A, B, Together. Left and right glows first land out of step and then crest together. No audio needed.",
+      "purpose": "Listen",
+      "from": "CH-13-egg-answers-r01 §12 Listen",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "storyboard.beats-a.beat-4": {
+      "mode": "generate",
+      "label": "Let go",
+      "required": true,
+      "subject": "Two successive poses on the same doorstep. Hands retreat, then the whole egg makes a tiny shuffle after them. End at Seven open on page one.",
+      "purpose": "Let go",
+      "from": "CH-13-egg-answers-r01 §13 Let go",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "storyboard.beats-b.beat-1": {
+      "mode": "generate",
+      "label": "Fox",
+      "required": true,
+      "subject": "Apricot fox turns in surprise as his own cream-tipped tail curls into sight. Keep the dragged felt by his paws.",
+      "purpose": "Fox",
+      "from": "CH-13-egg-answers-r01 §14 Fox",
+      "references": [
+        "ref1",
+        "ref5"
+      ]
+    },
+    "storyboard.beats-b.beat-2": {
+      "mode": "generate",
+      "label": "Bear",
+      "required": true,
+      "subject": "Honey bear lands squarely on its bottom and settles, round ears apart and feet forward. The loose petal crumples beside it.",
+      "purpose": "Bear",
+      "from": "CH-13-egg-answers-r01 §15 Bear",
+      "references": [
+        "ref1",
+        "ref6"
+      ]
+    },
+    "storyboard.beats-b.beat-3": {
+      "mode": "generate",
+      "label": "Bunny",
+      "required": true,
+      "subject": "The long-eared bunny hops clean past the waiting shoe. Give the trailing petal room behind both feet.",
+      "purpose": "Bunny",
+      "from": "CH-13-egg-answers-r01 §16 Bunny",
+      "references": [
+        "ref1",
+        "ref4",
+        "ref7"
+      ]
+    },
+    "storyboard.beats-b.beat-4": {
+      "mode": "generate",
+      "label": "Axolotl",
+      "required": true,
+      "subject": "Pink axolotl slides belly first beyond the rim with all frills clear, its tail still following the curve of the petal.",
+      "purpose": "Axolotl",
+      "from": "CH-13-egg-answers-r01 §17 Axolotl",
+      "references": [
+        "ref1",
+        "ref8"
+      ]
+    },
+    "storyboard.alt-a.still-1": {
+      "mode": "generate",
+      "label": "Quiet hands",
+      "required": true,
+      "subject": "Tap through still contact, a held pair of lights and the withdrawn hands. Use steady lights without pulses, wobble or tracking.",
+      "purpose": "Quiet hands",
+      "from": "CH-13-egg-answers-r01 §18 Quiet hands",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "storyboard.alt-a.still-2": {
+      "mode": "generate",
+      "label": "Quiet reveal",
+      "required": true,
+      "subject": "Cut between seven open, the same lifted edge with eyes and the final seated pose. No camera move, hop or flash. Preserve tap pacing.",
+      "purpose": "Quiet reveal",
+      "from": "CH-13-egg-answers-r01 §19 Quiet reveal",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref4",
+        "ref7"
+      ]
+    },
+    "storyboard.alt-b.cue-1": {
+      "mode": "generate",
+      "label": "Side by side",
+      "required": true,
+      "subject": "Conjunction. Equal trails descend together from the close pair, maintaining a narrow gap to landing.",
+      "purpose": "Side by side",
+      "from": "CH-13-egg-answers-r01 §20 Side by side",
+      "references": [
+        "ref2"
+      ]
+    },
+    "storyboard.alt-b.cue-2": {
+      "mode": "generate",
+      "label": "Wait for me",
+      "required": true,
+      "subject": "Square. One star drops ahead and stops. The second catches up. Match the landing position of the pair.",
+      "purpose": "Wait for me",
+      "from": "CH-13-egg-answers-r01 §21 Wait for me",
+      "references": [
+        "ref2"
+      ]
+    },
+    "storyboard.alt-b.cue-3": {
+      "mode": "generate",
+      "label": "Two replies",
+      "required": true,
+      "subject": "Separate samples with Very light hands. Knock twice in two discrete contact poses. In the other sample shift weight left then right. Neither predicts family. Use the symbolic contact if uncertain.",
+      "purpose": "Two replies",
+      "from": "CH-13-egg-answers-r01 §22 Two replies",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "storyboard.timing.timing": {
+      "mode": "generate",
+      "label": "On your foot",
+      "required": true,
+      "subject": "The bunny comes back to sit on the toe, still clutching the petal. Leave clear sky for the synthetic name Pip in stars. One small star arrives late. Hold the final still until acknowledged.",
+      "purpose": "On your foot",
+      "from": "CH-13-egg-answers-r01 §23 On your foot",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref4",
+        "ref7"
+      ]
+    }
+  },
+  "open": []
+}
