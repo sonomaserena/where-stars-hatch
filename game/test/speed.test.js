@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { speedChoices, speedStop, sampling } from '../src/core/speed.js';
+import { speedChoices, speedStop, sampling, launchLine, lapChange } from '../src/core/speed.js';
 import { createTiming } from '../src/core/timing.js';
 
 test('garden repeat starts clean and follows the same six seconds', () => {
@@ -43,4 +43,19 @@ test('slow windows extend to eight frames or the deadline and peeking preserves 
   for (let i = 0; i < 4; i++) timing.push(0.16);
   assert.ok(!sampling(1280, timing.frames));
   assert.equal(timing.take().frames, 8);
+});
+
+test('only compare garden laps at a matching, steady size', () => {
+  const a = { width: 750, height: 1094, changes: 0 }, b = { ...a, changes: 3 };
+  const compare = (...sizes) => lapChange({ fps: 12.5 }, { fps: 20.5 }, ...sizes);
+  assert.match(compare(a, b, b), /8.0 fps/);
+  assert.doesNotMatch(compare(a, b, { ...b, changes: 5 }), /fps/);
+  assert.doesNotMatch(compare({ ...a, changed: true }, b, b), /fps/);
+  const small = { ...b, width: 525, height: 765 };
+  assert.doesNotMatch(compare(a, small, small), /fps/);
+});
+
+test('startup report includes only known timing milestones', () => {
+  assert.equal(launchLine({ playerReady: 950, birth: 123, dollReady: 250 }, 1000),
+    'Milliseconds from reload: dollReady 250, playerReady 950, walk 1000');
 });

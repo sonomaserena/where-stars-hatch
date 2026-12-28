@@ -106,24 +106,29 @@ Step 1 from main 1fe5f3b3. Hosted game-f6f5043b95 and the repository change chec
 - The report records play time before launch, setup, drawing sizes, changes of scale, comparisons, hitches and graphics memory. It leaves out personal history. Use this report instead of Results and questions.
 - On a separate cool start, Long speed test adds the Gardener, Juniper and the actual Nest visit. Check sleeve and face before the visit, after leaving (marmalade lasts that evening), and after resetting the garden. Both tests are also in Test room → More.
 
-Stop for the phone report. No iPhone measurements of this build yet. Compare builds only if the new baseline warrants it.
+## Winter baseline and next steps
+
+December 28, 2026. Serena supplied both winter reports from game-f6f5043b95 (14926958). Same iPhone, iOS 18.7. The long test hit the model timeout. Use it as supporting evidence only. Both reported zero errors. Initial temperature and Low Power Mode unknown.
+
+| Measurement | Short | Long (incomplete) |
+| --- | ---: | ---: |
+| First picture after reload | 39.69 s | 31.68 s |
+| First six seconds, full size | 11.0 fps | 12.5 fps |
+| Garden walk, full size | 13.0 fps | 11.4 fps |
+| Planet | 57.8 fps | 59.0 fps |
+| Cottage visits | 16.5 / 20.1 fps | 21.4 / 20.9 fps |
+| Repeat | 24.5 fps at 70% | 20.5 fps at 100% |
+
+The short repeat drew about half the pixels. The long repeat improved at the same size after loading. Neither proves overheating. Memory settled at 411 MB after both cottage visits. First door took 1.83–1.88 s, second 0.38–0.40 s. Gardener 20.7, Juniper 19.7, Nest 23 fps. Both marmalade marks were off during the slow walk and both cottage visits, on after the Nest and off after reset. That makes drawing the marks an unlikely cause. The cost of the Nest itself hasn't been isolated.
 
 ## Order
 
-Serena set step 1 on December 27, 2026. The people and the roof, the old steps 1 and 2, have had their first pass (above).
+1. **First batch, game-9bbf332fac from cbc3e8c5.** The first logged scale changes came at 65 and 59 seconds. During preparation a failed trial could block scaling until a scene change. No pre-walk scale history was recorded to prove that happened here. Below 25 fps the game can now test the existing 70% step against the original baseline if 85% falls short, and retry once after two slow windows. Keep the 7% benefit requirement and restore the previous setting otherwise. No new drawing sizes or art changes. Hosted downloads now decompress as they arrive. The test rechecks the cottage, player and warmed Angler after fetching Planet, allows up to 15 more seconds, names anything missing and keeps an incomplete flag. It lists startup milestones and withholds the repeat difference at mismatched sizes.
+2. **Next phone check.** Run just the two-minute test as above. Compare first picture, walk median and slowest 5%, both door times, scale changes, and steady repeats. Check for distracting softness or size changes. Aim for typical frames at or below 33.3 ms in each scene and fewer frames above 34 ms. Keep the long route for validating a promising change on a separate cool start.
+3. **Loading and stalls.** Use the new milestones to separate waiting for files from building the scene. Trace the biggest pauses against model preparation and the first room entry. Check a same-size garden with loading finished before comparing the builds on either side of the Nest and marmalade changes. Keep historical builds local for diagnosis.
+4. **Sustained drawing cost.** At the garden stop omitting people saved 14–20.5 ms across four samples. Individual results varied. Measure hidden work first. Indoors half resolution saved 12.5–16.5 ms and omitting the shell saved 4.5–11.5 ms. Check covered wall and roof pixels before changing materials. Never add these overlapping savings. Keep Planet, hair, shadows and resident detail intact unless new evidence warrants a comparison.
 
-1. **Update the two-minute test,** before her cool-phone run, so that run is the new starting point. Keep the walk, the look from far away and both cottage visits as they are, so old and new numbers can be compared. The test is `startTest` in `game/src/app/main.js`.
-   - **Tell heat from a slow game.** Repeat a short stretch of the garden at the very end. If the garden has slowed by then, heat is a likely reason. A web page can't read the phone's temperature.
-   - **Don't give up when it's slow.** Each comparison lasts 0.6 s, which is three or four pictures at the cottage's worst. Wait for enough pictures instead, with a sensible limit.
-   - **Start from the same place.** Same spot, season and hour every time, then put back everything of hers as it was. The test must never change her saved garden.
-   - **Say more in the report.** How long she had been playing before the test, and how finely the game was drawing at each stop, not only at the end.
-   - **A speed report of its own to copy,** without births, companion or evenings, so it's safe in this public repository.
-   - **A separate, longer test** for the inside of the Nest, the Gardener and Juniper. It also checks that the marmalade is really off in the garden and cottage. The everyday test stays short.
-2. **Serena's cool-phone run,** then the comparison across the Nest and marmalade builds if it's still slow.
-3. **The long stop while loading.**
-4. **People and the cottage again,** wherever the new numbers point. Loose fibres and fuzz go first, never hair.
-
-Do one, then stop for Serena's phone. Only her phone can give a frame rate: cloud Chromium draws in software. Batch the changes for each phone run.
+**Local checks.** Both builds compiled. The repository change check passed (build plan, gate, meadow, pace, speed and voice). A Node check fed the hosted loader all 180 assets in chunks and matched every unpacked SHA-256 against the manifest. Phone performance pending.
 
 ## Rules that matter here
 

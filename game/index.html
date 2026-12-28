@@ -574,7 +574,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   // one way to read every asset, wherever it travels: inside this page (the private test page) or as its
   // own file beside it (the hosted build, D-034). Gives the bytes as they were before packing.
   const manifestEl = document.getElementById('manifest'), manifest = manifestEl && JSON.parse(manifestEl.textContent);
-  const gunzip = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const gunzip = async stream => new Uint8Array(await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const unshuffle = s => {   // undo the byte-plane shuffle build.mjs applies to models before compressing
     const m = Math.floor(s.length / 4), out = new Uint8Array(s.length);
     for (let k = 0; k < 4; k++) { const plane = s.subarray(k * m, (k + 1) * m); for (let i = 0; i < m; i++) out[i * 4 + k] = plane[i]; }
@@ -585,19 +585,20 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   window.__asset = id => kept[id] ||= read(id).then(a => { if (a.bytes.length > 1e6) delete kept[id]; return a; }, err => { delete kept[id]; throw err; });
   window.__asset.forget = () => { for (const id in kept) delete kept[id]; };      // everybody's in (D-152)
   const read = async id => {
-    let meta, gz;
+    let meta, stream;
     if (manifest) {
       meta = manifest.assets[id];
       if (!meta) throw new Error(id + ' is missing from this build');
       const r = await fetch(meta.url);
       if (!r.ok) throw new Error(id + ' could not be fetched (' + r.status + ')');
-      gz = new Uint8Array(await r.arrayBuffer());
+      // Inflate as bytes arrive instead of buffering and copying the whole download.
+      stream = r.body || new Blob([await r.arrayBuffer()]).stream();
     } else {
       const el = await arrived(id);
       meta = { ...el.dataset };
-      gz = fromBase85(el.textContent.trim(), +el.dataset.gz);
+      stream = new Blob([fromBase85(el.textContent.trim(), +el.dataset.gz)]).stream();
     }
-    const bytes = await gunzip(gz);
+    const bytes = await gunzip(stream);
     return { bytes: +meta.shuffled ? unshuffle(bytes) : bytes, meta };
   };
   const fail = text => { const e = document.getElementById('error'); e.hidden = false; e.textContent = text; document.getElementById('loading-text').textContent = 'This did not start: ' + text; };
@@ -607,7 +608,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     try {
       if (manifest) { await import(new URL(manifest.code, location.href).href); return; }
       const el = await arrived('code-game');
-      const code = new TextDecoder().decode(await gunzip(fromBase85(el.textContent.trim(), +el.dataset.gz)));
+      const code = new TextDecoder().decode(await gunzip(new Blob([fromBase85(el.textContent.trim(), +el.dataset.gz)]).stream()));
       try { await import(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))); }
       catch (e) { const s = document.createElement('script'); s.type = 'module'; s.textContent = code; document.head.append(s); }
     } catch (e) { fail('Could not unpack the game: ' + e.message); }

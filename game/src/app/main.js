@@ -48,7 +48,7 @@ import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
 import { growing } from '../core/moonGarden.js';
 import { toolAt, TOOLS } from '../core/gardener.js';
 import { HOLDS } from '../core/juniper.js';
-import { speedChoices, speedStop, sampling } from '../core/speed.js';
+import { speedChoices, speedStop, sampling, launchLine, lapChange } from '../core/speed.js';
 import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
 import { TEXTILES, assetOf, filesOf } from '../look/textileRegistry.js';
@@ -405,6 +405,7 @@ let sceneTris = 0, dollTris = 0, dollInfo = null, creatureInfo = 'placeholder';
 async function readyCreature(family, stage, look = lookNow()) {
   const m = modelFor(family, stage), b = await creatureFile(m.key);
   if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + m.key + ' file ' + b.check);
+  if (!T.firstFrame) mark('creatureFiles');
   const prep = prepareCreature(b.bytes, family, look, m.stage);
   const c = await R.loadCreature(prep.glb, prep); c.show(false);
   return { c, prep, b, family };
@@ -1687,7 +1688,7 @@ async function runSpeed() {
   const detail = (label, result) => {
     const { width, height } = R.stats();
     if (!result) missing = true;
-    notes.push(line(label, result) + ' · ' + width + ' × ' + height + ' at ' + Math.round(100 * pace.fine) + '%');
+    notes.push(line(label, result) + ' · ending at ' + width + ' × ' + height + ' at ' + Math.round(100 * pace.fine) + '%');
   };
   const reset = place => {
     ({ game, garden } = speedStop(place, { reducedMotion: reduced(), stroll: HER.STROLL }));
@@ -1706,16 +1707,26 @@ async function runSpeed() {
   };
   $('game').inert = true;
   await pictured;
-  if (!await waitFor(() => parts.cottage && T.anglerReady && T.playerReady, 25)) {
-    skipped('Some models were still loading at the start.');
-  }
+  const pending = () => [
+    !parts.cottage && 'cottage', !T.playerReady && 'player',
+    (!T.anglerReady || !parts.angler.whole()) && 'Angler'
+  ].filter(Boolean);
+  await waitFor(() => !pending().length, 25);
   // Fetch Planet before the clock starts.
   if (far) {
     const word = setTimeout(() => showCaption('A few pictures to fetch first. Then the walk begins.'), 700);
     try { await Promise.race([far.fetch().catch(() => {}), blink(40000)]); }
     finally { clearTimeout(word); }
   }
+  // Planet can take long enough for late models to finish. Check at the actual start.
+  if (!await waitFor(() => !pending().length, 15)) skipped('Still loading at walk start: ' + pending().join(', '));
   reset('garden');
+  const startSize = () => {
+    const { width, height } = R.stats();
+    return { width, height, changes: changes.length };
+  };
+  const firstSize = startSize(), walkStart = Math.round(performance.now());
+  let repeatSize;
   let firstLap = null, repeat = false;
   lastTest = lastFar = null; lastRooms = []; lastMemory = []; farShapes = 0; weigh('garden'); timing.open(); let t = 0, busy = false; const span = s => blink(s * 1000);
   // 0–12 s jog toward the dock, 12–20 s the camera circles, 20–25 s close-up, five seconds from far away, then twice into the cottage, up to the
@@ -1783,6 +1794,7 @@ async function runSpeed() {
       } else skipped('Nest visit unavailable');
     }
     reset('garden');
+    repeatSize = startSize();
     t = 0; repeat = true; busy = false; timing.open();
   };
   const over = failed => {
@@ -1792,7 +1804,8 @@ async function runSpeed() {
       'Where Stars Hatch · ' + (speed.long ? 'long' : 'short') + ' speed test · ' + BUILD_ID,
       R.name + ' ' + R.version + ' · ' + navigator.userAgent,
       innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · winter, dry, 18:00',
-      'Play before launch: ' + speed.seconds + ' s · preparation after reload: ' + Math.round(prepared) + ' s',
+      'Play before launch: ' + speed.seconds + ' s · first picture to walk: ' + (walkStart - T.firstFrame) + ' ms',
+      launchLine(T, walkStart),
       'First picture after reload: ' + T.firstFrame + ' ms · music ' + (audio.info().playing ? 'on' : 'off'),
       'Drawing scale changes since walk began: ' + (changes.join(', ') || 'none'),
       ...notes, costLine('Garden', lastCosts), costLine('Cottage', roomCosts),
@@ -1800,7 +1813,7 @@ async function runSpeed() {
       'Planet triangles: ' + farShapes, memoryLine(lastMemory),
       'Hitches (ms at seconds): ' + hitches.list.map(h => h.ms + ' at ' + h.at).join(', '),
       'Errors: ' + errors.length,
-      failed || interrupted || missing || !lastTest || !lastFar || lastRooms.length !== 2 ? 'Incomplete or interrupted. Please repeat.' : 'A slower repeat can suggest heat. Temperature is unavailable.'
+      interrupted ? 'Game left the foreground. Please repeat.' : failed || missing || !lastTest || !lastFar || lastRooms.length !== 2 ? 'Incomplete or interrupted. Please repeat.' : 'A slower repeat can suggest heat. Temperature is unavailable.'
     ];
     $('game').inert = false;
     $('report').textContent = report.join('\n');
@@ -1822,11 +1835,12 @@ async function runSpeed() {
         if (repeat) {
           const finalLap = timing.take();
           detail('Garden repeat, first six seconds', finalLap);
-          if (firstLap && finalLap) notes.push('Change from start: ' + (finalLap.fps - firstLap.fps).toFixed(1) + ' fps');
+          if (firstLap && finalLap) notes.push(lapChange(firstLap, finalLap, firstSize, repeatSize, startSize()));
           if (speed.long) jam('Fresh garden after Nest');
           over(false); return;
         }
         firstLap = timing.peek();
+        firstSize.changed = changes.length !== firstSize.changes;
         detail('Garden start, first six seconds', firstLap);
       }
       if (t < 12) inp.dir = game.testHeading(); else if (t < 20) game.turnCamera(dt * Math.PI * 2 / 8, 0); else if (t < 25) { if (game.camera.view !== 'closer') game.setView('closer'); }

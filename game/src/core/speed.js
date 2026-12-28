@@ -17,3 +17,19 @@ export function speedStop(start, options = {}) {
 
 // Keep fast phones on the original schedule. Bound even a stalled sample.
 export const sampling = (ms, frames) => ms < 600 || (frames < 8 && ms < 2400);
+
+// Only named milestones, never player data or the general diagnostic log.
+export function launchLine(marks, walk) {
+  const steps = ['titleShown', 'dollUnpacked', 'engineStart', 'worldReady', 'dollReady', 'creatureFiles',
+    'firstFrame', 'playerFiles', 'playerBuilt', 'playerReady', 'cottageReady', 'anglerReady', 'roomsReady', 'nestReady'];
+  return 'Milliseconds from reload: ' + steps.filter(key => Number.isFinite(marks[key]))
+    .map(key => key + ' ' + marks[key]).join(', ') + ', walk ' + walk;
+}
+
+export function lapChange(first, last, start, repeat, end) {
+  if (start.changed || repeat.changes !== end.changes || start.width !== repeat.width ||
+      start.height !== repeat.height || repeat.width !== end.width || repeat.height !== end.height) {
+    return 'Drawing size changed. Compare the two walks separately.';
+  }
+  return 'Change from start at the same drawing size: ' + (last.fps - first.fps).toFixed(1) + ' fps';
+}
