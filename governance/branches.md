@@ -96,6 +96,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/gallant-noether-w5903h` | `f7b83bedc915b2de8b62be6633a84b526f3ec69f` | 0 / 0 | Two-minute performance test notes | Tip already on main at `e89c425`. Retain until cleanup is authorised. |
 | `claude/pensive-dijkstra-206kya` | `b714167dc77698f40b79f24fe2d4f1f5bffe96e9` | 0 / 0 | Companion clips handoff | Tip already on main at `e89c425`. Retain until cleanup is authorised. |
 | `claude/relaxed-noether-axwzwz` | `8480eb6e14b6c203bd5a7b4f973040690545c35c` | 0 / 0 | Bear Bloom motion clips and notes | Tip already on main at `e89c425`. Retain until cleanup is authorised. |
+| `claude/bold-hypatia-rdbw9c` | (tip equals main) | 0 / 0 | Light copies of Mrs. Birdsong, the Gardener and Juniper (D-171, December 28, 2026); session branch required by the Claude Code cloud environment | The branch is pushed at the same commit as `main` and holds nothing main lacks. Retain until cleanup is authorized. |
 | `claude/great-pasteur-a3guh3` | (tip equals main) | 0 / 0 | Light dolls of the player and the Angler (D-171, December 28, 2026); session branch required by the Claude Code cloud environment | The branch is pushed at the same commit as `main` and holds nothing main lacks. Retain until cleanup is authorized. |
 
 ## Ongoing ownership

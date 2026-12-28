@@ -135,8 +135,8 @@
       "sha256": "9a50daf2aadf6c9af0eebe19ff9020ed91328ad76f6b2576a9622bafc056127c",
       "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-02-mrs-birdsong-motion-study-r01.mp4",
-      "state": "unchecked",
-      "note": "The light copy (D-171), made December 28, 2026, on a branch and waiting for Serena's yes. Pictures beside the full one: experiments/walking-copies/neighbours-*.jpg. The full model stays in assets/residents, and what follows is about that one, which matches. Serena, December 23, 2026, after pictures of her beside her first body: “Yes the new Birdsong can replace the one in game.” Her second body (D-103), made from her sheet the way the Angler was, and in every garden since that day. In the game, on her phone, the same day: “She looks great.” She hasn't said how smoothly the hill runs. Known differences from the sheet: her cuff turns back wider than drawn, and her knitting hands cover more of her needles than the first body's do."
+      "state": "matches",
+      "note": "The light copy (D-171). Serena, December 28, 2026, after pictures of it beside the full one (experiments/walking-copies/neighbours-*.jpg), said yes to the swap. The full model stays in assets/residents. Serena, December 23, 2026, after pictures of her beside her first body: “Yes the new Birdsong can replace the one in game.” Her second body (D-103), made from her sheet the way the Angler was, and in every garden since that day. In the game, on her phone, the same day: “She looks great.” She hasn't said how smoothly the hill runs. Known differences from the sheet: her cuff turns back wider than drawn, and her knitting hands cover more of her needles than the first body's do."
     },
     {
       "id": "button",
@@ -168,8 +168,8 @@
       "model": "assets/residents/light/gardener.glb",
       "sha256": "412d202bc0f2b1b8409e437af93cc89800d718dda126a5af0634b3d0d3a6b6f6",
       "target": "concept-art/characters/CH-17-identity-turnaround-r01.png",
-      "state": "unchecked",
-      "note": "The light copy (D-171), made December 28, 2026, on a branch and waiting for Serena's yes. Pictures beside the full one: experiments/walking-copies/neighbours-*.jpg. The full model stays in assets/residents, and what follows is about that one, which matches. Serena, on the look-dev page, December 26, 2026: “The Gardener is approved — she's lovely.” That was the look and the standing moves. On December 27, 2026, about the Gardener in the game: “The gardener was approved already I think it just wasn't written down”. Known differences from the sheet: soft ribs on the sweater where the sheet has braided stitches, and curls on the back of the head where the sheet has cloth."
+      "state": "matches",
+      "note": "The light copy (D-171). Serena, December 28, 2026, after pictures of it beside the full one (experiments/walking-copies/neighbours-*.jpg), said yes to the swap. The full model stays in assets/residents. Serena, on the look-dev page, December 26, 2026: “The Gardener is approved — she's lovely.” That was the look and the standing moves. On December 27, 2026, about the Gardener in the game: “The gardener was approved already I think it just wasn't written down”. Known differences from the sheet: soft ribs on the sweater where the sheet has braided stitches, and curls on the back of the head where the sheet has cloth."
     },
     {
       "id": "gardener-tools",
@@ -184,8 +184,8 @@
       "model": "assets/residents/light/juniper.glb",
       "sha256": "dfd4cd802c6a579bb1666267467e7ee3aebd6f326457ea1cf73f898904ccb038",
       "target": "concept-art/characters/CH-20-identity-turnaround-r01.png",
-      "state": "unchecked",
-      "note": "The light copy (D-171), made December 28, 2026, on a branch and waiting for Serena's yes. Pictures beside the full one: experiments/walking-copies/neighbours-*.jpg. The full model stays in assets/residents, and what follows is about that one, which matches. Serena, December 27, 2026, after seeing the look-dev room: “Juniper Round 1 approved.” That was the look, the faces and the standing moves. Later that day, on an iPhone: “Juniper approved in the game”. Known differences: going after the apple they stand on the ochre boot, where the sheet has the sage one, and the knee patches crease in deep bends. In the orchard the counting hand leans on the edge of the basket's little roof, where the sheet has it on a basket's rim, because the roof is in the way."
+      "state": "matches",
+      "note": "The light copy (D-171). Serena, December 28, 2026, after pictures of it beside the full one (experiments/walking-copies/neighbours-*.jpg), said yes to the swap. The full model stays in assets/residents. Serena, December 27, 2026, after seeing the look-dev room: “Juniper Round 1 approved.” That was the look, the faces and the standing moves. Later that day, on an iPhone: “Juniper approved in the game”. Known differences: going after the apple they stand on the ochre boot, where the sheet has the sage one, and the knee patches crease in deep bends. In the orchard the counting hand leans on the edge of the basket's little roof, where the sheet has it on a basket's rim, because the roof is in the way."
     },
     {
       "id": "juniper-twig",

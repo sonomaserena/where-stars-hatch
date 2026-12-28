@@ -227,7 +227,7 @@ The hair keeps more than the first walking copies did, because these are seen in
 - `tools/bake-light.mjs` makes the files, `core/shade.js` holds the shadow format, `render/shade.js` puts the shadow on.
 - **Phone run, game-2ce745ff0e, December 28.** iPhone, iOS 18.7.5, very hot, after 213 s of play with the full dolls. Marked incomplete because the Angler and cottage were still loading when the walk began. In the garden the typical frame went from 157 to 130 ms and from 174 to 128 ms with the copies, about 36 ms shorter. The slowest frames there overlap loading hitches. In the cottage the pairs were 64 / 65 and 117 / 128 ms, no gain, while the phone slowed by nearly half within the comparison. Walk 7.1 fps against 18.4 in the previous recorded run, first picture 58.6 s against 8.0, title 2.6 s against 0.75. The title comes before any doll loads, so the whole phone was already slow. Low Power Mode isn't known. Don't compare this run with cool ones.
 - **Cool phone run, game-4ea5e9f656, December 28.** See [the comparison](#cool-run-with-the-light-dolls).
-- **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. Serena said yes to the same treatment for Mrs. Birdsong, the Gardener and Juniper, in a fresh chat. Start at [the neighbours](#next-the-three-neighbours).
+- **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. Mrs. Birdsong, the Gardener and Juniper have since had [the same treatment](#light-neighbours).
 - **Found in passing, and older than this change:** a pretend garden that starts at the dock can log "The Nest: Cannot read properties of undefined (reading 'show')".
 
 ## Cool run with the light dolls
@@ -247,21 +247,28 @@ Percentages after the times are ending drawing size. The repeat is the fairest p
 
 **Loading got slower.** First picture 18.0 s against 8.0, then 32.9 s to walk against 14.6. Title was level at 0.69 s. The saved landscape was ready at 1.06 s, then everything waited for the stand-in doll (`doll`, 3.4 MB packed) until 11.03 s, against 4.13 before. That file didn't change. The new player's files followed 64 ms later, so they were probably already on the phone. Companion fibres took 3.2 s, against at most 1.3. Player files to built took 14.6 s against 8.1. Pauses of 4.3 s at the first picture and 5.8 s near cottageReady, moonGardenReady and roomsReady. Cause not found, and one run can't show whether it repeats. First question for a loading session: does the garden need the stand-in doll at all before opening, when the felt player replaces it?
 
-## Next: the three neighbours
+## Light neighbours
 
-Serena, December 28, 2026: “yes we should do the remaining residents but in a different chat.” Same treatment as D-171, for Mrs. Birdsong (`mrs-birdsong-r02`, not the older `mrs-birdsong`), the Gardener and Juniper.
+D-171, December 28, 2026 · 8.8. Mrs. Birdsong (`mrs-birdsong-r02`), the Gardener and Juniper. Serena saw full beside light and said yes. Not yet timed on her phone. Pictures: [Mrs. Birdsong](../experiments/walking-copies/neighbours-birdsong.jpg), [Gardener](../experiments/walking-copies/neighbours-gardener.jpg), [Juniper](../experiments/walking-copies/neighbours-juniper.jpg), [hats, knitting and telescope](../experiments/walking-copies/neighbours-garden-birdsong.jpg), [tools, twig and strap buttons](../experiments/walking-copies/neighbours-garden-gardener-juniper.jpg).
 
-| | Triangles now | File | Most of it |
+| | Triangles | Shadow | File |
 | --- | --- | --- | --- |
-| Mrs. Birdsong | 301,957 | 4.81 MB | loose wool 72,220 · honey yarn 44,538 · knit 33,406 · fuzz on it 29,536 |
-| Gardener | 311,341 | 4.82 MB | cloth 95,032 · loose wool 69,120 · hair 48,064 |
-| Juniper | 312,152 | 5.79 MB | hair 100,660 · loose wool 69,120 · cloth 31,404 · shoes 27,415 |
+| Mrs. Birdsong | 301,957 → 169,081 | 13,481 | 4.81 → 4.02 MB |
+| Gardener | 311,341 → 160,248 | 13,824 | 4.82 → 3.98 MB |
+| Juniper | 312,152 → 177,733 | 14,927 | 5.79 → 4.83 MB |
 
-1. Add the three names to `MODELS` in `game/tools/bake-light.mjs` and bake. All three skin files keep `bald` last, as the tool needs. Her “Fuzz.2 Honey yarn” would be dropped by the present rule and it's a sizeable part of her hair, so look at that first.
-2. Point their `RESIDENTS.files` entries in `game/build.mjs` at `light/`, with new hashes, and add a `KEY-shade` entry for each. Her four hat files stay as they are. Update their entries in `design/looks.json`.
-3. Add them to the list in `lightShadows()` in `game/src/app/main.js` and call it after each one is ready, as the Angler does.
-4. Compare full and light at the same angle and size, close to, front and back, with her in each season's hat. Check that Button still sits on it. Earlier faults to look for: pointed ends on ropes and braids, flattened coils, streaks and specks in cloth, an angular button, fibres gone thin. Tighten the setting for that cloth when one shows.
-5. Check greeting, sitting, blinking, her knitting and telescope, the Gardener's tools and paths, Juniper's twig and strap buttons. Extend `game/test/light-people.test.js`.
-6. The full models stay in `assets/residents/`. Show Serena the pictures and tell her in plain words what looks different.
+They keep more than the player and the Angler, because Serena asked for them to hold up right up close. What looks different: half the flyaway wool, a thinner haze on the knitting, and a few straighter edges on curls and folds with the camera very near.
 
-The short test's garden view has all three switched off, so its garden number may not move. Judge them where they stand, near the Nest, the Moon Garden and the orchard.
+What the older settings broke, and what `bake-light.mjs` does about it for these three (`NEIGHBOURS`):
+
+- White nicks where honey yarn meets silver, and under her collar. Each cloth is thinned alone, so every point on an open edge is now pinned.
+- A cream speck between two moons on the apron. Scraps of the picture up to 12 triangles are pinned, and the picture counts when points are chosen.
+- Curls like bent pipe. Hair is held to half the old distance.
+- Daylight at the top of her boot. Two triangles there are flat until she moves, and Draco throws flat ones away. They're put back with one corner 0.3 mm out (`gussets`).
+- Her turned cuff and its mend are hidden most of the time, so they stay out of the shadow list and cast their own when they're out.
+
+Checked in desktop Chromium, full beside light: every side close to, walking, sitting, greeting, kneeling and blinking, Button on all four hats, and each prop in hand. The short speed test's garden view has all three switched off, so its garden number may not move. Judge them near the Nest, the Moon Garden and the orchard.
+
+The Angler has 351 of those flat triangles in his cloth, all with corners that move almost together, and was baked without the pinning. Nothing has been seen wrong with him. Look there first if a nick ever shows.
+
+**Next for speed:** the slower loading, in a chat of its own. Its notes are in [the cool run](#cool-run-with-the-light-dolls).

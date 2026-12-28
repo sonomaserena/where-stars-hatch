@@ -1740,4 +1740,6 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 - A much shorter list of triangles over the same points casts the shadow.
 - There's nothing to choose any more, so the test room's switch is gone.
 
-[Pictures, counts and the phone check](handoff-speed.md#light-dolls).
+- **Later the same day:** Mrs. Birdsong, the Gardener and Juniper too. Serena said yes after seeing full beside light. They keep more than the first two, and edges where cloths meet are pinned.
+
+[Pictures, counts and the phone check](handoff-speed.md#light-dolls), and [the neighbours](handoff-speed.md#light-neighbours).
