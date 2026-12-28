@@ -140,12 +140,32 @@ Short / long seconds after reload to first picture 18.00 / 76.54 (baseline 39.69
 
 **Pass 2, game-79855e3b5e.** Local CPU profile put 38% of samples in path distance during world construction. Bound short-range searches, reuse grass distances and stop identical ground iterations. Hosted terrain and planting run in a worker alongside startup with local fallback. Skip repeated invisible camera draws for prepared resident pieces. No new scales or art changes. Compare first picture from reload, including work before engineStart. Check landscapeReady vs landscapeFallback. Timed hitches now include nearby activity, not proof of cause. Loose body wool and roof replace the two shade probes within the same test length. Check both samples against adjacent frames. The roof includes its attached ceiling, and wool excludes hair. Only request a short run first.
 
+## Pass 2 phone results and pass 3
+
+December 28, 2026. Serena, game-79855e3b5e (13e2ad80), same winter short route, iPhone Safari 18.7.5. Zero errors. She felt warming between choosing Test player hands and restarting for the short test. It cooled immediately and stayed cool through the run. No measured temperature or power mode. The slower second cottage visit alone cannot establish throttling.
+
+| Scene | fps (median / p95 ms) | Ending size | fps change vs pass 1 / original |
+| --- | --- | --- | --- |
+| Opening six seconds | 16.7 (49 / 126) | 637 × 929 | +7.5 / +5.7 |
+| Garden walk | 18.4 (45 / 86) | 525 × 765 | +4.4 / +5.4 |
+| Planet | 58.6 (17 / 17) | 525 × 765 | −0.2 / +0.8 |
+| Cottage first | 26.1 (40 / 51) | 525 × 765 | +6.2 / +9.6 |
+| Cottage second | 22.0 (47 / 51) | 525 × 765 | +0.8 / +1.9 |
+| Repeat six seconds | 27.3 (37 / 45) | 525 × 765 | +0.5 / +2.8 |
+
+85% at 2 s, 70% at 8 s, then steady. Walk median / p95 improved from 61 / 125 originally and 51 / 138 last time, but ending pixels were 49% of full size and 68% of pass 1’s ending size. Compare the 70% repeat and both 70% visits with pass 1 most directly. Loading and cache differ. Walk 93.2%, visits 56.9% / 93.1% and repeat 68.3% of frames missed 30 fps. Memory 335 → 405 → 440 → 411 MB, same peak and plateau.
+
+First picture 39.69 → 18.00 → 7.974 s across short runs. Title 0.746, decor 1.939, doll unpacked 4.134, landscapeReady and engineStart 4.541, world 4.696 (155 ms after engine start), doll ready 6.622, creature files 6.660. Player files 4.173 → built 12.232 → ready 13.273. Nest 18.662, Angler 20.131, cottage 21.877, walk 22.534 (14.56 after first picture vs 17.04), rooms 23.753. Doors 1.825 / 0.368 s remain close to both earlier runs. Opening hitch 1.119 s vs 1.65, player build 368 ms. Walk 400 / 1427 / 331 ms at 20 / 21 / 24 s near Birdsong, Button and Juniper, worst down from 2.13 s. Later 308 / 359 ms at 57 / 58 s and 574 ms indoors at 66 s. Nearby events suggest where to investigate, without assigning cause.
+
+People saved 15 / 15.5 ms (player 6 / 5, Angler 8 / 5), generated loose body wool −1 / −2, half resolution 1.5 / 3.5. Leave wool density alone. Cottage shell 12 / 22.5, roof with ceiling 13 / 10.5, furniture 7 / 7, ground 3 / 0.5, half resolution 11 / 16. Overlapping samples. No new visual approval.
+
+**Pass 3, game-c6e5669d36.** Button wool and yarn alone took about 250 ms together in a local Node sample. Hosted companions and Button now generate their original streams in a worker while the browser paints the texture. Button’s canvas strokes span frames. Local generation remains the fallback. Shared felt shading skips noise at zero grain weight and outside the possible snow transition, including on the roof. Same textures, scale rules, hair, geometry and shadow passes. The earlier wool test omitted only generated body fibres. At the same test length, isolate resident hair, the separate Loose wool material (coat fibres), knit fuzz and cutaway shingles. Compare each pair with its own full frames.
+
 ## Order
 
 1. **First batch, game-9bbf332fac from 482c87d0.** The first logged scale changes came at 65 and 59 seconds. During preparation a failed trial could block scaling until a scene change. No pre-walk scale history was recorded to prove that happened here. Below 25 fps the game can now test the existing 70% step against the original baseline if 85% falls short, and retry once after two slow windows. Keep the 7% benefit requirement and restore the previous setting otherwise. No new drawing sizes or art changes. Hosted downloads now decompress as they arrive. The test rechecks the cottage, player and warmed Angler after fetching Planet, allows up to 15 more seconds, names anything missing and keeps an incomplete flag. It lists startup milestones and withholds the repeat difference at mismatched sizes.
-2. **Next phone check, game-79855e3b5e.** Run just the two-minute test as above. Compare first picture, walk median and slowest 5%, both door times, scale changes, and steady repeats. Check for distracting softness or size changes. Aim for typical frames at or below 33.3 ms in each scene and fewer frames above 34 ms. Keep the long route for validating a promising change on a separate cool start.
-3. **Loading and stalls.** Use the new milestones to separate waiting for files from building the scene. Trace the biggest pauses against model preparation and the first room entry. Check a same-size garden with loading finished before comparing the builds on either side of the Nest and marmalade changes. Keep historical builds local for diagnosis.
-4. **Sustained drawing cost.** At the garden stop omitting people saved 14–20.5 ms across four samples. Individual results varied. Measure hidden work first. Indoors half resolution saved 12.5–16.5 ms and omitting the shell saved 4.5–11.5 ms. Check covered wall and roof pixels before changing materials. Never add these overlapping savings. Keep Planet, hair, shadows and resident detail intact unless new evidence warrants a comparison.
+2. **Next phone check, game-c6e5669d36.** One cool short run, recording and Low Power Mode off. Check creatureFibres / buttonFibres or fallback, first picture, time to walk, the 20–24 s hitch cluster, both doors and visits, repeat and drawing sizes. Check for pauses, softness or missing details. Use the long route only after a promising short run.
+3. **Sustained rendering.** Aim for typical frames ≤33.3 ms and fewer slow frames. Use matching probes to target hidden work first. Keep the approved look. Never add omission savings.
 
 **Pass 1 local checks.** Both builds compiled. The repository change check passed (build plan, gate, meadow, pace, speed and voice). A Node check fed the hosted loader all 180 assets in chunks and matched every unpacked SHA-256 against the manifest. See the phone follow-up above.
 

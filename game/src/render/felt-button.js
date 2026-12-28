@@ -5,15 +5,16 @@ import { bunnyCloth } from './felt-bunny.js';
 import { NF, DISC, EDGE, buttonWool, buttonYarn } from '../core/felt-button.js';
 
 // combed wool: rows of short fat locks lying in V's like loose knitting, matted over with fine strands
-function draw(g, S, rnd, wrap) {
-  for (let i = 0; i < 500; i++) { const r = 24 + rnd() * 44, l = rnd() < .5 ? 80 : 180; wrap(rnd() * S, rnd() * S, r, () => { const q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, `rgba(${l},${l},${l},.14)`); q.addColorStop(1, `rgba(${l},${l},${l},0)`); g.fillStyle = q; g.fillRect(-r, -r, 2 * r, 2 * r); }); }
+function* draw(g, S, rnd, wrap) {
+  for (let i = 0; i < 500; i++) { if (i === 250) yield; const r = 24 + rnd() * 44, l = rnd() < .5 ? 80 : 180; wrap(rnd() * S, rnd() * S, r, () => { const q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, `rgba(${l},${l},${l},.14)`); q.addColorStop(1, `rgba(${l},${l},${l},0)`); g.fillStyle = q; g.fillRect(-r, -r, 2 * r, 2 * r); }); }
+  yield;
   const cols = 14, rows = 12, w = S / cols, h = S / rows;
   for (let y = rows - 1; y >= 0; y--) for (let x = 0; x < cols; x++) {
     const m = x % 2 ? 1 : -1, cx = (x + .5) * w + (rnd() - .5) * w * .5, cy = (y + .5 + (x >> 1) % 2 * .5) * h + (rnd() - .5) * h * .45, a = m * (.42 + rnd() * .3), L = h * (.95 + rnd() * .5), W = w * (.40 + rnd() * .16);
     wrap(cx, cy, L * 1.2, () => { g.rotate(a); for (let s = 0; s < 7; s++) { const k = 1 - s / 7.6, l = Math.round(70 + 105 * Math.sin(s / 6 * 1.5)); g.fillStyle = `rgba(${l},${l},${l},.50)`; g.beginPath(); g.ellipse(0, 0, W * k, L * .62 * (k * .5 + .5), 0, 0, 7); g.fill(); }
       for (let s = 0; s < 9; s++) { const o = (rnd() - .5) * W * 1.7, l = rnd() < .55 ? 215 : 52; g.strokeStyle = `rgba(${l},${l},${l},.34)`; g.lineWidth = 1.2 + rnd() * 2; g.beginPath(); g.moveTo(o * .5, -L * .55); g.quadraticCurveTo(o * 1.5, 0, o * .4, L * .55); g.stroke(); } });
   }
-  for (let i = 0; i < 4200; i++) { const L = 26 + rnd() * 66, n = 7, st = L / n, l = rnd() < .5 ? 205 + rnd() * 50 : 34 + rnd() * 54, k = (rnd() - .5) * .8; let an = Math.PI / 2 + (rnd() - .5) * 2.6, px = 0, py = 0; const p = [[0, 0]]; for (let j = 0; j < n; j++) { an += k; px += Math.cos(an) * st; py += Math.sin(an) * st; p.push([px, py]); }
+  for (let i = 0; i < 4200; i++) { if (!(i % 700)) yield; const L = 26 + rnd() * 66, n = 7, st = L / n, l = rnd() < .5 ? 205 + rnd() * 50 : 34 + rnd() * 54, k = (rnd() - .5) * .8; let an = Math.PI / 2 + (rnd() - .5) * 2.6, px = 0, py = 0; const p = [[0, 0]]; for (let j = 0; j < n; j++) { an += k; px += Math.cos(an) * st; py += Math.sin(an) * st; p.push([px, py]); }
     const wd = 1 + rnd() * 1.9, al = .16 + rnd() * .22; wrap(rnd() * S, rnd() * S, L, () => { g.strokeStyle = `rgba(${l | 0},${l | 0},${l | 0},${al})`; g.lineWidth = wd; g.beginPath(); g.moveTo(0, 0); for (let j = 1; j < n; j++) g.quadraticCurveTo(p[j][0], p[j][1], (p[j][0] + p[j + 1][0]) / 2, (p[j][1] + p[j + 1][1]) / 2); g.stroke(); }); }
 }
 const LIGHT = { dim: '.86,.79,.76', bright: '1.05,1.045,1.03', under: '.90,.80,.76', crease: '.56,.36,.29', rim: '1.,.80,.68', edge: '.12' }, f3 = x => x.toFixed(3);

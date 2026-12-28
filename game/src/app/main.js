@@ -343,7 +343,7 @@ async function begin(g) {
   herself.then(() => buttonReady).then(async bytes => {
     if (!bytes || !parts.bird.live) return;
     while (!parts.bird.whole()) await new Promise(r => setTimeout(r, 50));   // he stands on her hat, so not before there's a hat
-    try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); R.stage.include(parts.button); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
+    try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, onFibres: ok => mark(ok ? 'buttonFibres' : 'buttonFallback'), scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); R.stage.include(parts.button); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
     catch (err) { console.error(err); errors.push('Button: ' + (err.message || err)); }
   });
   // the pond frog (WLD-005), once the Angler is settled. The simple one stands in only if its file can't be had
@@ -419,7 +419,7 @@ async function readyCreature(family, stage, look = lookNow()) {
   if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + m.key + ' file ' + b.check);
   if (!T.firstFrame) mark('creatureFiles');
   const prep = prepareCreature(b.bytes, family, look, m.stage);
-  const c = await R.loadCreature(prep.glb, prep); c.show(false);
+  const c = await R.loadCreature(prep.glb, { ...prep, onFibres: ok => { if (!T.firstFrame) mark(ok ? 'creatureFibres' : 'creatureFallback'); } }); c.show(false);
   return { c, prep, b, family };
 }
 function showCreature({ c, prep, b, family }, keepOld = false, look = lookNow()) {
@@ -1768,8 +1768,7 @@ async function runSpeed() {
     roomCosts = []; lastCosts = [];
     await span(1);
     peopleDrawn = R.gardenPeople();
-    const names = peopleDrawn.filter(p => p.enabled).map(p => p.name);
-    lastCosts = await measure(['people', ...names, 'loose wool', 'half resolution']);
+    lastCosts = await measure(['people', 'hair', 'coat fibres', 'knit fuzz', 'half resolution']);
     if (far) far.open({ clouds: false }); else game.setView('planet');
     for (let i = 0; i < 60 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // being put together
     if (far && !far.up) far.giveUp();
@@ -1782,7 +1781,7 @@ async function runSpeed() {
       detail('Cottage ' + visit + ' · door ' + Math.round(door) + ' ms', result);
       if (speed.long) jam('Cottage ' + visit);
       weigh('cottage, ' + visit + ' visit');
-      if (indoors && visit === 'first') roomCosts = await measure(['ground', 'furniture', 'shell', 'roof', 'half resolution']);
+      if (indoors && visit === 'first') roomCosts = await measure(['shingles', 'furniture', 'shell', 'roof', 'half resolution']);
       if (indoors) await leaveCottage(); await span(2); weigh('garden again');
     }
     if (speed.long) {

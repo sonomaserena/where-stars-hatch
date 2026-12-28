@@ -17,13 +17,21 @@ import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
 // matted wool: curly strands drawn over and over, then read back as height and slope
 const drawn = new Map();   // drawing it takes a phone a moment, so each is drawn once
-export function woolTile(S, draw = strands, height = slopes) {
+export function woolTile(S, draw, height) {
+  const steps = paintTile(S, draw, height);
+  let step;
+  do { step = steps.next(); } while (!step.done);
+  return step.value;
+}
+
+function* paintTile(S, draw = strands, height = slopes) {
   const kept = drawn.get(draw); if (kept?.S === S) return kept.d;
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
   g.fillStyle='rgb(128,128,128)';g.fillRect(0,0,S,S);g.lineCap='round';
   const wrap=(x,y,r,f)=>{for(const a of[-S,0,S])for(const b of[-S,0,S])if(x+a>-r&&x+a<S+r&&y+b>-r&&y+b<S+r){g.save();g.translate(x+a,y+b);f();g.restore()}};
-  draw(g,S,rnd,wrap);
+  const steps = draw(g,S,rnd,wrap);
+  if (steps) yield* steps;
   const d=g.getImageData(0,0,S,S).data;height(d,S);
   const out = new Uint8Array(d.buffer.slice(0)); drawn.set(draw, { S, d: out }); return out;}
 function slopes(d,S){
@@ -185,8 +193,18 @@ export function feltStudio(app, camera) {
       return { sky: world.sky, dir: world.sun, held: null, lamp };
     },
     // A kind can bring its own cloth (P.cloth), and a cloth can leave out loose wool or yarn: a small animal is only its coat.
-    build(fit) {
-      const P = fit.felt(), who = P.kind || 'axolotl', cloth = CLOTH[who] ??= P.cloth({ VERT, skin, air }), W = cloth.wool?.(P), Y = cloth.yarn?.(P), n = P.bones.length, mats = []; shared(who); const tex = tiles[who], strand = strandOf[who];
+    async prepareTile(kind) {
+      // Button arrives during play. Keep the same canvas, random stream and
+      // stroke order, but give the garden a frame between groups of strokes.
+      if (kind === 'button' && !tiles[kind]) {
+        for (const _ of paintTile(1024, CLOTH[kind].tile, CLOTH[kind].height)) {
+          await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+        }
+      }
+      shared(kind);
+    },
+    build(fit, fibres) {
+      const P = fit.felt(), who = P.kind || 'axolotl', cloth = CLOTH[who] ??= P.cloth({ VERT, skin, air }), W = fibres?.W ?? cloth.wool?.(P), Y = fibres?.Y ?? cloth.yarn?.(P), n = P.bones.length, mats = []; shared(who); const tex = tiles[who], strand = strandOf[who];
       const material = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => {
         const m = new ShaderMaterial({ uniqueName: 'felt-' + who + '-' + name + '-' + n, vertexGLSL, fragmentGLSL, attributes });
         if (o.blend) { m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE; }

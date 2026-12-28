@@ -1,3 +1,4 @@
+import { startWorker } from '../app/landscape.js';
 import { preparePlayer, warmResident } from './prepare-player.js';
 import { boundsFor, clipRanges } from './ranges.js';
 // The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
@@ -12,7 +13,7 @@ import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio, VERT, air } from './felt.js';
 import { sleeveJam, paintedJam } from './marmalade.js';
 import { feltSkin } from './felt-skin.js';
-import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
+import { feltYarn, BACK_LIGHT, roleOf } from './felt-yarn.js';
 import { actor } from './acting.js';
 import { meadowStudio } from './meadow.js';
 import { groveStudio } from './grove.js';
@@ -477,7 +478,17 @@ export function createRenderer(canvas, { lost } = {}) {
     },
     // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame
     async loadCreature(bytes, fit) {
-      if (fit.felt) return felt.build(fit);   // the felt axolotl draws herself (felt.js)
+      if (fit.felt) {
+        const parts = fit.felt(), kind = parts.kind || 'axolotl';
+        const send = !parts.cloth && kind !== 'frog' && typeof FIBRES_WORKER !== 'undefined' && startWorker(FIBRES_WORKER, 8000);
+        // Paint the seeded canvas on the original browser context while the
+        // worker makes geometry. Custom cloths keep their own generators.
+        const pending = send && send(parts);
+        if (pending) await felt.prepareTile(kind);
+        const fibres = pending ? await pending : null;
+        fit.onFibres?.(!!fibres);
+        return felt.build({ ...fit, felt: () => parts }, fibres);
+      }
       const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
       const asset = new Asset('creature', 'container', { url, filename: 'creature.glb' });
       app.assets.add(asset);
@@ -592,9 +603,12 @@ export function createRenderer(canvas, { lost } = {}) {
       else if (what === 'room shade') roomKey.light.shadowUpdateMode = SHADOWUPDATE_NONE;
       else if (gone) cam.layers = was.filter(id => !gone.includes(id));
       else if (what) {
-        const layers = what === 'loose wool' ? residents.map(r => r.layer) : [was.includes(roomLayer.id) ? roomLayer : land];
+        const layers = ['hair', 'coat fibres', 'knit fuzz'].includes(what) ? residents.map(r => r.layer) : [was.includes(roomLayer.id) ? roomLayer : land];
         const matches = mi => {
-          if (what === 'loose wool') return mi.node.name === 'felt wool';
+          if (what === 'hair') return roleOf(mi.material.name || '')?.startsWith('hair');
+          if (what === 'coat fibres') return mi.material.name === 'Loose wool';
+          if (what === 'knit fuzz') return /^Fuzz\.\d (Knit|Ribbing)$/.test(mi.material.name);
+          if (what === 'shingles') return mi.node.name === 'shinglesCut';
           if (what === 'roof') return house?.house && mi.node.isDescendantOf(house.house.parts.roof);
           return group(mi) === what;
         };

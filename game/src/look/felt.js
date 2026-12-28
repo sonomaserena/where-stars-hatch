@@ -43,7 +43,8 @@ void getEmission() {
   if (facing < 0.12) litArgs_worldNormal = normalize(litArgs_worldNormal + dViewDirW * (0.12 - facing));
   if (uMicroGrainStrength * uGrainTake > 0.0) {                                   // short fibres lying two ways, gone before they would shimmer
     highp vec3 q = vec3({STD_NORMAL_TEXTURE_UV} / uGrainTile, 0.37) * 95.0; float far = clamp(1.6 - length(fwidth(q)) * 1.1, 0.0, 1.0);
-    float n = folkNoise(vec3(q.x + q.y * 0.6, (q.y - q.x) * 0.22, q.z)) + folkNoise(vec3((q.x + q.z) * 0.22, q.y + q.z * 0.5, q.z - q.x) * 1.7) - 1.0;
+    float n = 0.0;
+    if (far > 0.0) n = folkNoise(vec3(q.x + q.y * 0.6, (q.y - q.x) * 0.22, q.z)) + folkNoise(vec3((q.x + q.z) * 0.22, q.y + q.z * 0.5, q.z - q.x) * 1.7) - 1.0;
     n *= uMicroGrainStrength * uGrainTake * far; litArgs_albedo *= 1.0 + n * 1.6; litArgs_gloss = clamp(litArgs_gloss - n * 0.25, 0.01, 1.0);
   }
   if (uFleck > 0.0) {                                                             // heathered wool: darker and lighter threads of the same dye, matted together. Mrs. Birdsong's own fibres, in the colour itself
@@ -61,8 +62,15 @@ void getEmission() {
   litArgs_albedo = mix(litArgs_albedo, litArgs_albedo * uSeasonTint, uSeasonTake);
   float wet = uRainWetness * uWetTake; litArgs_albedo *= 1.0 - ${f(LOOK.wetDark)} * wet; litArgs_gloss = min(litArgs_gloss + ${f(LOOK.wetGloss)} * wet, 0.95);
   if (uSnowAmount * uSnowTake > 0.0) {                                            // settles on what faces up, with a wandering edge
-    float edge = folkNoise(vPositionW * 5.0) * 0.6 + folkNoise(vPositionW * 17.0) * 0.4, up = dVertexNormalW.y * 0.7 + litArgs_worldNormal.y * 0.3;
-    float line = mix(1.35, 0.42, uSnowAmount * uSnowTake); dSnow = smoothstep(line, line + 0.22, up + (edge - 0.5) * 0.55);
+    float up = dVertexNormalW.y * 0.7 + litArgs_worldNormal.y * 0.3;
+    float line = mix(1.35, 0.42, uSnowAmount * uSnowTake);
+    // Noise lies in [0,1], so the edge can move by at most 0.275.
+    // Leave rounding room and keep implicit texture derivatives outside.
+    if (up > line + 0.50) dSnow = 1.0;
+    else if (up >= line - 0.28) {
+      float edge = folkNoise(vPositionW * 5.0) * 0.6 + folkNoise(vPositionW * 17.0) * 0.4;
+      dSnow = smoothstep(line, line + 0.22, up + (edge - 0.5) * 0.55);
+    }
     vec2 at = vPositionW.xz * 1.3; vec3 bump = texture2D(uSnowNormal, at).xyz * 2.0 - 1.0;
     litArgs_albedo = mix(litArgs_albedo, vec3(0.80, 0.83, 0.90), dSnow);
     litArgs_worldNormal = normalize(mix(litArgs_worldNormal, normalize(dVertexNormalW + vec3(bump.x, 0.0, -bump.y) * 0.7), dSnow));

@@ -163,10 +163,10 @@ mkdirSync(OUT + '/a', { recursive: true });
 const manifest = { assets: {} };
 const blocks = [];
 const end = id => `<i id="${id}-end" hidden></i>`;
-const landscape = HOSTED ? (await build({ entryPoints: ['src/app/landscape-worker.js'], bundle: true,
+const worker = async name => HOSTED ? (await build({ entryPoints: ['src/app/' + name + '-worker.js'], bundle: true,
   minify: true, format: 'iife', write: false, target: ['safari16'] })).outputFiles[0].text : '';
 const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
-  target: ['safari16'], legalComments: 'eof', define: { LANDSCAPE_WORKER: JSON.stringify(landscape), HEARTHSPEECH: JSON.stringify(hearthspeech), BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
+  target: ['safari16'], legalComments: 'eof', define: { LANDSCAPE_WORKER: JSON.stringify(await worker('landscape')), FIBRES_WORKER: JSON.stringify(await worker('fibres')), HEARTHSPEECH: JSON.stringify(hearthspeech), BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
 const codeBytes = Buffer.from(r.outputFiles[0].contents);
 // each asset: inline as base85 text in the single page, or as its own gzip file beside the hosted page
