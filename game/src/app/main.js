@@ -2,6 +2,7 @@
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
+import { readScenery, scheduleScenery } from '../platform/landscape-cache.js';
 import { startLandscape } from './landscape.js';
 import { plantMeadow } from '../core/meadow.js';
 import { openGrove } from '../core/grove.js';
@@ -210,12 +211,15 @@ async function begin(g) {
   $('start').hidden = true; $('loading').hidden = false;
   const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
   say('Unpacking the doll…', 30);
-  const prepare = startLandscape(LANDSCAPE_WORKER);
+  const cacheKey = HOST === 'web' ? [BUILD_ID, SEASON, HER.SEAT_FRONT] : null;
+  const cached = cacheKey && await readScenery(cacheKey);
+  if (cached) mark('landscapeCached');
+  const prepare = cached ? null : startLandscape(LANDSCAPE_WORKER);
   // Let the browser paint the loading screen and begin the doll download.
   await blink(0);
-  const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
+  const decor = cached?.decor ?? buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
   mark('decorReady');
-  const landscape = prepare?.(TREES, OBSTACLES).then(data => {
+  const landscape = (cached ? Promise.resolve(cached) : prepare?.(TREES, OBSTACLES))?.then(data => {
     if (data) mark('landscapeReady');
     return data;
   });
@@ -229,7 +233,8 @@ async function begin(g) {
   R = createRenderer($('scene'), { lost: startAgain });
   const terrain = prepared?.terrain ?? buildPlanet();
   R.meadow.ground(terrain, SEASON);
-  R.meadow.plant(prepared?.meadow ?? plantMeadow(), SEASON);
+  const meadow = prepared?.meadow ?? plantMeadow();
+  R.meadow.plant(meadow, SEASON);
   mossReady.then(b => b && R.mossOn(b)).catch(err => { console.error(err); errors.push('The moss: ' + (err.message || err)); });   // smooth felt until it comes
   cozyLayer = R.node(decor.cozy, 'glow');
   const plainChairs = R.node(decor.seats, 'lit'), plainHouse = R.node(decor.cottage, 'lit');
@@ -400,6 +405,7 @@ async function begin(g) {
   $('title').hidden = true;
   $('fps').hidden = !/[?&#]fps/.test(location.href);
   R.start(step);
+  if (cacheKey && !cached) scheduleScenery(pictured, mark, cacheKey, decor, terrain, meadow);
   sceneTris = (terrain.indices.length + decor.motes.indices.length + decor.cozy.indices.length + decor.festive.indices.length) / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
   dollTris = dollTriangles(doll.bytes);
   dollInfo = doll; doll.bytes = null;      // unpacked, and it's 10 MB

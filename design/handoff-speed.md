@@ -187,3 +187,13 @@ People saved 15 / 15.5 ms (player 6 / 5, Angler 8 / 5), generated loose body woo
 ## Keep the session small
 
 Follow the [shared usage rules](../AGENTS.md#keep-the-session-small). After each speed step, update this handoff and push it with the verified work. Suggest a fresh session for the next step.
+
+## Reuse the landscape on repeat visits
+
+December 28, 2026 · D-169 · 8.8. The hosted build checks one disposable IndexedDB record before starting the landscape worker. A match restores terrain, meadow, scenery meshes, trees, bushes, collision points, orchard links, signs and counts together. Changes to any build source, the season or the chair offset require generation again. Only a successful replacement evicts the previous record. The single-page build still generates locally. No birth, progress, settings or account data enters the cache.
+
+Look for `landscapeCached` in the short report on a hit. After generation, `landscapeWrite` and `landscapeStored` or `landscapeSkipped` describe the optional write after the first picture. A slow read falls back after 700 ms. A hidden page or less than 48 MiB estimated free origin quota skips the write. That margin allows space for the replacement and other data. The browser can evict the copy.
+
+The isolated lab measured 1,454 ms to generate and 59 ms to restore the winter landscape in desktop Chromium, medians of six. These cover only preparation. For phone timing compare the same build and season, one generated and one cached visit. Check first picture, time to walk, pauses around the write, signs, tree shaking and entry to the cottage. Keep the first-launch iPad graphics loss investigation separate. No change to drawing resolution, materials or resident routines.
+
+Local check for game-add2d94fa1. In a synthetic winter orchard visit in software-rendered Chromium (240 × 350, 1×), landscape ready after reload was 2,841 ms on generation and 601 ms on reuse. First frames were 8,791 and 8,815 ms respectively. This pair shows no first-picture improvement. Both had 118 trees and matching orchard links. Build, season and seat invalidation, transaction rollback, low quota and rejection of a malformed record passed in browser storage checks. No Apple hardware results yet.

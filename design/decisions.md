@@ -1721,3 +1721,7 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 **December 27, 2026. Founder decision.** Keep PlayCanvas. This amends [D-014](#d-014--playcanvas-as-the-production-engine-browser-first). We can spend effort on how the game looks, feels and runs on the phone without also making the renderer easy to replace. Use PlayCanvas directly for presentation wherever it helps. There is no requirement to fit it behind one file or maintain a second, generic way to do the same job.
 
 Keep game rules, content and saves in plain data and code that can run in Node. That makes them easy to test and keeps a garden independent of the drawing machinery. D-014's save protections stand. The browser remains the working build and [D-155](#d-155--the-egg-answers-and-apps-when-its-ready) leaves final distribution open. The [engine audit and handoff](handoff-playcanvas.md) explain where a change could help. No rewrite is planned.
+
+## D-169 · Keep a local copy of the landscape
+
+**December 28, 2026. Founder direction.** In the hosted game, reuse the last landscape when the build, season and seat placement match. The engine lab found that restoring a local copy took less time and temporary memory than rebuilding it in desktop Chromium, with no extra landscape download on the first visit. Keep the generator for a missing or unusable copy. The cache contains scenery only and can be discarded without touching a player's garden. [Checks and limits](handoff-speed.md#reuse-the-landscape-on-repeat-visits).
