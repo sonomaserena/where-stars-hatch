@@ -82,7 +82,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     if (options.length < 2) return el('small', 'This one moves in its own time.');
     const move = dir => { stop(); change({ [k]: nextValue(now, k, dir) }); };
     return row(el('strong', label), btn('‹', () => move(-1), null, 'Previous ' + label),
-      choose(label, options.map(([v,t]) => [v, k === 'hands' && v === 'repeat' ? 'Grip loop' : v || k === 'walking' ? t : 'Natural']), now[k], val => { stop(); change({ [k]: val }); }),
+      choose(label, options.map(([v,t]) => [v, k === 'hands' && v === 'repeat' ? 'Grip loop' : v ? t : 'Natural']), now[k], val => { stop(); change({ [k]: val }); }),
       btn('›', () => move(1), null, 'Next ' + label));
   }
   function guide(i) {
@@ -145,7 +145,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       panel.append(grid);
     } else {
       if (FEATURE) panel.append(row(btn(step >= 0 ? 'End checklist' : 'Test ' + FEATURE.title.toLowerCase(), () => step >= 0 ? guide(-1) : launch(FEATURE.start, true))));
-      panel.append(picker('walking'), el('small', 'You and the Angler. Off is how they are now.'));
+      panel.append(picker('walking'), el('small', 'You and the Angler. The first is the everyday game.'));
       panel.append(row(btn('Two-minute speed test', () => runSpeed(false)), btn('Long speed test', () => runSpeed(true))), el('p', SPEED_CHECK));
       panel.append(row(btn('All choices', () => advanced(now)), btn('Restart garden', () => launch(now))), row(btn('Back to my garden', leave)));
     }

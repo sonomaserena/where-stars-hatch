@@ -3,7 +3,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fingerprint, lighter, openWalking, packWalking, NEAR } from '../src/core/walking.js';
-import { versusLine } from '../src/core/timing.js';
 import { cleanChoices } from '../src/core/tryout.js';
 
 const dir = new URL('../../assets/residents/', import.meta.url), of = b => new DataView(b.buffer, b.byteOffset).getUint32(4, true);
@@ -29,9 +28,4 @@ test('light in ordinary play and full up close, with some give at the line', () 
   assert.equal(lighter(0.35, false), true); assert.equal(lighter(0.66, false), true); assert.equal(lighter(1.2, true), false);
   assert.equal(lighter(NEAR, true), true); assert.equal(lighter(NEAR, false), false);
 });
-test('off unless it’s chosen, and the report says which was quicker', () => {
-  assert.equal(cleanChoices({}).walking, '');
-  const r = median => ({ frames: 40, fps: 1000 / median, median, p95: median + 5 });
-  assert.match(versusLine('Garden', [r(40), r(42)], [r(30), r(32)]), /10\.0 ms shorter/); assert.match(versusLine('Garden', [r(30)], [r(33)]), /3\.0 ms longer/);
-  assert.match(versusLine('Garden', [null], [r(33)]), /too few/);
-});
+test('light is the everyday game, for old choices too', () => { assert.equal(cleanChoices({}).walking, 'far'); assert.equal(cleanChoices({ walking: '' }).walking, 'far'); assert.equal(cleanChoices({ walking: 'full' }).walking, 'full'); });

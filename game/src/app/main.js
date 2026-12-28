@@ -26,7 +26,7 @@ import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
 import { graphicsLog } from '../platform/graphics-log.js';
 import { createPace } from '../core/pace.js';
-import { compareCosts, costLine, versusLine, createTiming, createHitches, hitchLine, memoryLine } from '../core/timing.js';
+import { compareCosts, costLine, createTiming, createHitches, hitchLine, memoryLine } from '../core/timing.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
 import { gardenLayers, SEASONS } from '../core/seasons.mjs';
@@ -331,7 +331,7 @@ async function begin(g) {
       const him = await R.loadResident(files, { name: 'The Angler', sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
         looks: { hair2: { glow: [0.07, 0.032, 0.013], hollow: [0.30, 0.18, 0.10] }, hair: { glow: [0.40, 0.33, 0.22], hollow: [0.42, 0.28, 0.15] }, knit: { glow: [0.22, 0.20, 0.13], hollow: [0.22, 0.19, 0.10] } } });
       const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
-      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); if (TRY?.walking) await walkLight(TRY.walking).catch(console.error); retireSkin();
+      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); await walkLight(TRY?.walking).catch(console.error); retireSkin();
     } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
     spent(files); parts.due.angler = false;
   });
@@ -391,7 +391,7 @@ async function begin(g) {
         if (YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
         changeHair = key => you.dyeHair(YOU.hairColourOf(key)); changeHair(TRY.haircolour);
       }
-      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); you.grips = {}; parts.player = you; mark('playerReady'); if (TRY?.walking) await walkLight(TRY.walking).catch(console.error);
+      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); you.grips = {}; parts.player = you; mark('playerReady'); await walkLight(TRY?.walking).catch(console.error);
     } catch (err) { console.error(err); errors.push('Your new body: ' + (err.message || err)); }
   });
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
@@ -1779,9 +1779,6 @@ async function runSpeed() {
   }
   // Planet can take long enough for late models to finish. Check at the actual start.
   if (!await waitFor(() => !pending().length, 15)) skipped('Still loading at walk start: ' + pending().join(', '));
-  // Fetched and built now, so the comparisons later don't wait on it
-  const copies = await walkLight('far').catch(err => { console.error(err); return false; });
-  await walkLight('');
   reset('garden');
   const startSize = () => {
     const { width, height } = R.stats();
@@ -1810,15 +1807,6 @@ async function runSpeed() {
       });
     } finally { costing = false; }
   };
-  // The same view as it is now and with the walking copies, turn about, at one drawing size
-  const versus = async (place, seconds) => {
-    if (!copies) { skipped(place + ': walking copies unavailable'); return; }
-    costing = true; const runs = [[], []];
-    try {
-      for (let i = 0; i < 4; i++) { await walkLight(i & 1 ? 'always' : ''); await span(0.4); timing.open(); await span(seconds); runs[i & 1].push(timing.take()); }
-      notes.push(versusLine(place, ...runs));
-    } finally { await walkLight(''); costing = false; }
-  };
   const rest = async () => {
     lastTest = timing.take(); detail('Garden walk', lastTest);
     if (speed.long) jam('Garden');
@@ -1828,7 +1816,6 @@ async function runSpeed() {
     await span(1);
     peopleDrawn = R.gardenPeople();
     lastCosts = await measure(['people', 'half resolution']);
-    await versus('Garden', 4);
     if (far) far.open({ clouds: false }); else game.setView('planet');
     for (let i = 0; i < 60 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // being put together
     if (far && !far.up) far.giveUp();
@@ -1841,7 +1828,7 @@ async function runSpeed() {
       detail('Cottage ' + visit + ' · door ' + Math.round(door) + ' ms', result);
       if (speed.long) jam('Cottage ' + visit);
       weigh('cottage, ' + visit + ' visit');
-      if (indoors && visit === 'first') { await versus('Cottage', 3); roomCosts = await measure(['shingles', 'furniture', 'shell', 'roof', 'half resolution']); }
+      if (indoors && visit === 'first') roomCosts = await measure(['shingles', 'furniture', 'shell', 'roof', 'half resolution']);
       if (indoors) await leaveCottage(); await span(2); weigh('garden again');
     }
     if (speed.long) {
@@ -1988,9 +1975,10 @@ window.__wsh = { tryout: applyTrial, lookAtMoonGarden, NEST, HILL, errors, grass
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
-// You and the Angler with fewer triangles at walking distance (D-171). mode: '', 'far' or 'always'. True if anybody has a copy to wear
-async function walkLight(mode) {
+// You and the Angler with fewer triangles at walking distance (D-171). mode: 'far' for everyday, 'always' or 'full'. True if anybody has a copy to wear
+async function walkLight(mode = 'far') {
   if (HOST !== 'web') return false;
+  if (mode === 'full') mode = '';
   let any = false;
   const file = YOU.hairOf(parts.player?.style).file, you = parts.player?.grips && parts.player.walkLight ? ['walking-player' + (file ? '-bare' : ''), file && 'walking-' + file] : null;
   for (const [who, keys] of [[parts.player, you], [parts.angler, ['walking-angler']]]) {

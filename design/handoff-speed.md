@@ -208,7 +208,7 @@ Try Play Test once on the ninth-generation iPad. Check whether the garden appear
 
 ## Walking copies
 
-D-171, December 28, 2026 · 8.8. Built, off by default, awaiting the pictures and one phone run. [Side by side](../experiments/walking-copies/side-by-side.jpg).
+D-171, December 28, 2026 · 8.8. Accepted by Serena and on by default. [Side by side](../experiments/walking-copies/side-by-side.jpg) and [up close](../experiments/walking-copies/up-close.jpg).
 
 | Triangles in the model | Now | Walking copy | Shadow now | Shadow copy |
 | --- | --- | --- | --- | --- |
@@ -220,7 +220,9 @@ D-171, December 28, 2026 · 8.8. Built, off by default, awaiting the pictures an
 The felt fibres made at run time come on top. Desktop counts at 375 × 547, winter, dock, every pass added up: about 1.6 million triangles a frame now and about 770,000 with both copies. Garden, player alone: about 1.2 million and 800,000. Cottage: 534,000 and 258,000. These are counts, not timings.
 
 - `core/walking.js` holds the file format and the distance rule, `render/walking.js` swaps the lists. `lighter` measures how much of the screen's height they fill: walking about is 0.35, beside the Angler 0.65, and the full model returns at 0.75.
-- The lists download only when the switch or the speed test asks. That's 1.9 MB before compression with buns.
-- **Phone check:** open Speed in the live drawer and choose Two-minute speed test. The two "in turn" lines answer it. Then try Walking copies on "Lighter from a little way off" and look for popping, thin hair or missing shadows.
-- **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. If the phone run is good, Mrs. Birdsong, the Gardener and Juniper are next.
+- The lists download with the dolls. That's 1.9 MB before compression with buns.
+- **Phone run, game-2ce745ff0e, December 28.** iPhone, iOS 18.7.5, very hot, after 213 s of play with the full dolls. Marked incomplete because the Angler and cottage were still loading when the walk began. In the garden the typical frame went from 157 to 130 ms and from 174 to 128 ms with the copies, about 36 ms shorter. The slowest frames there overlap loading hitches. In the cottage the pairs were 64 / 65 and 117 / 128 ms, no gain, while the phone slowed by nearly half within the comparison. Walk 7.1 fps against 18.4 in the previous recorded run, first picture 58.6 s against 8.0, title 2.6 s against 0.75. The title comes before any doll loads, so the whole phone was already slow. Low Power Mode isn't known. Don't compare this run with cool ones.
+- **Next phone check:** one short run from cool, before any play, Low Power Mode off, on the build with the copies on.
+- **Replacing the full dolls:** the copies need 78,000 of the player's 221,000 points and 96,000 of the Angler's 279,000. Dropping the rest would make smaller files, quicker unpacking and less memory. It wouldn't draw fewer triangles at walking distance. The visible cost is up close, mainly rounder loc tips going slightly angular. Masters stay in the repository.
+- **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. Mrs. Birdsong, the Gardener and Juniper are next.
 - **Found in passing, and older than this change:** a pretend garden that starts at the dock can log "The Nest: Cannot read properties of undefined (reading 'show')".
