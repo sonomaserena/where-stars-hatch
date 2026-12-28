@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(HERE + '/../..'); R = ROOT + '/assets/residents'; V = ROOT + '/asset-foundry/felt-yarn-character/viewer'; out, plan = sys.argv[1], json.loads(sys.argv[2]); cols = int(sys.argv[3]) if len(sys.argv) > 3 else 4; hair = sys.argv[4] if len(sys.argv) > 4 else R
 D = tempfile.mkdtemp(prefix='hair-'); [shutil.copy(f'{R}/{f}', D) for f in ('player.glb', 'player-skin.bin', 'player-bare.glb', 'player-bare-skin.bin', 'player-scalp-skin.bin') if os.path.exists(f'{R}/{f}')]
-for s in ('afro', 'puffs', 'locs', 'braids', 'cornrows', 'crop'):
+for s in ('afro', 'puffs', 'locs', 'braids', 'cornrows', 'crop', 'curls', 'waves'):
     for f in (f'{hair}/{s}.glb', f'{hair}/player-hair-{s}.glb'):
         if os.path.exists(f): shutil.copy(f, f'{D}/{s}.glb')
 [shutil.copy(f'{V}/{f}', D) for f in ('felt-grain.webp', 'draco/draco_decoder_gltf.js', 'draco/draco_decoder_gltf.wasm')]

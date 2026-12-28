@@ -14,13 +14,13 @@ import { tmpdir } from 'node:os';
 import { packShade, fingerprint } from '../src/core/shade.js';
 
 const dir = new URL('../../assets/residents/', import.meta.url).pathname, out = dir + 'light/', weld = new URL('../../asset-foundry/felt-yarn-character/scripts/weld.py', import.meta.url).pathname;
-const MODELS = ['player', 'player-bare', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
+const MODELS = ['player', 'player-bare', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
 // how much of each cloth is kept, how far its surface may move as a share of its piece's size, and how much its roundness counts.
 // A loc is one thick rope, and its end shows corners first, so locs are held much closer than hair in small loops.
 // The fibres are what makes them wool, so they keep more of those too
 const LOCS = { 'Hair yarn': { ratio: 0.2, error: 0.0025, turn: 0.6 }, 'Loose wool': { strands: 0.7 } };
 // Hair that lies close to the head is looked at from close, with skin beside it, so its plaits and coils stay round.
-const NEAR = { 'player-hair-cornrows': { 'Hair yarn': { ratio: 0.4, error: 0.0032, turn: 0.6 } }, 'player-hair-crop': { 'Hair yarn': { ratio: 0.2, error: 0.006, turn: 0.6 } } };
+const NEAR = { 'player-hair-waves': LOCS, 'player-hair-cornrows': { 'Hair yarn': { ratio: 0.4, error: 0.0032, turn: 0.6 } }, 'player-hair-crop': { 'Hair yarn': { ratio: 0.2, error: 0.006, turn: 0.6 } } };
 const KEEP = [[/^Loose wool/, { strands: 0.3 }], [/^Fuzz\.2|^Fuzz\.\d Skin/, { none: true }], [/^Fuzz\.1/, { ratio: 0.3, error: 0.01 }],
   [/yarn$/, { ratio: 0.2, error: 0.005, turn: 0.5 }], [/^(Knit|Ribbing)$/, { ratio: 0.4, error: 0.003, turn: 0.6 }], [/^(Cloth|Shoe|Sage|Boot) felt$/, { ratio: 0.4, error: 0.002, turn: 1 }]];
 // The three neighbours are all seams: one yarn turns into another halfway down a plait, and a rib is sewn to its knitting. Each cloth is thinned
