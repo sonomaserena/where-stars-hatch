@@ -290,6 +290,8 @@ The gain can't be credited to the light neighbours alone. The phone was cooler, 
 - **Loading is still slow, a second time.** First picture 20.3 s, then 30.1 to walk. The wait for the stand-in doll repeated (landscape 2.29 s, doll 9.47). Companion fibres took 4.3 s and player files to built 18.7.
 - **Long pauses:** 3.7 s at the first picture, 3.3 s in the walk with birdsongReady the nearest event, 2.2 and 1.0 s on going into the Nest. Earlier builds also paused as people arrived, so this doesn't show the light copies caused it or rule it out.
 
+- **Poor signal.** Serena says her phone service is bad and things often freeze on it. That can lengthen loading, but it doesn't explain the frame rates or, by itself, the long pauses, since files arrive in the background. `dollUnpacked` counts downloading and unpacking together, so the report can't tell them apart. The player's files came 89 ms after the doll (64 ms last time), too fast for a download, so they were already on the phone. The doll probably was too, but that isn't shown. **First step for loading:** time downloading and unpacking separately, say whether each file came from the phone, and note Wi-Fi or mobile data.
+
 The short test isn't needed after this. It hides all three neighbours.
 
 **Next for speed:** loading, in a chat of its own. Start with the stand-in doll question in [the cool run](#cool-run-with-the-light-dolls), then the pause when Mrs. Birdsong arrives and the one at the Nest door. The cottage comes after.
