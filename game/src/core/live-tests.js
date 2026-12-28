@@ -4,18 +4,8 @@ import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
-export const FEATURE = {
-  id: 'locs-braids', title: 'Locs and box braids', tab: 'You',
-  start: cleanChoices({ season: 'autumn', place: 'garden', planting: 'fast', family: 'bunny', weather: 'dry', light: 'noon', skin: 'deep', hair: 'locs', haircolour: 'natural-black' }),
-  steps: [
-    { title: 'Locs. Tap yourself, Look closer, turn all the way round, pinch in.', patch: { hair: 'locs', haircolour: 'natural-black', skin: 'deep', light: 'noon' }, play: true },
-    { title: 'Dark brown. Run, stop, run back. Do they swing and settle?', patch: { haircolour: 'dark-brown' }, play: true },
-    { title: 'Box braids. Look closer: three strands, and gold at the ends.', patch: { hair: 'braids', haircolour: 'natural-black' }, play: true },
-    { title: 'Tap yourself on the page for the wave. Does the hair make room?', patch: { haircolour: 'dark-brown' }, play: true },
-    { title: 'Dusk, by the dock. Sit down. Can you still tell hair from skin?', place: 'dock', patch: { light: 'dusk' }, play: true },
-    { title: 'Very light skin, black locs, noon. Kneel to plant something.', place: 'garden', patch: { skin: 'very-light', hair: 'locs', haircolour: 'natural-black', light: 'noon' }, play: true },
-  ],
-};
+// Nothing is waiting for her now. The next feature puts { id, title, tab, start, steps } here.
+export const FEATURE = null;
 export const FOLK = {
   juniper: ['Juniper', 'orchard', 'juniperface'], gardener: ['Gardener', 'moongarden', 'gardenerface'],
   angler: ['Angler', 'dock'], frog: ['Pond frog', 'dock'], bird: ['Mrs. Birdsong', 'hill'], button: ['Button', 'hill'],

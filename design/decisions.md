@@ -1708,7 +1708,7 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 
 ## D-167 · Locs and box braids
 
-**December 28, 2026. Built for 2.18, batch 1. Serena hasn't accepted it on her phone yet.** Both are on [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), page 1. CH-14 has neither. [Beside the sheet](../experiments/player-yarn/look-locs-braids.jpg).
+**December 28, 2026. Built for 2.18, batch 1.** Accepted by Serena, December 28, 2026: "I already saw the locs and braids and approve." Both are on [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), page 1. CH-14 has neither. [Beside the sheet](../experiments/player-yarn/look-locs-braids.jpg).
 
 - **A loc is one thick rope of wool, rubbed until no direction is left in it,** with a round end and a slightly uneven width. It has a felt picture of its own. **A braid is three separate strands** that really go over and under each other, drawn in under a band, with a loose end below.
 - **Both grow in rows from a middle parting** and from the crown at the back, with lower rows showing between. Each loc or braid is moved aside until it's outside its neighbours and the head.

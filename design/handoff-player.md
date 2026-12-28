@@ -4,7 +4,7 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 [Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Done**: all four jobs are accepted. Serena confirmed this body in her private garden. The hair goes on in [2.18](#218--the-first-twelve-hairstyles). [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The current phone checklist is 2.18's, Locs and box braids, in `game/src/core/live-tests.js`. Replace it once she accepts them. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
+**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** No phone checklist is waiting: `FEATURE` in `game/src/core/live-tests.js` is null since she accepted the locs and box braids. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
 
 **Locks for all four jobs, and for 2.18** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
@@ -55,7 +55,7 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 
 ## 2.18 · The first twelve hairstyles
 
-**Batch 1, locs and box braids: built, waiting for Serena's phone check.** Built December 28, 2026 ([D-167](decisions.md#d-167--locs-and-box-braids)). **Not accepted until she says so.** [Beside CH-11](../experiments/player-yarn/look-locs-braids.jpg).
+**Batch 1, locs and box braids: done.** Built December 28, 2026 ([D-167](decisions.md#d-167--locs-and-box-braids)). Accepted by Serena, December 28, 2026: "I already saw the locs and braids and approve." [Beside CH-11](../experiments/player-yarn/look-locs-braids.jpg).
 
 - **How to make one:** [the workbench](../experiments/player-yarn/README.md#make-a-style). `hanging`, `part`, `Swing` and `wrap` in `hair.py` are ready for other hair that hangs. `swayHair` in `render/player-hair.js` moves it, with the rules in `core/hair-sway.js`. Hair without `Sway` bones is left alone.
 - **Files:** locs .59 MB and 64,000 triangles, braids .79 MB and 97,000, loose wool and gold included. The Afro is 94,000.
@@ -65,4 +65,4 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **Not checked:** a real phone, frame rate and memory, sitting at the dock, the six skins between, honey brown on these two.
 - **Seen, not changed:** the sheet's locs stand a little further apart and flick out more at the back. An ear shows between its braids, and yours is covered. Its gold looks like metal, and yours is thread. Loose fibres look cut from ribbon when pinched right in.
 
-**Batch 2, once she accepts batch 1:** cornrows, then the short coily crop, both CH-11 page 1. Cornrows lie on the scalp, so skin shows between the rows: the parting strip in `bare.py` is the only scalp there is today, and the rest of the bare head needs skin under it. Then loose curls and soft waves, bob and long straight, fade and shaved head (which need the same scalp), and the other six of the nine colours.
+**Batch 2, next:** cornrows, then the short coily crop, both CH-11 page 1. Cornrows lie on the scalp, so skin shows between the rows: the parting strip in `bare.py` is the only scalp there is today, and the rest of the bare head needs skin under it. Then loose curls and soft waves, bob and long straight, fade and shaved head (which need the same scalp), and the other six of the nine colours.

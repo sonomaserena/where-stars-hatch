@@ -6,7 +6,7 @@
 
 ## Make a style
 
-The Full Afro and Afro puffs are in the game and accepted ([D-166](../../design/decisions.md#d-166--the-full-afro-and-afro-puffs), [beside CH-11](look.jpg)). Locs and box braids are in the game and waiting for Serena's phone ([D-167](../../design/decisions.md#d-167--locs-and-box-braids), [beside CH-11](look-locs-braids.jpg)). From the root, after `npm ci` in `game/` and `npm install` in `asset-foundry/felt-yarn-character/scripts/`:
+The Full Afro and Afro puffs are in the game and accepted ([D-166](../../design/decisions.md#d-166--the-full-afro-and-afro-puffs), [beside CH-11](look.jpg)). Locs and box braids are in the game and accepted too ([D-167](../../design/decisions.md#d-167--locs-and-box-braids), [beside CH-11](look-locs-braids.jpg)). From the root, after `npm ci` in `game/` and `npm install` in `asset-foundry/felt-yarn-character/scripts/`:
 
 ```sh
 python3 experiments/player-yarn/bare.py                       # the body without the buns. Only when player.glb changes
