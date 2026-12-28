@@ -9,6 +9,19 @@ export const TONE = [0.965, 0.79, 0.656];
 const FITTED = [TONE, [0.858, 0.703, 0.529], [0.828, 0.630, 0.428], [0.797, 0.578, 0.358], [0.783, 0.528, 0.277], [0.659, 0.418, 0.232], [0.572, 0.358, 0.196], [0.465, 0.295, 0.191]];
 export const SKINS = SKIN_TONES.map(([label], i) => ({ key: label.toLowerCase().replace(' ', '-'), label, tone: FITTED[i] }));
 export const toneOf = key => (SKINS.find(s => s.key === key) || SKINS[0]).tone;
+// Your hair (CH-11). file: a style made on its own, worn with the body that has no buns. The buns are part of the body they came with
+export const HAIR = [{ key: 'buns', label: 'Two buns' }, { key: 'afro', label: 'Full Afro', file: 'player-hair-afro' }, { key: 'puffs', label: 'Afro puffs', file: 'player-hair-puffs' }];
+// What each dye is, in linear light. asMade: the buns keep the dye they were made in. The brows go with the hair, dark brown as on CH-10.
+// Fitted on Deep in the studio: dark brown to CH-11's yarn ball, natural black to CH-14's
+export const HAIR_COLOURS = [
+  { key: 'honey', label: 'Honey brown', asMade: true, yarn: [0.93, 0.50, 0.28], brow: [0.075, 0.036, 0.020] },
+  { key: 'dark-brown', label: 'Dark brown', yarn: [0.235, 0.121, 0.074], brow: [0.075, 0.036, 0.020] },
+  { key: 'natural-black', label: 'Natural black', yarn: [0.092, 0.090, 0.096], brow: [0.034, 0.022, 0.018] },
+];
+export const hairOf = key => HAIR.find(h => h.key === key) || HAIR[0];
+export const hairColourOf = key => HAIR_COLOURS.find(c => c.key === key) || HAIR_COLOURS[0];
+/** The player's files for one style: only that hair is ever asked for. In loadResident's order, and the hair last */
+export const filesFor = key => { const { file } = hairOf(key), body = file ? 'resident-player-bare' : 'resident-player'; return [body, 'felt-grain', 'draco-js', 'draco-wasm', body + '-skin', ...(file ? [file] : [])]; };
 export const LOOKS = { knit: { glow: [0.60, 0.43, 0.47], hollow: [0.50, 0.34, 0.41] } };
 // the garden's shade is bluer than the studio's and turned the sheet's mauve sweater violet
 export const DYE = { Knit: [1.06, 1, 0.9] };

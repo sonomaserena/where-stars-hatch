@@ -70,7 +70,31 @@
       "sha256": "db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e",
       "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "The player's new body (D-148), in the Test room from December 26, 2026. Serena hasn't seen it yet. Known differences from the sheet: very light skin, by her choice. The buns are looser coils than the sheet's tight braid, the gold stitching is only down the trouser sides and round the shoes, and there is no stitching across the shoe tops. In the garden's shade the trousers go nearly brown."
+      "note": "Two more styles, the Full Afro and Afro puffs, go on player-bare.glb and wait for Serena's phone check (D-166). The brows are now dark brown, as on the sheet. The player's new body (D-148), in the Test room from December 26, 2026. Serena confirmed it in her private garden. Known differences from the sheet: very light skin, by her choice. The buns are looser coils than the sheet's tight braid, the gold stitching is only down the trouser sides and round the shoes, and there is no stitching across the shoe tops. In the garden's shade the trousers go nearly brown."
+    },
+    {
+      "id": "player-bare",
+      "model": "assets/residents/player-bare.glb",
+      "sha256": "9d9848db4991629d9df0c6ca4d72380eb18ed24f0413ec0f6804db2898c25d17",
+      "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "state": "unchecked",
+      "note": "The same body without its buns, worn under every other hairstyle (D-166). Waiting for Serena's phone check with the hair."
+    },
+    {
+      "id": "player-hair-afro",
+      "model": "assets/residents/player-hair-afro.glb",
+      "sha256": "296cfe524c6d6a35fef1523f8d04394a3c7515e5618b157807e1b7e5f30bfc71",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "unchecked",
+      "note": "The Full Afro, page 1 (D-166). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look.jpg. Known differences: right up close the sheet's wool is softer and frizzier, and the ropes show a few straight edges."
+    },
+    {
+      "id": "player-hair-puffs",
+      "model": "assets/residents/player-hair-puffs.glb",
+      "sha256": "106170ba5261d036a8ae9c68a7b6bbfb3a06e148c0b1c348e33aa50ede0fc7b3",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "unchecked",
+      "note": "Afro puffs, page 1 (D-166). Waiting for Serena's phone check. Side by side in experiments/player-yarn/look.jpg. Known differences: as the Afro, and the sheet has more loose curls falling across the forehead."
     },
     {
       "id": "angler",

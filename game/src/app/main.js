@@ -80,7 +80,7 @@ const speed = (() => {
 })();
 const TRY = speed ? speedChoices : openChoices(), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed ? ownStore.load().data : null;
 const testLens = TRY && testCamera();
-let liveDrawer, changeDye;
+let liveDrawer, changeDye, changeHair;
 const store = TRY ? createStore(null) : ownStore;
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
 let loaded = TRY ? { data: pretend.garden, status: 'pretend' } : store.load();
@@ -153,7 +153,7 @@ const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])])
 const canPlant = () => liveBed && !!parts.moonGarden && !!parts.player?.clips?.includes('Plant');
 const liveBed = !TRY || !!TRY.planting;
 const useNewBody = YOU.useNewBody(HOST);
-const newBody = useNewBody ? later(first, ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']).then(l => { mark('playerFiles'); return named(l); }) : Promise.resolve(null);
+const newBody = useNewBody ? later(first, YOU.filesFor(TRY?.hair)).then(l => { mark('playerFiles'); const f = named(l); if (f) { f.hair = f.rod; delete f.rod; } return f; }) : Promise.resolve(null);
 // the cottage first of all: it's the first thing you see (D-134). Its rooms come later, or as soon as somebody goes in
 let cottageBuilt = Promise.resolve(null);
 // Give the player a head start over the 5.8 MB cottage, without
@@ -362,8 +362,8 @@ async function begin(g) {
     if (!files) return;
     try {
       const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
-      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, strides: ['Walk', 'Jog'], once: YOU.ONCE });
-      mark('playerBuilt');
+      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE });
+      you.style = YOU.hairOf(TRY?.hair).key; mark('playerBuilt');
       you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
       if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
       if (TRY) {
@@ -373,6 +373,7 @@ async function begin(g) {
           you.retint(redye(original, YOU.TONE, next), next);
         };
         if (YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
+        changeHair = key => you.dyeHair(YOU.hairColourOf(key)); changeHair(TRY.haircolour);
       }
       you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); you.grips = {}; parts.player = you; mark('playerReady');
     } catch (err) { console.error(err); errors.push('Your new body: ' + (err.message || err)); }
@@ -1175,7 +1176,7 @@ function playerStage(dt) {
 }
 function playerNotes() {
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(PLAYER.name)}</h2><p class="sub">${esc(PLAYER.sub)}</p>
-    <dl>${[...PLAYER.look, ...(parts.player.jamEnabled ? [PLAYER.jam] : [])].map(([t, d]) => `<dt>${esc(t)}</dt><dd><p>${esc(d)}</p></dd>`).join('')}</dl>`;
+    <dl>${[['Hair', PLAYER.hair[parts.player.style]], ...PLAYER.look, ...(parts.player.jamEnabled ? [PLAYER.jam] : [])].map(([t, d]) => `<dt>${esc(t)}</dt><dd><p>${esc(d)}</p></dd>`).join('')}</dl>`;
 }
 function anglerNotes() {
   const N = ANGLER.notes, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
@@ -1983,6 +1984,14 @@ async function applyTrial(next, place) {
   if (changes.includes('skin')) {
     changeDye?.(next.skin);
     if (!useNewBody) message = 'The eight skins need the hosted garden.';
+  }
+  if (changes.includes('hair') && useNewBody) {
+    if (!parts.player?.changeHair) throw new Error('You’re still arriving.');
+    await parts.player.changeHair(await fetchFile(YOU.hairOf(next.hair).file), YOU.hairColourOf(next.haircolour)); parts.player.style = next.hair;
+  }
+  if (changes.includes('haircolour')) {
+    changeHair?.(next.haircolour);
+    if (!useNewBody) message = 'Hair colours need the hosted garden.';
   }
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);

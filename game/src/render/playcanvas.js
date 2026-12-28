@@ -1,5 +1,7 @@
 import { startWorker } from '../app/landscape.js';
 import { preparePlayer, warmResident } from './prepare-player.js';
+import { wearHair, dyeHair } from './player-hair.js';
+const DYES = { Color, SEMANTIC_COLOR, SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT, TYPE_FLOAT32, TYPE_UINT16 };
 import { boundsFor, clipRanges } from './ranges.js';
 // The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
@@ -7,7 +9,7 @@ import { boundsFor, clipRanges } from './ranges.js';
 import {
   ADDRESS_REPEAT, Application, Asset, BoundingBox, BoundingSphere, Frustum, calculateNormals, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, BUFFER_STATIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, SEMANTIC_TEXCOORD1, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED } from 'playcanvas';
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, ShaderChunks, VertexBuffer, VertexFormat, Texture, BUFFER_DYNAMIC, BUFFER_STATIC, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, SEMANTIC_TEXCOORD1, ShaderMaterial, PIXELFORMAT_RGBA8, PIXELFORMAT_SRGBA8, ADDRESS_CLAMP_TO_EDGE, LIGHTFALLOFF_LINEAR, PRIMITIVE_LINES, ADDRESS_MIRRORED_REPEAT, BLEND_ADDITIVE, SHADOW_PCF5_32F, SHADOWUPDATE_NONE, SHADOWUPDATE_THISFRAME, TONEMAP_ACES2, BLENDEQUATION_ADD, BLENDMODE_SRC_ALPHA, BLENDMODE_ONE_MINUS_SRC_ALPHA, BLENDMODE_ONE, version, meshoptInitialize, dracoInitialize, SEMANTIC_COLOR, SEMANTIC_NORMAL, SEMANTIC_TEXCOORD0, RenderPassShaderQuad, ShaderUtils, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, SORTMODE_MANUAL, BLEND_PREMULTIPLIED , SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT, TYPE_FLOAT32, TYPE_UINT16 } from 'playcanvas';
 import { textureTrial } from './texture-trial.js';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio, VERT, air } from './felt.js';
@@ -418,7 +420,7 @@ export function createRenderer(canvas, { lost } = {}) {
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
     // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, tone, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {} }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {} }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
@@ -428,6 +430,8 @@ export function createRenderer(canvas, { lost } = {}) {
       weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
       const holder = new Entity(name), who = wool.stand(resource, { grain: weave, looks }), e = who.entity, durations = {}; e.name = name;
       for (const m of who.cloth) if (dye[m.name]) { const d = m.diffuse, k = dye[m.name]; m.diffuse = new Color(d.r * k[0], d.g * k[1], d.b * k[2]); m.update(); }
+      const hairFrom = bytes => load('container', bytes, 'model/gltf-binary', name + ' hair.glb'); let worn = hair && await hairFrom(hair), on = worn && wearHair(wool, e, worn);      // the player's, chosen apart from their body
+      if (hairDye) dyeHair(DYES, e, hairDye);
       e.addComponent('anim', { activate: true });
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !once.includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
@@ -457,7 +461,12 @@ export function createRenderer(canvas, { lost } = {}) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
-      doll.retint = skin.retint;
+      doll.retint = skin.retint; doll.dyeHair = c => dyeHair(DYES, e, c);
+      // one style off and another on, for the Test room. The one that came off is let go of
+      doll.changeHair = async (bytes, colour) => {
+        const next = await hairFrom(bytes), layers = on.findComponents('render')[0].layers, old = [on, worn];
+        worn = next; on = wearHair(wool, e, next); for (const r of on.findComponents('render')) r.layers = layers; dyeHair(DYES, e, colour); old[0].destroy(); old[1].destroy();
+      };
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
       // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang

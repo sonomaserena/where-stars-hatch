@@ -731,8 +731,12 @@ export const BOND = {
 export const YOU = {
   name: 'You',
   sub: 'Just as you are',
+  hair: {      // one for each style (HAIR, core/you.js), true in every colour
+    buns: 'Two buns of yarn, wound round and round. A few curls wouldn’t go in.',
+    afro: 'A big round Afro, all in tight curls of yarn. It’s wider than your shoulders.',
+    puffs: 'Two Afro puffs, with a neat parting between them. A few curls got away.',
+  },
   look: [
-    ['Hair', 'Two buns of brown yarn, wound round and round. A few curls wouldn’t go in.'],
     ['Face', 'Soft wool, warmer at the cheeks. The smile is one small piece of brown thread.'],
     ['Jumper', 'Mauve, in a good thick knit, with the collar folded over.'],
     ['Trousers', 'Plum felt, with gold stitching down both sides.'],

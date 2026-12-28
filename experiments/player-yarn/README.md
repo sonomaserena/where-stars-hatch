@@ -4,6 +4,21 @@
 
 ![Front, profile and back of the fitting form, with the five separate construction samples](plate.png)
 
+## Make a style
+
+The Full Afro and Afro puffs are built and in the game ([D-166](../../design/decisions.md#d-166--the-full-afro-and-afro-puffs)), waiting for Serena's phone. [All of it beside CH-11](look.jpg). From the root, after `npm ci` in `game/` and `npm install` in `asset-foundry/felt-yarn-character/scripts/`:
+
+```sh
+python3 experiments/player-yarn/bare.py                       # the body without the buns. Only when player.glb changes
+python3 experiments/player-yarn/hair.py afro /tmp/afro.glb     # sculpt, about ten seconds
+node experiments/player-yarn/pack.mjs /tmp/afro.glb assets/residents/player-hair-afro.glb
+python3 experiments/player-yarn/studio.py look.jpg '[[{"style":"afro","skin":"deep","colour":"dark-brown"},{"yaw":-35,"zoom":1.95,"y":1.52,"x":-0.1}]]'
+```
+
+Then put the new hash in `game/build.mjs`. A new style is a function in `hair.py` beside `afro` and `puffs`, a row in `HAIR` (`game/src/core/you.js`) and a Hair line in `game/src/core/content.js`. `wool.py` draws the one tile of spun wool they share. Python needs numpy, scipy, pillow, scikit-image, trimesh, embreex, fast-simplification and playwright.
+
+What made the curls right: rope about .025 thick, wound 1.3 times with almost no hole, leaning every way, some standing proud of the rest. Laid flat and even, they looked woven.
+
 ## Fit the roots
 
 The original `Head skin` ends at a 416-edge opening. `Head yarn` forms the rest of the head. Hiding the yarn exposes the hole. The workbench spans it with an estimated dome. This is a **static guide** in the rig's rest pose. Keep the source face, ears, neck, expressions and rig when making the real scalp. The guide has no skin weights, finished materials, eyes or mouth.

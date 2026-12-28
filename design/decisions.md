@@ -1687,7 +1687,7 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 
 ## D-165 · Your own Look Closer page
 
-**December 28, 2026. Built for 2.3, session 3. Serena hasn't accepted it on her phone yet.** Tap yourself and choose Look closer, or press and hold.
+**December 28, 2026. Built for 2.3, session 3, and accepted by Serena on her iPhone the same day.** Tap yourself and choose Look closer, or press and hold.
 
 - **Your middle is you, and your edges give way.** You stand in the centre of the picture, in front of things. A tap squarely on your head or body finds you. Near your outline, a neighbour wins. Something nearer the camera always wins.
 - **Six faces, one for each tap,** from the [CH-10 expressions sheet](../concept-art/wardrobe/CH-10-expressions-r01.png): delighted with a wave, curious, surprised, content, worried, sleepy. They use shapes your face already had, so the model didn't change.
@@ -1695,3 +1695,13 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 - **You have no voice on the page.** Nobody has chosen one, so arriving and tapping are silent.
 - **Closing** puts back your size, and the moment of whatever movement you were in. The next frame restores your place, your hand and the apple.
 - **Looking closer at yourself** is a Start in the Test room. The offline doll has no page.
+
+## D-166 · The Full Afro and Afro puffs
+
+**December 28, 2026. Built for 2.3, session 4. Serena hasn't accepted it on her phone yet.** The first two styles from [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), made in yarn on the player's own head. [Beside the sheet](../experiments/player-yarn/look.jpg).
+
+- **Each curl is a short thick rope wound round on itself,** hundreds of them on a rounded shape fitted to the head. The puffs are two balls of the same curls, gathered by twisted strands from a real parting.
+- **Hair is a piece of its own,** hung from the head bone. The buns stay inside the body they were made with. The new styles go on a copy of that body without them. A visit downloads only the hair being worn.
+- **Style, colour and skin are separate choices.** Dark brown is matched to CH-11's yarn ball and natural black to CH-14's. The buns and their honey brown stay the default, and both new colours work on the buns too.
+- **Brows go with the hair, dark brown as on CH-10.** Honey brown and dark brown share one brow, and natural black has a darker one. This also changes the brows in her own garden, where they looked ginger on Deep.
+- No material, light or fabric number changed. No Meshy or ElevenLabs credits were spent.

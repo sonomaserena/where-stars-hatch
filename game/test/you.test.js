@@ -97,3 +97,23 @@ test('your model has every shape your faces ask for', () => {
   const shape = { browUp: 'up', browUpL: 'up', browWorry: 'worry', browWorryR: 'worry' }, turns = ['pitch', 'yaw', 'roll'];
   for (const [face] of YOU.MOODS) for (const k in FACES[face]) assert.ok(turns.includes(k) || has.has(shape[k] || k), `${face} ${k}`);
 });
+
+const glb = name => { const b = readFileSync(new URL('../../assets/residents/' + name, import.meta.url)), n = b.readUInt32LE(12); return JSON.parse(b.subarray(20, 20 + n)); };
+test('only the hair being worn is asked for, and the buns are the fallback (D-166)', () => {
+  assert.deepEqual(YOU.filesFor('buns'), ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']);
+  assert.deepEqual(YOU.filesFor('nonsense'), YOU.filesFor('buns')); assert.deepEqual(YOU.filesFor(undefined), YOU.filesFor('buns'));
+  for (const s of ['afro', 'puffs']) assert.deepEqual(YOU.filesFor(s), ['resident-player-bare', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-bare-skin', 'player-hair-' + s]);
+  const build = readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'); for (const h of YOU.HAIR) for (const f of YOU.filesFor(h.key)) assert.ok(build.includes(`'${f}'`), f);
+  assert.equal(YOU.hairColourOf('nonsense').key, 'honey'); assert.ok(YOU.hairColourOf('honey').asMade);
+  for (const h of YOU.HAIR) assert.ok(PAGE.hair[h.key]); assert.equal(new Set(Object.values(PAGE.hair)).size, YOU.HAIR.length);
+});
+test('the body for the new styles is yours without the buns: same bones, movements, clothes and face', () => {
+  const own = glb('player.glb'), bare = glb('player-bare.glb'), kinds = g => g.meshes.map(m => [m.name, ...m.primitives.map(p => g.materials[p.material].name)]);
+  assert.deepEqual(bare.nodes.map(n => [n.name, n.translation]), own.nodes.map(n => [n.name, n.translation])); assert.deepEqual(bare.animations.map(a => a.name), own.animations.map(a => a.name));
+  assert.deepEqual(kinds(bare), kinds(own).map(m => m.filter(x => x !== 'Hair yarn')));
+  for (const s of ['afro', 'puffs']) assert.deepEqual(glb(`player-hair-${s}.glb`).materials.map(m => m.name), ['Hair yarn', 'Loose wool']);
+});
+test('every hair colour is darker than the last, and dark hair stays well below Deep skin', () => {
+  const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], l = YOU.HAIR_COLOURS.map(c => lum(c.yarn)); assert.ok(l[0] > l[1] && l[1] > l[2]);
+  for (const c of YOU.HAIR_COLOURS) assert.ok(lum(c.brow) < 0.5 * lum(YOU.toneOf('deep').map(x => x ** 2.2)), c.key);
+});

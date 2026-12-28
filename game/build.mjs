@@ -61,6 +61,11 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   // the player's new body (D-148), offered in the test room
   'resident-player': ['player.glb', 'db264046021f807babaf4d7ceb6634ad81d2d6cbbf21b32342ed5060d2e8d85e'],
   'resident-player-skin': ['player-skin.bin', '1879e057838e22654d86b275ed8f52a8a87c8a533048fa488f662cd12232737c'],
+  // the same body without the buns, and the styles made to go on it (D-166). Only the one being worn is asked for
+  'resident-player-bare': ['player-bare.glb', '9d9848db4991629d9df0c6ca4d72380eb18ed24f0413ec0f6804db2898c25d17'],
+  'resident-player-bare-skin': ['player-bare-skin.bin', 'c0b9cbd439e71164d159e45cd4da9e502ef1e1b0f05efd1aa59ad5672171136c'],
+  'player-hair-afro': ['player-hair-afro.glb', '296cfe524c6d6a35fef1523f8d04394a3c7515e5618b157807e1b7e5f30bfc71'],
+  'player-hair-puffs': ['player-hair-puffs.glb', '106170ba5261d036a8ae9c68a7b6bbfb3a06e148c0b1c348e33aa50ede0fc7b3'],
   'resident-button': ['button.glb', 'de7e0d14828e75b1cf91df06916e29f6b045174917d3e8def9ee407df2a91647'],
   'pond-frog': ['pond-frog.glb', '91045281f46572843709004ef3136c1fa119824a5839d8b2b2b8fdb7a10063e5'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],

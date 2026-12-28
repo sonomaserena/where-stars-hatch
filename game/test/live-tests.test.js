@@ -35,6 +35,8 @@ test('cycling wraps, respects each family and leaves other controls alone', () =
     assert.equal(needsRestart(c, { ...c, ...patch }), false);
   for (const patch of [{ age: 'egg' }, { season: 'winter' }, { planting: '' }, { place: 'bed' }, { evening: 'snag' }])
     assert.equal(needsRestart(c, { ...c, ...patch }), true);
+  const afro = { ...c, hair: 'afro' }; assert.equal(needsRestart(c, afro), true); assert.equal(needsRestart(afro, c), true);
+  assert.equal(needsRestart(afro, { ...afro, hair: 'puffs' }), false); assert.equal(needsRestart(c, { ...c, haircolour: 'dark-brown' }), false);
 });
 
 test('travel and resident choices keep the same visit, orchard and companion, and only exist in pretend gardens', () => {
