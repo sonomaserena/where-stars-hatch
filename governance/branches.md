@@ -99,6 +99,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/relaxed-noether-axwzwz` | `8480eb6e14b6c203bd5a7b4f973040690545c35c` | 0 / 0 | Bear Bloom motion clips and notes | Tip already on main at `e89c425`. Retain until cleanup is authorised. |
 | `claude/bold-hypatia-rdbw9c` | `c53080fbd0f57ddfe0e0cf9d4a291283ace1efbd` | 0 / 0 | Light copies of Mrs. Birdsong, the Gardener and Juniper (D-171, December 28, 2026); session branch required by the Claude Code cloud environment | Integrated into main by e8c919b0. Retain until cleanup is authorized. |
 | `claude/great-pasteur-a3guh3` | `a6ef0f11000c5c7f9918c3c3ad3e325834629df8` | 0 / 0 | Light dolls of the player and the Angler (D-171, December 28, 2026); session branch required by the Claude Code cloud environment | Integrated into main by e8c919b0. Retain until cleanup is authorized. |
+| `claude/quirky-darwin-2ki3f7` | `578e74c0f61743b23cf9ae9f8ae751a94f707dcf` | 0 / 0 | Session handoff and search guidance | Tip already on main at `578e74c0`. Retain until cleanup is authorized. |
 
 ## Ongoing ownership
 
