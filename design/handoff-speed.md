@@ -205,3 +205,22 @@ D-170, main from 770a01cd. Touch screens with a short side of at least 600 CSS p
 Hosted game-95b1b5ba22 reached first frame in software Chromium with a winter orchard and Afro hair at 810 × 1080, touch, 2×. Canvas writes went through 821 × 1095, 821 × 821 and 1095 × 821 on rotation. An injected WebGL loss at playerReady appeared on the title after reload. A generated winter meadow at seatFront 0.17 reserved 43,512 fewer close instances (2.66 MiB of matrices and 0.33 MiB of indices). The bound includes patch spread. This measures capacity, not total device memory or frame rate.
 
 Try Play Test once on the ninth-generation iPad. Check whether the garden appears and walking works. If it reloads, capture the title or error in that tab. A previous loading step can also reflect an ordinary early reload. Only a WebGL loss event writes the separate loss note. Memory numbers are PlayCanvas estimates. No device result yet.
+
+## Walking copies
+
+D-171, December 28, 2026 · 8.8. Built, off by default, awaiting the pictures and one phone run. [Side by side](../experiments/walking-copies/side-by-side.jpg).
+
+| Triangles in the model | Now | Walking copy | Shadow now | Shadow copy |
+| --- | --- | --- | --- | --- |
+| Player with buns | 249,342 | 76,455 | 122,026 | 12,515 |
+| Player's body, for the other styles | 159,060 | 55,558 | 60,098 | 8,196 |
+| Afro / puffs / locs / braids | 94,180 / 91,457 / 63,777 / 96,545 | 34,491 / 24,191 / 16,207 / 52,896 | 81,180 / 78,457 / 40,777 / 83,545 | 4,041 / 3,753 / 2,016 / 4,077 |
+| Angler | 335,877 | 96,257 | 234,180 | 20,140 |
+
+The felt fibres made at run time come on top. Desktop counts at 375 × 547, winter, dock, every pass added up: about 1.6 million triangles a frame now and about 770,000 with both copies. Garden, player alone: about 1.2 million and 800,000. Cottage: 534,000 and 258,000. These are counts, not timings.
+
+- `core/walking.js` holds the file format and the distance rule, `render/walking.js` swaps the lists. `lighter` measures how much of the screen's height they fill: walking about is 0.35, beside the Angler 0.65, and the full model returns at 0.75.
+- The lists download only when the switch or the speed test asks. That's 1.9 MB before compression with buns.
+- **Phone check:** open Speed in the live drawer and choose Two-minute speed test. The two "in turn" lines answer it. Then try Walking copies on "Lighter from a little way off" and look for popping, thin hair or missing shadows.
+- **Left alone:** the neighbours still cast full shadows when they're near, about 200,000 triangles a frame in the garden view, and trees make up most of what's left in the land shadow. If the phone run is good, Mrs. Birdsong, the Gardener and Juniper are next.
+- **Found in passing, and older than this change:** a pretend garden that starts at the dock can log "The Nest: Cannot read properties of undefined (reading 'show')".

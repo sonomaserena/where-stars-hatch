@@ -23,7 +23,7 @@ export const FOLK = {
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
 export const ANIMAL = ['family', 'age', ...LOOKS];
 export const NATURAL = Object.fromEntries(['hands', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
-const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'haircolour', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
+const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'haircolour', 'walking', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
   if (!before) return true;
   const ordinary = c => ['hatchling', 'budling'].includes(c.age);

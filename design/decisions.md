@@ -1729,3 +1729,14 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 ## D-170 · Give tablets a smaller first picture
 
 **December 28, 2026. Founder approved.** After a ninth-generation iPad refreshed and then reported graphics loss, start large touch screens at up to 900,000 drawing pixels and earn detail back during smooth play. Keep controls, artwork and grass density intact. Reserve close grass buffers only for reachable patches. Keep bounded startup and loss notes in the private test tab. The cause of the device failure remains open. [Evidence and device check](handoff-speed.md#tablet-startup)
+
+## D-171 · Lighter copies of people at walking distance
+
+**December 28, 2026. Founder approved building it for the private test. Off until Serena has compared the pictures and run it on her phone.** You and the Angler can each be drawn with a shorter list of triangles over the model's own points, so the cloth, colours, dye, bones, blink and hair swing are the same ones. A separate, much shorter list casts the shadow. Up close, in Look Closer and in portraits, the full model is back.
+
+- Nothing is remodelled. No look number, picture or model file changed. The lists are baked by `game/tools/bake-walking.mjs`, and a test fails if a model changes without them.
+- The face, eyes, brows and mouth keep every triangle. Loose wool keeps about a third of its strands, each one whole. The outer of the two fuzz layers on knitting goes. Hair keeps between a fifth and a half of its triangles, and the edges can sit very slightly inside or outside the full ones.
+- The test room has the switch: off, lighter from a little way off, or lighter even up close to compare. The speed test draws the garden and the cottage both ways in turn. It no longer weighs hair, coat fibres and knit fuzz one by one.
+- The live checklist still belongs to the locs and box braids, which Serena hasn't accepted yet, so this switch sits beside the speed test.
+
+[Pictures, counts and the phone check](handoff-speed.md#walking-copies).

@@ -45,6 +45,12 @@ export async function compareCosts(parts, sample) {
   }
   return [...results];
 }
+/** The same spot drawn both ways in turn, so warmth and loading fall on both alike. full, light: the runs of each */
+export function versusLine(place, full, light) {
+  if (![...full, ...light].every(r => r && r.frames >= 8) || !full.length || full.length !== light.length) return place + ', walking copies: too few frames';
+  const say = r => r.fps.toFixed(1) + ' fps (' + r.median.toFixed(0) + ' / ' + r.p95.toFixed(0) + ' ms)', mean = l => l.reduce((s, r) => s + r.median, 0) / l.length;
+  return place + ', now and with walking copies in turn, typical / slowest 5%: ' + full.map((r, i) => 'now ' + say(r) + ', light ' + say(light[i])).join(' · ') + ' · typical frame ' + Math.abs(mean(full) - mean(light)).toFixed(1) + ' ms ' + (mean(light) > mean(full) ? 'longer' : 'shorter');
+}
 export function costLine(place, costs) {
   const pair = ({ full, off }) => (full - off).toFixed(1);
   return place + ' (ms saved, two passes vs adjacent full frames): ' + (costs.map(([key, runs]) =>

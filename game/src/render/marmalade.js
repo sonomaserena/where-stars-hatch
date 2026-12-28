@@ -38,7 +38,7 @@ export function faceOf(P) {
 function worn(root, name, share = 0.5) {
   const pos = [], idx = [], done = new Set(); let bone = null, bind = null, wrist = null, ready = false;
   for (const r of root.findComponents('render')) for (const mi of r.meshInstances) {
-    const S = mi.skinInstance; if (!S) continue; ready = true; if (done.has(mi.mesh)) continue; done.add(mi.mesh); const B = S.skin.inverseBindPose, j = S.bones.findIndex(b => b.name === name); if (j < 0) continue;
+    const S = mi.skinInstance; if (!S || mi.shadeOnly) continue; ready = true; if (done.has(mi.mesh)) continue; done.add(mi.mesh); const B = S.skin.inverseBindPose, j = S.bones.findIndex(b => b.name === name); if (j < 0) continue;
     const read = sem => { const a = []; mi.mesh.getVertexStream(sem, a); const el = mi.mesh.vertexBuffer.format.elements.find(e => e.name === sem); return { a, n: el.numComponents }; };
     const p = read(SEMANTIC_POSITION), J = read(SEMANTIC_BLENDINDICES), W = read(SEMANTIC_BLENDWEIGHT), count = mi.mesh.vertexBuffer.numVertices, tri = []; mi.mesh.getIndices(tri);
     // each mesh is packed to its own scale, so all of them are read in the bone's space

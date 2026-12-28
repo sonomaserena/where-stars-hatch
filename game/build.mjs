@@ -69,6 +69,14 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'player-hair-locs': ['player-hair-locs.glb', 'd8679862ab3498f7faf7ce1ebcf1b007910233a94bfeca0ab7f4bd372e0a6d75'],      // 2.18
   'player-hair-braids': ['player-hair-braids.glb', 'e1a2dd6a647cc288663e9b3f4dd8f857b5f107a10d8fd456151a7d2d8773861f'],
   'resident-button': ['button.glb', 'de7e0d14828e75b1cf91df06916e29f6b045174917d3e8def9ee407df2a91647'],
+  // lighter lists of the same models' triangles, for walking distance (D-171, tools/bake-walking.mjs). Asked for only when switched on
+  'walking-player': ['walking/player.bin', '917a5593cb33e8d905c4b104d6f7d344b4270d450bc1e61a008e234d5f3741dd'],
+  'walking-player-bare': ['walking/player-bare.bin', '3a9eda09935dba26bd24012e5a3f277ca51990579318c4a6e9558b22bee26904'],
+  'walking-player-hair-afro': ['walking/player-hair-afro.bin', '8bc69814f3ccafc8cafdc7f3f768c736fbb6e653f72ecbf845f742ba4e3f77d7'],
+  'walking-player-hair-puffs': ['walking/player-hair-puffs.bin', '430e2c731d6cffdabee8d4b6b141aab3fb8b3f0f842d511b5733d4cd4d243dcf'],
+  'walking-player-hair-locs': ['walking/player-hair-locs.bin', '097be20b2b0a739b1e5ca31b2fed308d1f82360fb598471cdf0fa0267c178224'],
+  'walking-player-hair-braids': ['walking/player-hair-braids.bin', 'abe2f40c5797cac6e86fab0211357afbeb9c89c1d268d8faf6301bf636198ff0'],
+  'walking-angler': ['walking/angler.bin', 'ed623db4c33121b273381b32e03988bfecd7bdc91cf7577273416779f91a8b2b'],
   'pond-frog': ['pond-frog.glb', '91045281f46572843709004ef3136c1fa119824a5839d8b2b2b8fdb7a10063e5'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],
   'draco-js': ['draco/draco_decoder_gltf.js', '9927d2886d34906aec5258d091a162f3d9f59ab7e84fd6a81961987bca3c363f'],
