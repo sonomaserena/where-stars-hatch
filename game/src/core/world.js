@@ -62,8 +62,8 @@ const HOME_BEND = (() => {
   return { cut, points, parts: [4, 12, 20, 28, 36, 44].map(k => [points[k], 1.5 / RADIUS, k - 4]) };
 })();
 const legs = [...ways.slice(0, 3), { ...ways[3], points: ways[3].points.map((p, i, L) => L[Math.min(i, HOME_BEND.cut)]) }, HOME_BEND];
-export const pathDistance = (p, list = legs) => {
-  let best = 4;                       // the shortest way so far, straight through the ground and squared
+export const pathDistance = (p, list = legs, limitSquared = 4) => {
+  let best = limitSquared;                       // the shortest way so far, straight through the ground and squared
   for (const { across, points, parts } of list) {
     const aside = across ? Math.abs(v.dot(p, across)) - 2.8 / RADIUS : 0; if (aside > 0 && aside * aside > best) continue;      // no part of this leg can be nearer
     for (const [[mx, my, mz], wide, from] of parts) {
@@ -76,6 +76,10 @@ export const pathDistance = (p, list = legs) => {
   }
   return 2 * Math.asin(Math.sqrt(best) / 2) * RADIUS;
 };
+// Terrain and tuft placement only distinguish distances up to 1.3 metres.
+// Start with a 1.5 m chord so distant legs can be rejected immediately.
+const nearbyLimit = (1.5 / RADIUS) ** 2;
+export const nearPathDistance = p => pathDistance(p, legs, nearbyLimit);
 const asPlanted = p => pathDistance(p, ways);
 const placeDistance = p => Math.min(...Object.values(PLACES).map(q => dist(p, q)));
 // Preserve the original seed sequence and subsequent garden adjustments. Changing the
@@ -125,7 +129,7 @@ export function buildPlanet() {
   }
   // the ground is cut finer along the path, so its edge stays smooth, and finer again round the two houses, where the ground has a shape
   // of its own. The new points along the outside of each patch sit on the old edges, so no gap opens
-  for (const nearby of [p => pathDistance(p) < 1.3 || v.dot(p, NEST.n) > Math.cos((EDGE + 2.6) / RADIUS) || p[1] > Math.cos((Lot.EDGE + 1.6) / RADIUS) || v.dot(p, MOON_GARDEN.n) > Math.cos((MOON_GARDEN.room + 0.5) / RADIUS), p => pathDistance(p) < 0.85 || p[1] > Math.cos((Lot.EDGE + 0.6) / RADIUS) && p[1] < Math.cos(3.4 / RADIUS) || v.dot(p, NEST.n) > Math.cos((EDGE + 1.4) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
+  for (const nearby of [p => nearPathDistance(p) < 1.3 || v.dot(p, NEST.n) > Math.cos((EDGE + 2.6) / RADIUS) || p[1] > Math.cos((Lot.EDGE + 1.6) / RADIUS) || v.dot(p, MOON_GARDEN.n) > Math.cos((MOON_GARDEN.room + 0.5) / RADIUS), p => nearPathDistance(p) < 0.85 || p[1] > Math.cos((Lot.EDGE + 0.6) / RADIUS) && p[1] < Math.cos(3.4 / RADIUS) || v.dot(p, NEST.n) > Math.cos((EDGE + 1.4) / RADIUS), p => v.dot(p, NEST.n) > Math.cos((EDGE + 0.5) / RADIUS)]) {
     const close = verts.map(nearby), mids = new Map(), next = [], flat = new Map(), fine = f => f.some(i => close[i]), id = (a, b) => a < b ? a + '_' + b : b + '_' + a;
     const coarse = new Set(); for (const f of faces) if (!fine(f)) for (let i = 0; i < 3; i++) coarse.add(id(f[i], f[(i + 1) % 3]));
     const mid = (a, b) => { const key = id(a, b); if (!mids.has(key)) { mids.set(key, verts.length); const m = v.mul(v.add(verts[a], verts[b]), 0.5); verts.push(coarse.has(key) ? m : v.norm(m)); } return mids.get(key); };
@@ -138,7 +142,7 @@ export function buildPlanet() {
   const tucked = p => { const d = dist(p, MOON_GARDEN.n) / MOON_GARDEN.scale; return d > 2.6 ? 1 : 0.55 + 0.45 * Math.max(0, (d - 2.0) / 0.6); };
   const mb = new MeshBuilder();
   for (const at of verts) {
-    const p = v.norm(at), lift = rise(p), pd = pathDistance(p);
+    const p = v.norm(at), lift = rise(p), pd = nearPathDistance(p);
     const off = Math.min(1, Math.max(0, (pd - 0.38) / 0.22));
     mb.vertex(v.mul(at, RADIUS + lift), NEST.near(p) || COTTAGE.near(p) || MOON_GARDEN.near(p) ? slope(p) : p, v.mul(mix(P.path, moss, off), tucked(p)), off);
   }
@@ -204,7 +208,17 @@ export const HILL = (() => {
 // how a house's own flat metres lie on the round planet. shape(x, z, round): its ground, for a spot where the bare planet is `round` high
 const plot = (n, f, low, edge, shape) => {
   const r = v.cross(n, f), frame = { o: v.mul(n, low), r, u: n, f }, rim = Math.cos((edge + 0.5) / RADIUS), round = (x, z) => Math.sqrt(RADIUS * RADIUS - x * x - z * z) - low, at = (x, z) => v.norm(place(frame, x, shape(x, z, round(x, z)), z));
-  const local = p => { let t = RADIUS, x, z, y; for (let i = 0; i < 12; i++) { x = t * v.dot(p, r); z = t * v.dot(p, f); y = shape(x, z, round(x, z)); t = (y + low) / v.dot(p, n); } return [x, z, y, t]; };
+  const local = p => {
+    const right = v.dot(p, r), forward = v.dot(p, f), up = v.dot(p, n);
+    let t = RADIUS, x, z, y;
+    for (let i = 0; i < 12; i++) {
+      x = t * right; z = t * forward; y = shape(x, z, round(x, z));
+      const next = (y + low) / up;
+      if (next === t) break; // identical inputs on every remaining iteration
+      t = next;
+    }
+    return [x, z, y, t];
+  };
   return { n, frame, at, local, near: p => v.dot(p, n) > rim, rise: p => v.dot(p, n) > rim ? local(p)[3] - RADIUS : 0 };
 };
 export const NEST = (() => {

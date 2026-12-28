@@ -6,7 +6,7 @@
 import { v, rng, tangent, rotate } from './math.js';
 import { onStep } from './nest.js';
 import { onSteps } from './cottageLot.js';
-import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, NEST, COTTAGE, MOON_GARDEN, rise, pathDistance, dist, frameAt } from './world.js';
+import { RADIUS, PLACES, DOCK, HILL, OBSTACLES, TREES, SPRUCE, NEST, COTTAGE, MOON_GARDEN, rise, pathDistance, nearPathDistance, dist, frameAt } from './world.js';
 
 const TAU = 2 * Math.PI, clamp = x => Math.min(1, Math.max(0, x)), lerp = (a, b, t) => a + (b - a) * t, blend = (a, b, t) => a.map((x, i) => lerp(x, b[i], t));
 const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -72,7 +72,10 @@ const rooms = [[HILL.frame, [...[HILL.eyepiece, HILL.herSpot, HILL.talkSpot, HIL
   [DOCK.frame, [[DOCK.bench.x - 0.5, 1.2, 0.8], [DOCK.bench.x + 0.5, 1.2, 0.8], [DOCK.jetty.x, 0.95, 0.75], [DOCK.lantern[0], DOCK.lantern[1], 0.25]]]].flatMap(([fr, list]) => list.map(([x, z, r]) => [v.norm(v.add(fr.o, v.add(v.mul(fr.r, x), v.mul(fr.f, z)))), r])).concat([[1.0, 0.5], [1.6, 0.42], [2.2, 0.36], [2.8, 0.32]].map(([m, r]) => [SPRUCE.out(m), r]));   // and the way little feet have worn to the hollow
 const closer = (p, q, m) => { const d = 2 * Math.sin(m / 2 / RADIUS); return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2 < d * d; };      // nearer than m metres, worked out the quick way
 export function bare(p, room = 0) {
-  if (pathDistance(p) < 0.56 + room) return true;
+  return blocked(p, room, pathDistance(p));
+}
+function blocked(p, room, distance) {
+  if (distance < 0.56 + room) return true;
   if (NEST.near(p)) { const [x, z] = NEST.local(p); if (Math.hypot(x, z) < 2.14 + room || onStep(x, z, 0.06 + room) > 0) return true; }      // up to its walls and its doorstep, and no further
   if (COTTAGE.near(p)) { const [x, z] = COTTAGE.local(p); if (Math.hypot(x, z) < 4.02 + room || onSteps(x, z, 0.28 + room)) return true; }
   return OBSTACLES.some(([q, r, tall, water]) => closer(p, q, (water ? r + 0.42 : r + 0.04) + room) && !(tall && NEST.near(q))) || rooms.some(([q, r]) => closer(p, q, r + room));
@@ -87,8 +90,10 @@ export function plantMeadow({ tufts = Math.round(15000 * (RADIUS / 7) ** 2) } = 
   const lean = (p, k) => v.norm(v.add(p, v.mul([r() - 0.5, r() - 0.5, r() - 0.5], k))), anywhere = () => { const z = r() * 2 - 1, a = r() * TAU, w = Math.sqrt(1 - z * z); return [w * Math.cos(a), z, w * Math.sin(a)]; };
   for (let made = 0, i = 0; i < tufts * 6 && made < tufts; i++) {
     const p = anywhere(), here = noise(p, 0.943 * RADIUS) * 0.65 + noise(p, 2.571 * RADIUS) * 0.35;                    // clumps a stride or two across, with bare ground between
-    if (here < (r() < 0.12 ? 0.28 : 0.39 + 0.07 * r()) || bare(p)) continue;
-    const edge = pathDistance(p) - 0.56, kind = dist(p, MOON_GARDEN.n) < MOON_GARDEN.room + 0.1 ? 'short' : here > 0.56 && edge > 0.35 ? 'tall' : here > 0.47 && edge > 0.10 ? 'middle' : 'short';   // it gets shorter toward the path, so little ones stay in sight
+    if (here < (r() < 0.12 ? 0.28 : 0.39 + 0.07 * r())) continue;
+    const distance = nearPathDistance(p);
+    if (blocked(p, 0, distance)) continue;
+    const edge = distance - 0.56, kind = dist(p, MOON_GARDEN.n) < MOON_GARDEN.room + 0.1 ? 'short' : here > 0.56 && edge > 0.35 ? 'tall' : here > 0.47 && edge > 0.10 ? 'middle' : 'short';   // it gets shorter toward the path, so little ones stay in sight
     add(kind, p, lean(p, 0.2), r() * TAU, 0.8 + 0.5 * r()); made++;
     if (here > 0.5 && r() < 0.017) { const q = v.norm(v.add(p, v.mul(v.sub(anywhere(), p), 0.008))); if (!bare(q, 0.1)) add('daisy', q, lean(q, 0.35), r() * TAU, 0.85 + 0.4 * r()); }
   }

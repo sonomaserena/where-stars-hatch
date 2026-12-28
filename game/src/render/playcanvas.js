@@ -1,4 +1,4 @@
-import { preparePlayer } from './prepare-player.js';
+import { preparePlayer, warmResident } from './prepare-player.js';
 import { boundsFor, clipRanges } from './ranges.js';
 // The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
@@ -464,11 +464,10 @@ export function createRenderer(canvas, { lost } = {}) {
       let warming = false; doll.whole = () => !warming; const show = doll.show; doll.show = on => show(on || warming);
       // (four seconds at the most, and then they come on whatever's missing)
       doll.warm = () => {
-        const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), culled = left.filter(mi => mi.cull), ink = [...new Set(left.map(mi => mi.material))].map(m => [m, m.redWrite, m.greenWrite, m.blueWrite, m.alphaWrite, m.depthWrite]);
+        const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), ink = [...new Set(left.map(mi => mi.material))].map(m => [m, m.redWrite, m.greenWrite, m.blueWrite, m.alphaWrite, m.depthWrite]);
         const inked = on => { for (const [m, r, g, b, a, d] of ink) { m.redWrite = on && r; m.greenWrite = on && g; m.blueWrite = on && b; m.alphaWrite = on && a; m.depthWrite = on && d; } }; inked(false);
-        for (const mi of left) mi.visible = false; for (const mi of culled) mi.cull = false; warming = true; doll.show(true);
-        let shown = 0; const more = () => { for (const mi of left.splice(0, 2)) mi.visible = true; if (left.length) return; shown ||= performance.now(); if (!allMade() && performance.now() - shown < 4000) return; app.off('prerender', more); app.once('postrender', () => { inked(true); for (const mi of culled) mi.cull = true; warming = false; }); };
-        app.on('prerender', more);
+        warming = true; doll.show(true);
+        warmResident(app, camera.camera.camera, left, allMade, () => { inked(true); warming = false; });
       };
       // a spot measured from her head bone, and which way her face is turned: where Button stands
       const crownAt = new Vec3(); doll.crown = p => { const h = e.findByName('Head').getWorldTransform(), q = h.transformPoint(crownAt.set(p[0], p[1], p[2])), d = h.transformVector(new Vec3(0, 0, 1)); return { pos: [q.x, q.y, q.z], ahead: [d.x, d.y, d.z] }; };
@@ -593,8 +592,13 @@ export function createRenderer(canvas, { lost } = {}) {
       else if (what === 'room shade') roomKey.light.shadowUpdateMode = SHADOWUPDATE_NONE;
       else if (gone) cam.layers = was.filter(id => !gone.includes(id));
       else if (what) {
-        const layer = was.includes(roomLayer.id) ? roomLayer : land;
-        for (const mi of layer.meshInstances) if (group(mi) === what) {
+        const layers = what === 'loose wool' ? residents.map(r => r.layer) : [was.includes(roomLayer.id) ? roomLayer : land];
+        const matches = mi => {
+          if (what === 'loose wool') return mi.node.name === 'felt wool';
+          if (what === 'roof') return house?.house && mi.node.isDescendantOf(house.house.parts.roof);
+          return group(mi) === what;
+        };
+        for (const layer of layers) for (const mi of layer.meshInstances) if (matches(mi)) {
           const { cull, isVisibleFunc } = mi;
           mi.cull = true;
           mi.isVisibleFunc = c => c === cam.camera ? false : (!cull || (isVisibleFunc ? isVisibleFunc(c) : c.frustum.containsAabb(mi.aabb)));

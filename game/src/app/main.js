@@ -2,9 +2,10 @@
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
+import { startLandscape } from './landscape.js';
 import { plantMeadow } from '../core/meadow.js';
 import { openGrove } from '../core/grove.js';
-import { MOON_GARDEN, NEST, WAYMARKS, RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
+import { MOON_GARDEN, NEST, WAYMARKS, RADIUS, OBSTACLES, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
@@ -209,15 +210,26 @@ async function begin(g) {
   $('start').hidden = true; $('loading').hidden = false;
   const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
   say('Unpacking the doll…', 30);
+  const prepare = startLandscape(LANDSCAPE_WORKER);
+  // Let the browser paint the loading screen and begin the doll download.
+  await blink(0);
+  const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
+  mark('decorReady');
+  const landscape = prepare?.(TREES, OBSTACLES).then(data => {
+    if (data) mark('landscapeReady');
+    return data;
+  });
   const doll = await dollReady;
   walkInPlace(doll.bytes);
   say('Building the planet…', 55);
+  const prepared = await landscape;
+  if (!prepared) mark('landscapeFallback');
   mark('engineStart');
   $('game').classList.add('on');
   R = createRenderer($('scene'), { lost: startAgain });
-  const decor = buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
-  const terrain = buildPlanet();
-  R.meadow.ground(terrain, SEASON); R.meadow.plant(plantMeadow(), SEASON);
+  const terrain = prepared?.terrain ?? buildPlanet();
+  R.meadow.ground(terrain, SEASON);
+  R.meadow.plant(prepared?.meadow ?? plantMeadow(), SEASON);
   mossReady.then(b => b && R.mossOn(b)).catch(err => { console.error(err); errors.push('The moss: ' + (err.message || err)); });   // smooth felt until it comes
   cozyLayer = R.node(decor.cozy, 'glow');
   const plainChairs = R.node(decor.seats, 'lit'), plainHouse = R.node(decor.cottage, 'lit');
@@ -1757,7 +1769,7 @@ async function runSpeed() {
     await span(1);
     peopleDrawn = R.gardenPeople();
     const names = peopleDrawn.filter(p => p.enabled).map(p => p.name);
-    lastCosts = await measure(['people', ...names, 'doll shade', 'half resolution']);
+    lastCosts = await measure(['people', ...names, 'loose wool', 'half resolution']);
     if (far) far.open({ clouds: false }); else game.setView('planet');
     for (let i = 0; i < 60 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // being put together
     if (far && !far.up) far.giveUp();
@@ -1770,7 +1782,7 @@ async function runSpeed() {
       detail('Cottage ' + visit + ' · door ' + Math.round(door) + ' ms', result);
       if (speed.long) jam('Cottage ' + visit);
       weigh('cottage, ' + visit + ' visit');
-      if (indoors && visit === 'first') roomCosts = await measure(['ground', 'furniture', 'shell', 'room shade', 'half resolution']);
+      if (indoors && visit === 'first') roomCosts = await measure(['ground', 'furniture', 'shell', 'roof', 'half resolution']);
       if (indoors) await leaveCottage(); await span(2); weigh('garden again');
     }
     if (speed.long) {
@@ -1811,7 +1823,7 @@ async function runSpeed() {
       ...notes, costLine('Garden', lastCosts), costLine('Cottage', roomCosts),
       'Garden triangles: ' + peopleDrawn.map(p => p.name + ' ' + (p.enabled ? p.triangles : 'off')).join(', '),
       'Planet triangles: ' + farShapes, memoryLine(lastMemory),
-      'Hitches (ms at seconds): ' + hitches.list.map(h => h.ms + ' at ' + h.at).join(', '),
+      hitchLine(hitches.list),
       'Errors: ' + errors.length,
       interrupted ? 'Game left the foreground. Please repeat.' : failed || missing || !lastTest || !lastFar || lastRooms.length !== 2 ? 'Incomplete or interrupted. Please repeat.' : 'A slower repeat can suggest heat. Temperature is unavailable.'
     ];

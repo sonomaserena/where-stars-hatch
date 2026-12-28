@@ -121,14 +121,33 @@ December 28, 2026. Serena supplied both winter reports from game-f6f5043b95 (149
 
 The short repeat drew about half the pixels. The long repeat improved at the same size after loading. Neither proves overheating. Memory settled at 411 MB after both cottage visits. First door took 1.83–1.88 s, second 0.38–0.40 s. Gardener 20.7, Juniper 19.7, Nest 23 fps. Both marmalade marks were off during the slow walk and both cottage visits, on after the Nest and off after reset. That makes drawing the marks an unlikely cause. The cost of the Nest itself hasn't been isolated.
 
+## Pass 1 phone results and pass 2
+
+December 28, 2026. Serena, game-9bbf332fac (482c87d0), same winter route, iPhone Safari 18.7.5, 375 × 547 at 2×. Phone warmed during testing. Both completed with zero errors. Starting temperature, power mode and perceived softness unknown. Entries are fps with median / p95 ms at ending drawing size.
+
+| Scene | Short | Long |
+| --- | --- | --- |
+| First six seconds | 9.2 (76 / 299) 85% | 14.5 (60 / 118) 100% |
+| Garden walk | 14.0 (51 / 138) 85% | 12.1 (63 / 157) 100% |
+| Planet | 58.8 (17 / 17) 85% | 58.6 (17 / 17) 100% |
+| Cottage first | 19.9 (49 / 63) 70% | 20.7 (48 / 60) 70% |
+| Cottage second | 21.2 (47 / 52) 70% | 22.2 (47 / 51) 70% |
+| Repeat | 26.8 (38 / 46) 70% | 15.7 (58 / 81) 70% |
+
+100 / 85 / 70% = 750 × 1094 / 637 × 929 / 525 × 765. Changes from walk start (seconds → %), short 3→85, 7→70, 11→85, 61→70, 65→85, 71→70. Long 3→100, 61→85, 65→70. Short walk +1 fps vs baseline, median down 10 ms but p95 up 13 ms. Cottage +3.4 / +1.1 fps. Repeat +2.3 at the same ending size as the old repeat. Long vs incomplete baseline +0.7 garden, −0.7 / +1.3 cottage. Gardener 19.0, Juniper 18.2, Nest 20.5, all down. Marmalade behaved as before. Memory again reached 440 MB and settled at 411. Scale, loading and heat confound comparisons.
+
+Short / long seconds after reload to first picture 18.00 / 76.54 (baseline 39.69 / 31.68), then 17.04 / 38.64 to walk. Doll unpacked at 6.66 / 20.75, engine to world 8.54 / 42.46. First door 1.79 / 1.80, second 0.39 / 0.37. Opening hitches 1.65 / 6.09 s, walk 2.13 / 2.06 s, another 1.35 / 1.29 s at game clock 59 / 172 s. Cause unresolved. Omitting people saved 14.5–21 ms, shell 10–21.5 across four samples. Shadows inconsistent. Savings overlap.
+
+**Pass 2, game-79855e3b5e.** Local CPU profile put 38% of samples in path distance during world construction. Bound short-range searches, reuse grass distances and stop identical ground iterations. Hosted terrain and planting run in a worker alongside startup with local fallback. Skip repeated invisible camera draws for prepared resident pieces. No new scales or art changes. Compare first picture from reload, including work before engineStart. Check landscapeReady vs landscapeFallback. Timed hitches now include nearby activity, not proof of cause. Loose body wool and roof replace the two shade probes within the same test length. Check both samples against adjacent frames. The roof includes its attached ceiling, and wool excludes hair. Only request a short run first.
+
 ## Order
 
-1. **First batch, game-9bbf332fac from cbc3e8c5.** The first logged scale changes came at 65 and 59 seconds. During preparation a failed trial could block scaling until a scene change. No pre-walk scale history was recorded to prove that happened here. Below 25 fps the game can now test the existing 70% step against the original baseline if 85% falls short, and retry once after two slow windows. Keep the 7% benefit requirement and restore the previous setting otherwise. No new drawing sizes or art changes. Hosted downloads now decompress as they arrive. The test rechecks the cottage, player and warmed Angler after fetching Planet, allows up to 15 more seconds, names anything missing and keeps an incomplete flag. It lists startup milestones and withholds the repeat difference at mismatched sizes.
-2. **Next phone check.** Run just the two-minute test as above. Compare first picture, walk median and slowest 5%, both door times, scale changes, and steady repeats. Check for distracting softness or size changes. Aim for typical frames at or below 33.3 ms in each scene and fewer frames above 34 ms. Keep the long route for validating a promising change on a separate cool start.
+1. **First batch, game-9bbf332fac from 482c87d0.** The first logged scale changes came at 65 and 59 seconds. During preparation a failed trial could block scaling until a scene change. No pre-walk scale history was recorded to prove that happened here. Below 25 fps the game can now test the existing 70% step against the original baseline if 85% falls short, and retry once after two slow windows. Keep the 7% benefit requirement and restore the previous setting otherwise. No new drawing sizes or art changes. Hosted downloads now decompress as they arrive. The test rechecks the cottage, player and warmed Angler after fetching Planet, allows up to 15 more seconds, names anything missing and keeps an incomplete flag. It lists startup milestones and withholds the repeat difference at mismatched sizes.
+2. **Next phone check, game-79855e3b5e.** Run just the two-minute test as above. Compare first picture, walk median and slowest 5%, both door times, scale changes, and steady repeats. Check for distracting softness or size changes. Aim for typical frames at or below 33.3 ms in each scene and fewer frames above 34 ms. Keep the long route for validating a promising change on a separate cool start.
 3. **Loading and stalls.** Use the new milestones to separate waiting for files from building the scene. Trace the biggest pauses against model preparation and the first room entry. Check a same-size garden with loading finished before comparing the builds on either side of the Nest and marmalade changes. Keep historical builds local for diagnosis.
 4. **Sustained drawing cost.** At the garden stop omitting people saved 14–20.5 ms across four samples. Individual results varied. Measure hidden work first. Indoors half resolution saved 12.5–16.5 ms and omitting the shell saved 4.5–11.5 ms. Check covered wall and roof pixels before changing materials. Never add these overlapping savings. Keep Planet, hair, shadows and resident detail intact unless new evidence warrants a comparison.
 
-**Local checks.** Both builds compiled. The repository change check passed (build plan, gate, meadow, pace, speed and voice). A Node check fed the hosted loader all 180 assets in chunks and matched every unpacked SHA-256 against the manifest. Phone performance pending.
+**Pass 1 local checks.** Both builds compiled. The repository change check passed (build plan, gate, meadow, pace, speed and voice). A Node check fed the hosted loader all 180 assets in chunks and matched every unpacked SHA-256 against the manifest. See the phone follow-up above.
 
 ## Rules that matter here
 

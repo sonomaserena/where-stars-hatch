@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPlanet, buildDecor, pathDistance, dist, OBSTACLES, TREES, BUSHES, COTTAGE_DOOR, RADIUS, NEST, groundRise, SITES, PLACES } from '../src/core/world.js';
+import { buildPlanet, buildDecor, pathDistance, nearPathDistance, dist, OBSTACLES, TREES, BUSHES, COTTAGE_DOOR, RADIUS, NEST, groundRise, SITES, PLACES } from '../src/core/world.js';
 import { onStep } from '../src/core/nest.js';
 import { plantMeadow, inSight, share, PATCHES } from '../src/core/meadow.js';
 import { v } from '../src/core/math.js';
@@ -62,4 +62,12 @@ test('the Bakery is beyond the cottage steps, with room for the full frontage an
   for (const t of TREES) assert.ok(dist(n, t.n) > r + 0.6);
   for (const b of BUSHES) assert.ok(dist(n, b.n) > r);
   for (const [p, radius] of OBSTACLES) assert.ok(dist(n, p) - radius > 3.5);
+});
+
+test('short-range path search keeps every distance used by grass and ground', () => {
+  for (let i = 0; i < 8192; i++) {
+    const y = 1 - i / 4096, r = Math.sqrt(1 - y*y), a = i * 2.399963;
+    const p = [r * Math.cos(a), y, r * Math.sin(a)];
+    assert.equal(Math.min(1.3, nearPathDistance(p)), Math.min(1.3, pathDistance(p)));
+  }
 });

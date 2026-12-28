@@ -20,7 +20,7 @@ export const sampling = (ms, frames) => ms < 600 || (frames < 8 && ms < 2400);
 
 // Only named milestones, never player data or the general diagnostic log.
 export function launchLine(marks, walk) {
-  const steps = ['titleShown', 'dollUnpacked', 'engineStart', 'worldReady', 'dollReady', 'creatureFiles',
+  const steps = ['titleShown', 'decorReady', 'dollUnpacked', 'landscapeReady', 'landscapeFallback', 'engineStart', 'worldReady', 'dollReady', 'creatureFiles',
     'firstFrame', 'playerFiles', 'playerBuilt', 'playerReady', 'cottageReady', 'anglerReady', 'roomsReady', 'nestReady'];
   return 'Milliseconds from reload: ' + steps.filter(key => Number.isFinite(marks[key]))
     .map(key => key + ' ' + marks[key]).join(', ') + ', walk ' + walk;
