@@ -1,0 +1,360 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "FUR-018-getting-dressed-scene-r01",
+  "planSha256": "6f8f096eddab0d2d0299ec806ce579cdaaebed3977d2a0f396c336d15af21843",
+  "family": "object-turnaround@1",
+  "author": "Codex",
+  "layout": {
+    "counts": {},
+    "hiddenPages": []
+  },
+  "consistency": "Return to the Dressing Nook under the stair. Frame the standing player directly, slightly left of the round window so the two waiting stars clear the hair. Keep the sloping cupboard at right, the willow nest beneath the sill and the turned pegs above it. Only the small companion would see itself in that mirror. Honey planks with visible joints, thin floral paint around the glass, muted brass knob, cream and dusty rose loops in concentric rounds. Evening indigo through clear panes. Keep a warm soft key on felt and a separate masked glow outside. Preserve 0.9 m for kneeling and a clear entry. Show a real gap behind peg tips and around the latch. Keep the door swing free of the nest. Test both buns and the full turn against sill, hooks and stair. No new seat or drawers.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "object.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "object.materials.swatch-3": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "object.materials.swatch-4": {
+      "name": "Brass",
+      "hex": "#C98D36",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "object.materials.swatch-5": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Proposed print key only. Match the attached art."
+    },
+    "object.materials.swatch-6": {
+      "name": "Indigo",
+      "hex": "#283556",
+      "valueSource": "Proposed print key only. Match the attached art."
+    }
+  },
+  "references": [
+    {
+      "id": "ref1",
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "role": "FUR 018 dressing nook r01",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/places/FUR-018-dressing-nook-r01-page-2.png",
+      "role": "FUR 018 dressing nook r01 page 2",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "role": "COL 034 overview r01",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/places/COL-034-overview-r01-page-2.png",
+      "role": "COL 034 overview r01 page 2",
+      "required": true
+    },
+    {
+      "id": "ref5",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "CH 10 player base and skin tones",
+      "required": true
+    },
+    {
+      "id": "ref6",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "CH 10 identity turnaround r01",
+      "required": true
+    },
+    {
+      "id": "ref7",
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "role": "CH 04 hatchling turnaround r01",
+      "required": true
+    }
+  ],
+  "text": {
+    "object.header.title": "Two stars at the window",
+    "object.header.kicker": "FUR-018 · R01",
+    "object.footer.status": "Concept only · awaiting approval",
+    "object.sidebar.identity-text": "Same nook, before the egg",
+    "object.sidebar.use-text": "Stand and turn on the knit rug",
+    "object.sidebar.family-text": "FUR-002 · DEC-018 · CH-10",
+    "object.sidebar.sources-text": "D-163 · FUR-018 r01",
+    "variations.variations.title": "FIRST VISIT · PORTRAIT FIRST",
+    "variations.variations.note": "Same camera and floor",
+    "variations.production-notes.text": "Compare waiting and empty panes by overlay. Only the stars change. Both shoes, the rail and the hair must clear the tray and frame."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Empty corner",
+      "required": true,
+      "subject": "Front elevation at dusk. Count two close stars in the round four-pane window. Keep the nested circles of window and rug distinct.",
+      "purpose": "Empty corner",
+      "from": "FUR-018-getting-dressed-scene-r01 §01 Empty corner",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "From the doorway",
+      "required": true,
+      "subject": "Three-quarter view along the stair to the rail. Leave the central rug free.",
+      "purpose": "From the doorway",
+      "from": "FUR-018-getting-dressed-scene-r01 §02 From the doorway",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Stair profile",
+      "required": true,
+      "subject": "Side section through the stair, sloping door, sill and bed. Mark eye lines for player and fox on the margin.",
+      "purpose": "Stair profile",
+      "from": "FUR-018-getting-dressed-scene-r01 §03 Stair profile",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref5",
+        "ref7"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Behind the rail",
+      "required": true,
+      "subject": "Rear cutaway from outside. Show the existing frame, wall fixings and clear glazing without inventing another room.",
+      "purpose": "Behind the rail",
+      "from": "FUR-018-getting-dressed-scene-r01 §04 Behind the rail",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "generate",
+      "label": "Floor plan",
+      "required": true,
+      "subject": "Overhead. Set the nest at 38°, cupboard around 70–80°, rug just under the front lip. Trace door sweep separately.",
+      "purpose": "Floor plan",
+      "from": "FUR-018-getting-dressed-scene-r01 §05 Floor plan",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref4"
+      ]
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Waiting",
+      "required": true,
+      "subject": "Straight-on close view through the window. Two distinct stars almost touch in one pane above the head.",
+      "purpose": "Waiting",
+      "from": "FUR-018-getting-dressed-scene-r01 §06 Waiting",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Let go",
+      "required": true,
+      "subject": "Repeat the identical window immediately after release. Leave open evening sky and no star trail.",
+      "purpose": "Let go",
+      "from": "FUR-018-getting-dressed-scene-r01 §07 Let go",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Quiet cut",
+      "required": true,
+      "subject": "Reduced motion. Compare still panes labelled Before and After with flat light, no drift, sparkle, pan or fading.",
+      "purpose": "Quiet cut",
+      "from": "FUR-018-getting-dressed-scene-r01 §08 Quiet cut",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "generate",
+      "label": "Rug section",
+      "required": true,
+      "subject": "Lift one edge in section to show loops, soft underside and floor contact. Keep the 2 m embroidered hearth rug DEC-013 out.",
+      "purpose": "Rug section",
+      "from": "FUR-018-getting-dressed-scene-r01 §09 Rug section",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.contact.grip": {
+      "mode": "generate",
+      "label": "Paw reach",
+      "required": true,
+      "subject": "Technical insert only. Open the door and isolate the turn-button pivot, brass pull and paw gap.",
+      "purpose": "Paw reach",
+      "from": "FUR-018-getting-dressed-scene-r01 §10 Paw reach",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref7"
+      ]
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "Same floor",
+      "required": true,
+      "subject": "Technical strip only. Stand CH-10 beside the seated fox and low mirror on one baseline, outside the narrative frames.",
+      "purpose": "Same floor",
+      "from": "FUR-018-getting-dressed-scene-r01 §11 Same floor",
+      "references": [
+        "ref1",
+        "ref5",
+        "ref6",
+        "ref7"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Window",
+      "required": true,
+      "subject": "Isolate honey frame, crossbars, sill and star mask behind glass.",
+      "purpose": "Window",
+      "from": "FUR-018-getting-dressed-scene-r01 §12 Window",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Turned peg",
+      "required": true,
+      "subject": "Side view of the repeated wood peg with hanging space behind its lip.",
+      "purpose": "Turned peg",
+      "from": "FUR-018-getting-dressed-scene-r01 §13 Turned peg",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "Knit rings",
+      "required": true,
+      "subject": "Enlarge alternating raised cream and rose rows and hand-finished edge.",
+      "purpose": "Knit rings",
+      "from": "FUR-018-getting-dressed-scene-r01 §14 Knit rings",
+      "references": [
+        "ref1",
+        "ref3"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Low glass",
+      "required": true,
+      "subject": "Show painted flower rim and reflection limited to the opposite floor area.",
+      "purpose": "Low glass",
+      "from": "FUR-018-getting-dressed-scene-r01 §15 Low glass",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "Empty phone",
+      "required": true,
+      "subject": "Tall 360 × 800 inset. Leave lower two fifths blank for controls. Show the complete rug in the upper field.",
+      "purpose": "Empty phone",
+      "from": "FUR-018-getting-dressed-scene-r01 §16 Empty phone",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "On the rug",
+      "required": true,
+      "subject": "Priority tall frame. Put CH-10 facing us, shoes planted, head clear of both stars. Retain the same lower reserve.",
+      "purpose": "On the rug",
+      "from": "FUR-018-getting-dressed-scene-r01 §17 On the rug",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref5",
+        "ref6"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Turning",
+      "required": true,
+      "subject": "Same frame in profile with the near arm clear and the bottom edge below both soles.",
+      "purpose": "Turning",
+      "from": "FUR-018-getting-dressed-scene-r01 §18 Turning",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref6"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "Ready",
+      "required": true,
+      "subject": "Rear three-quarter figure looking up at the newly empty pane. Keep the low mirror out of the sightline.",
+      "purpose": "Ready",
+      "from": "FUR-018-getting-dressed-scene-r01 §19 Ready",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref6"
+      ]
+    },
+    "variations.variations.variant-5": {
+      "mode": "generate",
+      "label": "Small phone",
+      "required": true,
+      "subject": "320 × 568 still. At 150 px/m the doll is 255 px tall. Allow 320 px for the stage and 248 below. Retain the stars and crop outer stairs first.",
+      "purpose": "Small phone",
+      "from": "FUR-018-getting-dressed-scene-r01 §20 Small phone",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref6"
+      ]
+    }
+  },
+  "open": []
+}

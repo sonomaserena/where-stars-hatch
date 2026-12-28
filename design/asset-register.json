@@ -8103,6 +8103,27 @@
       "referencePaths": [
         "concept-art/interface/UI-002-celestial-icons-r01.png"
       ]
+    },
+    {
+      "id": "FUR-018-getting-dressed-scene",
+      "code": "FUR-018",
+      "purpose": "getting-dressed-scene",
+      "category": "furniture",
+      "subjects": [
+        "FUR-018",
+        "FUR-002",
+        "DEC-018",
+        "CH-10"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "awaiting-approval",
+      "specification": "design/game-design.md",
+      "planPaths": [
+        "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md"
+      ],
+      "note": "D-163 · Two stars at the window. Plan only."
     }
   ],
   "legacyReferences": [

@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "f9259e00609a9c3acb645b38f3c325b2df728d9e4ae9a16adaaf32816ee57ac1",
+   "sha256": "407eaf9cb8e75cc8bd265feac7756e560ef933dcadb85fafa0a5cde4dcb31075",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "06e9c124db534fbbff7935694e2d622b65e4c78b31fe219aa1ee44646d65099c"
   },
   "plans": {
-   "count": 240,
-   "sha256": "97be85bd72986e37d1d6d8697c669b5c6e19a36d33d617ac08bee7d5facc6f7c"
+   "count": 241,
+   "sha256": "537709b730a3360293f26d5f6cd02270b89e1a8768299befe992ecc17acfe064"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -26,7 +26,7 @@
    "sha256": "8a73dce6c24061f5424d36f091149b3f591c629ff4406f87723ba6e682578c63"
   },
   "foundry": {
-   "records": 10
+   "records": 14
   }
  },
  "coverage": {
@@ -4972,6 +4972,23 @@
    "hold": null,
    "dependsOn": [],
    "layout": "wordmark-identity@1"
+  },
+  "FUR-018-getting-dressed-scene": {
+   "plans": [
+    {
+     "id": "FUR-018-getting-dressed-scene-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   }
  },
  "holds": [],
@@ -5151,14 +5168,26 @@
    }
   },
   {
+   "path": "assets/cottage-soft/asset-record.json",
+   "assetId": "FUR-004-armchair-and-FUR-002-growth-bed",
+   "matched": false,
+   "route": "Hybrid: one Meshy sculpt each, thinned, re-dyed and re-corded by experiments/lookdev-room/soft.py. The cushion, the willow basket and the throw are made in code (cottage-things.js).",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "not-applicable",
+    "runtime": "pending"
+   }
+  },
+  {
    "path": "assets/gardener/asset-record.json",
    "assetId": "CH-17-gardener",
    "matched": false,
    "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
    "gates": {
     "preflight": "pass",
-    "geometry": "pending",
-    "articulation": "pending",
+    "geometry": "pass",
+    "articulation": "pass",
     "runtime": "pending"
    }
   },
@@ -5169,9 +5198,9 @@
    "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
    "gates": {
     "preflight": "pass",
-    "geometry": "pending",
-    "articulation": "pending",
-    "runtime": "pending"
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pass"
    }
   },
   {
@@ -5221,13 +5250,49 @@
     "articulation": "pending",
     "runtime": "pending"
    }
+  },
+  {
+   "path": "assets/player/asset-record.json",
+   "assetId": "CH-10-player",
+   "matched": false,
+   "route": "Hybrid: one untextured Meshy sculpt from the approved front, three-quarter, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pending",
+    "articulation": "pending",
+    "runtime": "pending"
+   }
+  },
+  {
+   "path": "assets/starpost/asset-record.json",
+   "assetId": "PRP-023-starpost",
+   "matched": false,
+   "route": "Hybrid: Meshy sculpts of the box, the door and the flag from the sheet, then experiments/lookdev-room/mailbox.py cuts, hinges, thins and repaints them in Blender. The stone footing, moss, felt edge and letter are made in code (cottage.js).",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pending"
+   }
+  },
+  {
+   "path": "experiments/player-yarn/asset-record.json",
+   "assetId": "CH-10-scalp-fitting",
+   "matched": false,
+   "route": "Offline technical fitting fixtures, Python and Blender. No runtime replacement.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pending",
+    "runtime": "pending"
+   }
   }
  ],
  "validation": {
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 33
+   "info": 37
   },
   "issues": [
    {
@@ -5345,6 +5410,13 @@
    {
     "level": "info",
     "code": "foundry",
+    "subject": "assets/cottage-soft/asset-record.json",
+    "text": "Foundry record FUR-004-armchair-and-FUR-002-growth-bed does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
     "subject": "assets/gardener/asset-record.json",
     "text": "Foundry record CH-17-gardener does not name a registered identity.",
     "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
@@ -5382,6 +5454,27 @@
     "code": "foundry",
     "subject": "assets/mrs-birdsong/asset-record.json",
     "text": "Foundry record CH-02-mrs-birdsong does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "assets/player/asset-record.json",
+    "text": "Foundry record CH-10-player does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "assets/starpost/asset-record.json",
+    "text": "Foundry record PRP-023-starpost does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "experiments/player-yarn/asset-record.json",
+    "text": "Foundry record CH-10-scalp-fitting does not name a registered identity.",
     "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
    },
    {
