@@ -56,7 +56,7 @@ def open_head(path):
     return points, faces, np.array(rim[:-1])
 
 
-def dome(points, faces, rim):
+def dome(points, faces, rim, count=38):
     """Span the opening with a disc. The projected rim guides shape around the ears."""
     centre = [0, 1.416, 0]
     radii = [.412, .366, .390]  # working estimates in player bind space
@@ -79,8 +79,8 @@ def dome(points, faces, rim):
         return r * np.column_stack([np.cos(theta), np.sin(theta)])
 
     rings = [ring(1, angles)]
-    for k in range(37, 0, -1):
-        rings.append(ring(k / 38, np.arange(7*k) * (2*np.pi / (7*k)) + k*.241))
+    for k in range(count - 1, 0, -1):
+        rings.append(ring(k / count, np.arange(7*k) * (2*np.pi / (7*k)) + k*.241))
     xy = np.vstack([*rings, [0., 0.]])
     tris = Delaunay(xy).simplices
     i, j = edges(tris).T
@@ -99,9 +99,9 @@ def dome(points, faces, rim):
     return np.vstack([points, cap]), np.vstack([faces, indices[tris[:, ::-1]]])
 
 
-def fit(path):
+def fit(path, count=38):
     original, skin, rim = open_head(path)
-    points, faces = dome(original, skin, rim)
+    points, faces = dome(original, skin, rim, count)
     i, j = edges(faces).T
     if not (np.unique(edges(faces), axis=0).shape[0] == len(i)
             and set(zip(i, j)) == set(zip(j, i))

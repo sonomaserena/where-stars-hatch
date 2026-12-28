@@ -133,7 +133,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
 
   const renders = entity.findComponents('render'), all = renders.flatMap(r => r.meshInstances.map(mi => ({ r, mi, name: mi.material.name })));
-  const skin = baked ? unpack(baked) : measureSkin(entity, tone), { pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx } = skin, n = F.length / 3;
+  const skin = baked ? unpack(baked) : measureSkin(entity, tone), { pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx, flat } = skin, n = F.length / 3;
   const world = new Mat4(), inv = new Mat4(), tmp = new Mat4(); inv.copy(entity.getWorldTransform()).invert();
   const old = all.filter(x => x.name === 'Skin felt' && x.mi.skinInstance), sk0 = old[0].mi.skinInstance;
   const used = skin.bones.map(({ name, ibp, back }) => ({ node: sk0.bones.find(b => b.name === name), ibp: new Mat4().set(ibp), back: new Mat4().set(back) }));
@@ -154,7 +154,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   // ---- her loose wool ----
   const spot = name => { const e = entity.findByName(name); if (!e) return null; const p = e.getPosition(), q = inv.transformPoint(p); return [q.x, q.y, q.z]; };
   const eyes = ['Eye.L', 'Eye.R'].map(spot).filter(Boolean), smile = spot('Smile');
-  const wool = grow({ pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx, eyes, smile, pale, tone }, fibres);
+  const wool = grow({ pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx, flat, eyes, smile, pale, tone }, fibres);
   const each = buffer([['iP', wool.root, 3], ['iN', wool.way, 4, 1], ['iT', wool.lie, 4, 1], ['iC', wool.tone, 4, 1], ['iS', wool.shape, 4], ['iJ', wool.bone, 4], ['iW', wool.hold, 4, 1]], wool.count, 1);
   const st = [], si = []; for (let i = 0; i <= 3; i++) { st.push(i / 3, -1, 0, i / 3, 1, 0); if (i < 3) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
   const strand = shape([['aPos', new Float32Array(st), 3]], st.length / 3, si), fur = draw('felt wool', strand.mesh, cloth((rose ? 'wool-rose' : 'wool') + NB, rose ? rosy(WOOL_VS(NB), 'vec3 c=lit(iC.rgb', 'vec3 dye=iC.rgb;', 'dye', 'iP', 'iN', rose, 'vec3 c=lit(dye') : WOOL_VS(NB), WOOL_FS, { ...strand.at, ...each.at }, { blend: true })); fur.setInstancing(each.vb);
@@ -216,7 +216,7 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   // and every bone, changing just the two colour streams and the matching sewn threads.
   function retint(bytes, next) {
     const { pale, deep } = threadColours(next), col = unpack(bytes).col;
-    const dye = grow({ pos: F, nor: G, col, jnt: J8, wgt: W8, idx, eyes, smile, pale, tone: next }, fibres);
+    const dye = grow({ pos: F, nor: G, col, jnt: J8, wgt: W8, idx, flat, eyes, smile, pale, tone: next }, fibres);
     function paint(vb, index, colours) {
       const dst = new Uint8Array(vb.lock()), { offset, stride } = vb.format.elements[index];
       for (let i = 0, j = offset; i < colours.length; i += 4, j += stride) {
@@ -284,7 +284,7 @@ export function measureSkin(entity, tone = TONE, { plain = false, blush = [] } =
   return { bones: used.map(({ name, ibp, back }) => ({ name, ibp, back })), pos: new Float32Array(pos), nor: new Float32Array(nor), col: seen, jnt: new Uint8Array(jnt), wgt: new Uint8Array(wgt), idx: new Uint16Array(idx), bald };
 }
 export function pack(skin) {
-  const head = { bones: skin.bones, parts: {} }, bits = []; let at = 0; for (const k in PARTS) { const a = skin[k], b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); head.parts[k] = [at, a.length]; const pad = (4 - b.length % 4) % 4; bits.push(b, new Uint8Array(pad)); at += b.length + pad; }
+  const head = { bones: skin.bones, parts: {} }, bits = []; let at = 0; for (const k of [...Object.keys(PARTS), ...(skin.flat ? ['flat'] : [])]) { const a = skin[k], b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); head.parts[k] = [at, a.length]; const pad = (4 - b.length % 4) % 4; bits.push(b, new Uint8Array(pad)); at += b.length + pad; }
   let h = JSON.stringify(head); h += ' '.repeat((4 - h.length % 4) % 4); const out = new Uint8Array(4 + h.length + at); new DataView(out.buffer).setUint32(0, h.length, true); out.set(new TextEncoder().encode(h), 4); let o = 4 + h.length; for (const b of bits) { out.set(b, o); o += b.length; } return out;
 }
 // a hat: its shape, colours and how woolly each part is. perch: where Button's feet go, from her head bone
@@ -294,7 +294,9 @@ export function unpackHat(bytes) {
 }
 export function unpack(bytes) {
   const b = bytes.slice(), n = new DataView(b.buffer).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), out = { bones: head.bones };
-  for (const k in PARTS) { const [at, len] = head.parts[k]; out[k] = new PARTS[k](b.buffer, 4 + n + at, len); } return out;
+  for (const k in PARTS) { const [at, len] = head.parts[k]; out[k] = new PARTS[k](b.buffer, 4 + n + at, len); }
+  if (head.parts.flat) out.flat = new Uint8Array(b.buffer, 4 + n + head.parts.flat[0], head.parts.flat[1]);   // where no fibre stands up: the scalp, so none comes through the hair on it
+  return out;
 }
 
 // The same baked skin in another dye (build plan 2.3): only the colour changes, so the wool, cheeks, nose, shade and bones stay
@@ -321,7 +323,7 @@ function soften(pos, nor, col, n, reach = 0.022) {
 }
 // every fibre is rooted on the skin and carries that spot's bones with it, in random order, as on the hatchlings
 // grows: how thickly each triangle grows it, for hats. Without tone, each fibre takes its paler self from the colour under it
-function grow({ pos, nor, col, jnt, wgt, idx, eyes, smile, pale, tone, grows }, count) {
+function grow({ pos, nor, col, jnt, wgt, idx, flat, eyes, smile, pale, tone, grows }, count) {
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, T = idx.length / 3, sum = new Float32Array(T); let total = 0;
   for (let f = 0; f < T; f++) { const [a, b, c] = [0, 1, 2].map(k => idx[f * 3 + k] * 3), e = [0, 1, 2].map(k => pos[b + k] - pos[a + k]), q = [0, 1, 2].map(k => pos[c + k] - pos[a + k]); total += Math.hypot(e[1] * q[2] - e[2] * q[1], e[2] * q[0] - e[0] * q[2], e[0] * q[1] - e[1] * q[0]) * (grows ? grows[f] / 255 : 1); sum[f] = total; }
   const root = new Float32Array(count * 3), shape = new Float32Array(count * 4), way = new Int8Array(count * 4), lie = new Int8Array(count * 4), dye = new Uint8Array(count * 4), bone = new Uint8Array(count * 4), hold = new Uint8Array(count * 4), LEN = 0.105 * K; let n = 0;
@@ -334,7 +336,7 @@ function grow({ pos, nor, col, jnt, wgt, idx, eyes, smile, pale, tone, grows }, 
     const rosy = tone ? clamp((tone[1] * 255 - at(col, 4, 1)) / 60, 0, 1) : 0, mute = 1 - 0.72 * rosy;     // quiet over the blush
     root[n * 3] = x; root[n * 3 + 1] = y; root[n * 3 + 2] = z; for (let j = 0; j < 3; j++) way[n * 4 + j] = at(nor, 3, j) * 127; way[n * 4 + 3] = at(col, 4, 3) / 255 * 127;
     const turn = rnd() * 6.283, q = rnd() * 2 - 1, s1 = Math.sqrt(1 - q * q); lie[n * 4] = s1 * Math.cos(turn) * 127; lie[n * 4 + 1] = s1 * Math.sin(turn) * 127; lie[n * 4 + 2] = q * 127; lie[n * 4 + 3] = rnd() * 127;
-    const stray = rnd() < 0.03, luck = rnd(), k = (luck < 0.74 ? 0.25 + 0.6 * rnd() : 0) * mute, dark = luck > 0.94 ? 0.92 : 1; for (let j = 0; j < 3; j++) dye[n * 4 + j] = Math.min(255, (at(col, 4, j) * (1 - k) + (pale ? pale[j] * 255 : at(col, 4, j) * 0.62 + CREAM[j] * 0.38) * k) * dark); dye[n * 4 + 3] = 255;
+    const stray = rnd() < 0.03 && !flat?.[i0], luck = rnd(), k = (luck < 0.74 ? 0.25 + 0.6 * rnd() : 0) * mute, dark = luck > 0.94 ? 0.92 : 1; for (let j = 0; j < 3; j++) dye[n * 4 + j] = Math.min(255, (at(col, 4, j) * (1 - k) + (pale ? pale[j] * 255 : at(col, 4, j) * 0.62 + CREAM[j] * 0.38) * k) * dark); dye[n * 4 + 3] = 255;
     const big = w > a ? (w > b ? i0 : i2) : a > b ? i1 : i2; for (let j = 0; j < 4; j++) { bone[n * 4 + j] = jnt[big * 4 + j]; hold[n * 4 + j] = wgt[big * 4 + j]; }
     shape[n * 4] = (stray ? LEN * (1.1 + rnd() * 0.9) : LEN * (0.5 + rnd())) * short; shape[n * 4 + 1] = stray ? 0.10 + rnd() * 0.26 : 0.02 + rnd() * 0.10; shape[n * 4 + 2] = (rnd() - 0.5) * (stray ? 5 : 4.6); shape[n * 4 + 3] = rnd() * 6.283; n++;
   }

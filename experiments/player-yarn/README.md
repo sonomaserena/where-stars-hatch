@@ -25,6 +25,8 @@ What made the curls right: rope about .025 thick, wound 1.3 times with almost no
 node experiments/player-yarn/sway.mjs /tmp/locs.glb
 ```
 
+**Hair close to the head.** `cornrows` and `crop` sit on the real scalp from `scalp.py` (run it after `bare.py`). `Skull` finds a spot on the skin, `plait` lays a braid on it, and `finish` takes `roots`, the short hairs drawn in along a row. In the studio, style `none` shows the bare head. Both wait for Serena's yes: [cornrows](look-cornrows.jpg), [crop](look-crop.jpg).
+
 A change to the shared tools must leave the accepted styles alone: rebuild `puffs`, pack it, and compare its hash with the one in `game/build.mjs`.
 
 ## Fit the roots
