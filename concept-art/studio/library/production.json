@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "91a001d4b10741b38a758a28b1cfc4f62e1ef1323e3d758469fd7c224c89f7e4",
+   "sha256": "8e041678155a3deffd3263416330847e9ecd80661d5509c70c2042589baf161d",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "06e9c124db534fbbff7935694e2d622b65e4c78b31fe219aa1ee44646d65099c"
   },
   "plans": {
-   "count": 243,
-   "sha256": "12d1fb4e86d547b2bf201d255aa2e5c52b094d225de3fa90565e213e1469c242"
+   "count": 244,
+   "sha256": "738c768f969f3dea3e2928c3022897a8a42fb22b997ead3612d15311bde01eeb"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -5023,6 +5023,23 @@
    "hold": null,
    "dependsOn": [],
    "layout": "motion-storyboard@1"
+  },
+  "PRP-033-petal-quilt": {
+   "plans": [
+    {
+     "id": "PRP-033-petal-quilt-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/PRP-033-petal-quilt-r01.md",
+     "review": null
+    }
+   ],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   }
  },
  "holds": [],

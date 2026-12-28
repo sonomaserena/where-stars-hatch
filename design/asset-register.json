@@ -2297,6 +2297,14 @@
       "kind": "system",
       "identityStatus": "reserved",
       "specification": "design/game-design.md"
+    },
+    {
+      "id": "PRP-033",
+      "name": "The petal quilt",
+      "category": "prop",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/game-design.md"
     }
   ],
   "collections": [
@@ -8179,6 +8187,33 @@
         "concept-art/engine/plans/CH-13-egg-answers-r01.md"
       ],
       "note": "D-155 and D-163 · The egg answers. Plan only."
+    },
+    {
+      "id": "PRP-033-petal-quilt",
+      "code": "PRP-033",
+      "purpose": "petal-quilt",
+      "category": "prop",
+      "subjects": [
+        "PRP-033",
+        "CH-13",
+        "CH-04:Hatchling",
+        "CH-05:Hatchling",
+        "CH-06:Hatchling",
+        "CH-07:Hatchling",
+        "CH-34",
+        "CH-30",
+        "CH-28",
+        "CH-32"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "awaiting-approval",
+      "specification": "design/game-design.md",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-033-petal-quilt-r01.md"
+      ],
+      "note": "D-153 and D-155 · The petal quilt. Plan only."
     }
   ],
   "legacyReferences": [

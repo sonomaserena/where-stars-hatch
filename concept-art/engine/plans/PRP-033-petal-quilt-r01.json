@@ -1,0 +1,411 @@
+{
+  "code": "PRP-033",
+  "purpose": "petal-quilt",
+  "title": "The petal quilt",
+  "revision": 1,
+  "status": "awaiting-approval",
+  "category": "prop",
+  "references": [
+    {
+      "path": "design/decisions.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "design/build-plan.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "design/celestial-storybook-english.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "concept-art/engine/plans/FUR-018-dressing-nook-r01.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "governance/making-art.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3"
+    },
+    {
+      "path": "concept-art/companions/CH-13-hatching-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "e061107aeae504f9e83d46319f50b1684fcf2974160d4e3d7c815b3cc10ead52"
+    },
+    {
+      "path": "concept-art/companions/CH-13-hatching-r01-page-2.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "963622f71a22dc2726802819232975a74b043a9897961c69382ce47b79bcdaa5"
+    },
+    {
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "1bf11d9b4f721a7e79999ddb89530b106440774756d7d52b1d187327aa582d1e"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "8d779bafa6cd7c1287fb4678f463140725dc6f529fe2f3fd2d51339ea23bfb55"
+    },
+    {
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "94624c01b3971716091d18ad473063bdb8eb8559ee3a49e94e0212c8005f67f4"
+    },
+    {
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "675405983816820a5a8d2eca0c118ce0fd97d71c18156b14be17f3f8bdf2f0e2"
+    },
+    {
+      "path": "concept-art/companions/CH-34-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "8079cb5189a0d5fbfa42fbb827fa11258b281a560d94b2df5e01d550654f4c31"
+    },
+    {
+      "path": "concept-art/companions/CH-30-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "ae4c98d11b05fd32abab5511114b233c36c359496fabf4599cd327d38d735c2d"
+    },
+    {
+      "path": "concept-art/companions/CH-28-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "5c43553d26ebc342b21b6668c954bab52c169f347c85a3481a28ff9fcb629a6c"
+    },
+    {
+      "path": "concept-art/companions/CH-32-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "ce052ac04f3a07396d8457e207edebde4eca8f91b204ec5aaa9e2db3966f23b4"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "e92e73909552a4b3e1475121cea2e47b73137c7d97a2ab9ad9a9df93c70b7452"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "7d71beea85a1064ab89013d8ff2d501eacdcd70c698718e15bcf665caf71e39a"
+    },
+    {
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "commit": "45f24df576a5dfb992000c06972e4e5e2c0177f3",
+      "sha256": "5f360c0909fc8e9722e0ebff04f58c747a8792c3c312ea598abac471534797f9"
+    }
+  ],
+  "identity": "Follow the eighth petal from the first meeting to both growing sleeps. Use exactly eight CH-13 felt lobes, four in each star colour. Keep the original twist, pale seed stitches and raised braided binding. Sew the roots together into a flower with soft overlaps. Keep the maker unseen. No sewing scene and no sleep at hatching.",
+  "materials": "Use matte, densely needled felt with a soft nap, a round cord ridge, small irregular seed stitches and an unobtrusive flat joining thread. Show actual edge thickness and folds, repeating cord twist and surface stitch placement separately. Warm neutral diffuse light, no emission even at the party.",
+  "scale": "Show the same eight pieces flat and gathered on the 1.2 m nest. For a 1:10 ruler compare a 120 mm nest with a proposed 100 mm closed bundle and 10 mm room each side. Compare the early and later fox foot to CH-04 and CH-34 at constant camera scale. For the second sleep start at Budling size and show only a larger version of that foot.",
+  "states": "The little one pulls the whole quilt up, the petals close and a single foot stays out. The same bundle breathes and the foot grows. Keep it asleep until the player returns. At Bloom Day repeat the closure around the Budling in one continuous beat. End before waking. No wings, new anatomy, face in a fold, translucent cloth, telltale outline, clocks or duration cues.",
+  "clearances": "Leave tips free, with flexible joins along the inner edges. Overlap neighbouring lobes like the egg. Allow a soft gap between lobes seven and eight for one foot, with space above the ankle and no tight cord. Let the top lift for breath without opening. Keep grip, smoothing path and underside accessible.",
+  "variation": "I chose petal eight as the leading flap, a flat radial join with slack folds, one near hind foot, a nominal closed diameter and three synthetic colour examples. Adjust overlap to fit each sleeper. Never enlarge the whole bundle to suggest the foot grew.",
+  "sourceStatus": "Repository artwork inspected. Attach the listed originals at full resolution after approval. No missing inputs. Synthetic examples only.",
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Flat front",
+      "required": true,
+      "subject": "Square overhead. Lay out all eight lobes. Start at twelve and count clockwise with external numbers. Alternate sage and butter, with the kept butter petal eighth.",
+      "purpose": "Flat front",
+      "from": "PRP-033-petal-quilt-r01 §01 Flat front",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Folded flower",
+      "required": true,
+      "subject": "Three-quarter view of the rounded closed quilt on the nest. Show one fox hind paw at the near edge. Preserve a continuous opaque crown.",
+      "purpose": "Folded flower",
+      "from": "PRP-033-petal-quilt-r01 §02 Folded flower",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref13"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Profile",
+      "required": true,
+      "subject": "Side view on the cushion. Separate the line of the bound hem from the sole. Show the slight breathing lift with a margin contour only.",
+      "purpose": "Profile",
+      "from": "PRP-033-petal-quilt-r01 §03 Profile",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref13"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Flat back",
+      "required": true,
+      "subject": "Turn the whole flower over about its vertical axis. Reverse the count on paper. Show the flat joining stitches and the same eighth tip now at upper right.",
+      "purpose": "Flat back",
+      "from": "PRP-033-petal-quilt-r01 §04 Flat back",
+      "references": [
+        "ref1"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "generate",
+      "label": "Top closed",
+      "required": true,
+      "subject": "Overhead of the gathered flower. Trace eight separate cords spiralling in. Cover the crown with the final flap. Avoid a ninth central patch.",
+      "purpose": "Top closed",
+      "from": "PRP-033-petal-quilt-r01 §05 Top closed",
+      "references": [
+        "ref1"
+      ]
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Under the quilt",
+      "required": true,
+      "subject": "A Hatchling pulls the leading petal over its head. Hold a corner between paws. Leave sight of the foot as the last fold settles.",
+      "purpose": "Under the quilt",
+      "from": "PRP-033-petal-quilt-r01 §06 Under the quilt",
+      "references": [
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Sit beside me",
+      "required": true,
+      "subject": "CH-10 smooths the near edge while the single paw stays clear. Pair a breathing pose with a reduced-motion still at rest.",
+      "purpose": "Sit beside me",
+      "from": "PRP-033-petal-quilt-r01 §07 Sit beside me",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref11",
+        "ref12"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Bloom Day",
+      "required": true,
+      "subject": "Three small views labelled Pull, Fold and Shut. Frame the Budling from the front with its back hidden by cloth. Close all eight in one pass on the eve of waking. No next-stage glimpse or pause.",
+      "purpose": "Bloom Day",
+      "from": "PRP-033-petal-quilt-r01 §08 Bloom Day",
+      "references": [
+        "ref1",
+        "ref7"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "generate",
+      "label": "Under the hem",
+      "required": true,
+      "subject": "Underside section of the slack joins and contact with the cushion. Keep the quilt separate from the nest and the foot free of weight.",
+      "purpose": "Under the hem",
+      "from": "PRP-033-petal-quilt-r01 §09 Under the hem",
+      "references": [
+        "ref1",
+        "ref13"
+      ]
+    },
+    "object.contact.grip": {
+      "mode": "generate",
+      "label": "Kept petal",
+      "required": true,
+      "subject": "Isolate the single petal dragged from the egg, including its root loop. Show front, reverse, rounded edge and the same grip point on the finished quilt.",
+      "purpose": "Kept petal",
+      "from": "PRP-033-petal-quilt-r01 §10 Kept petal",
+      "references": [
+        "ref1",
+        "ref2"
+      ]
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "Scale strip",
+      "required": true,
+      "subject": "Match CH-10 shoe, seated fox Hatchling, sleeping bundle and nest on a baseline. Add a separate ten-centimetre ruler for the drawing.",
+      "purpose": "Scale strip",
+      "from": "PRP-033-petal-quilt-r01 §11 Scale strip",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref11",
+        "ref12",
+        "ref13"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Edge section",
+      "required": true,
+      "subject": "Show cord twist in relief, needle entry and seed stitch on matte felt, with no light between layers.",
+      "purpose": "Edge section",
+      "from": "PRP-033-petal-quilt-r01 §12 Edge section",
+      "references": [
+        "ref1"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Root join",
+      "required": true,
+      "subject": "Spread adjacent roots to show flat stitches crossing the undersides. Show the loose outer edges bending independently.",
+      "purpose": "Root join",
+      "from": "PRP-033-petal-quilt-r01 §13 Root join",
+      "references": [
+        "ref1"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "Foot opening",
+      "required": true,
+      "subject": "Section between seven and eight. Mark the clear gap, folded lip and uncompressed ankle. Show no interior anatomy beyond that foot.",
+      "purpose": "Foot opening",
+      "from": "PRP-033-petal-quilt-r01 §14 Foot opening",
+      "references": [
+        "ref1",
+        "ref3"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Star pairs",
+      "required": true,
+      "subject": "Three equal flat repeats labelled Sage and butter, Rose and lavender, Sage and sage. In the last keep identical hues and distinguish all eight by cord shadows alone.",
+      "purpose": "Star pairs",
+      "from": "PRP-033-petal-quilt-r01 §15 Star pairs",
+      "references": [
+        "ref1"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "Fox early",
+      "required": true,
+      "subject": "Apricot hind paw from CH-04 peeks out beneath the last butter tip. Establish the locked camera and a stitch as size witness.",
+      "purpose": "Fox early",
+      "from": "PRP-033-petal-quilt-r01 §16 Fox early",
+      "references": [
+        "ref1",
+        "ref3"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Fox later",
+      "required": true,
+      "subject": "Same composition, now the larger CH-34 foot. Keep the sole orientation and stitch fixed. No tail.",
+      "purpose": "Fox later",
+      "from": "PRP-033-petal-quilt-r01 §17 Fox later",
+      "references": [
+        "ref1",
+        "ref3",
+        "ref7"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Bear early",
+      "required": true,
+      "subject": "Round honey bear foot with its approved seam. Turn the sole slightly toward us. Hide the other foot.",
+      "purpose": "Bear early",
+      "from": "PRP-033-petal-quilt-r01 §18 Bear early",
+      "references": [
+        "ref1",
+        "ref4"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "Bear later",
+      "required": true,
+      "subject": "Repeat at CH-30 paw scale, sole at the same angle. Keep every neighbouring stitch registered.",
+      "purpose": "Bear later",
+      "from": "PRP-033-petal-quilt-r01 §19 Bear later",
+      "references": [
+        "ref1",
+        "ref4",
+        "ref8"
+      ]
+    },
+    "variations.variations.variant-5": {
+      "mode": "generate",
+      "label": "Bunny early",
+      "required": true,
+      "subject": "A single cream CH-06 foot rests sideways along the edge. Keep both ears completely covered.",
+      "purpose": "Bunny early",
+      "from": "PRP-033-petal-quilt-r01 §20 Bunny early",
+      "references": [
+        "ref1",
+        "ref5"
+      ]
+    },
+    "variations.variations.variant-6": {
+      "mode": "generate",
+      "label": "Bunny later",
+      "required": true,
+      "subject": "Use the larger CH-28 foot in precisely the same opening and orientation. Preserve the binding and fold depth.",
+      "purpose": "Bunny later",
+      "from": "PRP-033-petal-quilt-r01 §21 Bunny later",
+      "references": [
+        "ref1",
+        "ref5",
+        "ref9"
+      ]
+    },
+    "variations.variations.variant-7": {
+      "mode": "generate",
+      "label": "Axolotl early",
+      "required": true,
+      "subject": "A small pink hind foot from CH-07 clears the lip. Match the tiny rounded toes exactly. Hide frills and tail.",
+      "purpose": "Axolotl early",
+      "from": "PRP-033-petal-quilt-r01 §22 Axolotl early",
+      "references": [
+        "ref1",
+        "ref6"
+      ]
+    },
+    "variations.variations.variant-8": {
+      "mode": "generate",
+      "label": "Axolotl later",
+      "required": true,
+      "subject": "Match CH-32 foot breadth at the same angle. Hold cord scale constant. No other part emerges.",
+      "purpose": "Axolotl later",
+      "from": "PRP-033-petal-quilt-r01 §23 Axolotl later",
+      "references": [
+        "ref1",
+        "ref6",
+        "ref10"
+      ]
+    }
+  }
+}
