@@ -3,9 +3,8 @@ import { preparePlayer, warmResident } from './prepare-player.js';
 import { wearHair, dyeHair, swayHair } from './player-hair.js';
 const DYES = { Color, Vec3, Quat, SEMANTIC_COLOR, SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT, TYPE_FLOAT32, TYPE_UINT16 };
 import { boundsFor, clipRanges } from './ranges.js';
-// The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
-// arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
-// statistics. Changing engines means rewriting this file and nothing in src/core.
+// Set up the PlayCanvas scene and connect its renderers to the core's plain data.
+// Presentation modules can use the engine directly (D-168).
 import {
   ADDRESS_REPEAT, Application, Asset, BoundingBox, BoundingSphere, Frustum, calculateNormals, RenderTarget, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat, Mat4,
   FOG_LINEAR, FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,

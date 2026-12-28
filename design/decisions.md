@@ -1715,3 +1715,9 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 - **The gold on the sheet is gold thread,** wound round five of the locs and most of the braids. It keeps its colour whatever the hair is dyed.
 - **Hanging hair swings.** Eleven pairs of small bones round the head lag when you set off, settle when you stop and fall forward when you kneel. A raised arm moves the hair behind it. With reduced motion it hangs without swinging. The Afro, puffs and buns don't have these bones and don't change.
 - No material, light or fabric number changed. No Meshy or ElevenLabs credits were spent.
+
+## D-168 · Build for PlayCanvas
+
+**December 27, 2026. Founder decision.** Keep PlayCanvas. This amends [D-014](#d-014--playcanvas-as-the-production-engine-browser-first). We can spend effort on how the game looks, feels and runs on the phone without also making the renderer easy to replace. Use PlayCanvas directly for presentation wherever it helps. There is no requirement to fit it behind one file or maintain a second, generic way to do the same job.
+
+Keep game rules, content and saves in plain data and code that can run in Node. That makes them easy to test and keeps a garden independent of the drawing machinery. D-014's save protections stand. The browser remains the working build and [D-155](#d-155--the-egg-answers-and-apps-when-its-ready) leaves final distribution open. The [engine audit and handoff](handoff-playcanvas.md) explain where a change could help. No rewrite is planned.

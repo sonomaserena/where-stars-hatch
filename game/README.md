@@ -13,7 +13,7 @@ The first playable slice of Where Stars Hatch ([D-013](../design/decisions.md), 
 ## Layout
 
 - `src/core/` holds the game: world, movement, sky clock and the real sky for the telescope, residents' lines, the evening's rules (`game.js`, with Mrs. Birdsong's in `hill.js`) and saves. It is plain JavaScript with no PlayCanvas and no browser calls, so it runs and is tested in Node (D-014).
-- `src/render/playcanvas.js` is the only file that imports PlayCanvas. It draws what the core describes each frame. Changing engines means rewriting this file.
+- `src/render/playcanvas.js` sets up the scene. Modules in `src/render/` and `src/look/` use PlayCanvas directly or through objects passed to them. Keep the core testable without the engine and use native features where they help ([D-168](../design/decisions.md#d-168--build-for-playcanvas)).
 - `src/platform/` holds the browser pieces: Web Audio music, sounds and voices, unpacking the doll, and the account copy of the garden (`account.js`).
 - `src/core/chart.js` is the chart engine (two natal charts and their synastry), `birth.js` turns a local birth time into an exact instant, and `places.js` searches the birthplace list. All three run in Node too (D-020).
 - `src/app/main.js` joins them: input, the HUD and cards, saving, the results card. `births.js` is the birth form and `chartview.js` is Our chart (wheel and list).
