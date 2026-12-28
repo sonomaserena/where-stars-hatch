@@ -55,7 +55,18 @@ Apply these rules to every assignment.
 - Save noisy build, test and browser logs to temporary files. Show the result and relevant failures. In handoffs, give the exact failing command instead of its log, so the next session can reproduce the error and fix its cause. Follow the focused testing rules below.
 - When visual checks apply, aim for one browser pass per finished change. Review one or two screenshots at 1× unless Serena needs presentation images or the assignment requires more evidence.
 - Use subagents only when Serena explicitly asks.
-- Keep one job per session. Finish and verify the assigned work, update the relevant plan or handoff, and leave the next job for a fresh session. Tell Serena briefly what changed, what to try and what remains open.
+- Keep one job per session. Finish and verify the assigned work, update the relevant plan or handoff, and leave the next job for a fresh session. Tell Serena briefly what changed, what to try and what remains open. See [when a session ends](#when-a-session-ends).
+
+### When a session ends
+
+Founder direction, December 28, 2026. A session ends when Serena approves the job, not when the building stops. Her questions about it, her look on the phone, the fixes and the final push all belong to the same session. Then push to main, update the build plan row and give her a pass-off prompt.
+
+- **The pass-off prompt** is a few lines she can paste into a new chat: the build plan row and the job, what to read first, what's approved and on main, anything still waiting for her, and where to stop. Details belong in the repository's handoff, not the prompt.
+- **If she can't look yet,** push what's safe to push, mark the row **To try**, save the handoff and give her the prompt anyway. If she opens the next session by approving the earlier job, record that first, then begin. Small fixes go back to the old session. A big rework gets a fresh one.
+- **If the job is too big,** stop at a natural resting place, such as one batch, and pass off from there.
+- **If she brings a new idea or an unrelated question,** answer briefly, write down anything worth keeping, and suggest a separate session for the work. If she wants it done here, do it.
+- **If something breaks after it was approved,** that's a new job.
+- **Keep tiny fixes to the same thing together.** Every new session spends usage reading its way in.
 
 ## Proportionate automated testing
 
