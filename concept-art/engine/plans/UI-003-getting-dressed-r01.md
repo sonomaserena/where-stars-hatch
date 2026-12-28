@@ -92,4 +92,18 @@ Repository artwork inspected. Attach the listed originals at full resolution aft
 
 Serena replied “Approved” on 2026-12-28 to the combined request for all four r01 plans and guides (Crosswalk #f7jcj2). The approved plan, brief and panel guide are preserved at `a8af2846a4ccb7c95bb72f34a727f00d08982dc0`. The brief compiler passed.
 
-Next step is artwork by ChatGPT using the pinned references. Artwork review, credit spend, external transfers and production acceptance remain separate.
+The founder has now supplied and accepted the artwork with notes; see the exact-image record below. Credit spend, external transfers and production acceptance remain separate.
+
+## Artwork acceptance and modeling notes — 27 December 2026 (Pacific)
+
+Founder accepted both exact delivered pages with notes in her Dot chat: “These will just have to do approved put in repo with notes.” This approves concept artwork only. No further generation is requested. The original supplied WebPs are preserved under `concept-art/source/2026-12-27/`; the registered PNGs are decoded pixel-identical copies for Studio. Plan/brief/guide approvals remain unchanged. Existing UI-001 birth entry and CH-10/CH-11/CH-12/CH-14/CH-15 references remain authoritative; no wardrobe canon is superseded.
+
+- `concept-art/interface/UI-003-getting-dressed-r01.png` — PNG SHA-256 `9ca2475f940e316aa79105861a336323912bd3c94d87944bc57955267de3d386`; original `UI-003-page1.webp` SHA-256 `ee17f90a0920f3ad849fb7403275287cf50529799dea20717a9eab444cb2a479`.
+- `concept-art/interface/UI-003-getting-dressed-r01-page-2.png` — PNG SHA-256 `188db09c510523eedb4086b8d1a6659a33431426588b9c63cc03dce95e9f40e3`; original `UI-003-page2.webp` SHA-256 `d199a6e3971e610ac5dabcf50b5d5ffeac9f0338d105c50265e179b0194cb3e1`.
+
+Production caveats (founder-supplied notes plus independent inspection; not a rejection or a change to approved creative intent):
+
+- Page 1: companion bird appears beside the player despite companion-free first dressing. The illustrated stage is not the actual live nook and must not be pasted into gameplay. Skin selection marks Dark brown but the sample doll is lighter; use the selected skin. Nine skeins differ from CH-14 names/order and omit lilac; the six peg thumbnails do not reliably show the approved complete outfits. The thread card does not fully show on/off choices and rear hair constructions are missing. Name-error sketch disables Ready and implies adding a name later; retain previous name and cancel per plan, with immediate Ready available from the first frame. Use the approved native copy and UK spelling (colour, not colored).
+- Page 2: heading says 1 of 2, while actual supplied file is page 2. Several layouts crop the figure/feet, combine skin, hair and clothes on one tab or show separate top/trousers rather than whole looks; no literal reuse of these controls. Focus route omits turn/zoom and full keyboard sequence. Eight skin columns and five feature heads are separate, not the required 5×8 fixed-size proof grid; some faces are cropped; accessibility and mark visibility remain unverified. Large-type panel says 17pt minimum rather than demonstrating 200% reflow; label Surprise me, and provide real named turn/zoom and no-motion alternatives.
+
+D-163/D-164, CH-10/14/15 and UI-001 govern actual labels, 8 skins, 12 initial cuts, 9 skeins, 6 whole looks, persistent name, reachable Undo/Surprise me/I'm ready, tactile controls, contrast, keyboard, responsive layout, reduced motion and phone validation.

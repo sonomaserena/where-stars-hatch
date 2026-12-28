@@ -90,4 +90,18 @@ Repository artwork inspected. Attach the listed originals at full resolution aft
 
 Serena replied “Approved” on 2026-12-28 to the combined request for all four r01 plans and guides (Crosswalk #f7jcj2). The approved plan, brief and panel guide are preserved at `9e299967b2327bbf4ecbdfc2f96cec13f764a6f0`. The brief compiler passed.
 
-Next step is artwork by ChatGPT using the pinned references. Artwork review, credit spend, external transfers and production acceptance remain separate.
+The founder has now supplied and accepted the artwork with notes; see the exact-image record below. Credit spend, external transfers and production acceptance remain separate.
+
+## Artwork acceptance and modeling notes — 27 December 2026 (Pacific)
+
+Founder accepted both exact delivered pages with notes in her Dot chat: “These will just have to do approved put in repo with notes.” This approves concept artwork only. No further generation is requested. The original supplied WebPs are preserved under `concept-art/source/2026-12-27/`; the registered PNGs are decoded pixel-identical copies for Studio. Plan/brief/guide approvals remain unchanged. Original CH-13 egg, FUR-002 nest and companion art remain in force; the quilt is a new supplemental prop, not a replacement egg or bed.
+
+- `concept-art/places/PRP-033-petal-quilt-r01.png` — PNG SHA-256 `a55711d3c4deb47dbe597a4913337461aac50052a4d279d4d1d55d63c56d6146`; original `PRP-033-page1.webp` SHA-256 `141818fb651c246d3e846aac0a93adc82ebdf4baa849d321feb3872dc6f7cdc5`.
+- `concept-art/places/PRP-033-petal-quilt-r01-page-2.png` — PNG SHA-256 `7a7689e1eca2fc5ce19442ef4dfb57b8f72afcaf68510f623f896d8fd2606463`; original `PRP-033-page2.webp` SHA-256 `c3cdd28735fb2332abecb5167fdd13d330a11e96ccc663c77b90ed9f6e36416d`.
+
+Production caveats (founder-supplied notes plus independent inspection; not a rejection or a change to approved creative intent):
+
+- Page 1: flat back is all sage, duplicates label 4 and does not show reverse alternating four-and-four colours; reflected kept petal must retain butter in this example, its cord/stitches and root loop. The central knot/closed dome is illustrative; count eight actual overlapping lobes, no extra central patch. Smoothing edge shows realistic human hand instead of felt mitten; under-quilt scene exposes two paws and fur, not the final single hind foot. Show the Budling pulling/folding/shutting in one beat, with no next-stage glimpse. Scale strip omits a separate seated fox and ruler is illustrative; preserve the 1.2 m nest, padded shape, loose roots and safe foot gap. Star-pair samples appear as closed eggs; demonstrate flat eight-lobe swatches even when hues match.
+- Page 2: accepted eight early/later views are a useful visual target; no face, wings, tail or ears are exposed. Only the foot grows; actual camera, nest, stitch registration and sole orientation must remain locked (the axolotl later foot rotates/spreads in this illustration). Use canonical paws/feet, especially the small rounded CH-07/CH-32 toes; avoid copying realistic fur or digit shapes.
+
+D-153/D-155 governs two growing sleeps, not hatching; no sewing scene, added timer, narration of growth, reveal of anatomy or new payment. Verify scale, seams, articulation, opacity and motion separately.

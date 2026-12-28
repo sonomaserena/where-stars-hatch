@@ -85,4 +85,18 @@ Repository artwork inspected. Attach the listed originals at full resolution aft
 
 Serena replied “Approved” on 2026-12-28 to the combined request for all four r01 plans and guides (Crosswalk #f7jcj2). The approved plan, brief and panel guide are preserved at `0a431081c0ecdfcc5dffe61776ac6df7c31641b2`. The brief compiler passed.
 
-Next step is artwork by ChatGPT using the pinned references. Artwork review, credit spend, external transfers and production acceptance remain separate.
+The founder has now supplied and accepted the artwork with notes; see the exact-image record below. Credit spend, external transfers and production acceptance remain separate.
+
+## Artwork acceptance and modeling notes — 27 December 2026 (Pacific)
+
+Founder accepted both exact delivered pages with notes in her Dot chat: “These will just have to do approved put in repo with notes.” This approves concept artwork only. No further generation is requested. The original supplied WebPs are preserved under `concept-art/source/2026-12-27/`; the registered PNGs are decoded pixel-identical copies for Studio. Plan/brief/guide approvals remain unchanged. Existing CH-13 hatching art remains the egg/material authority; this is a supplement to the revised interaction in D-155, not a replacement for family identity or older art.
+
+- `concept-art/companions/CH-13-egg-answers-r01.png` — PNG SHA-256 `25acccde87f7289057c1f529f02be5cc9e537a70cb96ea66d79a28aa1c59c0e8`; original `CH-13-page1.webp` SHA-256 `a87d7be4b792a5c5876214d3b17f66e8ca0eb8bb8e2bbdb90e7338e6b344182e`.
+- `concept-art/companions/CH-13-egg-answers-r01-page-2.png` — PNG SHA-256 `1bb011d23fd4202d357f4e722570207bb5d4e4cdab572fa4deb4134d9fb1f75d`; original `CH-13-page2.webp` SHA-256 `5db85271624f6ac479fb0c5983120d85d93b6c6260f067d72d92337f86e0f218`.
+
+Production caveats (founder-supplied notes plus independent inspection; not a rejection or a change to approved creative intent):
+
+- Page 1: supplied page one is incorrectly headed 2 of 2. Hero shows brown face and a wider exposed face rather than two eyes of the cream bunny under a lifted edge. Hands have realistic separate fingers/nails rather than the approved Deep felt mitten anatomy. Seven-open overhead count/occlusion and independent root release need technical confirmation; the palm-gap caption suggests occupant shadow, which must be absent before reveal. Closed-shell strip has only two pictured poses; twin-light Off drops the spiral/colour and left/right states look alike. Hold the same opaque eight-petal shell across light states; no family clues before the edge lifts. Rebuild the shared-scale lineup using canonical separate hatchlings outside the opened flower.
+- Page 2: green knit gloves replace chosen Deep felt hands (Very light hands required only for the separate last reply example); preserve one skin across a take. Fox, bear and bunny have realistic proportions rather than CH-04/05/06 felt identities; bear should land sitting, feet forward. Axolotl must use CH-07 frills and tail. First-step panels depict a closed intact egg when reveal should have occurred and petal eight should follow the companion. Quiet reveal panel still shows closed egg, not seven-open/eyes/seated stills. The Listen/Let go and twin descent sketches compress the sequence; preserve both distinct light timings, hand retreat/shuffle, alternate taps and family-neutral replies. Pip is synthetic.
+
+Use canonical CH-04–CH-07 and CH-10 for actual anatomy/scale, D-155 for the interactive chronology, eight petals/cords intact until release, and reduced-motion equivalents; no new runtime acceptance.

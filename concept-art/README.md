@@ -281,3 +281,12 @@ Ten founder-accepted Pilcrow pages close the existing 214 required assignments. 
 - PRP-024 The Correspondence Book, neighbours r01: [Hold the cup to your ear](places/PRP-024-neighbours-r01.png) · [Good manners](places/PRP-024-neighbours-r01-page-2.png) · [Plan and review](engine/plans/PRP-024-neighbours-r01.md). Adds portraits, calling and finding (D-123) to the accepted book, which doesn't change.
 
 All three are approved concept art, not yet tried in the game.
+
+## Getting dressed, the egg answers and growing sleeps (27 December 2026)
+
+Four r01 assignments, eight founder-supplied pages accepted with production notes by Serena on 27 December (Pacific). The [original WebP delivery and exact checksums](source/2026-12-27/README.md) are preserved; PNG copies are pixel-identical decodes for the Studio inventory. All older independent reference assignments remain unchanged. No implementation/technical acceptance.
+
+- FUR-018 Two stars at the window: [page 1](places/FUR-018-getting-dressed-scene-r01.png) · [page 2](places/FUR-018-getting-dressed-scene-r01-page-2.png) · [approved plan and production caveats](engine/plans/FUR-018-getting-dressed-scene-r01.md).
+- UI-003 Getting dressed: [page 1](interface/UI-003-getting-dressed-r01.png) · [page 2](interface/UI-003-getting-dressed-r01-page-2.png) · [approved plan and production caveats](engine/plans/UI-003-getting-dressed-r01.md).
+- CH-13 The egg answers: [page 1](companions/CH-13-egg-answers-r01.png) · [page 2](companions/CH-13-egg-answers-r01-page-2.png) · [approved plan and production caveats](engine/plans/CH-13-egg-answers-r01.md).
+- PRP-033 The petal quilt: [page 1](places/PRP-033-petal-quilt-r01.png) · [page 2](places/PRP-033-petal-quilt-r01-page-2.png) · [approved plan and production caveats](engine/plans/PRP-033-petal-quilt-r01.md).

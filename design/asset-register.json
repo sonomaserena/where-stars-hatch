@@ -8134,12 +8134,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md"
       ],
-      "note": "D-163 · Two stars at the window. Plan only."
+      "note": "D-163 · Two stars at the window. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+      "referencePaths": [
+        "concept-art/places/FUR-018-getting-dressed-scene-r01.png",
+        "concept-art/places/FUR-018-getting-dressed-scene-r01-page-2.png"
+      ]
     },
     {
       "id": "UI-003-getting-dressed",
@@ -8158,12 +8162,16 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/UI-003-getting-dressed-r01.md"
       ],
-      "note": "D-163 and D-164 · Getting dressed. Plan only."
+      "note": "D-163 and D-164 · Getting dressed. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+      "referencePaths": [
+        "concept-art/interface/UI-003-getting-dressed-r01.png",
+        "concept-art/interface/UI-003-getting-dressed-r01-page-2.png"
+      ]
     },
     {
       "id": "CH-13-egg-answers",
@@ -8181,12 +8189,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/CH-13-egg-answers-r01.md"
       ],
-      "note": "D-155 and D-163 · The egg answers. Plan only."
+      "note": "D-155 and D-163 · The egg answers. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+      "referencePaths": [
+        "concept-art/companions/CH-13-egg-answers-r01.png",
+        "concept-art/companions/CH-13-egg-answers-r01-page-2.png"
+      ]
     },
     {
       "id": "PRP-033-petal-quilt",
@@ -8208,12 +8220,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/game-design.md",
       "planPaths": [
         "concept-art/engine/plans/PRP-033-petal-quilt-r01.md"
       ],
-      "note": "D-153 and D-155 · The petal quilt. Plan only."
+      "note": "D-153 and D-155 · The petal quilt. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+      "referencePaths": [
+        "concept-art/places/PRP-033-petal-quilt-r01.png",
+        "concept-art/places/PRP-033-petal-quilt-r01-page-2.png"
+      ]
     }
   ],
   "legacyReferences": [

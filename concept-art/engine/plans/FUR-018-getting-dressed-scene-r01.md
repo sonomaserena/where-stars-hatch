@@ -82,4 +82,18 @@ Repository artwork inspected. Attach the listed originals at full resolution aft
 
 Serena replied “Approved” on 2026-12-28 to the combined request for all four r01 plans and guides (Crosswalk #f7jcj2). The approved plan, brief and panel guide are preserved at `60fd98f05ff544703482432c92abaea3a11b6016`. The brief compiler passed.
 
-Next step is artwork by ChatGPT using the pinned references. Artwork review, credit spend, external transfers and production acceptance remain separate.
+The founder has now supplied and accepted the artwork with notes; see the exact-image record below. Credit spend, external transfers and production acceptance remain separate.
+
+## Artwork acceptance and modeling notes — 27 December 2026 (Pacific)
+
+Founder accepted both exact delivered pages with notes in her Dot chat: “These will just have to do approved put in repo with notes.” This approves concept artwork only. No further generation is requested. The original supplied WebPs are preserved under `concept-art/source/2026-12-27/`; the registered PNGs are decoded pixel-identical copies for Studio. Plan/brief/guide approvals remain unchanged. existing FUR-018 dressing nook and COL-034 remain the geometry/material authority; this is a supplement, not a replacement.
+
+- `concept-art/places/FUR-018-getting-dressed-scene-r01.png` — PNG SHA-256 `47beb2d366fdd009549f7e1b1149c5a61ae285f2ba6e5ebc5d942bf1074df84e`; original `FUR-018-page1.webp` SHA-256 `451152e06e6eeda8510745c79a8d91c25b4ed8853f0e3db0efaf5531d0ba0760`.
+- `concept-art/places/FUR-018-getting-dressed-scene-r01-page-2.png` — PNG SHA-256 `3e62087d9395b1f70a8fa25c3e22723c71ec0480df4d1c2d4887cbc0d345abcd`; original `FUR-018-page2.webp` SHA-256 `43ae43d042dc211f7dc56e42cd5ba161cd4c0c3b44b1d8fc10b6e7c6dd3b31de`.
+
+Production caveats (founder-supplied notes plus independent inspection; not a rejection or a change to approved creative intent):
+
+- Page 1: the supplied redo depicts an empty woven basket rather than the existing padded willow nest (retain its rose rim and cream textile), shifts the peg rail to the left rather than over the window, and draws an oval mirror rather than the specified low circular glass. Both waiting/after windows still show two stars; the open cupboard is a technical insert only, never an in-play state. The scale-strip fox is too large and wearing human-style knit accessories; use CH-04's 0.62 m against the 1.7 m doll and unadorned canonical silhouette. Stair section, door swing, latch clearance and exact floor plan remain geometry checks.
+- Page 2: window and stair placement, floral frame and rug palette differ from page 1 and the existing nook; use the approved nook layout, cream/rose rings and window beneath stair. The stars are in separate panes, remain visible in the rear/Ready frame, and the smallest phone example lacks the doll. Keep both stars close together in one upper pane until “I’m ready”, then empty; show full shoes and figure on the small phone with the reserved tray. Blank lower area is intentionally not UI.
+
+Do not use the pictures as measurements or treat the blank tray as UI. Implement the approved D-163 states and exact clearances.
