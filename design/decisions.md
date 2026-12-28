@@ -1743,3 +1743,14 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 - **Later the same day:** Mrs. Birdsong, the Gardener and Juniper too. Serena said yes after seeing full beside light. They keep more than the first two, and edges where cloths meet are pinned.
 
 [Pictures, counts and the phone check](handoff-speed.md#light-dolls), and [the neighbours](handoff-speed.md#light-neighbours).
+
+## D-172 · Cornrows and the short coily crop
+
+**December 28, 2026. Founder approved for the game.** 2.18, batch 2. Serena saw both beside [CH-11](../concept-art/wardrobe/CH-11-collection-r01.png), page 1, with the differences listed, and said: "Put them in game as they are if the triangles or whatever aren't too much." Beside the sheet: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg).
+
+- **The skin goes all the way over the head** for these two, with whole ears. The accepted styles keep the skin and ears they had. Their wool is grown 2.1 times as much, because there's that much more skin.
+- **They were thinned a little more before going in,** compared with the ones she saw and alike except in the closest pinch. Cornrows went from 75,000 triangles to 65,000 and the crop from 113,000 to 81,000. The box braids are 73,000.
+- **In the garden on a phone-sized screen,** the whole player with their skin wool is about 198,000 triangles in cornrows, 216,000 in the crop and 174,000 in box braids. Close up the skin wool can reach 189,000 on its own, against 90,000.
+- **Changing between these two and the other styles opens the garden again,** because the skin is a different file.
+- **A live change of hair colour now gives the true colour.** On every style but the buns, black came out blue and brown came out grey. The dye had taken the style for the buns.
+- No Meshy or ElevenLabs credits were spent.

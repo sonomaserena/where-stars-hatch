@@ -65,13 +65,14 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **Not checked:** a real phone, frame rate and memory, sitting at the dock, the six skins between, honey brown on these two.
 - **Seen, not changed:** the sheet's locs stand a little further apart and flick out more at the back. An ear shows between its braids, and yours is covered. Its gold looks like metal, and yours is thread. Loose fibres look cut from ribbon when pinched right in.
 
-**Batch 2, cornrows and the short coily crop: made, waiting for Serena's yes. Not in the game.** Built December 28, 2026 on branch `claude/intelligent-meitner-x8zqq1`. Beside CH-11: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg). The pictures use the light copies the game would carry.
+**Batch 2, cornrows and the short coily crop: in the game ([D-172](decisions.md#d-172--cornrows-and-the-short-coily-crop)).** December 28, 2026. Serena approved both from the pictures. She hasn't seen them on her phone yet, and the live checklist walks her through it. Beside CH-11: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg). The pictures were made before the last thinning.
 
 - **The head:** [`scalp.py`](../experiments/player-yarn/scalp.py) closes the skin over the whole skull and gives it new ears, because the old ones were a crescent made to sit in hair. It writes `player-scalp-skin.bin` (.38 MB, .16 more than the skin it replaces). Accepted styles keep `player-bare-skin.bin` and their old ears. Skin more than doubles in area, so pass `feltSkin` `fibres: FIBRES * 2.1` with it, or the wool thins on the face.
-- **Hair files, light:** cornrows .57 MB and 75,000 triangles, crop .74 MB and 113,000. The full Afro, before thinning, is 94,000.
+- **Hair files, light:** cornrows .53 MB and 65,000 triangles, crop .61 MB and 81,000.
 - **Checked:** the four accepted styles rebuild byte for byte. In all seven movements (`sway.mjs`, which now takes hair without bones) nothing goes into the sweater or hands, except about 1 point in 10,000 for a moment as you sit.
-- **Not checked:** the hosted game, a phone, frame rate, the six skins between.
+- **Checked in the hosted build on a phone-sized screen:** both in the garden, on your page from the front and back, the live change between them, and hair colours changed live. No page errors.
+- **Not checked:** a real phone, frame rate and memory, the six skins between.
+- **If the phone struggles with the crop:** its coils hide most of the scalp's wool, so that wool could go.
 - **Different from the sheet:** the bun shows less from the three-quarter view. The sheet's coils and plaits are fuzzier close up. Its hair has darker gaps and brighter tops. The sheet shows only one view, so the front, side and back are our reading.
-- **When she says yes:** two rows in `HAIR` with a mark for the scalp skin, `filesFor`, the fibre count where `feltSkin` is called, Hair lines in `content.js`, hashes in `build.mjs`, names in `light-people.test.js` and `you.test.js`, `looks.json`, the live checklist and a decision.
 
 **After that:** loose curls and soft waves, bob and long straight, fade and shaved head (which use the same scalp), and the other six of the nine colours.

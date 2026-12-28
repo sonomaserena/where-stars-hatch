@@ -113,6 +113,22 @@
       "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Box braids, page 1 (D-167). Accepted by Serena, December 28, 2026: \"I already saw the locs and braids and approve.\" Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: an ear shows between the sheet's braids, and its gold is metal where this is thread."
     },
     {
+      "id": "player-hair-cornrows",
+      "model": "assets/residents/light/player-hair-cornrows.glb",
+      "sha256": "cbc616f8fc83ee1eedb3c3c55d37d8a6be85b613bf9a4935932733ae9dc17f3d",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "matches",
+      "note": "The light copy (D-172), page 1. Accepted by Serena, December 28, 2026, beside the sheet: \"Put them in game as they are if the triangles or whatever aren't too much.\" Side by side in experiments/player-yarn/look-cornrows.jpg. Known differences: the bun shows about half as far at the sheet's angle, and the plaits are smoother close up."
+    },
+    {
+      "id": "player-hair-crop",
+      "model": "assets/residents/light/player-hair-crop.glb",
+      "sha256": "7894088d79ef689188a2869226ad3f79531efaefaefa5e8d3538785bab6197ff",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "matches",
+      "note": "The light copy (D-172), page 1. Accepted by Serena, December 28, 2026, beside the sheet: \"Put them in game as they are if the triangles or whatever aren't too much.\" Side by side in experiments/player-yarn/look-crop.jpg. Thinned a little further after she saw it, for the triangles: the same at every distance but the closest pinch. Known differences: smoother close up, and less light and dark between the coils."
+    },
+    {
       "id": "angler",
       "model": "assets/residents/light/angler.glb",
       "sha256": "ec27182f3d7185eb80c69a3c302696185bc7bbf044e958bb24418bbc9a6a37ed",

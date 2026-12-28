@@ -4,13 +4,13 @@ import { glowFor } from './felt-yarn.js';
 import { createSway, solidsFrom } from '../core/hair-sway.js';
 
 const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-const apart = new WeakSet();      // the pieces of a style made on its own, not the buns
+const apart = new WeakSet();      // the wool of a style made on its own, not the buns. Kept by material, because the game swaps the pieces for new ones as you arrive
 const pieces = e => e.findComponents('render').flatMap(r => r.meshInstances.map(mi => ({ mi, m: mi.material, who: r.entity.name })));
 
 /** Hangs a style from the head. wool: feltYarn's. Its points hold the shade between the curls, and no colour. */
 export function wearHair(wool, body, resource) {
   const hair = resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
-  for (const { mi, m } of pieces(hair)) { apart.add(mi); if (m.name === 'Hair yarn') { m.diffuseVertexColor = false; m.aoVertexColor = true; m.aoVertexColorChannel = 'r'; } }
+  for (const { m } of pieces(hair)) { apart.add(m); if (m.name === 'Hair yarn') { m.diffuseVertexColor = false; m.aoVertexColor = true; m.aoVertexColorChannel = 'r'; } }
   wool.dress(hair); body.findByName('Head').addChild(hair); return hair;
 }
 
@@ -33,9 +33,9 @@ export function dyeHair(pc, body, { yarn, brow, asMade }) {
   for (const { mi, m, who } of pieces(body)) {
     if (/^Brow/.test(who)) repaint(pc, mi, null, brow);
     else if (m.name === 'Hair yarn') {
-      const was = made(m), bun = !apart.has(mi), own = bun && asMade, c = own ? was.linear : bun ? was.linear.map((x, i) => x * yarn[i] / BUNS[i]) : yarn, glow = own ? was.sheen : glowFor('hair', c);
+      const was = made(m), bun = !apart.has(m), own = bun && asMade, c = own ? was.linear : bun ? was.linear.map((x, i) => x * yarn[i] / BUNS[i]) : yarn, glow = own ? was.sheen : glowFor('hair', c);
       m.diffuse = new pc.Color(...c.map(x => x ** (1 / 2.2))); m.sheen = new pc.Color(...glow); m.update();
-    } else if (m.name === 'Loose wool' && apart.has(mi)) { m.diffuse = new pc.Color(...loose(yarn).map(x => x ** (1 / 2.2))); m.update(); }
+    } else if (m.name === 'Loose wool' && apart.has(m)) { m.diffuse = new pc.Color(...loose(yarn).map(x => x ** (1 / 2.2))); m.update(); }
     else if (m.name === 'Loose wool') repaint(pc, mi, 'Head', !asMade && loose(yarn));
   }
 }

@@ -121,7 +121,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       strip.classList.add('tr-swatches');
       const name = CHOICES.skin[1].find(([v]) => v === now.skin)[1];
       panel.append(row(el('strong', name + ' skin'), btn(cycle ? 'Stop' : 'Cycle skins', () => spin('skin'), cycle === 'skin')), strip, picker('hair', 'Hair'), picker('haircolour', 'Hair colour'),
-        el('small', now.hair === 'buns' ? 'A new style opens the garden again.' : 'Going back to the buns opens the garden again.'), picker('hands', 'Hands'));
+        el('small', 'The garden opens again for some styles.'), picker('hands', 'Hands'));
     } else if (tab === 'Animals') {
       if (!['hatchling','budling'].includes(now.age)) panel.append(btn('Choose a new age', () => advanced(now, 'age')));
       else {

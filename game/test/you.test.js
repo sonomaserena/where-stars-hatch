@@ -1,4 +1,5 @@
 // The player's new body (D-148): the game's copy of its colours, and who gets to see it.
+import { wearHair, dyeHair } from '../src/render/player-hair.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -103,6 +104,7 @@ test('only the hair being worn is asked for, and the buns are the fallback (D-16
   assert.deepEqual(YOU.filesFor('buns'), ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']);
   assert.deepEqual(YOU.filesFor('nonsense'), YOU.filesFor('buns')); assert.deepEqual(YOU.filesFor(undefined), YOU.filesFor('buns'));
   for (const s of ['afro', 'puffs', 'locs', 'braids']) assert.deepEqual(YOU.filesFor(s), ['resident-player-bare', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-bare-skin', 'player-hair-' + s]);
+  for (const s of ['cornrows', 'crop']) { assert.deepEqual(YOU.filesFor(s), ['resident-player-bare', 'felt-grain', 'draco-js', 'draco-wasm', 'player-scalp-skin', 'player-hair-' + s]); assert.ok(YOU.woolOf(s) > 2); } assert.equal(YOU.woolOf('braids'), 1);
   const build = readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'); for (const h of YOU.HAIR) for (const f of YOU.filesFor(h.key)) assert.ok(build.includes(`'${f}'`), f);
   assert.equal(YOU.hairColourOf('nonsense').key, 'honey'); assert.ok(YOU.hairColourOf('honey').asMade);
   for (const h of YOU.HAIR) assert.ok(PAGE.hair[h.key]); assert.equal(new Set(Object.values(PAGE.hair)).size, YOU.HAIR.length);
@@ -111,10 +113,17 @@ test('the body for the new styles is yours without the buns: same bones, movemen
   const own = glb('player.glb'), bare = glb('player-bare.glb'), kinds = g => g.meshes.map(m => [m.name, ...m.primitives.map(p => g.materials[p.material].name)]);
   assert.deepEqual(bare.nodes.map(n => [n.name, n.translation]), own.nodes.map(n => [n.name, n.translation])); assert.deepEqual(bare.animations.map(a => a.name), own.animations.map(a => a.name));
   assert.deepEqual(kinds(bare), kinds(own).map(m => m.filter(x => x !== 'Hair yarn')));
-  for (const s of ['afro', 'puffs']) assert.deepEqual(glb(`player-hair-${s}.glb`).materials.map(m => m.name), ['Hair yarn', 'Loose wool']);
+  for (const s of ['afro', 'puffs', 'cornrows', 'crop']) assert.deepEqual(glb(`player-hair-${s}.glb`).materials.map(m => m.name), ['Hair yarn', 'Loose wool']);
   for (const s of ['locs', 'braids']) { const g = glb(`player-hair-${s}.glb`); assert.deepEqual(g.materials.map(m => m.name), ['Hair yarn', 'Loose wool', 'Thread']); assert.equal(g.skins[0].joints.length, 34, 'eleven places round the head, three marks each'); }
 });
 test('every hair colour is darker than the last, and dark hair stays well below Deep skin', () => {
   const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], l = YOU.HAIR_COLOURS.map(c => lum(c.yarn)); assert.ok(l[0] > l[1] && l[1] > l[2]);
   for (const c of YOU.HAIR_COLOURS) assert.ok(lum(c.brow) < 0.5 * lum(YOU.toneOf('deep').map(x => x ** 2.2)), c.key);
+});
+test('a new dye on a style is only that dye, even after the game has swapped the hair’s pieces for new ones', () => {
+  class Color { constructor(r, g, b) { Object.assign(this, { r, g, b }); } }
+  const m = { name: 'Hair yarn', diffuse: new Color(1, 1, 1), sheen: new Color(0, 0, 0), update() {} }, render = { entity: { name: 'Hair braids' }, meshInstances: [{ material: m }] }, hair = { findComponents: () => [render] };
+  wearHair({ dress() {} }, { findByName: () => ({ addChild() {} }) }, { instantiateRenderEntity: () => hair });
+  const dye = key => { dyeHair({ Color }, hair, YOU.hairColourOf(key)); return [m.diffuse, m.sheen].flatMap(c => [c.r, c.g, c.b]); };
+  const black = dye('natural-black'); render.meshInstances = [{ material: m }]; dye('dark-brown'); assert.deepEqual(dye('natural-black'), black);
 });

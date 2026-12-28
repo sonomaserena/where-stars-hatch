@@ -14,7 +14,7 @@ import { textureTrial } from './texture-trial.js';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio, VERT, air } from './felt.js';
 import { sleeveJam, paintedJam } from './marmalade.js';
-import { feltSkin } from './felt-skin.js';
+import { feltSkin, FIBRES } from './felt-skin.js';
 import { feltYarn, BACK_LIGHT, roleOf } from './felt-yarn.js';
 import { actor } from './acting.js';
 import { meadowStudio } from './meadow.js';
@@ -432,9 +432,9 @@ export function createRenderer(canvas, { lost } = {}) {
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
-    // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. calm: whether motion is reduced, for hair that swings. sits: they
+    // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. fur: how much wool their skin grows, against the usual. calm: whether motion is reduced, for hair that swings. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, calm = () => false }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
@@ -450,7 +450,7 @@ export function createRenderer(canvas, { lost } = {}) {
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !once.includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
-      const skin = feltSkin(app, e, { tone, camera, baked, hats: hat ? [hat] : [], rose });
+      const skin = feltSkin(app, e, { tone, camera, fibres: Math.round(FIBRES * fur), baked, hats: hat ? [hat] : [], rose });
       if (hair) app.on('update', dt => { passed += dt; });
       app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; skin.light(felt.at(e.getPosition())); skin.step(); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);

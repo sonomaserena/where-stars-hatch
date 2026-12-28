@@ -36,6 +36,7 @@ test('cycling wraps, respects each family and leaves other controls alone', () =
   for (const patch of [{ age: 'egg' }, { season: 'winter' }, { planting: '' }, { place: 'bed' }, { evening: 'snag' }])
     assert.equal(needsRestart(c, { ...c, ...patch }), true);
   const afro = { ...c, hair: 'afro' }; assert.equal(needsRestart(c, afro), true); assert.equal(needsRestart(afro, c), true);
+  const rows = { ...c, hair: 'cornrows' }; assert.equal(needsRestart(afro, rows), true, 'a whole scalp is another skin'); assert.equal(needsRestart(rows, afro), true); assert.equal(needsRestart(rows, { ...rows, hair: 'crop' }), false);
   assert.equal(needsRestart(afro, { ...afro, hair: 'puffs' }), false); assert.equal(needsRestart(c, { ...c, haircolour: 'dark-brown' }), false);
 });
 
