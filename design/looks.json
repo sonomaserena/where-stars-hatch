@@ -145,6 +145,14 @@
       "note": "Serena, December 28, 2026: \"I approve both the loose curls and the soft waves (the r02 pictures).\" See experiments/player-yarn/look-soft-waves-r02.jpg. Added two short hidden strands on the left after approval to close the remaining pinholes."
     },
     {
+      "id": "player-hair-straight",
+      "model": "assets/residents/light/player-hair-straight.glb",
+      "sha256": "e42491b99120e81d514190b01763ddebb9169eaa161d71621ac16ffb59365092",
+      "target": "concept-art/wardrobe/CH-11-collection-r01-page-2.png",
+      "state": "matches",
+      "note": "Serena, December 29, 2026, on r02 beside the sheet: \"Long straight is approved\". See experiments/player-yarn/look-straight.jpg. Longer and finer than the sheet, as she asked."
+    },
+    {
       "id": "angler",
       "model": "assets/residents/light/angler.glb",
       "sha256": "ec27182f3d7185eb80c69a3c302696185bc7bbf044e958bb24418bbc9a6a37ed",

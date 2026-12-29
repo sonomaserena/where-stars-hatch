@@ -1763,3 +1763,12 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 
 - Saved the approved generators, full models, light copies and shadows first in `67fd5422`. At Serena’s request, added two short strands behind the left side of the waves to close the last pinholes. The original strands, dye and rig are intact.
 - Both use the bare body and hanging hair movement. Only these two use the r02 shading on direct light so the recesses stay dark. The studio and game share that code. The Test room offers both with all three dyes. The bundled offline doll stays as it was.
+
+## D-174 · Long straight, and hair as a shell
+
+**2.18, batch 4.** Serena, December 29, 2026, on [long straight r02](../experiments/player-yarn/look-straight.jpg) beside CH-11: “Long straight is approved and yes do the same for the Bob”.
+
+- **The shell.** She found 61,564 triangles too heavy for mobile Safari and asked for a low shell with thinner strands on top. Each part of the hair is one closed sheet pressed into strands, with about a third as many loose ones on it. Long straight is 27,010 triangles, the lightest style in the game, and can't splay when she kneels. Straight styles start this way from now on.
+- **Longer than the sheet, at her word:** down the back to mid-sweater, and to the upper chest in front.
+- **Long hair rests on her back.** `hair-sway.js` knows the rest of the back for hair past the shoulder blades. Shorter styles move as before.
+- No Meshy or ElevenLabs credits were spent.

@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { packShade, fingerprint } from '../src/core/shade.js';
 
 const dir = new URL('../../assets/residents/', import.meta.url).pathname, out = dir + 'light/', weld = new URL('../../asset-foundry/felt-yarn-character/scripts/weld.py', import.meta.url).pathname;
-const MODELS = ['player', 'player-bare', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
+const MODELS = ['player', 'player-bare', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
 // how much of each cloth is kept, how far its surface may move as a share of its piece's size, and how much its roundness counts.
 // A loc is one thick rope, and its end shows corners first, so locs are held much closer than hair in small loops.
 // The fibres are what makes them wool, so they keep more of those too
