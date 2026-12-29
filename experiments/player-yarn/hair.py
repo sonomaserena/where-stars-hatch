@@ -66,7 +66,7 @@ def spiral(out, guide, r, wide, pitch, sides=6):
     out.rope(g + (np.cos(th) * grow)[:, None] * x + (np.sin(th) * grow)[:, None] * y, r * np.linspace(1, .72, len(g)), sides, rng.uniform(0, wool.LONG))
 
 
-def finish(ropes, under, head, out, wisps, style, tile=wool.spun, swing=None, gold=None, long=(.022, .062), lift=.42, deep=1.6, curly=.5, thin=.00085, joints=4, roots=None, sink=None):
+def finish(ropes, under, head, out, wisps, style, tile=wool.spun, swing=None, gold=None, long=(.022, .062), lift=.42, deep=1.6, curly=.5, thin=.00085, joints=4, roots=None, sink=None, hold=None):          # hold: which faces stay even if no ray from far off happens to find them
     v, f, uv, n = (np.vstack(q) for q in (ropes.v, ropes.f, ropes.uv, ropes.n)); phi = np.concatenate(ropes.phi); solid = trimesh.util.concatenate([trimesh.Trimesh(v, f, process=False), under, head]); ray = trimesh.ray.ray_pyembree.RayMeshIntersector(solid)
     def open_sky(p, q, reach, rays):          # how much of the sky each point sees, and whether it can be seen from far away at all
         d = unit(np.random.default_rng(1).normal(size=(rays, 3))); sky = np.zeros(len(p)); total = np.zeros(len(p)); far = np.zeros(len(p), bool)
@@ -77,7 +77,7 @@ def finish(ropes, under, head, out, wisps, style, tile=wool.spun, swing=None, go
     ao, far = open_sky(v, n, .16, 96); c = v[f].mean(1); fn = unit(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])); far2 = open_sky(c, fn, .16, 96)[1]
     ao = np.clip((ao - .14) / .60, 0, 1) ** deep          # the tops of the curls stay clean, the gaps between go deep
     if sink: ao = np.clip(ao * sink(v), 0, 1)
-    keep = far[f].any(1) | far2; print('kept', keep.sum(), 'of', len(f)); f = f[keep]; ids, inv = np.unique(f, return_inverse=True); v, uv, n, ao, phi, f = v[ids], uv[ids], n[ids], ao[ids], phi[ids], inv.reshape(-1, 3)
+    keep = far[f].any(1) | far2 | (False if hold is None else hold(v, n)[f].any(1)); print('kept', keep.sum(), 'of', len(f)); f = f[keep]; ids, inv = np.unique(f, return_inverse=True); v, uv, n, ao, phi, f = v[ids], uv[ids], n[ids], ao[ids], phi[ids], inv.reshape(-1, 3)
     uao = open_sky(under.vertices, under.vertex_normals, .16, 96)[0] * .6; uf = under.faces; ids, inv = np.unique(uf, return_inverse=True); uv2 = np.stack([under.vertices[ids] @ [1, .6, 0], under.vertices[ids] @ [0, .5, 1]], 1) / [wool.LONG, wool.WIDE]
     V, N, U, A = np.vstack([v, under.vertices[ids]]), np.vstack([n, under.vertex_normals[ids]]), np.vstack([uv, uv2]), np.r_[ao, uao[ids] * (.4 if sink else .8)]; F = np.vstack([f, inv.reshape(-1, 3) + len(v)])
     # loose wool: short fibres lying along the ropes, their ends lifting off

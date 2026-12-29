@@ -68,8 +68,8 @@ export function feltYarn(pc) {
       m.useSheen = true; m.sheen = color(glow.map(x => x * (fuzz ? MATTE.fuzzGlow : 1)));
       const set = hollow ? YARN : FELT; m.bumpiness = set.bumpiness; m.aoIntensity = set.aoIntensity; m.sheenGloss = set.sheenGloss;
       if (hollow && !fuzz) { m.getShaderChunks(pc.SHADERLANGUAGE_GLSL).set('aoDiffuseOccPS', warmShade(hollow)); m.shaderChunksVersion = '2.24'; }
-      // CH-11 r02. Apply the baked depth to direct light too, only on these locks.
-      if (m.name === 'Hair yarn' && ['Hair curls', 'Hair waves'].includes(render.entity?.name)) {
+      // CH-11 r02, and the straight pair waiting for approval (2.18). Apply the baked depth to direct light too, only on these locks.
+      if (m.name === 'Hair yarn' && ['Hair curls', 'Hair waves', 'Hair bob', 'Hair straight'].includes(render.entity?.name)) {
         m.aoIntensity = 1;
         m.occludeDirect = true;
         m.getShaderChunks(pc.SHADERLANGUAGE_GLSL).set('aoDiffuseOccPS',
