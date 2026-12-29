@@ -47,8 +47,8 @@
       ]
     },
     "runtime": {
-      "status": "pending",
-      "note": "All 12 swap directions, shadow refresh and 14 Clothes test rows in Chromium. Waiting for Serena on iPhone Safari.",
+      "status": "pass",
+      "note": "All 12 swap directions, shadow refresh and 14 Clothes test rows in Chromium. Serena approved game-9838414d0f on iPhone Safari. No phone measurements supplied.",
       "evidence": [
         "design/handoff-player.md"
       ]
@@ -80,7 +80,7 @@
     "repairAttempts": null
   },
   "visual": {
-    "status": "pending",
+    "status": "pass",
     "conceptRevision": "CH-12 r01 and Green Overalls turnaround",
     "materialRecipes": [
       "Cloth felt",

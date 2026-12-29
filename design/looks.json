@@ -280,8 +280,8 @@
       "model": "assets/residents/light/player-outfit-green-overalls.glb",
       "sha256": "7e42b51efc1c2d2730eb0618f3f9b966722d1a6fc6566be4cc9d7412f82d8a65",
       "target": "concept-art/wardrobe/outfit-turnarounds/green-overalls/turnaround.webp",
-      "state": "unchecked",
-      "note": "Kit 3 of 2.19 (D-179). To try on iPhone Safari. See experiments/player-outfits/green-overalls/beside-art.jpg and the player handoff."
+      "state": "matches",
+      "note": "Kit 3 of 2.19 (D-179). Serena, December 29, 2026, iPhone Safari (game-9838414d0f): “I approve”. See experiments/player-outfits/green-overalls/beside-art.jpg and the player handoff."
     }
   ]
 }
