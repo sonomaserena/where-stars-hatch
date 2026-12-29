@@ -121,3 +121,22 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **To remake:** `hair.py fade` or `shaved`, `pack.mjs`, then `cd game && node tools/bake-light.mjs player-hair-fade`. Put the new hashes in `game/build.mjs` and `design/looks.json`.
 - **Game code:** `NAP_THINS`, `hollowed` and `hollowFor` in `render/player-hair.js`. Dyes in `core/you.js`.
 - **Next:** the first six outfits, [2.19](build-plan.md#phase-2--the-first-friends). More hair is 3.13. The single-page build has about 8 KB left under its limit, so make room before adding models.
+
+## 2.19 · First six outfits
+
+**Preparation only, December 29, 2026.** Verified directly against surveyed main `16eda8f72388a917e20b1db6a664760c4359adbe`. Through `8692471ccce0ee1eedf9db255aa799bf8cdee617` only the [reference index](../concept-art/wardrobe/outfit-turnarounds/README.md), manifest and twelve originals were added. Checked all twelve SHA-256 and Git blob identities against that manifest and reviewed both views of each source pair alongside all five CH-12/15 pages and their plans. No missing files. The [design list](game-design.md#hair-and-clothes-to-choose-from) defines membership. Use this build order and [shared skill and snapshot instructions](../asset-foundry/make-outfit/SKILL.md).
+
+1. [Star Sweater](build-packets/2.19-01-star-sweater.md)
+2. [Blue Jumpsuit](build-packets/2.19-02-blue-jumpsuit.md)
+3. [Green Overalls](build-packets/2.19-03-green-overalls.md)
+4. [Star Hoodie](build-packets/2.19-04-star-hoodie.md)
+5. [Golden Pinafore](build-packets/2.19-05-golden-pinafore.md)
+6. [Embroidered Cardigan](build-packets/2.19-06-embroidered-cardigan.md)
+
+**Feasible with a foundation proof.** Start with the sweater because it covers most of the same areas as default. Reuse trousers and sleeve fitting before tackling the hood, then qualify exposed skin and skirt motion before pleats. The original Blue Jumpsuit turnaround and Serena's details override CH-15 for that outfit only, including its chambray sleeves, cream throat, single left star, buckle, two tails and cuffed indigo legs. Collection footwear and accessories stay separate. The default remains available. Leave getting dressed (2.17), additional clothing and actual shoe/accessory slots (3.13) for their rows.
+
+**What the build must solve.** Full and light player-bare are hairless but dressed. Skin, knit, cloth and shoes share Body primitives. Light has Fuzz.1 Knit, full also has Fuzz.2 Knit. Inspect Loose wool separately. The 36,759 comparison counts only knit, trousers and knit fuzz. The scalp file's nine named influences cover Head and hand/forearm chains only. Kit 5 needs new skin and removable baked data. Earlier collars and cuffs may expose gaps too. Both GLBs carry the same 22-joint hierarchy and seven clips. Hair hangs from Head. No garment binding, layer ownership, shadow refresh, disposal, live picker or Safari qualification has been proven. The skill proposes how to test these before multiplying assets.
+
+Plan for the hosted build to fetch just the chosen garment. The single-page build already embeds hair and has very little room. Measure before promising parity, keep default usable offline and expose only available choices. Preserve D-176 hair swaps, all 13 styles, eight skin tones and nine dyes including Crimson **To try**. The snapshot scaffold samples the existing default only. No outfit models, estimated fit dimensions, mobile acceptance or deployment are part of preparation.
+
+**Scaffold evidence.** Hosted and single-page builds passed locally (16,769,077 bytes for the latter, 8,139 spare). The focused change hook passed seven test files. Chromium/SwiftShader showed default Greeting front with straight/lilac before framing refinement. A tree obscured the first side shot. After applying foliage clearance to the outfit camera, checked Sit side with deep/bob/rose and KneelDown back with shaved/honey. The companion can overlap a sole. Check foot seams in motion with an unobstructed camera too. Unbuilt star-sweater exits 2 without a capture. These checks do not establish device performance.

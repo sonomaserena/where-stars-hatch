@@ -45,8 +45,9 @@ import { accountBackend } from '../platform/account.js';
 import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
-import { hairSnapshot } from './hair-snapshot.js';
+import { hairSnapshot, outfitSnapshot } from './hair-snapshot.js';
 import { testCamera } from './test-camera.js';
+import { treesInTheWay } from '../core/foliage.js';
 import { ANIMAL, SPEED_CHECK } from '../core/live-tests.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
 import { growing } from '../core/moonGarden.js';
@@ -78,7 +79,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // to write, the account copy is never opened, and the founder's own garden is only read, for its settings.
 // A one-use request, independent of any existing Test room choices.
 const SPEED_KEY = 'wsh-speed-run';
-const snapshot = TEST_ROOM && HOST === 'web' && hairSnapshot(location.search);
+const snapshot = TEST_ROOM && HOST === 'web' && (hairSnapshot(location.search) || outfitSnapshot(location.search));
 const speed = (() => {
   if (!TEST_ROOM || snapshot) return null;
   try {
@@ -735,7 +736,8 @@ function draw(f, dt = 1 / 60) {
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
   P.player.set(f.player.pos, f.player.quat);
   const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere; P.player.marmalade?.(!!f.player.marmalade);      // in the Nest, with the door shut
-  P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0);
+  if (snapshot?.pose) P.player.play(snapshot.pose, 0, snapshot.phase, 0);
+  else P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0);
   P.player.live(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
   // the right arm comes up with the apple while it's carried (D-023), and the hand closes round it (D-161)
@@ -797,6 +799,8 @@ function draw(f, dt = 1 / 60) {
   const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
   const inspect = liveDrawer?.height && !photo?.on;
   const lens = snapshot || inspect ? testLens.frame(c, f, P, liveDrawer?.folk, R.aspect) : c;
+  // The game fades trees for its play camera. The outfit orbit may be inside a different crown.
+  if (snapshot?.outfit) for (const i of treesInTheWay(v.norm(f.player.pos), lens.pos, [lens.target, f.player.pos])) trees.fade(i, 0);
   R.setCamera(lens.pos, lens.target, lens.up, lens.fov, inspect ? [0, liveDrawer.height / innerHeight] : null); P.player.entity && R.under(P.player, !f.player.lying && !inThere);
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
@@ -2002,7 +2006,7 @@ if (snapshot) {
   style.textContent = '#game > :not(#scene, #cosmos, #stars, #vignette, #error) { display: none !important }';
   document.head.append(style);
   $('game').inert = true;
-  testLens.set('Hair', snapshot.yaw);
+  testLens.set(snapshot.outfit ? 'Outfit' : 'Hair', snapshot.yaw);
   begin(garden);
 } else if (speed) begin(garden).then(runSpeed).catch(err => {
   console.error(err);

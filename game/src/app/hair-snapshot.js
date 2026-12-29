@@ -4,6 +4,24 @@ import { cleanChoices } from '../core/tryout.js';
 export function hairSnapshot(search) {
   const query = new URLSearchParams(search);
   if (query.get('snap') !== 'hair') return null;
+  return framing(query);
+}
+
+const poses = new Map([
+  ['Idle', 0.5], ['Walk', 0.25], ['Greeting', 0.5], ['Sit', 1],
+  ['Jog', 0.25], ['KneelDown', 1], ['Plant', 0.5],
+]);
+
+export function outfitSnapshot(search) {
+  const query = new URLSearchParams(search);
+  if (query.get('snap') !== 'outfit') return null;
+  const outfit = query.get('outfit') ?? 'default', pose = query.get('pose') ?? 'Idle';
+  if (outfit !== 'default') throw new Error('Unbuilt or unknown outfit');
+  if (!poses.has(pose)) throw new Error('Unknown outfit pose');
+  return { ...framing(query), outfit, pose, phase: poses.get(pose) };
+}
+
+function framing(query) {
   const yaw = new Map([['front', 0], ['side', Math.PI / 2], ['back', Math.PI]]).get(query.get('view') || 'front');
   const hair = query.get('hair'), haircolour = query.get('haircolour'), skin = query.get('skin');
   const choices = cleanChoices({ light: 'noon', clock: 'hold', weather: 'dry', hair, haircolour, skin });

@@ -44,7 +44,7 @@ export function testCamera() {
       const small = who === 'button' || who === 'frog';
       const anchor = point ? [point.x, point.y, point.z] : v.add(pos, v.mul(up, pet ? 0.35 : small ? 0.06 : 0.88));
       const centre = hair ? v.add(anchor, v.mul(up, 0.23)) : anchor;
-      const distance = (hair ? 1.95 : hand ? 1.16 : face ? 1.85 : pet ? 2.25 : small ? 1 : 3.75) * zoom * Math.max(1, (hair ? 1 : 0.53)/aspect);
+      const distance = (view === 'Outfit' ? 2.85 : hair ? 1.95 : hand ? 1.16 : face ? 1.85 : pet ? 2.25 : small ? 1 : 3.75) * zoom * Math.max(1, (hair ? 1 : 0.53)/aspect);
       const side = rotate(front, up, yaw + (hand ? -0.38 : 0));
       const eye = v.add(centre, v.mul(v.add(v.mul(side, Math.cos(pitch + 0.12)), v.mul(up, Math.sin(pitch + 0.12))), distance));
       return rendered = { pos: eye, target: centre, up, fov: 50 };
