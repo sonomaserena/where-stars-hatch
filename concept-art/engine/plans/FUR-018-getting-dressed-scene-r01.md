@@ -84,7 +84,14 @@ Serena replied “Approved” on 2026-12-28 to the combined request for all four
 
 The founder has now supplied and accepted the artwork with notes; see the exact-image record below. Credit spend, external transfers and production acceptance remain separate.
 
-## Artwork acceptance and modeling notes — 27 December 2026 (Pacific)
+## Generation and review record
+
+Founder artistic verdict: approved.
+
+- Approved output: `concept-art/places/FUR-018-getting-dressed-scene-r01.png`
+- Approved output: `concept-art/places/FUR-018-getting-dressed-scene-r01-page-2.png`
+
+### Artwork acceptance and modeling notes — 27 December 2026 (Pacific)
 
 Founder accepted both exact delivered pages with notes in her Dot chat: “These will just have to do approved put in repo with notes.” This approves concept artwork only. No further generation is requested. The original supplied WebPs are preserved under `concept-art/source/2026-12-27/`; the registered PNGs are decoded pixel-identical copies for Studio. Plan/brief/guide approvals remain unchanged. existing FUR-018 dressing nook and COL-034 remain the geometry/material authority; this is a supplement, not a replacement.
 

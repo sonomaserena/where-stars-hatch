@@ -90,13 +90,24 @@ test('the five accepted Book of Two Stars assignments link exactly eight origina
   assert.equal(new Set(ui.flatMap(s => s.output)).size, 8);
 });
 
-test('the dressing, hatching and quilt plans await artwork after plan approval', () => {
+test('the founder-approved dressing, hatching and quilt studies link all eight exact pages', () => {
+  const pages = [];
   for (const id of ['FUR-018-getting-dressed-scene', 'UI-003-getting-dressed', 'CH-13-egg-answers', 'PRP-033-petal-quilt']) {
     const sheet = st(id);
     assert.equal(sheet.plan.status, 'approved', id);
-    assert.equal(sheet.stage, 'awaiting-generation', id);
-    assert.deepEqual(sheet.output, [], id);
+    assert.equal(sheet.stage, 'art-approved', id);
+    assert.equal(sheet.review.founder, 'approved', id);
+    assert.equal(sheet.output.length, 2, id);
+    assert.deepEqual([...sheet.output].sort(), [...sheet.assignment.referencePaths].sort(), id);
+    for (const path of sheet.output) {
+      const art = lib.artwork.find(a => a.path === path);
+      assert.ok(art, path + ' is registered');
+      assert.match(art.dhash, /^[0-9a-f]{16}$/);
+      assert.ok(art.registerRefs.some(r => r.kind === 'assignment' && r.id === id), path);
+    }
+    pages.push(...sheet.output);
   }
+  assert.equal(new Set(pages).size, 8);
 });
 
 test('nine newly accepted Starpost studies link exactly ten original pages', () => {
