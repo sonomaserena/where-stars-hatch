@@ -1,0 +1,109 @@
+{
+  "assetId": "CH-12-green-overalls",
+  "sourceRevision": "fa795253 CH-12 r01 and Green Overalls turnaround",
+  "route": "Python on CH-10 with Kit 2 fitting and shared cloth.py",
+  "intent": {
+    "requiredGaps": [
+      "Legs below crotch",
+      "Armholes around moving sleeves",
+      "Pocket lips above bib and seat"
+    ],
+    "allowedConnections": [
+      "Rolls overlap independent shoe tops",
+      "Straps cross in relief and turn over shoulders",
+      "Cream neck under chin"
+    ],
+    "movingParts": [
+      "Live 22-joint skin"
+    ],
+    "rangeOfMotion": [
+      "Seven player clips, lie, grip"
+    ],
+    "targetCamera": "Garden and Look Closer",
+    "budgetBasis": "26,175 triangles including fuzz in Kit 2 for comparison"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Opened CH-12, turnaround and crop. Reuse Kit 2 sleeve returns and separate shoe fit.",
+      "evidence": [
+        "design/build-packets/2.19-03-green-overalls.md"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "Blender 4.3.2, Python 3.13.5, inspect_blend.py on unpacked export (standalone Python 3.12). No invalid points or zero-area faces. Open boundaries at cloth returns, threads and fibres. The inner leg uses the same arch as Kit 2. Independent wrist lining and rolls.",
+      "evidence": [
+        "experiments/player-outfits/green-overalls/make.py",
+        "experiments/player-outfits/green-overalls/beside-art.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pass",
+      "note": "22 live bones, full and light binds and four weight bytes per point. Both straps sample the shirt before lifting the upper diagonal at the crossing. Inferred crossing order. Knee stitches interpolate separately at each end.",
+      "evidence": [
+        "experiments/player-outfits/green-overalls/moving.jpg",
+        "game/test/player-outfit.test.js"
+      ]
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "All 12 swap directions, shadow refresh and 14 Clothes test rows in Chromium. Waiting for Serena on iPhone Safari.",
+      "evidence": [
+        "design/handoff-player.md"
+      ]
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/residents/player-outfit-green-overalls.glb",
+      "sha256": "a3418b08cd506626e24ffea678bb6aa65bc8d15bba3d15df6aaa645b9be5b9d8"
+    },
+    "runtime": {
+      "path": "assets/residents/light/player-outfit-green-overalls.glb",
+      "sha256": "7e42b51efc1c2d2730eb0618f3f9b966722d1a6fc6566be4cc9d7412f82d8a65"
+    },
+    "shade": {
+      "path": "assets/residents/light/player-outfit-green-overalls-shade.bin",
+      "sha256": "772715b56b9025bfa5a9482d3f1042077b391e1f2c257902a9fd3146145125ef"
+    }
+  },
+  "checkpoints": [],
+  "failures": [
+    "First shoulder edges flared above the cream sleeve. Lowered the outer edge over the cap.",
+    "First moss looked too dark in shade. Lightened in the noon garden.",
+    "Bob, braids and locs can peek through the raised sleeve. Keep the approved hair and full sleeve."
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-12 r01 and Green Overalls turnaround",
+    "materialRecipes": [
+      "Cloth felt",
+      "Thread",
+      "Wood",
+      "Loose wool"
+    ],
+    "textureMaps": [
+      "Moss and cream colour and normals"
+    ],
+    "uvScale": "0.30 rest units",
+    "bakeSettings": {
+      "positionBits": 13,
+      "normalBits": 8,
+      "webpQuality": 86
+    },
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "Dry noon in the live garden",
+    "comparisonEvidence": [
+      "experiments/player-outfits/green-overalls/beside-art.jpg",
+      "experiments/player-outfits/green-overalls/moving.jpg"
+    ],
+    "deviceMeasurements": null
+  }
+}

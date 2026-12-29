@@ -16,19 +16,25 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const open = async p => (await io.readBinary(new Uint8Array(readFileSync(dir + p)))).getRoot();
 const skinOf = r => { const s = r.listSkins()[0], a = s.getInverseBindMatrices(); return { boneNames: s.listJoints().map(j => j.getName()), inverseBindPose: s.listJoints().map((_, i) => { const m = new Mat4(); m.data.set(a.getElement(i, [])); return m; }) }; };
 const restOf = r => r.listSkins()[0].listJoints().map(j => [...j.getTranslation(), ...j.getRotation(), ...j.getScale()]);
-const body = await open('light/player-bare.glb'), hers = skinOf(body), files = OUTFITS.filter(o => o.file);
+const full = await open('player-bare.glb'), body = await open('light/player-bare.glb'), hers = skinOf(body), files = OUTFITS.filter(o => o.file);
 const ALLOWED = 36759;      // the triangles of her own jumper and trousers, nap included. The shoes stay on, and loose wool is counted apart
 
 for (const { key, file } of files) test(`${key} is cut on her own bones and keeps to its allowance`, async () => {
   for (const path of [file + '.glb', `light/${file}.glb`]) {
-    const root = await open(path), skin = skinOf(root); assert.equal(skin.boneNames.length, 22); assert.ok(sameBind(hers, skin), path);
-    restOf(root).forEach((q, i) => q.forEach((x, k) => assert.ok(Math.abs(x - restOf(body)[i][k]) < 2e-4, `${path}: ${skin.boneNames[i]} rests somewhere else`)));
+    const root = await open(path), skin = skinOf(root); assert.equal(root.listSkins().length, 1); assert.equal(root.listAnimations().length, 0); assert.equal(skin.boneNames.length, 22); assert.ok(sameBind(hers, skin), path);
+    const source = path.startsWith('light/') ? body : full;
+    assert.ok(sameBind(skinOf(source), skin), path);
+    const rest = restOf(source);
+    restOf(root).forEach((q, i) => q.forEach((x, k) => assert.ok(Math.abs(x - rest[i][k]) < 2e-4, `${path}: ${skin.boneNames[i]} rests somewhere else`)));
     // each bone turned and moved its own way. Where the packed weights put a point against where they'd put it worked out one bone at a time
     const pose = hers.inverseBindPose.map((b, i) => new Mat4().setFromAxisAngle(new Vec3(1, i, 2).normalize(), i * 7).mul(b.clone().invert()));
     let tris = 0, worst = 0; const seen = { sleeve: 0, hip: 0, ankle: 0 };
     for (const mesh of root.listMeshes()) for (const p of mesh.listPrimitives()) {
       const cloth = p.getMaterial().getName(); if (!/^Loose/.test(cloth)) tris += p.getIndices().getCount() / 3;
       const P = p.getAttribute('POSITION'), J = p.getAttribute('JOINTS_0'), W = p.getAttribute('WEIGHTS_0'), raw = W.getArray(), a = [], j = [], w = [];
+      assert.equal(J.getType(), 'VEC4'); assert.equal(W.getType(), 'VEC4'); assert.ok(W.getNormalized());
+      assert.ok(J.getArray().every(joint => joint < 22));
+      assert.ok(!p.getAttribute('JOINTS_1') && !p.getAttribute('WEIGHTS_1'));
       assert.ok(raw instanceof Uint8Array); for (let i = 0; i < raw.length; i += 4) assert.equal(raw[i] + raw[i + 1] + raw[i + 2] + raw[i + 3], 255);
       for (let i = 0; i < P.getCount(); i += 23) {
         P.getElement(i, a); J.getElement(i, j); W.getElement(i, w); assert.ok(j.every(x => x < 22));

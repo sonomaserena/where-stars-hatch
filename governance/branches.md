@@ -5,6 +5,7 @@ Founder governance audit, December 10, 2026. Inspected all advertised heads with
 The first count is commits outside pre-audit main; the second is branch-changed paths whose end state differs from the reconciliation tree (including superseded versions and consolidated docs). Counts are snapshot evidence. A differing path is not automatically a missing deliverable. For the orphan preview the comparison includes its entire tree. Original decisions and approvals on the game lineage are indexed in [playable-slice decisions](../design/playable-slice-decisions.md). The [research closeout](../research/phase-3/README.md) and [evidence lineage](../research/phase-3/03-assets/P3-03G-consolidated-assessment.md) record accepted evaluation scopes, reference masters, failed experiments and material-specific rights. Preserve those historical snapshots without importing experimental trees over production.
 
 | Branch | Pinned tip | Commits / differing paths | Purpose or latest milestone | Status and disposition |
+| `claude/dazzling-davinci-uwvwn9` | `fa795253f41f2591c0f06fa9dcd0034613d88f76` | 0 / 0 | 2.19 Blue Jumpsuit (D-179) | Accepted on main. Retain until cleanup is authorized. |
 | --- | --- | ---: | --- | --- |
 | `claude/pensive-mendel-68b64y` | `6f0d1ab1a91ac4c3e2931c977e0dcf73ae81979f` | 0 / 0 | 2.18 Fade, Shaved head and five dyes (D-177) | Accepted on main. Retain until cleanup is authorized. |
 | `claude/gracious-bell-ugcul3` | `ad20c95d7f4dd9a74de66fa3082ea9bb0361325a` | 0 / 0 | 2.18 hair swaps (D-176) | Accepted on main. Retain until cleanup is authorized. |

@@ -32,3 +32,26 @@ Star Sweater on in 208 ms: 65 frames over 2 s, average 29.4 fps, typical frame 3
 Lavender jumper on in 2 ms: 63 frames over 2 s, average 31.2 fps, typical frame 32.0 ms, slowest 5% 37.0 ms, worst 38.0 ms, 30.2% of frames slower than 30 fps · draw calls 120, her triangles 173749, memory 377.5 MB
 Errors: 0
 ```
+
+## Blue Jumpsuit · 2.19 Kit 2
+
+Serena approved the Blue Jumpsuit on iPhone Safari. Her Clothes test report follows verbatim.
+
+```text
+Where Stars Hatch · clothes test · game-0d1e987f26
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7.5 Mobile/15E148 Safari/604.1
+375 × 547 at 2× · hair buns
+Before: 60 frames over 2 s, average 29.7 fps, typical frame 33.0 ms, slowest 5% 39.0 ms, worst 40.0 ms, 45.0% of frames slower than 30 fps · draw calls 126, her triangles 161413, memory 364.4 MB
+Blue Jumpsuit on in 88 ms: 64 frames over 2 s, average 30.7 fps, typical frame 32.0 ms, slowest 5% 37.0 ms, worst 71.0 ms, 35.9% of frames slower than 30 fps · draw calls 132, her triangles 142941, memory 371.5 MB
+Lavender jumper on in 2 ms: 62 frames over 2 s, average 31.0 fps, typical frame 32.0 ms, slowest 5% 39.0 ms, worst 43.0 ms, 29.0% of frames slower than 30 fps · draw calls 126, her triangles 161413, memory 364.4 MB
+Blue Jumpsuit on in 99 ms: 65 frames over 2 s, average 30.7 fps, typical frame 33.0 ms, slowest 5% 38.0 ms, worst 47.0 ms, 38.5% of frames slower than 30 fps · draw calls 319, her triangles 142941, memory 371.5 MB
+Lavender jumper on in 2 ms: 59 frames over 2 s, average 29.7 fps, typical frame 33.0 ms, slowest 5% 41.0 ms, worst 78.0 ms, 32.2% of frames slower than 30 fps · draw calls 132, her triangles 161413, memory 364.4 MB
+Blue Jumpsuit on in 102 ms: 63 frames over 2 s, average 29.8 fps, typical frame 33.0 ms, slowest 5% 39.0 ms, worst 72.0 ms, 38.1% of frames slower than 30 fps · draw calls 319, her triangles 142941, memory 371.5 MB
+Lavender jumper on in 2 ms: 61 frames over 2 s, average 30.5 fps, typical frame 33.0 ms, slowest 5% 39.0 ms, worst 80.0 ms, 32.8% of frames slower than 30 fps · draw calls 132, her triangles 161413, memory 364.4 MB
+Blue Jumpsuit on in 96 ms: 65 frames over 2 s, average 30.9 fps, typical frame 32.0 ms, slowest 5% 37.0 ms, worst 81.0 ms, 27.7% of frames slower than 30 fps · draw calls 319, her triangles 142941, memory 371.5 MB
+Lavender jumper on in 2 ms: 62 frames over 2 s, average 31.0 fps, typical frame 32.0 ms, slowest 5% 39.0 ms, worst 43.0 ms, 32.3% of frames slower than 30 fps · draw calls 316, her triangles 161413, memory 364.4 MB
+Blue Jumpsuit on in 93 ms, straight from Lavender jumper: 66 frames over 2 s, average 31.5 fps, typical frame 31.0 ms, slowest 5% 38.0 ms, worst 55.0 ms, 36.4% of frames slower than 30 fps · draw calls 319, her triangles 142941, memory 371.5 MB
+Star Sweater on in 117 ms, straight from Blue Jumpsuit: 64 frames over 2 s, average 30.2 fps, typical frame 33.0 ms, slowest 5% 39.0 ms, worst 70.0 ms, 32.8% of frames slower than 30 fps · draw calls 323, her triangles 160553, memory 376.9 MB
+Blue Jumpsuit on in 97 ms, straight from Star Sweater: 64 frames over 2 s, average 30.5 fps, typical frame 33.0 ms, slowest 5% 38.0 ms, worst 58.0 ms, 42.2% of frames slower than 30 fps · draw calls 318, her triangles 142941, memory 371.5 MB
+Errors: 0
+```

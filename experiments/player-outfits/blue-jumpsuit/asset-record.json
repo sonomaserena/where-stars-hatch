@@ -46,8 +46,8 @@
       ]
     },
     "runtime": {
-      "status": "pending",
-      "note": "Direct swaps, quick taps, a failed download and memory checked in Chromium drawing in software. Waiting for Serena on iPhone Safari.",
+      "status": "pass",
+      "note": "Serena approved game-0d1e987f26 on iPhone Safari. Zero errors.",
       "evidence": [
         "design/handoff-player.md",
         "experiments/player-outfits/phone-baseline.md"
@@ -78,7 +78,7 @@
     "repairAttempts": null
   },
   "visual": {
-    "status": "pending",
+    "status": "pass",
     "conceptRevision": "CH-15 r01",
     "materialRecipes": [],
     "textureMaps": [],
@@ -91,6 +91,6 @@
       "experiments/player-outfits/blue-jumpsuit/beside-art.jpg",
       "experiments/player-outfits/blue-jumpsuit/moving.jpg"
     ],
-    "deviceMeasurements": ""
+    "deviceMeasurements": "experiments/player-outfits/phone-baseline.md"
   }
 }

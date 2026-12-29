@@ -272,8 +272,16 @@
       "model": "assets/residents/light/player-outfit-blue-jumpsuit.glb",
       "sha256": "399848e9a0f218c0c2411e16072a5b00fea16c311491912d831dedcd466f9ada",
       "target": "concept-art/wardrobe/outfit-turnarounds/blue-jumpsuit/turnaround.webp",
+      "state": "matches",
+      "note": "Kit 2 of 2.19 (D-179). Serena, December 29, 2026 (game-0d1e987f26): “I approve the Blue Jumpsuit on iPhone Safari.” Pictures beside the art: experiments/player-outfits/blue-jumpsuit/beside-art.jpg. Known differences: her own felt shoes stay on, her wider body makes the legs shorter and rounder, and in the garden the shaded side of the denim goes a deeper navy than the sheet."
+    },
+    {
+      "id": "player-outfit-green-overalls",
+      "model": "assets/residents/light/player-outfit-green-overalls.glb",
+      "sha256": "7e42b51efc1c2d2730eb0618f3f9b966722d1a6fc6566be4cc9d7412f82d8a65",
+      "target": "concept-art/wardrobe/outfit-turnarounds/green-overalls/turnaround.webp",
       "state": "unchecked",
-      "note": "Kit 2 of 2.19 (D-179). To try: waiting for Serena on iPhone Safari. Pictures beside the art: experiments/player-outfits/blue-jumpsuit/beside-art.jpg. Known differences: her own felt shoes stay on, her wider body makes the legs shorter and rounder, and in the garden the shaded side of the denim goes a deeper navy than the sheet."
+      "note": "Kit 3 of 2.19 (D-179). To try on iPhone Safari. See experiments/player-outfits/green-overalls/beside-art.jpg and the player handoff."
     }
   ]
 }

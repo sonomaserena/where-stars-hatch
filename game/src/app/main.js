@@ -1717,18 +1717,30 @@ let played = 0, interrupted = false;
 async function swapTest() {
   const was = TRY.outfit, other = YOU.OUTFITS.find(o => o.key === was && o.file) || YOU.OUTFITS[1], rows = [];
   const count = () => { const m = R.memory(), y = R.gardenPeople().find(p => /player/i.test(p.name)); return 'draw calls ' + R.stats().drawCalls + ', her triangles ' + (y?.triangles ?? 'n/a') + ', memory ' + ((m.pictures + m.shapes) / 1048576).toFixed(1) + ' MB'; };
-  await applyTrial({ ...TRY, outfit: 'default' }); await blink(1500); timing.open(); await blink(2000);
-  rows.push(line('Before', timing.take()) + ' · ' + count());
-  for (let i = 0; i < 8; i++) {
-    const o = i % 2 ? YOU.OUTFITS[0] : other; timing.open(); const from = performance.now();
-    await applyTrial({ ...TRY, outfit: o.key }); const ms = Math.round(performance.now() - from); await blink(2000);
-    rows.push(line(o.label + ' on in ' + ms + ' ms', timing.take()) + ' · ' + count());
+  // A slow frame can outlast the sample. Let the new draw replace the retired
+  // meshes in the camera list before counting, without extending the timing window.
+  async function sample(label) {
+    const redrawn = new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    await blink(2000);
+    const result = timing.take();
+    await redrawn;
+    rows.push(line(label, result) + ' · ' + count());
   }
-  // then straight from one outfit to the next, without her own clothes in between
-  for (const o of YOU.OUTFITS.filter(o => o.file && o !== other).flatMap((o, i) => i ? [o] : [other, o]).concat(other)) {
-    timing.open(); const from = performance.now(), before = parts.player.dressed;
-    await applyTrial({ ...TRY, outfit: o.key }); const ms = Math.round(performance.now() - from); await blink(2000);
-    rows.push(line(o.label + ' on in ' + ms + ' ms, straight from ' + YOU.outfitOf(before).label, timing.take()) + ' · ' + count());
+  await applyTrial({ ...TRY, outfit: 'default' }); await blink(1500); timing.open();
+  await sample('Before');
+  async function change(o, direct = false) {
+    const before = parts.player.dressed;
+    timing.open(); const from = performance.now();
+    await applyTrial({ ...TRY, outfit: o.key });
+    const ms = Math.round(performance.now() - from);
+    await sample(o.label + ' on in ' + ms + ' ms' + (direct ? ', straight from ' + YOU.outfitOf(before).label : ''));
+  }
+  for (let i = 0; i < 8; i++) await change(i % 2 ? YOU.OUTFITS[0] : other);
+  // Compare the selected outfit directly with each of the others in both directions.
+  await change(other, true);
+  for (const peer of YOU.OUTFITS.filter(o => o.file && o !== other)) {
+    await change(peer, true);
+    await change(other, true);
   }
   await applyTrial({ ...TRY, outfit: was });
   $('report').textContent = ['Where Stars Hatch · clothes test · ' + BUILD_ID, navigator.userAgent, innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · hair ' + TRY.hair, ...rows, 'Errors: ' + errors.length].join('\n');

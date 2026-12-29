@@ -1825,5 +1825,5 @@ December 29, 2026, 2.19, kit 1. An outfit is a small model of its own, cut in co
 - **Thinning:** `fold` in `bake-light.mjs` keeps rows of points where one bone hands over to the next. Without it, corduroy knees broke into splinters. Use it for the next trousers too.
 - **The quilt** is 8% fuller, because both jumpers' hems came through it.
 - **Accepted** by Serena on iPhone Safari, December 29, 2026, sweater and wardrobe both. [Her numbers](../experiments/player-outfits/phone-baseline.md) are what later outfits are held to.
-- **Kit 2, the Blue Jumpsuit,** is to try. The cream tee reaches up under her chin on purpose: five approved hairstyles hang a splinter of wool there that the lavender neckband hides. Any outfit with an open neck has to cover it.
+- **Kit 2, the Blue Jumpsuit,** was accepted by Serena on iPhone Safari (game-0d1e987f26). The cream tee reaches up under her chin on purpose: five approved hairstyles hang a splinter of wool there that the lavender neckband hides. Any outfit with an open neck has to cover it.
 - **Way back:** nothing saved changes. Revert the commit and she wears the lavender.
