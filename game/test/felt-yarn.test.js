@@ -31,3 +31,21 @@ test('the test page runs this same file', () => {
   const at = p => readFileSync(new URL(p, import.meta.url));
   assert.ok(at('../src/render/felt-yarn.js').equals(at('../../asset-foundry/felt-yarn-character/scripts/felt-yarn.js')), 'copy game/src/render/felt-yarn.js over the one in asset-foundry/felt-yarn-character/scripts');
 });
+
+test('only the CH-11 r02 locks get their deeper direct-light shadows', () => {
+  class StandardMaterial {
+    name = 'Hair yarn';
+    diffuse = { r: 1, g: 1, b: 1 };
+    chunks = new Map();
+    getShaderChunks() { return this.chunks; }
+    update() {}
+  }
+  const wool = fy.feltYarn({ StandardMaterial, Color: class {} });
+  for (const style of ['braids', 'crop', 'waves', 'curls']) {
+    const material = new StandardMaterial(), deep = ['waves', 'curls'].includes(style);
+    wool.dress({ findComponents: () => [{ entity: { name: 'Hair ' + style }, meshInstances: [{ material }] }] });
+    assert.equal(!!material.occludeDirect, deep);
+    assert.equal(material.aoIntensity, deep ? 1 : fy.YARN.aoIntensity);
+    assert.equal(material.chunks.get('aoDiffuseOccPS').includes('smoothstep(.0,.79,ao)'), deep);
+  }
+});

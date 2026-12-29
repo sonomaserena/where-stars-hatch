@@ -6,28 +6,34 @@
 
 ## Make a style
 
-The Full Afro and Afro puffs are in the game and accepted ([D-166](../../design/decisions.md#d-166--the-full-afro-and-afro-puffs), [beside CH-11](look.jpg)). Locs and box braids are in the game and accepted too ([D-167](../../design/decisions.md#d-167--locs-and-box-braids), [beside CH-11](look-locs-braids.jpg)). From the root, after `npm ci` in `game/` and `npm install` in `asset-foundry/felt-yarn-character/scripts/`:
+Follow [Make hair](../../asset-foundry/make-hair/SKILL.md) for the workflow and illustrated fixes. This bench holds the commands. Run from the root with Python 3.12, numpy, scipy, pillow, scikit-image, trimesh, embreex, fast-simplification, rtree and playwright. Set `CHROMIUM` to the browser executable if it differs from `/opt/pw-browsers/chromium`.
 
 ```sh
-python3 experiments/player-yarn/bare.py                       # the body without the buns. Only when player.glb changes
-python3 experiments/player-yarn/hair.py afro /tmp/afro.glb     # sculpt, about ten seconds
-node experiments/player-yarn/pack.mjs /tmp/afro.glb assets/residents/player-hair-afro.glb
-python3 experiments/player-yarn/studio.py look.jpg '[[{"style":"afro","skin":"deep","colour":"dark-brown"},{"yaw":-35,"zoom":1.95,"y":1.52,"x":-0.1}]]'
+(cd game && npm ci && npm install --no-save --package-lock=false draco3dgltf @gltf-transform/functions@4.5.1)
+(cd asset-foundry/felt-yarn-character/scripts && npm install)
+d=experiments/player-yarn
+# Only regenerate the fitting bodies after player.glb changes, bare.py before scalp.py.
+python3 "$d/hair.py" afro /tmp/afro.glb
+node "$d/pack.mjs" /tmp/afro.glb assets/residents/player-hair-afro.glb
+node game/tools/bake-light.mjs player-hair-afro
+python3 "$d/studio.py" /tmp/look.jpg '[[{"style":"afro","skin":"deep","colour":"dark-brown"},{"yaw":-35,"zoom":1.95,"y":1.52,"x":-0.1}]]' 1 assets/residents/light
+node "$d/sway.mjs" assets/residents/light/player-hair-locs.glb
 ```
 
-Then put the new hash in `game/build.mjs`. A new style is a function in `hair.py` beside `afro` and `puffs`, a row in `HAIR` (`game/src/core/you.js`) and a Hair line in `game/src/core/content.js`. `wool.py` draws the one tile of spun wool they share. Python needs numpy, scipy, pillow, scikit-image, trimesh, embreex, fast-simplification, rtree and playwright.
+**Batch 3.** In a clean working copy, `python3 experiments/player-yarn/ringlets/rebuild.py` writes both full files in `assets/residents/` and their light files and shades in `light/`. [recast.py](ringlets/recast.py) makes the sample locks, [first.py](ringlets/first.py) builds waves, [part_fill.py](ringlets/part_fill.py) closes gaps and [dense.py](ringlets/dense.py) builds the approved curls. For the studio views run `python3 experiments/player-yarn/ringlets/look.py curls` or substitute `waves`. This uses the full file. The last argument of `studio.py` above selects the light copy.
 
-What made the curls right: rope about .025 thick, wound 1.3 times with almost no hole, leaning every way, some standing proud of the rest. Laid flat and even, they looked woven.
-
-**Hair that hangs.** Start from `locs` or `braids`. `hanging` lays the ropes from the parting, `part` pushes them apart, and `Swing` adds the small bones `game/src/core/hair-sway.js` turns. Then check it can't go through the sweater, with the game's own swing, in every movement (about fifteen seconds):
+For the grey studies, run from the root. The waves here precede the hidden patch. The two lock renders go to `/tmp/curlsone.png` and `/tmp/wavesone.png`.
 
 ```sh
-node experiments/player-yarn/sway.mjs /tmp/locs.glb
+export PYTHONPATH="$PWD/experiments/player-yarn"
+r="$PYTHONPATH/ringlets"
+python3 "$r/recast.py"
+python3 "$r/first.py" waves grey  # /tmp/wavesgrey.jpg
+w=$(mktemp -d)
+(cd "$w" && mkdir study && python3 "$r/dense.py" grey)  # $w/study/curlsgrey.jpg
 ```
 
-**Hair close to the head.** `cornrows` and `crop` sit on the real scalp from `scalp.py` (run it after `bare.py`). `Skull` finds a spot on the skin, `plait` lays a braid on it, and `finish` takes `roots`, the short hairs drawn in along a row. In the studio, style `none` shows the bare head. Both wait for Serena's yes: [cornrows](look-cornrows.jpg), [crop](look-crop.jpg).
-
-A change to the shared tools must leave the accepted styles alone: rebuild `puffs`, pack it, and compare its hash with the one in `game/build.mjs`.
+**Registration.** Add the generator to the studio style list and the light bake. Pin both light hashes in `game/build.mjs`, add a row in `HAIR` in `game/src/core/you.js` (also feeds Test room) and a Hair line in `game/src/core/content.js`. Update `design/looks.json`, the decision log and 2.18. For shared tool changes, rebuild and pack puffs and compare against the saved **full** model before replacing anything.
 
 ## Fit the roots
 
@@ -53,7 +59,7 @@ Keep [yarn.py](yarn.py) beside the working file. `root` uses local coordinates a
 
 | Reference | Construction |
 | --- | --- |
-| [CH-11, page 1](../../concept-art/wardrobe/CH-11-collection-r01.png) | Full Afro first. Vary the axes, spacing and start phases of short `coil` paths. Follow the rounded silhouette around the ears and down the back. Read the wool macro beside the head. |
+| [CH-11, page 1](../../concept-art/wardrobe/CH-11-collection-r01.png) | Full Afro: ropes about .025 thick, wound 1.3 turns with almost no hole. Vary axes, spacing and start phases. Follow the rounded silhouette around the ears and down the back. Read the wool macro beside the head. |
 | [CH-11, page 2](../../concept-art/wardrobe/CH-11-collection-r01-page-2.png) | Compare the buns to the puffs on page 1. For puffs, respect the part, gathered roots, two dense coiled volumes and escaping curls. Wrapped buns stay distinct. |
 | [CH-14, pages 1](../../concept-art/wardrobe/CH-14-collection-r01.png) and [2](../../concept-art/wardrobe/CH-14-collection-r01-page-2.png) | Later references for short coils, fades, concentric waves, sectioned knots and released S curves. `lock` is a tapered core, `braid` interweaves three plies, `twist` winds two, `wave` bends one. No other styles in this first proof. |
 

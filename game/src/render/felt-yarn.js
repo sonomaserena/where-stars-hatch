@@ -68,6 +68,13 @@ export function feltYarn(pc) {
       m.useSheen = true; m.sheen = color(glow.map(x => x * (fuzz ? MATTE.fuzzGlow : 1)));
       const set = hollow ? YARN : FELT; m.bumpiness = set.bumpiness; m.aoIntensity = set.aoIntensity; m.sheenGloss = set.sheenGloss;
       if (hollow && !fuzz) { m.getShaderChunks(pc.SHADERLANGUAGE_GLSL).set('aoDiffuseOccPS', warmShade(hollow)); m.shaderChunksVersion = '2.24'; }
+      // CH-11 r02. Apply the baked depth to direct light too, only on these locks.
+      if (m.name === 'Hair yarn' && ['Hair curls', 'Hair waves'].includes(render.entity?.name)) {
+        m.aoIntensity = 1;
+        m.occludeDirect = true;
+        m.getShaderChunks(pc.SHADERLANGUAGE_GLSL).set('aoDiffuseOccPS',
+          'void occludeDiffuse(float ao) { dDiffuseLight *= mix(vec3(.115,.061,.038),vec3(1.0),smoothstep(.0,.79,ao)); }');
+      }
       if (role === 'loose') m.twoSidedLighting = false;             // a fibre is lit like the cloth it lies on, whichever way it has curled
       if (fuzz) { m.opacityVertexColor = true; m.cull = pc.CULLFACE_BACK; m.alphaToCoverage = true; }        // smooth where strict alpha hashing looks like sand
       else if (m.normalMap && grain) { m.diffuseDetailMap = grain; m.diffuseDetailMapUv = 0; m.diffuseDetailMapTiling = new pc.Vec2(MATTE.grainTiling, MATTE.grainTiling); m.diffuseDetailMode = pc.DETAILMODE_OVERLAY; }   // finer than the maps can hold, for Look Closer

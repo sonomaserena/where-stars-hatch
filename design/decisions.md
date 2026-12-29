@@ -1756,3 +1756,10 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 - No Meshy or ElevenLabs credits were spent.
 - **Accepted the same day, with a refinement for later.** Serena: "I approve but for this one I want you to make a [note] for a refinement pass later because currently it looks like the doll is balding because the gaps between the braids are too wide."
 - **Closer cornrows approved December 28, 2026.** Serena saw [the revised rows beside CH-11](../experiments/player-yarn/cornrows-review/comparison.jpg) on Deep, Light and Very light and said "That did the trick! Approved" The game uses the reviewed 73,099-triangle copy with its matching shade. [Details](handoff-player.md#218--the-first-twelve-hairstyles).
+
+## D-173 · Loose curls and soft waves
+
+**2.18, batch 3.** Serena, December 28, 2026, on [loose curls](../experiments/player-yarn/look-loose-curls-r02.jpg) and [soft waves](../experiments/player-yarn/look-soft-waves-r02.jpg) beside CH-11: “I approve both the loose curls and the soft waves (the r02 pictures).”
+
+- Saved the approved generators, full models, light copies and shadows first in `67fd5422`. At Serena’s request, added two short strands behind the left side of the waves to close the last pinholes. The original strands, dye and rig are intact.
+- Both use the bare body and hanging hair movement. Only these two use the r02 shading on direct light so the recesses stay dark. The studio and game share that code. The Test room offers both with all three dyes. The bundled offline doll stays as it was.

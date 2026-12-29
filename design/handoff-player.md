@@ -82,4 +82,10 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - From main `f245171c`, sculpted and packed, then baked with the existing cornrows settings in isolation. [Review files](../experiments/player-yarn/cornrows-review/) include the full hair, light hair and its matching shade. The light hair is 73,099 triangles (0.58 MB) against 73,352 for box braids. Studio views use that light hair in dark brown. In `sway.mjs` on the packed hair, only Sit registered an overlap at 0.67 s (rounds to 0.00% of sampled points). No phone test.
 - The three files in `assets/residents/` and its `light/` folder match the review files byte for byte.
 
-**After that:** loose curls and soft waves, bob and long straight, fade and shaved head (which use the same scalp), and the other six of the nine colours.
+**Batch 3 · loose curls and soft waves, accepted and in the game ([D-173](decisions.md#d-173--loose-curls-and-soft-waves)).** Serena approved both r02 pictures. The left side of the waves has two extra strands underneath. No background pixels remained in the patched areas in the front, three-quarter and close studio checks of the light copy.
+
+- In the locally hosted Test room build, [curls](../experiments/player-yarn/game-curls-r02.jpg) and [waves](../experiments/player-yarn/game-waves-r02.jpg) from front, side and back on Deep and Light in Honey brown, Dark brown and Natural black. The darkest tenth of the Honey brown side and back curls is within one grey level of r02. A little scalp shows between curls on Light. No physical phone or frame rate test.
+- Light hair including wool totals 63,649 triangles for curls and 41,796 for waves. Neither registered penetration against the sweater or hands in the seven sampled movements in `sway.mjs`.
+- **Later, loose curls only.** Give the tips around the outline a softer, flicked shape and smooth the coils up close. Keep the approved face framing.
+
+**After that:** bob and long straight, fade and shaved head (which use the same scalp), and the other six of the nine colours.

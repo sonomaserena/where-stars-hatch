@@ -14,6 +14,9 @@ for s in (-1,1):
 # Two slivers visible only at an oblique angle between the roots.
 r.rope(path([[.163,1.776,.212],[.22,1.784,.212],[.265,1.755,.193]],9),.015,7)
 r.rope(path([[.17,1.669,.212],[.218,1.681,.212],[.254,1.648,.2]],9),.016,7)
+# Last pinholes on the left in the three-quarter close-up, behind the outer locks.
+r.rope(path([[-.352,1.66,.05],[-.416,1.61,.05],[-.439,1.55,.05]],13),.032,8)
+r.rope(path([[-.409,1.71,-.09],[-.442,1.674,-.08],[-.456,1.635,-.075]],9),.018,7)
 n=r.at
 extra=[(np.vstack(r.v)-BONE).astype('<f4'),np.vstack(r.n).astype('<f4'),np.tile([10,10,10,255],(n,1)).astype('u1'),np.vstack(r.uv).astype('<f4'),np.zeros((n,4),'u1'),np.tile([255,0,0,0],(n,1)).astype('u1'),(np.vstack(r.f).ravel()+doc['accessors'][0]['count']).astype('<u4')]
 b=bytearray()

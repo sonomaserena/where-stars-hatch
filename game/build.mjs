@@ -71,6 +71,10 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'player-scalp-skin': ['player-scalp-skin.bin', '060205f664a3c03d47915536c3be9794073eef71c06fa3b402b9cd53c0cad516'],      // the whole head, for the two below (D-172)
   'player-hair-cornrows': ['light/player-hair-cornrows.glb', '62d80805b3f2cccddb2d84aa0dde175914dfce9ecd8990a5d05e06ecb0b51f76'], 'player-hair-cornrows-shade': ['light/player-hair-cornrows-shade.bin', 'e27a38b946f4cc1c966ec048752c38999d73987bfe0921a874be17510df5197f'],
   'player-hair-crop': ['light/player-hair-crop.glb', '7894088d79ef689188a2869226ad3f79531efaefaefa5e8d3538785bab6197ff'], 'player-hair-crop-shade': ['light/player-hair-crop-shade.bin', 'fdbbecec9e6c8383decf2072b05e1174b01cd91b30b8467bce005be0bbe908b2'],
+  'player-hair-curls': ['light/player-hair-curls.glb', '85492ae583294a48cadd72491f9a08204f98c8be90c9b0204ade3ee80b228676'],
+  'player-hair-curls-shade': ['light/player-hair-curls-shade.bin', '34d10f2261d988f3960421b870ad92b74c826445a5e25486752a08c699cd2fe8'],
+  'player-hair-waves': ['light/player-hair-waves.glb', '4919d107ba34e508f378be370dabfc85f0a45d89d1fc3abe803d4c50f3ceeaa1'],
+  'player-hair-waves-shade': ['light/player-hair-waves-shade.bin', '585ab3902905d8e6a81752bc40eefee2270c9032c5f86a477a76910c692fdd1d'],
   'resident-button': ['button.glb', 'de7e0d14828e75b1cf91df06916e29f6b045174917d3e8def9ee407df2a91647'],
   'pond-frog': ['pond-frog.glb', '91045281f46572843709004ef3136c1fa119824a5839d8b2b2b8fdb7a10063e5'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],

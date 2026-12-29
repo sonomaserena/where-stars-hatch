@@ -103,6 +103,7 @@ The current game design lives in [design/](design/README.md). For visual and con
 **Required reading.** Before you make, change, sculpt, rig, texture or animate anything players see, and before Concept Art Studio or title-screen work, read [Making and changing art](governance/making-art.md). It has the same force as this file: the mandatory negative-space standard, the tools and what may be spent, Blender safeguards, and the title-screen checkpoint. Then start at the page for the job:
 
 - How anything looks: [Folkcraft Flow](asset-foundry/folkcraft-flow/SKILL.md) (D-078)
+- The player's yarn hairstyles: [Make hair](asset-foundry/make-hair/SKILL.md) (2.18)
 - A resident, or the player: [Make a resident](asset-foundry/make-a-resident/SKILL.md) (D-103), then [felt and yarn](asset-foundry/felt-yarn-character/SKILL.md) (D-082)
 - Movement, or before rigging: [Animation Workshop](research/animation-workshop.md) (D-071)
 - Any new or revised 3D asset: [Asset Foundry](asset-foundry/README.md) (D-020)

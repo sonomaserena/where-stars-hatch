@@ -739,6 +739,8 @@ export const YOU = {
     braids: 'Box braids, three strands each, over and under. Most are tied off with gold thread.',
     cornrows: 'Cornrows, plaited close to your head and wound into a round bun at the back.',
     crop: 'Short coils of yarn, all over. They stop just above your ears.',
+    curls: 'Loose curls of yarn, with little ringlets by your cheeks.',
+    waves: 'Soft waves of yarn, parted in the middle and curled up at the ends.',
   },
   look: [
     ['Face', 'Soft wool, warmer at the cheeks. The smile is one small piece of brown thread.'],

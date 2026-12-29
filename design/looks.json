@@ -129,6 +129,22 @@
       "note": "The light copy (D-172), page 1. Accepted by Serena, December 28, 2026, beside the sheet: \"Put them in game as they are if the triangles or whatever aren't too much.\" Side by side in experiments/player-yarn/look-crop.jpg. Thinned a little further after she saw it, for the triangles: the same at every distance but the closest pinch. Known differences: smoother close up, and less light and dark between the coils."
     },
     {
+      "id": "player-hair-curls",
+      "model": "assets/residents/light/player-hair-curls.glb",
+      "sha256": "85492ae583294a48cadd72491f9a08204f98c8be90c9b0204ade3ee80b228676",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "matches",
+      "note": "Serena, December 28, 2026: \"I approve both the loose curls and the soft waves (the r02 pictures).\" See experiments/player-yarn/look-loose-curls-r02.jpg. Coils look angular at close range."
+    },
+    {
+      "id": "player-hair-waves",
+      "model": "assets/residents/light/player-hair-waves.glb",
+      "sha256": "4919d107ba34e508f378be370dabfc85f0a45d89d1fc3abe803d4c50f3ceeaa1",
+      "target": "concept-art/wardrobe/CH-11-collection-r01.png",
+      "state": "matches",
+      "note": "Serena, December 28, 2026: \"I approve both the loose curls and the soft waves (the r02 pictures).\" See experiments/player-yarn/look-soft-waves-r02.jpg. Added two short hidden strands on the left after approval to close the remaining pinholes."
+    },
+    {
       "id": "angler",
       "model": "assets/residents/light/angler.glb",
       "sha256": "ec27182f3d7185eb80c69a3c302696185bc7bbf044e958bb24418bbc9a6a37ed",
