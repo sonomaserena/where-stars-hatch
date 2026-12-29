@@ -22,7 +22,9 @@ const LOCS = { 'Hair yarn': { ratio: 0.2, error: 0.0025, turn: 0.6 }, 'Loose woo
 // Hair that lies close to the head is looked at from close, with skin beside it, so its plaits and coils stay round.
 // Straight strands lie in long clean lines, and any corner in one shows against the next.
 const COMBED = { 'Hair yarn': { ratio: 0.5, error: 0.0012, turn: 0.6 }, 'Loose wool': { strands: 0.7 } };
-const NEAR = { 'player-hair-waves': LOCS, 'player-hair-bob': COMBED, 'player-hair-straight': COMBED, 'player-hair-cornrows': { 'Hair yarn': { ratio: 0.4, error: 0.0032, turn: 0.6 } }, 'player-hair-crop': { 'Hair yarn': { ratio: 0.2, error: 0.006, turn: 0.6 } } };
+// Long straight is one sheet pressed into strands (experiments/player-yarn/straight/shell.py), so most of its length is flat enough to lose points.
+const SHELL = { 'Hair yarn': { ratio: 0.45, error: 0.002, turn: 0.35 }, 'Loose wool': { strands: 0.7 } };
+const NEAR = { 'player-hair-waves': LOCS, 'player-hair-bob': COMBED, 'player-hair-straight': SHELL, 'player-hair-cornrows': { 'Hair yarn': { ratio: 0.4, error: 0.0032, turn: 0.6 } }, 'player-hair-crop': { 'Hair yarn': { ratio: 0.2, error: 0.006, turn: 0.6 } } };
 const KEEP = [[/^Loose wool/, { strands: 0.3 }], [/^Fuzz\.2|^Fuzz\.\d Skin/, { none: true }], [/^Fuzz\.1/, { ratio: 0.3, error: 0.01 }],
   [/yarn$/, { ratio: 0.2, error: 0.005, turn: 0.5 }], [/^(Knit|Ribbing)$/, { ratio: 0.4, error: 0.003, turn: 0.6 }], [/^(Cloth|Shoe|Sage|Boot) felt$/, { ratio: 0.4, error: 0.002, turn: 1 }]];
 // The three neighbours are all seams: one yarn turns into another halfway down a plait, and a rib is sewn to its knitting. Each cloth is thinned

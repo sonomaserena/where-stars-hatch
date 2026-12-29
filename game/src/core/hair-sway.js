@@ -20,12 +20,16 @@ export const SOLID = Object.freeze([
   ['Forearm.L', [0, 0, 0], null, 0.13], ['Forearm.R', [0, 0, 0], null, 0.13],
   ['Hand.L', [0, 0, 0], null, 0.12], ['Hand.R', [0, 0, 0], null, 0.12],
 ]);
+// Hair that comes down past the shoulder blades (LONG: a tip lower than this from the head bone) meets the rest of the back too, and what hangs
+// behind lifts straight off it, all one way, so it never parts round the spine. Shorter hair never reaches it
+export const LONG = -0.28, WAIST = Object.freeze(['Spine', [0, -0.18, 0], [0, 0.28, 0], 0.34]);
 export const ASIDE = [0.4, 0, -0.917];
 // the next bone along, where a stretch of arm ends
 export const NEXT = { 'UpperArm.L': 'Forearm.L', 'UpperArm.R': 'Forearm.R', 'Forearm.L': 'Hand.L', 'Forearm.R': 'Hand.R', 'Hand.L': 'Fingers.L', 'Hand.R': 'Fingers.R' };
 
-/** What the hair can lie against now. bone(name, point): where a point of that bone's own space is. turn: the head's. */
-export const solidsFrom = (bone, turn) => SOLID.map(([n, a, b, r]) => [bone(n, a), b ? bone(n, b) : bone(NEXT[n], [0, 0, 0]), r, b ? null : spin(turn, n.endsWith('.L') ? ASIDE : [-ASIDE[0], ASIDE[1], ASIDE[2]])]);
+/** What the hair can lie against now. bone(name, point): where a point of that bone's own space is. turn: the head's. long: createSway's. */
+export const solidsFrom = (bone, turn, long = false) => [...SOLID.map(([n, a, b, r]) => [bone(n, a), b ? bone(n, b) : bone(NEXT[n], [0, 0, 0]), r, b ? null : spin(turn, n.endsWith('.L') ? ASIDE : [-ASIDE[0], ASIDE[1], ASIDE[2]])]),
+  ...(long ? [[bone('Spine', WAIST[1]), bone('Spine', WAIST[2]), WAIST[3], unit(sub(bone('Spine', [0, 0, -1]), bone('Spine', [0, 0, 0]))), true]] : [])];
 
 /** The way out of one rounded stretch, or nothing if the point is clear of it: the nearest, or along `to` if that's given. */
 export function wayOut(p, [a, b, r, to], thick) {
@@ -36,7 +40,7 @@ export function wayOut(p, [a, b, r, to], thick) {
 
 /** chains: [{ a, b, c }], the two bones and the tip, from the head bone, as made. */
 export function createSway(chains) {
-  const rest = chains.map(({ a, b, c }) => ({ a, b, c, one: len(sub(b, a)), two: len(sub(c, b)), ab: unit(sub(b, a)), bc: unit(sub(c, b)) }));
+  const rest = chains.map(({ a, b, c }) => ({ a, b, c, behind: c[2] < -0.1, one: len(sub(b, a)), two: len(sub(c, b)), ab: unit(sub(b, a)), bc: unit(sub(c, b)) }));
   let now = null, last = null;
   const place = (h, v) => add(h.pos, spin(h.quat, v));
   function settle(h) { now = rest.map(r => ({ p: place(h, r.b), q: place(h, r.c), v: [0, 0, 0], w: [0, 0, 0] })); last = h; }
@@ -46,6 +50,7 @@ export function createSway(chains) {
     for (let k = 0; k < (solid.length ? SWAY.tries : 1); k++) {
       let met = false;
       for (const z of solid) {
+        if (z[4] && !r.behind) continue;
         const m = wayOut(s.p, z, SWAY.thick); if (m) { s.p = add(s.p, m); met = true; }
         for (const t of [0.5, 1]) { const n = wayOut(add(s.p, sub(s.q, s.p), t), z, SWAY.thick); if (n) { met = true; s.q = add(s.q, n, t === 1 ? 1 : 1.2); if (t < 1) s.p = add(s.p, n, 0.5); } }
       }
@@ -78,5 +83,5 @@ export function createSway(chains) {
     last = { pos: [...h.pos], quat: [...h.quat] }; const un = back(h.quat);
     return rest.map((r, i) => { const s = now[i], d1 = unit(spin(un, sub(s.p, place(h, r.a)))), d2 = unit(spin(un, sub(s.q, s.p))), one = between(r.ab, d1); return [one, between(r.bc, spin(back(one), d2))]; });
   }
-  return { step, reset: () => { now = null; } };
+  return { step, reset: () => { now = null; }, long: chains.some(c => c.c[1] < LONG) };
 }

@@ -23,7 +23,7 @@ export function swayHair(pc, body, hair) {
   return (dt, still = false) => {
     const big = head.getWorldTransform().getScale(v).x; if (Math.abs(big - size) > 1e-4) { sway.reset(); size = big; }
     const spot = (n, p) => { (named[n] ||= body.findByName(n)).getWorldTransform().transformPoint(v.set(p[0], p[1], p[2]), v); return [v.x / big, v.y / big, v.z / big]; }, r = head.getRotation(), quat = [r.x, r.y, r.z, r.w], u = body.up;
-    sway.step(dt, { pos: spot('Head', [0, 0, 0]), quat }, solidsFrom(spot, quat), { still, up: [u.x, u.y, u.z] }).forEach((turns, i) => turns.forEach((t, k) => bones[i][k].setLocalRotation(q.set(t[0], t[1], t[2], t[3]))));
+    sway.step(dt, { pos: spot('Head', [0, 0, 0]), quat }, solidsFrom(spot, quat, sway.long), { still, up: [u.x, u.y, u.z] }).forEach((turns, i) => turns.forEach((t, k) => bones[i][k].setLocalRotation(q.set(t[0], t[1], t[2], t[3]))));
   };
 }
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSway, between, spin, wayOut, SWAY } from '../src/core/hair-sway.js';
+import { createSway, solidsFrom, between, spin, wayOut, SWAY, SOLID, LONG } from '../src/core/hair-sway.js';
 
 const chain = [{ a: [0.45, 0.33, 0], b: [0.5, 0.12, 0], c: [0.52, -0.05, 0] }], none = [0, 0, 0, 1], flat = ([[a, b]]) => Math.max(...[a, b].map(q => 2 * Math.acos(Math.min(1, Math.abs(q[3])))));
 const head = (x = 0, quat = none, y = 1.09) => ({ pos: [x, y, 0], quat }), tilt = a => [Math.sin(a / 2), 0, 0, Math.cos(a / 2)];
@@ -28,4 +28,12 @@ test('an arm in the way moves it, along the way it was asked to go', () => {
   const arm = [[0.5, 1, -0.2], [0.5, 1, 0.2], 0.08], p = [0.52, 1.02, 0], near = wayOut(p, arm, 0.05), side = wayOut(p, [...arm, [1, 0, 0]], 0.05), out = (p, m) => Math.hypot(p[0] + m[0] - 0.5, p[1] + m[1] - 1);
   assert.ok(Math.abs(out(p, near) - 0.13) < 1e-9 && Math.abs(out(p, side) - 0.13) < 1e-9); assert.deepEqual(side.slice(1), [0, 0]); assert.equal(wayOut([0, 0, 0], arm, 0.05), null);
   const d = spin(between([0, -1, 0], [0.6, -0.8, 0]), [0, -1, 0]); assert.ok(Math.hypot(d[0] - 0.6, d[1] + 0.8, d[2]) < 1e-9);
+});
+
+test('only hair past the shoulder blades meets the rest of the back, and lifts straight off it', () => {
+  const place = (n, p) => [p[0], p[1] - (n === 'Spine' ? 0.37 : 0), p[2]], turn = [0, 0, 0, 1], hang = (x, z, low) => ({ a: [x, 0.2, z], b: [x, -0.05, z], c: [x, low, z] });
+  assert.equal(createSway([hang(0, -0.4, -0.16)]).long, false); assert.equal(solidsFrom(place, turn).length, SOLID.length); assert.ok(createSway([hang(0, -0.4, LONG - 0.05)]).long);
+  const back = solidsFrom(place, turn, true).slice(-1), run = c => { const s = createSway([c]); let q; for (let i = 0; i < 60; i++) q = s.step(1 / 60, { pos: [0, 0, 0], quat: turn }, back); return q[0]; };
+  const tip = spin(run(hang(0.1, -0.25, -0.33))[0], [0, -1, 0]); assert.ok(tip[2] < -0.05 && Math.abs(tip[0]) < 0.02, 'pushed back, not round');
+  assert.ok(run(hang(0.3, 0.2, -0.33)).every(q => Math.abs(q[3]) > 0.9999), 'what hangs in front is left alone');
 });

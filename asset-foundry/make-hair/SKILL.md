@@ -3,7 +3,7 @@ name: make-hair
 description: "Make, refine or review a Where Stars Hatch player's yarn hairstyle against an approved sheet, from a grey lock through phone thinning, Serena's approval and Test room checks."
 license: Founder-owned; all rights reserved
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Make hair
@@ -32,11 +32,15 @@ Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for
 
 From the [bob](../../experiments/player-yarn/look-bob.jpg) and [long straight](../../experiments/player-yarn/look-straight.jpg), December 29, 2026. Start from [comb.py](../../experiments/player-yarn/straight/comb.py). Curls hide mistakes that straight strands show.
 
+- **Press a shell, then lay strands on it.** Long straight began as separate ropes: 61,564 triangles, and they splayed open when she knelt. [shell.py](../../experiments/player-yarn/straight/shell.py) makes each part one closed sheet, pressed into strands outside with a dark lining inside, and lays thin loose strands on about a third of them. It's 27,010 and can't come apart. Start here for straight hair. The bob is still ropes (`comb.py`).
+- **Measure height from the scalp.** Lines drawn in the air hovered over the forehead. Give each point near the head a height above the skin, almost none at the parting and hairline.
+- **Overlap sheets that meet.** Edges that only touch let in pinpricks of light when the hair swings.
+- **Past the shoulders, split at the shoulder:** some falls forward to the chest, the rest behind. Hair on the back must lift straight off it, all one way (`WAIST` in `hair-sway.js`), or it parts round the spine.
 - **Comb it, don't place it.** At every step from parting to hem, let the strands share one line round the head between them. They then lie side by side with no holes. Start half at the parting and feed the rest in lower down, thin and from underneath, so the crown stays fine.
 - **Small differences only.** Vary width by about a fifth, and depth and length by a little. Let one strand in nine stray over its neighbour. Strong wobble looks like noodles. Perfect evenness looks like a helmet.
 - **Get the outline from the sheet.** The bob keeps widening to the mouth, then turns under in one long curve. A round dome with straight sides looks like a box, and a tight tuck looks like a hook.
 - **Dark gaps need two things:** a second, fatter layer behind the first, and shade down the sides of each strand. Strands that overlap too much go flat.
-- **A tucked lock is its own piece.** Hang the hair straight, stop the strands that would cover the ear, and lay the lock over their ends. Put darker strands below the ear. Keep the lock still while the rest swings. A whole ear needs the whole scalp (`scalp: true`).
+- **A tucked lock is its own piece.** Gather the sheet's front edge back over the rim of the ear and lay one tapering lock, with a finer one closing in on it, along that edge. Bring the face strands right up to the front of the ear. Put darker strands below the ear. Keep the lock still while the rest swings. A whole ear needs the whole scalp (`scalp: true`).
 - **Bend over a longer stretch.** The usual swing makes an elbow in a straight strand when you kneel. `Ease` in `comb.py` spreads it.
 - **Check for daylight in green.** The clean-up step drops wool it thinks is hidden and leaves pinholes. `hold` keeps it. Run `leaks.py`, and look from below at the parting and while kneeling.
 

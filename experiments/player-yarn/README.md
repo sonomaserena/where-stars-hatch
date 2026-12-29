@@ -33,7 +33,7 @@ w=$(mktemp -d)
 (cd "$w" && mkdir study && python3 "$r/dense.py" grey)  # $w/study/curlsgrey.jpg
 ```
 
-**Straight hair.** `python3 experiments/player-yarn/straight/build.py bob` (or `straight`) writes the full hair to [straight/](straight/) and the light copy to its `light/`, never to the game. [comb.py](straight/comb.py) makes the shape, and draws the grey lock and head. [look.py](straight/look.py) makes the review picture. [gaps.py](straight/gaps.py) counts scalp between strands. [leaks.py](straight/leaks.py) looks for daylight against green.
+**Straight hair.** `python3 experiments/player-yarn/straight/build.py bob` (or `straight`) writes the full hair to [straight/](straight/) and the light copy to its `light/`, never to the game. [comb.py](straight/comb.py) makes the bob and draws the grey head. [shell.py](straight/shell.py) makes long straight, a pressed shell with loose strands on top. [look.py](straight/look.py) makes the review picture. [gaps.py](straight/gaps.py) counts scalp between strands. [leaks.py](straight/leaks.py) looks for daylight against green.
 
 **Registration.** Add the generator to the studio style list and the light bake. Pin both light hashes in `game/build.mjs`, add a row in `HAIR` in `game/src/core/you.js` (also feeds Test room) and a Hair line in `game/src/core/content.js`. Update `design/looks.json`, the decision log and 2.18. For shared tool changes, rebuild and pack puffs and compare against the saved **full** model before replacing anything.
 

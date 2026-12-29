@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; style, out = sys.argv[1:3]; colour = sys.argv[3] if len(sys.argv) > 3 else 'honey'; quick = 'quick' in sys.argv
 NAME, crop = {'bob': ('Bob', (52, 133, 382, 413)), 'straight': ('Long straight', (792, 440, 1122, 720))}[style]; W, G = 560, 12; heads = ['Approved sheet', 'Three-quarter', 'Front', 'Side', 'Back', 'Close up']
-views = [dict(yaw=y, zoom=1.485, y=1.40) for y in (-35, 0, -90, 180)] + [dict(yaw=-50, zoom=2.7, y=1.37, x=-.10)]; plan = [[dict(style=style, skin=s, colour=c), v] for s, c in ([('deep', colour)] if quick else [('deep', 'honey'), ('light', 'honey'), ('light', 'dark-brown')]) for v in views]
+views = [dict(yaw=y, zoom=1.485, y=1.40) if style == 'bob' else dict(yaw=y, zoom=1.42, y=1.25) for y in (-35, 0, -90, 180)] + [dict(yaw=-50, zoom=2.7, y=1.37, x=-.10)]; plan = [[dict(style=style, skin=s, colour=c), v] for s, c in ([('deep', colour)] if quick else [('deep', 'honey'), ('light', 'honey'), ('light', 'dark-brown')]) for v in views]
 with tempfile.TemporaryDirectory() as t: subprocess.run([sys.executable, str(HERE.parent / 'studio.py'), t + '/s.png', json.dumps(plan), '5', str(HERE / 'light')], check=True); g = Image.open(t + '/s.png').convert('RGB')
 font = lambda n, b='': ImageFont.truetype(f'/usr/share/fonts/truetype/dejavu/DejaVuSans{b}.ttf', n); rows = len(plan) // 5; im = Image.new('RGB', (110 + 6 * (W + G), 150 + rows * (W + G) + 60), '#fff9ee'); d = ImageDraw.Draw(im); ink = '#3b2338'
 d.text((30, 24), NAME, ink, font(46, '-Bold')); [d.text((110 + i * (W + G) + W / 2, 122), h, ink, font(24, '-Bold'), anchor='mm') for i, h in enumerate(heads)]

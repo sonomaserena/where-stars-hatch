@@ -2,7 +2,7 @@
 Counts rays that reach the head behind the hairline before any strand. The face and neck don't count, nor does an ear left out on purpose."""
 import sys
 import comb as C, numpy as np, trimesh
-H, cap, top, low = getattr(C, sys.argv[1])(); o = C.lay(top, low, sys.argv[1] not in C.WHOLE); v, f = np.vstack(o.v), np.vstack(o.f); m = trimesh.Trimesh(np.vstack([v, H.vertices]), np.vstack([f, H.faces + len(v)]), process=False); ray = trimesh.ray.ray_pyembree.RayMeshIntersector(m); worst = 0
+o, H = C.made(sys.argv[1])[:2]; v, f = np.vstack(o.v), np.vstack(o.f); m = trimesh.Trimesh(np.vstack([v, H.vertices]), np.vstack([f, H.faces + len(v)]), process=False); ray = trimesh.ray.ray_pyembree.RayMeshIntersector(m); worst = 0
 for pitch in (0, 30, 60):
     for yaw in range(-180, 180, 30):
         a, b = np.radians([yaw, pitch]); eye = np.array([np.sin(a) * np.cos(b), np.sin(b), np.cos(a) * np.cos(b)]); right = np.array([np.cos(a), 0, -np.sin(a)]); up = np.cross(eye, right); g = np.linspace(-.7, .7, 420); x, y = (q.ravel()[:, None] for q in np.meshgrid(g, g))

@@ -99,10 +99,13 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 
 **Long straight.** [Beside CH-11](../experiments/player-yarn/look-straight.jpg) · [grey](../experiments/player-yarn/look-straight-grey.jpg) · [running, sitting, kneeling](../experiments/player-yarn/look-straight-moving.jpg).
 
-- **Files:** beside the bob's, made by `build.py straight`. Light: 61,564 triangles, .47 MB. It's worn with the whole scalp and its own ears, like the cornrows.
-- **Checked:** the same movements. About 2 points in 10,000 touch the sleeve or hand for a moment in the wave, and the back just brushes the sweater (.007) in the kneel to plant. Against a green backdrop in 28 views, `leaks.py` found nothing through the body of the hair but a few stray pixels. The bob got the same check.
-- **Not checked:** the hosted game, a real phone, the six skins between. Natural black was only looked at from above.
-- **Different from the sheet:** it ends just below the chin line on her, as on the sheet, so it reads shorter over a sweater than the name suggests. The hair stands a little further from the forehead at the parting. The tucked lock is three thin strands at the ear, where the sheet's narrows to about one. The far ear is covered. The ear's hollow is darker, which is the approved ear.
+- **r02, December 29, 2026,** after Serena held both styles for four fixes: close the bare skin in front of the ear, seat the parting, make it truly long, and make it light enough for mobile Safari. She approved trying a shell with loose strands on top. The first version, all ropes, is in Git at `1f72f3c`.
+- **Files:** beside the bob's, made by `build.py straight`. [`shell.py`](../experiments/player-yarn/straight/shell.py) makes the shape. Light: 27,010 triangles, .28 MB (r01: 61,564, .47 MB), lighter than any style in the game, where they run from 33,034 (locs) to 80,983 (crop). It's worn with the whole scalp and its own ears, like the cornrows.
+- **Game code:** `hair-sway.js` now knows the rest of the back, only for hair that reaches past the shoulder blades (`LONG`, `WAIST`). None of the hanging styles in the game do, so they move as before. `hair-sway.test.js` covers it. To undo it, revert that file, its line in `player-hair.js` and the test.
+- **Checked:** nothing goes into the sweater when she kneels or plants. In the wave, about 1 point in 1,000 touches the sleeve or hand for a moment (.071 deep). Sitting brushes a sleeve (.021, 1 in 10,000). Against green in 28 views, only stray pixels through the hair itself. The bob still builds byte for byte.
+- **Not checked:** the hosted game, speed on a real phone, natural black, the six skins between.
+- **Different from the sheet:** longer, as she asked. The strands are finer, as she asked. The hair in front of the ear and below it falls forward to the chest, and the rest goes behind the shoulder. The crown is a little flatter. Kneeling, the ends stand a little off her back on one side.
+- **Bob:** 45,869 triangles, still ropes. Serena counts that as heavy. The shell should suit it too, if she asks.
 - **If she approves:** follow [Registration](../experiments/player-yarn/README.md#make-a-style). Copy the full hair to `assets/residents/` and the two light files to its `light/`. Long straight needs `scalp: true` in `HAIR`, the bob doesn't. The bake settings and shading are already in place for both.
 
 **After that:** fade and shaved head (which use the same scalp), and the other six of the nine colours.
