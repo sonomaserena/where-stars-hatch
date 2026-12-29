@@ -14,7 +14,7 @@ The first playable slice of Where Stars Hatch ([D-013](../design/decisions.md), 
 
 - `src/core/` holds the game: world, movement, sky clock and the real sky for the telescope, residents' lines, the evening's rules (`game.js`, with Mrs. Birdsong's in `hill.js`) and saves. It is plain JavaScript with no PlayCanvas and no browser calls, so it runs and is tested in Node (D-014).
 - `src/render/playcanvas.js` sets up the scene. Modules in `src/render/` and `src/look/` use PlayCanvas directly or through objects passed to them. Keep the core testable without the engine and use native features where they help ([D-168](../design/decisions.md#d-168--build-for-playcanvas)).
-- `src/platform/` holds the browser pieces: Web Audio music, sounds and voices, unpacking the doll, and the account copy of the garden (`account.js`).
+- `src/platform/` holds the browser pieces: Web Audio music, sounds and voices, unpacking companions, and the account copy of the garden (`account.js`).
 - `src/core/chart.js` is the chart engine (two natal charts and their synastry), `birth.js` turns a local birth time into an exact instant, and `places.js` searches the birthplace list. All three run in Node too (D-020).
 - `src/app/main.js` joins them: input, the HUD and cards, saving, the results card. `births.js` is the birth form and `chartview.js` is Our chart (wheel and list).
 - `tools/build-places.mjs` makes `assets/places/places.bin` from GeoNames, and `tools/chart-reference.py` makes the chart tests' reference positions from JPL DE440s (Skyfield). Neither runs in the build.
@@ -34,11 +34,7 @@ npm test        # saves, the whole evening played through, and the no-PlayCanvas
 npm run build   # dist/index.html, with its build ID
 ```
 
-The build refuses a doll that doesn't match the recorded file, `assets/doll/h-doll-slim-half-light-packed.glb` (SHA-256 `b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9`), the light doll packed for phones (D-063). Pack a new model with `node tools/pack-model.mjs IN.glb OUT.glb` before the build takes it. Add `#fps` to the page address for a frame-rate pill. The results card (Garden menu) times free play and a 30-second scripted run.
-
-## Stand-ins
-
-Mrs. Birdsong has her own body in the hosted build (D-083). The single-page build still uses the tinted doll for her.
+The build checks the player and hairstyle files against the digests in `build.mjs`. Both builds use the lavender player with a full scalp and one detachable hairstyle at a time. The single page stores repeated yarn images once. The hosted garden also loads the neighbours’ own models.
 
 What's finished and what isn't is in the [build plan](../design/build-plan.md). All four Hatchlings are the felt ones (D-079, D-080, D-095, D-096), and the pond frog is felt too (D-107). The older built-in placeholder bunny remains only as a fallback if a model fails to load. The fox and bunny Budlings have models that don't match their sheets yet, and the bear and axolotl Budlings are enlarged stand-ins. In the hosted build the Angler (D-100) and Mrs. Birdsong (D-083) have their own bodies. In the single-page build they, like the player, are the test doll (D-012). The Angler is a second copy, recoloured, with a straw hat and rod. Mrs. Birdsong is a third, in lavender and sage, with round brass glasses, honey-silver buns and the season's hat. The dock, cottage, trees, telescope and hill furniture are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
 

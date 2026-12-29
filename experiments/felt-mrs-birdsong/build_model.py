@@ -158,7 +158,7 @@ extras['eye'] = {'nx': 11, 'ny': 13, 'p': np.round(grid, 4).tolist(), 'half': [.
 extras['bridge'] = fz(0, P(383, 214)[1]); extras['temple'] = [float(z[(L == SKIN) & (ax > .36) & (np.abs(h - 1.42) < .04)].mean()) if ((L == SKIN) & (ax > .36) & (np.abs(h - 1.42) < .04)).any() else .1]
 
 # ---------- the doll's skeleton, at her joints
-raw = open('assets/doll/h-doll-jog-light.glb', 'rb').read(); nj = struct.unpack('<I', raw[12:16])[0]; D = json.loads(raw[20:20 + nj]); buf = raw[28 + nj:]
+raw = open('experiments/resident-rigs/motion.glb', 'rb').read(); nj = struct.unpack('<I', raw[12:16])[0]; D = json.loads(raw[20:20 + nj]); buf = raw[28 + nj:]
 def acc(i):
     a = D['accessors'][i]; v = D['bufferViews'][a['bufferView']]; n = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4}[a['type']]
     return np.frombuffer(buf, '<f4', a['count'] * n, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(a['count'], n)

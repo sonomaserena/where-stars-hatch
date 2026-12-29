@@ -8,7 +8,7 @@ import numpy as np, trimesh
 from scipy import sparse
 from scipy.spatial.transform import Rotation as Rot
 CORE = ['Root', 'Pelvis', 'Spine', 'Head', 'UpperArm.L', 'Forearm.L', 'Hand.L', 'UpperArm.R', 'Forearm.R', 'Hand.R', 'Thigh.L', 'Shin.L', 'Foot.L', 'Thigh.R', 'Shin.R', 'Foot.R']
-TIP = {'UpperArm': 'Forearm', 'Forearm': 'Hand', 'Thigh': 'Shin', 'Shin': 'Foot'}; DOLL = 'assets/doll/h-doll-jog-light.glb'
+TIP = {'UpperArm': 'Forearm', 'Forearm': 'Hand', 'Thigh': 'Shin', 'Shin': 'Foot'}; DOLL = 'experiments/resident-rigs/motion.glb'
 S = lambda v, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(v, float) - a) / (b - a), 0, 1))
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 def between(a, b):          # the smallest turn that takes direction a to b

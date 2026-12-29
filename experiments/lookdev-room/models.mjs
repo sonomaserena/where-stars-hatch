@@ -46,11 +46,6 @@ async function save(doc, name) {
   const b = await io.writeBinary(doc); writeFileSync(`${out}/${name}.glb`, b); console.log(name, (b.length / 1e6).toFixed(1) + ' MB');
 }
 
-const doll = await io.read(root + 'assets/doll/h-doll-slim-half-light-packed.glb');
-for (const a of doll.getRoot().listAnimations()) if (a.getName() !== 'Idle') { for (const c of [...a.listChannels(), ...a.listSamplers()]) c.dispose(); a.dispose(); }
-for (const m of doll.getRoot().listMaterials()) m.setNormalTexture(null).setMetallicRoughnessTexture(null).setOcclusionTexture(null);     // the library's maps take their place
-for (const n of doll.getRoot().listNodes()) if (n.getMesh()) for (const p of n.getMesh().listPrimitives()) boxed(doll, p, n.getScale()[0]);
-await save(doll, 'doll');
 for (const [name, file, scale] of [['recipe-book', 'assets/mallow/props/CH-22-recipe-book-r01.glb', 0.5]]) {
   const d = await io.read(root + file); for (const n of d.getRoot().listNodes()) if (n.getMesh()) { for (const p of n.getMesh().listPrimitives()) { boxed(d, p, scale); p.setMaterial(d.createMaterial(n.getName())); } }
   await save(d, name);

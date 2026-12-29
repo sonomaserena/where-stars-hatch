@@ -12,17 +12,22 @@ test('a shadow file comes back as it went in, with small numbers or large', () =
   for (const top of [900, 70000]) { const parts = [{ mesh: 1, part: 2, count: top, shade: [0, 1, top - 1] }, { mesh: 3, part: 0, count: 5, shade: [4, 3, 2] }]; assert.deepEqual(openShade(packShade(parts, 7)).map(p => ({ ...p, shade: [...p.shade] })), parts); }
   assert.equal(openShade(new Uint8Array(32)), null); assert.equal(openShade(new Uint8Array(3)), null);
 });
-for (const name of ['player', 'player-bare', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper']) test(name + ' is the full one, lighter', () => {
+for (const name of ['player', 'player-bare', 'player-hair-buns', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper']) test(name + ' is the full one, lighter', () => {
   const source = read(name + '.glb'), file = read(`light/${name}.glb`), was = json(source), now = json(file), shade = read(`light/${name}-shade.bin`);
   assert.equal(now.asset.extras.fingerprint, fingerprint(source), 'the full model changed: run node tools/bake-light.mjs');
   assert.equal(new DataView(shade.buffer, shade.byteOffset).getUint32(4, true), fingerprint(file), 'its shadow was made for another version');
-  assert.ok(built.includes(`'light/${name}.glb'`) && !built.includes(`['${name}.glb'`), 'the game carries the light one');
+  if (name === 'player') assert.ok(!built.includes("'light/player.glb'"), 'the combined model is only a source for the buns');
+  else assert.ok(built.includes(`'light/${name}.glb'`) && !built.includes(`['${name}.glb'`), 'the game carries the light one');
   const bones = g => (g.skins || []).map(s => s.joints.map(j => g.nodes[j].name)), moves = g => (g.animations || []).map(a => [a.name, a.channels.length]);
   assert.deepEqual(bones(now), bones(was)); assert.deepEqual(moves(now), moves(was));
   const tris = (g, p) => g.accessors[p.indices].count / 3, faces = g => g.meshes.filter(m => m.primitives.some(p => p.targets)).map(m => [m.name, m.extras?.targetNames, ...m.primitives.map(p => tris(g, p))]);
   assert.deepEqual(faces(now), faces(was));
   const all = g => g.meshes.flatMap(m => m.primitives).reduce((s, p) => s + tris(g, p), 0); if (['player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob'].includes(name)) assert.ok(all(now) < Math.min(80000, all(was)) && file.length < source.length);
-  else assert.ok(all(now) < all(was) * 0.8);
+  else if (name === 'player-hair-buns') {
+    assert.equal(all(now), all(was), 'the buns came from an already lightened model');
+    assert.deepEqual(now.nodes.map(n => n.name), ['Two buns']);
+    assert.ok(file.length < source.length);
+  } else assert.ok(all(now) < all(was) * 0.8);
   let cast = 0; for (const p of openShade(shade)) { assert.equal(p.count, now.accessors[now.meshes[p.mesh].primitives[p.part].attributes.POSITION].count); assert.ok(p.shade.every(i => i < p.count)); cast += p.shade.length / 3; }
   assert.ok(cast > 500 && cast < 16000);
   for (const p of openShade(shade)) assert.doesNotMatch(now.meshes[p.mesh].name, /^(Turned cuff|Mend|Curled fingers)$/, 'a piece that is hidden most of the time would cast a shadow all day');

@@ -9,13 +9,12 @@ export const TONE = [0.965, 0.79, 0.656];
 const FITTED = [TONE, [0.858, 0.703, 0.529], [0.828, 0.630, 0.428], [0.797, 0.578, 0.358], [0.783, 0.528, 0.277], [0.659, 0.418, 0.232], [0.572, 0.358, 0.196], [0.465, 0.295, 0.191]];
 export const SKINS = SKIN_TONES.map(([label], i) => ({ key: label.toLowerCase().replace(' ', '-'), label, tone: FITTED[i] }));
 export const toneOf = key => (SKINS.find(s => s.key === key) || SKINS[0]).tone;
-// Your hair (CH-11). file: a style made on its own, worn with the body that has no buns. The buns are part of the body they came with.
-// scalp: worn with the skin that goes all the way over the head and has whole ears, because this hair shows them (D-172)
-export const HAIR = [{ key: 'buns', label: 'Two buns' }, { key: 'afro', label: 'Full Afro', file: 'player-hair-afro' }, { key: 'puffs', label: 'Afro puffs', file: 'player-hair-puffs' },
+// All styles attach to the same Head bone.
+export const HAIR = [{ key: 'buns', label: 'Two buns', file: 'player-hair-buns' }, { key: 'afro', label: 'Full Afro', file: 'player-hair-afro' }, { key: 'puffs', label: 'Afro puffs', file: 'player-hair-puffs' },
   { key: 'locs', label: 'Locs', file: 'player-hair-locs' }, { key: 'braids', label: 'Box braids', file: 'player-hair-braids' },
-  { key: 'cornrows', label: 'Cornrows', file: 'player-hair-cornrows', scalp: true }, { key: 'crop', label: 'Short coily crop', file: 'player-hair-crop', scalp: true },
+  { key: 'cornrows', label: 'Cornrows', file: 'player-hair-cornrows' }, { key: 'crop', label: 'Short coily crop', file: 'player-hair-crop' },
   { key: 'curls', label: 'Loose curls', file: 'player-hair-curls' }, { key: 'waves', label: 'Soft waves', file: 'player-hair-waves' },
-  { key: 'straight', label: 'Long straight', file: 'player-hair-straight', scalp: true },
+  { key: 'straight', label: 'Long straight', file: 'player-hair-straight' },
   { key: 'bob', label: 'Bob', file: 'player-hair-bob' }];
 // What each dye is, in linear light. asMade: the buns keep the dye they were made in. The brows go with the hair, dark brown as on CH-10.
 // Fitted on Deep in the studio: dark brown to CH-11's yarn ball, natural black to CH-14's
@@ -26,10 +25,9 @@ export const HAIR_COLOURS = [
 ];
 export const hairOf = key => HAIR.find(h => h.key === key) || HAIR[0];
 export const hairColourOf = key => HAIR_COLOURS.find(c => c.key === key) || HAIR_COLOURS[0];
-/** How much wool their skin grows, against the usual. The scalp more than doubles the skin, and its wool has to lie as thick */
-export const woolOf = key => hairOf(key).scalp ? 2.1 : 1;
-/** The player's files for one style: only that hair is ever asked for. In loadResident's order, and the hair last */
-export const filesFor = key => { const { file, scalp } = hairOf(key), body = file ? 'resident-player-bare' : 'resident-player'; return [body, 'felt-grain', 'draco-js', 'draco-wasm', scalp ? 'player-scalp-skin' : body + '-skin', ...(file ? [file] : [])]; };
+// Keep the same fibre density on the full scalp (D-172) for every style.
+export const WOOL = 2.1;
+export const filesFor = key => ['resident-player-bare', 'felt-grain', 'draco-js', 'draco-wasm', 'player-scalp-skin', hairOf(key).file];
 export const LOOKS = { knit: { glow: [0.60, 0.43, 0.47], hollow: [0.50, 0.34, 0.41] } };
 // the garden's shade is bluer than the studio's and turned the sheet's mauve sweater violet
 export const DYE = { Knit: [1.06, 1, 0.9] };
@@ -60,6 +58,3 @@ export const MOODS = [['pDelighted', 0, 'Greeting'], ['pCurious', 3], ['pSurpris
 /** How far through its clip a body was when it was called away, so it can go on from there. A clip that plays once stays at its end. */
 export const partWay = ({ current, time }, durations, once = []) => { const d = durations[current]; return !(d > 0) || !(time > 0) ? 0 : once.includes(current) ? Math.min(0.999, time / d) : time % d / d; };
 export const ONCE = ['Sit', 'Greeting', 'KneelDown', 'Plant'];
-
-// The hosted garden. The offline build keeps the bundled doll, because it has no resident files.
-export const useNewBody = host => host === 'web';

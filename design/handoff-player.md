@@ -2,9 +2,9 @@
 
 One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfdaac7c9855834d6fa1c04250](https://github.com/sonomaserena/where-stars-hatch/tree/a1f3451bbb3479bfdaac7c9855834d6fa1c04250) (27 December 2026). Source lines use that revision, so jobs 1 and 2 have moved some of them by a few lines. Job 4 follows [D-159](decisions.md#d-159--yarn-coils-for-the-player). Code paths start at `game/src/`, sheets at `concept-art/wardrobe/`. Recheck symbols on current main.
 
-[Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Done**: all four jobs are accepted. Serena confirmed this body in her private garden. The hair goes on in [2.18](#218--the-first-twelve-hairstyles). [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
+[Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Done**: all four jobs are accepted. Serena confirmed this body in her private garden. The hair goes on in [2.18](#218--the-first-twelve-hairstyles). [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Both builds load the lavender player directly (D-176). Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The lighter curls' checklist is waiting: `FEATURE` in `game/src/core/live-tests.js`. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
+**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The live hair changes checklist is ready: `FEATURE` in `game/src/core/live-tests.js`. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
 
 **Locks for all four jobs, and for 2.18** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
@@ -18,8 +18,8 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 Built and accepted by Serena on her iPhone, December 27, 2026 ([D-160](decisions.md#d-160--eight-skins-from-one-file)). [All eight in the studio](../experiments/felt-player/eight-skins.jpg), against [CH-10](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png).
 
-- `SKINS` and `toneOf` in `core/you.js` hold the eight tones. `redye` in `render/felt-skin.js` changes the colour in a copy of the one skin file. The newBody callback in `app/main.js` calls it before `loadResident`. Very light passes through untouched.
-- **Test room → You → Your skin.** Very light is first and the fallback. "Surprise me", the pretend garden's record and real saves never touch it. The offline doll ignores it.
+- `SKINS` and `toneOf` in `core/you.js` hold the eight tones. `redye` in `render/felt-skin.js` changes the colour in a copy of the one skin file. The player setup in `app/main.js` calls it before `loadResident`. Very light passes through untouched.
+- **Test room → You → Your skin.** Very light is first and the fallback. "Surprise me", the pretend garden's record and real saves never touch it.
 - **Measured:** every studio forehead within 1 level per channel of its swatch, redyed from the shipped file. In the hosted build at the dock, Deep at noon, late afternoon, sunset, dusk and night, and Very light at noon and night: no errors, one skin download. Not checked in the garden: the six tones between, movement, and a real phone.
 - **Seen, not changed:** the sheet's puffs have more loose curls across the forehead. the brows come from the model's own yarn and look ginger on Deep. The sheet's are dark brown. Job 4 settled it.
 
@@ -37,7 +37,7 @@ Built December 27, 2026 and accepted by Serena on her iPhone, December 28 ([D-16
 Built and accepted by Serena on her iPhone, December 28, 2026 ([D-165](decisions.md#d-165--your-own-look-closer-page)). [All round, and the six faces](../experiments/felt-player/look-closer.jpg), against the [turnaround](../concept-art/wardrobe/CH-10-identity-turnaround-r01.png) and the [expressions](../concept-art/wardrobe/CH-10-expressions-r01.png).
 
 - `playerStage`, `playerNotes`, `offerYou` and the `player` branches of `openCloser` and `closeCloser` in `app/main.js`. `MOODS` and `partWay` in `core/you.js`, the `p…` faces in `core/acting.js`, the words in `YOU` in `core/content.js`, the two targets in `core/game.js`, and `last` in `pick`, `core/movement.js`.
-- **Test room → Where and when → Start → Looking closer at yourself.** It waits for the new body and a lit frame. If the body never comes, you're in the garden.
+- **Test room → Where and when → Start → Looking closer at yourself.** It waits for the new body and a lit frame.
 - **Checked in the hosted build on a phone-sized screen:** Start with the body's file held back six seconds, tap, hold, six faces, all four sides, the hatchling's page afterwards, sitting at the dock, reduced motion with Very light on indigo. Holding an apple, place, size, arm and fingers were identical before and after. No errors. Not checked: the marmalade line on the page, a real phone, pinching by hand.
 - **Seen, not changed:** the sheet's surprised mouth is an open ring, and yours is a small filled round. The sheet's celebration has both arms up, and yours is the wave you already had. The worried pause with hands to the chest and the lean have no movement of their own yet.
 
@@ -45,8 +45,8 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-165](decisions
 
 Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions.md#d-166--the-full-afro-and-afro-puffs)). [Beside CH-11](../experiments/player-yarn/look.jpg), with the buns for comparison. How to make a style, or change one: [the workbench](../experiments/player-yarn/README.md#make-a-style).
 
-- `HAIR`, `HAIR_COLOURS` and `filesFor` in `core/you.js`. `wearHair` and `dyeHair` in `render/player-hair.js`. `loadResident` in `render/playcanvas.js` takes `hair` and `hairDye`, and gives back `dyeHair` and `changeHair`. `newBody`, `bodyIn`, `changeHair` and `playerNotes` in `app/main.js`. The page's Hair lines are `YOU.hair` in `core/content.js`.
-- **Test room → You → Hair, Hair colour.** Colour changes live, and so does swapping the Afro and the puffs. Going to or from the buns opens the garden again, because they belong to a different body file.
+- `HAIR`, `HAIR_COLOURS` and `filesFor` in `core/you.js`. `wearHair` and `dyeHair` in `render/player-hair.js`. `loadResident` in `render/playcanvas.js` takes `hair` and `hairDye`, and gives back `dyeHair` and `changeHair`. `playerFiles`, `applyTrial`, `changeHair` and `playerNotes` in `app/main.js`. The page's Hair lines are `YOU.hair` in `core/content.js`.
+- **Test room → You → Hair, Hair colour.** Colour and all 11 styles change live on one body.
 - **Files:** `player-bare.glb` 2.8 MB, its skin .2 MB, the Afro .68 MB, the puffs .61 MB. Together that's less than the buns' 4.2 MB. Triangles in the hair, loose wool included: Afro 94,000, puffs 91,000, against about 83,000 for the buns.
 - **Checked in the studio:** both styles on Deep in both dark colours, both on Very light, the buns in all three, and moments from all seven movements between the two styles. The lowest strands rest lightly on the collar. Nothing floats. A bare patch at the nape under the puffs was filled after the garden check below, and looked at again in Idle, Walk, Jog and KneelDown.
 - **Checked in the hosted build on a phone-sized screen:** the page with the Afro and with the buns, Afro to puffs live, three colours, noon and night, and buns to Afro through a restart. Each visit asked only for its own hair. No errors.
@@ -67,7 +67,7 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 
 **Batch 2, cornrows and the short coily crop: in the game ([D-172](decisions.md#d-172--cornrows-and-the-short-coily-crop)).** December 28, 2026. Accepted by Serena the same day, including the closer cornrows below. Original batch beside CH-11: [cornrows](../experiments/player-yarn/look-cornrows.jpg), [crop](../experiments/player-yarn/look-crop.jpg). The pictures were made before the last thinning.
 
-- **The head:** [`scalp.py`](../experiments/player-yarn/scalp.py) closes the skin over the whole skull and gives it new ears, because the old ones were a crescent made to sit in hair. It writes `player-scalp-skin.bin` (.38 MB, .16 more than the skin it replaces). Accepted styles keep `player-bare-skin.bin` and their old ears. Skin more than doubles in area, so pass `feltSkin` `fibres: FIBRES * 2.1` with it, or the wool thins on the face.
+- **The head:** [`scalp.py`](../experiments/player-yarn/scalp.py) closes the skin over the whole skull and gives it new ears, because the old ones were a crescent made to sit in hair. It writes `player-scalp-skin.bin` (.38 MB, .16 more than the skin it replaces). All styles now use this scalp. Skin more than doubles in area, so pass `feltSkin` `fibres: FIBRES * 2.1` with it, or the wool thins on the face.
 - **Original hair files, light:** cornrows .53 MB and 65,000 triangles, crop .61 MB and 81,000.
 - **Checked:** the four accepted styles rebuild byte for byte. In all seven movements (`sway.mjs`, which now takes hair without bones) nothing goes into the sweater or hands, except about 1 point in 10,000 for a moment as you sit.
 - **Checked in the hosted build on a phone-sized screen:** both in the garden, on your page from the front and back, the live change between them, and hair colours changed live. No page errors.
@@ -108,6 +108,8 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **Not checked:** speed on a real phone, the six skins between.
 - **Different from the sheet:** longer, as she asked. The strands are finer, as she asked. The hair in front of the ear and below it falls forward to the chest, and the rest goes behind the shoulder. The crown is a little flatter. Kneeling, the ends stand a little off her back on one side.
 
-**Lighter textured hair, to try ([D-175](decisions.md#d-175--lighter-curls-coils-plaits-and-locs)).** Eight styles thinned from their approved full models, [before and after](../experiments/player-yarn/look-lighter.jpg). Numbers and the way back are in the decision. Checked at rest, running and kneeling. Speed on a real phone isn't measured. `FEATURE` in `live-tests.js` has her checklist. Set it to null once she accepts.
+**Lighter textured hair, accepted ([D-175](decisions.md#d-175--lighter-curls-coils-plaits-and-locs)).** Eight styles thinned from their approved full models, [before and after](../experiments/player-yarn/look-lighter.jpg). Numbers and the way back are in the decision. Checked at rest, running and kneeling. Serena approved all eight lighter styles on iPhone. She observed two brief pauses while running in Box braids. No device trace identifies a cause. The older light files are in Git history only. Keep the full models for baking.
+
+**To try on iPhone Safari (D-176).** Start or reload the garden and check the first player you see wears lavender. In the Test room use Hair changes. Switch from Box braids to Short coily crop, Cornrows and back to Two buns without leaving your spot. Check the ears and hairline, including Long straight. The new buns come from `cd game && node tools/buns.mjs && node tools/bake-light.mjs player-hair-buns`. This extracts the CH-10 hair from the light model in Head coordinates. The other ten styles are unchanged.
 
 **After that:** fade and shaved head (which use the same scalp), and the other six of the nine colours.

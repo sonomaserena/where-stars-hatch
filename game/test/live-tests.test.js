@@ -1,3 +1,4 @@
+import { HAIR } from '../src/core/you.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
@@ -35,9 +36,9 @@ test('cycling wraps, respects each family and leaves other controls alone', () =
     assert.equal(needsRestart(c, { ...c, ...patch }), false);
   for (const patch of [{ age: 'egg' }, { season: 'winter' }, { planting: '' }, { place: 'bed' }, { evening: 'snag' }])
     assert.equal(needsRestart(c, { ...c, ...patch }), true);
-  const afro = { ...c, hair: 'afro' }; assert.equal(needsRestart(c, afro), true); assert.equal(needsRestart(afro, c), true);
-  const rows = { ...c, hair: 'cornrows' }; assert.equal(needsRestart(afro, rows), true, 'a whole scalp is another skin'); assert.equal(needsRestart(rows, afro), true); assert.equal(needsRestart(rows, { ...rows, hair: 'crop' }), false);
-  assert.equal(needsRestart(afro, { ...afro, hair: 'puffs' }), false); assert.equal(needsRestart(c, { ...c, haircolour: 'dark-brown' }), false);
+  for (const from of HAIR) for (const to of HAIR)
+    assert.equal(needsRestart({ ...c, hair: from.key }, { ...c, hair: to.key }), false, from.key + ' to ' + to.key);
+  assert.equal(needsRestart(c, { ...c, haircolour: 'dark-brown' }), false);
 });
 
 test('travel and resident choices keep the same visit, orchard and companion, and only exist in pretend gardens', () => {

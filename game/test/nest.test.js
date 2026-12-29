@@ -1,7 +1,6 @@
 // The Nest in the garden (D-126): the ground it sits in, what each moment shows, the strands on its roof, and Mrs. Birdsong indoors
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { bank as roomBank } from '../../experiments/lookdev-room/nest.js';
 import { bank, onStep, MOMENTS, MOST_STRANDS, BOULDERS, ARMCHAIRS, SLIPPERS, strandsOf, addStrand } from '../src/core/nest.js';
 import { buildDecor, NEST, HILL, SPRUCE, TREES, BUSHES, OBSTACLES, groundRise, pathDistance, dist, frameAt, upright, RADIUS } from '../src/core/world.js';
@@ -10,7 +9,6 @@ import { v } from '../src/core/math.js';
 import { createGame } from '../src/core/game.js';
 import { newGarden, migrate } from '../src/core/save.js';
 import { CHOICES, cleanChoices, tryoutGarden } from '../src/core/tryout.js';
-import { dollTriangles } from '../src/platform/doll.js';
 
 const run = (g, s) => { const out = []; for (let i = 0; i < s * 30; i++) { g.update(1 / 30, {}); out.push(...g.events.splice(0)); } return out; };
 const NOW = Date.UTC(2026, 11, 8, 23), play = (nest, extra = {}) => createGame({ garden: newGarden(NOW), now: NOW, seed: 5, nest, ...extra });
@@ -69,13 +67,4 @@ test('every moment and every strand can be picked in the Test room', () => {
   assert.deepEqual(CHOICES.nest[1].map(o => o[0]).filter(Boolean).sort(), [...Object.keys(MOMENTS).filter(m => m !== 'out'), 'invite'].sort());
   assert.equal(CHOICES.strands[1].length, MOST_STRANDS + 1);
   assert.equal(strandsOf(tryoutGarden(cleanChoices({ strands: '6' })).garden), 6);
-});
-test('the dressed doll is the same doll: every triangle and every movement', () => {
-  const read = f => new Uint8Array(readFileSync(new URL('../../assets/doll/' + f, import.meta.url))), json = b => JSON.parse(new TextDecoder().decode(b.subarray(20, 20 + new DataView(b.buffer, b.byteOffset).getUint32(12, true))));
-  const now = read('h-doll-dressed-r04.glb'), was = read('h-doll-slim-half-light-packed.glb');
-  assert.equal(dollTriangles(now), dollTriangles(was)); assert.deepEqual(json(now).animations.map(a => a.name), json(was).animations.map(a => a.name));
-  // the blink, the smile and the seat say how far each point moves. One point short, and Safari draws none of the body
-  const g = json(now), count = i => g.accessors[i].count; let lists = 0;
-  for (const m of g.meshes) for (const p of m.primitives) for (const t of p.targets || []) { lists++; assert.equal(count(t.POSITION), count(p.attributes.POSITION), m.name + ': a movement misses some of the points'); }
-  assert.equal(lists, 30, 'five bending pieces, six lists each');
 });

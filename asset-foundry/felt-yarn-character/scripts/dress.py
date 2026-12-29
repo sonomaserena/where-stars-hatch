@@ -10,7 +10,7 @@ from strand_width import read, acc, weld, normals, across, widths
 C = json.load(open(sys.argv[1])); G, blob = read(C['source']); ROLE = ['skin', 'hair', 'hair2', 'knit', 'rib', 'cloth', 'shoe']; YARN = [1, 2, 3, 4]
 C.setdefault('clothes', ['Skin felt', 'Hair yarn', 'Second hair yarn', 'Knit', 'Ribbing', 'Cloth felt', 'Shoe felt'])
 fail = lambda m: sys.exit('dress: ' + m)
-if not G.get('skins'): fail('the model has no skeleton. Rig it first, on the doll\'s bones (assets/doll/README.md)')
+if not G.get('skins'): fail('the model has no skeleton. Rig it first, on the doll\'s bones (experiments/resident-rigs/rig.py)')
 joints = G['skins'][0]['joints']; bone = {G['nodes'][j]['name']: k for k, j in enumerate(joints)}
 if 'Head' not in bone: fail(f'no bone called Head. It has {list(bone)}')
 

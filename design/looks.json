@@ -57,12 +57,12 @@
       "note": "Cold white where the sheet is warm cream. No wool or stitching. The ears lack their ornaments and rosy lining, and the buds are plain petals without veins."
     },
     {
-      "id": "player-doll",
-      "model": "assets/doll/h-doll-dressed-r04.glb",
-      "sha256": "a602a452a860c7903d92ca29ddf6c0aa57c5776763c8bb117599cec654fcc473",
-      "target": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "id": "player-hair-buns",
+      "model": "assets/residents/light/player-hair-buns.glb",
+      "sha256": "578ce4315735cb8bed00f1663ba46f9ced2a9386366f584ff94bee4f6db7e2af",
+      "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "The shared test doll, in the look-dev room's felt, knit and denim since D-126. The skin tones were matched to the sheet there. Waiting for Serena's word on it in the garden."
+      "note": "The CH-10 buns detached from the light player. Check the hairline on the shared scalp."
     },
     {
       "id": "player",
@@ -78,7 +78,7 @@
       "sha256": "59a3316fa63019002a2ce7bfbf6f400f532c8935b691f6113303342b4693fa80",
       "target": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
       "state": "unchecked",
-      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. The same body without its buns, worn under every other hairstyle (D-166). Serena accepted the Full Afro and Afro puffs on it, on her iPhone, December 28, 2026. The body's own differences from the sheet are under player."
+      "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. The same body without its buns, worn under every hairstyle (D-166). Serena accepted the Full Afro and Afro puffs on it, on her iPhone, December 28, 2026. The body's own differences from the sheet are under player."
     },
     {
       "id": "player-hair-afro",

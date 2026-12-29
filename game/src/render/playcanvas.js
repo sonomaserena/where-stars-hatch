@@ -46,7 +46,7 @@ const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is a
 export function createRenderer(canvas, { lost } = {}) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
   const trial = textureTrial(app, HOST === 'web');
-  let grainReady, deep, held = false;
+  let grainReady, decoderStarted = false, held = false;
   app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
   // ready, a few frames later. Not before the first picture, which should have everything in it
@@ -316,7 +316,6 @@ export function createRenderer(canvas, { lost } = {}) {
   const blobOf = (bytes, type) => URL.createObjectURL(new Blob([bytes], { type }));
 
   app.start();
-  let dolls = [];
 
   return {
     name: 'PlayCanvas', version, wide: FOV, get fov() { return camera.camera.fov; }, lens,
@@ -336,8 +335,6 @@ export function createRenderer(canvas, { lost } = {}) {
     },
     // the trees and bushes from their approved sheets (grove.js), once their file is here. halo: the soft round glow round a lantern
     plantGrove(pack, halo) { grove.plant(pack, () => ({ mesh: meshOf(halo), material: material('halo') })); return grove; },
-    // fetchFile(key): one of the hosted game's files, as bytes. dressDoll hands back a way to dye the skin
-    dressDoll: (doll, fetchFile, tone) => cloths(fetchFile).dress(doll.entity, tone),
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
     // the cottage and its Starpost (ARC-001, D-134): the outside now, and the rooms when somebody hands over their file
     async buildCottage(files, season, fetchFile) { const C = cloths(fetchFile); await C.need(COTTAGE_CLOTHS); C.season(season); const H = cottageStudio(app, camera, fine, C, { layer: home, shade: eaves, room: roomLayer, air: app.scene.layers.getLayerByName('World') }); await H.open(files, season); return house = H; },
@@ -396,55 +393,36 @@ export function createRenderer(canvas, { lost } = {}) {
       w.destroy = () => { e.destroy(); mesh.destroy(); };
       return w;
     },
-    // copies of the doll from one file: each its own skeleton and clips, sharing mesh and textures
-    async loadDolls(bytes, count, loops = {}) {
-      const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
-      const options = trial.container(bytes);
-      const asset = new Asset('doll', 'container', { url, filename: 'doll.glb' }, {}, options);
-      app.assets.add(asset);
-      await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
-      URL.revokeObjectURL(url); asset.options = {};
-      const durations = {};
-      for (const a of asset.resource.animations) durations[a.resource.name] = a.resource.duration;
-      dolls = Array.from({ length: count }, (_, i) => {
-        const holder = new Entity('doll' + i), e = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
-        e.addComponent('anim', { activate: true });
-        for (const a of asset.resource.animations) e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, loops[a.resource.name] ?? true);
-        holder.addChild(e); app.root.addChild(holder);
-        return puppet(holder, e, durations);
-      });
-      for (const r of dolls[0].entity.findComponents('render')) for (const mi of r.meshInstances) {
-        if (mi.material.name.includes('Deep skin')) deep = mi.material.diffuseMap;
-      }
-      return dolls;
-    },
     textureReport: trial.report,
-    releaseDeep() {
-      if (!deep) return;
-      for (const doll of dolls) for (const r of doll.entity.findComponents('render')) for (const mi of r.meshInstances) {
-        if (mi.material.diffuseMap === deep) {
-          if (doll.entity.enabled) return;
-          mi.material.diffuseMap = null;
-        }
-      }
-      deep.destroy(); deep = null;
-    },
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
     // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. fur: how much wool their skin grows, against the usual. calm: whether motion is reduced, for hair that swings. sits: they
     // never leave their seat, so the game does all the sliding along it
     async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false }) {
-      wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
-      const load = async (type, bytes, mime, filename) => {
-        const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {}); app.assets.add(asset);
-        await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); }); URL.revokeObjectURL(url); asset.options = {}; return asset.resource;      // the options hold the whole file (D-152)
+      if (!decoderStarted) {
+        wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
+        decoderStarted = true;
+      }
+      const release = asset => { asset.unload(); app.assets.remove(asset); };
+      const loadAsset = async (type, bytes, mime, filename) => {
+        const url = blobOf(bytes, mime);
+        try {
+          const asset = new Asset(filename, type, { url, filename }, {}, type === 'container' ? trial.container(bytes) : {});
+          app.assets.add(asset);
+          try {
+            await new Promise((resolve, reject) => { asset.ready(resolve); asset.once('error', reject); app.assets.load(asset); });
+            return asset;
+          } catch (error) { release(asset); throw error; }
+          finally { asset.options = {}; }
+        } finally { URL.revokeObjectURL(url); }
       };
+      const load = async (...args) => (await loadAsset(...args)).resource;
       const [resource, weave] = await Promise.all([load('container', model, 'model/gltf-binary', name + '.glb'), grainReady ||= load('texture', grain, 'image/webp', 'felt-grain.webp').catch(e => { grainReady = null; throw e; })]);
       weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
       const holder = new Entity(name), who = wool.stand(resource, { grain: weave, looks }), e = who.entity, durations = {}; e.name = name;
       for (const m of who.cloth) if (dye[m.name]) { const d = m.diffuse, k = dye[m.name]; m.diffuse = new Color(d.r * k[0], d.g * k[1], d.b * k[2]); m.update(); }
-      const hairFrom = bytes => load('container', bytes, 'model/gltf-binary', name + ' hair.glb'); let worn = hair && await hairFrom(hair), on = worn && wearHair(wool, e, worn), swing = on && swayHair(DYES, e, on), passed = 0;      // the player's, chosen apart from their body
+      const hairFrom = bytes => loadAsset('container', bytes, 'model/gltf-binary', name + ' hair.glb'); let worn = hair && await hairFrom(hair), on = worn && wearHair(wool, e, worn.resource), swing = on && swayHair(DYES, e, on), passed = 0;      // the player's, chosen apart from their body
       if (hairDye) dyeHair(DYES, e, hairDye);
       e.addComponent('anim', { activate: true });
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !once.includes(a.resource.name)); }
@@ -482,14 +460,26 @@ export function createRenderer(canvas, { lost } = {}) {
       /** own, style: the shapes for the body and for a style of hair made on its own. False if one was made for another model, and nothing changes */
       doll.shadeWith = (own, style) => {
         for (const l of shades) l.destroy();
-        const all = [lightShade(e, resource, own), on && style ? lightShade(on, worn, style) : null].filter(Boolean), fits = all.length === (on ? 2 : 1);
+        const all = [lightShade(e, resource, own), on && style ? lightShade(on, worn.resource, style) : null].filter(Boolean), fits = all.length === (on ? 2 : 1);
         if (!fits) for (const l of all) l.destroy();
         shades = fits ? all : []; return fits;
       };
       // one style off and another on, for the Test room. The one that came off is let go of
       doll.changeHair = async (bytes, colour) => {
-        const next = await hairFrom(bytes); for (const l of shades) l.destroy(); shades = []; doll.shaded = ''; const layers = on.findComponents('render')[0].layers, old = [on, worn];
-        worn = next; on = wearHair(wool, e, next); swing = swayHair(DYES, e, on); for (const r of on.findComponents('render')) r.layers = layers; dyeHair(DYES, e, colour); old[0].destroy(); old[1].destroy();
+        const next = await hairFrom(bytes);
+        let replacement, motion;
+        try {
+          const layers = on.findComponents('render')[0].layers;
+          replacement = wearHair(wool, e, next.resource);
+          motion = swayHair(DYES, e, replacement);
+          for (const r of replacement.findComponents('render')) r.layers = layers;
+        } catch (error) { replacement?.destroy(); release(next); throw error; }
+        for (const l of shades) l.destroy();
+        shades = []; doll.shaded = '';
+        on.destroy();
+        release(worn);
+        worn = next; on = replacement; swing = motion;
+        dyeHair(DYES, e, colour);
       };
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
@@ -535,7 +525,7 @@ export function createRenderer(canvas, { lost } = {}) {
         const m = mi.material; m.glossInvert = false; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35;
         napParts(m, NAP_COAT); m.setParameter('nap_k', 0); m.update();
       }
-      holder.once('destroy', () => { app.assets.remove(asset); asset.unload(); });
+      holder.once('destroy', () => { asset.unload(); app.assets.remove(asset); });
       const nap = growNap(e); let jam;
       const bones = {}, rest = {}, restScale = {};
       e.forEach(n => { if (n.name) { bones[n.name] = n; rest[n.name] = n.getLocalRotation().clone(); restScale[n.name] = n.getLocalScale().clone(); } });

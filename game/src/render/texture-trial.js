@@ -66,13 +66,13 @@ export function textureTrial(app, hosted) {
   };
   function container(bytes) {
     if (!worker) return {};
-    // Only the embedded images of our verified r04 and resident GLBs.
+    // Only the embedded images of our verified resident GLBs.
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const end = 20 + view.getUint32(12, true);
     const { bufferViews } = JSON.parse(new TextDecoder().decode(bytes.subarray(20, end)));
     return { image: { processAsync(image, done) {
       const { name, mimeType, bufferView } = image;
-      const kind = ['knit-colour', 'corduroy-colour', 'Head colour', 'Body colour'].includes(name) ? 'color'
+      const kind = ['Head colour', 'Body colour'].includes(name) ? 'color'
         : ['Head normal', 'Body normal'].includes(name) ? 'normal' : null;
       if (!kind) return done(null, null);
       const v = bufferViews[bufferView], start = end + 8 + (v.byteOffset || 0);
@@ -86,7 +86,6 @@ export function textureTrial(app, hosted) {
     } } };
   }
   function picture(name, blob) {
-    if (name === 'doll-face') return convert(name, blob, 'mask');
     if (/^cloth-.*_(normal|roughness|ao)$/.test(name)) return convert(name, blob, name.endsWith('_normal') ? 'normal' : 'scalar');
     return null;
   }

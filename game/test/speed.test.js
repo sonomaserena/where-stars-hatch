@@ -56,6 +56,6 @@ test('only compare garden laps at a matching, steady size', () => {
 });
 
 test('startup report includes only known timing milestones', () => {
-  assert.equal(launchLine({ playerReady: 950, birth: 123, dollReady: 250 }, 1000),
-    'Milliseconds from reload: dollReady 250, playerReady 950, walk 1000');
+  assert.equal(launchLine({ playerReady: 950, birth: 123, worldReady: 250 }, 1000),
+    'Milliseconds from reload: worldReady 250, playerReady 950, walk 1000');
 });

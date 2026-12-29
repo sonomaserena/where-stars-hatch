@@ -1776,9 +1776,15 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 
 ## D-175 · Lighter curls, coils, plaits and locs
 
-**2.18.** Serena, December 29, 2026, approving the bob: “Can you reduce triangles as well or something for any of the Afro textures”. **To try.** She hasn't seen these on her phone.
+**2.18.** Serena, December 29, 2026, approving the bob: “Can you reduce triangles as well or something for any of the Afro textures”. **Accepted.** Serena approved the eight lighter styles after trying them on iPhone. She reported two brief pauses while running in Box braids. The cause is unconfirmed.
 
 - **Most of a tight curl can't be seen.** Its back faces the scalp or the next curl. [openness.py](../game/tools/openness.py) measures how much of the outside each triangle can see, and `bake-light.mjs` throws away the hidden ones, roughs out what's only glimpsed down a gap and thins the rest gently. The approved full models are unchanged.
 - [Before and after](../experiments/player-yarn/look-lighter.jpg), light triangles: crop 80,983 to 46,236. Box braids 73,352 to 51,660. Cornrows 73,099 to 30,000. Loose curls 63,649 to 51,991. Full Afro 58,747 to 40,802. Puffs 45,616 to 32,944. Soft waves 41,796 to 32,533. Locs 33,034 to 25,196.
 - **Not a shell.** A shell suits straight hair. Coils need their gaps and round edges. Thinning them harder (Afro 22,884) left jagged edges and white specks, so it stopped here.
 - **Way back:** the earlier light files are at `c069fdf`.
+
+## D-176 · One player and interchangeable hair
+
+**2.3 and 2.18, December 29, 2026.** Serena asked to remove the green sweater doll completely and keep the garden open through hair changes. Both builds start with the lavender player. The neighbours appear when their own models arrive. Authoring keeps only the shared skeleton and five movements in `experiments/resident-rigs/motion.glb`.
+
+Two buns is now a separate piece. All eleven styles share the full scalp and the same body. The eight accepted lighter models and their shadow files are unchanged. Direct startup and live changes are ready for Serena to try.

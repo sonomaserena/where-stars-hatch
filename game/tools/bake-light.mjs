@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 import { packShade, fingerprint } from '../src/core/shade.js';
 
 const dir = new URL('../../assets/residents/', import.meta.url).pathname, out = dir + 'light/', weld = new URL('../../asset-foundry/felt-yarn-character/scripts/weld.py', import.meta.url).pathname;
-const MODELS = ['player', 'player-bare', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
+const MODELS = ['player', 'player-bare', 'player-hair-buns', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
 // how much of each cloth is kept, how far its surface may move as a share of its piece's size, and how much its roundness counts.
 // The fibres are what makes them wool, so they keep more of those too
 // Straight hair is sheets pressed into strands (experiments/player-yarn/straight/shell.py), so most of its length is flat enough to lose points.
@@ -140,7 +140,7 @@ for (const name of process.argv.length > 2 ? process.argv.slice(2) : MODELS) {
   const report = {}, own = NEIGHBOURS[name]; let walls = null;
   for (const mesh of root.listMeshes()) {
     for (const p of mesh.listPrimitives()) {
-      const cloth = p.getMaterial()?.getName() || '', rule = PACKED[name]?.[cloth] || NEAR[name]?.[cloth] || own?.[cloth] || KEEP.find(([r]) => r.test(cloth))?.[1]; if (!rule || p.listTargets().length || cloth === 'Loose wool' && mesh.getName() !== cloth && !name.includes('-hair-')) continue;      // the wool on her cuff is short of fibres already, and the list of old ones isn't about it
+      const cloth = p.getMaterial()?.getName() || '', rule = PACKED[name]?.[cloth] || NEAR[name]?.[cloth] || own?.[cloth] || KEEP.find(([r]) => r.test(cloth))?.[1]; if (name === 'player-hair-buns' || !rule || p.listTargets().length || cloth === 'Loose wool' && mesh.getName() !== cloth && !name.includes('-hair-')) continue;      // the wool on her cuff is short of fibres already, and the list of old ones isn't about it
       if (rule.none) { p.dispose(); continue; }
       const P = p.getAttribute('POSITION'), pos = plain(P), ix = Uint32Array.from(p.getIndices().getArray());
       const sewn = own && !/^Fuzz|^Loose/.test(cloth), nor = plain(p.getAttribute('NORMAL')), G = sewn && p.getAttribute('JOINTS_0') ? gussets(ix, pos, nor, plain(p.getAttribute('JOINTS_0')), plain(p.getAttribute('WEIGHTS_0'))) : null, pins = sewn ? pinned(ix, pos) : null;

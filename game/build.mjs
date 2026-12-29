@@ -3,19 +3,14 @@
 // travel inside it. With --host, into dist-host/ for the private Cloudflare deployment: the same page, with the
 // code and each packed asset as its own file (named by its content, so a new build never serves a stale one),
 // and no page-size ceiling. Add --players for a build that isn't for testing: it keeps the test room shut.
-// The doll comes from assets/doll and must match its recorded SHA-256. Code and doll are gzip-compressed
-// and base85-encoded (an alphabet with no '<', so the text can never close its script element); the
-// doll's bytes are split into byte planes before gzip, which compresses its geometry better.
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { filesFor } from './src/core/you.js';
 import { ALL_FILES, assetOf } from './src/look/textileRegistry.js';
 
-// The player's doll, made by tools/dress-doll.mjs from the packed doll (D-063) with even cloth coordinates (D-126). Its walk is already in place.
-// Its geometry is already compressed, so it skips the byte-plane shuffle.
-const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-dressed-r04.glb', sha: 'a602a452a860c7903d92ca29ddf6c0aa57c5776763c8bb117599cec654fcc473', shuffle: false };
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
 // the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
@@ -38,8 +33,7 @@ const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, file
   'far-mumble-0': ['far-mumble-0-v1.m4a', '2cc0a9021bbf07cd3cd7c66b8f153fe68aee1543c29d0e6dc81541d94741962f'],
   'far-mumble-1': ['far-mumble-1-v1.m4a', '8389aad5ab276044789111e58a119e54ded7b3a6f8a7692b81a056a9375459d7'],
   'far-mumble-2': ['far-mumble-2-v1.m4a', '53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996'] } };
-// the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. Hosted build only, like
-// the recordings: the single page has no room for them and keeps the stand-in doll.
+// the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. The single page includes the player and all the hair.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
   // Mrs. Birdsong's second body (D-103). Her first one's files stay in the folder and no longer ship
   'mrs-birdsong-r02': ['light/mrs-birdsong-r02.glb', '9a50daf2aadf6c9af0eebe19ff9020ed91328ad76f6b2576a9622bafc056127c'], 'mrs-birdsong-r02-shade': ['light/mrs-birdsong-r02-shade.bin', '632e267c78631bec7539b64df1f577aefc1324084f4b035184ab961c149c6708'],
@@ -58,17 +52,14 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'resident-juniper': ['light/juniper.glb', 'dfd4cd802c6a579bb1666267467e7ee3aebd6f326457ea1cf73f898904ccb038'], 'resident-juniper-shade': ['light/juniper-shade.bin', '476b86830d4cc080b5617242591183db49c61b7fb068648f84c402e7569a0fab'],
   'resident-juniper-skin': ['light/juniper-skin.bin', '826451c4baa0a971237f8403dcbb6a3ff41b3f7b1612ceaad77de3ba301156b4'],
   'resident-juniper-twig': ['juniper-twig.glb', '35caf51ff5ba562b3ab089b933c803d0dcd5e597cb9aad6fd0854408e7631632'],
-  // the player's new body (D-148), offered in the test room
-  'resident-player': ['light/player.glb', 'ea6eecbd97f0e8ea22f6464fedf98a2f91d87b515b665fe7ed924c8bd2ac7845'], 'resident-player-shade': ['light/player-shade.bin', '341e579b55ca6146d49c81924defd957d4b3e7490cbbaae59549eaf5131eb3bd'],
-  'resident-player-skin': ['light/player-skin.bin', 'ecf6d41376630ce1cf18e08ac105a4ead9e2b940ea4ac99b356059cac3a5e813'],
-  // the same body without the buns, and the styles made to go on it (D-166). Only the one being worn is asked for
+  // One body, one whole scalp and a separate piece for every style.
   'resident-player-bare': ['light/player-bare.glb', '59a3316fa63019002a2ce7bfbf6f400f532c8935b691f6113303342b4693fa80'], 'resident-player-bare-shade': ['light/player-bare-shade.bin', '5d68063b4e45131a4c5058a8658feaa190677313cd11895f35a536f809b2b522'],
-  'resident-player-bare-skin': ['light/player-bare-skin.bin', 'c0b9cbd439e71164d159e45cd4da9e502ef1e1b0f05efd1aa59ad5672171136c'],
+  'player-hair-buns': ['light/player-hair-buns.glb', '578ce4315735cb8bed00f1663ba46f9ced2a9386366f584ff94bee4f6db7e2af'], 'player-hair-buns-shade': ['light/player-hair-buns-shade.bin', '31fc1ccdd5abfa6d65c7acfe6524793cb53a8493eaea8aa94c612e4b4ab6acca'],
   'player-hair-afro': ['light/player-hair-afro.glb', '938ceac3f216293ee771d3943cd98777837f337c355cfcae8ce1d6800c137361'], 'player-hair-afro-shade': ['light/player-hair-afro-shade.bin', 'e8055e499e71d78f747eb8a88d28e5f43d4f44041afb24e655437df258133b93'],
   'player-hair-puffs': ['light/player-hair-puffs.glb', '355a944a07ab043c2ce57d2634e7cb2be440bc75759f57283403b4c8fd365068'], 'player-hair-puffs-shade': ['light/player-hair-puffs-shade.bin', 'ac29598e8287af9b76864cb3e96bb5c938414962a9bc364b745e26fcc38b4bbe'],
   'player-hair-locs': ['light/player-hair-locs.glb', '457f4965397573510dc6338d8310866eb2578e2aff2f799e05fc8f711d11d541'], 'player-hair-locs-shade': ['light/player-hair-locs-shade.bin', '8280b6196bfb026c8f109ae6f3557d739583eabd4a6e28db98fc52d78cdc703a'],      // 2.18
   'player-hair-braids': ['light/player-hair-braids.glb', '246ccbcef7e185ec5779d816eeae91e6c192f839278d904d4b0c26b83fac9d2d'], 'player-hair-braids-shade': ['light/player-hair-braids-shade.bin', '0eae66563d3875d6af007478a402e79ae0a71ecc5a8edb206841e436be0960a4'],
-  'player-scalp-skin': ['player-scalp-skin.bin', '060205f664a3c03d47915536c3be9794073eef71c06fa3b402b9cd53c0cad516'],      // the whole head, for the two below (D-172)
+  'player-scalp-skin': ['player-scalp-skin.bin', '060205f664a3c03d47915536c3be9794073eef71c06fa3b402b9cd53c0cad516'],      // the whole head, for all hair (D-172)
   'player-hair-cornrows': ['light/player-hair-cornrows.glb', '7eb9b8d3a923aead78f02b3ba99d3c3e8d44d4dfc0c09258e40ac6a607f031fc'], 'player-hair-cornrows-shade': ['light/player-hair-cornrows-shade.bin', '6187d4fe95b7d7af9cf603ab77add96226190e6ee92657d65853dbddf99711ac'],
   'player-hair-crop': ['light/player-hair-crop.glb', '762fdcd3a62315a23af7a98ba764f86a0a145a76ca902ee2a577dc21de4956f0'], 'player-hair-crop-shade': ['light/player-hair-crop-shade.bin', 'ae062991b361fa773497e23883369e35db31f507ce4b8c3c7a6d5ba755dd92d4'],
   'player-hair-curls': ['light/player-hair-curls.glb', '58ee7120fa2d8ff35ccf8545f567a74274a00327fbfab36c4bcbd12e0582e288'],
@@ -136,12 +127,11 @@ const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathnam
   'grove-summer': ['grove-summer.bin', '763306c64c627a74fcb6f0d5d6f57c41c614081b7c98bde3da71f919e2e47a69'],
   'grove-autumn': ['grove-autumn.bin', '3b3731c7288d89ac6f66b0ec8c39cc83cbc362649523e0239314dee475137c85'],
   'grove-winter': ['grove-winter.bin', '91b8da3da83dc46a35326c8ce512d95236d7f09e320137c1d01dee8af6bf585d'] } };
-// the Nest (D-126), baked by tools/bake-nest.mjs, and the doll's sewn face, which the cloth's shader reads as thread and blush. Hosted build only too
+// the Nest (D-126), baked by tools/bake-nest.mjs,  Hosted build only too
 const NEST = { dir: new URL('../assets/nest/garden/', import.meta.url).pathname, files: { nest: ['nest.bin', '8010a23c74e3ecac09f705371c867c7df3a95977f562eeeaee7412720b337cbe'], 'nest-boulder': ['boulder.glb', '5914ebdc9a378dc596a037cb155aa9c894a9d00679c4ae74f33e32580132f3e5'], 'nest-scope': ['telescope.jpg', 'a20beff25e4723bf51dbc4968bad040bca179c2ced1909463707942cb5419bbf'] } };
 // the cottage (D-134), baked by tools/bake-cottage.mjs, which writes down what each file has to be, and its Starpost. Hosted build only too
 const COTTAGE = { dir: new URL('../assets/cottage/garden/', import.meta.url).pathname, files: JSON.parse(readFileSync(new URL('../assets/cottage/garden/files.json', import.meta.url))) };
 const STARPOST = { dir: new URL('../assets/starpost/', import.meta.url).pathname, files: { starpost: ['PRP-023-starpost-r01.glb', '12a896c1f8cd7dbb92b93290005a3664b4f154429751c64103f3a11eadf271c5'], 'starpost-paint': ['PRP-023-starpost-r01.jpg', '8034aca68c74a52a948ac2552ca9dd6a65ba3e602c9f86150c9b099a0ecbe29d'] } };
-const FACE = { dir: new URL('../assets/doll/', import.meta.url).pathname, files: { 'doll-face': ['doll-face.png', '4c1949c8c0a8809cdd7017de14db8187797a03ef22b904f66fac7cd72c74807d'] } };
 // the view from far away (D-122): everybody in it, the combed skies and the clouds, baked by tools/bake-faraway.mjs and bake-faraway-sky.cjs. Nothing
 // here is asked for until somebody looks from far away, except the clouds it opens from behind. Hosted build only too
 const FARAWAY = { dir: new URL('../assets/sky/garden/', import.meta.url).pathname, files: JSON.parse(readFileSync(new URL('../assets/sky/garden/files.json', import.meta.url))) };
@@ -188,7 +178,21 @@ const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: 
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
 const codeBytes = Buffer.from(r.outputFiles[0].contents);
 // each asset: inline as base85 text in the single page, or as its own gzip file beside the hosted page
+// The offline page has a 16 MiB ceiling. Store identical yarn images once, and
+// restore their exact bytes before the GLB reaches the loader.
+const images = new Set();
 function asset(key, bytes, meta, shuffled) {
+  if (!HOSTED && key.startsWith('player-hair-') && meta.name.endsWith('.glb')) {
+    const end = 20 + bytes.readUInt32LE(12);
+    const glb = JSON.parse(bytes.subarray(20, end));
+    meta.images = glb.images.map(image => {
+      const view = glb.bufferViews[image.bufferView], start = end + 8 + (view.byteOffset || 0);
+      const data = bytes.subarray(start, start + view.byteLength), id = 'yarn-' + sha256(data);
+      if (!images.has(id)) { asset(id, data, {}, false); images.add(id); }
+      data.fill(0);
+      return start + ':' + id;
+    }).join(',');
+  }
   const z = gzipSync(shuffled ? shuffle(bytes) : bytes, { level: 9 });
   if (HOSTED) {
     if (z.length > FILE_LIMIT) throw new Error(key + ' is over the 25 MiB file limit: ' + z.length);
@@ -208,9 +212,6 @@ if (HOSTED) {
   const code = pack(codeBytes);
   codeBlock = `<script type="text/plain" id="code-game" data-gz="${code.length}">${code.text}</script>` + end('code-game');
 }
-const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
-if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
-asset('doll', glb, { name: DOLL.file, bytes: glb.length, sha256: sum }, DOLL.shuffle);
 for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
   const file = 'hatchling-' + family + '-felt' + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
@@ -224,7 +225,8 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FACE, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+  if (!HOSTED && !filesFor().includes(key) && !(key.startsWith('player-hair-') && file.endsWith('.glb'))) continue;
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);
@@ -233,4 +235,4 @@ if (HOSTED) codeBlock = `<script type="application/json" id="manifest">${JSON.st
 const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));
 if (!HOSTED && Buffer.byteLength(page) > LIMIT) throw new Error('page is over the 16 MiB limit: ' + Buffer.byteLength(page));
 writeFileSync(OUT + '/index.html', page);
-console.log(id, HOSTED ? 'hosted' : 'single page', 'doll ' + sum.slice(0, 12), 'code ' + codeBytes.length + ' bytes', 'index.html ' + Buffer.byteLength(page) + ' bytes');
+console.log(id, HOSTED ? 'hosted' : 'single page', 'code ' + codeBytes.length + ' bytes', 'index.html ' + Buffer.byteLength(page) + ' bytes');

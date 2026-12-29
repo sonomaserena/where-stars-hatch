@@ -13,7 +13,8 @@ import { nest, site, herSpot, SCOPE } from './nest-in-room.js';
 import { cottage, STOOP, ALOFT } from './cottage-in-room.js';
 import { planets } from './planets-in-room.js';
 import { feltYarn, STUDIO as HERS } from '../../game/src/render/felt-yarn.js';
-import { feltSkin } from '../../game/src/render/felt-skin.js';
+import { SIZE, TONE, SKINS, LOOKS } from '../../game/src/core/you.js';
+import { feltSkin, redye } from '../../game/src/render/felt-skin.js';
 import { woolTile } from '../../game/src/render/felt.js';
 import { actor } from '../../game/src/render/acting.js';
 import { pose as birdPose } from '../../game/src/core/acting.js';
@@ -29,36 +30,32 @@ app.start(); app.autoRender = false;
 
 const maps = {}, FIRST = ALL_FILES.filter(f => !HAIR_FILES.includes(f) && !PLANKS.includes(f)); let got = 0;
 const unpack = async f => { const t = await load('pbr/' + f, 'texture'); t.addressU = t.addressV = pc.ADDRESS_REPEAT; t.anisotropy = 4; maps[f] = t; };
-const [dollFile, bookFile, face, knit] = await Promise.all([load('doll.glb', 'container'), load('recipe-book.glb', 'container'), load('doll-face.png', 'texture'), load('doll-knit.jpg', 'texture'), ...FIRST.map(async f => { await unpack(f); $('say').textContent = `Unpacking the cloth… ${++got} of ${FIRST.length}`; })]);
+const fy = feltYarn(pc);
+fy.draco({ js: near('draco_decoder_gltf.js'), wasm: near('draco_decoder_gltf.wasm'), workers: 2 });
+const [dollFile, bookFile, grain, baked] = await Promise.all([load('player.glb', 'container'), load('recipe-book.glb', 'container'),
+  load('felt-grain.webp', 'texture'), fetch(near('player-skin.bin')).then(r => r.arrayBuffer()).then(b => new Uint8Array(b)), ...FIRST.map(async f => { await unpack(f); $('say').textContent = `Unpacking the cloth… ${++got} of ${FIRST.length}`; })]);
 felt.snowMaps(maps[TEX_SNOW_OVERLAY.normal], maps[TEX_SNOW_OVERLAY.roughness]);
-for (const t of [face, knit]) t.anisotropy = 4;
+grain.addressU = grain.addressV = pc.ADDRESS_REPEAT; grain.anisotropy = 8;
 felt.wool(new pc.Texture(app.graphicsDevice, { name: 'matted wool', width: 1024, height: 1024, format: pc.PIXELFORMAT_RGBA8, mipmaps: true, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_REPEAT, anisotropy: 4, levels: [woolTile(1024)] }));      // the same tile Mrs. Birdsong's skin is made of
-// For PlayCanvas's plain shader, which can't read the face as thread and blush: the same face as an ordinary picture, on the brown it was made for
-let plainFace = null; const flatFace = () => plainFace ??= (() => {
-  const n = 1024, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(face.getSource(), 0, 0, n, n); const p = g.getImageData(0, 0, n, n), d = p.data, skin = [99, 59, 47], dark = [16, 9, 9], light = [50, 33, 32];
-  for (let i = 0; i < d.length; i += 4) { const [r, s, b] = [d[i] / 255, d[i + 1] / 255, d[i + 2] / 255]; for (let k = 0; k < 3; k++) { const cloth = skin[k] * (1 - r * [0, 0.26, 0.27][k]), thread = b > 0.87 ? 250 : dark[k] + (light[k] - dark[k]) * Math.min(1, b / 0.8); d[i + k] = cloth + (thread - cloth) * s; } }
-  g.putImageData(p, 0, 0); const t = new pc.Texture(app.graphicsDevice, { width: n, height: n, format: pc.PIXELFORMAT_SRGBA8, mipmaps: true, anisotropy: 4 }); t.setSource(c); return t; })();
 const make = (id, o) => felt.make(id, { maps, ...o });
 
 // ---------- the doll ----------
-// Three ways to draw them, best first. After each the page looks to see whether they're really there (dollShows, below):
-// 0 our own copy, with even cloth;  1 the game's own file, which is known to draw on Serena's iPhone, with Meshy's uneven
-// layout;  2 that file with PlayCanvas's plain shader.
-let doll, skin, locks = [], hairNow = 'MAT_YARN_BRAID', way = +new URLSearchParams(location.search).get('way') || 0;
-// the wool on the hair. Only the surface changes, never the hair's shape
-const wools = {}, wool = id => wools[way + id] || (wools[way + id] = make(id, { uv: way ? 0 : 1, stock: way > 0, vertexColor: !HAIR.includes(id), snow: 0 }));       // the model's own near-black would swallow the new wools, so those are dyed instead
+const doll = fy.stand(dollFile, { grain, looks: LOOKS }).entity;
+app.root.addChild(doll);
+doll.setLocalScale(SIZE, SIZE, SIZE);
+doll.addComponent('anim', { activate: true, speed: still ? 0 : 1 });
+doll.anim.assignAnimation('Idle', dollFile.animations.find(a => a.resource.name === 'Idle').resource);
+const skin = feltSkin(app, doll, { camera, baked, tone: TONE });
+const locks = doll.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.material.name === 'Hair yarn');
+let hairNow = 'MAT_YARN_BRAID', currentTone = TONE;
+const wools = {}, wool = id => wools[id] ||= make(id, { uv: 0, snow: 0 });
 const comb = id => { hairNow = id; for (const mi of locks) mi.material = wool(id); };
-async function dress() {
-  const file = way ? await load('game-doll.glb', 'container') : dollFile, o = { stock: way > 1, uv: way ? 0 : 1 }, worn = new Map(); locks = []; doll?.destroy(); doll = file.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); app.root.addChild(doll);
-  const cloth = { 'Deep skin': m => skin = make('MAT_FELT_BODY', { ...o, unit: way ? 2.34 : 1, paint: way > 1 ? { ...m, map: flatFace(), over: '#633b2f' } : { ...m, map: face, face: true } }), 'Coiled hair': () => wool(hairNow), 'rolled-collar': m => make('MAT_KNIT_CHUNK', { ...o, paint: m }), 'Knit sweater': m => make('MAT_KNIT_CHUNK', { ...o, paint: { ...m, map: knit } }), 'Corduroy trousers': m => make('MAT_FABRIC_WOVEN', { ...o, paint: m }) };
-  for (const r of doll.findComponents('render')) for (const mi of r.meshInstances) { const old = mi.material, kind = Object.keys(cloth).find(k => old.name.includes(k)); if (!kind) throw new Error('No cloth for ' + old.name); if (!worn.has(old)) worn.set(old, cloth[kind]({ map: old.diffuseMap, tiling: old.diffuseMapTiling, offset: old.diffuseMapOffset })); mi.material = worn.get(old); if (kind === 'Coiled hair') { mi.node.isHair = true; locks.push(mi); } }
-  doll.addComponent('anim', { activate: true, speed: still ? 0 : 1 }); doll.anim.assignAnimation('Idle', file.animations.find(a => a.resource.name === 'Idle').resource, undefined, 1, true);
+export function setDollSkinTone(hex) {
+  const tone = SKINS[SKIN_TONES.findIndex(([, swatch]) => swatch === hex)]?.tone || TONE;
+  if (currentTone !== tone) skin.retint(redye(baked, TONE, tone), tone);
+  currentTone = tone;
 }
-await dress();
-/** Dye the doll's skin. Her painted eyes, brows, smile and blush stay. */
-// This light washes the red out of pale cloth, so light tones came out grey-beige. They're dyed a little warmer to come out the peach on CH-10
-const warmed = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)), t = Math.min(1, Math.max(0, (r - 185) / 38)); return '#' + [r, g * (1 - 0.075 * t), b * (1 - 0.105 * t)].map(x => Math.round(x).toString(16).padStart(2, '0')).join(''); };
-export const setDollSkinTone = hex => felt.applyTint(skin, warmed(hex)); window.setDollSkinTone = setDollSkinTone;
+window.setDollSkinTone = setDollSkinTone;
 
 // ---------- the things around her ----------
 function solid(name, mesh, material, at = [0, 0, 0], turn = [0, 0, 0], parent = app.root) { const e = new pc.Entity(name); e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, material)], castShadows: true, receiveShadows: true }); e.setLocalPosition(...at); e.setLocalEulerAngles(...turn); parent.addChild(e); return e; }
@@ -111,10 +108,10 @@ const flakes = new pc.Entity('snowfall'); { const pos = [], idx = [], r = Math.r
   const m = new pc.Mesh(app.graphicsDevice); m.setPositions(pos); m.setIndices(idx); m.update(); const w = new pc.StandardMaterial(); w.useLighting = false; w.useSkybox = false; w.diffuse = pc.Color.BLACK; w.emissive = new pc.Color(0.97, 0.97, 1); w.update(); for (const y of [0, 6]) { const e = solid('flakes', m, w, [0, y, 0], [0, 0, 0], flakes); e.render.castShadows = false; } flakes.enabled = false; app.root.addChild(flakes); }
 
 // ---------- Mrs. Birdsong, from the game's own files, fetched only when she's asked for ----------
-let bird = null, coming = null; const fy = feltYarn(pc), herLight = new pc.Entity('her light'); herLight.enabled = false; app.root.addChild(herLight);
+let bird = null, coming = null; const herLight = new pc.Entity('her light'); herLight.enabled = false; app.root.addChild(herLight);
 herLight.addChild(fy.lamp('key', HERS.key, { castShadows: true, shadowType: pc.SHADOW_PCF5_32F, shadowResolution: 2048, shadowDistance: 11, numCascades: 1, shadowBias: 0.2, normalOffsetBias: 0.05, shadowIntensity: 0.32 })); herLight.addChild(fy.lamp('fill', HERS.fill)); herLight.addChild(fy.studioBackLight());
 const invite = () => coming || (coming = (async () => {
-  $('say').textContent = 'Fetching Mrs. Birdsong…'; $('say').hidden = false; fy.draco({ js: near('draco_decoder_gltf.js'), wasm: near('draco_decoder_gltf.wasm'), workers: 2 });
+  $('say').textContent = 'Fetching Mrs. Birdsong…'; $('say').hidden = false;
   const [file, grain, baked] = await Promise.all([load('mrs-birdsong-r02.glb', 'container'), load('felt-grain.webp', 'texture'), fetch(near('mrs-birdsong-r02-skin.bin')).then(r => r.arrayBuffer()).then(b => new Uint8Array(b))]); grain.addressU = grain.addressV = pc.ADDRESS_REPEAT; grain.anisotropy = 8;
   const e = fy.stand(file, { grain }).entity; e.setPosition(-0.95, 0, 0); app.root.addChild(e); e.addComponent('anim', { activate: true, speed: still ? 0 : 1 }); for (const n of ['Idle', 'Scope', 'Greeting']) e.anim.assignAnimation(n, file.animations.find(a => a.resource.name === n).resource, undefined, 1, true);
   const wool = feltSkin(app, e, { camera, baked, hats: [] }), acts = actor(e, pc); acts.wear(''); bird = { e, wool, acts, doing: 'Idle' }; $('say').hidden = true;
@@ -153,20 +150,12 @@ function frame() {
   app.scene.fog.start = d + 3; app.scene.fog.end = d + 24;                       // a tall phone stands farther back, and the haze has to stand back with it
   camera.setPosition(eye.x + Math.sin(a) * Math.cos(p) * d, (den ? eye.y : y) + Math.sin(p) * d, eye.z + Math.cos(a) * Math.cos(p) * d); camera.lookAt(eye.x, y, eye.z);
 }
-function step(dt, snap) { if (rain.enabled && !still) { for (const e of rain.children) { const q = e.getLocalPosition(); let y = q.y - dt * 5.5; if (y < -5) y += 10; e.setLocalPosition(0, y, 0); } } if (flakes.enabled && !still) for (const e of flakes.children) { let y = e.getLocalPosition().y - dt * 0.34; if (y < -6) y += 12; e.setLocalPosition(Math.sin(y * 1.1) * 0.12, y, 0); } sky.step(snap ? 0 : dt, still, camera); trees.face(camera); home.step(dt, camera, snap, still); hearth.step(dt, camera, snap, still); if (bird?.e.enabled) { bird.acts.move(birdPose(looking() ? { face: 'glad' } : undefined, { lively: !snap, atScope: !!looking() }), dt, 0, snap); bird.wool.step(); } }
+function step(dt, snap) { if (doll.enabled) skin.step(); if (rain.enabled && !still) { for (const e of rain.children) { const q = e.getLocalPosition(); let y = q.y - dt * 5.5; if (y < -5) y += 10; e.setLocalPosition(0, y, 0); } } if (flakes.enabled && !still) for (const e of flakes.children) { let y = e.getLocalPosition().y - dt * 0.34; if (y < -6) y += 12; e.setLocalPosition(Math.sin(y * 1.1) * 0.12, y, 0); } sky.step(snap ? 0 : dt, still, camera); trees.face(camera); home.step(dt, camera, snap, still); hearth.step(dt, camera, snap, still); if (bird?.e.enabled) { bird.acts.move(birdPose(looking() ? { face: 'glad' } : undefined, { lively: !snap, atScope: !!looking() }), dt, 0, snap); bird.wool.step(); } }
 // what a tree is made of comes the first time that tree is asked for
 const grown = async (id, season) => { if (state.view !== 'sky' && !sky.seasoned(id)) return; $('say').textContent = 'Planting your trees…'; $('say').hidden = !sky.seasoned(id); try { await sky.ready(id, season, near); $('say').hidden = true; } catch (e) { $('say').hidden = false; $('say').textContent = "Your trees couldn't be fetched. Try again in a moment."; throw e; } };
 const plant = async id => { if (trees.has(id)) return; $('say').textContent = 'Planting…'; $('say').hidden = false; try { await trees.ready(id); $('say').hidden = true; } catch (e) { $('say').textContent = "That tree couldn't be fetched. Try again in a moment."; throw e; } };
 look(); Object.assign(eye, to); apply();
-// Is the doll really on the screen? Two small pictures, with the body and without, and count what changed
-async function dollShows() {
-  const pad = document.createElement('canvas'), W = pad.width = 90, H = pad.height = 160, c = pad.getContext('2d', { willReadFrequently: true }), body = doll.findComponents('render').filter(r => r.meshInstances.some(m => !m.node.isHair));
-  const snap = async on => { for (const r of body) r.enabled = on; let out; for (let i = 0; i < 2; i++) { app.renderNextFrame = true; await new Promise(r => { app.once('update', frame); app.once('frameend', () => { c.drawImage(canvas, 0, 0, W, H); out = c.getImageData(0, 0, W, H).data; r(); }); }); } return out; };
-  const was = { ...eye }; Object.assign(eye, VIEWS.doll); const a = await snap(true), b = await snap(false); for (const r of body) r.enabled = true; Object.assign(eye, was);
-  let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 40) n++; return n / (W * H) > 0.05;
-}
-while (!(await dollShows()) && way < 2) { way++; await dress(); apply(); }
-$('way').textContent = way ? `This phone needed drawing method ${way + 1} for the doll.` : ''; $('way').hidden = !way; $('say').hidden = true;
+$('way').hidden = true; $('say').hidden = true;
 
 if (TEST) window.ROOM = { state, async shot(o = {}) {
   const { yaw, pitch, zoom, y, x, ...rest } = o; Object.assign(state, rest); if (state.view === 'birdsong' || abroad() || onStoop() || looking()) await invite(); if (state.view === 'cottage') await fetchCottage(); if (state.view === 'nest') await home.ready(); if (state.view === 'trees') await plant(state.plant); if (state.view === 'sky') await sky.ready(state.planet, state.season, near); if (state.view === 'cloths' || state.hair !== hairNow) await fetchHair(); if (state.view === 'cloths') await fetchCottage(); comb(state.hair); look(); Object.assign(to, JSON.parse(JSON.stringify({ yaw, pitch, zoom, y, x }))); Object.assign(eye, to); apply(); doll.anim.speed = 0;
@@ -205,4 +194,4 @@ else {
   for (const k of ['fuzz', 'grain']) { $(k).value = LOOK[k]; $(k + 'V').textContent = LOOK[k].toFixed(2); $(k).addEventListener('input', () => { state[k] = +$(k).value; $(k + 'V').textContent = state[k].toFixed(2); felt.set({ [k]: state[k] }); }); }
   mark(); app.on('update', dt => { dt = Math.min(dt, 0.05); const k = 1 - Math.exp(-dt * 10); for (const n in eye) eye[n] += (to[n] - eye[n]) * k; step(dt, false); frame(); });
 }
-addEventListener('resize', () => app.resizeCanvas()); window.WAY = way; window.READY = true;
+addEventListener('resize', () => app.resizeCanvas()); window.WAY = 0; window.READY = true;

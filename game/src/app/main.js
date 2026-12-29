@@ -20,7 +20,7 @@ import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, twigMesh, strapButtonMesh, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
+import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, twigMesh, strapButtonMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
@@ -40,7 +40,7 @@ import { redye } from '../render/felt-skin.js';
 import { createRooms } from '../core/rooms.js';
 import { lead } from '../core/stage.js';
 import { createAudio } from '../platform/audio.js';
-import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
+import { readCompanion } from '../platform/companion-file.js';
 import { accountBackend } from '../platform/account.js';
 import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
@@ -141,33 +141,31 @@ document.addEventListener('pointerdown', () => {
   audio.mode('lullaby'); audio.start();
 }, { once: true });
 
-// the doll is unpacked in the background while the title shows
-const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
-// What the garden needs before it can open comes first: the doll and the little one. Everyone else is a walk away, and their files are
-// far bigger, so they wait their turn. Asked for all at once they shared the line, and the garden opened last (founder, December 24, 2026:
-// "maybe 30 seconds"). The single-page build carries none of them, and keeps the stand-ins.
+// Fetch the player and companion during the title.
 const familyOf = g => ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(g);   // the override is for local checks only
-const models = {}, creatureFile = key => { const p = models[key] || readDoll(key); delete models[key]; return p; };   // used once: painting it changes the bytes
-if (garden?.charts || garden?.hatched) try { const { key } = modelFor(familyOf(garden), garden.hatched?.stage); models[key] = readDoll(key); models[key].catch(() => {}); } catch { /* asked for again, and reported, when the garden opens */ }
-const first = Promise.allSettled([dollReady, ...Object.values(models)]);
+const models = {}, creatureFile = key => { const p = models[key] || readCompanion(key); delete models[key]; return p; };   // used once: painting it changes the bytes
+if (garden?.charts || garden?.hatched) try { const { key } = modelFor(familyOf(garden), garden.hatched?.stage); models[key] = readCompanion(key); models[key].catch(() => {}); } catch { /* asked for again, and reported, when the garden opens */ }
+const first = Promise.allSettled(Object.values(models));
 const later = (after, keys) => HOST !== 'web' ? Promise.resolve(null) : (typeof after === 'function' ? Promise.resolve().then(after) : after).then(() => Promise.all((typeof keys === 'function' ? keys() : keys).map(k => window.__asset(k)))).then(l => l.map(a => a.bytes)).catch(err => { console.error(err); return null; });
 // a file that's been unpacked, let go of. Its promise lasts as long as the page, and would keep it (D-152)
 const spent = l => { if (l) for (const k of Object.keys(l)) if (l[k] instanceof Uint8Array) l[k] = null; };
 const HERS = [HER.FILE, 'felt-grain', 'draco-js', 'draco-wasm', HER.FILE + '-skin'], HIS = ['resident-angler', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-angler-skin', 'resident-angler-rod'];
 const named = l => { const o = l && Object.fromEntries(['model', 'grain', 'js', 'wasm', 'skin', 'rod'].map((k, i) => [k, l[i]])); spent(l); return o; }, hillFirst = ['hill', 'nest'].includes(TRY?.place);
-// The doll's cloths, right after the doll (D-126), and the Nest once the people are in. Each file is asked for when something first needs it
 const fetchFile = key => window.__asset(key).then(a => a.bytes);
 // the bumps in the ground (D-112), then the Angler, who you meet first, and his frog; then Mrs. Birdsong, and Button, who comes along with her
 const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])]).then(l => l?.[0]);
 const canPlant = () => liveBed && !!parts.moonGarden && !!parts.player?.clips?.includes('Plant');
 const liveBed = !TRY || !!TRY.planting;
-const useNewBody = YOU.useNewBody(HOST);
-const newBody = useNewBody ? later(first, YOU.filesFor(TRY?.hair)).then(l => { mark('playerFiles'); const f = named(l); if (f) { f.hair = f.rod; delete f.rod; } return f; }) : Promise.resolve(null);
+const playerFiles = Promise.all(YOU.filesFor(TRY?.hair).map(fetchFile)).then(bytes => {
+  mark('playerFiles');
+  const [model, grain, js, wasm, skin, hair] = bytes;
+  return { model, grain, js, wasm, skin, hair };
+}).catch(error => ({ error }));
 // the cottage first of all: it's the first thing you see (D-134). Its rooms come later, or as soon as somebody goes in
 let cottageBuilt = Promise.resolve(null);
 // Give the player a head start over the 5.8 MB cottage, without
 // holding up the rest of the garden if the player download stalls.
-const cottageStart = useNewBody ? first.then(() => Promise.race([newBody, new Promise(r => setTimeout(r, 5000))])) : first;
+const cottageStart = first.then(() => Promise.race([playerFiles, new Promise(r => setTimeout(r, 5000))]));
 const cottageReady = later(cottageStart, () => ['cottage', 'cottage-' + SEASON, 'starpost', 'starpost-paint']);
 const roomsReady = later(cottageReady, ['cottage-inside']);      // and its rooms straight after, so the door's never waiting on them (D-135)
 const nearest = later(HOST === 'web' ? roomsReady : first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
@@ -219,12 +217,12 @@ async function begin(g) {
   for (const [k, on] of Object.entries(garden.settings)) if (['music','voices','sounds','farMusic'].includes(k)) audio.set(k, on);
   $('start').hidden = true; $('loading').hidden = false;
   const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
-  say('Unpacking the doll…', 30);
+  say('Getting dressed…', 30);
   const cacheKey = HOST === 'web' ? [BUILD_ID, SEASON, HER.SEAT_FRONT] : null;
   const cached = cacheKey && await readScenery(cacheKey);
   if (cached) mark('landscapeCached');
   const prepare = cached ? null : startLandscape(LANDSCAPE_WORKER);
-  // Let the browser paint the loading screen and begin the doll download.
+  // Let the browser paint the loading screen and continue loading the player.
   await blink(0);
   const decor = cached?.decor ?? buildDecor({ season: SEASON, seatFront: HOST === 'web' ? HER.SEAT_FRONT : 0 });
   mark('decorReady');
@@ -232,8 +230,6 @@ async function begin(g) {
     if (data) mark('landscapeReady');
     return data;
   });
-  const doll = await dollReady;
-  walkInPlace(doll.bytes);
   say('Building the planet…', 55);
   const prepared = await landscape;
   if (!prepared) mark('landscapeFallback');
@@ -242,6 +238,28 @@ async function begin(g) {
   R = createRenderer($('scene'), { lost: startAgain });
   graphics?.ready(R);
   mark('rendererReady');
+  parts = makeProps();
+  parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false); parts.carry = 0;
+  // Build the player before starting the game loop. PlayCanvas is already rendering behind the title.
+  const files = await playerFiles;
+  if (files.error) throw files.error;
+  try {
+    const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
+    const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced });
+    you.style = YOU.hairOf(TRY?.hair).key; mark('playerBuilt');
+    you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
+    if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
+    if (TRY) {
+      // Always dye the original. A swatch might also have been tapped while the body was arriving.
+      changeDye = key => {
+        const next = YOU.toneOf(key);
+        you.retint(redye(original, YOU.TONE, next), next);
+      };
+      if (YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
+      changeHair = key => you.dyeHair(YOU.hairColourOf(key));
+    }
+    you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); you.grips = {}; parts.player = you; mark('playerReady'); lightShadows().catch(console.error);
+  } finally { spent(files); }
   const terrain = prepared?.terrain ?? buildPlanet();
   R.meadow.ground(terrain, SEASON);
   const meadow = prepared?.meadow ?? plantMeadow();
@@ -263,14 +281,9 @@ async function begin(g) {
   if (!trees) { trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)), decor.bushes); if (planted === 'late') groveReady.then(b => b && plantTrees(b)).catch(sorry); }
   mark('worldReady');
   say('Waking everyone up…', 80);
-  const [player, angler, standInBird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
-  let bird = standInBird;
-  // A slow or failed resident load can leave either stand-in on screen.
-  const retireSkin = () => { if (T.dollDressed && T.birdsongReady && T.anglerReady && T.gardenerReady && T.juniperReady) R.releaseDeep(); };
-  // the player's clothes and skin, in the cloths Serena approved. Until they come, or on the single-page build, the plain painted ones
-  if (HOST === 'web') first.then(() => R.dressDoll(player, fetchFile)).then(dye => { parts.dye = dye; mark('dollDressed'); retireSkin(); }).catch(err => { console.error(err); errors.push('The doll’s clothes: ' + (err.message || err)); });
+  parts.telescope = R.node(telescopeMesh(), 'prop');
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile).finally(() => spent(b))).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
-  cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile).finally(() => spent(b))).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
+  cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile).finally(() => spent(b))).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); if (game) game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
   // the Moon Garden (D-144), after the cottage. Sample arrangements stay in the Test room.
@@ -282,32 +295,10 @@ async function begin(g) {
       fail: (err, say = 'The clouds won’t part just now. Try again in a little while.') => { console.error(err); errors.push('From far away: ' + (err.message || err)); showCaption(say); } });
     second.then(() => setTimeout(far.gather, 3000)).catch(() => {});
   }
-  mark('dollReady');
-  // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
-  // a stand-in for a page without his own model
-  angler.tint('Knit sweater', [0.55, 0.72, 0.5]);
-  angler.tint('Corduroy', [0.62, 0.48, 0.36]);
-  const hat = R.node(hatMesh(), 'prop');
-  angler.attach('Head', hat, [0, 0.53, -0.05], quatAxis([1, 0, 0], -0.12));
-  angler.play('Sit', 1, 1, 0);
-  // Mrs. Birdsong's stand-in, for a page without her own model: the same doll again, in an oversized lavender knit, sage
-  // trousers, honey hair going silver in two buns, round brass glasses and the season's hat (Volume I, A)
-  bird.tint('Knit sweater', [0.7, 0.62, 0.86]);
-  bird.tint('Corduroy', [0.56, 0.66, 0.5]);
-  bird.tint('Coiled hair', [0.86, 0.78, 0.62]);
-  bird.attach('Head', R.node(birdsongHat(SEASON), 'prop'), [0, 0.5, -0.04], quatAxis([1, 0, 0], -0.1));
-  bird.attach('Head', R.node(bunsMesh(), 'prop'), [0, 0.3, -0.3]);
-  bird.attach('Head', R.node(glassesMesh(), 'prop'), [0, 0.3, 0.36]);
-  parts = makeProps();
-  parts.player = player; parts.angler = angler; parts.bird = bird;
-  parts.knitting = R.node(knittingMesh(), 'prop'); parts.book = R.node(bookMesh(), 'prop');
-  bird.attach('Hand.L', parts.knitting, [0, 0.08, 0.04], quatAxis([0, 0, 1], 1.4));
-  bird.attach('Hand.R', parts.book, [0, 0.08, 0.04], quatAxis([0, 0, 1], -1.4));
   // Mrs. Birdsong herself (CH-02), in felt and yarn (D-082). She waits a little for her model and otherwise walks on when it
   // comes. Her autumn and winter hats are knitted into her own model. Her spring and summer ones come by themselves.
   // The garden opens without waiting for people you can't see yet (founder, December 23, 2026: it "lagged a little bit when it finally
   // opened"). The Angler is unpacked as soon as there's a picture, and she is when you set off uphill or stand still a moment.
-  // Until someone's own model comes, their place is empty; the stand-in shows only if you've waited beside it a while.
   const starts = TRY && !['egg', 'waking'].includes(TRY.age) ? TRY.place : '';   // the test room can start beside either of them
   parts.due = { angler: HOST === 'web', birdsong: HOST === 'web', frog: HOST === 'web' }; parts.waited = { angler: 0, birdsong: 0 };
   const uphill = starts === 'hill' || starts === 'nest' ? Promise.resolve() : new Promise(r => { parts.callHer = r; });
@@ -317,9 +308,9 @@ async function begin(g) {
       const her = await R.loadResident({ ...files, hat: await hatReady }, { name: 'Mrs. Birdsong', poses: HER.POSES, once: ['Sit', 'Greeting', 'Hat'] });
       // what she holds is placed where her hands are each frame, and the brass knob hangs from the telescope beside her
       const L = parts.lap = { piece: R.node(HER.pieceMesh(), 'prop'), L: R.node(HER.needleMesh(), 'prop'), R: R.node(HER.needleMesh(), 'prop'), book: R.node(HER.openBookMesh(), 'prop'), leaf: R.node(HER.leafMesh(), 'prop') }; for (const k in L) L[k].show(false);
-      parts.knitting.show(false); parts.book.show(false); parts.moves = HER.createMoves(her.durations); const spotN = HILL.at(...HILL.herSpot);
+      parts.moves = HER.createMoves(her.durations); const spotN = HILL.at(...HILL.herSpot);
       parts.knob = R.node(HER.knobMesh(), 'prop'); parts.knob.set(v.mul(spotN, RADIUS), basisQuat(spotN, tangent(v.mul(HILL.frame.f, -1), spotN)));
-      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady'); await lightShadows().catch(console.error); retireSkin();
+      her.wear(SEASON); R.stage.include(her); parts.bird = her; parts.birdSeen = false; her.warm(); mark('birdsongReady'); await lightShadows().catch(console.error);
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
     spent(files); parts.due.birdsong = false;
   });
@@ -331,7 +322,7 @@ async function begin(g) {
       const him = await R.loadResident(files, { name: 'The Angler', sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
         looks: { hair2: { glow: [0.07, 0.032, 0.013], hollow: [0.30, 0.18, 0.10] }, hair: { glow: [0.40, 0.33, 0.22], hollow: [0.42, 0.28, 0.15] }, knit: { glow: [0.22, 0.20, 0.13], hollow: [0.22, 0.19, 0.10] } } });
       const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
-      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); angler.show(false); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); await lightShadows().catch(console.error); retireSkin();
+      parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); await lightShadows().catch(console.error);
     } catch (err) { console.error(err); errors.push('The Angler: ' + (err.message || err)); }
     spent(files); parts.due.angler = false;
   });
@@ -343,7 +334,7 @@ async function begin(g) {
         looks: { hair: { glow: [0.07, 0.062, 0.056], hollow: [0.30, 0.25, 0.23] }, hair2: { glow: [0.30, 0.28, 0.26], hollow: [0.36, 0.32, 0.30] }, knit: { glow: [0.20, 0.09, 0.05], hollow: [0.26, 0.10, 0.06] } } });
       them.show(false); parts.tools = await R.gardenerTools(files.tools, SEASON, fetchFile); parts.tools.paths = files.paths; parts.tools.show(false); R.stage.include(them); parts.gardener = them; parts.gardenerSeen = false; them.warm(); await lightShadows().catch(console.error);
     } catch (err) { console.error(err); errors.push('The Gardener: ' + (err.message || err)); }
-    spent(files); mark('gardenerReady'); retireSkin();
+    spent(files); mark('gardenerReady');
   });
   // Juniper (CH-20) in the orchard, last of all, because the orchard is the last place on the way home. Their looks are from experiments/felt-juniper/juniper.json
   Promise.all([juniperReady, starts === 'orchard' ? null : tending, pictured]).then(async ([files]) => {
@@ -353,11 +344,11 @@ async function begin(g) {
       parts.twig = R.node(twigMesh(files.twig), 'prop'); them.attach('Grip.L', parts.twig, [0, 0, 0], HOLDS.twig); parts.twig.show(false);
       them.show(false); R.stage.include(them); parts.juniper = them; parts.juniperSeen = false; them.warm(); await lightShadows().catch(console.error);
     } catch (err) { console.error(err); errors.push('Juniper: ' + (err.message || err)); }
-    spent(files); mark('juniperReady'); retireSkin(); setTimeout(() => window.__asset.forget?.(), 5000);      // the last to come, so whatever was kept for sharing can go
+    spent(files); mark('juniperReady'); setTimeout(() => window.__asset.forget?.(), 5000);      // the last to come, so whatever was kept for sharing can go
   });
   // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
   herself.then(() => buttonReady).then(async bytes => {
-    if (!bytes || !parts.bird.live) return;
+    if (!bytes || !parts.bird?.live) return;
     while (!parts.bird.whole()) await new Promise(r => setTimeout(r, 50));   // he stands on her hat, so not before there's a hat
     try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, onFibres: ok => mark(ok ? 'buttonFibres' : 'buttonFallback'), scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); R.stage.include(parts.button); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
     catch (err) { console.error(err); errors.push('Button: ' + (err.message || err)); }
@@ -373,30 +364,6 @@ async function begin(g) {
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
   parts.apples = Array.from({ length: 4 }, () => { const n = R.node(appleMesh(), 'prop'); n.show(false); return n; });
-  // the new body walks on in the old one's place, holding whatever the old one held
-  parts.bodyIn = newBody.then(async files => {
-    if (!files) return;
-    try {
-      const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
-      const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.woolOf(TRY?.hair), hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced });
-      you.style = YOU.hairOf(TRY?.hair).key; mark('playerBuilt');
-      you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
-      if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
-      if (TRY) {
-        // Always dye the original. A swatch might also have been tapped while the body was arriving.
-        changeDye = key => {
-          const next = YOU.toneOf(key);
-          you.retint(redye(original, YOU.TONE, next), next);
-        };
-        if (YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
-        changeHair = key => you.dyeHair(YOU.hairColourOf(key)); changeHair(TRY.haircolour);
-      }
-      you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); player.show(false); you.grips = {}; parts.player = you; mark('playerReady'); await lightShadows().catch(console.error);
-    } catch (err) { console.error(err); errors.push('Your new body: ' + (err.message || err)); }
-  });
-  parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
-  player.attach(CARRY.apple.bone, parts.heldApple, CARRY.apple.at); parts.heldApple.local(null, null, [CARRY.apple.scale, CARRY.apple.scale, CARRY.apple.scale]); parts.carry = 0;
-  parts.telescope = R.node(telescopeMesh(), 'prop');
   parts.ring = R.node(holdRingMesh(), 'felt'); parts.ring.entity.render.castShadows = false; parts.ring.show(false); parts.ringIn = 0;
   // the sculpted creature of the family the two charts chose (D-016, D-024), as its stage's model; if anything
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
@@ -404,6 +371,7 @@ async function begin(g) {
   const family = familyOf(garden);
   game = createGame({ garden, canPlant, trialPlanting: TRY?.planting,
     reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, gardener: TRY.gardener, juniper: TRY.juniper, hour: HOUR[TRY.light], frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, marmalade: TRY.marmalade, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
+  if (parts.cottage) game.rooms.open = true;
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -420,8 +388,6 @@ async function begin(g) {
   if (graphics) pictured.then(() => setTimeout(graphics.finish, 30000));
   if (cacheKey && !cached) scheduleScenery(pictured, mark, cacheKey, decor, terrain, meadow);
   sceneTris = (terrain.indices.length + decor.motes.indices.length + decor.cozy.indices.length + decor.festive.indices.length) / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
-  dollTris = dollTriangles(doll.bytes);
-  dollInfo = doll; doll.bytes = null;      // unpacked, and it's 10 MB
 }
 // the test room's light: held where it was chosen, or let go to pass as an evening does
 let heldLight = false;
@@ -431,7 +397,7 @@ function setTheLight() {
   game.visit.hour = HOUR[TRY.light]; heldLight = TRY.clock === 'hold';
   if (TRY.light === 'morning') { game.visit.morning = 1; if (!heldLight) game.visit.dayAt = game.visit.time + 20; }
 }
-let sceneTris = 0, dollTris = 0, dollInfo = null, creatureInfo = 'placeholder';
+let sceneTris = 0, creatureInfo = 'placeholder';
 // The model for a family at a stage (D-036): a budling's own where one is made, else the hatchling standing
 // in. Fetched, checked, painted and loaded out of sight; showCreature puts it in place of the one before.
 async function readyCreature(family, stage, look = lookNow()) {
@@ -484,7 +450,7 @@ function endPreview() {
 const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
 const SEASON = (() => { try { const override = !TRY && localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
-// the season's trees and bushes, beside the doll: they're in the first picture
+// the season's trees and bushes, beside the player: they're in the first picture
 const groveReady = later(Promise.resolve(), ['grove-' + SEASON]);
 // her hat for the season
 const hatReady = later(first, [HER.FILE + '-hat-' + SEASON]).then(l => l?.[0]);
@@ -767,27 +733,26 @@ function draw(f, dt = 1 / 60) {
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
   P.player.set(f.player.pos, f.player.quat);
   const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere; P.player.marmalade?.(!!f.player.marmalade);      // in the Nest, with the door shut
-  P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0); if (f.player.lids && !P.player.live) P.player.lids(f.player.lids);
-  P.player.live?.(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
+  P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0);
+  P.player.live(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
   // the right arm comes up with the apple while it's carried (D-023), and the hand closes round it (D-161)
   P.holds = YOU.holdsApple(TRY?.hands, f.player.holding, P.handClock = (P.handClock || 0) + dt);
   P.carry = YOU.closing(P.carry, P.holds, dt); const held = P.carry * P.carry * (3 - 2 * P.carry);
   if (held > 0) P.player.hold(CARRY.bones, held);
-  const hand = P.player.grips && YOU.handTurn(P.player.grips, '.R', held); if (hand) P.player.hold(hand, 1);
-  P.angler.set(f.angler.pos, f.angler.quat);
+  const hand = YOU.handTurn(P.player.grips, '.R', held); if (hand) P.player.hold(hand, 1);
+  P.angler?.set(f.angler.pos, f.angler.quat);
   expecting(f, dt);
-  P.angler.show(f.angler.show && !P.due.angler);
-  if (P.angler.live) drawAngler(f, dt);
+  P.angler?.show(f.angler.show && !P.due.angler);
+  if (P.angler) drawAngler(f, dt);
   if (P.gardener) drawGardener(f, dt);
   if (P.juniper) drawJuniper(f, dt);
   const Bd = f.birdsong;
-  const herSeen = Bd.show && !P.due.birdsong; P.bird.show(herSeen);
+  const herSeen = Bd.show && !P.due.birdsong; P.bird?.show(herSeen);
   // coming into view she is already in her pose; seen, she sits down or gets up as it happens
-  if (P.moves) drawHer(Bd, dt, herSeen); else if (herSeen) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
+  if (P.moves) drawHer(Bd, dt, herSeen);
   P.birdSeen = herSeen;
   if (P.button) drawButton(f.button);
-  if (!P.moves) { P.knitting.show(herSeen && Bd.held === 'knit'); P.book.show(herSeen && Bd.held === 'book'); }
   if (!away) P.telescope.set(f.telescope.pos, f.telescope.quat);
   drawRing(f, dt);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
@@ -815,12 +780,7 @@ function draw(f, dt = 1 / 60) {
   const simple = f.frog.visible && !P.pond && !P.due.frog; P.frog.show(simple);
   if (simple) { P.frog.set(f.frog.pos, f.frog.quat); P.throat.local(P.F.throatAt, null, [f.frog.puff, f.frog.puff, f.frog.puff]); }
   if (!away) P.ripples.forEach((r, i) => { const x = f.frog.ripples[i]; r.show(!!x && f.frog.visible); if (x && f.frog.visible) { r.set(x.pos, x.quat, [x.scale, 1, x.scale]); r.brightness(x.alpha * 0.8); } });
-  if (!P.angler.live) {
-    for (const n of [P.rod, P.line, P.float]) n.show(!P.due.angler);
-    P.rod.set(f.rod.grip, f.rod.quat, [1, f.rod.length, 1]);
-    P.line.set(f.rod.line.pos, f.rod.line.quat, [1, f.rod.line.length, 1]);
-    P.float.set(f.rod.float, f.rod.floatQuat);
-  }
+  if (!P.angler) for (const n of [P.rod, P.line, P.float]) n.show(false);
   // glows face the camera and grow toward dusk
   if (!away) f.halos.forEach((h, i) => {
     const toCam = v.norm(v.sub(f.camera.pos, h.pos)), side = Math.abs(toCam[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
@@ -1135,7 +1095,7 @@ function buttonStage(dt) {
 const SMALL = 0.32, SHOWS = [{ face: 'laugh', s: 2.2 }, { gesture: 'listen', s: 6 }, { gesture: 'mend', s: 6.4 }], OWN = [{ clip: 'Greeting', face: 'glad' }, SHOWS[0], { clip: 'Hat' }, SHOWS[1], SHOWS[2]];
 function birdsongStage(dt) {
   const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), a = spot.t - (spot.tapped ?? -9), list = P.moves ? OWN : SHOWS, S = list[(spot.taps || 0) % list.length], own = S.clip && !still, long = S.clip ? P.bird.durations[S.clip] : S.s, busy = a < long;
-  P.creature?.show(false); P.pebble?.show(false); P.knitting.show(false); P.book.show(false); for (const k in P.lap) P.lap[k].show(false); P.bird.show(true); P.bird.size(SMALL);
+  P.creature?.show(false); P.pebble?.show(false); for (const k in P.lap) P.lap[k].show(false); P.bird.show(true); P.bird.size(SMALL);
   if (busy && own) P.bird.play(S.clip, 1, a / long, 0.25); else P.bird.play('Idle', still ? 0 : 1, null, P.moves ? 0.3 : 0);
   P.bird.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
   P.bird.live(dt, { lively: !still, act: birdPose(busy ? { ...S, t: a } : undefined, { lively: !still }) });
@@ -1686,7 +1646,7 @@ function showHabit() {
   showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
 }
 function rayAt(x, y) { const c = $('scene').getBoundingClientRect(), p = photo?.state.pose || (indoors ? room.camera : game.tripod || game.frame.camera); return screenRay(p, p.fov || R.wide, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height); }
-const pickAt = (x, y) => { const hit = indoors ? null : pick(rayAt(x, y), game.targets()); return hit?.id === 'player' && (!parts.player?.grips || photo?.on) ? null : hit; };      // the old doll has no page of its own
+const pickAt = (x, y) => { const hit = indoors ? null : pick(rayAt(x, y), game.targets()); return hit?.id === 'player' && (!parts.player?.grips || photo?.on) ? null : hit; };
 let tapped = null;
 function tapAt(x, y) {
   if (speech.open) { speech.turn(); return; }
@@ -1916,11 +1876,10 @@ function showResults() {
     'Device: ' + navigator.userAgent,
     ...(graphics?.report() || []),
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
-    'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, grass and moss in view ' + Math.round(R.meadow.triangles).toLocaleString('en-US') + ', ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
+    'Scene: world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, grass and moss in view ' + Math.round(R.meadow.triangles).toLocaleString('en-US') + ', ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
     'Sound: ' + audio.info().state + (audio.info().playing ? ', music on' : ', music off'),
     'Companion: ' + creatureInfo,
-    'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
-    'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
+    'Page open to title: ' + f(T.titleShown) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms',
     line('Free play' + (timing.full ? ', the last while' : ''), timing.recent()),
     line('The garden, 25 seconds', lastTest), (lastTest && far && !lastFar ? 'From far away: the pictures didn’t come in time' : line('From far away, 5 seconds', lastFar)) + (farShapes ? ', ' + farShapes + ' triangles' : ''),
     ...(lastRooms.length ? lastRooms.map(([visit, door, r]) => line('The cottage, ' + visit + ' visit, ' + f(door) + ' ms at the door', r)) : [line('The cottage', null)]), costLine('Garden', lastCosts),
@@ -1978,11 +1937,18 @@ const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour',
 // Light shapes for everyone's shadows, yours and the neighbours' (D-171). Without them each casts its own, which looks the same and costs more
 async function lightShadows() {
   if (HOST !== 'web') return;
-  const style = YOU.hairOf(parts.player?.style).file || '', body = 'resident-player' + (style ? '-bare' : '');
+  const style = YOU.hairOf(parts.player?.style).file, body = 'resident-player-bare';
   for (const [who, own, hair] of [[parts.player?.grips && parts.player, body, style], [parts.angler, 'resident-angler', ''], [parts.bird, 'mrs-birdsong-r02', ''], [parts.gardener, 'resident-gardener', ''], [parts.juniper, 'resident-juniper', '']]) {
     if (!who?.shadeWith || who.shaded === own + hair) continue;
     who.shaded = own + hair;
-    if (!who.shadeWith(...await Promise.all([own, hair].map(k => k && fetchFile(k + '-shade'))))) throw new Error(own + ' has no light shadow that fits.');
+    try {
+      const shadows = await Promise.all([own, hair].map(k => k && fetchFile(k + '-shade')));
+      if (who.shaded !== own + hair) continue; // another haircut arrived during the download
+      if (!who.shadeWith(...shadows)) throw new Error(own + ' has no light shadow that fits.');
+    } catch (error) {
+      if (who.shaded === own + hair) who.shaded = '';
+      throw error;
+    }
   }
 }
 async function applyTrial(next, place) {
@@ -2013,18 +1979,14 @@ async function applyTrial(next, place) {
     if (trial.missed.length) message = 'The closest match differs in ' + trial.missed.map(k => LABEL[k]).join(' and ') + '.';
     if (next.age === 'budling' && parts.creatureStage !== 'budling') message += ' This family still uses a larger hatchling.';
   }
-  if (changes.includes('skin')) {
-    changeDye?.(next.skin);
-    if (!useNewBody) message = 'The eight skins need the hosted garden.';
-  }
-  if (changes.includes('hair') && useNewBody) {
-    if (!parts.player?.changeHair) throw new Error('You’re still arriving.');
-    await parts.player.changeHair(await fetchFile(YOU.hairOf(next.hair).file), YOU.hairColourOf(next.haircolour)); parts.player.style = next.hair; await lightShadows();
-  }
-  if (changes.includes('haircolour')) {
-    changeHair?.(next.haircolour);
-    if (!useNewBody) message = 'Hair colours need the hosted garden.';
-  }
+  if (changes.includes('skin')) changeDye?.(next.skin);
+  if (changes.includes('hair')) {
+    const style = YOU.hairOf(next.hair);
+    await parts.player.changeHair(await fetchFile(style.file), YOU.hairColourOf(next.haircolour));
+    parts.player.style = style.key;
+    // Keep the full shadow if its smaller copy is unavailable.
+    lightShadows().catch(console.error);
+  } else if (changes.includes('haircolour')) changeHair?.(next.haircolour);
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
   Object.assign(TRY, next);
@@ -2056,8 +2018,8 @@ else setUpTestRoom({
     if (TRY.habit && ['hatchling', 'budling'].includes(TRY.age)) setTimeout(showHabit, 7000);
     if (['cottage', 'bed'].includes(TRY.place) && !['egg', 'waking'].includes(TRY.age)) { $('fade').classList.add('full'); await cottageBuilt; await enterCottage(); if (TRY.place === 'bed') rooms.act('room:bed'); }
     if (TRY.place === 'faraway') setTimeout(() => far?.open(), 600);
-    // you, once your new body has walked on and the garden has been lit with it there. If it never comes, you're simply in the garden
-    if (TRY.place === 'you' && !['egg', 'waking'].includes(TRY.age)) parts.bodyIn?.then(async () => { while (parts.player?.grips && !lastFrame) await new Promise(r => setTimeout(r, 50)); setTimeout(() => { if (!indoors && !far?.up && !speech.open) openCloser('player'); }, 600); });
+    // Wait for the first frame to set the light.
+    if (TRY.place === 'you' && !['egg', 'waking'].includes(TRY.age)) pictured.then(() => { setTimeout(() => { if (!indoors && !far?.up && !speech.open) openCloser('player'); }, 600); });
     if (TRY.place === 'closer' && !['egg', 'waking'].includes(TRY.age)) setTimeout(openCloser, 600);   // once a frame has set the light
   },
 });

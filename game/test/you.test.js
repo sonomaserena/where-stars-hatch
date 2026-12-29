@@ -18,10 +18,6 @@ test('the game wears the same skin and wool as the character file', () => {
   assert.deepEqual(YOU.LOOKS, c.looks);
 });
 
-test('the hosted garden and its Test room use the new player', () => {
-  assert.equal(YOU.useNewBody('web'), true);
-  assert.equal(YOU.useNewBody('offline'), false);
-});
 
 test('all eight approved skins are there, in the sheet’s order, each darker than the last', () => {
   assert.deepEqual(YOU.SKINS.map(s => s.label), SKIN_TONES.map(([label]) => label)); assert.equal(new Set(YOU.SKINS.map(s => s.key)).size, 8);
@@ -101,10 +97,9 @@ test('your model has every shape your faces ask for', () => {
 
 const glb = name => { const b = readFileSync(new URL('../../assets/residents/' + name, import.meta.url)), n = b.readUInt32LE(12); return JSON.parse(b.subarray(20, 20 + n)); };
 test('only the hair being worn is asked for, and the buns are the fallback (D-166)', () => {
-  assert.deepEqual(YOU.filesFor('buns'), ['resident-player', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-skin']);
-  assert.deepEqual(YOU.filesFor('nonsense'), YOU.filesFor('buns')); assert.deepEqual(YOU.filesFor(undefined), YOU.filesFor('buns'));
-  for (const s of ['afro', 'puffs', 'locs', 'braids', 'curls', 'waves', 'bob']) assert.deepEqual(YOU.filesFor(s), ['resident-player-bare', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-player-bare-skin', 'player-hair-' + s]);
-  for (const s of ['cornrows', 'crop', 'straight']) { assert.deepEqual(YOU.filesFor(s), ['resident-player-bare', 'felt-grain', 'draco-js', 'draco-wasm', 'player-scalp-skin', 'player-hair-' + s]); assert.ok(YOU.woolOf(s) > 2); } assert.equal(YOU.woolOf('braids'), 1);
+  assert.deepEqual(YOU.filesFor('nonsense'), YOU.filesFor('buns'));
+  assert.deepEqual(YOU.filesFor(undefined), YOU.filesFor('buns'));
+  for (const { key } of YOU.HAIR) assert.deepEqual(YOU.filesFor(key), ['resident-player-bare', 'felt-grain', 'draco-js', 'draco-wasm', 'player-scalp-skin', 'player-hair-' + key]);
   const build = readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'); for (const h of YOU.HAIR) for (const f of YOU.filesFor(h.key)) assert.ok(build.includes(`'${f}'`), f);
   assert.equal(YOU.hairColourOf('nonsense').key, 'honey'); assert.ok(YOU.hairColourOf('honey').asMade);
   for (const h of YOU.HAIR) assert.ok(PAGE.hair[h.key]); assert.equal(new Set(Object.values(PAGE.hair)).size, YOU.HAIR.length);
