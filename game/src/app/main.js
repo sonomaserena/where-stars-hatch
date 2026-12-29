@@ -1724,6 +1724,12 @@ async function swapTest() {
     await applyTrial({ ...TRY, outfit: o.key }); const ms = Math.round(performance.now() - from); await blink(2000);
     rows.push(line(o.label + ' on in ' + ms + ' ms', timing.take()) + ' · ' + count());
   }
+  // then straight from one outfit to the next, without her own clothes in between
+  for (const o of YOU.OUTFITS.filter(o => o.file && o !== other).flatMap((o, i) => i ? [o] : [other, o]).concat(other)) {
+    timing.open(); const from = performance.now(), before = parts.player.dressed;
+    await applyTrial({ ...TRY, outfit: o.key }); const ms = Math.round(performance.now() - from); await blink(2000);
+    rows.push(line(o.label + ' on in ' + ms + ' ms, straight from ' + YOU.outfitOf(before).label, timing.take()) + ' · ' + count());
+  }
   await applyTrial({ ...TRY, outfit: was });
   $('report').textContent = ['Where Stars Hatch · clothes test · ' + BUILD_ID, navigator.userAgent, innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · hair ' + TRY.hair, ...rows, 'Errors: ' + errors.length].join('\n');
   $('results').querySelector('.ask').hidden = true; $('results').querySelector('h2').textContent = 'Clothes report'; $('copy').textContent = 'Copy clothes report'; $('results').hidden = false;

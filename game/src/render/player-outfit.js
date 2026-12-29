@@ -40,9 +40,9 @@ export function bindOutfit(resource, { skin, bones, rootBone }) {
   return group;
 }
 
-/** Dresses the cloth and lets each weave keep its own size. The numbers in felt-yarn.js stay as they are. */
-export function dressOutfit(wool, group, grain, { looks, weave = {} }) {
-  for (const m of wool.dress(group, { grain, looks })) if (m.diffuseDetailMap && weave[m.name]) { m.diffuseDetailMapTiling.set(weave[m.name], weave[m.name]); m.update(); }
+/** Dresses the cloth and lets each weave keep its own size. The numbers in felt-yarn.js stay as they are. brass: buttons and pins, brighter than Mrs. Birdsong's glasses. */
+export function dressOutfit(wool, group, grain, { looks, weave = {}, brass }) {
+  for (const m of wool.dress(group, { grain, looks })) if (m.name === 'Brass' && brass) { m.diffuse.set(...brass); m.update(); } else if (m.diffuseDetailMap && weave[m.name]) { m.diffuseDetailMapTiling.set(weave[m.name], weave[m.name]); m.update(); }
   return group;
 }
 

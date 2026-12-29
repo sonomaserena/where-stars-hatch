@@ -57,7 +57,7 @@ def cord(u, v, rows=1): k = np.floor(u); x = (u - k - .5) * 2; return np.sqrt(np
 
 # ---------- a square of each cloth, which repeats
 def noise(S, sx, sy, n): q = gaussian_filter(np.random.default_rng(n).standard_normal((S, S)), (sy, sx), mode='wrap'); return q / q.std()
-def hairs(S, count, long, n, slant=None):
+def hairs(S, count, long, n, slant=None, thick=1):
     """Loose fibres seen from above, light on dark: matted when slant is None, or leaning the way the yarn runs."""
     import cv2
     g = np.random.default_rng(n); im = np.zeros((S, S), np.uint8)
@@ -65,7 +65,7 @@ def hairs(S, count, long, n, slant=None):
         t = g.random() * 6.283 if slant is None else slant + g.normal() * .35; c = g.normal() * .05; p = g.random(2) * S; pts = [p]
         for _ in range(8): t += c; p = p + long / 8 * np.array([np.cos(t), np.sin(t)]); pts.append(p)
         for ox in (-S, 0, S):
-            for oy in (-S, 0, S): cv2.polylines(im, [np.int32((np.array(pts) + [ox, oy]) * 8)], False, int(g.integers(90, 255)), 1, cv2.LINE_AA, 3)
+            for oy in (-S, 0, S): cv2.polylines(im, [np.int32((np.array(pts) + [ox, oy]) * 8)], False, int(g.integers(90, 255)), thick, cv2.LINE_AA, 3)
     return im / 255.
 def tile(kind, nu, nv, world, S=512, plies=0, bump=1.):
     """colour (light and dark only, the dye is a number), normal (fibres and plies: the stitches themselves are in the shape) and

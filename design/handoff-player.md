@@ -132,6 +132,15 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **On her phone.** 161 to 259 ms to change into it, with one pause of 124 to 169 ms, then the same speed as the lavender. Memory rises 12.5 MB at the first change and stays there. No errors. The pause is known and accepted.
 - **Not photographed:** the other four skins and five hairstyles.
 
+**Kit 2, the Blue Jumpsuit: to try on iPhone Safari, built December 29, 2026.** Test room → **Test blue jumpsuit**, then More → **Clothes test** with the jumpsuit on and buns, so the numbers sit beside the baseline. Kits 3 to 6 haven't been started.
+
+- **Weight.** 19,860 triangles against the 36,759 allowance, plus 6,315 of loose wool: 26,175 in all, 17,612 fewer than the sweater. The file is 737,244 bytes, its shadow 6,264.
+- **Where it is.** [make.py](../experiments/player-outfits/blue-jumpsuit/make.py), with the same `finish.sh`. [Beside the art](../experiments/player-outfits/blue-jumpsuit/beside-art.jpg), [moving](../experiments/player-outfits/blue-jumpsuit/moving.jpg), [record](../experiments/player-outfits/blue-jumpsuit/asset-record.json). The wardrobe is unchanged but for one thing: an outfit can say how bright its brass is. The sweater still builds byte for byte the same.
+- **Straight from one outfit to another, in Chromium.** Lavender, sweater and jumpsuit in all six directions, the clip running on through each. The shadow refits every time. Of four quick taps the last won, and with the download cut off she kept the sweater on. Three rounds of all three came back to the same memory each time: 7.0 MB more than lavender for the jumpsuit, 12.5 for the sweater. Speed there means nothing for a phone.
+- **Looked at.** Seven clips, bed, an apple in the hand, marmalade over the cuff, noon, dusk and night. Collar against bob and long straight standing, waving, running, sitting and kneeling. Also buns, crop, waves, locs, braids and curls in some poses, and very light, light, medium and deep skin. Not photographed: the other four skins and five hairstyles.
+- **Differences from the sheet.** Her own shoes stay on. Her body is wider, so the legs are shorter and rounder. The shaded side of the denim goes a deeper navy in the garden.
+- **Small things left alone.** Sitting, the belt tails tuck partly into the lap. A few side stitches scatter at a deeply bent knee. In the wave, a sliver of the bob can show through the raised cuff.
+
 **Preparation, December 29, 2026.** Verified directly against surveyed main `16eda8f72388a917e20b1db6a664760c4359adbe`. Through `8692471ccce0ee1eedf9db255aa799bf8cdee617` only the [reference index](../concept-art/wardrobe/outfit-turnarounds/README.md), manifest and twelve originals were added. Checked all twelve SHA-256 and Git blob identities against that manifest and reviewed both views of each source pair alongside all five CH-12/15 pages and their plans. No missing files. The [design list](game-design.md#hair-and-clothes-to-choose-from) defines membership. Use this build order and [shared skill and snapshot instructions](../asset-foundry/make-outfit/SKILL.md).
 
 1. [Star Sweater](build-packets/2.19-01-star-sweater.md)

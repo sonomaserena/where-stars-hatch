@@ -13,6 +13,8 @@ The baseline for every outfit after the first. Accepted by Serena, December 29, 
 
 The pause at the change is known and accepted. Draw calls swing between about 119 and 268 whatever she's wearing, so they don't measure an outfit.
 
+The button now says **35 seconds**. The first nine lines are the same test as this one. The lines after them go straight from one outfit to another.
+
 ## The report, as copied
 
 ```text

@@ -1,0 +1,96 @@
+{
+  "assetId": "CH-15-blue-jumpsuit",
+  "sourceRevision": "3029cfc • CH-15 collection r01 and the Blue Jumpsuit turnaround",
+  "route": "Scripted in Python (experiments/player-outfits). No paid generation.",
+  "intent": {
+    "requiredGaps": [
+      "Hands and shoes are separate pieces and stay visible",
+      "Daylight between the legs up to the crotch"
+    ],
+    "allowedConnections": [
+      "Cuffs rest on the shoes",
+      "The tee tucks up under her chin",
+      "Belt tails lie on the lap when she sits"
+    ],
+    "movingParts": [
+      "Everything follows her own 22 bones"
+    ],
+    "rangeOfMotion": [
+      "Idle, Walk, Greeting, Sit, Jog, KneelDown, Plant, bed"
+    ],
+    "targetCamera": "Wander and Look Closer, all sides",
+    "budgetBasis": "At most 36,759 triangles, nap included: her own knit, trousers and knit nap"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Turnaround, front crop and CH-15 page 1 read before building.",
+      "evidence": [
+        "design/build-packets/2.19-02-blue-jumpsuit.md"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "19,860 triangles in the light copy. 6,315 more of loose wool. No extra skin needed.",
+      "evidence": [
+        "game/test/player-outfit.test.js",
+        "experiments/player-outfits/blue-jumpsuit/beside-art.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pass",
+      "note": "Same bones, order and binds as player-bare in both copies. Looked at in every clip, in bed, holding an apple and with marmalade on the sleeve.",
+      "evidence": [
+        "game/test/player-outfit.test.js",
+        "experiments/player-outfits/blue-jumpsuit/moving.jpg"
+      ]
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "Direct swaps, quick taps, a failed download and memory checked in Chromium drawing in software. Waiting for Serena on iPhone Safari.",
+      "evidence": [
+        "design/handoff-player.md",
+        "experiments/player-outfits/phone-baseline.md"
+      ]
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/residents/player-outfit-blue-jumpsuit.glb",
+      "sha256": "99fdee736c5a368ff51fe3ba38e8090878b38fc93884f7e8dc626a9f7a9180fe"
+    },
+    "runtime": {
+      "path": "assets/residents/light/player-outfit-blue-jumpsuit.glb",
+      "sha256": "399848e9a0f218c0c2411e16072a5b00fea16c311491912d831dedcd466f9ada"
+    }
+  },
+  "checkpoints": [],
+  "failures": [
+    "Kneeling opened a slit between the trouser leg and its cuff. The cuffs now ride with the leg and sit deeper inside.",
+    "Her wrist has a ragged edge the lavender sleeves hid. The cuffs reach further and close behind it.",
+    "The felt mirrored down the middle of the back like an inkblot. The left and right halves now carry different wool.",
+    "The first dyes went inky in the garden. They are lighter than the sheet so they look like it outdoors.",
+    "A splinter of hair hangs under the chin in bob, waves, locs, braids and curls. The hair is approved, so the tee leans out over it instead."
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-15 r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "Garden, dry noon, sunny and shaded sides, dusk and night",
+    "comparisonEvidence": [
+      "experiments/player-outfits/blue-jumpsuit/beside-art.jpg",
+      "experiments/player-outfits/blue-jumpsuit/moving.jpg"
+    ],
+    "deviceMeasurements": ""
+  }
+}
