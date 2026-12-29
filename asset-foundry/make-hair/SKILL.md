@@ -3,7 +3,7 @@ name: make-hair
 description: "Make, refine or review a Where Stars Hatch player's yarn hairstyle against an approved sheet, from a grey lock through phone thinning, Serena's approval and Test room checks."
 license: Founder-owned; all rights reserved
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Make hair
@@ -17,6 +17,14 @@ Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for
 5. Thin a copy. Straight hair should land under 30,000 triangles including wool, coils and plaits under about 50,000. For coils, add a row to `PACKED` in `game/tools/bake-light.mjs`, which removes what nobody can see ([D-175](../../design/decisions.md#d-175--lighter-curls-coils-plaits-and-locs)). Keep the soft cap under the curls whole, and the short hairs at the hairline. Recheck the outline, parting, tips and movement against clothing and hands.
 6. Show Serena the sheet beside Deep and Light, front, side, back, three-quarter and close. Name the differences. **Wait for approval before integration.**
 7. Save the generator, full and light models, shade and studio changes. After approval, register the style, record her words and check the hosted Test room from front, side and back on both skins in every available dye.
+
+## Shape in studio, colour in garden
+
+Use the offline studio only for silhouette, proportions, hairlines and seams. Before changing any colour numbers, switch to the live PlayCanvas garden. Judge final dyes, sheen and fuzz there at noon from both the sunny and shaded sides. Never tune them in the studio or recalibrate studio lighting to mimic the garden. The live sky, lights, `felt-yarn.js` and tone mapping decide the colour.
+
+From the repository root, run `python3 game/tools/snap-hair.py afro silver side` to build the private hosted game and save `afro-silver-side.png` in the current directory. Set up once with `npm ci --prefix game`, `python3 -m pip install playwright` and `python3 -m playwright install chromium` (skip the last step with Chromium on PATH).
+
+On a private hosted build, append `?snap=hair&hair=afro&haircolour=silver&view=side`. This opens a HUD-free pretend garden at dry noon. Use keys from [you.js](../../game/src/core/you.js) and `front` (default), `side` or `back`. Remove the query to return to normal.
 
 ## What changed the result
 

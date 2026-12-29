@@ -45,6 +45,7 @@ import { accountBackend } from '../platform/account.js';
 import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
+import { hairSnapshot } from './hair-snapshot.js';
 import { testCamera } from './test-camera.js';
 import { ANIMAL, SPEED_CHECK } from '../core/live-tests.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
@@ -77,8 +78,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // to write, the account copy is never opened, and the founder's own garden is only read, for its settings.
 // A one-use request, independent of any existing Test room choices.
 const SPEED_KEY = 'wsh-speed-run';
+const snapshot = TEST_ROOM && HOST === 'web' && hairSnapshot(location.search);
 const speed = (() => {
-  if (!TEST_ROOM) return null;
+  if (!TEST_ROOM || snapshot) return null;
   try {
     const raw = sessionStorage.getItem(SPEED_KEY);
     sessionStorage.removeItem(SPEED_KEY);
@@ -87,7 +89,7 @@ const speed = (() => {
   } catch {}
   return null;
 })();
-const TRY = speed ? speedChoices : openChoices(), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed ? ownStore.load().data : null;
+const TRY = snapshot?.choices || (speed ? speedChoices : openChoices()), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed && !snapshot ? ownStore.load().data : null;
 const testLens = TRY && testCamera();
 let liveDrawer, changeDye, changeHair;
 const store = TRY ? createStore(null) : ownStore;
@@ -794,7 +796,7 @@ function draw(f, dt = 1 / 60) {
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
   const inspect = liveDrawer?.height && !photo?.on;
-  const lens = inspect ? testLens.frame(c, f, P, liveDrawer.folk, R.aspect) : c;
+  const lens = snapshot || inspect ? testLens.frame(c, f, P, liveDrawer?.folk, R.aspect) : c;
   R.setCamera(lens.pos, lens.target, lens.up, lens.fov, inspect ? [0, liveDrawer.height / innerHeight] : null); P.player.entity && R.under(P.player, !f.player.lying && !inThere);
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
@@ -1995,7 +1997,14 @@ async function applyTrial(next, place) {
   return message;
 }
 
-if (speed) begin(garden).then(runSpeed).catch(err => {
+if (snapshot) {
+  const style = document.createElement('style');
+  style.textContent = '#game > :not(#scene, #cosmos, #stars, #vignette, #error) { display: none !important }';
+  document.head.append(style);
+  $('game').inert = true;
+  testLens.set('Hair', snapshot.yaw);
+  begin(garden);
+} else if (speed) begin(garden).then(runSpeed).catch(err => {
   console.error(err);
   $('game').inert = false;
   const message = 'Speed test could not start. Reload to return.';

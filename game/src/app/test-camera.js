@@ -7,9 +7,9 @@ export function testCamera() {
   const pointers = new Map();
   const gap = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x-b.x, a.y-b.y); };
   return {
-    set(next) {
+    set(next, angle = 0) {
       fixed = next === 'Lock' && rendered ? structuredClone(rendered) : null;
-      view = next; yaw = pitch = 0; zoom = 1; pointers.clear();
+      view = next; yaw = angle; pitch = 0; zoom = 1; pointers.clear();
     },
     bind(canvas) {
       for (const name of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) canvas.addEventListener(name, e => {
@@ -38,12 +38,13 @@ export function testCamera() {
         2*(subject.quat[0]*subject.quat[2]+subject.quat[3]*subject.quat[1]),
         2*(subject.quat[1]*subject.quat[2]-subject.quat[3]*subject.quat[0]),
         1-2*(subject.quat[0]**2+subject.quat[1]**2)], up) : tangent(v.sub(base.pos, pos), up);
-      const hand = view === 'Hand', face = view === 'Face';
+      const hand = view === 'Hand', hair = view === 'Hair', face = hair || view === 'Face';
       const node = (hand || face) && parts.player.entity?.findByName(hand ? 'Hand.R' : 'Head');
       const point = node && node.getPosition();
       const small = who === 'button' || who === 'frog';
-      const centre = point ? [point.x, point.y, point.z] : v.add(pos, v.mul(up, pet ? 0.35 : small ? 0.06 : 0.88));
-      const distance = (hand ? 1.16 : face ? 1.85 : pet ? 2.25 : small ? 1 : 3.75) * zoom * Math.max(1, 0.53/aspect);
+      const anchor = point ? [point.x, point.y, point.z] : v.add(pos, v.mul(up, pet ? 0.35 : small ? 0.06 : 0.88));
+      const centre = hair ? v.add(anchor, v.mul(up, 0.23)) : anchor;
+      const distance = (hair ? 1.95 : hand ? 1.16 : face ? 1.85 : pet ? 2.25 : small ? 1 : 3.75) * zoom * Math.max(1, (hair ? 1 : 0.53)/aspect);
       const side = rotate(front, up, yaw + (hand ? -0.38 : 0));
       const eye = v.add(centre, v.mul(v.add(v.mul(side, Math.cos(pitch + 0.12)), v.mul(up, Math.sin(pitch + 0.12))), distance));
       return rendered = { pos: eye, target: centre, up, fov: 50 };

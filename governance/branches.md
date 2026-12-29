@@ -6,6 +6,8 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 
 | Branch | Pinned tip | Commits / differing paths | Purpose or latest milestone | Status and disposition |
 | --- | --- | ---: | --- | --- |
+| `claude/pensive-mendel-68b64y` | `6f0d1ab1a91ac4c3e2931c977e0dcf73ae81979f` | 0 / 0 | 2.18 Fade, Shaved head and five dyes (D-177) | Accepted on main. Retain until cleanup is authorized. |
+| `claude/gracious-bell-ugcul3` | `ad20c95d7f4dd9a74de66fa3082ea9bb0361325a` | 0 / 0 | 2.18 hair swaps (D-176) | Accepted on main. Retain until cleanup is authorized. |
 | `claude/funny-newton-wngoux` | `c2cab2f259df57637535b89fc32f36be6b94bdaa` | 0 / 0 | 2.18 lighter textured hair (D-175) | Integrated on main at the recorded tip. Retain until cleanup is authorized. |
 | `claude/intelligent-meitner-x8zqq1` | `f245171cec18f1ba6e8f6849f565b89cbfe84895` | 0 / 0 | 2.18 batch 2: the scalp, cornrows and the short coily crop (D-172) | Integrated into main by e8c919b0. Retain until cleanup is authorized. |
 | `claude/clever-lovelace-hctsq0` | `f50f58840446c96e43f7867bf35c4b92bbe2faee` | 0 / 0 | Experience Design (D-048): five 2D families, the lettering exception and the six BRD guide contracts. Earlier: Studio Bridge, clipboard fix, Sunburst guide prompts, prompt refinement | Closed; fast-forwarded into main at `bbafeb5` on December 11, 2026 under the founder's deployment authorization, and deployed (run 48774180112). Its tip then advanced to `f50f588`, the `[skip ci]` commit recording this disposition, which is already on main (recorded December 11, 2026 by the Batch Concept Planner session). The session's own branch. Retain pending authorized cleanup. |
