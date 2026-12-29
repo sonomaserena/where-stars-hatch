@@ -29,6 +29,7 @@ export const HAIR_COLOURS = [
   { key: 'silver', label: 'Silver', yarn: [1.5, 1.52, 1.66], brow: [0.042, 0.044, 0.053], shade: [0.45, 0.46, 0.50] },
   { key: 'lilac', label: 'Lilac', yarn: [1.45, 1.05, 1.68], brow: [0.080, 0.024, 0.088], shade: [0.48, 0.35, 0.52] },
   { key: 'rose', label: 'Rose', yarn: [2.3, 0.95, 1.08], brow: [0.105, 0.026, 0.026], shade: [0.60, 0.34, 0.34] },
+  { key: 'crimson', label: 'Crimson', yarn: [0.94, 0.055, 0.068], brow: [0.091, 0.019, 0.014], shade: [0.70, 0.30, 0.29] },
 ];
 export const hairOf = key => HAIR.find(h => h.key === key) || HAIR[0];
 export const hairColourOf = key => HAIR_COLOURS.find(c => c.key === key) || HAIR_COLOURS[0];

@@ -114,7 +114,9 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 
 **Accepted on iPhone Safari (D-176), December 29, 2026.** All 11 hairstyles swap cleanly in place, with no refreshes, no missing yarn and smooth movement. Long straight has Serena's final approval. The buns come from `cd game && node tools/buns.mjs && node tools/bake-light.mjs player-hair-buns`, which extracts the CH-10 hair from the light model in Head coordinates.
 
-**Fade, shaved head and five dyes: accepted, December 29, 2026 ([D-177](decisions.md#d-177--fade-shaved-head-and-five-more-dyes)).** That finishes 2.18. The checklist is retired. Numbers, checks and differences are in the decision.
+**Fade, shaved head and five dyes: accepted, December 29, 2026 ([D-177](decisions.md#d-177--fade-shaved-head-and-five-more-dyes)).** The original checklist is retired. Numbers, checks and differences are in the decision.
+
+**Crimson · To try ([D-178](decisions.md#d-178--crimson)).** The ninth dye builds on `3092f7c1` and keeps Auburn intact. [Garden comparison](../experiments/player-yarn/game-crimson.jpg) in Chromium at dry noon, with Shaved head on Very light and Deep. Fade checked on both too. On iPhone Safari, open Test room → Test crimson. After Serena approves the dye, retire this checklist and mark 2.18 Done. Keep the picker and cycle control.
 
 - **To remake:** `hair.py fade` or `shaved`, `pack.mjs`, then `cd game && node tools/bake-light.mjs player-hair-fade`. Put the new hashes in `game/build.mjs` and `design/looks.json`.
 - **Game code:** `NAP_THINS`, `hollowed` and `hollowFor` in `render/player-hair.js`. Dyes in `core/you.js`.

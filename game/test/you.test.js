@@ -120,8 +120,8 @@ test('the two clipped styles cost no more than the crop', () => {
   const cost = s => { const g = glb(`light/player-hair-${s}.glb`), size = n => readFileSync(new URL(`../../assets/residents/light/player-hair-${s}${n}`, import.meta.url)).length; return [g.meshes.flatMap(m => m.primitives).reduce((t, p) => t + g.accessors[p.indices].count / 3, 0), size('.glb') + size('-shade.bin')]; }, crop = cost('crop');
   for (const s of ['fade', 'shaved']) cost(s).forEach((x, i) => assert.ok(x <= crop[i], `${s} ${x}, crop ${crop[i]}`));
 });
-test('CH-11’s dyes are all here, their brows are darker than their yarn, and a pale dye leans the gaps without making them shallower', () => {
-  assert.equal(YOU.HAIR.length, 13); assert.deepEqual(YOU.HAIR_COLOURS.map(c => c.key), ['honey', 'dark-brown', 'natural-black', 'auburn', 'honey-blonde', 'silver', 'lilac', 'rose']);
+test('CH-11’s dyes and Crimson are all here, their brows are darker than their yarn, and a pale dye leans the gaps without making them shallower', () => {
+  assert.equal(YOU.HAIR.length, 13); assert.deepEqual(YOU.HAIR_COLOURS.map(c => c.key), ['honey', 'dark-brown', 'natural-black', 'auburn', 'honey-blonde', 'silver', 'lilac', 'rose', 'crimson']);
   assert.deepEqual(YOU.HAIR_COLOURS.slice(0, 3).map(c => c.yarn), [[0.93, 0.50, 0.28], [0.235, 0.121, 0.074], [0.092, 0.090, 0.096]]);
   const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], brown = [0.56, 0.44, 0.34];
   for (const c of YOU.HAIR_COLOURS) { assert.ok(lum(c.brow) < 0.45 * lum(c.yarn), c.key); assert.ok(Math.abs(lum(hollowFor(brown, c.shade)) - lum(brown)) < 1e-9); }

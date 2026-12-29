@@ -39,6 +39,8 @@ test('cycling wraps, respects each family and leaves other controls alone', () =
   for (const from of HAIR) for (const to of HAIR)
     assert.equal(needsRestart({ ...c, hair: from.key }, { ...c, hair: to.key }), false, from.key + ' to ' + to.key);
   assert.equal(needsRestart(c, { ...c, haircolour: 'dark-brown' }), false);
+  assert.equal(nextValue({ ...c, haircolour: 'rose' }, 'haircolour', 1), 'crimson');
+  assert.equal(nextValue({ ...c, haircolour: 'crimson' }, 'haircolour', 1), 'honey');
 });
 
 test('travel and resident choices keep the same visit, orchard and companion, and only exist in pretend gardens', () => {

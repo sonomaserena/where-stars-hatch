@@ -16,10 +16,11 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('hair')
 parser.add_argument('haircolour')
 parser.add_argument('view', choices=['front', 'side', 'back'], nargs='?', default='front')
+parser.add_argument('--skin', help='Skin key from src/core/you.js')
 args = parser.parse_args()
-if not all(re.fullmatch(r'[a-z0-9-]+', key) for key in (args.hair, args.haircolour)):
-    parser.error('Use hairstyle and colour keys from src/core/you.js')
-query = urlencode(dict(snap='hair', **vars(args)))
+if not all(re.fullmatch(r'[a-z0-9-]+', key) for key in (args.hair, args.haircolour, args.skin or 'very-light')):
+    parser.error('Use hairstyle, colour and skin keys from src/core/you.js')
+query = urlencode(dict(snap='hair', **{k: v for k, v in vars(args).items() if v is not None}))
 run(['node', 'build.mjs', '--host'], cwd=game, check=True)
 
 
@@ -41,7 +42,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(game /
     page.evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))')
     if errors or page.evaluate("document.getElementById('menu-btn').getClientRects().length || !document.getElementById('error').hidden"):
         raise RuntimeError(errors or 'Garden UI still visible')
-    output = f'{args.hair}-{args.haircolour}-{args.view}.png'
+    suffix = f'-{args.skin}' if args.skin else ''
+    output = f'{args.hair}-{args.haircolour}-{args.view}{suffix}.png'
     page.screenshot(path=output, timeout=120000)
     print(f'?{query} → {output}')
     browser.close()

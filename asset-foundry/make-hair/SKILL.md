@@ -22,9 +22,9 @@ Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for
 
 Use the offline studio only for silhouette, proportions, hairlines and seams. Before changing any colour numbers, switch to the live PlayCanvas garden. Judge final dyes, sheen and fuzz there at noon from both the sunny and shaded sides. Never tune them in the studio or recalibrate studio lighting to mimic the garden. The live sky, lights, `felt-yarn.js` and tone mapping decide the colour.
 
-From the repository root, run `python3 game/tools/snap-hair.py afro silver side` to build the private hosted game and save `afro-silver-side.png` in the current directory. Set up once with `npm ci --prefix game`, `python3 -m pip install playwright` and `python3 -m playwright install chromium` (skip the last step with Chromium on PATH).
+From the repository root, run `python3 game/tools/snap-hair.py afro silver side` to build the private hosted game and save `afro-silver-side.png` in the current directory. Add `--skin deep` to check the same view on Deep skin. Set up once with `npm ci --prefix game`, `python3 -m pip install playwright` and `python3 -m playwright install chromium` (skip the last step with Chromium on PATH).
 
-On a private hosted build, append `?snap=hair&hair=afro&haircolour=silver&view=side`. This opens a HUD-free pretend garden at dry noon. Use keys from [you.js](../../game/src/core/you.js) and `front` (default), `side` or `back`. Remove the query to return to normal.
+On a private hosted build, append `?snap=hair&hair=afro&haircolour=silver&view=side`. This opens a HUD-free pretend garden at dry noon. Add `&skin=deep` for Deep skin. Use keys from [you.js](../../game/src/core/you.js) and `front` (default), `side` or `back`. Remove the query to return to normal.
 
 ## What changed the result
 

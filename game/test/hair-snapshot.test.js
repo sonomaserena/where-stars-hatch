@@ -9,7 +9,9 @@ test('only snap=hair selects a dry noon garden with validated Test room keys', (
   assert.equal(yaw, Math.PI / 2);
   assert.deepEqual([choices.hair, choices.haircolour, choices.light, choices.clock, choices.weather, choices.place],
     ['fade', 'rose', 'noon', 'hold', 'dry', 'garden']);
-  for (const key of ['hair', 'haircolour', 'view']) assert.throws(() => hairSnapshot('?snap=hair&' + key + '=unknown'));
+  assert.equal(choices.skin, 'very-light');
+  assert.equal(hairSnapshot('?snap=hair&skin=deep').choices.skin, 'deep');
+  for (const key of ['hair', 'haircolour', 'view', 'skin']) assert.throws(() => hairSnapshot('?snap=hair&' + key + '=unknown'));
 });
 
 test('all three snapshots orbit the same head and leave Play unchanged', () => {

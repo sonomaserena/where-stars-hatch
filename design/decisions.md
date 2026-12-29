@@ -1810,3 +1810,7 @@ Fade's hair file is 444 bytes over crop's. With its shadow it's 3,408 under.
 - **Checked:** all 13 styles in all 8 colours, changed live in the hosted build in Chromium: 104 of 104, no reload, no errors, no missing yarn. Shaved head on all eight skins at noon. **Not measured:** speed on her phone, the new dyes at dusk and night.
 - **Watch:** the single-page build is about 8 KB under its 16 MiB limit. The next hairstyle won't fit without making room.
 - **Way back:** nothing saved changes. Revert the commit and an unknown style falls back to the buns.
+
+## D-178 · Crimson
+
+December 29, 2026, founder direction, 2.18. Crimson joins the eight dyes in D-177. Auburn keeps its brown warmth. Crimson takes its red from the knitted jumper on UI-003, with darker garnet brows and warm shadows between strands. The same yarn, clipped wool and loose fibres take the dye on all 13 styles.

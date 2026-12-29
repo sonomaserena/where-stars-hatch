@@ -75,6 +75,7 @@ test('your hands start as the evening has them, survive an old choice, and never
 });
 
 test('hair and its colour are chosen apart from each other and your skin, start as the buns, and are never shuffled or saved', () => {
+  assert.deepEqual(CHOICES.haircolour[1].at(-1), ['crimson', 'Crimson']);
   for (const [hair] of CHOICES.hair[1]) for (const [haircolour] of CHOICES.haircolour[1]) { const c = cleanChoices({ hair, haircolour, skin: 'deep' }); assert.deepEqual([c.hair, c.haircolour, c.skin], [hair, haircolour, 'deep']); assert.deepEqual(shuffleLooks(c).hair, hair); }
   assert.deepEqual([cleanChoices({ hair: 'gone', haircolour: 3 }).hair, cleanChoices({}).haircolour], ['buns', 'honey']);
   assert.deepEqual(tryoutGarden({ hair: 'afro', haircolour: 'dark-brown' }).garden, tryoutGarden({}).garden);
