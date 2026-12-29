@@ -1791,7 +1791,7 @@ Two buns is now a separate piece. All eleven styles share the full scalp and the
 
 ## D-177 · Fade, shaved head and five more dyes
 
-**2.18, December 29, 2026. To try.** From Serena's build packet, which asked for these in the private build before her approval. CH-11 leads for the cuts, the shaved texture and the yarn colours. [Fade](../experiments/player-yarn/look-fade.jpg), [shaved head](../experiments/player-yarn/look-shaved.jpg) and [the five dyes in sun and shade](../experiments/player-yarn/game-new-dyes.jpg).
+**2.18, December 29, 2026. Accepted.** Serena, that day, after trying the private build: "I've looked and approved". From her build packet. CH-11 leads for the cuts, the shaved texture and the yarn colours. [Fade](../experiments/player-yarn/look-fade.jpg), [shaved head](../experiments/player-yarn/look-shaved.jpg) and [the five dyes in sun and shade](../experiments/player-yarn/game-new-dyes.jpg).
 
 **Eight colours, not nine.** Honey brown, dark brown and natural black stay as they were. Auburn, honey blonde, silver, lilac and rose join them. This replaces the nine from CH-14.
 
@@ -1807,6 +1807,6 @@ Fade's hair file is 444 bytes over crop's. With its shadow it's 3,408 under.
 - **Dyes are set in the garden, not the studio.** The jumper goes from plum in shade to powder pink in sun, and hair shifts as far. The first silver looked steel blue there and the first lilac indigo.
 - **Gaps between strands** can now lean toward the dye, so a pale one doesn't go muddy brown. They stay as deep as before. The three old dyes don't use it, and `felt-yarn.js` is unchanged.
 - **Different from the sheet:** its shaved head is close to skin colour. Ours is a visible buzz that takes the dye, as the packet asks.
-- **Checked:** all 13 styles in all 8 colours, changed live in the hosted build in Chromium: 104 of 104, no reload, no errors, no missing yarn. Shaved head on all eight skins at noon. **Not checked:** a real iPhone, speed, the new dyes at dusk and night.
+- **Checked:** all 13 styles in all 8 colours, changed live in the hosted build in Chromium: 104 of 104, no reload, no errors, no missing yarn. Shaved head on all eight skins at noon. **Not measured:** speed on her phone, the new dyes at dusk and night.
 - **Watch:** the single-page build is about 8 KB under its 16 MiB limit. The next hairstyle won't fit without making room.
 - **Way back:** nothing saved changes. Revert the commit and an unknown style falls back to the buns.

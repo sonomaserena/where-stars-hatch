@@ -8,7 +8,7 @@ metadata:
 
 # Make hair
 
-Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for approvals. Use the [workbench](../../experiments/player-yarn/README.md#make-a-style) for commands. **Long straight and the bob are approved. Fade and shaved head wait for Serena.**
+Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for approvals. Use the [workbench](../../experiments/player-yarn/README.md#make-a-style) for commands. **All of the first styles are approved.**
 
 1. Study the approved sheet. Trace one lock from root to tip, the parting and the outside edge. CH-11 gives one angle. Say which views you inferred.
 2. Make **one grey lock**. Put it beside a close crop at the same angle and size. Follow each turn by eye. Fix the path before repeating it.
@@ -48,7 +48,7 @@ From the [bob](../../experiments/player-yarn/look-bob.jpg) and [long straight](.
 
 ## Clipped hair and dyes
 
-From the [fade](../../experiments/player-yarn/look-fade.jpg) and [shaved head](../../experiments/player-yarn/look-shaved.jpg), waiting for approval ([D-177](../../design/decisions.md#d-177--fade-shaved-head-and-five-more-dyes)).
+From the [fade](../../experiments/player-yarn/look-fade.jpg) and [shaved head](../../experiments/player-yarn/look-shaved.jpg), approved ([D-177](../../design/decisions.md#d-177--fade-shaved-head-and-five-more-dyes)).
 
 - **Thin it hair by hair.** Fading the whole layer shows as rings round the head, since a phone has only four steps of see-through.
 - **Run the short hairs on under the coils,** or skin shows in pinholes where the two meet. Bring the glow down, or the thin edge turns ashy.

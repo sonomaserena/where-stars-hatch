@@ -102,7 +102,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/great-pasteur-a3guh3` | `a6ef0f11000c5c7f9918c3c3ad3e325834629df8` | 0 / 0 | Light dolls of the player and the Angler (D-171, December 28, 2026); session branch required by the Claude Code cloud environment | Integrated into main by e8c919b0. Retain until cleanup is authorized. |
 | `claude/quirky-darwin-2ki3f7` | `578e74c0f61743b23cf9ae9f8ae751a94f707dcf` | 0 / 0 | Session handoff and search guidance | Tip already on main at `578e74c0`. Retain until cleanup is authorized. |
 | `claude/funny-newton-wngoux` | (tip equals main) | 0 / 0 | The bob and long straight, for Serena to try (build plan 2.18), December 29, 2026; session branch required by the Claude Code cloud environment | The work is on `main`, and the branch holds nothing main lacks. Retain until cleanup is authorized. |
-| `claude/pensive-mendel-68b64y` | (current tip) | open | 2.18: fade, shaved head and five dyes (D-177), December 29, 2026; session branch required by the Claude Code cloud environment | Open. Deployed to the private build from the branch. This session was told to push only here, so main waits for Serena's OK. Then fast-forward main. |
+| `claude/pensive-mendel-68b64y` | (tip equals main) | 0 / 0 | 2.18: fade, shaved head and five dyes (D-177), December 29, 2026; session branch required by the Claude Code cloud environment | Closed. Fast-forwarded into `main` with Serena's OK, December 29, 2026. The branch holds nothing main lacks. Retain until cleanup is authorized. |
 
 ## Ongoing ownership
 
