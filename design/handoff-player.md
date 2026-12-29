@@ -88,11 +88,21 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - Light hair including wool totals 63,649 triangles for curls and 41,796 for waves. Neither registered penetration against the sweater or hands in the seven sampled movements in `sway.mjs`.
 - **Later, loose curls only.** Give the tips around the outline a softer, flicked shape and smooth the coils up close. Keep the approved face framing.
 
-**Batch 4 · bob, to try.** Built December 29, 2026. **Waiting for Serena's yes, and not in the game.** [Beside CH-11](../experiments/player-yarn/look-bob.jpg) · [grey](../experiments/player-yarn/look-bob-grey.jpg) · [running, sitting, kneeling](../experiments/player-yarn/look-bob-moving.jpg).
+**Batch 4 · bob and long straight, to try.** Built December 29, 2026. **Waiting for Serena's yes, and not in the game.**
+
+**Bob.** [Beside CH-11](../experiments/player-yarn/look-bob.jpg) · [grey](../experiments/player-yarn/look-bob-grey.jpg) · [running, sitting, kneeling](../experiments/player-yarn/look-bob-moving.jpg).
 
 - **Files:** [`straight/`](../experiments/player-yarn/straight/) holds the generator, the full hair, and the light hair with its shade. `build.py bob` remakes all three, `look.py` the picture. Light: 45,869 triangles, .41 MB.
 - **Checked:** nothing goes into the sweater or hands in the seven movements or a fast turn, except about 1 point in 10,000 for a moment in the wave. From twelve sides and three heights, at most .04% of what shows is scalp. Locs rebuild byte for byte after the shared changes to `hair.py`.
 - **Not checked:** the hosted game, a real phone, natural black, the six skins between.
 - **Different from the sheet:** the strands are a little smoother and wider at the crown, where the sheet's narrow to a fine point. The hem is more even. Honey brown is lighter than the sheet's brown and Dark brown is darker.
 
-**After that:** long straight, fade and shaved head (which use the same scalp), and the other six of the nine colours.
+**Long straight.** [Beside CH-11](../experiments/player-yarn/look-straight.jpg) · [grey](../experiments/player-yarn/look-straight-grey.jpg) · [running, sitting, kneeling](../experiments/player-yarn/look-straight-moving.jpg).
+
+- **Files:** beside the bob's, made by `build.py straight`. Light: 61,564 triangles, .47 MB. It's worn with the whole scalp and its own ears, like the cornrows.
+- **Checked:** the same movements. About 2 points in 10,000 touch the sleeve or hand for a moment in the wave, and the back just brushes the sweater (.007) in the kneel to plant. Against a green backdrop in 28 views, `leaks.py` found nothing through the body of the hair but a few stray pixels. The bob got the same check.
+- **Not checked:** the hosted game, a real phone, the six skins between. Natural black was only looked at from above.
+- **Different from the sheet:** it ends just below the chin line on her, as on the sheet, so it reads shorter over a sweater than the name suggests. The hair stands a little further from the forehead at the parting. The tucked lock is three thin strands at the ear, where the sheet's narrows to about one. The far ear is covered. The ear's hollow is darker, which is the approved ear.
+- **If she approves:** follow [Registration](../experiments/player-yarn/README.md#make-a-style). Copy the full hair to `assets/residents/` and the two light files to its `light/`. Long straight needs `scalp: true` in `HAIR`, the bob doesn't. The bake settings and shading are already in place for both.
+
+**After that:** fade and shaved head (which use the same scalp), and the other six of the nine colours.
