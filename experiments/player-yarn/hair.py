@@ -1,6 +1,6 @@
 """Sculpts the player's Afro-textured hair in yarn (CH-11, page 1; build plan 2.3 and 2.18). From the repository root:
 
-  python3 experiments/player-yarn/hair.py afro|puffs|locs|braids|cornrows|crop OUT.glb
+  python3 experiments/player-yarn/hair.py afro|puffs|locs|braids|cornrows|crop|fade|shaved OUT.glb
 
 Every curl is a short thick rope wound round on itself, set on a rounded volume fitted to the head in fit.py. Coordinates are the
 game's, measured from the player's Head bone, so the finished piece hangs from that bone with nothing to undo. The shade between the
@@ -66,7 +66,7 @@ def spiral(out, guide, r, wide, pitch, sides=6):
     out.rope(g + (np.cos(th) * grow)[:, None] * x + (np.sin(th) * grow)[:, None] * y, r * np.linspace(1, .72, len(g)), sides, rng.uniform(0, wool.LONG))
 
 
-def finish(ropes, under, head, out, wisps, style, tile=wool.spun, swing=None, gold=None, long=(.022, .062), lift=.42, deep=1.6, curly=.5, thin=.00085, joints=4, roots=None, sink=None, hold=None):          # hold: which faces stay even if no ray from far off happens to find them
+def finish(ropes, under, head, out, wisps, style, tile=wool.spun, swing=None, gold=None, long=(.022, .062), lift=.42, deep=1.6, curly=.5, thin=.00085, joints=4, roots=None, sink=None, hold=None, nap=None):          # nap: buzzed(), the clipped wool below the coils. hold: which faces stay even if no ray from far off happens to find them
     v, f, uv, n = (np.vstack(q) for q in (ropes.v, ropes.f, ropes.uv, ropes.n)); phi = np.concatenate(ropes.phi); solid = trimesh.util.concatenate([trimesh.Trimesh(v, f, process=False), under, head]); ray = trimesh.ray.ray_pyembree.RayMeshIntersector(solid)
     def open_sky(p, q, reach, rays):          # how much of the sky each point sees, and whether it can be seen from far away at all
         d = unit(np.random.default_rng(1).normal(size=(rays, 3))); sky = np.zeros(len(p)); total = np.zeros(len(p)); far = np.zeros(len(p), bool)
@@ -94,7 +94,8 @@ def finish(ropes, under, head, out, wisps, style, tile=wool.spun, swing=None, go
     dimmed = np.zeros(0) if roots is None else np.tile(roots[3], 6)
     still = np.full(len(under.vertices[ids]), np.nan); parts = [('Hair yarn', V, N, F, U, A, np.r_[phi, still]), ('Loose wool', np.vstack(WV), np.vstack(WN), np.vstack(WF), None, np.r_[np.tile(light, each), dimmed], np.r_[np.tile(phi[f[pick, 0]], each), np.zeros(len(dimmed))])]
     if gold: g = [np.vstack(q) for q in (gold.v, gold.n, gold.f)]; parts.append(('Thread', *g, None, np.clip(.35 + open_sky(g[0], g[1], .05, 64)[0], 0, 1), np.concatenate(gold.phi)))
-    write(out, style, parts, tile, swing); print(style, 'yarn', len(F), 'loose', len(parts[1][3]), 'gold', len(parts[2][3]) if gold else 0, 'triangles; lowest', V[:, 1].min().round(3))
+    if nap: parts.insert(1, nap)
+    write(out, style, parts, tile, swing); print(style, 'yarn', len(F), 'loose', len(parts[2 if nap else 1][3]), 'nap', len(nap[3]) if nap else 0, 'gold', len(parts[2][3]) if gold else 0, 'triangles; lowest', V[:, 1].min().round(3))
 
 
 def write(path, style, pieces, tile, swing):
@@ -105,18 +106,22 @@ def write(path, style, pieces, tile, swing):
         if box: q.update(min=a.min(0).tolist(), max=a.max(0).tolist())
         acc.append(q); return len(acc) - 1
     for k, (name, v, n, f, uv, ao, phi) in enumerate(pieces):
-        c = np.full((len(v), 4), 255, 'u1'); c[:, :3] = np.round(np.clip(ao, 0, 1) * 255).astype('u1')[:, None]
+        c = np.full((len(v), 4), 255, 'u1'); thick = ao[:, 3] if ao.ndim == 2 else None; c[:, :3] = np.round(np.clip(ao[:, None] if thick is None else ao[:, :3], 0, 1) * 255).astype('u1')          # a nap is warmer where it's thin, and says how thickly it grows in alpha
+        if thick is not None: c[:, 3] = np.round(np.clip(thick, 0, 1) * 255).astype('u1')
         a = {'POSITION': put((v - BONE).astype('<f4'), 'VEC3', 5126, 34962, box=True), 'NORMAL': put(n.astype('<f4'), 'VEC3', 5126, 34962), 'COLOR_0': put(c, 'VEC4', 5121, 34962, True)}
         if uv is not None: a['TEXCOORD_0'] = put(uv.astype('<f4'), 'VEC2', 5126, 34962)
         if swing: j, w = swing.hold(v, phi); a['JOINTS_0'] = put(j, 'VEC4', 5121, 34962); a['WEIGHTS_0'] = put(w, 'VEC4', 5121, 34962, True)
         prims.append({'attributes': a, 'indices': put(f.astype('<u4').ravel(), 'SCALAR', 5125, 34963), 'material': k})
     pics = []
-    for b in wool.pictures(tile): blob.extend(b'\0' * (-len(blob) % 4)); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b)}); blob.extend(b); pics.append(len(views) - 1)
+    for b in wool.pictures(tile) if tile else (): blob.extend(b'\0' * (-len(blob) % 4)); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b)}); blob.extend(b); pics.append(len(views) - 1)
     blob.extend(b'\0' * (-len(blob) % 4)); rough = {'metallicFactor': 0, 'roughnessFactor': 1}
     G = {'asset': {'version': '2.0', 'generator': 'experiments/player-yarn/hair.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'Hair ' + style, 'mesh': 0}], 'meshes': [{'name': 'Hair ' + style, 'primitives': prims}],
-         'materials': [{'name': 'Hair yarn', 'pbrMetallicRoughness': {**rough, 'baseColorTexture': {'index': 0}}, 'normalTexture': {'index': 1}}, {'name': 'Loose wool', 'doubleSided': True, 'pbrMetallicRoughness': rough}],
-         'textures': [{'source': 0, 'sampler': 0}, {'source': 1, 'sampler': 0}], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}], 'images': [{'name': n, 'mimeType': 'image/png', 'bufferView': b} for n, b in zip(('Wool colour', 'Wool normal'), pics)],
+         'materials': [{'name': 'Hair yarn', **({'pbrMetallicRoughness': {**rough, 'baseColorTexture': {'index': 0}}, 'normalTexture': {'index': 1}} if tile else {'pbrMetallicRoughness': rough})}, {'name': 'Loose wool', 'doubleSided': True, 'pbrMetallicRoughness': rough}],
+         'textures': [{'source': i, 'sampler': 0} for i in range(len(pics))], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}], 'images': [{'name': n, 'mimeType': 'image/png', 'bufferView': b} for n, b in zip(('Wool colour', 'Wool normal'), pics)],
          'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    if any(p[0] == NAP for p in pieces):
+        blob.extend(b'\0' * (-len(blob) % 4)); b = wool.nap(); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b)}); blob.extend(b); G['buffers'][0]['byteLength'] = len(blob); G['images'].append({'name': 'Wool nap', 'mimeType': 'image/png', 'bufferView': len(views) - 1}); G['textures'].append({'source': len(pics), 'sampler': 0})
+        G['materials'].insert(1, {'name': NAP, 'alphaMode': 'MASK', 'alphaCutoff': .08, 'pbrMetallicRoughness': {**rough, 'baseColorTexture': {'index': len(pics)}}})
     if any(p[0] == 'Thread' for p in pieces): G['materials'].append({'name': 'Thread', 'pbrMetallicRoughness': {**rough, 'baseColorFactor': [*GOLD, 1]}})
     if swing:
         at = swing.joints - BONE; first = 1; up = np.arange(len(at)) - 1; n = len(at) // 3; G['nodes'][0]['skin'] = 0; G['nodes'].append({'name': 'Sway', 'children': [2 + 3 * i for i in range(n)]}); G['scenes'][0]['nodes'] = [0, 1]
@@ -179,7 +184,7 @@ def puffs(out):
 
 
 # --- hair that hangs: locs, and box braids
-GOLD = (.50, .20, .035)
+GOLD = (.50, .20, .035); NAP = 'Fuzz.1 Hair yarn'
 class Swing:
     """A ring of little bones the hair hangs from, two to a place and a mark at the tip. The game turns them (core/hair-sway.js).
     On the head the hair keeps still. Below ABOVE it goes with the first, and below BEND with the second."""
@@ -360,5 +365,52 @@ def crop(out):
     print(len(p), 'curls and', len(fill), 'small'); finish(ropes, u, K.all, out, 2400, 'crop', deep=1.9, sink=lambda v: np.interp(np.linalg.norm(v - K.C, axis=1) - np.linalg.norm(K.on(v - K.C)[0] - K.C, axis=1) - np.interp(inside(v), [0, .05, .14], [.004, .026, .046]), [-.016, .026], [.24, 1.15]), thin=.00042, joints=5, long=(.012, .034), lift=.34, curly=1.2, roots=(o, w, way, rng.uniform(.10, .45, len(k))))
 
 
+# --- hair clipped so short it's a nap on the scalp: the fade's sides, and the shaved head (CH-11, page 2)
+CROP = lambda w: np.interp(w, [0, 18, 32, 43, 51, 58, 66, 76, 90, 97, 103, 112, 125, 180], [1.640, 1.630, 1.590, 1.525, 1.445, 1.375, 1.360, 1.395, 1.405, 1.390, 1.270, 1.170, 1.125, 1.105])          # the crop's hairline
+def hairline(edge):
+    """How far in from a hairline a point is, less than nothing outside it. edge: its height at each way round the head."""
+    W = np.linspace(0, 180, 181); E = edge(W)
+    def inside(p): w = np.abs(bearing(p)); d = p[:, 1] - edge(w); near = np.min(np.hypot(p[:, None, 1] - E, (w[:, None] - W) * .0066), 1); return np.where(d > 0, near, -near)
+    return inside
+def buzzed(K, thick, lift, faces):
+    """One layer of clipped wool following the scalp. thick: how closely it grows at each point, 0 to 1. The game draws it as fuzz, so it thins away to skin."""
+    m = K.m.subdivide() if len(K.m.faces) < 20000 else K.m; f = m.faces; t = thick(m.vertices); u = m.submesh([(t[f] > .004).any(1)], append=True, repair=False)
+    if len(u.faces) > faces: u = u.simplify_quadric_decimation(face_count=faces)
+    q, _, i = trimesh.proximity.closest_point(K.m, u.vertices); f = K.m.faces[i]; n = unit((K.n[f] * trimesh.triangles.points_to_barycentric(K.m.vertices[f], q)[..., None]).sum(1)); t = thick(q); v = q + n * (.0022 + lift * t)[:, None]; w = np.radians(bearing(q)); k = 2 * np.pi * .44
+    # the picture wraps round from the crown, flat enough on top that it never pinches to a point
+    d = unit(q - K.C); a = np.arccos(np.clip(d[:, 1], -1, 1)); uv = np.stack([np.sin(w) * a, np.cos(w) * a], 1) * .46 / .16
+    return (NAP, v, n, u.faces, uv, np.c_[1 - (1 - np.clip(t / .6, 0, 1))[:, None] * [0, .16, .30], t], np.full(len(v), np.nan))
+
+
+def fade(out):
+    """The crop's coils on top, and clipped wool below them that thins to skin above the ears and at the nape."""
+    K = Skull(); ropes = Piece()
+    edge = lambda w: np.interp(w, [0, 18, 32, 43, 52, 62, 76, 92, 110, 130, 150, 180], [1.640, 1.632, 1.606, 1.578, 1.560, 1.545, 1.520, 1.486, 1.440, 1.385, 1.345, 1.325]); inside = hairline(edge); low = hairline(lambda w: CROP(w) + np.interp(w, [0, 40, 60, 95, 110, 180], [0, 0, .012, .020, .012, .010]))
+    p, n = scatter(K.m, .0405, 7); d = inside(p); ok = d > .006; near = cKDTree(p[ok]); ok[ok] = [len(i) > 3 for i in near.query_ball_point(p[ok], .062)]; p, n, d = p[ok], n[ok], d[ok]; rise = np.interp(d, [0, .05, .14], [.010, .036, .064]); lump = .009 * np.sin(p[:, 0] * 19 + 1) * np.sin(p[:, 1] * 21) * np.sin(p[:, 2] * 18 + 2)
+    for q, w, u, e in zip(p, n, rise + lump, d): r = np.interp(e, [0, .05, .12], [.0134, .0160, .0174]) * rng.uniform(.88, 1.13); curl(ropes, q + w * (u + r * rng.uniform(-.75, .95)), unit(w + rng.normal(0, .22, 3)), r, rng.uniform(1.02, 1.28), rng.uniform(1.35, 1.6), 9, 15, 1.0, ends=SHUT)
+    g, w0 = scatter(K.m, .021, 8); e = inside(g); ok = e > .010; g, w0, e = g[ok], w0[ok], e[ok]; full = list(p); fill = []
+    for q, w, i in zip(g, w0, e):
+        if np.min(np.linalg.norm(np.array(full) - q, axis=1)) > .0285: full.append(q); fill.append((q, w, i))
+    for q, w, i in fill: a = np.interp(i, [0, .05, .14], [.007, .026, .046]); curl(ropes, q + w * a, unit(w + rng.normal(0, .22, 3)), .0125 * rng.uniform(.9, 1.1), 1.1, 1.3, 7, 10, 1.0, ends=SHUT)
+    f = K.m.faces; e = inside(K.m.vertices); u = K.m.submesh([(e[f] > .022).all(1)], append=True, repair=False); u.vertices = u.vertices + u.vertex_normals * np.interp(inside(u.vertices), [.022, .06, .14], [.001, .014, .032])[:, None]
+    # thickest where it meets the coils, gone by the crop's own hairline. In front of the temple it stops short and square
+    def thick(q): a, b = -inside(q), low(q); way = np.abs(bearing(q)); k = np.clip(b / np.maximum(a + b, 1e-4), 0, 1); return np.where(a < -.10, 0, np.where(a < 0, 1, k ** .85)) * np.clip(b / .016, 0, 1) * np.clip((way - 36) / 5, 0, 1)
+    nap = buzzed(K, thick, .0082, 5000)
+    # short hairs: along the coils' edge, and scattered down through the nap, fewer and fewer
+    a, m = trimesh.sample.sample_surface(K.m, 90000, seed=9); e, t = inside(a), thick(a); r = rng.random(len(a)); k = np.flatnonzero(((e > -.006) & (e < .018) & (r < .16)) | ((e <= 0) & (r < .13 * t))); o = a[k]; w = K.m.face_normals[m[k]]; down = unit(np.cross(np.cross(w, [0, -1., 0]), w)); way = unit(unit(np.cross(w, unit(rng.normal(size=(len(k), 3))))) * .8 + down * .6) * rng.uniform(.006, .013, len(k))[:, None]
+    print(len(p), 'curls,', len(fill), 'small and', len(k), 'short hairs'); finish(ropes, u, K.all, out, 1900, 'fade', deep=1.9, sink=lambda v: np.interp(np.linalg.norm(v - K.C, axis=1) - np.linalg.norm(K.on(v - K.C)[0] - K.C, axis=1) - np.interp(inside(v), [0, .05, .14], [.004, .028, .050]), [-.016, .026], [.24, 1.15]), thin=.00042, joints=5, long=(.012, .034), lift=.34, curly=1.2, roots=(o + w * .003, w, way, rng.uniform(.25, .6, len(k))), nap=nap)
+
+
+def shaved(out):
+    """Clipped wool all over, the same length everywhere, with a round, soft hairline. The lining sits just under the skin: nobody sees it, and it casts the head's shadow."""
+    K = Skull(); low = hairline(lambda w: np.interp(w, [0, 20, 35, 47, 58, 68, 80, 92, 102, 112, 125, 145, 180], [1.640, 1.626, 1.580, 1.522, 1.466, 1.432, 1.424, 1.412, 1.345, 1.255, 1.180, 1.132, 1.118]))
+    thick = lambda q: np.clip(low(q) / .078, 0, 1) ** .8 * .96; nap = buzzed(K, thick, .0090, 7000)
+    cap = K.m.submesh([(low(K.m.vertices)[K.m.faces] > .02).all(1)], append=True, repair=False).simplify_quadric_decimation(face_count=700); cap.vertices = cap.vertices - cap.vertex_normals * .012; cu = np.stack([cap.vertices @ [1, .6, 0], cap.vertices @ [0, .5, 1]], 1) / [wool.LONG, wool.WIDE]
+    # single hairs standing in the nap, more of them where it's thick, so the edge of the head is velvet and not plastic
+    a, m = trimesh.sample.sample_surface(K.m, 60000, seed=9); t = thick(a); k = np.flatnonzero(rng.random(len(a)) < .085 * np.clip(t * 1.3 + .12 * (t > 0), 0, 1)); o = a[k]; w = K.m.face_normals[m[k]]; c = len(k); lie = unit(np.cross(w, unit(rng.normal(size=(c, 3))))); L = rng.uniform(.006, .013, c)[:, None]; side = np.cross(w, lie) * .00042
+    q = [o + w * .006, o + lie * L * .55 + w * (.0095 + L * .08), o + lie * L + w * (.0102 + L * .22)]; V = np.vstack([q[0] + side, q[0] - side, q[1] + side * .8, q[1] - side * .8, q[2]]); b = np.arange(c); F = np.vstack([np.stack([b + i * c for i in h], 1) for h in ((0, 1, 2), (1, 3, 2), (2, 3, 4))])
+    write(out, 'shaved', [('Hair yarn', cap.vertices, cap.vertex_normals, cap.faces, cu, np.ones(len(cap.vertices)), np.zeros(len(cap.vertices))), nap, ('Loose wool', V, np.tile(w, (5, 1)), F, None, np.tile(rng.uniform(.75, 1, c), 5), np.zeros(len(V)))], None, None); print('shaved lining', len(cap.faces), 'nap', len(nap[3]), 'hairs', len(F), 'triangles')
+
+
 if __name__ == '__main__':
-    {'afro': afro, 'puffs': puffs, 'locs': locs, 'braids': braids, 'cornrows': cornrows, 'crop': crop}[sys.argv[1]](sys.argv[2])
+    {'afro': afro, 'puffs': puffs, 'locs': locs, 'braids': braids, 'cornrows': cornrows, 'crop': crop, 'fade': fade, 'shaved': shaved}[sys.argv[1]](sys.argv[2])

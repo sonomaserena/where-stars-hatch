@@ -129,6 +129,22 @@
       "note": "The light copy (D-172), page 1. Accepted by Serena, December 28, 2026, beside the sheet: \"Put them in game as they are if the triangles or whatever aren't too much.\" Side by side in experiments/player-yarn/look-crop.jpg. Thinned a little further after she saw it, for the triangles: the same at every distance but the closest pinch. Known differences: smoother close up, and less light and dark between the coils."
     },
     {
+      "id": "player-hair-fade",
+      "model": "assets/residents/light/player-hair-fade.glb",
+      "sha256": "21feb47ff35920a407c2ac838f85b01e8c3646a40fe06f2ef8b2834f10bcd475",
+      "target": "concept-art/wardrobe/CH-11-collection-r01-page-2.png",
+      "state": "unchecked",
+      "note": "CH-11 page 2 (2.18, D-177), December 29, 2026. Waiting for Serena on her iPhone. Beside the sheet in experiments/player-yarn/look-fade.jpg. The sheet gives one view, so the front and back are our reading. The coils are the crop's, so they look smoother close up than the sheet's."
+    },
+    {
+      "id": "player-hair-shaved",
+      "model": "assets/residents/light/player-hair-shaved.glb",
+      "sha256": "0c14476a343b350db6237beb4e6b24735e775ccd90ca54aa43dbb1600547ffd8",
+      "target": "concept-art/wardrobe/CH-11-collection-r01-page-2.png",
+      "state": "unchecked",
+      "note": "CH-11 page 2 (2.18, D-177), December 29, 2026. Waiting for Serena on her iPhone. Beside the sheet in experiments/player-yarn/look-shaved.jpg. The sheet's buzz is nearly skin-coloured. Ours takes the dye, as her brief asks, so it shows more."
+    },
+    {
       "id": "player-hair-curls",
       "model": "assets/residents/light/player-hair-curls.glb",
       "sha256": "58ee7120fa2d8ff35ccf8545f567a74274a00327fbfab36c4bcbd12e0582e288",

@@ -62,6 +62,8 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'player-scalp-skin': ['player-scalp-skin.bin', '060205f664a3c03d47915536c3be9794073eef71c06fa3b402b9cd53c0cad516'],      // the whole head, for all hair (D-172)
   'player-hair-cornrows': ['light/player-hair-cornrows.glb', '7eb9b8d3a923aead78f02b3ba99d3c3e8d44d4dfc0c09258e40ac6a607f031fc'], 'player-hair-cornrows-shade': ['light/player-hair-cornrows-shade.bin', '6187d4fe95b7d7af9cf603ab77add96226190e6ee92657d65853dbddf99711ac'],
   'player-hair-crop': ['light/player-hair-crop.glb', '762fdcd3a62315a23af7a98ba764f86a0a145a76ca902ee2a577dc21de4956f0'], 'player-hair-crop-shade': ['light/player-hair-crop-shade.bin', 'ae062991b361fa773497e23883369e35db31f507ce4b8c3c7a6d5ba755dd92d4'],
+  'player-hair-fade': ['light/player-hair-fade.glb', '21feb47ff35920a407c2ac838f85b01e8c3646a40fe06f2ef8b2834f10bcd475'], 'player-hair-fade-shade': ['light/player-hair-fade-shade.bin', 'dcf4e6f977105a14fbde111ffafb4827890977cdbf773a1c91c4b0527dfe008e'],
+  'player-hair-shaved': ['light/player-hair-shaved.glb', '0c14476a343b350db6237beb4e6b24735e775ccd90ca54aa43dbb1600547ffd8'], 'player-hair-shaved-shade': ['light/player-hair-shaved-shade.bin', '1f24c174b9579f061b22cdc01977ea092fec08329c8162a9d042af54ed8104e7'],
   'player-hair-curls': ['light/player-hair-curls.glb', '58ee7120fa2d8ff35ccf8545f567a74274a00327fbfab36c4bcbd12e0582e288'],
   'player-hair-curls-shade': ['light/player-hair-curls-shade.bin', '4e2de61c62bdb82ec3d17ef39d8f4f7a16df85585f0fd4e2ddbf09f5f5a419c3'],
   'player-hair-waves': ['light/player-hair-waves.glb', '8fc72e0755265a42ae5aa118899487cd1f9229c5cdc440d10f336cc98b489940'],

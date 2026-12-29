@@ -4,7 +4,7 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 [Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Done**: all four jobs are accepted. Serena confirmed this body in her private garden. The hair goes on in [2.18](#218--the-first-twelve-hairstyles). [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Both builds load the lavender player directly (D-176). Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** No checklist is waiting: the hair changes one is retired and `FEATURE` in `game/src/core/live-tests.js` is `null`. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
+**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** **The new hair** is waiting for Serena (D-177), in `FEATURE` in `game/src/core/live-tests.js`. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
 
 **Locks for all four jobs, and for 2.18** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
@@ -114,6 +114,8 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 
 **Accepted on iPhone Safari (D-176), December 29, 2026.** All 11 hairstyles swap cleanly in place, with no refreshes, no missing yarn and smooth movement. Long straight has Serena's final approval. The buns come from `cd game && node tools/buns.mjs && node tools/bake-light.mjs player-hair-buns`, which extracts the CH-10 hair from the light model in Head coordinates.
 
-**The live build** still shows the retired Hair changes button until the next game deploy. The commit that retired it skips CI on purpose.
+**Fade, shaved head and five dyes: to try ([D-177](decisions.md#d-177--fade-shaved-head-and-five-more-dyes)).** In the Test room, **Test the new hair**. Numbers, checks and differences are in the decision.
 
-**After that:** fade and shaved head (which use the same scalp), and the other six of the nine colours.
+- **To remake:** `hair.py fade` or `shaved`, `pack.mjs`, then `cd game && node tools/bake-light.mjs player-hair-fade`. Put the new hashes in `game/build.mjs` and `design/looks.json`.
+- **Game code:** `NAP_THINS`, `hollowed` and `hollowFor` in `render/player-hair.js`. Dyes in `core/you.js`.
+- **When she accepts:** set `FEATURE` to `null`, record her words in D-177, and mark 2.18 **Done**.

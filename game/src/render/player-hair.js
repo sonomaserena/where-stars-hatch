@@ -4,6 +4,7 @@ import { glowFor } from './felt-yarn.js';
 import { createSway, solidsFrom } from '../core/hair-sway.js';
 
 const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+const NAP = 'Fuzz.1 Hair yarn';      // clipped wool: the fade's sides and the shaved head. It thins away to skin in its own points
 const buns = new WeakSet();
 const apart = new WeakSet();      // the wool of a style made on its own, not the buns. Kept by material, because the game swaps the pieces for new ones as you arrive
 const pieces = e => e.findComponents('render').flatMap(r => r.meshInstances.map(mi => ({ mi, m: mi.material, who: r.entity.name })));
@@ -16,8 +17,26 @@ export function wearHair(wool, body, resource) {
     apart.add(m);
     if (m.name === 'Hair yarn') { m.diffuseVertexColor = false; m.aoVertexColor = true; m.aoVertexColorChannel = 'r'; }
   }
-  wool.dress(hair); body.findByName('Head').addChild(hair); return hair;
+  wool.dress(hair); for (const { m } of pieces(hair)) hollowed(m);
+  body.findByName('Head').addChild(hair); return hair;
 }
+
+// What the gaps in the yarn turn to is written into the shader as a warm brown, which leaves pale dyes looking muddy. The same brown is
+// made a number here, before the hair is first drawn, so a dye can lean it toward its own colour without a new shader
+const NAP_THINS = `uniform float material_opacity;
+uniform float material_alphaDitherScale;
+void getOpacity() {
+  float t = clamp(vVertexColor.a, 0.0, 1.0), first = texture2DBias({STD_OPACITY_TEXTURE_NAME}, {STD_OPACITY_TEXTURE_UV}, {STD_TEXTURE_BIAS}).{STD_OPACITY_TEXTURE_CHANNEL};
+  dAlpha = clamp((1.3 * t - 0.15 - first) / 0.5 + 0.5, 0.0, 1.0) * clamp(t * 8.0, 0.0, 1.0);
+}`;      // clipped wool thins hair by hair. Alpha alone has four steps on a phone, and they showed as rings round the head
+const HOLLOW = /vec3\(([\d.]+), ?([\d.]+), ?([\d.]+)\)/, warm = new WeakMap();
+function hollowed(m) {
+  if (m.name === NAP) { m.getShaderChunks('glsl').set('opacityPS', NAP_THINS); m.shaderChunksVersion = '2.24'; m.update(); return; }
+  const chunks = m.getShaderChunks?.('glsl'), code = chunks?.get('aoDiffuseOccPS'), was = code && HOLLOW.exec(code); if (!was || warm.has(m)) return;
+  chunks.set('aoDiffuseOccPS', 'uniform vec3 uHollow;\n' + code.replace(HOLLOW, 'uHollow')); warm.set(m, was.slice(1).map(Number)); m.setParameter('uHollow', warm.get(m)); m.update();
+}
+/** shade: which way a dye's gaps lean, as deep as they always were. Without one they're the brown they've always been. */
+export const hollowFor = (brown, shade) => shade ? shade.map(x => x * lum(brown) / lum(shade)) : brown;
 
 /** For a style that hangs: moves its bones, once a frame, after the body has its pose. Null for one that doesn't. size: how big they stand
  *  now, because the swing is worked out at the model's own size. still: motion is reduced, so it hangs without swinging. */
@@ -34,13 +53,15 @@ export function swayHair(pc, body, hair) {
 
 /** Dyes the hair, the loose wool lying in it and the brows. yarn: the colour the wool takes, in linear light.
  *  asMade: the buns go back to their own. Always worked out from how each was made, never from the last dye. */
-export function dyeHair(pc, body, { yarn, brow, asMade }) {
+export function dyeHair(pc, body, { yarn, brow, asMade, shade }) {
   for (const { mi, m, who } of pieces(body)) {
+    if (warm.has(m)) m.setParameter('uHollow', hollowFor(warm.get(m), shade));
     if (/^Brow/.test(who)) repaint(pc, mi, brow);
     else if (m.name === 'Hair yarn') {
       const was = made(m), bun = !apart.has(m), own = bun && asMade, c = own ? was.linear : bun ? was.linear.map((x, i) => x * yarn[i] / BUNS[i]) : yarn, glow = own ? was.sheen : glowFor('hair', c);
       m.diffuse = new pc.Color(...c.map(x => x ** (1 / 2.2))); m.sheen = new pc.Color(...glow); m.update();
-    } else if (m.name === 'Loose wool' && apart.has(m)) { m.diffuse = new pc.Color(...loose(yarn).map(x => x ** (1 / 2.2))); m.update(); }
+    } else if (m.name === NAP && apart.has(m)) { m.diffuse = new pc.Color(...yarn.map(x => x ** (1 / 2.2))); m.sheen = new pc.Color(...glowFor('hair', yarn).map(x => x * 0.35)); m.update(); }      // a full glow turns ashy where it thins over skin
+    else if (m.name === 'Loose wool' && apart.has(m)) { m.diffuse = new pc.Color(...loose(yarn).map(x => x ** (1 / 2.2))); m.update(); }
     else if (buns.has(m) && m.name === 'Loose wool') repaint(pc, mi, !asMade && loose(yarn));
   }
 }

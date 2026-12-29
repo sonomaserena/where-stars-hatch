@@ -1679,7 +1679,7 @@ Keep one current checklist. Give each step its starting choices, view and one sh
 
 **December 27, 2026. Founder direction.** Serena approved [getting dressed](#d-163--getting-dressed-before-the-egg) and asked whether the plan included making "all the hairs and stuff for the player to select from". It didn't: only the Full Afro and Afro puffs had a place, in 2.3. Nothing here is built.
 
-- **Her approved sheets are the list:** [thirty-six hairstyles, nine colours, eighteen outfits and the rest](game-design.md#hair-and-clothes-to-choose-from).
+- **Her approved sheets are the list:** [thirty-six hairstyles, eighteen outfits and the rest](game-design.md#hair-and-clothes-to-choose-from).
 - **Hair in two parts.** Twelve styles come with getting dressed (2.18) and the other twenty-four after (3.13). All of it is in before strangers play. Half of the first twelve are Afro-textured styles, so that hair is never the part that comes later.
 - **Clothes in two parts.** Six outfits (2.19), then twelve with the shoes, accessories and capes (3.13).
 - **Skin, hair and hair colour are never sold.** Being able to look like yourself isn't an extra. Paid clothes, if there are any, come on top of these.
@@ -1788,3 +1788,25 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 **2.3 and 2.18, December 29, 2026.** Serena asked to remove the green sweater doll completely and keep the garden open through hair changes. Both builds start with the lavender player. The neighbours appear when their own models arrive. Authoring keeps only the shared skeleton and five movements in `experiments/resident-rigs/motion.glb`.
 
 Two buns is now a separate piece. All eleven styles share the full scalp and the same body. The eight accepted lighter models and their shadow files are unchanged. **Accepted.** Serena checked the live build on iPhone Safari, December 29, 2026: all 11 hairstyles swap cleanly in place, with no refreshes, no missing yarn and smooth movement. She gave her final approval for long straight and for the hair-swap and old-doll cleanup. The Hair changes checklist is retired.
+
+## D-177 · Fade, shaved head and five more dyes
+
+**2.18, December 29, 2026. To try.** From Serena's build packet, which asked for these in the private build before her approval. CH-11 leads for the cuts, the shaved texture and the yarn colours. [Fade](../experiments/player-yarn/look-fade.jpg), [shaved head](../experiments/player-yarn/look-shaved.jpg) and [the five dyes in sun and shade](../experiments/player-yarn/game-new-dyes.jpg).
+
+**Eight colours, not nine.** Honey brown, dark brown and natural black stay as they were. Auburn, honey blonde, silver, lilac and rose join them. This replaces the nine from CH-14.
+
+| | Triangles | Hair file | Shadow file |
+| --- | --- | --- | --- |
+| Short coily crop | 46,236 | 448,304 B | 19,220 B |
+| Fade | 41,215 | 448,748 B | 15,368 B |
+| Shaved head | 14,314 | 144,272 B | 452 B |
+
+Fade's hair file is 444 bytes over crop's. With its shadow it's 3,408 under.
+
+- **Clipped wool.** Both wear the whole scalp (D-172) under a thin layer of short hairs that thins hair by hair toward the skin. The fade puts the crop's coils on top.
+- **Dyes are set in the garden, not the studio.** The jumper goes from plum in shade to powder pink in sun, and hair shifts as far. The first silver looked steel blue there and the first lilac indigo.
+- **Gaps between strands** can now lean toward the dye, so a pale one doesn't go muddy brown. They stay as deep as before. The three old dyes don't use it, and `felt-yarn.js` is unchanged.
+- **Different from the sheet:** its shaved head is close to skin colour. Ours is a visible buzz that takes the dye, as the packet asks.
+- **Checked:** all 13 styles in all 8 colours, changed live in the hosted build in Chromium: 104 of 104, no reload, no errors, no missing yarn. Shaved head on all eight skins at noon. **Not checked:** a real iPhone, speed, the new dyes at dusk and night.
+- **Watch:** the single-page build is about 8 KB under its 16 MiB limit. The next hairstyle won't fit without making room.
+- **Way back:** nothing saved changes. Revert the commit and an unknown style falls back to the buns.

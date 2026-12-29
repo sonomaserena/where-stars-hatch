@@ -13,6 +13,7 @@ export const toneOf = key => (SKINS.find(s => s.key === key) || SKINS[0]).tone;
 export const HAIR = [{ key: 'buns', label: 'Two buns', file: 'player-hair-buns' }, { key: 'afro', label: 'Full Afro', file: 'player-hair-afro' }, { key: 'puffs', label: 'Afro puffs', file: 'player-hair-puffs' },
   { key: 'locs', label: 'Locs', file: 'player-hair-locs' }, { key: 'braids', label: 'Box braids', file: 'player-hair-braids' },
   { key: 'cornrows', label: 'Cornrows', file: 'player-hair-cornrows' }, { key: 'crop', label: 'Short coily crop', file: 'player-hair-crop' },
+  { key: 'fade', label: 'Fade', file: 'player-hair-fade' }, { key: 'shaved', label: 'Shaved head', file: 'player-hair-shaved' },
   { key: 'curls', label: 'Loose curls', file: 'player-hair-curls' }, { key: 'waves', label: 'Soft waves', file: 'player-hair-waves' },
   { key: 'straight', label: 'Long straight', file: 'player-hair-straight' },
   { key: 'bob', label: 'Bob', file: 'player-hair-bob' }];
@@ -22,6 +23,12 @@ export const HAIR_COLOURS = [
   { key: 'honey', label: 'Honey brown', asMade: true, yarn: [0.93, 0.50, 0.28], brow: [0.075, 0.036, 0.020] },
   { key: 'dark-brown', label: 'Dark brown', yarn: [0.235, 0.121, 0.074], brow: [0.075, 0.036, 0.020] },
   { key: 'natural-black', label: 'Natural black', yarn: [0.092, 0.090, 0.096], brow: [0.034, 0.022, 0.018] },
+  // CH-11's other five, fitted to its yarn balls in the garden's noon, where the jumper goes from plum in shade to powder pink in sun. shade: which way the gaps between the strands lean, or a pale dye goes muddy
+  { key: 'auburn', label: 'Auburn', yarn: [0.88, 0.29, 0.135], brow: [0.095, 0.028, 0.013] },
+  { key: 'honey-blonde', label: 'Honey blonde', yarn: [2.6, 1.4, 0.54], brow: [0.092, 0.032, 0.010], shade: [0.62, 0.40, 0.20] },
+  { key: 'silver', label: 'Silver', yarn: [1.5, 1.52, 1.66], brow: [0.042, 0.044, 0.053], shade: [0.45, 0.46, 0.50] },
+  { key: 'lilac', label: 'Lilac', yarn: [1.45, 1.05, 1.68], brow: [0.080, 0.024, 0.088], shade: [0.48, 0.35, 0.52] },
+  { key: 'rose', label: 'Rose', yarn: [2.3, 0.95, 1.08], brow: [0.105, 0.026, 0.026], shade: [0.60, 0.34, 0.34] },
 ];
 export const hairOf = key => HAIR.find(h => h.key === key) || HAIR[0];
 export const hairColourOf = key => HAIR_COLOURS.find(c => c.key === key) || HAIR_COLOURS[0];

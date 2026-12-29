@@ -3,12 +3,12 @@ name: make-hair
 description: "Make, refine or review a Where Stars Hatch player's yarn hairstyle against an approved sheet, from a grey lock through phone thinning, Serena's approval and Test room checks."
 license: Founder-owned; all rights reserved
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Make hair
 
-Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for approvals. Use the [workbench](../../experiments/player-yarn/README.md#make-a-style) for commands. **Fades and shaved heads are untested. Long straight and the bob are approved.**
+Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for approvals. Use the [workbench](../../experiments/player-yarn/README.md#make-a-style) for commands. **Long straight and the bob are approved. Fade and shaved head wait for Serena.**
 
 1. Study the approved sheet. Trace one lock from root to tip, the parting and the outside edge. CH-11 gives one angle. Say which views you inferred.
 2. Make **one grey lock**. Put it beside a close crop at the same angle and size. Follow each turn by eye. Fix the path before repeating it.
@@ -45,6 +45,14 @@ From the [bob](../../experiments/player-yarn/look-bob.jpg) and [long straight](.
 - **A tucked lock is its own piece.** Gather the sheet's front edge back over the rim of the ear and lay one tapering lock, with a finer one closing in on it, along that edge. Bring the face strands right up to the front of the ear. Put darker strands below the ear. Keep the lock still while the rest swings. A whole ear needs the whole scalp (`scalp: true`).
 - **Bend over a longer stretch.** The usual swing makes an elbow in a straight strand when you kneel. `Ease` in `comb.py` spreads it.
 - **Check for daylight in green.** The clean-up step drops wool it thinks is hidden and leaves pinholes. `hold` keeps it. Run `leaks.py`, and look from below at the parting and while kneeling.
+
+## Clipped hair and dyes
+
+From the [fade](../../experiments/player-yarn/look-fade.jpg) and [shaved head](../../experiments/player-yarn/look-shaved.jpg), waiting for approval ([D-177](../../design/decisions.md#d-177--fade-shaved-head-and-five-more-dyes)).
+
+- **Thin it hair by hair.** Fading the whole layer shows as rings round the head, since a phone has only four steps of see-through.
+- **Run the short hairs on under the coils,** or skin shows in pinholes where the two meet. Bring the glow down, or the thin edge turns ashy.
+- **Choose dyes in the garden at noon,** from the shaded side and the sunny side. Studio light hid a steel-blue silver and an indigo lilac.
 
 ## Earlier builds
 

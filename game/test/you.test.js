@@ -1,5 +1,5 @@
 // The player's new body (D-148): the game's copy of its colours, and who gets to see it.
-import { wearHair, dyeHair } from '../src/render/player-hair.js';
+import { wearHair, dyeHair, hollowFor } from '../src/render/player-hair.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -109,11 +109,23 @@ test('the body for the new styles is yours without the buns: same bones, movemen
   assert.deepEqual(bare.nodes.map(n => [n.name, n.translation]), own.nodes.map(n => [n.name, n.translation])); assert.deepEqual(bare.animations.map(a => a.name), own.animations.map(a => a.name));
   assert.deepEqual(kinds(bare), kinds(own).map(m => m.filter(x => x !== 'Hair yarn')));
   for (const s of ['afro', 'puffs', 'cornrows', 'crop', 'curls', 'waves', 'straight', 'bob']) assert.deepEqual(glb(`player-hair-${s}.glb`).materials.map(m => m.name), ['Hair yarn', 'Loose wool']);
+  for (const s of ['fade', 'shaved']) assert.deepEqual(glb(`player-hair-${s}.glb`).materials.map(m => m.name), ['Hair yarn', 'Fuzz.1 Hair yarn', 'Loose wool'], 'clipped wool, which thins to skin');
   for (const s of ['locs', 'braids']) { const g = glb(`player-hair-${s}.glb`); assert.deepEqual(g.materials.map(m => m.name), ['Hair yarn', 'Loose wool', 'Thread']); assert.equal(g.skins[0].joints.length, 34, 'eleven places round the head, three marks each'); }
 });
-test('every hair colour is darker than the last, and dark hair stays well below Deep skin', () => {
+test('each of the first three hair colours is darker than the last, and dark hair stays well below Deep skin', () => {
   const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], l = YOU.HAIR_COLOURS.map(c => lum(c.yarn)); assert.ok(l[0] > l[1] && l[1] > l[2]);
   for (const c of YOU.HAIR_COLOURS) assert.ok(lum(c.brow) < 0.5 * lum(YOU.toneOf('deep').map(x => x ** 2.2)), c.key);
+});
+test('the two clipped styles cost no more than the crop', () => {
+  const cost = s => { const g = glb(`light/player-hair-${s}.glb`), size = n => readFileSync(new URL(`../../assets/residents/light/player-hair-${s}${n}`, import.meta.url)).length; return [g.meshes.flatMap(m => m.primitives).reduce((t, p) => t + g.accessors[p.indices].count / 3, 0), size('.glb') + size('-shade.bin')]; }, crop = cost('crop');
+  for (const s of ['fade', 'shaved']) cost(s).forEach((x, i) => assert.ok(x <= crop[i], `${s} ${x}, crop ${crop[i]}`));
+});
+test('CH-11’s dyes are all here, their brows are darker than their yarn, and a pale dye leans the gaps without making them shallower', () => {
+  assert.equal(YOU.HAIR.length, 13); assert.deepEqual(YOU.HAIR_COLOURS.map(c => c.key), ['honey', 'dark-brown', 'natural-black', 'auburn', 'honey-blonde', 'silver', 'lilac', 'rose']);
+  assert.deepEqual(YOU.HAIR_COLOURS.slice(0, 3).map(c => c.yarn), [[0.93, 0.50, 0.28], [0.235, 0.121, 0.074], [0.092, 0.090, 0.096]]);
+  const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], brown = [0.56, 0.44, 0.34];
+  for (const c of YOU.HAIR_COLOURS) { assert.ok(lum(c.brow) < 0.45 * lum(c.yarn), c.key); assert.ok(Math.abs(lum(hollowFor(brown, c.shade)) - lum(brown)) < 1e-9); }
+  assert.equal(hollowFor(brown, undefined), brown, 'the first three keep the gaps they were accepted with');
 });
 test('a new dye on a style is only that dye, even after the game has swapped the hair’s pieces for new ones', () => {
   class Color { constructor(r, g, b) { Object.assign(this, { r, g, b }); } }

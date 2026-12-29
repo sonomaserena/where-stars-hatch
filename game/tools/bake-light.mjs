@@ -14,16 +14,18 @@ import { tmpdir } from 'node:os';
 import { packShade, fingerprint } from '../src/core/shade.js';
 
 const dir = new URL('../../assets/residents/', import.meta.url).pathname, out = dir + 'light/', weld = new URL('../../asset-foundry/felt-yarn-character/scripts/weld.py', import.meta.url).pathname;
-const MODELS = ['player', 'player-bare', 'player-hair-buns', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
+const MODELS = ['player', 'player-bare', 'player-hair-buns', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-fade', 'player-hair-shaved', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
 // how much of each cloth is kept, how far its surface may move as a share of its piece's size, and how much its roundness counts.
 // The fibres are what makes them wool, so they keep more of those too
 // Straight hair is sheets pressed into strands (experiments/player-yarn/straight/shell.py), so most of its length is flat enough to lose points.
 const SHELL = { 'Hair yarn': { ratio: 0.45, error: 0.002, turn: 0.35 }, 'Loose wool': { strands: 1 } };
-const NEAR = { 'player-hair-bob': SHELL, 'player-hair-straight': SHELL };
+// Clipped wool (hairs a millimetre long, on the scalp) is already as light as it goes, and its points hold how it thins, so every triangle stays
+const AS_IS = { ratio: 1, error: 0 }, NAP = { 'Fuzz.1 Hair yarn': AS_IS };
+const NEAR = { 'player-hair-bob': SHELL, 'player-hair-straight': SHELL, 'player-hair-fade': NAP, 'player-hair-shaved': { ...NAP, 'Hair yarn': AS_IS, 'Loose wool': { strands: 1 } } };
 // Curls, coils, plaits and locs (thinCurls, below). error, turn: the curls you see. glimpse: seen by less than this share of the outside, so only down
 // a gap, and roughed out by up to rough. gone: thrown away. The fuzz keeps the strands that show, and most of it where it softens a hairline. bend: how far a short hair may straighten
 const packed = (error, strands, turn = 0.5, bend = 0, rough = 0.014) => ({ 'Hair yarn': { ratio: 0.02, error, turn, glimpse: 0.15, rough, gone: 0.001 }, 'Loose wool': { strands, buried: 0.03, bend }, Thread: { ratio: 0.02, error: 0.006, turn: 0.3, glimpse: 0.15, rough: 0.01, gone: 0.004 } });
-const PACKED = Object.fromEntries(Object.entries({ afro: [0.006, 0.3], puffs: [0.006, 0.3], crop: [0.006, 0.8, 0.5, 0.002], cornrows: [0.0045, 0.8, 0.5, 0.002], braids: [0.007, 0.3], curls: [0.006, 1, 0.5, 0, 0.007], waves: [0.0035, 1, 0.5, 0, 0.005], locs: [0.0025, 0.7, 0.6, 0.0006] }).map(([s, r]) => ['player-hair-' + s, packed(...r)]));
+const PACKED = Object.fromEntries(Object.entries({ afro: [0.006, 0.3], puffs: [0.006, 0.3], crop: [0.006, 0.8, 0.5, 0.002], fade: [0.006, 0.8, 0.5, 0.002], cornrows: [0.0045, 0.8, 0.5, 0.002], braids: [0.007, 0.3], curls: [0.006, 1, 0.5, 0, 0.007], waves: [0.0035, 1, 0.5, 0, 0.005], locs: [0.0025, 0.7, 0.6, 0.0006] }).map(([s, r]) => ['player-hair-' + s, packed(...r)]));
 const KEEP = [[/^Loose wool/, { strands: 0.3 }], [/^Fuzz\.2|^Fuzz\.\d Skin/, { none: true }], [/^Fuzz\.1/, { ratio: 0.3, error: 0.01 }],
   [/yarn$/, { ratio: 0.2, error: 0.005, turn: 0.5 }], [/^(Knit|Ribbing)$/, { ratio: 0.4, error: 0.003, turn: 0.6 }], [/^(Cloth|Shoe|Sage|Boot) felt$/, { ratio: 0.4, error: 0.002, turn: 1 }]];
 // The three neighbours are all seams: one yarn turns into another halfway down a plait, and a rib is sewn to its knitting. Each cloth is thinned

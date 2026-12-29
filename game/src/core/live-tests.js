@@ -4,7 +4,20 @@ import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
-export const FEATURE = null;
+export const FEATURE = {
+  id: 'fade-shaved-dyes', title: 'The new hair', tab: 'You',
+  start: cleanChoices({ place: 'garden', family: 'bunny', weather: 'dry', light: 'noon', skin: 'deep', hair: 'fade', haircolour: 'natural-black' }),
+  steps: [
+    { title: 'Fade. Drag to see the front, a side and the back. Does it thin softly, with no gaps?', patch: { hair: 'fade', haircolour: 'natural-black', skin: 'deep' }, view: 'Face' },
+    { title: 'Shaved head, deepest skin. Soft and short all over?', patch: { hair: 'shaved', haircolour: 'natural-black', skin: 'deep' }, view: 'Face' },
+    { title: 'Shaved head, Very light skin. Any patches along the hairline?', patch: { hair: 'shaved', haircolour: 'dark-brown', skin: 'very-light' }, view: 'Face' },
+    { title: 'Auburn', patch: { hair: 'waves', haircolour: 'auburn', skin: 'very-light' }, view: 'Face' },
+    { title: 'Honey blonde. Lighter than Honey brown? Can you see the brows?', patch: { hair: 'crop', haircolour: 'honey-blonde', skin: 'very-light' }, view: 'Face' },
+    { title: 'Silver. Can you still see each coil in the sun?', patch: { hair: 'crop', haircolour: 'silver', skin: 'very-light' }, view: 'Face' },
+    { title: 'Rose', patch: { hair: 'fade', haircolour: 'rose', skin: 'very-light' }, view: 'Face' },
+    { title: 'Lilac, long. Does it stand apart from the jumper?', patch: { hair: 'straight', haircolour: 'lilac', skin: 'very-light' }, view: 'Body' },
+  ],
+};
 export const FOLK = {
   juniper: ['Juniper', 'orchard', 'juniperface'], gardener: ['Gardener', 'moongarden', 'gardenerface'],
   angler: ['Angler', 'dock'], frog: ['Pond frog', 'dock'], bird: ['Mrs. Birdsong', 'hill'], button: ['Button', 'hill'],

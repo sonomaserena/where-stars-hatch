@@ -33,3 +33,8 @@ def pictures(kind=spun):
     h, a, deep, mean = kind(); a = np.maximum(blur(a, .8), 0); a = a / a.mean() * mean; warm = np.stack([a ** .92, a, a ** 1.06], -1)
     k = 2.4 * deep; dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k; n = np.stack([-dx, dy, np.ones_like(h)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
     return png(warm), png(n * .5 + .5)
+def nap():
+    """Clipped wool for a buzz cut, seen from above: light and dark in the colour, and in the alpha which hairs go first as it thins (0 last, 1
+    first), as many of each. NAP_THINS in player-hair.js reads it, so a fade goes to separate flecks and not to a wash."""
+    h, a, _, _ = loc(); r = np.random.default_rng(31); f, g = (q / q.std() for q in (blur(r.normal(size=(S, S)), w) for w in (1.6, 9))); h = (h - h.mean()) / h.std(); a = np.maximum(blur(a, .8), 0); a = (.42 + .58 * a / a.mean()) * .50 * (1 + .05 * g)
+    q = f + .35 * g - .9 * h; half = lambda x: x.reshape(S // 2, 2, S // 2, 2).mean((1, 3)); a, q = half(a), half(q); first = np.empty(q.size); first[np.argsort(q.ravel(), kind='stable')] = np.linspace(0, 1, q.size); first = first.reshape(q.shape); b = io.BytesIO(); Image.fromarray(np.round(np.clip(np.dstack([a ** .92, a, a ** 1.06, first]), 0, 1) * 255).astype('u1'), 'RGBA').save(b, 'PNG'); return b.getvalue()
