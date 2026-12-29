@@ -48,7 +48,7 @@
     },
     "runtime": {
       "status": "pass",
-      "note": "All 12 swap directions, shadow refresh and 14 Clothes test rows in Chromium. Serena approved game-9838414d0f on iPhone Safari. No phone measurements supplied.",
+      "note": "All 12 swap directions, shadow refresh and 14 Clothes test rows in Chromium. Serena approved game-9838414d0f on iPhone Safari. See experiments/player-outfits/phone-baseline.md for her report.",
       "evidence": [
         "design/handoff-player.md"
       ]
