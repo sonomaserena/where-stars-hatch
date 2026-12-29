@@ -83,7 +83,7 @@
     {
       "id": "player-hair-afro",
       "model": "assets/residents/light/player-hair-afro.glb",
-      "sha256": "f0a1d9857ee4f39a737cf45ff5f10d51185801decb5871667326143a3814cf57",
+      "sha256": "938ceac3f216293ee771d3943cd98777837f337c355cfcae8ce1d6800c137361",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. The Full Afro, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: right up close the sheet's wool is softer and frizzier, and the ropes show a few straight edges."
@@ -91,7 +91,7 @@
     {
       "id": "player-hair-puffs",
       "model": "assets/residents/light/player-hair-puffs.glb",
-      "sha256": "e46a4d7124cb6f547a55e70bbde52276d13da35a59e96031bb1cedfbcb0fff39",
+      "sha256": "355a944a07ab043c2ce57d2634e7cb2be440bc75759f57283403b4c8fd365068",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Afro puffs, page 1 (D-166). Serena, December 28, 2026: \"I've accepted the Full Afro and Afro puffs (Phase 2.3, Job 4) on my iPhone.\" Side by side in experiments/player-yarn/look.jpg. Known differences: as the Afro, and the sheet has more loose curls falling across the forehead."
@@ -99,7 +99,7 @@
     {
       "id": "player-hair-locs",
       "model": "assets/residents/light/player-hair-locs.glb",
-      "sha256": "8024b7efded93ed88079d3434d50eb578abb080e62e653ca80a731e8f2558663",
+      "sha256": "457f4965397573510dc6338d8310866eb2578e2aff2f799e05fc8f711d11d541",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Locs, page 1 (D-167). Accepted by Serena, December 28, 2026: \"I already saw the locs and braids and approve.\" Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: the sheet's stand a little further apart and flick out more at the back, and its gold is metal where this is thread."
@@ -107,7 +107,7 @@
     {
       "id": "player-hair-braids",
       "model": "assets/residents/light/player-hair-braids.glb",
-      "sha256": "ac9ad7d4c87517bb818882250eea97006a5237ece1c8d94cb958054ff14255d5",
+      "sha256": "246ccbcef7e185ec5779d816eeae91e6c192f839278d904d4b0c26b83fac9d2d",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "The light copy (D-171), December 28, 2026. Serena couldn't tell it from the full one in the walking pictures and said yes to the swap. The full model stays in assets/residents. Box braids, page 1 (D-167). Accepted by Serena, December 28, 2026: \"I already saw the locs and braids and approve.\" Side by side in experiments/player-yarn/look-locs-braids.jpg. Known differences: an ear shows between the sheet's braids, and its gold is metal where this is thread."
@@ -115,7 +115,7 @@
     {
       "id": "player-hair-cornrows",
       "model": "assets/residents/light/player-hair-cornrows.glb",
-      "sha256": "62d80805b3f2cccddb2d84aa0dde175914dfce9ecd8990a5d05e06ecb0b51f76",
+      "sha256": "7eb9b8d3a923aead78f02b3ba99d3c3e8d44d4dfc0c09258e40ac6a607f031fc",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "Closer cornrows (D-172), CH-11 page 1. Serena, December 28, 2026: \"That did the trick! Approved\" See experiments/player-yarn/cornrows-review/comparison.jpg. The ends are blunter, the yarn smoother and the bun less visible at three-quarter."
@@ -123,7 +123,7 @@
     {
       "id": "player-hair-crop",
       "model": "assets/residents/light/player-hair-crop.glb",
-      "sha256": "7894088d79ef689188a2869226ad3f79531efaefaefa5e8d3538785bab6197ff",
+      "sha256": "762fdcd3a62315a23af7a98ba764f86a0a145a76ca902ee2a577dc21de4956f0",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "The light copy (D-172), page 1. Accepted by Serena, December 28, 2026, beside the sheet: \"Put them in game as they are if the triangles or whatever aren't too much.\" Side by side in experiments/player-yarn/look-crop.jpg. Thinned a little further after she saw it, for the triangles: the same at every distance but the closest pinch. Known differences: smoother close up, and less light and dark between the coils."
@@ -131,7 +131,7 @@
     {
       "id": "player-hair-curls",
       "model": "assets/residents/light/player-hair-curls.glb",
-      "sha256": "85492ae583294a48cadd72491f9a08204f98c8be90c9b0204ade3ee80b228676",
+      "sha256": "58ee7120fa2d8ff35ccf8545f567a74274a00327fbfab36c4bcbd12e0582e288",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "Serena, December 28, 2026: \"I approve both the loose curls and the soft waves (the r02 pictures).\" See experiments/player-yarn/look-loose-curls-r02.jpg. Coils look angular at close range."
@@ -139,7 +139,7 @@
     {
       "id": "player-hair-waves",
       "model": "assets/residents/light/player-hair-waves.glb",
-      "sha256": "4919d107ba34e508f378be370dabfc85f0a45d89d1fc3abe803d4c50f3ceeaa1",
+      "sha256": "8fc72e0755265a42ae5aa118899487cd1f9229c5cdc440d10f336cc98b489940",
       "target": "concept-art/wardrobe/CH-11-collection-r01.png",
       "state": "matches",
       "note": "Serena, December 28, 2026: \"I approve both the loose curls and the soft waves (the r02 pictures).\" See experiments/player-yarn/look-soft-waves-r02.jpg. Added two short hidden strands on the left after approval to close the remaining pinholes."
@@ -157,8 +157,8 @@
       "model": "assets/residents/light/player-hair-bob.glb",
       "sha256": "d80bdee54b88a0359f311be93a54b2fc4f6fe56ab9c0425aedb8cf03288d5c39",
       "target": "concept-art/wardrobe/CH-11-collection-r01-page-2.png",
-      "state": "unchecked",
-      "note": "To try. Rebuilt as a shell on December 29, 2026, and in the Test room at her word: \"yes do the same for the Bob\". She has not said yes to the look yet. See experiments/player-yarn/look-bob.jpg."
+      "state": "matches",
+      "note": "Serena, December 29, 2026, after the bob beside CH-11 and in the game: \"Approved.\" Rebuilt as a shell at her word. Differs from the sheet: a slightly wider, higher opening in the fringe and squarer ends."
     },
     {
       "id": "angler",

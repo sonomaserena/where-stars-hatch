@@ -8,13 +8,13 @@ metadata:
 
 # Make hair
 
-Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for approvals. Use the [workbench](../../experiments/player-yarn/README.md#make-a-style) for commands. **Fades and shaved heads are untested. Long straight is approved. The bob is waiting.**
+Read [2.18](../../design/handoff-player.md#218--the-first-twelve-hairstyles) for approvals. Use the [workbench](../../experiments/player-yarn/README.md#make-a-style) for commands. **Fades and shaved heads are untested. Long straight and the bob are approved.**
 
 1. Study the approved sheet. Trace one lock from root to tip, the parting and the outside edge. CH-11 gives one angle. Say which views you inferred.
 2. Make **one grey lock**. Put it beside a close crop at the same angle and size. Follow each turn by eye. Fix the path before repeating it.
 3. Fill the head. Check the [grey shape](../../experiments/player-yarn/look-loose-curls-grey-r02.jpg) from back and side first, then front and three-quarter. The camera follows from behind. Look through gaps against a plain background.
 4. Add yarn, dye and shadow. Leave the dye alone when deepening recesses. Check bright outer turns against shaded inner strands.
-5. Thin a copy. Aim for about 80,000 triangles or fewer including wool. Recheck the outline, parting, tips and movement against clothing and hands.
+5. Thin a copy. Straight hair should land under 30,000 triangles including wool, coils and plaits under about 50,000. For coils, add a row to `PACKED` in `game/tools/bake-light.mjs`, which removes what nobody can see ([D-175](../../design/decisions.md#d-175--lighter-curls-coils-plaits-and-locs)). Keep the soft cap under the curls whole, and the short hairs at the hairline. Recheck the outline, parting, tips and movement against clothing and hands.
 6. Show Serena the sheet beside Deep and Light, front, side, back, three-quarter and close. Name the differences. **Wait for approval before integration.**
 7. Save the generator, full and light models, shade and studio changes. After approval, register the style, record her words and check the hosted Test room from front, side and back on both skins in every available dye.
 

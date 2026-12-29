@@ -64,17 +64,17 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   // the same body without the buns, and the styles made to go on it (D-166). Only the one being worn is asked for
   'resident-player-bare': ['light/player-bare.glb', '59a3316fa63019002a2ce7bfbf6f400f532c8935b691f6113303342b4693fa80'], 'resident-player-bare-shade': ['light/player-bare-shade.bin', '5d68063b4e45131a4c5058a8658feaa190677313cd11895f35a536f809b2b522'],
   'resident-player-bare-skin': ['light/player-bare-skin.bin', 'c0b9cbd439e71164d159e45cd4da9e502ef1e1b0f05efd1aa59ad5672171136c'],
-  'player-hair-afro': ['light/player-hair-afro.glb', 'f0a1d9857ee4f39a737cf45ff5f10d51185801decb5871667326143a3814cf57'], 'player-hair-afro-shade': ['light/player-hair-afro-shade.bin', '2edd5e3f2ffbe4e97e6a31c5c1be5e664637e6107bfaeb41a2ce80a27e04517f'],
-  'player-hair-puffs': ['light/player-hair-puffs.glb', 'e46a4d7124cb6f547a55e70bbde52276d13da35a59e96031bb1cedfbcb0fff39'], 'player-hair-puffs-shade': ['light/player-hair-puffs-shade.bin', '545b39d064dc0b2458e1bdaaaa431c89a5f473573a455b87ccda31772ba7f43c'],
-  'player-hair-locs': ['light/player-hair-locs.glb', '8024b7efded93ed88079d3434d50eb578abb080e62e653ca80a731e8f2558663'], 'player-hair-locs-shade': ['light/player-hair-locs-shade.bin', '24c49798afb54b972c48bc19e106073616b964b3aa6ff6b2812c2207ef5cab09'],      // 2.18
-  'player-hair-braids': ['light/player-hair-braids.glb', 'ac9ad7d4c87517bb818882250eea97006a5237ece1c8d94cb958054ff14255d5'], 'player-hair-braids-shade': ['light/player-hair-braids-shade.bin', '9a406e758aa916652cc30e523925cbc2cefcd5c43693d3d75fa715ec813976cf'],
+  'player-hair-afro': ['light/player-hair-afro.glb', '938ceac3f216293ee771d3943cd98777837f337c355cfcae8ce1d6800c137361'], 'player-hair-afro-shade': ['light/player-hair-afro-shade.bin', 'e8055e499e71d78f747eb8a88d28e5f43d4f44041afb24e655437df258133b93'],
+  'player-hair-puffs': ['light/player-hair-puffs.glb', '355a944a07ab043c2ce57d2634e7cb2be440bc75759f57283403b4c8fd365068'], 'player-hair-puffs-shade': ['light/player-hair-puffs-shade.bin', 'ac29598e8287af9b76864cb3e96bb5c938414962a9bc364b745e26fcc38b4bbe'],
+  'player-hair-locs': ['light/player-hair-locs.glb', '457f4965397573510dc6338d8310866eb2578e2aff2f799e05fc8f711d11d541'], 'player-hair-locs-shade': ['light/player-hair-locs-shade.bin', '8280b6196bfb026c8f109ae6f3557d739583eabd4a6e28db98fc52d78cdc703a'],      // 2.18
+  'player-hair-braids': ['light/player-hair-braids.glb', '246ccbcef7e185ec5779d816eeae91e6c192f839278d904d4b0c26b83fac9d2d'], 'player-hair-braids-shade': ['light/player-hair-braids-shade.bin', '0eae66563d3875d6af007478a402e79ae0a71ecc5a8edb206841e436be0960a4'],
   'player-scalp-skin': ['player-scalp-skin.bin', '060205f664a3c03d47915536c3be9794073eef71c06fa3b402b9cd53c0cad516'],      // the whole head, for the two below (D-172)
-  'player-hair-cornrows': ['light/player-hair-cornrows.glb', '62d80805b3f2cccddb2d84aa0dde175914dfce9ecd8990a5d05e06ecb0b51f76'], 'player-hair-cornrows-shade': ['light/player-hair-cornrows-shade.bin', 'e27a38b946f4cc1c966ec048752c38999d73987bfe0921a874be17510df5197f'],
-  'player-hair-crop': ['light/player-hair-crop.glb', '7894088d79ef689188a2869226ad3f79531efaefaefa5e8d3538785bab6197ff'], 'player-hair-crop-shade': ['light/player-hair-crop-shade.bin', 'fdbbecec9e6c8383decf2072b05e1174b01cd91b30b8467bce005be0bbe908b2'],
-  'player-hair-curls': ['light/player-hair-curls.glb', '85492ae583294a48cadd72491f9a08204f98c8be90c9b0204ade3ee80b228676'],
-  'player-hair-curls-shade': ['light/player-hair-curls-shade.bin', '34d10f2261d988f3960421b870ad92b74c826445a5e25486752a08c699cd2fe8'],
-  'player-hair-waves': ['light/player-hair-waves.glb', '4919d107ba34e508f378be370dabfc85f0a45d89d1fc3abe803d4c50f3ceeaa1'],
-  'player-hair-waves-shade': ['light/player-hair-waves-shade.bin', '585ab3902905d8e6a81752bc40eefee2270c9032c5f86a477a76910c692fdd1d'],
+  'player-hair-cornrows': ['light/player-hair-cornrows.glb', '7eb9b8d3a923aead78f02b3ba99d3c3e8d44d4dfc0c09258e40ac6a607f031fc'], 'player-hair-cornrows-shade': ['light/player-hair-cornrows-shade.bin', '6187d4fe95b7d7af9cf603ab77add96226190e6ee92657d65853dbddf99711ac'],
+  'player-hair-crop': ['light/player-hair-crop.glb', '762fdcd3a62315a23af7a98ba764f86a0a145a76ca902ee2a577dc21de4956f0'], 'player-hair-crop-shade': ['light/player-hair-crop-shade.bin', 'ae062991b361fa773497e23883369e35db31f507ce4b8c3c7a6d5ba755dd92d4'],
+  'player-hair-curls': ['light/player-hair-curls.glb', '58ee7120fa2d8ff35ccf8545f567a74274a00327fbfab36c4bcbd12e0582e288'],
+  'player-hair-curls-shade': ['light/player-hair-curls-shade.bin', '4e2de61c62bdb82ec3d17ef39d8f4f7a16df85585f0fd4e2ddbf09f5f5a419c3'],
+  'player-hair-waves': ['light/player-hair-waves.glb', '8fc72e0755265a42ae5aa118899487cd1f9229c5cdc440d10f336cc98b489940'],
+  'player-hair-waves-shade': ['light/player-hair-waves-shade.bin', 'fa656a0d1182f74da08280752fb21484de2924becca00d862642fd50552ca595'],
   'player-hair-straight': ['light/player-hair-straight.glb', 'e42491b99120e81d514190b01763ddebb9169eaa161d71621ac16ffb59365092'],
   'player-hair-straight-shade': ['light/player-hair-straight-shade.bin', '75ad1ce6d5134d8c6ba22c3bfa2356be839923386ad0b279382f9884d8cd5364'],
   'player-hair-bob': ['light/player-hair-bob.glb', 'd80bdee54b88a0359f311be93a54b2fc4f6fe56ab9c0425aedb8cf03288d5c39'],

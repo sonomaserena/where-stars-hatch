@@ -1769,7 +1769,16 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 **2.18, batch 4.** Serena, December 29, 2026, on [long straight r02](../experiments/player-yarn/look-straight.jpg) beside CH-11: “Long straight is approved and yes do the same for the Bob”.
 
 - **The shell.** She found 61,564 triangles too heavy for mobile Safari and asked for a low shell with thinner strands on top. Each part of the hair is one closed sheet pressed into strands, with about a third as many loose ones on it. Long straight is 27,010 triangles and can't splay when she kneels. Straight styles start this way from now on.
-- **The bob is rebuilt the same way,** 22,472 triangles from 45,869. It's in the Test room to try. She hasn't accepted its look yet.
+- **The bob is rebuilt the same way,** 22,472 triangles from 45,869. Serena, the same day: “Approved.”
 - **Longer than the sheet, at her word:** down the back to mid-sweater, and to the upper chest in front.
 - **Long hair rests on her back.** `hair-sway.js` knows the rest of the back for hair past the shoulder blades. Shorter styles move as before.
 - No Meshy or ElevenLabs credits were spent.
+
+## D-175 · Lighter curls, coils, plaits and locs
+
+**2.18.** Serena, December 29, 2026, approving the bob: “Can you reduce triangles as well or something for any of the Afro textures”. **To try.** She hasn't seen these on her phone.
+
+- **Most of a tight curl can't be seen.** Its back faces the scalp or the next curl. [openness.py](../game/tools/openness.py) measures how much of the outside each triangle can see, and `bake-light.mjs` throws away the hidden ones, roughs out what's only glimpsed down a gap and thins the rest gently. The approved full models are unchanged.
+- [Before and after](../experiments/player-yarn/look-lighter.jpg), light triangles: crop 80,983 to 46,236. Box braids 73,352 to 51,660. Cornrows 73,099 to 30,000. Loose curls 63,649 to 51,991. Full Afro 58,747 to 40,802. Puffs 45,616 to 32,944. Soft waves 41,796 to 32,533. Locs 33,034 to 25,196.
+- **Not a shell.** A shell suits straight hair. Coils need their gaps and round edges. Thinning them harder (Afro 22,884) left jagged edges and white specks, so it stopped here.
+- **Way back:** the earlier light files are at `c069fdf`.
