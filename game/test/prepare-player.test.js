@@ -8,12 +8,16 @@ for (const failed of [false, true]) test('player waits for every colour shader, 
   const get = function () { return { shader: this.shader }; };
   const pieces = [true, false].map(ready => ({ material, getShaderInstance: get, visible: true, cull: true, castShadows: true, shader: { ready } }));
   const body = { findComponents: () => [{ enabled: true, entity: holder, meshInstances: pieces }] };
-  const result = preparePlayer(app, holder, body);
+  const foreground = new WeakSet();
+  const result = preparePlayer(app, holder, body, foreground);
   function frame(pass) {
     for (const mi of pieces) mi.getShaderInstance(pass);
     app.fire('postrender');
   }
+  frame(99);
+  assert.ok(pieces.every(mi => !foreground.has(mi.shader)));
   frame(SHADER_FORWARD);
+  assert.ok(pieces.every(mi => foreground.has(mi.shader)));
   assert.equal(material.redWrite, false);
   pieces[1].shader = { ready: !failed, failed };
   frame(99);

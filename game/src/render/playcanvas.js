@@ -51,7 +51,14 @@ export function createRenderer(canvas, { lost } = {}) {
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
   // ready, a few frames later. Not before the first picture, which should have everything in it
   const device = app.graphicsDevice, making = createMaking(), useShader = device.setShader.bind(device); let aside = false;
-  device.setShader = shader => { if (shader.ready || shader.failed) making.done(shader); else if (aside) making.add(shader); useShader(shader, aside); };
+  // Give incoming hair the same blocking first draw as the player at startup.
+  const foreground = new WeakSet();
+  device.setShader = shader => {
+    const background = aside && !foreground.has(shader);
+    if (shader.ready || shader.failed) making.done(shader);
+    else if (background) making.add(shader);
+    useShader(shader, background);
+  };
   const straight = fn => { const was = aside; aside = false; try { fn(); } finally { aside = was; } };
   // second copies of what the graphics chip already holds go, once it has them (D-152)
   const spare = lost ? spareStudio(app, BUFFER_STATIC, lost) : null;
@@ -473,13 +480,16 @@ export function createRenderer(canvas, { lost } = {}) {
           replacement = wearHair(wool, e, next.resource);
           motion = swayHair(DYES, e, replacement);
           for (const r of replacement.findComponents('render')) r.layers = layers;
+          dyeHair(DYES, replacement, colour);
+          // Keep the old style and shadow until yarn, fibres and accessories
+          // have all passed through the active camera together.
+          if (!await preparePlayer(app, replacement, replacement, foreground)) throw Error('Could not draw the new hairstyle.');
         } catch (error) { replacement?.destroy(); release(next); throw error; }
         for (const l of shades) l.destroy();
         shades = []; doll.shaded = '';
         on.destroy();
         release(worn);
         worn = next; on = replacement; swing = motion;
-        dyeHair(DYES, e, colour);
       };
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at

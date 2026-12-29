@@ -2,7 +2,7 @@ import { SHADER_FORWARD } from 'playcanvas';
 
 // Ask for all the player's shaders together. A shadow pass or a linked program
 // alone doesn't mean a piece has made it through the camera's colour pass.
-export function preparePlayer(app, holder, body) {
+export function preparePlayer(app, holder, body, foreground) {
   const pieces = body.findComponents('render').filter(r => r.enabled && r.entity.enabled)
     .flatMap(r => r.meshInstances).filter(mi => mi.visible);
   const materials = new Set(pieces.map(mi => mi.material));
@@ -19,7 +19,10 @@ export function preparePlayer(app, holder, body) {
     mi.cull = mi.castShadows = false;
     mi.getShaderInstance = function (pass, ...args) {
       const instance = get.call(this, pass, ...args);
-      if (pass === SHADER_FORWARD) seen.set(mi, instance.shader);
+      if (pass === SHADER_FORWARD) {
+        seen.set(mi, instance.shader);
+        foreground?.add(instance.shader);
+      }
       return instance;
     };
   }

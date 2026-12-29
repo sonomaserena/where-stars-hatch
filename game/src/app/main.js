@@ -1986,7 +1986,8 @@ async function applyTrial(next, place) {
     parts.player.style = style.key;
     // Keep the full shadow if its smaller copy is unavailable.
     lightShadows().catch(console.error);
-  } else if (changes.includes('haircolour')) changeHair?.(next.haircolour);
+  }
+  if (changes.includes('haircolour')) changeHair?.(next.haircolour);
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
   Object.assign(TRY, next);
