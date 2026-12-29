@@ -14,14 +14,16 @@ import { tmpdir } from 'node:os';
 import { packShade, fingerprint } from '../src/core/shade.js';
 
 const dir = new URL('../../assets/residents/', import.meta.url).pathname, out = dir + 'light/', weld = new URL('../../asset-foundry/felt-yarn-character/scripts/weld.py', import.meta.url).pathname;
-const MODELS = ['player', 'player-bare', 'player-hair-buns', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-fade', 'player-hair-shaved', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
+const MODELS = ['player', 'player-bare', 'player-hair-buns', 'player-hair-afro', 'player-hair-puffs', 'player-hair-locs', 'player-hair-braids', 'player-hair-cornrows', 'player-hair-crop', 'player-hair-fade', 'player-hair-shaved', 'player-hair-curls', 'player-hair-waves', 'player-hair-straight', 'player-hair-bob', 'player-outfit-star-sweater', 'angler', 'mrs-birdsong-r02', 'gardener', 'juniper'];
 // how much of each cloth is kept, how far its surface may move as a share of its piece's size, and how much its roundness counts.
 // The fibres are what makes them wool, so they keep more of those too
 // Straight hair is sheets pressed into strands (experiments/player-yarn/straight/shell.py), so most of its length is flat enough to lose points.
 const SHELL = { 'Hair yarn': { ratio: 0.45, error: 0.002, turn: 0.35 }, 'Loose wool': { strands: 1 } };
 // Clipped wool (hairs a millimetre long, on the scalp) is already as light as it goes, and its points hold how it thins, so every triangle stays
 const AS_IS = { ratio: 1, error: 0 }, NAP = { 'Fuzz.1 Hair yarn': AS_IS };
-const NEAR = { 'player-hair-bob': SHELL, 'player-hair-straight': SHELL, 'player-hair-fade': NAP, 'player-hair-shaved': { ...NAP, 'Hair yarn': AS_IS, 'Loose wool': { strands: 1 } } };
+// A change of clothes is held to what her own cost (build plan 2.19). Its stitches are in the shape and its yarn is printed to match, so the print counts too. Its fuzz is already light
+const OUTFIT = { Knit: { ratio: 0.45, error: 0.004, turn: 0.35, print: 0.3 }, Ribbing: { ratio: 0.38, error: 0.005, turn: 0.35, print: 0.3 }, 'Cloth felt': { ratio: 0.52, error: 0.011, turn: 0.18, print: 0.3, fold: 1, ...JSON.parse(process.env.X || '{}') }, 'Fuzz.1 Knit': AS_IS, 'Loose wool': { strands: 0.45 } };
+const NEAR = { 'player-outfit-star-sweater': OUTFIT, 'player-hair-bob': SHELL, 'player-hair-straight': SHELL, 'player-hair-fade': NAP, 'player-hair-shaved': { ...NAP, 'Hair yarn': AS_IS, 'Loose wool': { strands: 1 } } };
 // Curls, coils, plaits and locs (thinCurls, below). error, turn: the curls you see. glimpse: seen by less than this share of the outside, so only down
 // a gap, and roughed out by up to rough. gone: thrown away. The fuzz keeps the strands that show, and most of it where it softens a hairline. bend: how far a short hair may straighten
 const packed = (error, strands, turn = 0.5, bend = 0, rough = 0.014) => ({ 'Hair yarn': { ratio: 0.02, error, turn, glimpse: 0.15, rough, gone: 0.001 }, 'Loose wool': { strands, buried: 0.03, bend }, Thread: { ratio: 0.02, error: 0.006, turn: 0.3, glimpse: 0.15, rough: 0.01, gone: 0.004 } });
@@ -46,10 +48,15 @@ await S.ready; S.useExperimentalFeatures = true;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': decoder, 'draco3d.encoder': await draco3d.createEncoderModule() });
 
 function plain(a) { const n = a.getCount(), k = a.getElementSize(), o = new Float32Array(n * k), e = []; for (let i = 0; i < n; i++) { a.getElement(i, e); for (let j = 0; j < k; j++) o[i * k + j] = e[j]; } return o; }
-const thin = (ix, pos, nor, { ratio, error, turn = 0.3, print = 0, flags }, pins = null, uv = null) => {
+const thin = (ix, pos, nor, { ratio, error, turn = 0.3, print = 0, fold = 0, flags }, pins = null, uv = null, sway = null) => {
   const want = Math.min(ix.length, Math.max(12, Math.floor(ix.length / 3 * ratio) * 3));
   if (!nor) return S.simplify(ix, pos, 3, want, error, flags)[0];
   if (!print) return S.simplifyWithAttributes(ix, pos, 3, nor, 3, [turn, turn, turn], pins, want, error)[0];
+  if (fold && sway) {      // keeps a row of points wherever one bone hands over to the next, so a knee still folds
+    const n = pos.length / 3, { joints: J, weights: W } = sway, use = [...new Set(J.filter((_, i) => W[i] > 0))].sort((a, b) => a - b), k = 5 + use.length, all = new Float32Array(n * k);
+    for (let i = 0; i < n; i++) { all.set([nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2], uv[i * 2], uv[i * 2 + 1]], i * k); for (let q = i * 4; q < i * 4 + 4; q++) if (W[q] > 0) all[i * k + 5 + use.indexOf(J[q])] += W[q]; }
+    return S.simplifyWithAttributes(ix, pos, 3, all, k, [turn, turn, turn, print, print, ...use.map(() => fold)], pins, want, error)[0];
+  }
   const both = new Float32Array(pos.length / 3 * 5); for (let i = 0; i < pos.length / 3; i++) both.set([nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2], uv[i * 2], uv[i * 2 + 1]], i * 5);
   return S.simplifyWithAttributes(ix, pos, 3, both, 5, [turn, turn, turn, print, print], pins, want, error)[0];
 };
@@ -148,7 +155,7 @@ for (const name of process.argv.length > 2 ? process.argv.slice(2) : MODELS) {
       const sewn = own && !/^Fuzz|^Loose/.test(cloth), nor = plain(p.getAttribute('NORMAL')), G = sewn && p.getAttribute('JOINTS_0') ? gussets(ix, pos, nor, plain(p.getAttribute('JOINTS_0')), plain(p.getAttribute('WEIGHTS_0'))) : null, pins = sewn ? pinned(ix, pos) : null;
       if (G) { for (const i of G.list) pins[i] = 1; for (let i = 0; i < pins.length; i++) if (G.moved[i * 3] !== pos[i * 3] || G.moved[i * 3 + 1] !== pos[i * 3 + 1] || G.moved[i * 3 + 2] !== pos[i * 3 + 2]) pins[i] = 1; }
       const curls = PACKED[name]?.[cloth], locks = PACKED[name] ? swings(root.listNodes().find(n => n.getMesh() === mesh), p) : null;
-      let list = curls ? curls.strands ? ix : await thinPacked(ix, pos, nor, locks, curls) : rule.strands ? someStrands(ix, pos, P.getCount(), rule.strands, i => { const r = Math.floor(i / 5); return bald[r >> 3] >> (r & 7) & 1; }) : thin(ix, pos, nor, rule, pins, rule.print ? plain(p.getAttribute('TEXCOORD_0')) : null);
+      let list = curls ? curls.strands ? ix : await thinPacked(ix, pos, nor, locks, curls) : rule.strands ? someStrands(ix, pos, P.getCount(), rule.strands, i => { const r = Math.floor(i / 5); return bald[r >> 3] >> (r & 7) & 1; }) : thin(ix, pos, nor, rule, pins, rule.print ? plain(p.getAttribute('TEXCOORD_0')) : null, rule.fold ? { joints: plain(p.getAttribute('JOINTS_0')), weights: plain(p.getAttribute('WEIGHTS_0')) } : null);
       if (curls?.strands) { const see = await openness({ ix: list, pos, sway: locks }, walls, true); list = whole(list, pos, see, curls); if (curls.bend) list = thin(list, pos, nor, { ratio: 0.3, error: curls.bend, turn: 0.02 }); } else if (curls && cloth === 'Hair yarn') walls = { ix: list, pos, sway: locks };
       if (G?.list.length) { list = Uint32Array.from([...list, ...G.list]); p.setAttribute('POSITION', P.clone().setArray(G.moved).setNormalized(false)); }
       report[cloth] = (report[cloth] || 0) + list.length / 3;

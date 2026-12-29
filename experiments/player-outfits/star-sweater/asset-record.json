@@ -1,0 +1,92 @@
+{
+  "assetId": "CH-12-star-sweater",
+  "sourceRevision": "d2a31e2f • CH-12 collection r01 and the Star Sweater turnaround",
+  "route": "Scripted in Python (experiments/player-outfits). No paid generation.",
+  "intent": {
+    "requiredGaps": [
+      "Hands and shoes are separate pieces and stay visible"
+    ],
+    "allowedConnections": [
+      "Cuffs rest on the shoes",
+      "Hem overlaps the trousers"
+    ],
+    "movingParts": [
+      "Everything follows her own 22 bones"
+    ],
+    "rangeOfMotion": [
+      "Idle, Walk, Greeting, Sit, Jog, KneelDown, Plant, bed"
+    ],
+    "targetCamera": "Wander and Look Closer, all sides",
+    "budgetBasis": "At most 36,759 triangles, nap included: her own knit, trousers and knit nap"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Both views of the turnaround and all CH-12 pages read before building.",
+      "evidence": [
+        "design/build-packets/2.19-01-star-sweater.md"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "36,683 triangles in the light copy, nap included. 7,104 more of loose wool.",
+      "evidence": [
+        "game/test/player-outfit.test.js",
+        "experiments/player-outfits/star-sweater/beside-art.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pass",
+      "note": "Same bones, order and binds as player-bare in both copies. Looked at in every clip, in bed, holding an apple and with marmalade on the sleeve.",
+      "evidence": [
+        "game/test/player-outfit.test.js",
+        "experiments/player-outfits/star-sweater/moving.jpg"
+      ]
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "Swaps, races, failures and memory checked in Chromium drawing in software. iPhone Safari speed waits for Serena.",
+      "evidence": [
+        "design/handoff-player.md"
+      ]
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/residents/player-outfit-star-sweater.glb",
+      "sha256": "1633cfda98a5be97759cd1eada5e5394fb7bd921d5ab7eb3a9fcf20e00b7188c"
+    },
+    "runtime": {
+      "path": "assets/residents/light/player-outfit-star-sweater.glb",
+      "sha256": "30dbf160d79579c04b4bd2f0499ac0c1b7754e2b2b959f190d220a776ea558e2"
+    }
+  },
+  "checkpoints": [],
+  "failures": [
+    "The first thinning pulled the corduroys into long splinters that could not fold at the knee. bake-light.mjs now keeps rows of points where one bone hands over to the next (fold).",
+    "Toes came through the cuffs when running. The cuffs now tip with the foot.",
+    "Thighs came through the hem when sitting. The tops of the trousers now stay with the hips.",
+    "A thick hem came through the quilt in bed, and the lavender did too. The quilt is 8% fuller."
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-12 r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "Garden, dry noon, sunny and shaded sides",
+    "comparisonEvidence": [
+      "experiments/player-outfits/star-sweater/beside-art.jpg",
+      "experiments/player-outfits/star-sweater/moving.jpg"
+    ],
+    "deviceMeasurements": null
+  }
+}

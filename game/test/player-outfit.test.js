@@ -1,0 +1,60 @@
+// The player's clothes (build plan 2.19): each outfit is cut on her own skeleton, folds the way her bones say, stays inside its allowance, and a change
+// that fails or is overtaken leaves her in what she had on
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { copyFileSync, mkdtempSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { Mat4, Vec3 } from 'playcanvas';
+import { sameBind, wardrobe } from '../src/render/player-outfit.js';
+import { OUTFITS, outfitOf } from '../src/core/you.js';
+
+const dir = new URL('../../assets/residents/', import.meta.url).pathname, box = mkdtempSync(tmpdir() + '/outfit-'); copyFileSync(dir + 'draco/draco_decoder_gltf.js', box + '/d.cjs');
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await createRequire(import.meta.url)(box + '/d.cjs')({ wasmBinary: readFileSync(dir + 'draco/draco_decoder_gltf.wasm') }) });
+const open = async p => (await io.readBinary(new Uint8Array(readFileSync(dir + p)))).getRoot();
+const skinOf = r => { const s = r.listSkins()[0], a = s.getInverseBindMatrices(); return { boneNames: s.listJoints().map(j => j.getName()), inverseBindPose: s.listJoints().map((_, i) => { const m = new Mat4(); m.data.set(a.getElement(i, [])); return m; }) }; };
+const restOf = r => r.listSkins()[0].listJoints().map(j => [...j.getTranslation(), ...j.getRotation(), ...j.getScale()]);
+const body = await open('light/player-bare.glb'), hers = skinOf(body), files = OUTFITS.filter(o => o.file);
+const ALLOWED = 36759;      // the triangles of her own jumper and trousers, nap included. The shoes stay on, and loose wool is counted apart
+
+for (const { key, file } of files) test(`${key} is cut on her own bones and keeps to its allowance`, async () => {
+  for (const path of [file + '.glb', `light/${file}.glb`]) {
+    const root = await open(path), skin = skinOf(root); assert.equal(skin.boneNames.length, 22); assert.ok(sameBind(hers, skin), path);
+    restOf(root).forEach((q, i) => q.forEach((x, k) => assert.ok(Math.abs(x - restOf(body)[i][k]) < 2e-4, `${path}: ${skin.boneNames[i]} rests somewhere else`)));
+    // each bone turned and moved its own way. Where the packed weights put a point against where they'd put it worked out one bone at a time
+    const pose = hers.inverseBindPose.map((b, i) => new Mat4().setFromAxisAngle(new Vec3(1, i, 2).normalize(), i * 7).mul(b.clone().invert()));
+    let tris = 0, worst = 0; const seen = { sleeve: 0, hip: 0, ankle: 0 };
+    for (const mesh of root.listMeshes()) for (const p of mesh.listPrimitives()) {
+      const cloth = p.getMaterial().getName(); if (!/^Loose/.test(cloth)) tris += p.getIndices().getCount() / 3;
+      const P = p.getAttribute('POSITION'), J = p.getAttribute('JOINTS_0'), W = p.getAttribute('WEIGHTS_0'), raw = W.getArray(), a = [], j = [], w = [];
+      assert.ok(raw instanceof Uint8Array); for (let i = 0; i < raw.length; i += 4) assert.equal(raw[i] + raw[i + 1] + raw[i + 2] + raw[i + 3], 255);
+      for (let i = 0; i < P.getCount(); i += 23) {
+        P.getElement(i, a); J.getElement(i, j); W.getElement(i, w); assert.ok(j.every(x => x < 22));
+        const at = new Vec3(...a), one = new Vec3(), blend = new Mat4(), t = new Vec3(); blend.data.fill(0);
+        for (let q = 0; q < 4; q++) if (w[q]) { new Mat4().mul2(pose[j[q]], hers.inverseBindPose[j[q]]).data.forEach((x, k) => { blend.data[k] += w[q] * x; }); pose[j[q]].transformPoint(skin.inverseBindPose[j[q]].transformPoint(at, t), t); one.add(t.mulScalar(w[q])); }
+        worst = Math.max(worst, blend.transformPoint(at).distance(one));
+        const top = skin.boneNames[j[w.indexOf(Math.max(...w))]]; if (/Arm|Hand/.test(top)) seen.sleeve++; else if (/Pelvis|Thigh/.test(top)) seen.hip++; else if (/Shin|Foot/.test(top)) seen.ankle++;
+      }
+    }
+    assert.ok(worst < 1e-3, `${path}: a point lands ${worst} away`); assert.ok(Object.values(seen).every(n => n > 20), JSON.stringify(seen));
+    if (path.startsWith('light/')) assert.ok(tris <= ALLOWED, `${tris} triangles`);
+  }
+});
+test('clothes cut for anyone else are turned away', () => {
+  const copy = () => ({ boneNames: [...hers.boneNames], inverseBindPose: hers.inverseBindPose.map(m => m.clone()) }); assert.ok(sameBind(hers, copy()));
+  const moved = copy(); moved.inverseBindPose[5].data[12] += 0.01; assert.ok(!sameBind(hers, moved));
+  const gone = copy(); gone.boneNames.pop(); gone.inverseBindPose.pop(); assert.ok(!sameBind(hers, gone));
+  const swapped = copy(); [swapped.boneNames[3], swapped.boneNames[4]] = [swapped.boneNames[4], swapped.boneNames[3]]; assert.ok(!sameBind(hers, swapped));
+});
+test('a change of clothes that fails or is overtaken leaves her as she was', async () => {
+  const mi = { material: { name: 'Knit' }, visible: true, skinInstance: { bones: [{}], skin: hers }, mesh: {} }, let_go = [], doll = {}; let changes = 0;
+  wardrobe(doll, { findComponents: () => [{ meshInstances: [mi], layers: [0], rootBone: null }] }, { open: async b => b, release: a => let_go.push(a), ready: async () => true, changed: () => changes++ });
+  const star = outfitOf('star-sweater'), own = outfitOf('default'), as = () => [doll.dressed, doll.wanted, doll.outfit(), mi.visible, changes];
+  await assert.rejects(doll.wearOutfit(star, async () => { throw Error('offline'); }), /offline/); assert.deepEqual(as(), ['default', 'default', null, true, 0]);
+  const torn = { resource: { instantiateRenderEntity() { throw Error('torn'); } } };
+  await assert.rejects(doll.wearOutfit(star, async () => torn), /torn/); assert.deepEqual(as(), ['default', 'default', null, true, 0]); assert.deepEqual(let_go, [torn]);
+  let arrive; const slow = doll.wearOutfit(star, () => new Promise(r => { arrive = r; })); assert.equal(doll.wanted, 'star-sweater');
+  assert.equal(await doll.wearOutfit(own), true); arrive(torn); assert.equal(await slow, false); assert.deepEqual(as(), ['default', 'default', null, true, 0]);
+});

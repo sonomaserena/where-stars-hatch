@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
 import { createGame } from '../src/core/game.js';
-import { FEATURE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
+import { FEATURES, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
 import { testCamera } from '../src/app/test-camera.js';
 
 const start = cleanChoices({ place: 'orchard', season: 'autumn', family: 'bunny', planting: 'fast' });
@@ -13,8 +13,7 @@ function trial(c, personal = false) {
   return createGame({ garden, season: c.season, start: c.place, trialPlanting: c.planting });
 }
 
-test('the current checklist starts once and every step after launch can run live', () => {
-  if (!FEATURE) return;
+for (const FEATURE of FEATURES) test('the ' + FEATURE.title + ' checklist starts once and every step after launch can run live', () => {
   let c = FEATURE.start;
   for (const {patch, place} of FEATURE.steps) {
     const next = settle({ ...c, ...patch, ...(place ? { place } : {}) }).choices;
@@ -38,6 +37,7 @@ test('cycling wraps, respects each family and leaves other controls alone', () =
     assert.equal(needsRestart(c, { ...c, ...patch }), true);
   for (const from of HAIR) for (const to of HAIR)
     assert.equal(needsRestart({ ...c, hair: from.key }, { ...c, hair: to.key }), false, from.key + ' to ' + to.key);
+  for (const outfit of ['default', 'star-sweater']) for (const pose of ['', 'Jog', 'KneelDown']) assert.equal(needsRestart(c, { ...c, outfit, pose }), false);
   assert.equal(needsRestart(c, { ...c, haircolour: 'dark-brown' }), false);
   assert.equal(nextValue({ ...c, haircolour: 'rose' }, 'haircolour', 1), 'crimson');
   assert.equal(nextValue({ ...c, haircolour: 'crimson' }, 'haircolour', 1), 'honey');

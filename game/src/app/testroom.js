@@ -1,5 +1,5 @@
 import { animals } from '../core/hearthspeech.js';
-import { FEATURE, needsRestart } from '../core/live-tests.js';
+import { FEATURES, needsRestart } from '../core/live-tests.js';
 import { testDrawer } from './test-drawer.js';
 // Only crossing the save boundary or starting a different scenario needs a new
 // page on that garden; a mark in this tab's session storage says which one, so closing the tab, or Back to my
@@ -71,15 +71,15 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
       localStorage.setItem(LAST, JSON.stringify(now));
     } catch { /* Live changes still work if the phone cannot remember them. */ }
   };
-  async function launch(c, feature = false) {
-    if (feature) c = { ...c, ...FEATURE.steps[0].patch };
+  async function launch(c, feature = null) {
+    if (feature) c = { ...c, ...feature.steps[0].patch };
     if (go.disabled) return;
     go.disabled = true;
     await beforeLeaving();
     const pref = read('sessionStorage', PREF) || {};
     try {
       sessionStorage.setItem(PREF, JSON.stringify(feature ?
-        { tab: FEATURE.tab, feature: FEATURE.id, step: 0 } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','you','faraway','bed'].includes(c.place) }));
+        { tab: feature.tab, feature: feature.id, step: 0 } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','you','faraway','bed'].includes(c.place) }));
       sessionStorage.setItem(OPEN, JSON.stringify(c));
     } catch { go.disabled = false; show('This browser cannot remember your choices.'); return; }
     try { localStorage.setItem(LAST, JSON.stringify(c)); } catch {}
@@ -102,10 +102,11 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
   $('testroom-leave').hidden = !now;
   $('testroom-start').onclick = () => launch(choices);
   $('testroom-custom').onclick = () => advanced(choices);
-  if (FEATURE) {
-    const b = $('testroom-feature'); b.hidden = false; b.textContent = 'Test ' + FEATURE.title.toLowerCase();
-    b.onclick = () => launch(FEATURE.start, true);
-  }
+  let last = $('testroom-feature');
+  FEATURES.forEach((f, i) => {
+    const b = i ? last.cloneNode() : last; if (i) { b.removeAttribute('id'); last.after(b); last = b; }
+    b.hidden = false; b.textContent = 'Test ' + f.title.toLowerCase(); b.onclick = () => launch(f.start, f);
+  });
   const close = () => { room.hidden = true; drawer?.show(); };
   $('testroom-close').onclick = close;
   room.addEventListener('click', e => { if (e.target === room) close(); });

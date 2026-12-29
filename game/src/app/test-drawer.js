@@ -1,6 +1,6 @@
 import { CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
-import { SPEED_CHECK, FEATURE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
+import { SPEED_CHECK, FEATURES, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
 const tabs = ['You', 'Animals', 'Folk', 'World', 'Places', 'More'];
 const views = ['Play', 'Body', 'Face', 'Hand', 'Animal', 'Resident', 'Lock'];
@@ -28,16 +28,17 @@ const choose = (label, options, value, change) => {
 const row = (...children) => { const r = el('div', '', 'tr-row'); r.append(...children); return r; };
 const title = k => CHOICES[k][0];
 
-export function testDrawer({ now, apply, camera, speed, remember, pref, advanced, launch, note, leave, runSpeed }) {
+export function testDrawer({ now, apply, camera, speed, remember, pref, advanced, launch, note, leave, runSpeed, runSwaps }) {
   const panel = el('section'), toggle = document.getElementById('testroom-btn');
   panel.id = 'live-tests'; panel.setAttribute('aria-label', 'Test room'); panel.hidden = true;
   document.body.append(panel);
   let tab = tabs.includes(pref.tab) ? pref.tab : 'You', folk = Object.hasOwn(FOLK, pref.folk) ? pref.folk : 'juniper';
-  let step = FEATURE && pref.feature === FEATURE.id && FEATURE.steps[pref.step] ? pref.step : -1;
+  let feature = FEATURES.find(f => f.id === pref.feature) || FEATURES[0];
+  let step = feature && pref.feature === feature.id && feature.steps[pref.step] ? pref.step : -1;
   let view = 'Play', lastView = 'Play', cycle = '', timer, rate = 1, busy = false, detail = 'family', season = now.season;
   const msg = el('div', '', 'tr-msg'); msg.setAttribute('role', 'status');
   const entry = { ...now };
-  const persist = () => remember({ tab, folk, feature: step < 0 ? null : FEATURE.id, step });
+  const persist = () => remember({ tab, folk, feature: step < 0 ? null : feature.id, step });
   const lens = name => { view = name; camera.set(name); };
   const pace = n => { rate = n; speed(n); };
   const stop = () => { clearInterval(timer); cycle = ''; };
@@ -87,10 +88,10 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   }
   function guide(i) {
     stop(); pace(1);
-    const check = FEATURE.steps[i];
+    const check = feature.steps[i];
     if (!check) { step = -1; message(''); persist(); render(); return; }
     change(check.patch, check.place, () => {
-      tab = FEATURE.tab; step = i; lens(check.view || 'Play');
+      tab = feature.tab; step = i; lens(check.view || 'Play');
       if (check.play) hide();
     });
   }
@@ -101,15 +102,15 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     grip.onpointerup = e => { if (e.clientY - y > 18) hide(); };
     const nav = row(...tabs.map(t => btn(t, () => {
       stop(); message(''); tab = t; season = now.season;
-      if (view !== 'Lock') lens(t === 'Animals' ? 'Animal' : t === 'You' ? step >= 0 ? FEATURE.steps[step].view || 'Play' : 'Body' : 'Play');
+      if (view !== 'Lock') lens(t === 'Animals' ? 'Animal' : t === 'You' ? step >= 0 ? feature.steps[step].view || 'Play' : 'Body' : 'Play');
       persist(); render();
     }, tab === t)));
     nav.classList.add('tr-tabs');
     panel.replaceChildren(grip, nav);
-    if (step >= 0 && tab === FEATURE.tab) {
-      const check = FEATURE.steps[step];
-      const line = row(btn('‹', () => guide(step-1), null, 'Previous check'), el('span', (step+1) + '/' + FEATURE.steps.length + '  ' + check.title),
-        btn(step+1 === FEATURE.steps.length ? 'Finish' : 'Next', () => guide(step+1)));
+    if (step >= 0 && tab === feature.tab) {
+      const check = feature.steps[step];
+      const line = row(btn('‹', () => guide(step-1), null, 'Previous check'), el('span', (step+1) + '/' + feature.steps.length + '  ' + check.title),
+        btn(step+1 === feature.steps.length ? 'Finish' : 'Next', () => guide(step+1)));
       line.classList.add('tr-guide'); panel.append(line);
     }
     panel.append(msg);
@@ -122,7 +123,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       const name = CHOICES.skin[1].find(([v]) => v === now.skin)[1];
       panel.append(row(el('strong', name + ' skin'), btn(cycle ? 'Stop' : 'Cycle skins', () => spin('skin'), cycle === 'skin')), strip, picker('hair', 'Hair'), picker('haircolour', 'Hair colour'),
         btn(cycle === 'haircolour' ? 'Stop' : 'Cycle hair colours', () => spin('haircolour'), cycle === 'haircolour'),
-        picker('hands', 'Hands'));
+        ...(CHOICES.outfit[1].length > 1 ? [picker('outfit', 'Clothes')] : []), picker('pose', 'Pose'), picker('hands', 'Hands'));
     } else if (tab === 'Animals') {
       if (!['hatchling','budling'].includes(now.age)) panel.append(btn('Choose a new age', () => advanced(now, 'age')));
       else {
@@ -145,8 +146,12 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       for (const [k, name] of Object.entries(PLACES)) grid.append(btn(name, () => change({}, k, hide)));
       panel.append(grid);
     } else {
-      if (FEATURE) panel.append(row(btn(step >= 0 ? 'End checklist' : 'Test ' + FEATURE.title.toLowerCase(), () => step >= 0 ? guide(-1) : launch(FEATURE.start, true))));
+      if (FEATURES.length) panel.append(row(...(step >= 0 ? [btn('End checklist', () => guide(-1))] : FEATURES.map(f => btn('Test ' + f.title.toLowerCase(), () => launch(f.start, f))))));
       panel.append(row(btn('Two-minute speed test', () => runSpeed(false)), btn('Long speed test', () => runSpeed(true))), el('p', SPEED_CHECK));
+      if (runSwaps) panel.append(row(btn('Clothes test, 25 seconds', async () => {
+        if (busy) return; busy = true; hide();
+        try { await runSwaps(); } catch (err) { show(); message(err.message); } finally { busy = false; }
+      })));
       panel.append(row(btn('All choices', () => advanced(now)), btn('Restart garden', () => launch(now))), row(btn('Back to my garden', leave)));
     }
     const tools = row(choose('Camera', views.map(v => [v, v === 'Play' ? 'Camera' : v === 'Lock' ? 'Lock view' : v]), view, v => { lens(v); render(); }),
@@ -160,7 +165,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   toggle.setAttribute('aria-controls', panel.id);
   toggle.onclick = () => panel.hidden ? show() : hide();
   hide();
-  if (step >= 0) lens(FEATURE.steps[step].view || 'Play');
+  if (step >= 0) lens(feature.steps[step].view || 'Play');
   else if (pref.open && tab === 'You') lens(now.hands ? 'Hand' : 'Body');
   else if (pref.open && tab === 'Animals') lens('Animal');
   message(note());

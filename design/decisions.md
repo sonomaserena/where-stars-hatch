@@ -1814,3 +1814,14 @@ Fade's hair file is 444 bytes over crop's. With its shadow it's 3,408 under.
 ## D-178 · Crimson
 
 December 29, 2026, founder direction, 2.18. Crimson joins the eight dyes in D-177. Auburn keeps its brown warmth. Crimson takes its red from the knitted jumper on UI-003, with darker garnet brows and warm shadows between strands. The same yarn, clipped wool and loose fibres take the dye on all 13 styles.
+
+## D-179 · The wardrobe
+
+December 29, 2026, 2.19, kit 1. An outfit is a small model of its own, cut in code on her own 22 bones, and fetched only when it's chosen.
+
+- **Changing:** the new clothes are loaded, checked against her skeleton and drawn once out of sight. Then they go on in one step. If anything fails, or she picks something else first, she keeps what she had on.
+- **Her own clothes** are hidden, never altered, so they come back whole. Her shoes stay on with every outfit.
+- **Hosted build only.** The single page has a few kilobytes left, so it doesn't offer outfits.
+- **Thinning:** `fold` in `bake-light.mjs` keeps rows of points where one bone hands over to the next. Without it, corduroy knees broke into splinters. Use it for the next trousers too.
+- **The quilt** is 8% fuller, because both jumpers' hems came through it.
+- **Way back:** nothing saved changes. Revert the commit and she wears the lavender.

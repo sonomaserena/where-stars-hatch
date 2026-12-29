@@ -26,6 +26,7 @@ import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
 import { graphicsLog } from '../platform/graphics-log.js';
 import { createPace } from '../core/pace.js';
+import { wardrobe } from '../render/player-outfit.js';
 import { compareCosts, costLine, createTiming, createHitches, hitchLine, memoryLine } from '../core/timing.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
@@ -90,7 +91,7 @@ const speed = (() => {
   } catch {}
   return null;
 })();
-const TRY = snapshot?.choices || (speed ? speedChoices : openChoices()), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed && !snapshot ? ownStore.load().data : null;
+const TRY = snapshot?.choices || (speed ? { ...speedChoices, outfit: YOU.outfitOf(speed.outfit).key } : openChoices()), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed && !snapshot ? ownStore.load().data : null;
 const testLens = TRY && testCamera();
 let liveDrawer, changeDye, changeHair;
 const store = TRY ? createStore(null) : ownStore;
@@ -164,6 +165,7 @@ const playerFiles = Promise.all(YOU.filesFor(TRY?.hair).map(fetchFile)).then(byt
   const [model, grain, js, wasm, skin, hair] = bytes;
   return { model, grain, js, wasm, skin, hair };
 }).catch(error => ({ error }));
+const firstClothes = HOST === 'web' && YOU.outfitOf(TRY?.outfit).file, clothesFile = firstClothes ? fetchFile(firstClothes).catch(error => ({ error })) : null;
 // the cottage first of all: it's the first thing you see (D-134). Its rooms come later, or as soon as somebody goes in
 let cottageBuilt = Promise.resolve(null);
 // Give the player a head start over the 5.8 MB cottage, without
@@ -248,20 +250,24 @@ async function begin(g) {
   if (files.error) throw files.error;
   try {
     const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
-    const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced });
-    you.style = YOU.hairOf(TRY?.hair).key; mark('playerBuilt');
+    const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced, wardrobe: HOST === 'web' ? wardrobe : null });
+    you.style = YOU.hairOf(TRY?.hair).key; you.skinKey = TRY?.skin; mark('playerBuilt');
     you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
     if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
+    if (firstClothes) {
+      try { await you.wearOutfit(YOU.outfitOf(TRY.outfit), async () => { const b = await clothesFile; if (b.error) throw b.error; return b; }); mark('outfitReady'); }
+      catch (error) { if (snapshot) throw error; console.error(error); TRY.outfit = 'default'; }      // her own clothes are still on her
+    }
     if (TRY) {
       // Always dye the original. A swatch might also have been tapped while the body was arriving.
       changeDye = key => {
         const next = YOU.toneOf(key);
-        you.retint(redye(original, YOU.TONE, next), next);
+        you.retint(redye(original, YOU.TONE, next), next); you.skinKey = key;
       };
       if (YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
       changeHair = key => you.dyeHair(YOU.hairColourOf(key));
     }
-    you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); you.grips = {}; parts.player = you; mark('playerReady'); lightShadows().catch(console.error);
+    you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); you.grips = {}; parts.player = you; mark('playerReady'); lightShadows().catch(e => { if (snapshot) window.snapshotFailed = true; console.error(e); });
   } finally { spent(files); }
   const terrain = prepared?.terrain ?? buildPlanet();
   R.meadow.ground(terrain, SEASON);
@@ -737,6 +743,7 @@ function draw(f, dt = 1 / 60) {
   P.player.set(f.player.pos, f.player.quat);
   const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere; P.player.marmalade?.(!!f.player.marmalade);      // in the Nest, with the door shut
   if (snapshot?.pose) P.player.play(snapshot.pose, 0, snapshot.phase, 0);
+  else if (TRY?.pose) P.player.play(TRY.pose, 1);
   else P.player.play(f.player.clip, f.player.rate, f.player.phase, f.player.phase == null ? 0.25 : 0);
   P.player.live(dt, { lively: !reduced() && !f.player.lids, act: { rest: f.player.lids || 0 } });
   if (f.player.lying) for (const [bone, axis, deg] of ABED) P.player.bend(bone, axis, deg, f.player.lying);      // arms in, and the head turned to the room
@@ -1162,7 +1169,7 @@ function playerStage(dt) {
 }
 function playerNotes() {
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(PLAYER.name)}</h2><p class="sub">${esc(PLAYER.sub)}</p>
-    <dl>${[['Hair', PLAYER.hair[parts.player.style]], ...PLAYER.look, ...(parts.player.jamEnabled ? [PLAYER.jam] : [])].map(([t, d]) => `<dt>${esc(t)}</dt><dd><p>${esc(d)}</p></dd>`).join('')}</dl>`;
+    <dl>${[['Hair', PLAYER.hair[parts.player.style]], PLAYER.look[0], ...PLAYER.clothes[parts.player.dressed || 'default'], ...PLAYER.look.slice(1), ...(parts.player.jamEnabled ? [PLAYER.jam] : [])].map(([t, d]) => `<dt>${esc(t)}</dt><dd><p>${esc(d)}</p></dd>`).join('')}</dl>`;
 }
 function anglerNotes() {
   const N = ANGLER.notes, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
@@ -1697,7 +1704,7 @@ async function startTest(long = false) {
   try {
     if (savePending) { savePending = 0; writeSave(); }
     await Promise.race([lastPush, blink(3000)]);
-    sessionStorage.setItem(SPEED_KEY, JSON.stringify({ long, seconds: Math.round(played) }));
+    sessionStorage.setItem(SPEED_KEY, JSON.stringify({ long, seconds: Math.round(played), outfit: TRY?.outfit }));
     location.reload();
   } catch {
     gettingReady = false;
@@ -1706,8 +1713,23 @@ async function startTest(long = false) {
 }
 
 let played = 0, interrupted = false;
+// Changes her clothes back and forth where she stands, for her phone: how long each takes, what the next two seconds were like and what stays in memory
+async function swapTest() {
+  const was = TRY.outfit, other = YOU.OUTFITS.find(o => o.key === was && o.file) || YOU.OUTFITS[1], rows = [];
+  const count = () => { const m = R.memory(), y = R.gardenPeople().find(p => /player/i.test(p.name)); return 'draw calls ' + R.stats().drawCalls + ', her triangles ' + (y?.triangles ?? 'n/a') + ', memory ' + ((m.pictures + m.shapes) / 1048576).toFixed(1) + ' MB'; };
+  await applyTrial({ ...TRY, outfit: 'default' }); await blink(1500); timing.open(); await blink(2000);
+  rows.push(line('Before', timing.take()) + ' · ' + count());
+  for (let i = 0; i < 8; i++) {
+    const o = i % 2 ? YOU.OUTFITS[0] : other; timing.open(); const from = performance.now();
+    await applyTrial({ ...TRY, outfit: o.key }); const ms = Math.round(performance.now() - from); await blink(2000);
+    rows.push(line(o.label + ' on in ' + ms + ' ms', timing.take()) + ' · ' + count());
+  }
+  await applyTrial({ ...TRY, outfit: was });
+  $('report').textContent = ['Where Stars Hatch · clothes test · ' + BUILD_ID, navigator.userAgent, innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · hair ' + TRY.hair, ...rows, 'Errors: ' + errors.length].join('\n');
+  $('results').querySelector('.ask').hidden = true; $('results').querySelector('h2').textContent = 'Clothes report'; $('copy').textContent = 'Copy clothes report'; $('results').hidden = false;
+}
 async function runSpeed() {
-  const notes = [], changes = [];
+  const notes = [], changes = []; let drawn = 'n/a';
   let missing = false;
   const skipped = label => { notes.push(label); missing = true; };
   const detail = (label, result) => {
@@ -1780,7 +1802,7 @@ async function runSpeed() {
     if (game.camera.view === 'closer') game.setView('closer');      // choosing it again puts it back
     roomCosts = []; lastCosts = [];
     await span(1);
-    peopleDrawn = R.gardenPeople();
+    peopleDrawn = R.gardenPeople(); drawn = R.stats().drawCalls;
     lastCosts = await measure(['people', 'half resolution']);
     if (far) far.open({ clouds: false }); else game.setView('planet');
     for (let i = 0; i < 60 && far && !far.up && far.state !== 'shut'; i++) await span(0.25);      // being put together
@@ -1828,6 +1850,7 @@ async function runSpeed() {
       'Where Stars Hatch · ' + (speed.long ? 'long' : 'short') + ' speed test · ' + BUILD_ID,
       R.name + ' ' + R.version + ' · ' + navigator.userAgent,
       innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · winter, dry, 18:00',
+      'Outfit: ' + YOU.outfitOf(parts.player?.dressed).label + ' · draw calls ' + drawn,
       'Play before launch: ' + speed.seconds + ' s · first picture to walk: ' + (walkStart - T.firstFrame) + ' ms',
       launchLine(T, walkStart),
       ...(graphics?.report() || []),
@@ -1936,23 +1959,24 @@ const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debu
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
 // from its own middle: x toward the cottage, z across it
 const lookAtMoonGarden = (x, y, z, tx = 0, ty = 0.4, tz = 0) => { const F = MOON_GARDEN.frame; window.__wsh.debugCam = { pos: place(F, x, y, z), target: place(F, tx, ty, tz), up: F.u }; };
-window.__wsh = { tryout: applyTrial, lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { tryout: applyTrial, wearing: () => { const p = parts.player; return p && { outfit: p.dressed || 'default', hair: p.style, skin: p.skinKey, shadow: !!p.shadeFits, pose: p.state.clip }; }, lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
 // Light shapes for everyone's shadows, yours and the neighbours' (D-171). Without them each casts its own, which looks the same and costs more
 async function lightShadows() {
   if (HOST !== 'web') return;
-  const style = YOU.hairOf(parts.player?.style).file, body = 'resident-player-bare';
-  for (const [who, own, hair] of [[parts.player?.grips && parts.player, body, style], [parts.angler, 'resident-angler', ''], [parts.bird, 'mrs-birdsong-r02', ''], [parts.gardener, 'resident-gardener', ''], [parts.juniper, 'resident-juniper', '']]) {
-    if (!who?.shadeWith || who.shaded === own + hair) continue;
-    who.shaded = own + hair;
+  const style = YOU.hairOf(parts.player?.style).file, body = 'resident-player-bare', worn = YOU.outfitOf(parts.player?.dressed).file || '';
+  for (const [who, own, hair, clothes = ''] of [[parts.player?.grips && parts.player, body, style, worn], [parts.angler, 'resident-angler', ''], [parts.bird, 'mrs-birdsong-r02', ''], [parts.gardener, 'resident-gardener', ''], [parts.juniper, 'resident-juniper', '']]) {
+    const all = own + hair + clothes; if (!who?.shadeWith || who.shaded === all) continue;
+    who.shaded = all; who.shadeFits = false;
     try {
-      const shadows = await Promise.all([own, hair].map(k => k && fetchFile(k + '-shade')));
-      if (who.shaded !== own + hair) continue; // another haircut arrived during the download
+      const shadows = await Promise.all([own, hair, clothes].map(k => k && fetchFile(k + '-shade')));
+      if (who.shaded !== all) continue; // another haircut or change of clothes arrived during the download
       if (!who.shadeWith(...shadows)) throw new Error(own + ' has no light shadow that fits.');
+      who.shadeFits = true;
     } catch (error) {
-      if (who.shaded === own + hair) who.shaded = '';
+      if (who.shaded === all) who.shaded = '';
       throw error;
     }
   }
@@ -1994,6 +2018,10 @@ async function applyTrial(next, place) {
     lightShadows().catch(console.error);
   }
   if (changes.includes('haircolour')) changeHair?.(next.haircolour);
+  if (HOST === 'web' && next.outfit !== parts.player.wanted) {      // against what's on its way, so the last thing chosen is what she ends up in
+    if (!await parts.player.wearOutfit(YOU.outfitOf(next.outfit), fetchFile)) throw new Error('Something else was chosen first.');
+    TRY.outfit = next.outfit; lightShadows().catch(console.error);
+  }
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
   Object.assign(TRY, next);
@@ -2018,7 +2046,7 @@ if (snapshot) {
 });
 else setUpTestRoom({
   live: {
-    runSpeed: startTest,
+    runSpeed: startTest, runSwaps: HOST === 'web' ? swapTest : null,
     camera: testLens, speed: rate => R.playback(rate), apply: applyTrial,
     ready(drawer) { liveDrawer = drawer; testLens.bind($('scene')); },
   },

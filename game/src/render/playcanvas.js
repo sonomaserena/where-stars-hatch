@@ -267,6 +267,7 @@ export function createRenderer(canvas, { lost } = {}) {
       /** Marmalade on their sleeve, made the first time it's wanted and laid on whatever they're wearing */
       get jamEnabled() { return !!jam?.enabled; },
       marmalade(on) { if (on) jam ??= sleeveJam(app, felt, holder, JAM); if (jam && jam.enabled !== on) jam.enabled = on; },
+      newSleeve() { if (jam) jam.destroy(); jam = null; },      // laid again on whatever they've changed into
       entity: holder,
     };
   }
@@ -406,7 +407,7 @@ export function createRenderer(canvas, { lost } = {}) {
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
     // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. fur: how much wool their skin grows, against the usual. calm: whether motion is reduced, for hair that swings. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false, wardrobe = null }) {
       if (!decoderStarted) {
         wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
         decoderStarted = true;
@@ -464,10 +465,10 @@ export function createRenderer(canvas, { lost } = {}) {
       };
       doll.retint = skin.retint; doll.dyeHair = c => dyeHair(DYES, e, c);
       const cast = doll.shadows; doll.shadows = want => { cast(want); for (const l of shades) l.settle(); };
-      /** own, style: the shapes for the body and for a style of hair made on its own. False if one was made for another model, and nothing changes */
-      doll.shadeWith = (own, style) => {
+      /** own, style, clothes: the shapes for the body, for a style of hair made on its own and for a change of clothes. False if one was made for another model, and nothing changes */
+      doll.shadeWith = (own, style, clothes) => {
         for (const l of shades) l.destroy();
-        const all = [lightShade(e, resource, own), on && style ? lightShade(on, worn.resource, style) : null].filter(Boolean), fits = all.length === (on ? 2 : 1);
+        const all = [lightShade(e, resource, own), on && style ? lightShade(on, worn.resource, style) : null, clothes ? lightShade(doll.outfit().group, doll.outfit().asset.resource, clothes) : null].filter(Boolean), fits = all.length === (on ? 2 : 1) + (doll.outfit?.() ? 1 : 0);
         if (!fits) for (const l of all) l.destroy();
         shades = fits ? all : []; return fits;
       };
@@ -491,6 +492,9 @@ export function createRenderer(canvas, { lost } = {}) {
         release(worn);
         worn = next; on = replacement; swing = motion;
       };
+      // a change of clothes (player-outfit.js), for the player alone
+      wardrobe?.(doll, e, { wool, grain: weave, release, open: bytes => loadAsset('container', bytes, 'model/gltf-binary', name + ' outfit.glb'), ready: group => preparePlayer(app, group, group, foreground),
+        changed() { for (const l of shades) l.destroy(); shades = []; doll.shaded = ''; doll.newSleeve(); } });
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at
       // once in the middle of your walk up to them. Until every piece is ready nothing of them shows: a hat and glasses used to hang

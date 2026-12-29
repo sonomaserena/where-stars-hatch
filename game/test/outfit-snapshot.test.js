@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hairSnapshot, outfitSnapshot } from '../src/app/hair-snapshot.js';
-import { HAIR, HAIR_COLOURS, SKINS } from '../src/core/you.js';
+import { HAIR, HAIR_COLOURS, SKINS, OUTFITS } from '../src/core/you.js';
 import { testCamera } from '../src/app/test-camera.js';
 
-test('outfit stills use the default doll and registered choices at held dry noon', () => {
+test('outfit stills start from her own clothes and take registered choices at held dry noon', () => {
   assert.equal(outfitSnapshot('?snap=hair'), null);
   assert.equal(hairSnapshot('?snap=outfit'), null);
   const base = '?snap=outfit';
   const { outfit, pose, choices } = outfitSnapshot(base);
   assert.deepEqual([outfit, pose, choices.light, choices.clock, choices.weather], ['default', 'Idle', 'noon', 'hold', 'dry']);
-  for (const [name, items] of Object.entries({ hair: HAIR, haircolour: HAIR_COLOURS, skin: SKINS }))
+  for (const [name, items] of Object.entries({ hair: HAIR, haircolour: HAIR_COLOURS, skin: SKINS, outfit: OUTFITS }))
     for (const { key } of items) assert.equal(outfitSnapshot(base + '&' + name + '=' + key).choices[name], key);
-  for (const bad of ['outfit=star-sweater', 'pose=Lie', 'hair=twists', 'haircolour=red', 'skin=green', 'view=top'])
+  for (const bad of ['outfit=raincoat', 'pose=Lie', 'hair=twists', 'haircolour=red', 'skin=green', 'view=top'])
     assert.throws(() => outfitSnapshot(base + '&' + bad));
 });
 

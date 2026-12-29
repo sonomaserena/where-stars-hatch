@@ -170,7 +170,8 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
       if (G.smoke.enabled) { const q = camera.getRotation(), [x, y, z] = S.smoke; for (const p of smoke) { if (!quiet && !snap) p.t = (p.t + dt / 12) % 1; const t = p.t, k = 0.30 + 0.62 * t, a = 6.5 * t; p.e.setLocalPosition(x + 0.24 * ease(0, 0.4, t) * Math.sin(a) + 0.35 * t * t, y - 0.05 + 1.7 * t, z); p.e.setLocalScale(k, k, k); p.e.setRotation(q); p.e.rotateLocal(90, 0, 0); p.e.render.meshInstances[0].setParameter('material_opacity', 0.60 * ease(0, 0.10, t) * (1 - ease(0.35, 1, t))); } }
     },
     /** Somebody in bed: how far the quilt's over them, 0 to 1, and how far through a breath they are, -1 to 1 */
-    tuck(k, breath = 0) { if (!G.over) return; const on = k > 0.01; if (G.over.enabled !== on) G.over.enabled = on; if (on) { const s = k * (1 + 0.012 * breath); G.over.setLocalScale(1, s, 1); G.over.setLocalPosition(S.bed.at[0], S.bed.at[1] + 0.40 * (1 - s) + 0.004, S.bed.at[2]); } },
+    tuck(k, breath = 0) { if (!G.over) return; const on = k > 0.01; if (G.over.enabled !== on) G.over.enabled = on; if (on) { const s = k * (1.08 + 0.012 * breath);      // full enough to clear the hem of a thick jumper
+      G.over.setLocalScale(1, s, 1); G.over.setLocalPosition(S.bed.at[0], S.bed.at[1] + 0.40 * (1 - s) + 0.004, S.bed.at[2]); } },
     get opened() { return open; },
   };
 }

@@ -15,17 +15,18 @@ const poses = new Map([
 export function outfitSnapshot(search) {
   const query = new URLSearchParams(search);
   if (query.get('snap') !== 'outfit') return null;
-  const outfit = query.get('outfit') ?? 'default', pose = query.get('pose') ?? 'Idle';
-  if (outfit !== 'default') throw new Error('Unbuilt or unknown outfit');
+  const pose = query.get('pose') ?? 'Idle';
   if (!poses.has(pose)) throw new Error('Unknown outfit pose');
-  return { ...framing(query), outfit, pose, phase: poses.get(pose) };
+  const shot = framing(query);
+  return { ...shot, outfit: shot.choices.outfit, pose, phase: poses.get(pose) };
 }
 
 function framing(query) {
   const yaw = new Map([['front', 0], ['side', Math.PI / 2], ['back', Math.PI]]).get(query.get('view') || 'front');
-  const hair = query.get('hair'), haircolour = query.get('haircolour'), skin = query.get('skin');
-  const choices = cleanChoices({ light: 'noon', clock: 'hold', weather: 'dry', hair, haircolour, skin });
-  if (yaw == null || (hair && hair !== choices.hair) || (haircolour && haircolour !== choices.haircolour) || (skin && skin !== choices.skin))
-    throw new Error('Unknown snapshot view, hairstyle, hair colour or skin.');
+  const hair = query.get('hair'), haircolour = query.get('haircolour'), skin = query.get('skin'), outfit = query.get('outfit');
+  const choices = cleanChoices({ light: 'noon', clock: 'hold', weather: 'dry', hair, haircolour, skin, outfit });
+  if (yaw == null || (hair && hair !== choices.hair) || (haircolour && haircolour !== choices.haircolour) || (skin && skin !== choices.skin) ||
+    (outfit != null && outfit !== choices.outfit))
+    throw new Error('Unknown snapshot view, hairstyle, hair colour, skin or outfit.');
   return { choices, yaw };
 }
