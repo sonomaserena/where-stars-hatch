@@ -4,7 +4,7 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 [Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Done**: all four jobs are accepted. Serena confirmed this body in her private garden. The hair goes on in [2.18](#218--the-first-twelve-hairstyles). [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Both builds load the lavender player directly (D-176). Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The live hair changes checklist is ready: `FEATURE` in `game/src/core/live-tests.js`. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
+**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** No checklist is waiting: the hair changes one is retired and `FEATURE` in `game/src/core/live-tests.js` is `null`. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
 
 **Locks for all four jobs, and for 2.18** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
@@ -112,6 +112,8 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 
 **Live swap regression (8ef49d4a).** Serena’s iPhone screenshots show Box braids with rings alone, a bare Short coily crop and only fine lines for Cornrows. Chromium drew the yarn before the fix, so the Safari cause remains unconfirmed. Live swaps now prepare the incoming pieces together through the camera as at startup. A failed draw keeps the previous style and shadow. The approved hair files and colours are unchanged.
 
-**To try on iPhone Safari (D-176).** Start or reload the garden and check the first player you see wears lavender. In the Test room use Hair changes. Switch from Box braids to Short coily crop, Cornrows and back to Two buns without leaving your spot. Check that the yarn appears with the rings and covers the scalp. Check the ears and hairline, including Long straight. The new buns come from `cd game && node tools/buns.mjs && node tools/bake-light.mjs player-hair-buns`. This extracts the CH-10 hair from the light model in Head coordinates. The other ten styles are unchanged.
+**Accepted on iPhone Safari (D-176), December 29, 2026.** All 11 hairstyles swap cleanly in place, with no refreshes, no missing yarn and smooth movement. Long straight has Serena's final approval. The buns come from `cd game && node tools/buns.mjs && node tools/bake-light.mjs player-hair-buns`, which extracts the CH-10 hair from the light model in Head coordinates.
+
+**The live build** still shows the retired Hair changes button until the next game deploy. The commit that retired it skips CI on purpose.
 
 **After that:** fade and shaved head (which use the same scalp), and the other six of the nine colours.

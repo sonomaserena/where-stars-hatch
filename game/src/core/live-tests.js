@@ -4,17 +4,7 @@ import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
-export const FEATURE = {
-  id: 'hair-swaps', title: 'Hair changes', tab: 'You',
-  start: cleanChoices({ place: 'garden', family: 'bunny', weather: 'dry', light: 'noon', hair: 'buns' }),
-  steps: [
-    { title: 'Check that you arrive in lavender. Walk to a spot you can recognise.', patch: { hair: 'buns' }, play: true },
-    { title: 'Run a lap in Box braids. Watch for pauses.', patch: { hair: 'braids' }, play: true },
-    { title: 'Short coily crop. Did you stay in place?', patch: { hair: 'crop' }, play: true },
-    { title: 'Cornrows. Turn around and check the hairline.', patch: { hair: 'cornrows' }, play: true },
-    { title: 'Back to Two buns. Check that the garden stayed open.', patch: { hair: 'buns' }, play: true },
-  ],
-};
+export const FEATURE = null;
 export const FOLK = {
   juniper: ['Juniper', 'orchard', 'juniperface'], gardener: ['Gardener', 'moongarden', 'gardenerface'],
   angler: ['Angler', 'dock'], frog: ['Pond frog', 'dock'], bird: ['Mrs. Birdsong', 'hill'], button: ['Button', 'hill'],

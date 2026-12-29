@@ -1787,4 +1787,4 @@ Keep game rules, content and saves in plain data and code that can run in Node. 
 
 **2.3 and 2.18, December 29, 2026.** Serena asked to remove the green sweater doll completely and keep the garden open through hair changes. Both builds start with the lavender player. The neighbours appear when their own models arrive. Authoring keeps only the shared skeleton and five movements in `experiments/resident-rigs/motion.glb`.
 
-Two buns is now a separate piece. All eleven styles share the full scalp and the same body. The eight accepted lighter models and their shadow files are unchanged. Direct startup and live changes are ready for Serena to try.
+Two buns is now a separate piece. All eleven styles share the full scalp and the same body. The eight accepted lighter models and their shadow files are unchanged. **Accepted.** Serena checked the live build on iPhone Safari, December 29, 2026: all 11 hairstyles swap cleanly in place, with no refreshes, no missing yarn and smooth movement. She gave her final approval for long straight and for the hair-swap and old-doll cleanup. The Hair changes checklist is retired.
