@@ -44,10 +44,11 @@
       ]
     },
     "runtime": {
-      "status": "pending",
-      "note": "Swaps, races, failures and memory checked in Chromium drawing in software. iPhone Safari speed waits for Serena.",
+      "status": "pass",
+      "note": "Swaps, races, failures and memory checked in Chromium drawing in software. Speed and look accepted by Serena on iPhone Safari, December 29, 2026.",
       "evidence": [
-        "design/handoff-player.md"
+        "design/handoff-player.md",
+        "experiments/player-outfits/phone-baseline.md"
       ]
     }
   },
@@ -74,7 +75,7 @@
     "repairAttempts": null
   },
   "visual": {
-    "status": "pending",
+    "status": "pass",
     "conceptRevision": "CH-12 r01",
     "materialRecipes": [],
     "textureMaps": [],
@@ -87,6 +88,6 @@
       "experiments/player-outfits/star-sweater/beside-art.jpg",
       "experiments/player-outfits/star-sweater/moving.jpg"
     ],
-    "deviceMeasurements": null
+    "deviceMeasurements": "experiments/player-outfits/phone-baseline.md"
   }
 }

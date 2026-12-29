@@ -264,8 +264,8 @@
       "model": "assets/residents/light/player-outfit-star-sweater.glb",
       "sha256": "30dbf160d79579c04b4bd2f0499ac0c1b7754e2b2b959f190d220a776ea558e2",
       "target": "concept-art/wardrobe/outfit-turnarounds/star-sweater/turnaround.webp",
-      "state": "unchecked",
-      "note": "Kit 1 of 2.19 (D-179). To try. Waiting for Serena on her phone. Pictures beside the art: experiments/player-outfits/star-sweater/beside-art.jpg. Known differences: her own felt shoes stay on, and the garden sun warms the sage on its bright side."
+      "state": "matches",
+      "note": "Kit 1 of 2.19 (D-179). Accepted by Serena, December 29, 2026: \"approved on iPhone Safari\". Pictures beside the art: experiments/player-outfits/star-sweater/beside-art.jpg. Known differences: her own felt shoes stay on, and the garden sun warms the sage on its bright side."
     }
   ]
 }

@@ -1,0 +1,32 @@
+# The clothes test on Serena's iPhone
+
+The baseline for every outfit after the first. Accepted by Serena, December 29, 2026, with the Star Sweater. To repeat it: Test room, choose the outfit, then More → **Clothes test, 25 seconds**, with the same hair (buns).
+
+| | Lavender jumper | Star Sweater |
+|---|---|---|
+| Putting it on | 2 to 3 ms, already on her | 259 ms the first time, then 161, 190 and 208 |
+| Longest frame in the two seconds after | 38 to 39 ms | 124 to 169 ms, one pause at the change |
+| Average | 31.2 to 31.6 fps | 28.9 to 30.3 fps |
+| Slowest 5% of frames | 36 to 39 ms | 37 to 39 ms |
+| Her triangles | 173,749 | 172,889 |
+| Memory | 365.0 MB before anything changed | 377.5 MB after the first change, and level through the next seven |
+
+The pause at the change is known and accepted. Draw calls swing between about 119 and 268 whatever she's wearing, so they don't measure an outfit.
+
+## The report, as copied
+
+```text
+Where Stars Hatch · clothes test · game-ac3a48f35e
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7.5 Mobile/15E148 Safari/604.1
+375 × 547 at 2× · hair buns
+Before: 63 frames over 2 s, average 31.3 fps, typical frame 33.0 ms, slowest 5% 36.0 ms, worst 38.0 ms, 30.2% of frames slower than 30 fps · draw calls 267, her triangles 173749, memory 365.0 MB
+Star Sweater on in 259 ms: 65 frames over 2 s, average 28.9 fps, typical frame 33.0 ms, slowest 5% 37.0 ms, worst 169.0 ms, 35.4% of frames slower than 30 fps · draw calls 119, her triangles 172889, memory 377.5 MB
+Lavender jumper on in 2 ms: 63 frames over 2 s, average 31.2 fps, typical frame 33.0 ms, slowest 5% 39.0 ms, worst 39.0 ms, 25.4% of frames slower than 30 fps · draw calls 261, her triangles 173749, memory 377.5 MB
+Star Sweater on in 161 ms: 64 frames over 2 s, average 29.6 fps, typical frame 33.0 ms, slowest 5% 39.0 ms, worst 124.0 ms, 28.1% of frames slower than 30 fps · draw calls 268, her triangles 172889, memory 377.5 MB
+Lavender jumper on in 3 ms: 64 frames over 2 s, average 31.6 fps, typical frame 33.0 ms, slowest 5% 39.0 ms, worst 38.0 ms, 28.1% of frames slower than 30 fps · draw calls 267, her triangles 173749, memory 377.5 MB
+Star Sweater on in 190 ms: 66 frames over 2 s, average 30.3 fps, typical frame 32.0 ms, slowest 5% 37.0 ms, worst 125.0 ms, 30.3% of frames slower than 30 fps · draw calls 268, her triangles 172889, memory 377.5 MB
+Lavender jumper on in 2 ms: 63 frames over 2 s, average 31.3 fps, typical frame 33.0 ms, slowest 5% 37.0 ms, worst 38.0 ms, 25.4% of frames slower than 30 fps · draw calls 120, her triangles 173749, memory 377.5 MB
+Star Sweater on in 208 ms: 65 frames over 2 s, average 29.4 fps, typical frame 33.0 ms, slowest 5% 38.0 ms, worst 137.0 ms, 40.0% of frames slower than 30 fps · draw calls 268, her triangles 172889, memory 377.5 MB
+Lavender jumper on in 2 ms: 63 frames over 2 s, average 31.2 fps, typical frame 32.0 ms, slowest 5% 37.0 ms, worst 38.0 ms, 30.2% of frames slower than 30 fps · draw calls 120, her triangles 173749, memory 377.5 MB
+Errors: 0
+```
