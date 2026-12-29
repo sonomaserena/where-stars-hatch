@@ -742,6 +742,7 @@ export const YOU = {
     curls: 'Loose curls of yarn, with little ringlets by your cheeks.',
     waves: 'Soft waves of yarn, parted in the middle and curled up at the ends.',
     straight: 'Long straight strands of yarn, down your back. One is tucked behind your ear.',
+    bob: 'A round bob in thick strands of yarn. The fringe stops just above your eyes.',
   },
   look: [
     ['Face', 'Soft wool, warmer at the cheeks. The smile is one small piece of brown thread.'],

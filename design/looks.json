@@ -153,6 +153,14 @@
       "note": "Serena, December 29, 2026, on r02 beside the sheet: \"Long straight is approved\". See experiments/player-yarn/look-straight.jpg. Longer and finer than the sheet, as she asked."
     },
     {
+      "id": "player-hair-bob",
+      "model": "assets/residents/light/player-hair-bob.glb",
+      "sha256": "d80bdee54b88a0359f311be93a54b2fc4f6fe56ab9c0425aedb8cf03288d5c39",
+      "target": "concept-art/wardrobe/CH-11-collection-r01-page-2.png",
+      "state": "unchecked",
+      "note": "To try. Rebuilt as a shell on December 29, 2026, and in the Test room at her word: \"yes do the same for the Bob\". She has not said yes to the look yet. See experiments/player-yarn/look-bob.jpg."
+    },
+    {
       "id": "angler",
       "model": "assets/residents/light/angler.glb",
       "sha256": "ec27182f3d7185eb80c69a3c302696185bc7bbf044e958bb24418bbc9a6a37ed",

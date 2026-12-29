@@ -15,7 +15,8 @@ export const HAIR = [{ key: 'buns', label: 'Two buns' }, { key: 'afro', label: '
   { key: 'locs', label: 'Locs', file: 'player-hair-locs' }, { key: 'braids', label: 'Box braids', file: 'player-hair-braids' },
   { key: 'cornrows', label: 'Cornrows', file: 'player-hair-cornrows', scalp: true }, { key: 'crop', label: 'Short coily crop', file: 'player-hair-crop', scalp: true },
   { key: 'curls', label: 'Loose curls', file: 'player-hair-curls' }, { key: 'waves', label: 'Soft waves', file: 'player-hair-waves' },
-  { key: 'straight', label: 'Long straight', file: 'player-hair-straight', scalp: true }];
+  { key: 'straight', label: 'Long straight', file: 'player-hair-straight', scalp: true },
+  { key: 'bob', label: 'Bob', file: 'player-hair-bob' }];
 // What each dye is, in linear light. asMade: the buns keep the dye they were made in. The brows go with the hair, dark brown as on CH-10.
 // Fitted on Deep in the studio: dark brown to CH-11's yarn ball, natural black to CH-14's
 export const HAIR_COLOURS = [

@@ -4,7 +4,7 @@ One job per Claude Code session, in order. Rechecked [main at a1f3451bbb3479bfda
 
 [Build plan 2.3](build-plan.md#phase-2--the-first-friends) is **Done**: all four jobs are accepted. Serena confirmed this body in her private garden. The hair goes on in [2.18](#218--the-first-twelve-hairstyles). [D-148](decisions.md#L1492)’s switch instructions and the planting handoff’s Test room instructions are stale. [D-151](decisions.md#L1534) removed both selectors. Web loads the resident player, offline keeps the bundled doll (`core/you.js:12`, `useNewBody`). Keep that split. Start with [Make a resident](../asset-foundry/make-a-resident/SKILL.md), [the player](../asset-foundry/make-a-resident/references/the-player.md) and [felt and yarn](../asset-foundry/felt-yarn-character/SKILL.md).
 
-**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** No phone checklist is waiting: `FEATURE` in `game/src/core/live-tests.js` is null since she accepted the locs and box braids. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
+**Live Test room (1.11, [D-162](decisions.md#d-162--live-test-room)).** The bob's checklist is waiting: `FEATURE` in `game/src/core/live-tests.js`. The next batch puts its own there. Keep the drawer and live changes working when extending the player. Find functions by name as the lines have moved.
 
 **Locks for all four jobs, and for 2.18** — compare at the same angle and size. Keep the [fabric bake and glow tables](../asset-foundry/felt-yarn-character/references/numbers.md) intact.
 
@@ -88,24 +88,25 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - Light hair including wool totals 63,649 triangles for curls and 41,796 for waves. Neither registered penetration against the sweater or hands in the seven sampled movements in `sway.mjs`.
 - **Later, loose curls only.** Give the tips around the outline a softer, flicked shape and smooth the coils up close. Keep the approved face framing.
 
-**Batch 4 · bob and long straight, to try.** Built December 29, 2026. **Waiting for Serena's yes, and not in the game.**
+**Batch 4 · long straight accepted, bob to try ([D-174](decisions.md#d-174--long-straight-and-hair-as-a-shell)).** December 29, 2026. Both are in the game and picked in the Test room. **The bob's look is waiting for Serena's yes.** `FEATURE` in `live-tests.js` has its checklist. Set it back to null once she accepts.
 
-**Bob.** [Beside CH-11](../experiments/player-yarn/look-bob.jpg) · [grey](../experiments/player-yarn/look-bob-grey.jpg) · [running, sitting, kneeling](../experiments/player-yarn/look-bob-moving.jpg).
+- **In the locally hosted Test room build,** [bob](../experiments/player-yarn/game-bob.jpg) and [long straight](../experiments/player-yarn/game-straight.jpg), front, side and back, on Deep and Light in all three dyes, with no page errors.
+- **Speed on a real phone isn't measured.** That's what her try is for.
 
-- **Files:** [`straight/`](../experiments/player-yarn/straight/) holds the generator, the full hair, and the light hair with its shade. `build.py bob` remakes all three, `look.py` the picture. Light: 45,869 triangles, .41 MB.
-- **Checked:** nothing goes into the sweater or hands in the seven movements or a fast turn, except about 1 point in 10,000 for a moment in the wave. From twelve sides and three heights, at most .04% of what shows is scalp. Locs rebuild byte for byte after the shared changes to `hair.py`.
-- **Not checked:** the hosted game, a real phone, natural black, the six skins between.
-- **Different from the sheet:** the strands are a little smoother and wider at the crown, where the sheet's narrow to a fine point. The hem is more even. Honey brown is lighter than the sheet's brown and Dark brown is darker.
+**Bob, r02.** [Beside CH-11](../experiments/player-yarn/look-bob.jpg) · [grey](../experiments/player-yarn/look-bob-grey.jpg) · [running, sitting, kneeling](../experiments/player-yarn/look-bob-moving.jpg).
+
+- **Rebuilt as a shell** in the same outline: 22,472 triangles, .27 MB (r01, all ropes: 45,869, .41 MB, in Git at `1f72f3c`). It's the lightest style in the game, worn on the bare body.
+- **Checked:** nothing goes into the sweater or hands in the seven movements or a fast turn, except about 1 point in 10,000 in the wave (.046). At most .21% of what shows from above is scalp, all along the parting, where dark wool covers it.
+- **Different from the sheet:** the opening in the fringe is a little wider and starts higher. The ends are cut squarer. The sheet's brown falls between Honey brown and Dark brown.
+- **If she says no,** take its rows out of `you.js`, `content.js`, `build.mjs` and `looks.json`.
 
 **Long straight.** [Beside CH-11](../experiments/player-yarn/look-straight.jpg) · [grey](../experiments/player-yarn/look-straight-grey.jpg) · [running, sitting, kneeling](../experiments/player-yarn/look-straight-moving.jpg).
 
 - **r02, December 29, 2026,** after Serena held both styles for four fixes: close the bare skin in front of the ear, seat the parting, make it truly long, and make it light enough for mobile Safari. She approved trying a shell with loose strands on top. The first version, all ropes, is in Git at `1f72f3c`.
-- **Files:** beside the bob's, made by `build.py straight`. [`shell.py`](../experiments/player-yarn/straight/shell.py) makes the shape. Light: 27,010 triangles, .28 MB (r01: 61,564, .47 MB), lighter than any style in the game, where they run from 33,034 (locs) to 80,983 (crop). It's worn with the whole scalp and its own ears, like the cornrows.
+- **Files:** beside the bob's, made by `build.py straight`. [`shell.py`](../experiments/player-yarn/straight/shell.py) makes the shape. Light: 27,010 triangles, .28 MB (r01: 61,564, .47 MB), where the older styles run from 33,034 (locs) to 80,983 (crop). It's worn with the whole scalp and its own ears, like the cornrows.
 - **Game code:** `hair-sway.js` now knows the rest of the back, only for hair that reaches past the shoulder blades (`LONG`, `WAIST`). None of the hanging styles in the game do, so they move as before. `hair-sway.test.js` covers it. To undo it, revert that file, its line in `player-hair.js` and the test.
 - **Checked:** nothing goes into the sweater when she kneels or plants. In the wave, about 1 point in 1,000 touches the sleeve or hand for a moment (.071 deep). Sitting brushes a sleeve (.021, 1 in 10,000). Against green in 28 views, only stray pixels through the hair itself. The bob still builds byte for byte.
-- **Not checked:** the hosted game, speed on a real phone, natural black, the six skins between.
+- **Not checked:** speed on a real phone, the six skins between.
 - **Different from the sheet:** longer, as she asked. The strands are finer, as she asked. The hair in front of the ear and below it falls forward to the chest, and the rest goes behind the shoulder. The crown is a little flatter. Kneeling, the ends stand a little off her back on one side.
-- **Bob:** 45,869 triangles, still ropes. Serena counts that as heavy. The shell should suit it too, if she asks.
-- **If she approves:** follow [Registration](../experiments/player-yarn/README.md#make-a-style). Copy the full hair to `assets/residents/` and the two light files to its `light/`. Long straight needs `scalp: true` in `HAIR`, the bob doesn't. The bake settings and shading are already in place for both.
 
 **After that:** fade and shaved head (which use the same scalp), and the other six of the nine colours.

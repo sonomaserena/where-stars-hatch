@@ -77,6 +77,8 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'player-hair-waves-shade': ['light/player-hair-waves-shade.bin', '585ab3902905d8e6a81752bc40eefee2270c9032c5f86a477a76910c692fdd1d'],
   'player-hair-straight': ['light/player-hair-straight.glb', 'e42491b99120e81d514190b01763ddebb9169eaa161d71621ac16ffb59365092'],
   'player-hair-straight-shade': ['light/player-hair-straight-shade.bin', '75ad1ce6d5134d8c6ba22c3bfa2356be839923386ad0b279382f9884d8cd5364'],
+  'player-hair-bob': ['light/player-hair-bob.glb', 'd80bdee54b88a0359f311be93a54b2fc4f6fe56ab9c0425aedb8cf03288d5c39'],
+  'player-hair-bob-shade': ['light/player-hair-bob-shade.bin', '885bedb764de819f0555c87cf3543a0fcf530bd3cf210c0ee33da0cbcfc065df'],
   'resident-button': ['button.glb', 'de7e0d14828e75b1cf91df06916e29f6b045174917d3e8def9ee407df2a91647'],
   'pond-frog': ['pond-frog.glb', '91045281f46572843709004ef3136c1fa119824a5839d8b2b2b8fdb7a10063e5'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],
