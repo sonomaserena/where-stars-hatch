@@ -64,3 +64,25 @@ test('a change of clothes that fails or is overtaken leaves her as she was', asy
   let arrive; const slow = doll.wearOutfit(star, () => new Promise(r => { arrive = r; })); assert.equal(doll.wanted, 'star-sweater');
   assert.equal(await doll.wearOutfit(own), true); arrive(torn); assert.equal(await slow, false); assert.deepEqual(as(), ['default', 'default', null, true, 0]);
 });
+test('the projecting hood and its lining stay on the chest when the head turns', async () => {
+  const { file } = outfitOf('star-hoodie');
+  for (const path of [file + '.glb', 'light/' + file + '.glb']) {
+    const root = await open(path), spine = skinOf(root).boneNames.indexOf('Spine');
+    let fold = 0, lip = 0;
+    for (const mesh of root.listMeshes()) for (const part of mesh.listPrimitives()) {
+      if (part.getMaterial().getName() !== 'Cloth felt') continue;
+      const points = part.getAttribute('POSITION');
+      for (let i = 0; i < points.getCount(); i++) {
+        const [, y, z] = points.getElement(i, []);
+        // Behind the back panel, above the waist. Exclude the separate nap.
+        if (z >= -0.21 || y < 0.8) continue;
+        const joints = part.getAttribute('JOINTS_0').getElement(i, []);
+        const weights = part.getAttribute('WEIGHTS_0').getElement(i, []);
+        assert.equal(weights[joints.indexOf(spine)], 1, path);
+        if (y < 0.95) fold++;
+        if (y > 1) lip++;
+      }
+    }
+    assert.ok(fold && lip, path);
+  }
+});

@@ -148,7 +148,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     } else {
       if (FEATURES.length) panel.append(row(...(step >= 0 ? [btn('End checklist', () => guide(-1))] : FEATURES.map(f => btn('Test ' + f.title.toLowerCase(), () => launch(f.start, f))))));
       panel.append(row(btn('Two-minute speed test', () => runSpeed(false)), btn('Long speed test', () => runSpeed(true))), el('p', SPEED_CHECK));
-      if (runSwaps) panel.append(row(btn('Clothes test, 35 seconds', async () => {
+      if (runSwaps) panel.append(row(btn('Clothes test, about 40 seconds', async () => {
         if (busy) return; busy = true; hide();
         try { await runSwaps(); } catch (err) { show(); message(err.message); } finally { busy = false; }
       })));

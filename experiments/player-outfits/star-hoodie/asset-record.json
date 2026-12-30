@@ -1,0 +1,109 @@
+{
+  "assetId": "CH-15-star-hoodie",
+  "sourceRevision": "2eb0a5c5 CH-15 r01, Star Hoodie turnaround and crop",
+  "route": "CH-10 rest space, Kit 3 pattern, shared cloth.py, finish.sh and fold reduction",
+  "intent": {
+    "requiredGaps": [
+      "Crotch and independent sleeves",
+      "Two open pocket mouths",
+      "Hollow under rolled hood lip"
+    ],
+    "allowedConnections": [
+      "Hood at shoulders and Spine",
+      "Wrist linings behind hands",
+      "Cuffs overlap independent shoes"
+    ],
+    "movingParts": [
+      "Live 22-joint skin"
+    ],
+    "rangeOfMotion": [
+      "Seven player clips, lie, grip"
+    ],
+    "targetCamera": "Garden and Look Closer",
+    "budgetBasis": "Kit 3 at 26,743 including wool, D-179 comparison 36,759"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Opened CH-15 page 1, original turnaround and crop. Start from the open Kit 3 pattern. Keep the rolled neckline over the yarn beneath the chin.",
+      "evidence": [
+        "design/build-packets/2.19-04-star-hoodie.md"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "Blender 4.3.2, Python 3.13.5, inspect_blend.py on cut.glb (standalone Python 3.12). No nonfinite vertices or zero-area faces. Open edges at returns, cords, fibres. The bag turns over its rim to an internal floor. Pocket facing turns in under both lips.",
+      "evidence": [
+        "experiments/player-outfits/star-hoodie/make.py",
+        "experiments/player-outfits/star-hoodie/beside-art.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pass",
+      "note": "Full and light 22-joint bind and exact byte sums. Back fold and lip are rigid to Spine. Pocket vertices sample the belly beneath the relief. Side rolls follow the leg. See the handoff for motion checks.",
+      "evidence": [
+        "experiments/player-outfits/star-hoodie/moving.jpg",
+        "game/test/player-outfit.test.js"
+      ]
+    },
+    "runtime": {
+      "status": "pass",
+      "note": "Hosted Chromium. Matched shadows and advancing Jog through all 20 swap directions. Test room Clothes test returned 16 rows and zero game errors. Rasterization suppressed between captures. See the handoff. iPhone review pending.",
+      "evidence": [
+        "design/handoff-player.md"
+      ]
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/residents/player-outfit-star-hoodie.glb",
+      "sha256": "59f8059a53e8bd553ff94cb9b8b7c1e36763039c803889fc46d84d95eb4115fe"
+    },
+    "runtime": {
+      "path": "assets/residents/light/player-outfit-star-hoodie.glb",
+      "sha256": "125e5b3fd86b075a94bf791666ecc4413a2922fbbf8eb77787fbef9669cd69b2"
+    },
+    "shade": {
+      "path": "assets/residents/light/player-outfit-star-hoodie-shade.bin",
+      "sha256": "839995155c431ac1a274d6ee69e8546cc43e3909c00a20cfd57692ad2235a805"
+    }
+  },
+  "checkpoints": [
+    "70b51201 editable pattern and dyes"
+  ],
+  "failures": [
+    "Concurrent software renders exceeded the wardrobe warm-up timeout on one snapshot. Captured the garden separately. No change to game timeout or fallback."
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "to try",
+    "conceptRevision": "CH-15 r01 and Star Hoodie turnaround",
+    "materialRecipes": [
+      "Cloth felt",
+      "Ribbing",
+      "Thread",
+      "Loose wool"
+    ],
+    "textureMaps": [
+      "Sage and oatmeal felt, ribbing colour and normals"
+    ],
+    "uvScale": "0.30 rest units",
+    "bakeSettings": {
+      "positionBits": 13,
+      "normalBits": 8,
+      "webpQuality": 86
+    },
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "Dry noon in the live garden",
+    "comparisonEvidence": [
+      "experiments/player-outfits/star-hoodie/beside-art.jpg",
+      "experiments/player-outfits/star-hoodie/moving.jpg"
+    ],
+    "deviceMeasurements": null
+  }
+}

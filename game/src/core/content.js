@@ -755,6 +755,7 @@ export const YOU = {
     'star-sweater': [['Jumper', 'Sage green, in fat stitches, with a cream star sewn on the front.'], ['Trousers', 'Brown corduroy, turned up at the ankles.']],
     'blue-jumpsuit': [['Jumpsuit', 'Blue denim felt, with paler sleeves and a belt tied at the front.'], ['Star', 'A small brass star, pinned over your heart.']],
     'green-overalls': [['Overalls', 'Moss green felt with wooden buttons and a cream star stitched on the pocket.'], ['Shirt', 'Soft cream wool with long sleeves.']],
+    'star-hoodie': [['Hoodie', 'Mossy sage fleece with a cream star and a pocket for both hands.'], ['Trousers', 'Soft oatmeal felt with turned cuffs.']],
   },
   jam: ['Sleeve', 'A little marmalade, from tea with Mrs. Birdsong.'],      // only while it's there
 };
