@@ -138,11 +138,11 @@ test('Surprise me and then Undo bring back the same look, saved both times', asy
   assert.ok(await nook.surprise(() => 0.5)); assert.notDeepEqual(g.dressing.look, was); assert.ok(await nook.undo()); assert.deepEqual(g.dressing.look, was);
 });
 
-test('players aren’t sent here yet: only the Test room opens it, and its garden is never the real one', () => {
+test('the normal hosted opening is enabled, and Test room snapshots still use their own garden', () => {
   for (const q of ['', '?snap=hair', '?dressing=1', '?snap=outfit']) assert.equal(dressingSnapshot(q), null);
   const { dressing, choices } = dressingSnapshot('?snap=dressing&hair=afro&skin=deep&brow=thick&freckles=1'); assert.deepEqual(readDressing(dressing), dressing); assert.deepEqual([dressing.look.hair, dressing.look.freckles, dressing.look.beautyMark, choices.age], ['afro', 'scatter', 'none', 'egg']); assert.throws(() => dressingSnapshot('?snap=dressing&brow=bushy'));
   const main = readFileSync(new URL('../src/app/main.js', import.meta.url), 'utf8');
-  assert.match(main, /const nookShot = TEST_ROOM && HOST === 'web' && !snapshot && dressingSnapshot\(/); assert.match(main, /const rehearsing = HOST === 'web' && !nookShot && TRY\?\.dressing;/); assert.match(main, /dressUp = HOST === 'web' && \(nookShot \|\| dressTest\);/); assert.match(main, /const nook = HOST === 'web' && dressUp \? createNook/); assert.match(main, /const store = TRY \? createStore\(rehearsing \? localBackend\(globalThis\.sessionStorage\) : null\) : ownStore;/); assert.match(main, /view: nook\?\.view/);
+  assert.match(main, /const nookShot = TEST_ROOM && HOST === 'web' && !snapshot && dressingSnapshot\(/); assert.match(main, /const rehearsing = HOST === 'web' && !nookShot && TRY\?\.dressing;/); assert.match(main, /dressUp = canOpenDressing\(HOST, !!TRY, !!\(nookShot \|\| dressTest\)\);/); assert.match(main, /const nook = HOST === 'web' && dressUp \? createNook/); assert.match(main, /const store = TRY \? createStore\(rehearsing \? localBackend\(globalThis\.sessionStorage\) : null\) : ownStore;/); assert.match(main, /view: nook\?\.view/);
   assert.equal(main.match(/R\.start\(/g).length, 1); assert.equal(main.match(/= createRenderer\(/g).length, 1);
 });
 
