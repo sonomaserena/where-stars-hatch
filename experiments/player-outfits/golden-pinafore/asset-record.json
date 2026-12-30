@@ -37,9 +37,11 @@
       ]
     },
     "articulation": {
-      "status": "pending",
-      "note": "",
-      "evidence": []
+      "status": "pass",
+      "note": "Dry noon, Chromium. Short crop and eight tones, low Sit, KneelDown and Plant including partial rise poses. Last two frames show the revised wrists and under-chin coverage. Confirmed all four live skin and fibre pale uniforms agree through eight swatches. Retint during staged attachment, rollback after invalid and stale skin, one wool draw on restoration.",
+      "evidence": [
+        "experiments/player-outfits/golden-pinafore/plain.jpg"
+      ]
     },
     "runtime": {
       "status": "pending",
@@ -48,7 +50,9 @@
     }
   },
   "artifacts": {},
-  "checkpoints": [],
+  "checkpoints": [
+    "ee03be6c first open blockout. Subsequent plain.jpg and make.py checkpoint fixes the strap path, lining and wrist. Rebuild from source before using."
+  ],
   "failures": [
     "First crop in the live garden: skin interrupted both straps over the shoulder. Adjust the path before decorating."
   ],

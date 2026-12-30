@@ -6,4 +6,4 @@ python3 experiments/player-outfits/golden-pinafore/make.py "$box/cut.glb"
 if [ -n "$CHECK" ]; then cp "$box/cut.glb" "$CHECK"; fi
 node experiments/player-yarn/pack.mjs "$box/cut.glb" "assets/residents/$name.glb"
 (cd game && node tools/bake-light.mjs $name)
-sha256sum assets/residents/$name.glb assets/residents/light/$name.glb assets/residents/light/$name-shade.bin
+sha256sum assets/residents/$name.glb assets/residents/light/$name.glb assets/residents/light/$name-shade.bin assets/residents/$name-skin.bin assets/residents/light/$name-skin.bin
