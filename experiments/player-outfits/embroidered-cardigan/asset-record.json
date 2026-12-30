@@ -31,7 +31,28 @@
       ]
     }
   },
-  "artifacts": {},
+  "artifacts": {
+    "master": {
+      "path": "assets/residents/player-outfit-embroidered-cardigan.glb",
+      "sha256": "da393dbefe095075399442b8c41f2b302507e42f223d04affaba2158c72d9449"
+    },
+    "runtime": {
+      "path": "assets/residents/light/player-outfit-embroidered-cardigan.glb",
+      "sha256": "8553e57bb5e947eb5ebf45872a57d8c51adac9712795b431d97187e865267ab2"
+    },
+    "shade": {
+      "path": "assets/residents/light/player-outfit-embroidered-cardigan-shade.bin",
+      "sha256": "71359e8b3ffa8f6650da407a21ec2303caabd20fea79664039ecd861724a0c79"
+    },
+    "skin": {
+      "path": "assets/residents/player-outfit-embroidered-cardigan-skin.bin",
+      "sha256": "2a44248c486a192d6aae626adff7ae594ac4653571afb0f647cd4d9b9ce18923"
+    },
+    "lightSkin": {
+      "path": "assets/residents/light/player-outfit-embroidered-cardigan-skin.bin",
+      "sha256": "f6efdf1fcf7e7a0c35bb4f7439db84ae3ba3482f12e97b823da94e12b32e595d"
+    }
+  },
   "checkpoints": [],
   "failures": [],
   "measurements": {

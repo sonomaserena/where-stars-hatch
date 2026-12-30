@@ -494,7 +494,7 @@ export function createRenderer(canvas, { lost } = {}) {
       };
       // a change of clothes (player-outfit.js), for the player alone
       wardrobe?.(doll, e, { wool, tone, baseTone,
-        supplement: (group, live, baked, tone) => feltSkin(app, group, { camera, live, baked, tone, fibres: 8800 }), grain: weave, release, open: bytes => loadAsset('container', bytes, 'model/gltf-binary', name + ' outfit.glb'), ready: group => preparePlayer(app, group, group, foreground),
+        supplement: (group, live, baked, tone, fibres = 8800) => feltSkin(app, group, { camera, live, baked, tone, fibres }), grain: weave, release, open: bytes => loadAsset('container', bytes, 'model/gltf-binary', name + ' outfit.glb'), ready: group => preparePlayer(app, group, group, foreground),
         changed() { for (const l of shades) l.destroy(); shades = []; doll.shaded = ''; doll.newSleeve(); } });
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at

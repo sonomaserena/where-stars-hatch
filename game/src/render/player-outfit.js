@@ -80,7 +80,7 @@ export function wardrobe(doll, body, { supplement, tone, baseTone, wool, grain, 
   const swap = (key, next) => { changed(); own.on(!next); if (worn) discard(worn); worn = next; doll.dressed = doll.wanted = key; };
   const placed = group => { for (const r of group.findComponents('render')) r.layers = [...own.layers]; };
   doll.dressed = doll.wanted = 'default'; doll.outfit = () => worn;
-  doll.wearOutfit = async ({ key, file, skinFile, look }, fetch) => {
+  doll.wearOutfit = async ({ key, file, skinFile, fibres, look }, fetch) => {
     const turn = ++asked; doll.wanted = key; if (key === doll.dressed) return true; if (!file) { swap(key, null); return true; }
     const lost = error => { if (turn === asked) doll.wanted = doll.dressed; throw error; };      // what she had on stays on
     const [bytes, raw] = await Promise.all([fetch(file), skinFile && fetch(skinFile)]).catch(lost); if (turn !== asked) return false;
@@ -93,7 +93,7 @@ export function wardrobe(doll, body, { supplement, tone, baseTone, wool, grain, 
           checkPatch(raw, own);
           let applied = tone;
           const dye = () => redye(raw, baseTone, tone);
-          const draw = supplement(group, own, dye(), tone);
+          const draw = supplement(group, own, dye(), tone, fibres);
           patch = { dispose: draw.dispose, get coverage() { return draw.coverage; }, step(light) { draw.light(light); draw.step(); },
             tint() { if (applied !== tone) { draw.retint(dye(), tone); applied = tone; } } };
         }

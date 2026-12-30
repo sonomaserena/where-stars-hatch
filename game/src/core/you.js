@@ -40,6 +40,7 @@ export const OUTFITS = [{ key: 'default', label: 'Lavender jumper' },
   { key: 'green-overalls', label: 'Green Overalls', file: 'player-outfit-green-overalls', look: { weave: { 'Cloth felt': 0.47 } } },
   { key: 'star-hoodie', label: 'Star Hoodie', file: 'player-outfit-star-hoodie', look: { weave: { 'Cloth felt': 0.51, Ribbing: 0.46 } } },
   { key: 'golden-pinafore', label: 'Golden Pinafore', file: 'player-outfit-golden-pinafore', skinFile: 'player-outfit-golden-pinafore-skin', look: { weave: { 'Cloth felt': 0.5 } } },
+  { key: 'embroidered-cardigan', label: 'Embroidered Cardigan', file: 'player-outfit-embroidered-cardigan', skinFile: 'player-outfit-embroidered-cardigan-skin', fibres: 1600, look: { weave: { Knit: 0.47, 'Cloth felt': 0.50 } } },
 ].filter(o => !o.file || typeof HOST === 'undefined' || HOST === 'web');
 export const outfitOf = key => OUTFITS.find(o => o.key === key) || OUTFITS[0];
 export const hairOf = key => HAIR.find(h => h.key === key) || HAIR[0];

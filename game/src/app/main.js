@@ -811,7 +811,7 @@ function draw(f, dt = 1 / 60) {
   R.setCamera(lens.pos, lens.target, lens.up, lens.fov, inspect ? [0, liveDrawer.height / innerHeight] : null); P.player.entity && R.under(P.player, !f.player.lying && !inThere);
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   // The flared skirt sits proud of the quilt over her knees. Allow room only for this cut.
-  const quilt = indoors ? (room.bed?.quilt || 0) * (P.player?.dressed === 'golden-pinafore' ? 1.22 : 1) : 0;
+  const quilt = indoors ? (room.bed?.quilt || 0) * (['golden-pinafore', 'embroidered-cardigan'].includes(P.player?.dressed) ? 1.22 : 1) : 0;
   P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: quilt, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });

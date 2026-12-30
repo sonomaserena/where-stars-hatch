@@ -756,6 +756,7 @@ export const YOU = {
     'blue-jumpsuit': [['Jumpsuit', 'Blue denim felt, with paler sleeves and a belt tied at the front.'], ['Star', 'A small brass star, pinned over your heart.']],
     'green-overalls': [['Overalls', 'Moss green felt with wooden buttons and a cream star stitched on the pocket.'], ['Shirt', 'Soft cream wool with long sleeves.']],
     'golden-pinafore': [['Pinafore', 'Buttercup felt with a wooden button on each strap, front and back.'], ['Embroidery', 'Little cream daisies and olive leaves round the hem.']],
+    'embroidered-cardigan': [['Cardigan', 'Six wooden buttons and little flowers sewn into purple wool.'], ['Skirt', 'Dusty rose felt, folded into pleats.']],
     'star-hoodie': [['Hoodie', 'Mossy sage fleece with a cream star and a pocket for both hands.'], ['Trousers', 'Soft oatmeal felt with turned cuffs.']],
   },
   jam: ['Sleeve', 'A little marmalade, from tea with Mrs. Birdsong.'],      // only while it's there

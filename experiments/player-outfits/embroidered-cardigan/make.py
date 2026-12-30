@@ -134,4 +134,80 @@ wrist=hoop(panel(turn,lambda p:A3(1,0,0),sleeveW,28,3,width=2),29)
 knit=[back,*pairs(lapel),*pairs(arm),*pairs(cuff),*pairs(wrist)]
 rose=[outer,lining,sash,*pairs(panel(bloom,axis,leg,28,8,(.363,.56)))]
 ivory=[shirt,*pairs(collar)]
-write('/tmp/open.glb',[('Open',[(k,joined(m)) for k,m in [('Coat',knit),('Skirt',rose),('Shirt',ivory),('Legs',[skin])]])],{k:(k,[g]*3,None,{'doubleSided':True}) for k,g in zip(['Coat','Skirt','Shirt','Legs'],[.38,.55,.89,.7])})
+# Barycentric transfer on the exact grid diagonal, before lifting any thread.
+def surface(m,nu,nv,u,v):
+    x=np.clip(u*nu,0,nu-1e-6)
+    z=np.clip(v*nv,0,nv-1e-6)
+    i,j=x.astype(int),z.astype(int)
+    a,b=x-i,z-j
+    d=np.maximum(a+b-1,0)
+    ids=(i+j*(nu+1))[:,None]+[0,1,nu+1,nu+2]
+    w=np.c_[1-a-b+d,a-d,b-d,d]
+    def pull(k):return np.einsum('ij,ijk->ik',w,m[k][ids])
+    return pull('v'),unit(pull('n')),pull('W')
+coatGrid=back,64,22
+skirtGrid=outer,100,16
+sleeveGrid=arm,32,19
+def stitch(dest,g,u,v,r,lift=.004,sides=4):
+    p,n,w=surface(*g,u,v)
+    dest.append(cord_line(p+n*lift,n,r,W=w,sides=sides,flat=.82))
+# Rolled returns along both sides and across the lower edge.
+t=np.linspace(0,1,65)
+for v,r in [(0,.017),(1,.015)]:
+    stitch(knit,coatGrid,t,t*0+v,r,0,8)
+for u in [0,1]:
+    stitch(knit,coatGrid,t*0+u,t,.014,.005,7)
+cream,olive,wood,honey=[],[],[],[]
+def sprig(g,u,v,scale,lean):
+    # Distances along and across the knitting, in rest units.
+    du,dv=(.75,.525) if g is sleeveGrid else ((2.45,.393) if g is skirtGrid else (1.76,.48))
+    def sew(dst,x,y,r):
+        stitch(dst,g,u+scale*(x+lean*y)/du,v+scale*y/dv,r*scale,.006,4)
+    t=np.linspace(0,1,4)
+    sew(olive,t*0,t*.145,.004)
+    for i in range(4):
+        sew(olive,(-1)**i*.049*t,.017+i*.026+.039*t,.002+.011*np.sin(np.pi*t))
+    for a in np.arange(6)*TAU/6:
+        sew(cream,.033*np.sin(a)*t,.145+.033*np.cos(a)*t,.002+.008*np.sin(np.pi*t))
+    sew(honey,.019*(t-.5),.145+0*t,.009)
+for i in range(12):
+    sprig(skirtGrid,(i+.5)/12,.08+.055*(i%2),.78,(-1)**i*.28)
+for i,u in enumerate([.086,.164,.31,.407,.5,.593,.69,.836,.914]):
+    sprig(coatGrid,u,.094+.064*(i%2),1,(-1)**i*.24)
+    if i%2==0:sprig(coatGrid,u,.52,.79,-.12)
+for u in [.064,.26,.78]:sprig(sleeveGrid,u,.46,.91,.26)
+for dst in [cream,olive,honey]:
+    dst.extend(flipx(m) for m in dst[-(18 if dst is cream else 15 if dst is olive else 3):])
+# Six turned wooden buttons and three small blouse buttons.
+def button(g,u,v,s):
+    p,n,w=surface(*g,np.array([u]),np.array([v]))
+    N=n[0]; C=p[0]+.012*N
+    X=unit(np.cross([0,1,0],N));Y=np.cross(N,X)
+    def disc(u,v):
+        r=s*np.interp(v,np.arange(6),[.002,.027,.03,.026,.019,.001])
+        h=s*np.interp(v,np.arange(6),[-.013,-.012,.004,.012,.012,.008])
+        return C+h[:,None]*N+r[:,None]*(np.cos(TAU*u)[:,None]*X+np.sin(TAU*u)[:,None]*Y)
+    m=panel(disc,lambda p:p-C,lambda p:np.repeat(w,len(p),0),14,5,(0,5))
+    m['c'][-30:,:3]*=.52
+    wood.append(m)
+    P=C+s*(.011*N+np.linspace(-.011,.011,3)[:,None]*X)
+    cream.append(cord_line(P,np.tile(N,(3,1)),s*.003,W=np.repeat(w,3,0)))
+for v in [.16,.40,.64]:
+    for u in [.025,.975]:button(coatGrid,u,v,1)
+    button((shirt,40,14),0,.16+.92*v,.46)
+purple=[.235,.116,.242]
+pink=[.555,.164,.129]
+fibres=[strands(m,n,np.array(c),long=.017,lift=.04,stray=.04) for m,n,c in
+        [(outer,950,pink),(back,1170,purple),(arm,460,purple)]]
+fibres.append(flipx({**fibres[-1],'uv':np.zeros((len(fibres[-1]['v']),2))}))
+pieces=[('Heather',joined(knit)),('Blouse',joined(ivory)),('Rose',joined(rose)),('Petals',joined(cream)),('Leaves',joined(olive)),('Buttons',joined(wood)),('Pollen',joined(honey))]
+write(sys.argv[1],[('Cardigan',pieces),('Limb shade',[('Shadow',skin)]),('Loose wool',[('Loose',joined(fibres))])],{
+    'Heather':('Knit',purple,tile('stocking',5,5,.30,plies=3),{'doubleSided':True}),
+    'Blouse':('Cloth felt',[1,.803,.54],None,{'doubleSided':True}),
+    'Rose':('Cloth felt',pink,tile('felt',1,1,.30,256),{'doubleSided':True}),
+    'Petals':('Thread',[1,.806,.495],None,{}),
+    'Leaves':('Thread',[.46,.409,.116],None,{}),
+    'Pollen':('Thread',[1,.46,.085],None,{}),
+    'Buttons':('Wood',[.68,.324,.09],None,{}),
+    'Shadow':('Cloth felt',pink,None,{}),
+    'Loose':('Loose wool',(1,1,1),None,{'doubleSided':True})})

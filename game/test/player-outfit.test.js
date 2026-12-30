@@ -91,9 +91,8 @@ test('the projecting hood and its lining stay on the chest when the head turns',
   }
 });
 
-test('pinafore skin follows live binds, all eight dyes start from the original, broken draws are rejected', () => {
+for (const { key, skinFile: file } of files.filter(o => o.skinFile)) test(key + ' skin follows live binds, all eight dyes start from the original, broken draws are rejected', () => {
   const live = { skin: hers, bones: hers.boneNames.map(name => ({ name })) };
-  const file = outfitOf('golden-pinafore').skinFile;
   const read = prefix => new Uint8Array(readFileSync(dir + prefix + file + '.bin'));
   const bytes = read('light/');
   for (const source of [bytes, read('')]) checkPatch(source, live);

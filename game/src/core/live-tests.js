@@ -5,21 +5,21 @@ import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
-const dressed = { outfit: 'golden-pinafore', hair: 'crop', haircolour: 'dark-brown', skin: 'medium', light: 'noon', hands: '', pose: '' };
+const dressed = { outfit: 'embroidered-cardigan', hair: 'crop', haircolour: 'dark-brown', skin: 'medium', light: 'noon', hands: '', pose: '' };
 const body = (title, patch = {}) => ({ title, patch: { ...dressed, ...patch }, view: 'Body' });
 export const FEATURES = OUTFITS.some(o => o.key === dressed.outfit) ? [{
-  id: dressed.outfit, title: 'Golden Pinafore', tab: 'You',
+  id: dressed.outfit, title: 'Embroidered Cardigan', tab: 'You',
   start: cleanChoices({ place: 'garden', family: 'bunny', weather: 'dry', clock: 'hold', ...dressed }),
   steps: [
-    body('Turn her in the sun. Check the square neck, straps, four buttons and daisies on both sides.'),
-    body('Walking. Look at the back opening and where her legs meet her shoes.', { pose: 'Walk' }),
-    body('Wave with the bob. Do her wrists and shoulders match her hands?', { pose: 'Greeting', hair: 'bob', skin: 'very-light' }),
+    body('Turn her in the sun. Look for the cream collar, three buttons each side and flowers on the back.'),
+    body('Walk with Lilac hair. Check the purple wool, skirt pleats and shoes.', { pose: 'Walk', haircolour: 'lilac' }),
+    body('Wave with a Rose bob. Watch the rolled cuff and her chin.', { pose: 'Greeting', hair: 'bob', haircolour: 'rose' }),
     body('Look under the skirt as she sits. Is the lining closed?', { pose: 'Sit', hair: 'waves' }),
     body('Kneeling with braids. Watch the hem and both knees.', { pose: 'KneelDown', hair: 'braids', skin: 'deep' }),
-    body('Planting. Do the straps stay put under long hair?', { pose: 'Plant', hair: 'straight' }),
+    body('Planting. Watch the front edges over her waistband.', { pose: 'Plant', hair: 'straight' }),
     body('Running with locs. Watch her rise and swing her feet.', { pose: 'Jog', hair: 'locs' }),
     body('Check the apple and her wrists. Try Cycle skins, then Stop.', { hands: 'repeat' }),
-    body('Star Hoodie. Has every bit of the dress gone?', { outfit: 'star-hoodie' }),
+    body('Golden Pinafore. Has the cardigan gone?', { outfit: 'golden-pinafore' }),
     body('Lavender again. Check her sleeves and trousers.', { outfit: 'default' }),
     { title: 'Walk a little. Then More → Clothes test and copy the report.', patch: { ...dressed, hair: 'buns' }, play: true },
   ],
