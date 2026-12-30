@@ -57,11 +57,15 @@
   "artifacts": {
     "master": {
       "path": "assets/residents/player-outfit-blue-jumpsuit.glb",
-      "sha256": "99fdee736c5a368ff51fe3ba38e8090878b38fc93884f7e8dc626a9f7a9180fe"
+      "sha256": "ad7a0786557a924f560527456efa4767583954c071864bd24f6a857ee4478bfe"
+    },
+    "shade": {
+      "path": "assets/residents/light/player-outfit-blue-jumpsuit-shade.bin",
+      "sha256": "3160e6b01237bf9e8037b244cee0f6e5adcdf49f2f5834b298b9e0560dbeefbc"
     },
     "runtime": {
       "path": "assets/residents/light/player-outfit-blue-jumpsuit.glb",
-      "sha256": "399848e9a0f218c0c2411e16072a5b00fea16c311491912d831dedcd466f9ada"
+      "sha256": "8556b99b916522d88cd921c2c8a6ca0b59c08bd03ee6c9dff208a85f6fff98f4"
     }
   },
   "checkpoints": [],

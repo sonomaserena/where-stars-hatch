@@ -83,6 +83,7 @@ leg_mid = lambda p: p - np.c_[np.full(len(p), .18), p[:, 1], np.full(len(p), .03
 IQ = np.linspace(0, 1, 13); ins = sheet(lambda q, v: inner(np.clip(q, 0, 1), np.interp(v, np.arange(IC + 1), rows[:IC + 1])), IQ, np.arange(IC + 1), lambda q, v: np.c_[q * .34, np.interp(v, np.arange(IC + 1), rows[:IC + 1])] / WORLD, leg_mid, lambda q, v, p: (.62 + .38 * smooth(0, .12, YC - p[:, 1])) * (.72 + .28 * smooth(.20, .29, p[:, 1])), weights=suit_weights)
 # the inside leg shares its edge points with the rest, so there's one light across the seam. Across the top it faces straight down
 g = len(S_); nq = len(IQ); nn = ins['n'].reshape(IC + 1, nq, 3); mn = main['n'].reshape(-1, g, 3)
+join_inseam(main, ins, g, IC, nq)
 nn[-1, 1:-1] = [0, -1., 0]
 for r in range(IC): b, f = unit(nn[r, 1] + mn[r, -1]), unit(nn[r, -2] + mn[r, 0]); nn[r, 0] = mn[r, -1] = b; nn[r, -1] = mn[r, 0] = f
 nn[-1, 0], nn[-1, -1] = unit(np.array([0, -.8, -.6])), unit(np.array([0, -.8, .6]))

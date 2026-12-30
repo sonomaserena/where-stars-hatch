@@ -57,15 +57,15 @@
   "artifacts": {
     "master": {
       "path": "assets/residents/player-outfit-star-hoodie.glb",
-      "sha256": "59f8059a53e8bd553ff94cb9b8b7c1e36763039c803889fc46d84d95eb4115fe"
+      "sha256": "5357b5b364d3ce71a371ededa1cee75a4e9b81f54dd2890985c953b769005872"
     },
     "runtime": {
       "path": "assets/residents/light/player-outfit-star-hoodie.glb",
-      "sha256": "125e5b3fd86b075a94bf791666ecc4413a2922fbbf8eb77787fbef9669cd69b2"
+      "sha256": "295840c49f60443c6543289dab6bbfd12ccc816cad8a42f1f39b1722a3a9423a"
     },
     "shade": {
       "path": "assets/residents/light/player-outfit-star-hoodie-shade.bin",
-      "sha256": "839995155c431ac1a274d6ee69e8546cc43e3909c00a20cfd57692ad2235a805"
+      "sha256": "d50ba0ac7e1a1929783ca81cc3a336b60feeece69ec2a8e574d0504560a837c5"
     }
   },
   "checkpoints": [

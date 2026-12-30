@@ -141,3 +141,23 @@ def write(path, pieces, cloths):
     g = {'asset': {'version': '2.0', 'generator': 'experiments/player-outfits'}, 'scene': 0, 'scenes': [{'nodes': [len(nodes) - 1]}], 'nodes': nodes, 'meshes': meshes, 'skins': [{'joints': list(range(22)), 'inverseBindMatrices': ibm, 'skeleton': 0}], 'materials': mats, 'images': images, 'textures': tex, 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}], 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': 0}]}
     blob.extend(b'\0' * (-len(blob) % 4)); g['buffers'][0]['byteLength'] = len(blob); js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
     Path(path).write_bytes(struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(blob)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(blob), 0x004E4942) + blob); print(path, {n: sum(len(m['f']) for _, m in p) for n, p in pieces}, 'triangles', sum(len(m['f']) for _, p in pieces for _, m in p))
+
+
+def join_inseam(main, inside, width, depth, columns):
+    """Match the two rails below the fork before blending normals and mirroring."""
+    # The torso axis lies OUTSIDE each leg. Trust the oriented grid here.
+    for key in ('v', 'W'):
+        outer = main[key].reshape(-1, width, main[key].shape[-1])
+        inner = inside[key].reshape(-1, columns, inside[key].shape[-1])
+        inner[:, [0, -1]] = outer[:depth + 1, [-1, 0]]
+    p = main['v'].reshape(-1, width, 3)
+    n = main['n'].reshape(p.shape)
+    du = np.gradient(p, axis=1)
+    dv = np.gradient(p, axis=0)
+    outward = np.cross(du, dv)[:depth + 1]
+    outward /= np.linalg.norm(outward, axis=2, keepdims=True)
+    # The old edge normals also suppressed X for a nonexistent centre seam.
+    rail = n[:depth + 1]
+    wrong = (rail * outward).sum(2) < 0
+    wrong[:depth, [0, -1]] = True
+    rail[wrong] = outward[wrong]

@@ -109,6 +109,8 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/quirky-darwin-2ki3f7` | `578e74c0f61743b23cf9ae9f8ae751a94f707dcf` | 0 / 0 | Session handoff and search guidance | Tip already on main at `578e74c0`. Retain until cleanup is authorized. |
 | `claude/funny-newton-wngoux` | (tip equals main) | 0 / 0 | The bob and long straight, for Serena to try (build plan 2.18), December 29, 2026; session branch required by the Claude Code cloud environment | The work is on `main`, and the branch holds nothing main lacks. Retain until cleanup is authorized. |
 | `claude/pensive-mendel-68b64y` | (tip equals main) | 0 / 0 | 2.18: fade, shaved head and five dyes (D-177), December 29, 2026; session branch required by the Claude Code cloud environment | Closed. Fast-forwarded into `main` with Serena's OK, December 29, 2026. The branch holds nothing main lacks. Retain until cleanup is authorized. |
+| `claude/affectionate-pascal-mkviiv` | `76c714795b48fe2f744dfc0b87bfc6ddc71d0a2e` | 0 / 0 | 2.17 B | Integrated on main. Retain pending cleanup authority. |
+| `claude/busy-franklin-ve11mg` | `02f9c3f0194ce629afe2222ce061749cc2d31e24` | 0 / 0 | 2.17 deployment notes | Integrated on main. Retain pending cleanup authority. |
 
 ## Ongoing ownership
 

@@ -64,6 +64,8 @@ Reproduce player_colours.py boots inward closures (height, width factor), shoe (
 
 ## Export and qualify every packet
 
+For trousers, check each leg against its own centre and the underside of the fork against down. A whole-sheet sum can pass with inward vertex normals. Match positions and weights along both rails before mirroring. Run `python3 experiments/player-outfits/check-inseams.py` on full and light exports, adding the new trouser primitive when it uses this cut.
+
 - From game run `node tools/bake-light.mjs player-outfit-KEY` after adding the model and reduction rules. Check full/light GLBs and fingerprinted light shade, update SHA-256 mappings in build.mjs. Test hosted lazy fetch and single-page default fallback under 16 MiB. No eager wardrobe bundle. Measure actual bytes and peak overlap.
 - Light player-bare has 69,290 triangles including 5,982 shoe. Aim for ≤36,759 replacement triangles including garment fuzz (20,437 knit + 7,582 trousers + 8,740 knit fuzz). Report additional skin separately and total dressed cost. This is a comparison target. Explain overruns with approved visual evidence and phone results.
 - D-073/D-162 in the same build change. Register only built choices in core/tryout.js, app/test-drawer.js and core/live-tests.js under game/src. Live Outfit, pose/phase and resume controls, Body camera and one-tap comparisons in a disposable Test room. Preserve unrelated checklists including Crimson. Label fresh-garden requirements. Retire only the accepted checklist, keep controls. No changes to real saves.

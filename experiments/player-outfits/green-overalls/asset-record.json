@@ -57,15 +57,15 @@
   "artifacts": {
     "master": {
       "path": "assets/residents/player-outfit-green-overalls.glb",
-      "sha256": "a3418b08cd506626e24ffea678bb6aa65bc8d15bba3d15df6aaa645b9be5b9d8"
+      "sha256": "378e4eed00f2508a547ce5ce4cb8233c3471a860efd19531f5e807b5d0d2f7d0"
     },
     "runtime": {
       "path": "assets/residents/light/player-outfit-green-overalls.glb",
-      "sha256": "7e42b51efc1c2d2730eb0618f3f9b966722d1a6fc6566be4cc9d7412f82d8a65"
+      "sha256": "d18f77304d325707abe2c4b7787348cf5910cc57b027bb1fe923000748f5bd02"
     },
     "shade": {
       "path": "assets/residents/light/player-outfit-green-overalls-shade.bin",
-      "sha256": "772715b56b9025bfa5a9482d3f1042077b391e1f2c257902a9fd3146145125ef"
+      "sha256": "13c48cd55f417fe22bd0b9bb372c65159e70ff4adea3ae7d81e6d4c9e37e39ac"
     }
   },
   "checkpoints": [],
