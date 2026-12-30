@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
 import { createGame } from '../src/core/game.js';
-import { FEATURES, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
+import { FEATURES, COMPARE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
 import { testCamera } from '../src/app/test-camera.js';
 
 const start = cleanChoices({ place: 'orchard', season: 'autumn', family: 'bunny', planting: 'fast' });
@@ -22,6 +22,14 @@ for (const FEATURE of FEATURES) test('the ' + FEATURE.title + ' checklist starts
     if (place) assert.ok(PLACES[place]);
     c = next;
   }
+});
+
+test('accepted dressing keeps the permanent scenario and comparisons rather than an active checklist', () => {
+  const f = FEATURES.find(f => f.id === 'getting-dressed');
+  assert.equal(f.retired, true);
+  assert.equal(f.start.dressing, 'new');
+  assert.equal(f.start.age, 'egg');
+  assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
 });
 
 test('cycling wraps, respects each family and leaves other controls alone', () => {

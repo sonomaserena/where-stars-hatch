@@ -34,7 +34,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   document.body.append(panel);
   let tab = tabs.includes(pref.tab) ? pref.tab : 'You', folk = Object.hasOwn(FOLK, pref.folk) ? pref.folk : 'juniper';
   let feature = FEATURES.find(f => f.id === pref.feature) || FEATURES[0];
-  let step = feature && pref.feature === feature.id && feature.steps[pref.step] ? pref.step : -1;
+  let step = feature && !feature.retired && pref.feature === feature.id && feature.steps[pref.step] ? pref.step : -1;
   let view = 'Play', lastView = 'Play', cycle = '', timer, rate = 1, busy = false, detail = 'family', season = now.season;
   const msg = el('div', '', 'tr-msg'); msg.setAttribute('role', 'status');
   const entry = { ...now };
@@ -197,18 +197,18 @@ async function timeChanges(nook, facts, say) {
 /** The checklist and the comparisons, along the top while the tray has the bottom. kind: which way in this was. trouble: { save, change }, each good for one failure */
 export function dressingDrawer({ kind, nook, dressing, trouble, facts, launch, leave, pref, remember }) {
   if (!document.getElementById('dress-look')) { const style = el('style', barLook); style.id = 'dress-look'; document.head.append(style); }
-  const feature = FEATURES.find(f => f.dress), steps = kind === 'older' && dressing.phase === 'idle' ? feature.older : feature.dress, bar = el('section'), line = el('p'), out = el('textarea'), copy = btn('Copy the report', async () => { try { await navigator.clipboard.writeText(out.value); copy.textContent = 'Copied'; } catch { out.select(); } });
+  const feature = FEATURES.find(f => f.dress), steps = feature.retired ? [] : kind === 'older' && dressing.phase === 'idle' ? feature.older : feature.dress, bar = el('section'), line = el('p'), out = el('textarea'), copy = btn('Copy the report', async () => { try { await navigator.clipboard.writeText(out.value); copy.textContent = 'Copied'; } catch { out.select(); } });
   let at = Math.min(pref.dress || 0, steps.length - 1), busy = false; bar.id = 'dress-tests'; bar.setAttribute('aria-label', 'Test room'); line.setAttribute('role', 'status'); out.readOnly = true; out.setAttribute('aria-label', 'The report'); out.hidden = copy.hidden = true;
   const small = yes => { bar.classList.toggle('small', yes); remember({ dressSmall: yes }); }, tell = text => { line.textContent = text; };
   const wear = async (look, near) => { if (nook.phase !== 'dressing') return; nook.face(); nook.look(near || 0); if (look && await nook.choose(look) === false && Object.keys(look).some(k => nook.wearing[k] !== look[k])) tell('That one didn’t go on. Try it again.'); };
-  const go = (to, on = true) => { at = Math.max(0, Math.min(steps.length - 1, to)); tell(`${at + 1}/${steps.length}  ${steps[at].title}`); back.disabled = !at; next.disabled = at === steps.length - 1; remember({ dress: at }); if (on && steps[at].look) wear(steps[at].look, steps[at].near); };
+  const go = (to, on = true) => { if (!steps.length) { tell('Getting dressed'); return; } at = Math.max(0, Math.min(steps.length - 1, to)); tell(`${at + 1}/${steps.length}  ${steps[at].title}`); back.disabled = !at; next.disabled = at === steps.length - 1; remember({ dress: at }); if (on && steps[at].look) wear(steps[at].look, steps[at].near); };
   const back = btn('‹', () => go(at - 1), null, 'Previous check'), next = btn('›', () => go(at + 1), null, 'Next check'), again = d => () => launch({ ...feature.start, dressing: d, ...(d === 'older' ? { age: 'hatchling' } : {}) }, feature);
   const does = [...COMPARE.map(([label, look, near]) => [label, () => wear(look, near)]),
     ['Make the next save fail', () => { trouble.save = true; tell('The next change won’t be kept. Try again will keep it.'); }], ['Make the next new hair or clothes fail', () => { trouble.change = true; tell('The next hair or clothes won’t come. Try again will bring them.'); }],
     ['Time the changes, about half a minute', async () => { if (busy || nook.phase !== 'dressing') return; busy = true; try { out.value = await timeChanges(nook, facts, tell); out.hidden = copy.hidden = false; copy.textContent = 'Copy the report'; } finally { busy = false; go(at, false); } }],
     ['Start again, just after the births', again('new')], ['Start again, half-way through', again('half')], ['Start again, an older garden', again('older')], ['Back to my garden', leave]];
   const pick = choose('Compare', [['', 'Compare…'], ...does.map(([label], i) => [String(i), label])], '', v => { pick.value = ''; if (v && !busy) does[v][1](); });
-  const open = btn('Test', () => small(false)), tools = el('div'); open.className = 'open'; tools.append(back, next, pick, btn('Hide', () => small(true))); bar.append(open, line, tools, out, copy); document.body.append(bar);
+  const open = btn('Test', () => small(false)), tools = el('div'); open.className = 'open'; tools.append(...(steps.length ? [back, next] : []), pick, btn('Hide', () => small(true))); bar.append(open, line, tools, out, copy); document.body.append(bar);
   small(!!pref.dressSmall); go(at, false);
   return { gone() { bar.remove(); } };
 }

@@ -75,6 +75,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
     } catch { /* Live changes still work if the phone cannot remember them. */ }
   };
   async function launch(c, feature = null) {
+    if (feature?.retired) feature = null;
     if (feature) c = { ...c, ...feature.steps[0].patch };
     if (go.disabled) return;
     go.disabled = true;
