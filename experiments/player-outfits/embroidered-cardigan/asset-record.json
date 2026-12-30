@@ -50,7 +50,7 @@
     },
     "runtime": {
       "status": "pass",
-      "note": "Hosted Chromium with local instrumentation. See handoff for live drawer, changes, resource limits and bed evidence. Safari and founder decision pending.",
+      "note": "Hosted Chromium with local instrumentation. See handoff for live drawer, changes, resource limits and bed evidence. Accepted by Serena on iPhone Safari, December 30, 2026.",
       "evidence": [
         "experiments/player-outfits/embroidered-cardigan/bed.jpg",
         "design/handoff-player.md"
@@ -92,7 +92,8 @@
     "repairAttempts": null
   },
   "visual": {
-    "status": "to try",
+    "status": "accepted",
+    "note": "Accepted by Serena on iPhone Safari, December 30, 2026, 02:25 PT, game-113854cf1f. Known compromise: the neck ridge is there but the cloth hides it. No repair wanted. Do not reuse this neckline for new clothes.",
     "conceptRevision": "CH-12 r01 and Embroidered Cardigan turnaround",
     "materialRecipes": [
       "Cloth felt",
@@ -122,6 +123,6 @@
       "experiments/player-outfits/embroidered-cardigan/moving.jpg",
       "experiments/player-outfits/embroidered-cardigan/bed.jpg"
     ],
-    "deviceMeasurements": null
+    "deviceMeasurements": "experiments/player-outfits/phone-baseline.md, Kit 6: 63 to 77 ms to put on, 30.6 to 32.1 fps, 368.1 MB against 363.2 in lavender, zero errors."
   }
 }

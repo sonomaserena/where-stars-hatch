@@ -5,10 +5,8 @@ import { cleanChoices, LOOKS, MOVES, CHOICES } from './tryout.js';
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
-const dressed = { outfit: 'embroidered-cardigan', hair: 'crop', haircolour: 'dark-brown', skin: 'medium', light: 'noon', hands: '', pose: '' };
-const body = (title, patch = {}) => ({ title, patch: { ...dressed, ...patch }, view: 'Body' });
 // The Pinafore's neck, repaired December 30, 2026. A short crop leaves the whole join in view.
-const pinny = { ...dressed, outfit: 'golden-pinafore' };
+const pinny = { outfit: 'golden-pinafore', hair: 'crop', haircolour: 'dark-brown', skin: 'medium', light: 'noon', hands: '', pose: '' };
 const neck = (title, patch = {}) => ({ title, patch: { ...pinny, ...patch }, view: 'Body' });
 const waiting = [{
   id: pinny.outfit, title: 'Pinafore neck', tab: 'You',
@@ -23,22 +21,6 @@ const waiting = [{
     neck('Long hair. Is there loose yarn under her chin?', { hair: 'locs' }),
     neck('Lavender again. Check her collar and sleeves.', { outfit: 'default' }),
     { title: 'Walk a little. Then More → Clothes test and copy the report.', patch: { ...pinny, hair: 'buns' }, play: true },
-  ],
-}, {
-  id: dressed.outfit, title: 'Embroidered Cardigan', tab: 'You',
-  start: cleanChoices({ place: 'garden', family: 'bunny', weather: 'dry', clock: 'hold', ...dressed }),
-  steps: [
-    body('Turn her in the sun. Look for the cream collar, three buttons each side and flowers on the back.'),
-    body('Walk with Lilac hair. Check the purple wool, skirt pleats and shoes.', { pose: 'Walk', haircolour: 'lilac' }),
-    body('Wave with a Rose bob. Watch the rolled cuff and her chin.', { pose: 'Greeting', hair: 'bob', haircolour: 'rose' }),
-    body('Look under the skirt as she sits. Is the lining closed?', { pose: 'Sit', hair: 'waves' }),
-    body('Kneeling with braids. Watch the hem and both knees.', { pose: 'KneelDown', hair: 'braids', skin: 'deep' }),
-    body('Planting. Watch the front edges over her waistband.', { pose: 'Plant', hair: 'straight' }),
-    body('Running with locs. Watch her rise and swing her feet.', { pose: 'Jog', hair: 'locs' }),
-    body('Check the apple and her wrists. Try Cycle skins, then Stop.', { hands: 'repeat' }),
-    body('Golden Pinafore. Has the cardigan gone?', { outfit: 'golden-pinafore' }),
-    body('Lavender again. Check her sleeves and trousers.', { outfit: 'default' }),
-    { title: 'Walk a little. Then More → Clothes test and copy the report.', patch: { ...dressed, hair: 'buns' }, play: true },
   ],
 }];
 export const FEATURES = waiting.filter(f => OUTFITS.some(o => o.key === f.id));
