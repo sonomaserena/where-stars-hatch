@@ -80,10 +80,13 @@ export function wardrobe(doll, body, { supplement, tone, baseTone, wool, grain, 
   const swap = (key, next) => { changed(); own.on(!next); if (worn) discard(worn); worn = next; doll.dressed = doll.wanted = key; };
   const placed = group => { for (const r of group.findComponents('render')) r.layers = [...own.layers]; };
   doll.dressed = doll.wanted = 'default'; doll.outfit = () => worn;
-  doll.wearOutfit = async ({ key, file, skinFile, fibres, look }, fetch) => {
-    const turn = ++asked; doll.wanted = key; if (key === doll.dressed) return true; if (!file) { swap(key, null); return true; }
+  // Made ready out of sight. Then wear() puts it on, false if something else was asked for since, or drop() lets go of it. Null if it was overtaken on the way
+  doll.readyOutfit = async ({ key, file, skinFile, fibres, look }, fetch) => {
+    const turn = ++asked; doll.wanted = key;
+    const plan = (put, away = () => {}) => ({ wear() { if (turn !== asked) { away(); return false; } put(); return true; }, drop() { away(); if (turn === asked) doll.wanted = doll.dressed; } });
+    if (key === doll.dressed) return plan(() => {}); if (!file) return plan(() => swap(key, null));
     const lost = error => { if (turn === asked) doll.wanted = doll.dressed; throw error; };      // what she had on stays on
-    const [bytes, raw] = await Promise.all([fetch(file), skinFile && fetch(skinFile)]).catch(lost); if (turn !== asked) return false;
+    const [bytes, raw] = await Promise.all([fetch(file), skinFile && fetch(skinFile)]).catch(lost); if (turn !== asked) return null;
     const asset = await open(bytes).catch(lost); let group, patch;
     try {
       if (turn === asked) {
@@ -107,7 +110,8 @@ export function wardrobe(doll, body, { supplement, tone, baseTone, wool, grain, 
         }
       }
     } catch (error) { discard({ group, asset, patch }); lost(error); }
-    if (turn !== asked) { discard({ group, asset, patch }); return false; }
-    placed(group); swap(key, { group, asset, patch }); return true;      // she may have gone indoors meanwhile
+    if (turn !== asked) { discard({ group, asset, patch }); return null; }
+    return plan(() => { placed(group); swap(key, { group, asset, patch }); patch?.tint(); }, () => discard({ group, asset, patch }));      // she may have gone indoors meanwhile
   };
+  doll.wearOutfit = async (outfit, fetch) => (await doll.readyOutfit(outfit, fetch))?.wear() ?? false;
 }

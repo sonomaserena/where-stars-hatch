@@ -25,6 +25,18 @@ export const BEDTIME = { name: 'Bedtime', at: [-0.97, 2.60, -1.85], yaw: 70, pit
 export const SETTLING = { ...BEDTIME, at: [-1.05, 3.12, -1.62], pitch: 13 };
 // and the four angles Photo mode can go straight to
 export const SNAPS = { full: { name: 'Full Cutaway', at: [0, 0.8, 0.3], yaw: 0, pitch: 50, fit: [8.0, 7.4], out: true }, hearth: { ...NOOKS.hearth }, loft: { ...NOOKS.loft }, low: { name: 'Low Miniature', at: [0, 1.75, 0], yaw: 22, pitch: 5, fit: [7.9, 5.4] } };
+// Getting dressed (2.17, D-163): on the rug by the round window, seen from inside the house, with your back to the glass. The camera stands in
+// one place and only its lens changes, so what's behind you stays where it is on every phone. toward: the way out to the glass. near: anything
+// standing less than this far along it is between you and the camera and isn't drawn. Neither is the loft, which the camera is up among.
+export const DRESSING = { name: 'Getting dressed', at: [0.82, 0, 1.49], toward: 29, back: 3.9, high: 2.34, near: 1.36, look: 1.09, fit: [1.62, 2.30], face: { look: 1.17, fit: [1.02, 1.06] } };
+/** The dressing camera, for what the tray leaves free. screen: [wide, high]. free: { x, y, w, h }, in the same pixels. close: 0 all of you, 1 your face.
+ *  { pos, target, fov, shift }: shift is how far off the middle of the screen the picture's middle sits, as setCamera wants it */
+export function dressingShot([wide, high], free = { x: 0, y: 0, w: wide, h: high }, close = 0) {
+  const { at, toward, back, high: eye, look, fit, face } = DRESSING, a = toward * RAD, k = clamp(close, 0, 1), y = mix(look, face.look, k), frame = [0, 1].map(i => mix(fit[i], face.fit[i], k));
+  const pos = [at[0] - Math.sin(a) * back, eye, at[2] - Math.cos(a) * back], target = [at[0], y, at[2]], far = Math.hypot(back, eye - y);
+  const metre = Math.min(free.w / frame[0], free.h / frame[1]);      // pixels to a metre, where you stand
+  return { pos, target, fov: 2 * Math.atan(high / 2 / metre / far) / RAD, shift: [(2 * free.x + free.w) / wide - 1, 1 - (2 * free.y + free.h) / high] };
+}
 /** A weighted spring: gets there without ever passing it. soft: about how many seconds that takes. */
 export function spring(s, want, soft, dt) { const w = 2 / Math.max(0.01, soft), x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), d = s.x - want, t = (s.v + w * d) * dt; s.v = (s.v - w * t) * e; s.x = want + (d + t) * e; return s.x; }
 /** How far round the camera may go to look at a spot and still look in through the open front, not through a wall. */

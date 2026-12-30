@@ -54,16 +54,16 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
     },
     /** The rooms, once. They're only drawn while somebody's inside, or a little of them past the open door */
     furnish: bytes => furnishing ||= (async () => { pack.inside(bytes); await breath(); for (const _ of house.indoors()) await breath(); inner = halos(pc, app, WARM.in.map(sited), [room.id]); })(), get furnished() { return !!house?.furnished; },
-    /** hour: one of the plan's states. stage: null outdoors, or { roof: how much of it is there, 0 to 1 }. washroom, cupboard, mailbox, ajar: what's open */
-    step(dt, { hour = 'day', bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, stage = null, glow = 0, quiet = false, bed = 0, breath = 0 }) {
+    /** within: shut up, with the camera inside, for getting dressed. hour: one of the plan's states. stage: null outdoors, or { roof: how much of it is there, 0 to 1 }. washroom, cupboard, mailbox, ajar: what's open */
+    step(dt, { hour = 'day', bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, stage = null, within = false, glow = 0, quiet = false, bed = 0, breath = 0 }) {
       if (!made) return;
       const c = camera.getPosition(), eye = [c.x, c.y, c.z], cam = camera.camera, fov = cam.horizontalFov ? 360 / Math.PI * Math.atan(Math.tan(cam.fov * Math.PI / 360) / cam.aspectRatio) : cam.fov, high = v.len(eye);
-      const sight = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))) + Math.acos(RADIUS / (RADIUS + TOP)) + 5 / RADIUS, seen = !!stage || Math.acos(Math.min(1, v.dot(v.norm(eye), COTTAGE.n))) < sight; if (seen !== showing) { showing = seen; plot.enabled = seen; } if (!seen) return;
-      const roofless = !!stage && stage.roof <= 0.01, want = [hour, bare, waiting, mailbox, washroom, cupboard, ajar, !!stage, roofless].join(); if (want !== key) { key = want; house.show({ state: hour, season, opened: !!stage, bare, waiting, mailbox, washroom, cupboard, ajar, roofless }); }
-      house.fade(stage ? stage.roof : null); const next = Math.min(stage ? 1 : 3, weightAt(v.len(v.sub(eye, middle)), fov, level)); house.tuck(stage ? bed : 0, breath); if (next !== level) { level = next; house.weight(level); }
-      if (stage && house.furnished) { const G = house.parts, e = hour === 'twilight' ? 1 : 0, [day, dusk] = INDOORS.hearth; G.hearth.light.intensity = day + (dusk - day) * e; G.hearth.light.color = GLOW; hang(G, e); G.fire.light.intensity = 1.5 + 0.5 * e; G.upstairs.light.intensity = 0.9 - 0.55 * e; G.fire.light.range = 3.2 + 1.3 * e; }      // the fire does more of the work once you're in
-      else if (!stage && hung) hang(house.parts, 0);
-      outer?.set(stage ? 0 : glow); inner?.set(stage ? 0.55 + 0.45 * glow : 0); house.step(dt, camera, false, quiet);
+      const sight = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))) + Math.acos(RADIUS / (RADIUS + TOP)) + 5 / RADIUS, seen = !!stage || within || Math.acos(Math.min(1, v.dot(v.norm(eye), COTTAGE.n))) < sight; if (seen !== showing) { showing = seen; plot.enabled = seen; } if (!seen) return;
+      const roofless = !!stage && stage.roof <= 0.01, want = [hour, bare, waiting, mailbox, washroom, cupboard, ajar, !!stage, roofless, within].join(); if (want !== key) { key = want; house.show({ state: hour, season, opened: !!stage, bare, waiting, mailbox, washroom, cupboard, ajar, roofless, within }); }
+      house.fade(stage ? stage.roof : null); const next = Math.min(stage || within ? 1 : 3, weightAt(v.len(v.sub(eye, middle)), fov, level)); house.tuck(stage ? bed : 0, breath); if (next !== level) { level = next; house.weight(level); }
+      if ((stage || within) && house.furnished) { const G = house.parts, e = hour === 'twilight' ? 1 : 0, [day, dusk] = INDOORS.hearth; G.hearth.light.intensity = day + (dusk - day) * e; G.hearth.light.color = GLOW; hang(G, e); G.fire.light.intensity = 1.5 + 0.5 * e; G.upstairs.light.intensity = 0.9 - 0.55 * e; G.fire.light.range = 3.2 + 1.3 * e; }      // the fire does more of the work once you're in
+      else if (hung) hang(house.parts, 0);
+      outer?.set(stage || within ? 0 : glow); inner?.set(stage || within ? 0.55 + 0.45 * glow : 0); house.step(dt, camera, false, quiet);
     },
     /** the lamps the little one's coat catches indoors */
     lamps: [[0, 1.0, -2.2], PLAN.spec.glows.lamp].map(([x, y, z]) => place(F, x, FLOOR + y, z)),

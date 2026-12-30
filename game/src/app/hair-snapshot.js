@@ -1,4 +1,5 @@
 import { cleanChoices } from '../core/tryout.js';
+import { BROWS } from '../core/dressing.js';
 
 // A fresh, in-memory Test room. Never persist a snapshot as a drawer choice.
 export function hairSnapshot(search) {
@@ -19,6 +20,17 @@ export function outfitSnapshot(search) {
   if (!poses.has(pose)) throw new Error('Unknown outfit pose');
   const shot = framing(query);
   return { ...shot, outfit: shot.choices.outfit, pose, phase: poses.get(pose) };
+}
+
+// Getting dressed, with a pretend garden: ?snap=dressing. brow, freckles=1, mark=1 choose the face, close=1 looks nearer, turn is in degrees.
+// at=ready goes straight on to the evening in that look, and age picks who's there
+export function dressingSnapshot(search) {
+  const query = new URLSearchParams(search);
+  if (query.get('snap') !== 'dressing') return null;
+  const { choices } = framing(query), brow = query.get('brow') || BROWS[0], { skin, hair, haircolour, outfit } = choices, age = query.get('age') || 'egg';
+  if (!BROWS.includes(brow)) throw new Error('Unknown brows.');
+  const look = { skin, hair, haircolour, outfit, brow, freckles: query.get('freckles') === '1', beautyMark: query.get('mark') === '1', name: 'Rowan' };
+  return { choices: cleanChoices({ ...choices, light: '', age }), close: query.get('close') === '1' ? 1 : 0, turn: Number(query.get('turn')) || 0, dressing: query.get('at') === 'ready' ? { status: 'ready', look } : { status: 'draft', look, tab: 'you', page: 0 } };
 }
 
 function framing(query) {

@@ -190,7 +190,8 @@ test('with no nook to dress in, the title is exactly as it was', () => {
   assert.equal(old.D.enter('return'), 'evening');
   assert.deepEqual([old.saves, old.garden.dressing], [0, undefined]);
   const main = readFileSync(new URL('../src/app/main.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(main.match(/createDressing\(\{.*\}\)/)[0], /view/, 'the live title has none yet');
+  assert.match(main.match(/createDressing\(\{.*\}\)/)[0], /view: nook\?\.view,/);
+  assert.match(main, /const nook = HOST === 'web' && nookShot \?/, 'the live title has none yet: only the Test room’s own address makes one');
 });
 
 test('the Test room goes past it, unless it’s what’s being tried', () => {

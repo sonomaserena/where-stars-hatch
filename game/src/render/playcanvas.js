@@ -24,6 +24,8 @@ import { gardenerTools, TOOL_CLOTHS } from './gardener-tools.js';
 import { weatherStudio } from './weather.js';
 import { nestStudio, CLOTHS } from './nest.js';
 import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
+import { nookScene } from './nook.js';
+import { playerFace } from './player-face.js';
 import { COTTAGE_FRAME } from '../core/world.js';
 import { drawingSurface } from '../core/surface.js';
 import { createMaking } from '../core/making.js';
@@ -463,7 +465,8 @@ export function createRenderer(canvas, { lost } = {}) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
-      doll.retint = skin.retint; doll.dyeHair = c => dyeHair(DYES, e, c);
+      doll.retint = skin.retint; let dyed = hairDye; doll.dyeHair = c => dyeHair(DYES, e, dyed = c);
+      if (HOST === 'web' && wardrobe) { let put; doll.applyFace = (look, tone, bytes) => (put ||= playerFace(app, e, skin, acts))(look, tone, bytes); }
       const cast = doll.shadows; doll.shadows = want => { cast(want); for (const l of shades) l.settle(); };
       /** own, style, clothes: the shapes for the body, for a style of hair made on its own and for a change of clothes. False if one was made for another model, and nothing changes */
       doll.shadeWith = (own, style, clothes) => {
@@ -473,8 +476,10 @@ export function createRenderer(canvas, { lost } = {}) {
         shades = fits ? all : []; return fits;
       };
       // one style off and another on, for the Test room. The one that came off is let go of
-      doll.changeHair = async (bytes, colour) => {
-        const next = await hairFrom(bytes);
+      // Made ready out of sight, then put on with wear(), or let go of with drop(). wear() says false if another was asked for since
+      let hairAsked = 0;
+      doll.readyHair = async (bytes, colour) => {
+        const turn = ++hairAsked, next = await hairFrom(bytes);
         let replacement, motion;
         try {
           const layers = on.findComponents('render')[0].layers;
@@ -486,12 +491,18 @@ export function createRenderer(canvas, { lost } = {}) {
           // have all passed through the active camera together.
           if (!await preparePlayer(app, replacement, replacement, foreground)) throw Error('Could not draw the new hairstyle.');
         } catch (error) { replacement?.destroy(); release(next); throw error; }
-        for (const l of shades) l.destroy();
-        shades = []; doll.shaded = '';
-        on.destroy();
-        release(worn);
-        worn = next; on = replacement; swing = motion;
+        const drop = () => { replacement.destroy(); release(next); };
+        return { drop, wear() {
+          if (turn !== hairAsked) { drop(); return false; }
+          for (const l of shades) l.destroy();
+          shades = []; doll.shaded = '';
+          on.destroy();
+          release(worn);
+          worn = next; on = replacement; swing = motion; dyeHair(DYES, replacement, dyed);
+          return true;
+        } };
       };
+      doll.changeHair = async (bytes, colour) => (await doll.readyHair(bytes, colour)).wear();
       // a change of clothes (player-outfit.js), for the player alone
       wardrobe?.(doll, e, { wool, tone, baseTone,
         supplement: (group, live, baked, tone, fibres = 8800) => feltSkin(app, group, { camera, live, baked, tone, fibres }), grain: weave, release, open: bytes => loadAsset('container', bytes, 'model/gltf-binary', name + ' outfit.glb'), ready: group => preparePlayer(app, group, group, foreground),
@@ -614,6 +625,8 @@ export function createRenderer(canvas, { lost } = {}) {
       },
     },
     get house() { return house; },
+    /** Getting dressed's own pieces, over the cottage that's already there (2.17) */
+    nook: HOST === 'web' ? stars => nookScene(app, fine, { house: house.house, layer: roomLayer, key: roomKey, stars, felt }) : null,
     halos: list => halos(fine, app, list, [app.scene.layers.getLayerByName('World').id]),
     playback(rate) { app.timeScale = rate; },
     start(step) {

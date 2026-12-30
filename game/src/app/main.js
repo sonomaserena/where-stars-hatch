@@ -16,7 +16,7 @@ import { buttonParts, rig, shiver, FACES as BIRD, idle as idleBird, between as b
 import * as POND from '../core/felt-frog.js';
 import { screenRay, project, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose, modelFor, BUDLINGS, makeTrail } from '../core/creatures.js';
-import { hatchlingFamily } from '../core/hatching.js';
+import { hatchlingFamily, inherit } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
@@ -47,7 +47,9 @@ import { createBirths } from './births.js';
 import { createDressing } from './dressing.js';
 import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
-import { hairSnapshot, outfitSnapshot } from './hair-snapshot.js';
+import { hairSnapshot, outfitSnapshot, dressingSnapshot } from './hair-snapshot.js';
+import { createNook } from './nook.js';
+import { drawable, readLook } from '../core/dressing.js';
 import { testCamera } from './test-camera.js';
 import { treesInTheWay } from '../core/foliage.js';
 import { ANIMAL, SPEED_CHECK } from '../core/live-tests.js';
@@ -82,8 +84,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // A one-use request, independent of any existing Test room choices.
 const SPEED_KEY = 'wsh-speed-run';
 const snapshot = TEST_ROOM && HOST === 'web' && (hairSnapshot(location.search) || outfitSnapshot(location.search));
+// Getting dressed, looked at with a pretend garden. It's the only way in until it can be played all the way through (2.17)
+const nookShot = TEST_ROOM && HOST === 'web' && !snapshot && dressingSnapshot(location.search);
 const speed = (() => {
-  if (!TEST_ROOM || snapshot) return null;
+  if (!TEST_ROOM || snapshot || nookShot) return null;
   try {
     const raw = sessionStorage.getItem(SPEED_KEY);
     sessionStorage.removeItem(SPEED_KEY);
@@ -92,11 +96,12 @@ const speed = (() => {
   } catch {}
   return null;
 })();
-const TRY = snapshot?.choices || (speed ? { ...speedChoices, outfit: YOU.outfitOf(speed.outfit).key } : openChoices()), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed && !snapshot ? ownStore.load().data : null;
+const TRY = (snapshot || nookShot)?.choices || (speed ? { ...speedChoices, outfit: YOU.outfitOf(speed.outfit).key } : openChoices()), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed && !snapshot && !nookShot ? ownStore.load().data : null;
 const testLens = TRY && testCamera();
 let liveDrawer, changeDye, changeHair;
 const store = TRY ? createStore(null) : ownStore;
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
+if (nookShot) pretend.garden.dressing = nookShot.dressing;
 let loaded = TRY ? { data: pretend.garden, status: 'pretend' } : store.load();
 let garden = loaded.data;
 function playCall(name, opts = {}, animal = garden?.hatched) {
@@ -162,18 +167,21 @@ const fetchFile = key => window.__asset(key).then(a => a.bytes);
 const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])]).then(l => l?.[0]);
 const canPlant = () => liveBed && !!parts.moonGarden && !!parts.player?.clips?.includes('Plant');
 const liveBed = !TRY || !!TRY.planting;
-const playerFiles = Promise.all(YOU.filesFor(TRY?.hair).map(fetchFile)).then(bytes => {
+// Who the player is: what the Test room says, or the look this garden's player chose (2.17). Null for a garden without one, which keeps what it has always had
+const lookFor = g => { const look = (!TRY || nookShot) && readLook(g); return look ? drawable(look) : TRY && !nookShot ? TRY : null; };
+const playerNow = look => Promise.all(YOU.filesFor(look?.hair).map(fetchFile)).then(bytes => {
   mark('playerFiles');
   const [model, grain, js, wasm, skin, hair] = bytes;
   return { model, grain, js, wasm, skin, hair };
-}).catch(error => ({ error }));
-const firstClothes = HOST === 'web' && YOU.outfitOf(TRY?.outfit).file, clothesFile = firstClothes ? fetchFile(firstClothes).catch(error => ({ error })) : null;
+});
+const clothesOf = look => HOST === 'web' && YOU.outfitOf(look?.outfit).file, early = lookFor(garden), playerFiles = playerNow(early).catch(error => ({ error }));
+if (clothesOf(early)) fetchFile(clothesOf(early)).catch(() => {});      // on its way. Asked for again, and reported, when it's put on
 // the cottage first of all: it's the first thing you see (D-134). Its rooms come later, or as soon as somebody goes in
 let cottageBuilt = Promise.resolve(null);
 // Give the player a head start over the 5.8 MB cottage, without
 // holding up the rest of the garden if the player download stalls.
 const cottageStart = first.then(() => Promise.race([playerFiles, new Promise(r => setTimeout(r, 5000))]));
-const cottageReady = later(cottageStart, () => ['cottage', 'cottage-' + SEASON, 'starpost', 'starpost-paint']);
+const cottageFiles = () => ['cottage', 'cottage-' + SEASON, 'starpost', 'starpost-paint'], cottageReady = later(cottageStart, cottageFiles);
 const roomsReady = later(cottageReady, ['cottage-inside']);      // and its rooms straight after, so the door's never waiting on them (D-135)
 const nearest = later(HOST === 'web' ? roomsReady : first, hillFirst ? HERS : HIS), second = later(nearest, hillFirst ? HIS : HERS);
 const anglerReady = (hillFirst ? second : nearest).then(named), birdReady = (hillFirst ? nearest : second).then(named);
@@ -194,8 +202,14 @@ $('return').onclick = () => {
   if (garden.birth) return dressing.enter('return');
   births.open({ mode: 'existing', onLater: () => dressing.enter('later'), onDone: r => { dressing.enter('born', { saved: withBirths(garden, r).ok }); } });
 };
-// getting dressed comes between the births and the egg (D-163). It has no view until the nook is built, and until then this only begins the evening
-const dressing = createDressing({ garden: () => garden, save: keepGarden, lasting: () => store.persistent || !!TRY, begin, pretend: !!TRY });
+// getting dressed comes between the births and the egg (D-163). Players have no view of it until it can be played all the way through, and without one this only begins the evening
+const nook = HOST === 'web' && nookShot ? createNook({ open: openNook, draw: drawWith, reduced: () => reduced(), shadows: () => lightShadows(), mark, shown(on) {
+  // the garden's own buttons wait their turn
+  if (on) { const style = document.createElement('style'); style.textContent = '#game.dressing > :not(#scene, #fade, #error) { visibility: hidden }'; document.head.append(style); $('title').hidden = true; }
+  $('game').classList.toggle('dressing', on);
+} }) : null;
+const dressing = createDressing({ garden: () => garden, save: keepGarden, lasting: () => store.persistent || !!TRY, begin, view: nook?.view, pretend: !!TRY, scenario: !!nook });
+nook?.serve(dressing);
 function withBirths(g, r, fresh) {
   g.birth = r.birth; g.charts = r.charts; g.birthSync = r.birthSync;
   if (fresh) dressing.prepare(g);
@@ -219,13 +233,60 @@ function applyGardenDecor() {
   cozyLayer.show(layers.cozy); trees?.lanterns?.(layers.cozy);
   festiveLayer.show(layers.festive);
 }
+// Everything's drawn by one renderer, once a frame, whoever is asking: getting dressed first, then the evening
+let drawing = null, playing = false;
+function drawWith(f) { const first = !drawing; drawing = f; if (first) R.start(dt => drawing(dt)); }
+/** The renderer and the player, in their look. Made once, by whichever needs them first. After a failure it goes on from what's already made */
+let scene = null;
+const openScene = look => scene ||= makeScene(look).catch(error => { scene = null; throw error; });
+async function makeScene(look) {
+  if (!R) {
+    mark('engineStart');
+    $('game').classList.add('on');
+    R = createRenderer($('scene'), { lost: startAgain });
+    graphics?.ready(R);
+    mark('rendererReady');
+    parts = makeProps();
+    parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false); parts.carry = 0;
+  }
+  // Build the player before starting the game loop. PlayCanvas is already rendering behind the title.
+  let files = look?.hair === early?.hair && await playerFiles;
+  if (!files || files.error || !files.model) files = await playerNow(look);
+  let you;
+  try {
+    const original = files.skin, tone = YOU.toneOf(look?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
+    you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(look?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced, baseTone: YOU.TONE, wardrobe: HOST === 'web' ? wardrobe : null });
+    you.style = YOU.hairOf(look?.hair).key; you.skinKey = look?.skin; mark('playerBuilt');
+    you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
+    if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
+    if (clothesOf(look)) {
+      try { await you.wearOutfit(YOU.outfitOf(look.outfit), fetchFile); mark('outfitReady'); }
+      catch (error) { if (snapshot || nook) throw error; console.error(error); if (TRY) TRY.outfit = 'default'; }      // her own clothes are still on her
+    }
+    if (HOST === 'web' && look && look !== TRY) you.applyFace(look, tone, original);
+    if (TRY) {
+      // Always dye the original. A swatch might also have been tapped while the body was arriving.
+      changeDye = key => {
+        const next = YOU.toneOf(key);
+        you.retint(redye(original, YOU.TONE, next), next); you.skinKey = key;
+      };
+      if (!nookShot && YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
+      changeHair = key => you.dyeHair(YOU.hairColourOf(key));
+    }
+    if (nook) parts.asMade = original;      // every other skin is dyed from this while you're choosing
+    you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); you.grips = {}; parts.player = you; mark('playerReady'); lightShadows().catch(e => { if (snapshot) window.snapshotFailed = true; console.error(e); });
+  } catch (error) { you?.show(false); you?.entity.destroy(); throw error; } finally { spent(files); }
+}
+/** The cottage, once. bytes: its files, or null if they didn't come */
+let raised = null;
+const raiseCottage = files => raised ||= Promise.resolve(files).then(async b => b && R.buildCottage(b, SEASON, fetchFile).finally(() => spent(b))).then(h => { if (h) { parts.cottage = h; mark('cottageReady'); } else raised = null; return h; }, error => { raised = null; throw error; });
 async function begin(g) {
-  graphics?.start();
+  if (!scene) graphics?.start();
   garden = g; started = true;
   $('births').hidden = true;
   audio.start();
   for (const [k, on] of Object.entries(garden.settings)) if (['music','voices','sounds','farMusic'].includes(k)) audio.set(k, on);
-  $('start').hidden = true; $('loading').hidden = false;
+  $('start').hidden = true; $('loading').hidden = !!nook?.up;      // coming from getting dressed, the nook stays on the screen until the garden's ready
   const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
   say('Getting dressed…', 30);
   const cacheKey = HOST === 'web' ? [BUILD_ID, SEASON, HER.SEAT_FRONT] : null;
@@ -243,37 +304,7 @@ async function begin(g) {
   say('Building the planet…', 55);
   const prepared = await landscape;
   if (!prepared) mark('landscapeFallback');
-  mark('engineStart');
-  $('game').classList.add('on');
-  R = createRenderer($('scene'), { lost: startAgain });
-  graphics?.ready(R);
-  mark('rendererReady');
-  parts = makeProps();
-  parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false); parts.carry = 0;
-  // Build the player before starting the game loop. PlayCanvas is already rendering behind the title.
-  const files = await playerFiles;
-  if (files.error) throw files.error;
-  try {
-    const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
-    const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced, baseTone: YOU.TONE, wardrobe: HOST === 'web' ? wardrobe : null });
-    you.style = YOU.hairOf(TRY?.hair).key; you.skinKey = TRY?.skin; mark('playerBuilt');
-    you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
-    if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
-    if (firstClothes) {
-      try { await you.wearOutfit(YOU.outfitOf(TRY.outfit), async key => { if (key !== firstClothes) return fetchFile(key); const b = await clothesFile; if (b.error) throw b.error; return b; }); mark('outfitReady'); }
-      catch (error) { if (snapshot) throw error; console.error(error); TRY.outfit = 'default'; }      // her own clothes are still on her
-    }
-    if (TRY) {
-      // Always dye the original. A swatch might also have been tapped while the body was arriving.
-      changeDye = key => {
-        const next = YOU.toneOf(key);
-        you.retint(redye(original, YOU.TONE, next), next); you.skinKey = key;
-      };
-      if (YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
-      changeHair = key => you.dyeHair(YOU.hairColourOf(key));
-    }
-    you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); you.grips = {}; parts.player = you; mark('playerReady'); lightShadows().catch(e => { if (snapshot) window.snapshotFailed = true; console.error(e); });
-  } finally { spent(files); }
+  await openScene(lookFor(g));
   const terrain = prepared?.terrain ?? buildPlanet();
   R.meadow.ground(terrain, SEASON);
   const meadow = prepared?.meadow ?? plantMeadow();
@@ -297,7 +328,7 @@ async function begin(g) {
   say('Waking everyone up…', 80);
   parts.telescope = R.node(telescopeMesh(), 'prop');
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile).finally(() => spent(b))).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
-  cottageBuilt = Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => b && R.buildCottage(b, SEASON, fetchFile).finally(() => spent(b))).then(h => { if (h) { parts.cottage = h; plainHouse.show(false); mark('cottageReady'); if (game) game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
+  cottageBuilt = (raised || Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => raiseCottage(b))).then(h => { if (h) { plainHouse.show(false); if (game) game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
   // the Moon Garden (D-144), after the cottage. Sample arrangements stay in the Test room.
@@ -395,9 +426,10 @@ async function begin(g) {
   audio.mode(game.opening ? 'lullaby' : 'garden');
   if (game.opening) setupOpening();
   bindInput();
+  nook?.close();
   $('title').hidden = true;
   $('fps').hidden = !/[?&#]fps/.test(location.href);
-  R.start(step);
+  playing = true; drawWith(step);
   // Allow the later arrivals to leave a checkpoint too. An interrupted load alone does not imply graphics loss.
   if (graphics) pictured.then(() => setTimeout(graphics.finish, 30000));
   if (cacheKey && !cached) scheduleScenery(pictured, mark, cacheKey, decor, terrain, meadow);
@@ -1415,14 +1447,24 @@ let indoors = false, room = null, roomT = 0, moving = false, abed = false;
 const blink = ms => new Promise(r => setTimeout(r, ms));
 const indoorFolk = () => { R.room.include(parts.player.entity); R.room.include((parts.creature || parts.hatch).entity); if (R.meadow.earth) R.room.include(R.meadow.earth); };
 /** The furniture, and then a run-through out of sight, in the first still moment, so going in later is only going in */
-let furnishing = null;
-const furnishHouse = (h, files) => furnishing ||= (async () => {
-  const l = files || await roomsReady; await h.furnish(l?.[0] || await fetchFile('cottage-inside')); spent(l); mark('roomsReady');
+let furnishing = null, rehearsed = false;
+const furnishRooms = (h, files) => furnishing ||= (async () => { const l = files || await roomsReady; await h.furnish(l?.[0] || await fetchFile('cottage-inside')); spent(l); mark('roomsReady'); })().catch(error => { furnishing = null; throw error; });
+const furnishHouse = async (h, files) => {
+  await furnishRooms(h, files); if (rehearsed) return; rehearsed = true;
   // each of the three drawings waits until you're standing still with nothing under your finger (D-140). It used to give up waiting after twelve
   // seconds and draw them while you walked. If you never stop, they're made behind the fade at the door instead
-  const settled = () => !indoors && !moving && !test && !far?.up && !spot.open && !document.hidden && stillFor > 0.5 && handsOff();
+  const settled = () => playing && !indoors && !moving && !test && !far?.up && !spot.open && !document.hidden && stillFor > 0.5 && handsOff();
   (async () => { indoorFolk(); if (await h.rehearse((look, set) => R.room.rehearse(look, set), async () => { while (!settled()) { if (indoors) return false; await blink(200); } return true; })) mark('roomsRehearsed'); })().catch(err => console.error(err));
-})();
+};
+/** For getting dressed: the same renderer, player and cottage the evening goes on to use. Safe to ask again after any of it fails */
+async function openNook(look) {
+  graphics?.start(); started = true;
+  $('births').hidden = $('start').hidden = true; $('loading').hidden = false; $('loading-text').textContent = 'Getting dressed…';
+  await openScene(look);
+  const h = parts.cottage || await raiseCottage(await cottageReady || await Promise.all(cottageFiles().map(fetchFile)));
+  await furnishRooms(h); R.room.include(parts.player.entity);
+  return { R, player: parts.player, house: h, stars: inherit(garden.charts).colours, fetchFile, original: parts.asMade };
+}
 async function enterCottage({ with: together = true } = {}) {
   if (moving || indoors) return; moving = true; dropStick();
   try {
@@ -1993,7 +2035,7 @@ const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debu
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
 // from its own middle: x toward the cottage, z across it
 const lookAtMoonGarden = (x, y, z, tx = 0, ty = 0.4, tz = 0) => { const F = MOON_GARDEN.frame; window.__wsh.debugCam = { pos: place(F, x, y, z), target: place(F, tx, ty, tz), up: F.u }; };
-window.__wsh = { tryout: applyTrial, wearing: () => { const p = parts.player; return p && { outfit: p.dressed || 'default', hair: p.style, skin: p.skinKey, shadow: !!p.shadeFits, pose: p.state.clip }; }, lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { tryout: applyTrial, wearing: () => { const p = parts.player; return p && { outfit: p.dressed || 'default', hair: p.style, skin: p.skinKey, shadow: !!p.shadeFits, pose: p.state.clip }; }, lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, get nook() { return nook; }, get dressing() { return dressing; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
@@ -2064,7 +2106,11 @@ async function applyTrial(next, place) {
   return message;
 }
 
-if (snapshot) {
+if (nookShot) {      // the address can ask to start turned (in degrees) or close
+  const at = setInterval(() => { if (nook.phase === 'opening') return; clearInterval(at); nook.turn(nookShot.turn * Math.PI / 180); nook.look(nookShot.close); }, 50);
+  dressing.enter('return');
+}
+else if (snapshot) {
   const style = document.createElement('style');
   style.textContent = '#game > :not(#scene, #cosmos, #stars, #vignette, #error) { display: none !important }';
   document.head.append(style);
