@@ -32,7 +32,7 @@ import { ANGLER, GARDENER, JUNIPER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END
 import { createWeather } from './weather.js';
 import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
 import { quirksOf } from './quirks.js';
-import { FEELS, feeling } from './feelings.js';
+import { FEELS, feeling, admiration } from './feelings.js';
 import { EARS } from './creatures.js';
 import { traits, profileOf, COLOUR_NAME } from './traits.js';
 const BIRDSONG_LOOK = BIRDSONG.hatchling, BIRDSONG_NEST = BIRDSONG.nest;
@@ -530,7 +530,6 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const LONG_STRETCH = { axolotl: 3.8, bear: 4.8, fox: 4.4 };   // a stretch with a yawn in it, finished before it follows you
   function wake() {
     if (hatch.mode !== 'waiting') return;
-    hatch.wokeAt = visit.time;
     if (visit.scene === 'cushion') { startGrowing(); return; }
     if (hatch.asleep) {
       hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = LONG_STRETCH[garden.hatched?.family] && !reducedMotion ? LONG_STRETCH[garden.hatched.family] : 1.5;
@@ -550,6 +549,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (garden.charts && garden.hatched) emit('pet');   // the app offers a closer look at what the charts gave it
   }
 
+  // Only the bear and fox already had contextual faces beyond Hatchling.
+  const hasFeelings = family => FEELS.includes(family) && (!grown() || family === 'bear' || family === 'fox');
+
   // ---------- admiring it (founder, December 9, 2026) ----------
   // From the card that tapping it brings up: it sits up tall, turns slowly round for you, looks back with
   // its eyes squeezed shut, and a line notices one thing the charts gave it.
@@ -565,9 +567,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
         orn: t.venus[0].shape === t.venus[1].shape ? ORN_WORDS[t.venus[0].shape] : `${ORN_WORDS[t.venus[0].shape]} and ${ORN_WORDS[t.venus[1].shape]}` };
     }
     const L = HATCHLING.admire, c = garden.hatchling;
+    // The saved cursor counts skipped lines too. Read it before searching for this turn's caption.
+    const before = c.admireCursor || 0;
+    d.shy = hasFeelings(H.family) && admiration(before) === 'bashful';
     let line = null;
     for (let i = 0; i < L.length && !line; i++) { line = L[(c.admireCursor || 0) % L.length](d); c.admireCursor = (c.admireCursor || 0) + 1; }
-    h.admire = { t: 0, from: h.mode, lift: h.lift, before: Math.max(0, (c.admireCursor || 1) - 1) }; h.mode = 'admire';
+    h.admire = { t: 0, from: h.mode, lift: h.lift, before }; h.mode = 'admire';
     caption(line); emit('sound', { name: 'trill' }); emit('save');
     // the camera comes round in front of it, low, with you at the edge of the frame, on whichever side it already is
     if (player.mode === 'free' && !player.auto && !cam.override) {
@@ -1552,7 +1557,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (leave) {
       const slept = h.asleep; h.asleep = false; h.lieTo = 0; hollowNext = visit.time + 45; if (cam.override === 'hollow') cam.override = null;
       if (h.hollowT > 0 && hollowSaid === 1) { hollowSaid = 2; caption(ownEars(HATCHLING.hollowOut(garden.hatched?.name || 'Your hatchling'))); }
-      if (slept) { h.stretch = 1.6; h.wokeAt = visit.time; h.wakeT = 1.6; h.mode = 'waking'; } else h.mode = 'follow';
+      if (slept) { h.stretch = 1.6; h.wakeT = 1.6; h.mode = 'waking'; } else h.mode = 'follow';
       h.hollowT = 0; return;
     }
     if (!h.hollowT) {
@@ -1645,7 +1650,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       return;
     }
     if (h.mode === 'nest') return;      // nestVisit.js has it
-    if (h.mode === 'waking') { h.wakeT -= dt; if (h.wakeT <= 0) h.mode = 'follow'; return; }
+    if (h.mode === 'waking') { h.wakeT -= dt; if (h.wakeT <= 0) { h.mode = 'follow'; h.wokeAt = visit.time; } return; }
     h.lie += (h.lieTo - h.lie) * Math.min(1, dt * 4);
     // body language (D-032): lean, tilt, ears held and standing tall ease toward what the moment asks
     for (const key in h.pose) { h.pose[key] += (h.poseTo[key] - h.pose[key]) * Math.min(1, dt * 7); h.poseTo[key] = 0; }
@@ -1826,7 +1831,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
       h.besideT = ['bench', 'garden'].includes(h.mode) && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
-      H.feeling = FEELS.includes(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: h.wokeAt == null ? null : ago(h.wokeAt) - (LONG_STRETCH[garden.hatched.family] || 1.5),
+      H.feeling = hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
         croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null;
       H.paw = !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
       H.lounge = bear && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump

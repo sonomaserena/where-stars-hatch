@@ -4,6 +4,19 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.6 — Garden faces (04B)
+
+December 30, 2026 · **To try** · main from `a9327398` · build `game-fb8f51ac01`. Only existing Hatchling moments. 2.5, 2.17 and 2.19 stay accepted. No new assets, save fields or Budling reactions.
+
+**iPhone Safari.** Test room → Test garden faces. Leave Face on Natural. Hide controls for each check, then reopen Test and tap Next. Wake the bear and let him stretch. Tap him → Admire three separate times. Watch for two head dips, then a lifted chin, with matching words. Tap the Moon Garden bench with the bunny. Look for contentment, then a softer look toward you, then calm. Stand and let both get down before Next. Repeat with the axolotl, then stand and admire her through the hops. Try with sound off and Reduce Motion too. Finish. Await Serena’s report. On acceptance retire only the checklist and retain the comparisons. Stop before 2.10.
+
+**Checks.** Both builds passed, hosted index 112,721 bytes and single page 16,776,522 of 16,777,216 bytes. The two-minute hook timed out alongside Chromium. From game, `node --test --test-concurrency=2 --test-reporter=spec $(node ../.claude/hooks/check-changes.mjs --list)` passed all 382 tests across 42 selected files before commit, including the synthetic checklist, orchard, habits, frog, snag, reduced wake and Budling smoke. One local hosted Chromium pass at 390 × 844 showed the first instruction and Face picker in the page text at the 90-second timeout. No visual verdict on the reactions or device performance.
+
+### Build learning
+
+- **Face and movement.** CH-06 and CH-07, both expression pages, show the return to calm. The hop was blending in a calm face and the axolotl’s routines supplied smiles. Keep the existing body curves and ease the face separately instead of delaying a short reaction until landing. The felt pose tests compare faces and body turns during overlap. Keep the wake smile tied to the end of the actual stretch, including the shorter reduced-motion wait.
+- **Words and familiarity.** Read the existing cursor before looking for an available line. Counting skipped traits as visits made the second turn proud in a chartless garden. Describe the head dip in the early lines and keep the chart colours, markings and ears or frills. The synthetic admiration tests cover skipped lines and wraparound. Start with the bear because live family changes share the cursor. Use the bench for repeatable comparisons without overriding Face.
+
 ## 2.5 B — Little films
 
 December 30, 2026 · **Accepted on iPhone Safari; 2.5 Done** · main from `ba439a65` · recovery commit `1f30f9f1` · hosted `game-67a7e8e2ae`, verified deployment at `0a69aa91`. A, 2.17 and 2.19 remain accepted. No 2.6 work started.

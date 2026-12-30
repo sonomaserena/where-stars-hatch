@@ -199,15 +199,20 @@ const memory = new WeakMap();
 export function bunnyPose(B, s) {
   const t = s.t, still = !!s.reduced, calm = still ? 0 : 1, wig = still ? 0 : clamp(s.wiggle || 0, 0, 1), sleep = !!s.asleep, going = !!s.moving && !still && !sleep, speed = s.speed ?? 1.4, time = hopTime(speed);
   let N = sleep ? 1 : 0, W = going ? 1 : 0, ph = going ? t / time % 1 : 0, off = 0, joy = wig;
+  let expression = s.expression, strength = expression ? clamp(s.intensity ?? 1, 0, 1) : 0;
   const U = lengthOf(time), mid = (U - LIFT - HIND + 0.02) / (2 * U), slide = u => (travel(u) - u / U - mid) * speed * time * B.unit;
   if (going) off = slide(ph * U);
   if (s.trail && !still) {
-    const m = memory.get(s.trail) || { t, N, W, ph, off: 0, joy }, dt = t - m.t;
+    const m = memory.get(s.trail) || { t, N, W, ph, off: 0, joy, expression, strength }, dt = t - m.t;
     if (dt >= 0 && dt < 0.5) {
       const to = (a, b, r) => a + Math.sign(b - a) * Math.min(Math.abs(b - a), dt * r), up = m.ph * U > LIFT && m.ph * U < HIND + 0.12;   // stopped in the air, she lands first
       if (going && m.W <= 0) m.ph = 0; if (going || (m.W > 0 && up)) m.ph += dt / time; m.ph %= 1;
       m.W = to(m.W, going || up && m.W > 0 ? 1 : 0, going ? 7 : 4.5); m.N = to(m.N, N, 1.1); m.off += ((going ? slide(m.ph * U) : 0) - m.off) * (going ? Math.min(1, dt * 40) : Math.min(1, dt * 9)); m.joy = Math.max(wig, m.joy - dt * 0.7);
-    } else Object.assign(m, { N, W, ph, off, joy });
+      // CH-06 page two: ease back through calm, independently of the hop.
+      if (m.expression === expression) m.strength = to(m.strength, strength, 5);
+      else if ((m.strength = to(m.strength, 0, 6)) <= 0) m.expression = expression;
+    } else Object.assign(m, { N, W, ph, off, joy, expression, strength });
+    expression = m.expression; strength = smooth(m.strength);
     m.t = t; memory.set(s.trail, m); N = smooth(m.N); W = smooth(m.W); ph = m.ph; off = m.off; joy = m.joy;
   }
   const br = S(t * (sleep ? 1.57 : 2.3)) * (still ? 0.4 : 1), A = 1 - N;
@@ -217,10 +222,14 @@ export function bunnyPose(B, s) {
   const sway = m => [[S(t * 1.7 + m) * 0.018 * calm, S(t * 1.3 + m) * 0.012 * calm, 0], [S(t * 1.7 + m - 0.5) * 0.022 * calm, 0, 0], [S(t * 1.7 + m - 1) * 0.028 * calm, 0, 0], [S(t * 1.7 + m - 1.5) * 0.03 * calm, 0, 0]];
   ears(p, sway(1), sway(-1));
   // what she's feeling: the sheet's faces, by name and strength, or delight when the game is glad
-  const mood = s.expression || 'delighted', much = s.expression ? clamp(s.intensity ?? 1, 0, 1) : sleep ? 0 : smooth(s.delight || 0);
+  const mood = expression || 'delighted', much = expression ? strength : sleep ? 0 : smooth(s.delight || 0);
   if (!MOODS[mood]) throw RangeError('Unknown expression or intensity');
   p = blend(p, moodPose(mood), much);
-  if (W > 0) p = blend(p, hopPose(ph * U, clamp((time - 0.25) / 0.6, 0.35, 1)), W);
+  if (W > 0) {
+    const hop = hopPose(ph * U, clamp((time - 0.25) / 0.6, 0.35, 1));
+    if (expression) hop.f = p.f;   // the feet keep their timing, the face keeps its answer
+    p = blend(p, hop, W);
+  }
   if (N > 0) p = blend(p, napPose(br, !!s.tucked), N);
   const add = (n, r = Z, d = Z) => { const o = p[n] || {}; p[n] = { r: v.add(o.r || Z, r), t: v.add(o.t || Z, d), s: o.s || ONE }; }, addEar = (n, e) => { p[n] = { e: v.add(p[n]?.e || Z, e) }; };
   // ears the game holds up or flicks, and lays flat; and how they and the tail trail a turn (makeTrail)
@@ -236,8 +245,8 @@ export function bunnyPose(B, s) {
   add('nose', Z, [0, sniff * 0.007, 0]);
   if (going || W > 0 || off) add('root', Z, [0, 0, off]);
   // her face: closing eyes smile when she's glad and rest when she isn't; a pat brings her cheeks up and opens her mouth
-  let f = p.f.slice(); const shut = clamp((1 - Math.min(s.eyes ?? 1, tr?.eyes ?? 1)) / 0.88, 0, 1) * A, glad = smooth(clamp(joy * 3, 0, 1)) * A;
-  if (wig) f = between(f, faceOf(eye(0, 1), null, mouth({ open: 0.22 + 0.25 * (s.delight || 0) }), 0.4), smooth(clamp(wig / 0.45, 0, 1)) * A);
+  let f = p.f.slice(); const shut = clamp((1 - Math.min(s.eyes ?? 1, tr?.eyes ?? 1)) / 0.88, 0, 1) * A, glad = smooth(clamp(joy * 3, 0, 1)) * A * (1 - strength);
+  if (wig) f = between(f, faceOf(eye(0, 1), null, mouth({ open: 0.22 + 0.25 * (s.delight || 0) }), 0.4), smooth(clamp(wig / 0.45, 0, 1)) * A * (1 - strength));
   for (const o of [0, 5]) if (f[o + 1] < 0.4) { const lid = Math.max(f[o], shut); f[o + 1] = Math.max(f[o + 1], lid * glad); f[o] = lid * (1 - glad); if (shut > f[o + 3]) f[o + 2] *= 1 - shut; }
   const T = {}, D = {}, K = {}, Q = {};
   for (const n in p) { if (n === 'f' || n === 'air') continue; const o = p[n]; if (o.e) { Q[n] = earTurn(B.ear, o.e, n.endsWith('.R') ? -1 : 1); T[n] = o.e.slice(); continue; } T[n] = (o.r || Z).map(x => x + 0); D[n] = (o.t || Z).map(x => x + 0); if (o.s && n !== B.chest) K[n] = o.s.slice(); }

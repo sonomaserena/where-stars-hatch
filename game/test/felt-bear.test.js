@@ -135,10 +135,10 @@ import { newGarden } from '../src/core/save.js';
 import { DOCK } from '../src/core/world.js';
 // synthetic births only
 const WREN = { name: 'Wren', date: '1992-03-21', time: '06:40', place: { lat: 38.72, lon: -9.13, tz: 'Europe/Lisbon' } }, ROWAN = { name: 'Rowan', date: '1990-10-09', time: null, place: { lat: 43.65, lon: -79.38, tz: 'America/Toronto' } };
-function evening(family = 'bear', quirks = []) {
+function evening(family = 'bear', quirks = [], reducedMotion = false) {
   const now = Date.UTC(2026, 11, 9, 23), garden = newGarden(now); garden.visits = 5; garden.charts = { a: natal(WREN), b: natal(ROWAN), choice: {} }; garden.birth = { a: WREN, b: ROWAN };
   garden.hatched = { at: new Date(now).toISOString(), name: 'Pip', family, shownAs: family, felt: true };
-  const g = createGame({ garden, now, seed: 3 }); garden.hatched.quirks = quirks; garden.angler.met = garden.birdsong.met = true;
+  const g = createGame({ garden, now, seed: 3, reducedMotion }); garden.hatched.quirks = quirks; garden.angler.met = garden.birdsong.met = true;
   g.debug.visit.scene = null; Object.assign(g.debug.hatch, { mode: 'follow', asleep: false, stretch: 0 });
   return { g, h: g.debug.hatch, d: g.debug, play(s, input = {}) { const seen = []; for (let i = 0; i < s * 30; i++) { g.update(1 / 30, input); g.events.splice(0); const H = g.frame.hatchling; seen.push({ f: H.feeling, paw: H.paw, lounge: H.lounge, mode: H.mode }); } return seen; } };
 }
@@ -151,15 +151,30 @@ test('in the garden: you stand about, and he pats for you to look, then sits bac
   const other = evening('bunny'); other.d.teleport(other.d.player.w.n); const o = other.play(20); assert.ok(o.every(x => !x.lounge && x.paw == null && x.f === null), 'the bunny is just as she was');
 });
 
-test('in the garden: waking, admiring, each habit, the frog and the bench all bring out a face', () => {
-  { const { g, h, play } = evening(); Object.assign(h, { mode: 'waiting', asleep: true }); g.debug.teleport(h.w.n); g.tap('hatchling'); const s = play(12); assert.notEqual(h.mode, 'waiting'); assert.ok(faces(s).includes('happy'), 'woken: ' + faces(s)); assert.ok(s.slice(0, 120).every(x => x.f === null), 'not until he’s stretched'); }
-  { const { g, d, h, play } = evening(); h.w.n = [...d.player.w.n]; assert.ok(g.act('admire')); assert.deepEqual(faces(play(3)), ['bashful']); play(6); for (let i = 0; i < 3; i++) { g.act('admire'); play(7); } g.act('admire'); assert.ok(faces(play(3)).includes('proud'), 'used to you now'); }
+for (const family of ['bear', 'bunny', 'axolotl']) test(family + ': waking, admiring, habits, frog, bench and snag in play', () => {
+  const here = () => evening(family);
+  { const { g, h, play } = here(); Object.assign(h, { mode: 'waiting', asleep: true }); g.debug.teleport(h.w.n); g.tap('hatchling'); const s = play(12); assert.notEqual(h.mode, 'waiting'); assert.ok(faces(s).includes('happy'), 'woken: ' + faces(s)); assert.ok(s.slice(0, family === 'bear' ? 120 : family === 'axolotl' ? 105 : 40).every(x => x.f === null), 'not until he’s stretched'); }
+  { const { g, d, h, play } = here(); h.w.n = [...d.player.w.n]; assert.ok(g.act('admire')); assert.deepEqual(faces(play(3)), ['bashful']); play(6); for (let i = 0; i < 3; i++) { g.act('admire'); play(7); } g.act('admire'); assert.ok(faces(play(3)).includes('proud'), 'used to you now'); }
   for (const kind of ['showoff', 'circles', 'chatter', 'preen', 'pounce', 'tiptoe', 'zoomies', 'staring', 'digging']) {
-    const { g, d, h, play } = evening('bear', [{ kind, symbolic: true }]); h.w.n = [...d.player.w.n]; d.quirk(kind); if (h.q.phase === 'go') { h.q.walk = 99; }
-    const s = play(4); assert.ok(faces(s).length, kind); g.act('quirk'); const r = play(3); assert.ok(faces(r).length, kind + ' answered'); if (kind === 'digging') assert.ok(r.some(x => x.paw != null), 'pats the earth back down');
+    const { g, d, h, play } = evening(family, [{ kind, symbolic: true }]); h.w.n = [...d.player.w.n]; d.quirk(kind); if (h.q.phase === 'go') { h.q.walk = 99; }
+    const s = play(4); assert.ok(faces(s).length, kind); g.act('quirk'); const r = play(3); assert.ok(faces(r).length, kind + ' answered'); if (family === 'bear' && kind === 'digging') assert.ok(r.some(x => x.paw != null), 'pats the earth back down');
   }
-  { const { d, h, play } = evening(); d.teleport(DOCK.at(0.95, -1.3)); h.w.n = DOCK.at(0.95, -1.3); d.visit.hour = 20.5; d.frog.croakT = 99; const s = play(6); assert.ok(faces(s).includes('surprised') && faces(s).includes('confused'), 'the frog: ' + faces(s)); }
-  { const { g, d, h, play } = evening(); d.angler.madeRoom = true; d.angler.activity = 'pause'; h.croakAt = d.visit.time; d.teleport(DOCK.at(...DOCK.lookSpot)); h.w.n = [...d.player.w.n]; play(5); g.tap('bench'); const s = play(26);
+  { const { d, h, play } = here(); d.teleport(DOCK.at(0.95, -1.3)); h.w.n = DOCK.at(0.95, -1.3); d.visit.hour = 20.5; d.frog.croakT = 99; const s = play(6); assert.ok(faces(s).includes('surprised') && faces(s).includes('confused'), 'the frog: ' + faces(s)); }
+  { const { g, d, h, play } = here(); d.angler.madeRoom = true; d.angler.activity = 'pause'; h.croakAt = d.visit.time; d.teleport(DOCK.at(...DOCK.lookSpot)); h.w.n = [...d.player.w.n]; play(5); g.tap('bench'); const s = play(26);
     assert.equal(d.player.mode, 'sitting'); assert.equal(h.mode, 'bench'); assert.ok(faces(s).includes('content') && faces(s).includes('affectionate'), 'beside you: ' + faces(s)); assert.equal(s.at(-1).f, null, 'and then he’s calm'); }
-  { const { g, d, h, play } = evening(); d.angler.madeRoom = true; d.angler.activity = 'snag'; h.croakAt = d.visit.time; d.teleport(DOCK.at(...DOCK.lookSpot)); h.w.n = [...d.player.w.n]; g.tap('bench'); const s = play(20); assert.ok(faces(s).includes('upset'), 'the Angler’s line: ' + faces(s)); assert.ok(s.filter(x => x.f === 'upset').length < 5 * 30, 'he never minds for long'); }
+  { const { g, d, h, play } = here(); d.angler.madeRoom = true; d.angler.activity = 'snag'; h.croakAt = d.visit.time; d.teleport(DOCK.at(...DOCK.lookSpot)); h.w.n = [...d.player.w.n]; g.tap('bench'); const s = play(20); assert.ok(faces(s).includes('upset'), 'the Angler’s line: ' + faces(s)); assert.ok(s.filter(x => x.f === 'upset').length < 5 * 30, 'he never minds for long'); }
+});
+
+for (const family of ['bunny', 'axolotl']) test(family + ' answers the short wake and hill lamp, then settles', () => {
+  const { g, h, d, play } = evening(family, [], true);
+  Object.assign(h, { mode: 'waiting', asleep: true });
+  d.teleport(h.w.n);
+  g.tap('hatchling');
+  const wake = play(6);
+  assert.equal(wake[55].f, 'happy');
+  assert.equal(wake.at(-1).f, null);
+  Object.assign(h, { mode: 'lead', leadT: 0 });
+  const lamp = play(6);
+  assert.equal(lamp[0].f, 'curious');
+  assert.equal(lamp.at(-1).f, null);
 });

@@ -96,3 +96,40 @@ test('the inspection camera can lock a moving subject and release the unmodified
   assert.deepEqual(take(), shot);
   camera.set('Play'); assert.equal(take(), base);
 });
+
+test('Garden faces uses natural reactions in one pretend garden, including both live bench swaps', () => {
+  const feature = FEATURES.find(f => f.id === 'faces');
+  let c = feature.start;
+  const g = trial(c), h = g.debug.hatch;
+  const play = seconds => {
+    const faces = new Set();
+    for (let i = 0; i < seconds * 30; i++) {
+      g.update(1 / 30, {});
+      faces.add(g.frame.hatchling.feeling);
+    }
+    return [...faces].filter(Boolean);
+  };
+  assert.equal(g.garden.hatched.family, 'bear');
+  assert.ok(h.asleep);
+  g.tap('hatchling');
+  play(9);
+  for (const expected of ['bashful', 'bashful', 'proud']) {
+    g.tap('hatchling');
+    assert.ok(g.act('admire'));
+    assert.deepEqual(play(4), [expected]);
+  }
+  for (const { patch, place } of feature.steps.slice(1)) {
+    assert.ok(g.jump(place));
+    c = settle({ ...c, ...patch, place }).choices;
+    assert.equal(c.mood, '');
+    assert.equal(c.move, '');
+    const { hatched, charts, bond } = tryoutGarden(c).garden;
+    Object.assign(g.garden, { hatched, charts, bond });
+    assert.equal(hatched.family, patch.family);
+    g.tap('gardenbench');
+    assert.deepEqual(play(25), ['content', 'affectionate']);
+    assert.equal(g.frame.hatchling.feeling, null);
+    g.act('stand');
+    play(5);
+  }
+});

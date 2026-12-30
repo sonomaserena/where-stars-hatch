@@ -79,3 +79,23 @@ test('she hops: planted while she’s on the ground, up once a hop, ears forward
   const drop = []; for (let i = 0; i < 90; i++) { t += 1 / 60; p = creaturePose(B, { t, eyes: 1, moving: false, trail }); drop.push(p.air); }
   assert.ok(drop[0] > 0.3, 'still in the air the moment the game stops her'); assert.ok(drop.slice(60).every(a => a === 0) && Math.abs(p.shifts.root?.[2] || 0) < 0.02, 'then down, and where the game has her');
 });
+
+test('a moving bunny keeps the sheet face through takeoff, flight and landing', () => {
+  for (const expression of ['curious', 'happy', 'surprised', 'determined']) {
+    for (let i = 0; i < 12; i++) {
+      const t = hopTime(1.4) * i / 12, pose = opts => creaturePose(B, { t, speed: 1.4, ...opts });
+      const moving = pose({ moving: true, expression }), hop = pose({ moving: true });
+      assert.deepEqual(moving.face, pose({ expression }).face);
+      assert.deepEqual(moving.turns, hop.turns);
+      assert.equal(moving.air, hop.air);
+    }
+  }
+});
+
+test('surprise eases back to calm during a hop', () => {
+  const trail = {}, at = (t, expression) => creaturePose(B, { t, expression, trail, moving: true }).face;
+  const peak = at(0, 'surprised'), fading = at(0.08), calm = at(0.3);
+  assert.notDeepEqual(peak, fading);
+  assert.notDeepEqual(fading, calm);
+  assert.deepEqual(calm, creaturePose(B, { t: 0.3, moving: true }).face);
+});

@@ -72,3 +72,19 @@ test('her own moves: she hops when she cheers, yawns when she stretches, and is 
   assert.ok(Math.max(...yawn) > 0.95, 'a wide yawn'); assert.ok(yawn.findLastIndex(x => x > 0.05) / 60 < STRETCH, 'over in time'); assert.ok(last.face[13] < 0.01 && Math.abs((last.turns['frontUpr.L'] || [0, 0, 0])[2]) < 0.01, 'paws down'); assert.ok(calm.face[13] === 0);
   const drowsy = at({ drowsy: true, eyes: 0.5 }); assert.ok(drowsy.face[0] > 0.4 && drowsy.face[1] < 0.1, 'heavy lids, not a smile'); const blink = at({ eyes: 0.12 }); assert.ok(blink.face[1] > 0.9 && blink.face[0] < 0.1, 'her blinks curve up');
 });
+
+test('cheer and rock keep their movement without painting over a named face', () => {
+  for (const move of [{ cheer: 0.45 }, { rock: 1.2 }]) {
+    const pose = opts => creaturePose(spec.bones, { t: 1, ...opts });
+    for (const expression of ['bashful', 'proud', 'content', 'surprised']) {
+      const both = pose({ ...move, expression, wiggle: 0.8 });
+      assert.deepEqual(both.face, pose({ expression }).face);
+      const alone = pose({ ...move, wiggle: 0.8 });
+      for (const [bone, angles] of Object.entries(alone.turns)) {
+        assert.ok(angles.every((a, i) => Math.abs(a - both.turns[bone][i]) < 1e-12), bone);
+      }
+      assert.equal(both.air, alone.air);
+      assert.deepEqual(pose({ ...move, expression, reduced: true }).face, both.face);
+    }
+  }
+});

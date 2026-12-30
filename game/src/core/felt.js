@@ -297,23 +297,24 @@ export function feltPose(B, s) {
   const swing = s.tail === 'sweep' ? 1.7 : 1; B.tail.forEach((b, i) => add(b, 0, A * calm * S(t * 2.4 - i * 0.7) * 0.11 * swing * (1 - W), 0));
   for (const [list, m, e] of FR) list.forEach((b, i) => { add(b, 0, 0, m * calm * S(t * 2.2 + i * 1.1 + e) * 0.035); add(tipOf(b), 0, 0, m * calm * (S(t * 2.2 + i * 1.1 + e) * 0.0175 + S(t * 2.2 + i * 1.1 + e - 0.7) * 0.03)); });
   // what she's feeling and doing, each eased over the last: face by k, body only as far as she's sitting up
-  const over = (p, k) => {
-    if (k <= 0) return; f = between(f, p.f, k * A); air += ((p.air || 0) - air) * k * up; k *= up; if (k <= 0) return;
+  const over = (p, k, face = 1) => {
+    if (k <= 0) return; f = between(f, p.f, k * A * face); air += ((p.air || 0) - air) * k * up; k *= up; if (k <= 0) return;
     for (const n of new Set([...Object.keys(T), ...Object.keys(D), ...Object.keys(size), ...Object.keys(p)])) { if (n === 'f' || n === 'air') continue; const q = p[n] || {}; T[n] = between(T[n] || Z, q.r || Z, k); D[n] = between(D[n] || Z, q.t || Z, k); if (q.s || size[n]) size[n] = between(size[n] || ONE, q.s || ONE, k); }
   };
   const T0 = still ? 0 : t, glad = want ? 0 : smooth(clamp(s.delight || 0, 0, 1)), glee = smooth(clamp(joy / 0.45, 0, 1)), during = (x, long) => (still || x == null || x < 0 || x > long ? 0 : Math.min(ez(0, 0.35, x), 1 - ez(long - 0.5, long, x)));
   if (s.drowsy && !want) over(moodPose('sleepy', T0, 9), 0.5);
   if (mood) over(moodPose(mood, T0, age), K);
   const rocking = during(s.rock, ROCK), hopping = still || s.cheer == null || s.cheer < 0 || s.cheer > CHEER ? 0 : Math.min(ez(0, 0.10, s.cheer), 1 - ez(CHEER - 0.35, CHEER, s.cheer));
-  if (rocking) over(rockPose(s.rock), rocking);
+  // Cheer and rock keep their full movement while the named face fades in or out.
+  if (rocking) over(rockPose(s.rock), rocking, 1 - K);
   if (yawn != null && !still) over(stretchPose(yawn), Math.min(ez(0, 0.15, yawn), 1 - ez(STRETCH - 0.3, STRETCH, yawn)));
-  if (hopping) over(hopPose(s.cheer), hopping);
+  if (hopping) over(hopPose(s.cheer), hopping, 1 - K);
   // a pat, and being glad: a shimmy, and her frills out
   const pat = wig * (1 - hopping), shimmy = S(t * 14) * pat;
   add(B.head, -0.04 * pat, shimmy * 0.05, -shimmy * 0.10); add('hips', 0, 0, shimmy * 0.09); add(B.chest, -0.05 * pat, 0, -shimmy * 0.06); shift('hips', 0, Math.abs(shimmy) * 0.03, 0);
   const curl = s.tail === 'curl' ? 0.34 : 0; B.tail.forEach((b, i) => add(b, curl * (i + 1) * 0.5 * (1 - N * 0.7), A * shimmy * 0.12, 0));
   for (const [list, m, e] of FR) list.forEach((b, i) => { const [r, u] = hold(0.45 * glad * A * (1 - hopping), i + 1), out = (s.ears?.[e] || 0) * 0.4 * (1 - hopping) + 0.15 * pat + pat * 0.14 * S(t * 16 + i); add(b, 0, 0, m * (out + r)); add(tipOf(b), 0, 0, m * (out * 0.5 + u)); });
-  f = between(f, GLEE, Math.max(glee, glad) * A * (1 - hopping));
+  f = between(f, GLEE, Math.max(glee, glad) * (1 - K) * A * (1 - hopping));
   // a small rolling waddle
   if (W > 0) {
     const a = ph * TAU, c = Math.cos(a), k = S(a), up = Math.abs(c);

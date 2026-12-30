@@ -111,3 +111,24 @@ test('a shaken tree stays in sight: the camera steps back up the row, the tree s
     assert.equal(g.frame.orchard.sway, null);
   }
 });
+
+for (const family of ['bunny', 'axolotl']) test(family + ' sniffs a windfall, eats and settles', () => {
+  const garden = newGarden(DEC8);
+  garden.hatched = { name: 'Pip', family, at: new Date(DEC8).toISOString() };
+  const g = createGame({ garden, now: DEC8, seed: 3, season: 'autumn' });
+  const watch = seconds => {
+    const seen = new Set();
+    for (let i = 0; i < seconds * 30; i++) {
+      g.update(1 / 30, {});
+      seen.add(g.frame.hatchling.feeling);
+    }
+    return [...seen].filter(Boolean);
+  };
+  at(g, 0, 0.6); run(g, 0.3);
+  g.tap('orchard:tree:1');
+  assert.deepEqual(watch(4), ['curious']);
+  g.tap('orchard:apple:0'); run(g, 3);
+  g.act('orchard:give');
+  assert.deepEqual(watch(13), ['happy', 'content']);
+  assert.equal(g.frame.hatchling.feeling, null);
+});

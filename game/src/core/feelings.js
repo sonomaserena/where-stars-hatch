@@ -1,8 +1,9 @@
 // Which of its fourteen faces a little one makes, and why (game-design.md, "Reasons to show off", part one). A face
 // always answers something in the garden, lasts a few seconds, and then it's calm again. The bear was the first to have
-// them (D-095), then the fox (D-096); the other two join them at step 04B of the rollout, by adding their family here.
+// them (D-095), then the fox (D-096); then the bunny and axolotl (04B).
 // No engine and no game rules: the garden says what's going on, and this says how it feels about it.
-export const FEELS = ['bear', 'fox'];
+export const FEELS = ['bear', 'fox', 'bunny', 'axolotl'];
+export const admiration = before => before < 2 ? 'bashful' : 'proud';
 const between = (x, a, b) => x != null && x >= a && x < b;
 
 // its own face for each habit, at t seconds in; done: you've answered it
@@ -27,7 +28,7 @@ export function habitFace(kind, t, done) {
 // by it), spot (settled at its favourite place). eating and sniffing are true while it does them.
 export function feeling(s) {
   if (s.mode === 'quirk') return s.habit ? habitFace(s.habit.kind, s.habit.t, s.habit.done) : null;
-  if (s.mode === 'admire') return s.admired.before < 2 ? 'bashful' : 'proud';   // shy of being looked at, until it's used to you
+  if (s.mode === 'admire') return admiration(s.admired.before);   // shy of being looked at, until it's used to you
   if (s.mode === 'waking' || !['follow', 'bench', 'garden', 'favourite', 'apple', 'lead', 'fetch', 'knitting', 'hollow'].includes(s.mode)) return null;
   if (between(s.croak, 0, 1.3)) return 'surprised';
   if (between(s.croak, 1.3, 3.8)) return 'confused';   // where did that come from?

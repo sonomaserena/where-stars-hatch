@@ -9,10 +9,10 @@ import { COTTAGE_DOOR, dist } from '../src/core/world.js';
 // synthetic births only
 const A = { name: 'Wren', date: '1992-03-21', time: '06:40', place: { lat: 38.72, lon: -9.13, tz: 'Europe/Lisbon' } };
 const B = { name: 'Rowan', date: '1990-10-09', time: null, place: { lat: 43.65, lon: -79.38, tz: 'America/Toronto' } };
-function setup() {
+function setup(family = 'axolotl') {
   const now = Date.UTC(2026, 11, 9, 23), garden = newGarden(now);
   garden.visits = 5; garden.charts = { a: natal(A), b: natal(B), choice: {} }; garden.birth = { a: A, b: B };
-  garden.hatched = { at: new Date(now).toISOString(), name: 'Pip', family: 'axolotl', shownAs: 'axolotl', felt: true };
+  garden.hatched = { at: new Date(now).toISOString(), name: 'Pip', family, shownAs: family, felt: true };
   const g = createGame({ garden, now, seed: 3 });
   g.debug.visit.scene = null; Object.assign(g.debug.hatch, { mode: 'follow', asleep: false });
   g.debug.hatch.w.n = [...g.debug.player.w.n];
@@ -52,4 +52,51 @@ test('Go inside walks you home and ends the evening', () => {
   const ev = run(g, 30);
   assert.ok(dist(g.debug.player.w.n, COTTAGE_DOOR) < 1.7);
   assert.ok(ev.some(e => e.type === 'end'));
+});
+
+for (const family of ['bear', 'fox', 'bunny', 'axolotl']) {
+  test(family + ' dips twice, then lifts its chin even when the lines wrap', () => {
+    const { g, garden } = setup(family);
+    run(g, 1);
+    for (let i = 0; i < 7; i++) {
+      assert.ok(g.act('admire'));
+      const line = g.events.find(e => e.type === 'caption').text;
+      run(g, 0.5);
+      assert.equal(g.frame.hatchling.feeling, i < 2 ? 'bashful' : 'proud');
+      if (i < 2) assert.match(line, /dips its head/);
+      if (i === 2 || i === 6) assert.match(line, /lifts its chin/);
+      if (i === 1 || i === 6) assert.match(line, /in its felt/);
+      run(g, 4);
+    }
+    assert.equal(garden.hatchling.admireCursor, 7);
+  });
+}
+
+test('missing traits skip captions without skipping the second bashful turn', () => {
+  const { g, garden } = setup('bear');
+  run(g, 1);
+  garden.charts = null;
+  garden.hatchling.admireCursor = 1;
+  assert.ok(g.act('admire'));
+  assert.equal(garden.hatchling.admireCursor, 5);
+  run(g, 1);
+  assert.equal(g.frame.hatchling.feeling, 'bashful');
+  run(g, 4);
+  assert.ok(g.act('admire'));
+  run(g, 1);
+  assert.equal(g.frame.hatchling.feeling, 'proud');
+});
+
+test('Budlings keep their existing reaction routing, including the stand-ins', () => {
+  for (const family of ['bunny', 'axolotl', 'bear', 'fox']) {
+    const { g, garden } = setup(family);
+    garden.hatched.stage = 'budling';
+    run(g, 1);
+    assert.ok(g.act('admire'));
+    run(g, 1);
+    assert.equal(g.frame.hatchling.stage, 'budling');
+    assert.equal(g.frame.hatchling.feeling, ['bear', 'fox'].includes(family) ? 'bashful' : null);
+    run(g, 4);
+    assert.equal(g.frame.hatchling.mode, 'follow');
+  }
 });
