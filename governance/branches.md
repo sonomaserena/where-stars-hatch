@@ -7,7 +7,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | Branch | Pinned tip | Commits / differing paths | Purpose or latest milestone | Status and disposition |
 | `claude/dazzling-davinci-uwvwn9` | `fa795253f41f2591c0f06fa9dcd0034613d88f76` | 0 / 0 | 2.19 Blue Jumpsuit (D-179) | Accepted on main. Retain until cleanup is authorized. |
 | --- | --- | ---: | --- | --- |
-| `claude/busy-franklin-ve11mg` | (this commit) | 1 / 11 | 2.17 Getting dressed, checkpoint A: saving and routing (D-163), December 30, 2026; session branch required by the Claude Code cloud environment | Tested and pushed. Not on `main`: the session may push only to this branch without Serena's word. Its originating session merges it once she gives it. |
+| `claude/busy-franklin-ve11mg` | (tip equals main) | 0 / 0 | 2.17 Getting dressed, checkpoint A: saving and routing (D-163), December 30, 2026; session branch required by the Claude Code cloud environment | Merged into `main` with Serena's standing permission for all of 2.17. The branch holds nothing main lacks. Retain until cleanup is authorized. |
 | `claude/pensive-mendel-68b64y` | `6f0d1ab1a91ac4c3e2931c977e0dcf73ae81979f` | 0 / 0 | 2.18 Fade, Shaved head and five dyes (D-177) | Accepted on main. Retain until cleanup is authorized. |
 | `claude/gracious-bell-ugcul3` | `ad20c95d7f4dd9a74de66fa3082ea9bb0361325a` | 0 / 0 | 2.18 hair swaps (D-176) | Accepted on main. Retain until cleanup is authorized. |
 | `claude/funny-newton-wngoux` | `c2cab2f259df57637535b89fc32f36be6b94bdaa` | 0 / 0 | 2.18 lighter textured hair (D-175) | Integrated on main at the recorded tip. Retain until cleanup is authorized. |
