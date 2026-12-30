@@ -68,3 +68,85 @@ test('saved type and extension follow bytes even if the recorder supplied a misl
 test('only the film checklist launches', () => {
   assert.deepEqual(ACTIVE_FEATURES.map(f=>f.id),['little-films']);
 });
+
+test('film lifecycle releases the compositor, tracks, mix and preview on success, hide, failure and exit', async t => {
+  const { littleFilm } = await import('../src/app/little-film.js');
+  t.mock.timers.enable({apis:['setTimeout']});
+  const nodes = {}, events = {};
+  const get = id => nodes[id] ||= {
+    classList:{add(){},remove(){}}, insertAdjacentHTML(){}, setAttribute(){}, focus(){},
+    showModal(){this.open=true;}, close(){this.open=false;}, querySelector:get,
+    pause(){}, load(){}, removeAttribute(){}, width:1600, height:900,
+    getContext:()=>({ save(){}, restore(){}, scale(){}, translate(){}, drawImage(){} }),
+    captureStream:()=>stream
+  };
+  get("input").parentElement = get("label");
+  const listen = (k,f) => events[k] = f;
+  const doc = { body:{append(){}}, createElement:get, getElementById:get, addEventListener:listen };
+  let current, draw, connected = false, tracks;
+  const track = () => ({stop(){this.ended=true;}});
+  const stream = {getTracks:()=>tracks, getVideoTracks:()=>tracks.slice(0,1), addTrack(a){tracks.push(a);}};
+  const mix = {
+    gain:{value:.9}, connect(){connected=true;}, disconnect(){connected=false;},
+    context:{state:'running',createMediaStreamDestination(){
+      const a = track();
+      return {stream:{getAudioTracks:()=>[a],getTracks:()=>[a]}};
+    }}
+  };
+  class Recorder {
+    start(){current=this; this.state='recording';}
+    stop(){
+      this.state='inactive';
+      this.ondataavailable?.({data:new Blob(['0000ftypisom'])});
+      this.done=this.onstop?.();
+    }
+  }
+  for (const [k,value] of Object.entries({document:doc,addEventListener:listen,MediaRecorder:Recorder})) {
+    const old = Object.getOwnPropertyDescriptor(globalThis,k);
+    Object.defineProperty(globalThis,k,{value,configurable:true});
+    t.after(()=>old ? Object.defineProperty(globalThis,k,old) : delete globalThis[k]);
+  }
+  const revoke = t.mock.method(URL,'revokeObjectURL');
+  const S = {on:true,pose:{pos:[0,1,3],target:[0,1,0],up:[0,1,0]}};
+  const exit = littleFilm({
+    S,drawer(){}, audio:{filmMix:()=>mix}, R:{afterPicture(f){draw=f;return ()=>{draw=null;};}},
+    frame:()=>({crop:(w,h)=>[0,0,w,h],decorate(){}}), paint(){},
+    reduced:()=>false,indoors:()=>false,pivot:()=>S.pose.target
+  });
+  function begin(sound) {
+    tracks=[track()];
+    get('little-film').onclick();
+    get('input').checked=sound;
+    get('film-start').onclick();
+    draw();
+    assert.equal(get('canvas').width,1280);
+    assert.equal(connected,sound);
+    assert.equal(tracks.length,sound ? 2 : 1);
+  }
+  function released(){
+    assert.ok(tracks.every(t=>t.ended));
+    assert.equal(connected,false);
+    assert.equal(get('canvas').width,0);
+    assert.equal(draw,null);
+    assert.equal(S.turn,null);
+  }
+  begin(true);
+  t.mock.timers.tick(5999);
+  assert.equal(current.state,'recording');
+  t.mock.timers.tick(1);
+  await current.done;
+  released();
+  assert.equal(get('video').hidden,false);
+  assert.equal(mix.gain.value,0);
+  get('film-close').onclick();
+  assert.equal(revoke.mock.callCount(),1);
+  assert.equal(mix.gain.value,.9);
+  begin(false); get('film-close').onclick(); released();
+  begin(true); doc.hidden=true; events.visibilitychange(); released();
+  doc.hidden=false;
+  begin(true); current.onerror(); released();
+  get('film-close').onclick();
+  begin(false); exit(); released();
+  t.mock.timers.tick(10000);
+  assert.equal(revoke.mock.callCount(),1);
+});
