@@ -2,7 +2,7 @@
 name: build-learning
 description: Capture meaningful unprompted design choices, observed outcomes and reusable lessons in the existing WSH handoff; refine the next build without repeating work or overriding the founder.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Build learning loop
@@ -13,7 +13,7 @@ Founder direction, December 29, 2026. Apply to substantive new builds, revisions
 
 1. Read only the prior handoff's relevant learned constraints, the current acceptance state and the approved reference. Verify that any inherited recommendation is still applicable. Do not reopen accepted work or repeat proved experiments just to learn.
 2. As an unprompted **material** choice arises, note it in the existing assignment's working record (asset record/notes, implementation handoff, or design record). Capture the actual choice, plausible alternatives actually considered, and concrete reason or tradeoff (reference fidelity, silhouette, readability, motion, accessibility, performance, rights, etc.). Include what was tried and observed, not invented alternatives or a transcript of deliberation. Omit routine implementation details with no downstream consequence. Respect D-075: founder direction > approved artwork > existing implementation. A local choice is not new art canon.
-3. Check the chosen option in the scope's existing tests or visual comparison. Label evidence accurately: observed in studio, desktop garden, phone, founder-approved, or not yet tested. Preserve failed approaches with a reproducible pointer only where they prevent repeat work. Report real compromises and distinguish an aesthetic judgment from a measured result.
+3. Check the chosen option in the scope's existing tests or visual comparison. Label evidence accurately: observed in studio, desktop garden, phone, founder-approved, or not yet tested. Preserve failed approaches with a reproducible pointer only where they prevent repeat work. Report real compromises and distinguish an aesthetic judgment from a measured result. On limited compute, finish focused tests before heavyweight browser qualification; if a timed run stops, retain proven results and retry only unresolved checks where identifiable ([2.6 evidence](../../game/HANDOFF.md#26--garden-faces-04b)).
 4. At a safe natural checkpoint, persist the relevant working files and short notes under existing custody. Do not leave all useful progress until the last test/deploy command; a limit or interruption can end a session unexpectedly. Separate a recoverable clearly marked unfinished checkpoint from an integration-ready build; don't push broken runtime changes to main or falsely mark approval. Follow AGENTS.md branch and single-writer rules. Resume the same assignment from the last verified checkpoint before starting different work.
 
 ## End each substantive run
@@ -26,7 +26,7 @@ Add a compact **Build learning** subsection to the existing relevant handoff or 
 
 Prefer one to three entries; add more only if truly consequential. If nothing materially new, say so briefly. Reconcile founder feedback when it arrives, including explicitly rejected choices. Update the same entry's status rather than accumulating conflicting repetitions.
 
-**Promote, don't blindly accumulate.** Put stable, evidenced, reusable improvements into the existing specialist skill, template or next packet at the point of use, with a link to the originating evidence. A one-off workaround or stylistic compromise belongs in the local handoff; an untested hypothesis stays conditional. Keep validated rules scoped, deduplicate and retire contradicted advice. Only the founder can change locked aesthetic decisions or grant acceptance; consequential design decisions belong in design/decisions.md using existing governance. Do not rewrite canon, expand scope, change accepted assets, or make unrelated modifications under the guise of learning. If a proposed shared edit overlaps an active writer, leave the recommendation in the handoff until a safe checkpoint.
+**Promote, don't blindly accumulate.** Put stable, evidenced, reusable improvements into the existing specialist skill, template or next packet at the point of use, with a link to the originating evidence. A one-off workaround or stylistic compromise belongs in the local handoff; an untested hypothesis stays conditional. Keep validated rules scoped, deduplicate and retire contradicted advice. In a growing handoff, surface only the current checkpoint and up to three next-use lessons near its entry point; link older dated evidence rather than making each builder reread it. Only the founder can change locked aesthetic decisions or grant acceptance; consequential design decisions belong in design/decisions.md using existing governance. Do not rewrite canon, expand scope, change accepted assets, or make unrelated modifications under the guise of learning. If a proposed shared edit overlaps an active writer, leave the recommendation in the handoff until a safe checkpoint.
 
 ## Owner review and next-session prompt
 

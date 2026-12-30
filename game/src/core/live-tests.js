@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'faces', title: 'Garden faces', tab: 'Animals', start: cleanChoices({ family: 'bear', age: 'hatchling', place: 'garden', evening: 'pause' }),
+  id: 'faces', title: 'Garden faces', tab: 'Animals', retired: true, start: cleanChoices({ family: 'bear', age: 'hatchling', place: 'garden', evening: 'pause' }),
   steps: [
     { title: 'Tap the sleeping bear. Wait for his stretch. Tap him and choose Admire three times, letting each turn finish. Head down twice, then chin up. Do the words match?', patch: {} },
     { title: 'Tap the Moon Garden bench. Watch the bunny settle, then lean your way. Calm again? Stand up.', place: 'moongarden', patch: { family: 'bunny' } },

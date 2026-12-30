@@ -120,7 +120,7 @@ The original eight states (curious, delighted, sleepy, surprised, content, affec
 
 ### Reasons to show off
 
-**Approved direction: Serena asked for this section on December 22, 2026.** The moments in it are a first draft by Claude, to try in play and change. She hasn't approved them one by one. All four Hatchlings now have faces for ordinary moments. The bunny, axolotl and admiration captions are in phone review. The rest is in Phase 2 of the [build plan](build-plan.md#phase-2--the-first-friends).
+**Approved direction: Serena asked for this section on December 22, 2026.** The moments in it are a first draft by Claude, to try in play and change. She hasn't approved them one by one. All four Hatchlings now have faces for ordinary moments. The bunny, axolotl and corrected admiration captions were phone-approved by Serena on December 30, 2026 (build plan 2.6). The rest is in Phase 2 of the [build plan](build-plan.md#phase-2--the-first-friends).
 
 A Hatchling can now wink, pout, blush behind a paw and burst with delight. Most of that never happens on an ordinary evening, because nothing in the garden asks for it. This section gives every face a reason. Something happens, the little one reacts, and there is usually something you can do back.
 
