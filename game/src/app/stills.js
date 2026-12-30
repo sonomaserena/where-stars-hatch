@@ -2,6 +2,8 @@
 import { v, tangent, signedAngle, clamp } from '../core/math.js';
 import { pick, screenRay } from '../core/movement.js';
 
+import { littleFilm } from './little-film.js';
+
 const shapes = { Screen: null, Story: [9,16], Square: [1,1], Wide: [16,9] };
 export function crop(w, h, shape) {
   const ratio = shapes[shape];
@@ -60,7 +62,7 @@ export function countdown(show, shoot) {
   return () => clearInterval(id);
 }
 
-export function stills({ S, api, drawer, pause, game, indoors }) {
+export function stills({ S, api, drawer, pause, game, indoors, ...film }) {
   const $ = id => document.getElementById(id), mask = document.createElement('canvas');
   mask.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
   mask.setAttribute('aria-hidden','true'); mask.hidden = true;
@@ -135,7 +137,7 @@ export function stills({ S, api, drawer, pause, game, indoors }) {
   };
   document.addEventListener('visibilitychange',()=> { if (document.hidden) cancel(); });
   addEventListener('pagehide',cancel);
-  return {
+  const controls = {
     frame() {
       const settings = { ...options };
       return {
@@ -144,7 +146,7 @@ export function stills({ S, api, drawer, pause, game, indoors }) {
       };
     },
     reset() {
-      cancel(); freeze(false); S.gazing = null; $('glance').hidden = true;
+      closeFilm(); cancel(); freeze(false); S.gazing = null; $('glance').hidden = true;
       const held = !indoors() && game()?.held;
       S.picked = held === 'hatchling' ? 'it' : held || null;
       Object.assign(options,defaults); refresh();
@@ -156,4 +158,6 @@ export function stills({ S, api, drawer, pause, game, indoors }) {
       if (b.getAttribute('aria-pressed') !== String(!!S.gazing)) pressed(b,S.gazing);
     }
   };
+  const closeFilm = littleFilm({ ...film, indoors, S, drawer, frame: controls.frame });
+  return controls;
 }

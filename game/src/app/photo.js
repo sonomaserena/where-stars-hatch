@@ -96,7 +96,9 @@ export function createPhoto({ R, rooms, game, indoors, reduced, audio, print, pa
       const may = !S.frozen && place(), offer = S.on && may && (S.look || S.picked === 'you'); if ($('look-btn').hidden === offer) $('look-btn').hidden = !offer;
       if (!S.on && S.k <= 0) { S.pose = null; return c; } const quick = reduced() ? 1 : 1 - Math.exp(-dt * 7), want = S.portrait ? 1 : 0; S.k = Math.abs(want - S.k) < 0.004 ? want : S.k + (want - S.k) * quick;
       // on the tripod it goes on pointing where it was, once it's got there
-      const toward = S.tripod && S.k === want && S.aim ? S.aim : subject(f); let p = throughLens(c, toward, aspect, S.k); if (S.aim && toward.length === 3 && S.k > 0) { const e = reduced() ? 1 : 1 - Math.exp(-dt * 4); p = throughLens(c, p.aim.map((x, i) => S.aim[i] + (x - S.aim[i]) * e), aspect, S.k); } S.aim = S.k > 0 ? p.aim : null; S.pose = p;
+      const toward = S.tripod && S.k === want && S.aim ? S.aim : subject(f); let p = throughLens(c, toward, aspect, S.k); if (S.aim && toward.length === 3 && S.k > 0) { const e = reduced() ? 1 : 1 - Math.exp(-dt * 4); p = throughLens(c, p.aim.map((x, i) => S.aim[i] + (x - S.aim[i]) * e), aspect, S.k); } S.aim = S.k > 0 ? p.aim : null;
+      if (HOST === 'web' && S.turn) p = S.turn();
+      S.pose = p;
       const m = Math.max(0.25, ahead(p, S.lock?.at && !S.lock.id ? S.lock.at : subject(f))); S.metres = S.metres ? S.metres + (m - S.metres) * (reduced() ? 1 : 1 - Math.exp(-dt * 6)) : m;
       if (S.on) R.lens.look(S.focus || S.strength > 0 ? look() : null, S.frozen ? 0 : dt, reduced()); return p;
     },
@@ -136,6 +138,10 @@ export function createPhoto({ R, rooms, game, indoors, reduced, audio, print, pa
   $('adjust-btn').onclick = () => drawer($('game').classList.contains('adjusting') ? null : 'adjust'); $('film-btn').onclick = () => drawer('films'); $('film-back').onclick = () => drawer('adjust'); $('look-btn').onclick = () => { S.look = !S.look; press(); }; $('shutter').onclick = api.shoot; $('film-strength').oninput = e => { S.strength = e.target.value / 100; for (const b of document.querySelectorAll('[data-film]')) b.setAttribute('aria-pressed', S.strength > 0 && b.dataset.film === S.film); };
   for (const b of document.querySelectorAll('[data-film]')) { b.textContent = FILMS[b.dataset.film].name; b.onclick = () => { S.film = b.dataset.film; S.strength ||= STRENGTH; press(); }; }
   for (const b of document.querySelectorAll('[data-snap]')) b.onclick = () => rooms.cam.snap(b.dataset.snap);
-  const extra = HOST === 'web' ? stills({ S, api, drawer, pause, game, indoors }) : null;
+  const extra = HOST === 'web' ? stills({ S, api, drawer, pause, game, indoors, R, audio, reduced,
+    paint: (g,w,h) => paintSky(g,w,h,...colours()),
+    pivot: () => company(S.drawn).find(c => c.id === S.picked)?.at ||
+      (!indoors() && game()?.held && game().targets().find(t => t.id === game().held)?.centre) || subject(S.drawn)
+  }) : null;
   press(); return api;
 }

@@ -7,6 +7,14 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'little-films', title: 'Little films', tab: 'You', start: cleanChoices({age:'hatchling',place:'garden'}),
+  steps: [
+    { title: 'Photo → Adjust → Little film. Tap your little one first. Watch one gentle turn. Save and play the silent file. About six seconds?', patch:{}, play:true },
+    { title: 'With garden sounds on, include sound. Save and play outside Safari. Check sound, length, file type and clean edges.', patch:{}, play:true },
+    { title: 'Cancel a turn. Hide Safari during another. Return and record again. Close and walk.', patch:{}, play:true },
+    { title: 'Inside, start near each side. Does the turn stay clear of the walls? Try Reduce Motion for a steady view.', place:'cottage', patch:{}, play:true },
+  ],
+}, {
   id: 'stills', title: 'Photographs', tab: 'You', retired: true, start: cleanChoices({age:'hatchling',place:'garden'}),
   steps: [
     { title: 'Photo → Adjust → Hold moment. Drag and pinch. Only the view moves. Release without a jump.', patch:{}, play:true },

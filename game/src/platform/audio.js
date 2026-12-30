@@ -274,6 +274,7 @@ export function createAudio() {
   for (const t of touches) document.addEventListener(t, rouse, heard);
 
   return {
+    filmMix: typeof HOST !== 'undefined' && HOST === 'web' ? () => master : null,
     // from now on the garden has sound, from this touch or the next one that lifts
     start() {
       wanted = true;

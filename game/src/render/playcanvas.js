@@ -328,6 +328,10 @@ export function createRenderer(canvas, { lost } = {}) {
   app.start();
 
   return {
+    afterPicture: HOST === 'web' ? draw => {
+      app.on('postrender', draw);
+      return () => app.off('postrender', draw);
+    } : null,
     name: 'PlayCanvas', version, wide: FOV, get fov() { return camera.camera.fov; }, lens,
     addStatic(d, kind) {
       const mat = material(kind), e = new Entity(kind);
