@@ -13,7 +13,7 @@ const BEFORE = JSON.parse(readFileSync(new URL('./fixtures/garden-before-dressin
 const memory = (from = {}) => { const m = new Map(Object.entries(from)); return { m, get: k => m.get(k) ?? null, set: (k, v) => m.set(k, v), remove: k => m.delete(k) }; };
 const person = name => ({ name, date: '1990-01-01', time: null, place: { lat: 1, lon: 1, tz: 'UTC' } });
 const births = (a = 'Wren') => ({ birth: { a: person(a), b: person('Rowan'), enteredAt: '2026-12-01T00:00:00.000Z' }, charts: { a: { lon: {} }, b: { lon: {} } } });
-const LOOK = { skin: SKINS[4].key, hair: 'locs', haircolour: 'crimson', outfit: 'star-hoodie', brow: 'thick', freckles: true, beautyMark: false, name: 'Wren' };
+const LOOK = { skin: SKINS[4].key, hair: 'locs', haircolour: 'crimson', outfit: 'star-hoodie', brow: 'thick', freckles: 'scatter', beautyMark: 'none', name: 'Wren' };
 const draft = (look = LOOK, tab = 'hair', page = 2) => ({ status: 'draft', look, tab, page });
 const seeded = (n = 1) => () => (n = (n * 16807) % 2147483647) / 2147483647;
 const target = () => { const on = new Map(); return { hidden: false, on, addEventListener: (k, f) => on.set(k, f), removeEventListener: (k, f) => on.get(k) === f && on.delete(k), fire: k => on.get(k)?.() }; };
@@ -90,10 +90,10 @@ test('a save that fails keeps the draft and says so, and Retry works', () => {
   assert.equal(t.D.ready(), false);
   assert.deepEqual(t.log.at(-1), ['problem', 'save']);
   assert.deepEqual([t.begins, t.D.phase, t.garden.dressing.status, t.kept().dressing.status], [0, 'dressing', 'draft', 'draft']);
-  assert.ok(t.D.apply({ freckles: !look.freckles }), 'you can carry on choosing');
+  assert.ok(t.D.apply({ freckles: look.freckles === 'dense' ? 'none' : 'dense' }), 'you can carry on choosing');
   t.backend.set = set;
   assert.equal(t.D.flush(), true);
-  assert.equal(t.kept().dressing.look.freckles, !look.freckles);
+  assert.equal(t.kept().dressing.look.freckles, look.freckles === 'dense' ? 'none' : 'dense');
   t.D.ready();
   assert.equal(t.begins, 1);
 });
@@ -317,4 +317,25 @@ test('a garden from before this opens unchanged, and can go back', () => {
   damaged.set('wsh.garden.' + slot, damaged.get('wsh.garden.' + slot).replace('"visits": 4', '"visits": 40'));
   const r = createStore(damaged).load();
   assert.deepEqual([r.status, r.data.visits], ['recovered', 3]);
+});
+
+test('B switches reopen as named choices in drafts and ready gardens', () => {
+  for (const freckles of [false, true]) for (const beautyMark of [false, true]) {
+    const look = { ...LOOK, freckles, beautyMark };
+    for (const dressing of [draft(look), { status: 'ready', look }]) {
+      const { data } = decode(encode(legacy({ dressing })));
+      assert.deepEqual(data.dressing, { ...dressing, look: { ...LOOK, freckles: freckles ? 'scatter' : 'none', beautyMark: beautyMark ? 'underEye' : 'none' } });
+      assert.equal(data.visits, 4);
+    }
+  }
+});
+
+test('all independent face choices survive saving and reopening', () => {
+  assert.deepEqual(EVERYTHING.brow, ['arched', 'straight', 'thick', 'rounded', 'angled', 'tapered']);
+  assert.deepEqual(EVERYTHING.freckles, ['none', 'dusting', 'scatter', 'bridge', 'dense']);
+  assert.deepEqual(EVERYTHING.beautyMark, ['none', 'underEye', 'cheek', 'mouth']);
+  for (const brow of EVERYTHING.brow) for (const freckles of EVERYTHING.freckles) for (const beautyMark of EVERYTHING.beautyMark) {
+    const dressing = draft({ ...LOOK, brow, freckles, beautyMark }, 'you', 14);
+    assert.deepEqual(decode(encode(legacy({ dressing }))).data.dressing, dressing);
+  }
 });

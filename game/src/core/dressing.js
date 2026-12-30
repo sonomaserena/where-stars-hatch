@@ -6,23 +6,35 @@
 // It stays on the device: save.js never puts it in the account copy.
 import { SKINS, HAIR, HAIR_COLOURS, OUTFITS, OUTFIT_KEYS } from './you.js';
 
-export const BROWS = ['arched', 'straight', 'thick'], NAME_LENGTH = 40;   // the birth page's own limit
-const keys = list => list.map(x => x.key), either = [false, true];
+export const FACE = {
+  brow: { arched: 'Arched', straight: 'Straight', thick: 'Thick', rounded: 'Soft rounded', angled: 'Sharply angled', tapered: 'Fine tapered' },
+  freckles: { none: 'None', dusting: 'Subtle cheek dusting', scatter: 'Existing scatter', bridge: 'Nose bridge', dense: 'Dense scatter' },
+  beautyMark: { none: 'None', underEye: 'Existing under-eye', cheek: 'Outer cheek', mouth: 'Near mouth' },
+};
+export const BROWS = Object.keys(FACE.brow), NAME_LENGTH = 40;   // the birth page's own limit
+const keys = list => list.map(x => x.key);
 /** Everything there is, whichever build this is. A saved look is checked against this, so the single page never loses an outfit it can't draw. */
-export const EVERYTHING = { skin: keys(SKINS), hair: keys(HAIR), haircolour: keys(HAIR_COLOURS), outfit: OUTFIT_KEYS, brow: BROWS, freckles: either, beautyMark: either };
+export const EVERYTHING = { skin: keys(SKINS), hair: keys(HAIR), haircolour: keys(HAIR_COLOURS), outfit: OUTFIT_KEYS, brow: BROWS, freckles: Object.keys(FACE.freckles), beautyMark: Object.keys(FACE.beautyMark) };
 /** What this build can draw. */
 export const AVAILABLE = { ...EVERYTHING, outfit: keys(OUTFITS) };
 const KINDS = Object.keys(EVERYTHING);
 // The most pages a tab could ever have, with one choice to a page. The tray clamps again to its own layout
-const PAGES = { you: SKINS.length + 3, hair: HAIR.length + HAIR_COLOURS.length, clothes: OUTFIT_KEYS.length };
+const PAGES = { you: SKINS.length + BROWS.length + EVERYTHING.freckles.length + EVERYTHING.beautyMark.length, hair: HAIR.length + HAIR_COLOURS.length, clothes: OUTFIT_KEYS.length };
 
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const tidyName = s => (typeof s === 'string' ? s.trim().slice(0, NAME_LENGTH).trim() : '');
 const pageOn = (tab, page, pages = PAGES) => Math.max(0, Math.min(pages[tab] - 1, page));
 function tidyLook(look) {
-  if (!isObj(look) || KINDS.some(k => !EVERYTHING[k].includes(look[k]))) return null;
+  if (!isObj(look)) return null;
   const out = {}, name = tidyName(look.name);
-  for (const k of KINDS) out[k] = look[k];
+  for (const k of KINDS) {
+    let value = look[k];
+    // B saved two switches. Only literal booleans are legacy selections.
+    if (typeof value === 'boolean' && (k === 'freckles' || k === 'beautyMark'))
+      value = value ? (k === 'freckles' ? 'scatter' : 'underEye') : 'none';
+    if (!EVERYTHING[k].includes(value)) return null;
+    out[k] = value;
+  }
   if (name) out.name = name;
   return out;
 }

@@ -5,15 +5,44 @@ import { BoundingBox, Entity, Mat4, Mesh, MeshInstance, SEMANTIC_POSITION, TYPE_
 import { unpack } from './felt-skin.js';
 
 // How each differs from the brow she was made with. arch: how much of its curve is left. thick, long: against hers. flat: how much of "flat" it can still take, since a straight brow has little to lose
-export const STYLES = { arched: { arch: 1.15, thick: 0.80, long: 0.98, flat: 1 }, straight: { arch: 0.12, thick: 0.80, long: 0.98, flat: 0.15 }, thick: { arch: 0.75, thick: 1.42, long: 1.12, flat: 0.75 } };
+export const STYLES = {
+  arched: { arch: 1.15, thick: 0.80, long: 0.98, flat: 1 },
+  straight: { arch: 0.12, thick: 0.80, long: 0.98, flat: 0.15 },
+  thick: { arch: 0.75, thick: 1.42, long: 1.12, flat: 0.75 },
+  rounded: { arch: 0.96, thick: 1.14, long: 0.95, flat: 0.9, taper: 0.24 },
+  angled: { arch: 1.38, thick: 1, long: 1.04, flat: 0.8, corner: 0.24 },
+  tapered: { arch: 0.82, thick: 0.58, long: 1.04, flat: 0.75, taper: 0.42 },
+};
 const EYE = [0.166, 0.271];      // where the eyes sit on the head, to measure from
 // [out from the middle of the face past the eye, down from the eye, how big], read off the sheet. The two cheeks aren't alike. [your right, your left]
 const FRECKLES = [[[0.104, 0.088, 7.0], [0.078, 0.110, 8.4], [0.064, 0.146, 6.2], [0.040, 0.094, 7.6], [0.032, 0.132, 8.0], [-0.002, 0.106, 6.6], [0.008, 0.156, 6.0], [-0.046, 0.090, 6.4], [-0.082, 0.076, 5.4]],
   [[0.006, 0.088, 7.4], [0.046, 0.092, 6.4], [0.066, 0.136, 8.2], [0.030, 0.124, 7.0], [0.092, 0.114, 8.0], [0.098, 0.150, 6.0], [-0.040, 0.078, 6.6], [0.052, 0.162, 5.8], [-0.080, 0.090, 5.2]]];
-const MARK = [0.092, 0.074, 11.5];      // under the outer corner of your left eye, which is on the right as somebody looks at you
-export const freckleTone = tone => [0.74, 0.45, 0.36].map((k, i) => tone[i] * k), markTone = tone => [0.31, 0.21, 0.19].map((k, i) => tone[i] * k);
+// The original under-eye placement and scatter stay in the same places. Leave room for any mark in every pattern.
+const MARKS = { underEye: [0.092, 0.074, 11.5], cheek: [0.130, 0.126, 11], mouth: [-0.049, 0.157, 11.5] };
+const BRIDGE = [[-78, 211, 6], [-62, 233, 7], [-48, 211, 6], [-36, 247, 6],
+  [-22, 226, 8], [-9, 202, 6], [1, 241, 7], [14, 218, 6], [35, 252, 7],
+  [43, 205, 6], [63, 224, 7], [82, 206, 6]];
+export const freckleTone = tone => [0.55, 0.35, 0.30].map((k, i) => tone[i] * k), markTone = tone => [0.25, 0.16, 0.14].map((k, i) => tone[i] * k);
 /** Every dot, as [across, up, how big, which way it lies], on the head's own measure. Across is positive on your left */
-export const dots = kind => kind === 'mark' ? [[EYE[0] + MARK[0], EYE[1] - MARK[1], MARK[2] / 1000, 0.4]] : FRECKLES.flatMap((list, side) => list.map(([x, y, r], i) => [(side ? 1 : -1) * (EYE[0] + x), EYE[1] - y, r / 1000, i * 2.4 + side]));
+export function dots(kind) {
+  if (kind === 'none') return [];
+  if (Object.hasOwn(MARKS, kind)) {
+    const [x, y, r] = MARKS[kind];
+    return [[EYE[0] + x, EYE[1] - y, r / 1000, 0.4]];
+  }
+  const cheeks = FRECKLES.flatMap((list, side) => {
+    const spots = kind === 'dusting' ? list.slice(0, 5) : kind === 'bridge' ? list.slice(5, 7) : list;
+    return spots.map(([x, y, r], i) => [(side ? 1 : -1) * (EYE[0] + x), EYE[1] - y, r / (kind === 'dusting' ? 1280 : 1000), i * 2.4 + side]);
+  });
+  if (kind === 'dense') for (const sign of [-1, 1]) {
+    for (const [x, y, r] of [[288, 174, 6], [241, 94, 6], [190, 86, 7], [146, 132, 6], [105, 163, 7], [183, 162, 5]])
+      cheeks.push([sign * x / 1000, (y + sign * 4) / 1000, r / 1000, x]);
+  }
+  if (kind === 'bridge' || kind === 'dense') BRIDGE.forEach(([x, y, r], i) => {
+    if (kind === 'bridge' || i % 3 === 1) cheeks.push([x / 1000, y / 1000, r / 1000, i * 2.4]);
+  });
+  return cheeks;
+}
 
 /** The front of the face, to lay things on: how far out it is at a spot, and which way it faces. From the baked skin, measured on the head bone. */
 export function faceOf(bytes) {
@@ -55,18 +84,22 @@ export function browLine(points) {
   const [a, b, c] = M.map((r, i) => r[3] / r[i]); return { mid, half, a, b, c, y: t => a + b * t + c * t * t };
 }
 /** A point of a brow, on the head, moved to a style. The curve goes about the brow's average height, so none of them climbs or sinks */
-export function restyle([x, y, z], line, { arch, thick, long }, face) {
-  const t = (x - line.mid) / line.half, X = line.mid + (x - line.mid) * long, middle = line.a + line.c / 3, Y = middle + (line.y(t) - middle) * arch + (y - line.y(t)) * thick, was = face(x, y), now = face(X, Y);
+export function restyle([x, y, z], line, { arch, thick, long, taper = 0, corner }, face) {
+  const t = (x - line.mid) / line.half, X = line.mid + (x - line.mid) * long, middle = line.a + line.c / 3;
+  // Measure outward on both sides. Two straight slopes meet just outside the centre of the angled brow.
+  const out = t * Math.sign(line.mid);
+  const rise = corner ? -line.c * (0.5 - Math.abs(out - corner) / (out < corner ? 1 + corner : 1 - corner)) : line.y(t) - middle;
+  const Y = middle + rise * arch + (y - line.y(t)) * thick * (1 - taper * out), was = face(x, y), now = face(X, Y);
   return [X, Y, was && now ? now.z + (z - was.z) * Math.max(1, thick ** 0.6) : z];
 }
 
-/** doll.applyFace(look, bytes): puts a look's brows, freckles and beauty mark on, at once. bytes: the baked skin, needed only the first time. */
+/** doll.applyFace(look, tone, bytes): puts a look's brows, freckles and beauty mark on, at once. bytes: the baked skin, needed only the first time. */
 export function playerFace(app, body, skin, acts) {
   let face = null, pieces = null, brows = null, style = null; const head = body.findByName('Head');
   function begin(bytes) {
     face = faceOf(bytes);
-    const piece = kind => { const { pos, nor, idx } = stitches(dots(kind), face), mesh = new Mesh(app.graphicsDevice); mesh.setPositions(pos); mesh.setNormals(nor); mesh.setIndices(idx); mesh.update(); mesh.aabb = new BoundingBox(new Vec3(0, 0.2, 0.2), new Vec3(0.5, 0.5, 0.5)); const m = skin.thread('face-' + kind, [1, 1, 1], 0, 0, 1, 0.012), e = new Entity(kind === 'mark' ? 'Beauty mark' : 'Freckles'); e.addComponent('render', { meshInstances: [new MeshInstance(mesh, m)], castShadows: false, receiveShadows: false, layers: body.findByName('Smile').render.layers.slice() }); head.addChild(e); return { e, m }; };
-    pieces = { freckles: piece('freckles'), mark: piece('mark') };
+    // Build only the selections worn, and reuse them when switching back or undoing.
+    pieces = new Map();
     const toHead = new Mat4().copy(head.getWorldTransform()).invert(), v = new Vec3(); brows = [];
     for (const side of ['L', 'R']) {
       const found = ['Brow.', 'Brow thread.'].map(n => body.findByName(n + side)); if (found.some(e => !e?.render)) throw new Error('A brow is missing.');
@@ -80,11 +113,25 @@ export function playerFace(app, body, skin, acts) {
       }
     }
   }
+  function show(kind, label, colour) {
+    if (kind === 'none') return;
+    if (!pieces.has(kind)) {
+      const { pos, nor, idx } = stitches(dots(kind), face), mesh = new Mesh(app.graphicsDevice);
+      mesh.setPositions(pos); mesh.setNormals(nor); mesh.setIndices(idx); mesh.update();
+      mesh.aabb = new BoundingBox(new Vec3(0, 0.2, 0.2), new Vec3(0.5, 0.5, 0.5));
+      const m = skin.thread('face-' + kind, [1, 1, 1], 0, 0, 1, 0.012), e = new Entity(label);
+      e.addComponent('render', { meshInstances: [new MeshInstance(mesh, m)], castShadows: false, receiveShadows: false, layers: body.findByName('Smile').render.layers.slice() });
+      head.addChild(e); pieces.set(kind, { e, m });
+    }
+    const { e, m } = pieces.get(kind);
+    m.setParameter('uTone', colour); e.enabled = true;
+  }
   return ({ brow, freckles, beautyMark }, tone, bytes) => {
-    if (!STYLES[brow]) throw new Error('Unknown brows.');
+    if (!Object.hasOwn(STYLES, brow)) throw new Error('Unknown brows.');
     if (!pieces) begin(bytes);
-    pieces.freckles.m.setParameter('uTone', freckleTone(tone)); pieces.mark.m.setParameter('uTone', markTone(tone));
-    pieces.freckles.e.enabled = freckles; pieces.mark.e.enabled = beautyMark;
+    for (const [key, { e }] of pieces) if (key !== freckles && key !== beautyMark) e.enabled = false;
+    show(freckles, 'Freckles', freckleTone(tone));
+    show(beautyMark, 'Beauty mark', markTone(tone));
     if (style !== brow) { style = brow; for (const f of brows) f(brow); if (acts) acts.brows.flat = STYLES[brow].flat; }
   };
 }

@@ -4,15 +4,18 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DRESSING, dressingShot } from '../src/core/stage.js';
 import { clearOfYou, roundPane, PAIR } from '../src/render/nook.js';
-import { browLine, dots, faceOf, freckleTone, markTone, restyle, stitches, STYLES } from '../src/render/player-face.js';
+import { playerFace, browLine, dots, faceOf, freckleTone, markTone, restyle, stitches, STYLES } from '../src/render/player-face.js';
 import { createSwap, together } from '../src/app/swap.js';
 import { createNook, dresser } from '../src/app/nook.js';
 import { createDressing } from '../src/app/dressing.js';
 import { dressingSnapshot } from '../src/app/hair-snapshot.js';
 import { cottagePack } from '../src/look/cottagePack.js';
 import { THINGS } from '../src/look/cottageHouse.js';
-import { BROWS, readDressing } from '../src/core/dressing.js';
-import { SKINS } from '../src/core/you.js';
+import { EVERYTHING, BROWS, readDressing } from '../src/core/dressing.js';
+import { actor } from '../src/render/acting.js';
+import { dyeHair } from '../src/render/player-hair.js';
+import * as pc from 'playcanvas';
+import { SKINS, hairColourOf } from '../src/core/you.js';
 
 const file = p => new Uint8Array(readFileSync(new URL('../../assets/' + p, import.meta.url))), later = () => { let ok, no; const p = new Promise((a, b) => { ok = a; no = b; }); return { p, ok, no }; };
 const pack = cottagePack(file('cottage/garden/cottage.bin')); pack.inside(file('cottage/garden/cottage-inside.bin'));
@@ -51,28 +54,40 @@ test('the round window lends its own glass, and only its own', () => {
 
 const face = faceOf(file('residents/player-scalp-skin.bin'));
 test('freckles and the beauty mark lie on the face, clear of the eyes and smile', () => {
-  for (const kind of ['freckles', 'mark']) {
-    const list = dots(kind), { pos, nor, idx } = stitches(list, face); assert.ok(pos.every(Number.isFinite) && nor.every(Number.isFinite) && idx.length / 3 < 700);
+  for (const kind of [...EVERYTHING.freckles, ...EVERYTHING.beautyMark]) {
+    const list = dots(kind), { pos, nor, idx } = stitches(list, face); assert.ok(pos.every(Number.isFinite) && nor.every(Number.isFinite) && idx.length === list.length * 90 && list.length <= 34);
     for (let i = 0; i < pos.length; i += 3) assert.ok(Math.abs(pos[i + 2] - face(pos[i], pos[i + 1]).z) < 0.008, 'one floats');
     for (const [x, y, r] of list) { assert.ok(Math.hypot((Math.abs(x) - 0.166) / 0.036, (y - 0.271) / 0.068) > 1 + r / 0.036, 'on an eye'); assert.ok(Math.hypot(x / 0.075, (y - 0.134) / 0.04) > 1, 'on the smile'); }
   }
-  const [[x, y]] = dots('mark'); assert.ok(x > 0.166 && y < 0.271 - 0.05, 'beneath the outer eye, on the right as somebody looks at you');
-  for (const [fx, fy, fr] of dots('freckles')) assert.ok(Math.hypot(fx - x, fy - y) > fr + 0.0115, 'a freckle under the beauty mark');
+  const [[x, y]] = dots('underEye'); assert.ok(x > 0.166 && y < 0.271 - 0.05, 'beneath the outer eye, on the right as somebody looks at you');
+  assert.deepEqual(dots('none'), []);
+  for (const key of EVERYTHING.beautyMark.slice(1)) {
+    assert.equal(dots(key).length, 1);
+    const [[mx, my, mr]] = dots(key);
+    for (const pattern of EVERYTHING.freckles) for (const [fx, fy, fr] of dots(pattern))
+      assert.ok(Math.hypot(fx - mx, fy - my) > fr + mr, 'a freckle under the beauty mark');
+  }
+  const centre = key => dots(key).filter(([x]) => Math.abs(x) < 0.083).length;
+  assert.ok(centre('bridge') > centre('dense') && centre('bridge') > dots('bridge').length / 2);
+  assert.ok(dots('dusting').length < dots('scatter').length && dots('scatter').length < dots('dense').length);
 });
 test('freckles show on all eight skins', () => {
   const light = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   for (const { key, tone } of SKINS) { assert.ok(light(freckleTone(tone)) < 0.62 * light(tone), key); assert.ok(light(markTone(tone)) < light(freckleTone(tone)) * 0.6, key); assert.ok(freckleTone(tone).every((x, i) => x < tone[i])); }
 });
-test('three brows from the one she was made with, level with each other and lying on the face', () => {
+test('six brows from the one she was made with, level with each other and lying on the face', () => {
   assert.deepEqual(Object.keys(STYLES), BROWS);
   const made = []; for (let i = 0; i <= 20; i++) for (const up of [-0.012, 0, 0.012]) { const t = i / 10 - 1, x = 0.178 + t * 0.055, y = 0.436 + 0.018 * (1 - t * t) + up; made.push([x, y, face(x, y).z + 0.01]); }
   const line = browLine(made), of = name => made.map(p => restyle(p, line, STYLES[name], face)), tall = pts => { const mid = pts.slice(30, 33).map(p => p[1]); return Math.max(...mid) - Math.min(...mid); }, bow = pts => pts[31][1] - (pts[1][1] + pts[61][1]) / 2, high = pts => pts.reduce((n, p) => n + p[1], 0) / pts.length;
-  const [arched, straight, thick] = BROWS.map(of); assert.ok(bow(arched) > 0.017 && bow(straight) < 0.004 && bow(straight) >= 0 && tall(thick) > 1.6 * tall(arched)); assert.ok(Math.abs(high(arched) - high(straight)) < 0.002 && Math.abs(high(arched) - high(thick)) < 0.002);
-  for (const pts of [arched, straight, thick]) for (const p of pts) { const off = p[2] - face(p[0], p[1]).z; assert.ok(off > 0.005 && off < 0.02, 'it floats or sinks'); }
+  const [arched, straight, thick, rounded, angled, tapered] = BROWS.map(of); assert.ok(bow(arched) > 0.017 && bow(straight) < 0.004 && bow(straight) >= 0 && tall(thick) > 1.6 * tall(arched)); assert.ok(Math.abs(high(arched) - high(straight)) < 0.002 && Math.abs(high(arched) - high(thick)) < 0.002);
+  assert.ok(tall(rounded) > tall(arched) && tall(rounded) < tall(thick));
+  assert.ok(angled[37][1] > angled[31][1] && angled[37][1] > angled[43][1]);
+  assert.ok(tall(tapered) < tall(arched) && tapered[2][1] - tapered[0][1] > tapered[62][1] - tapered[60][1]);
+  for (const pts of [arched, straight, thick, rounded, angled, tapered]) for (const p of pts) { const off = p[2] - face(p[0], p[1]).z; assert.ok(off > 0.005 && off < 0.02, 'it floats or sinks'); }
   assert.ok(STYLES.straight.flat < STYLES.arched.flat);
 });
 
-const LOOK = { skin: 'brown', hair: 'buns', haircolour: 'honey', outfit: 'default', brow: 'arched', freckles: false, beautyMark: false };
+const LOOK = { skin: 'brown', hair: 'buns', haircolour: 'honey', outfit: 'default', brow: 'arched', freckles: 'none', beautyMark: 'none' };
 test('A, then B, then A again: only the last tap counts and nothing is left over', async () => {
   const asked = {}, worn = [], dropped = [], s = createSwap({ on: LOOK, worn: l => worn.push(l.hair), prepare: look => (asked[look.hair] = later()).p.then(() => ({ wear: () => true, drop: () => dropped.push(look.hair) })) });
   const a = s.want({ ...LOOK, hair: 'afro' }), b = s.want({ ...LOOK, hair: 'bob' }), back = s.want(LOOK); asked.bob.ok(); asked.afro.ok();
@@ -125,8 +140,51 @@ test('Surprise me and then Undo bring back the same look, saved both times', asy
 
 test('players aren’t sent here yet: only the Test room’s own address opens it', () => {
   for (const q of ['', '?snap=hair', '?dressing=1', '?snap=outfit']) assert.equal(dressingSnapshot(q), null);
-  const { dressing, choices } = dressingSnapshot('?snap=dressing&hair=afro&skin=deep&brow=thick&freckles=1'); assert.deepEqual(readDressing(dressing), dressing); assert.deepEqual([dressing.look.hair, dressing.look.freckles, dressing.look.beautyMark, choices.age], ['afro', true, false, 'egg']); assert.throws(() => dressingSnapshot('?snap=dressing&brow=bushy'));
+  const { dressing, choices } = dressingSnapshot('?snap=dressing&hair=afro&skin=deep&brow=thick&freckles=1'); assert.deepEqual(readDressing(dressing), dressing); assert.deepEqual([dressing.look.hair, dressing.look.freckles, dressing.look.beautyMark, choices.age], ['afro', 'scatter', 'none', 'egg']); assert.throws(() => dressingSnapshot('?snap=dressing&brow=bushy'));
   const main = readFileSync(new URL('../src/app/main.js', import.meta.url), 'utf8');
   assert.match(main, /const nookShot = TEST_ROOM && HOST === 'web' && !snapshot && dressingSnapshot\(/); assert.match(main, /const nook = HOST === 'web' && nookShot \? createNook/); assert.match(main, /view: nook\?\.view/);
   assert.equal(main.match(/R\.start\(/g).length, 1); assert.equal(main.match(/= createRenderer\(/g).length, 1);
+});
+
+test('the nook applies each named feature independently and keeps it at Ready', async () => {
+  const { nook, dressing, g } = room();
+  dressing.enter('return'); await beat();
+  const look = dressingSnapshot('?snap=dressing&brow=angled&freckles=bridge&mark=mouth').dressing.look;
+  for (const key of ['brow', 'freckles', 'beautyMark']) assert.ok(await nook.choose({ [key]: look[key] }));
+  assert.ok(await nook.choose({ beautyMark: 'none' }));
+  assert.equal(nook.wearing.freckles, 'bridge');
+  assert.ok(await nook.undo());
+  assert.ok(nook.ready());
+  assert.deepEqual(g.dressing, { status: 'ready', look: { ...LOOK, brow: 'angled', freckles: 'bridge', beautyMark: 'mouth', name: 'Rowan' } });
+});
+
+test('restyling wool and thread keeps the dye and live expression weights', () => {
+  // Positions and dye share each vertex. Exercise both writers in the order used by the nook.
+  const parts = Object.fromEntries(['Head', 'Smile', 'Mouth', 'Brow.L', 'Brow.R', 'Brow thread.L', 'Brow thread.R'].map(name => {
+    const entity = new pc.Entity(name);
+    entity.render = { entity, meshInstances: [] };
+    return [name, entity];
+  }));
+  const body = { findByName: name => parts[name], findComponents: () => Object.values(parts).map(e => e.render) };
+  const samples = [];
+  for (const e of Object.values(parts).filter(e => e.name.startsWith('Brow'))) {
+    const side = e.name.endsWith('L') ? 1 : -1, weights = {};
+    const data = new Float32Array([-1, 0, 1].flatMap(t => [side * (0.178 + t * 0.055), 0.454 - 0.018 * t * t, 0.3, 1, 1, 1]));
+    const elements = [pc.SEMANTIC_POSITION, pc.SEMANTIC_COLOR].map((name, i) => ({ name, dataType: pc.TYPE_FLOAT32, offset: 12 * i, stride: 24 }));
+    const vertexBuffer = { numVertices: 3, format: { elements }, lock: () => data.buffer, unlock() {} };
+    const targets = ['up', 'down', 'worry', 'flat'].map(name => ({ name }));
+    e.render.meshInstances.push({ mesh: { vertexBuffer }, material: {}, morphInstance: { morph: { targets }, setWeight: (k, v) => { weights[k] = v; } } });
+    samples.push({ weights, data });
+  }
+  const acts = actor(body, pc), apply = playerFace(null, body, null, acts);
+  for (const [i, brow] of BROWS.entries()) {
+    const dye = hairColourOf(i % 2 ? 'honey' : 'natural-black');
+    dyeHair(pc, body, dye);
+    apply({ ...LOOK, brow }, SKINS.at(-1).tone, file('residents/player-scalp-skin.bin'));
+    acts.move({ browUpL: 0.2, browDownR: 0.3, browWorryL: 0.4, browFlatR: 0.5 }, 0, 0, true);
+    for (const [j, { data, weights }] of samples.entries()) {
+      assert.deepEqual(data.slice(3, 6), new Float32Array(dye.brow));
+      assert.deepEqual(weights, j % 2 ? { up: 0, down: 0.3, worry: 0, flat: STYLES[brow].flat / 2 } : { up: 0.2, down: 0, worry: 0.4, flat: 0 });
+    }
+  }
 });
