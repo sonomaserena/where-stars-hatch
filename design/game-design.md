@@ -168,6 +168,8 @@ A Hatchling can now wink, pout, blush behind a paw and burst with delight. Most 
 
 There's no score and nothing to finish. It ends when somebody falls asleep. It never asks you over, and you can get up whenever you like. Everything under "What keeps it gentle" applies here too. The copycat out in the garden stays as well: there it copies how you move, and here it copies a rhythm.
 
+**First game is built and accepted** (2.11, December 30, 2026): the hosted Mercury pilot uses the strongest confirmed Mercury contact, and quietly sits together if none is present. See the connection highlights the actual aspect. This is the pilot rule, not the final cross-planet selection policy. [Phone acceptance](../game/HANDOFF.md#211--playing-on-the-rug).
+
 Still to settle: which contact wins when a pair has several, in a way that holds up for someone who reads charts; what a pair plays if none of these three planets touch; and games for the Moon and the rest.
 
 **When it gets built.** Faces for what already happens come first, then the games that need nothing new in the garden, then the rug, starting with one game: Phase 2 of the [build plan](build-plan.md#phase-2--the-first-friends), steps 2.6, 2.10 and 2.11. The season games, the nose, the puddles and the music wait for the seasons, animals, rain and musicians they need, in Phase 4 (4.12). Each one goes in the Test room as it's built.

@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'rug', title: 'Rug play', tab: 'Animals',
+  id: 'rug', title: 'Rug play', tab: 'Animals', retired: true,
   start: cleanChoices({ family:'bear', age:'hatchling', place:'cottage', rug:'ordinary' }),
   steps: [
     { title:'Sit on the rug. Tap slowly, then twice quickly. Your turn gives the rhythm to the bear. See the connection.', patch:{} },

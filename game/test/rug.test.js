@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { synastry } from '../src/core/chart.js';
 import { mercury, rhythm } from '../src/core/rug.js';
 import { tryoutGarden } from '../src/core/tryout.js';
-import { ACTIVE_FEATURES } from '../src/core/live-tests.js';
+import { FEATURES } from '../src/core/live-tests.js';
 
 for (const family of ['bear','fox','bunny','axolotl']) {
   test(family + ' has the requested contact on the actual pretend wheel', () => {
     for (const rug of ['ordinary','cheat','quiet','sleep','interrupt']) {
-      const {garden, missed} = tryoutGarden({...ACTIVE_FEATURES.find(f => f.id === 'rug').start, family, rug});
+      const {garden, missed} = tryoutGarden({...FEATURES.find(f => f.id === 'rug').start, family, rug});
       assert.deepEqual(missed, []);
       assert.equal(garden.hatched.family, family);
       const before = JSON.stringify(garden);
