@@ -58,3 +58,58 @@ for(const family of families) for (const kind of ['stone','copy']) test(kind+' w
   } else assert.ok(far>1 && near<0.35 && (family==='bear'?faces.has('bashful'):back),[far,near,...faces].join());
   assert.equal(h.mode,'follow'); assert.ok(!g.frame.stone);
 });
+for (const family of families) test('pond with '+family,()=>{
+  const g=make(family,family==='fox'), h=g.debug.hatch, faces=new Set();
+  assert.ok(g.tryGame('pond'));
+  let tilt=0, leap=0;
+  for(let i=0;i<240 && h.mode==='play';i++){
+    const f=tick(g);
+    assert.ok(onWalkway(h.w.n));
+    if(f.reflection!=null) {
+      faces.add(f.hatchling.feeling);
+      tilt=Math.max(tilt,Math.abs(h.pose.roll));
+      leap=Math.max(leap,h.lift-0.19);
+      if (family==='fox') assert.equal(f.reflection,0);
+    }
+  }
+  assert.deepEqual([...faces],['curious','surprised','happy']);
+  assert.ok(tilt>0.05 && (family==='fox'?leap===0:leap>0.1));
+  assert.equal(h.mode,'follow'); assert.equal(g.frame.reflection,undefined);
+});
+test('a single quiet interval, then play only while free',()=>{
+  const g=make(); g.jump('dock');
+  const h=g.debug.hatch;
+  g.visit.time=30;
+  for(let i=0;i<80;i++) assert.notEqual(tick(g).hatchling.mode,'play');
+  for(let i=0;i<30;i++) tick(g);
+  assert.equal(h.mode,'play');
+  g.update(0.1,{x:1,y:0});
+  assert.equal(h.mode,'follow');
+  for(let i=0;i<300;i++) assert.notEqual(tick(g).hatchling.mode,'play');
+});
+test('swaps, tripod, sleep, actions and walking away release play',()=>{
+  for (const [kind,cancel] of [
+    ['stone',g=>g.rehearse({},[])],['pond',g=>g.tripod=true],
+    ['copy',g=>g.visit.sleepyAt=g.visit.time],['hide',g=>g.act('home')],
+    ['step',g=>g.update(.1,{x:1,y:0})],['stone',g=>g.comeOut(true)]
+  ]) {
+    const g=make(); assert.ok(g.tryGame(kind));
+    for(let i=0;i<60;i++) tick(g);
+    assert.equal(g.debug.hatch.mode,'play');
+    cancel(g);
+    const f=tick(g);
+    assert.notEqual(f.hatchling.mode,'play');
+    assert.ok(!f.action?.id.startsWith('play:') && !f.stone && f.reflection==null);
+  }
+});
+test('pond comparison looks over water until the player takes the camera',()=>{
+  const g=make();
+  assert.ok(g.tryGame('pond'));
+  for(let i=0;i<36;i++) tick(g);
+  const eye=g.frame.camera.pos;
+  assert.ok(dist(v.norm(eye),DOCK.pond.centre)<2.35);
+  assert.ok(dist(v.norm(g.frame.camera.target),DOCK.at(.95,-1.62))<.01);
+  g.turnCamera(.1,0);
+  tick(g);
+  assert.ok(v.len(v.sub(eye,g.frame.camera.pos))>1);
+});

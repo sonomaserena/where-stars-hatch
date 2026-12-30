@@ -7,6 +7,16 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'games', title: 'Garden games', tab: 'Animals',
+  start: cleanChoices({family:'bear',age:'hatchling',place:'dock',evening:'pause'}),
+  steps: [
+    { title:'Choose Hide and seek below. Look away, then back. Tap Found you.', patch:{} },
+    { title:'Choose Tall step. Watch the bunny slide, then give a little push. Try again and wait.', patch:{family:'bunny'} },
+    { title:'Choose Pebble. Roll it back to the fox. Try again and keep it.', patch:{family:'fox'} },
+    { title:'Choose Copycat. Turn twice. Does the axolotl get it the second time?', patch:{family:'axolotl'} },
+    { title:'Choose Somebody in the pond. Look for the matching tilt, jump and bow. Try walking away too.', patch:{family:'bear'} },
+  ],
+}, {
   id: 'faces', title: 'Garden faces', tab: 'Animals', retired: true, start: cleanChoices({ family: 'bear', age: 'hatchling', place: 'garden', evening: 'pause' }),
   steps: [
     { title: 'Tap the sleeping bear. Wait for his stretch. Tap him and choose Admire three times, letting each turn finish. Head down twice, then chin up. Do the words match?', patch: {} },

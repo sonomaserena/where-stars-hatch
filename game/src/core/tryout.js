@@ -234,4 +234,4 @@ export function tryoutGarden(choices, settings = null) {
 }
 
 export const GARDEN_GAMES = typeof HOST === 'undefined' || HOST === 'web' ?
-  { hide:'Hide and seek', step:'Tall step', stone:'Pebble', copy:'Copycat' } : {};
+  { hide:'Hide and seek', step:'Tall step', stone:'Pebble', copy:'Copycat', pond:'Somebody in the pond' } : {};

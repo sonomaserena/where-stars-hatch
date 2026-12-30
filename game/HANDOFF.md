@@ -4,6 +4,20 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.10 — Garden games (04C)
+
+**To try on iPhone Safari.** A `c2d6ca25`, B `ad8c39e2`. From main `013f7b63`. Hosted, visit-only. In a pretend garden choose Animals → Garden games after picking a Hatchling. No new assets or rig changes.
+
+**Phone.** Test room → Test garden games. Pick the named game from Garden games under Animals. Reopen Test and use Next after each. Try looking away, waiting or helping, keeping or returning the pebble, two turns and the pond bow. Repeat any game with another Animal, sound off and Reduce Motion. Walk off midway and check following. Await Serena’s report. Stop at 2.10.
+
+**Qualification.** Synthetic gardens in `test/garden-games.test.js` cover all 20 family and game pairs, the gesture and face sequence, the landing and shore, optional responses, pacing and interruption. The change hook passed all 39 selected test files before Chromium. Both builds passed (`game-87f2fd8208`, hosted index 112,721 bytes, single page 16,776,842 of 16,777,216). The hosted Test room at 390 × 844 showed the checklist and five choices. Software Chromium timed out waiting for live animation, then the browser capture timed out after instrumented advance showed the bear's curious face and five pond draws. The loopback page logged resource failures including a tunnel error and 404s. An instrumented canvas readback showed the willow and player obscuring the comparison. Reframed over water in Test only. The added camera test passed, including release on drag. The corrected frame showed the inverted bear, face, ears and chest in the pond. Projection cleanup confirmed with an empty game error list. No real-time playback, other family visual verdict, device timing or founder acceptance inferred.
+
+### Build learning
+
+- A. The first jetty plank has a measured 0.19 m top and a dry approach. Use its existing lift and the normal flight with the rise before crossing the lip, including under Reduce Motion. The synthetic step test caught an uninitialised flight clock and a proud face lingering into descent. Give the foot glance time before offering help. Keep the hiding tree solid only while it leaves the player visible.
+- B. A contextual body turn gives the player a repeatable gesture without adding a permanent button. Compare body headings while orbiting in the synthetic copy test. The nose nudge uses a dry, checked segment and a separate temporary pebble, with no inventory or Button state.
+- C. Draw the existing skinned coat, yarn and face patches into a small projection on the curved pond cap. Skip loose fibres and shadow and share the original mesh buffers and pose uniforms. This avoids a second camera and world pass. Local to the jetty, with reduced movement and no ripple distortion in Reduce Motion. Check the phone angle and frame pacing with the founder before considering wider use.
+
 ## 2.6 — Garden faces (04B)
 
 December 30, 2026 · **Accepted on iPhone Safari; 2.6 Done** · main from `a9327398` · implementation `b4ce6db1` · build `game-fb8f51ac01`. Only existing Hatchling moments. 2.5, 2.17 and 2.19 stay accepted. No new assets, save fields or Budling reactions.
@@ -274,12 +288,3 @@ The order of what comes next is in the [build plan](../design/build-plan.md). Th
 Keep the game private: the founder plays through the private test page. Ask the founder before releasing to players, spending money, buying assets or deploying publicly. Never overwrite the doll or hatchling files in `assets/`. Use synthetic data only.
 
 Founder bandwidth (AGENTS.md): decide routine things yourself. Don't send menus of options. Escalate only real money, privacy, public release or identity, each with a recommendation and a default. Write to the founder in conversational prose; use they/them for the founder, and "he" for the doll.
-
-## 2.10 — Garden games (04C)
-
-From main `013f7b63`. Hosted, visit-only. In a pretend garden choose Animals → Garden games after picking a Hatchling. No new assets or rig changes.
-
-### Build learning
-
-- A. The first jetty plank has a measured 0.19 m top and a dry approach. Use its existing lift and the normal flight with the rise before crossing the lip, including under Reduce Motion. The synthetic step test caught an uninitialised flight clock and a proud face lingering into descent. Give the foot glance time before offering help. Keep the hiding tree solid only while it leaves the player visible.
-- B. A contextual body turn gives the player a repeatable gesture without adding a permanent button. Compare body headings while orbiting in the synthetic copy test. The nose nudge uses a dry, checked segment and a separate temporary pebble, with no inventory or Button state.

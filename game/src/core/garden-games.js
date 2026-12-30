@@ -28,7 +28,9 @@ function hiding(p,h) {
 }
 
 // Staging for the disposable garden uses the same routes and landings as free play.
+const rim=DOCK.at(DOCK.jetty.x,-1.33), water=DOCK.at(DOCK.jetty.x,-2);
 function stage(kind) {
+  if (kind==='pond') return {p:DOCK.at(0.96,0.11),h:DOCK.at(0.95,-0.66),aim:DOCK.at(1.95,-1.1)};
   if (kind==='hide') {
     for (const {n} of TREES) {
       const d = tangent([1,0,0],n), p = offset(n,d,2.2), h = offset(p,v.cross(n,d),0.93);
@@ -58,6 +60,8 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
   function start(kind) {
     const a=p.w.n, b=h.w.n;
     let route;
+    if (kind==='pond' && onWalkway(a) && onWalkway(b) && dist(a,rim)>0.7 && dist(a,rim)<2.1)
+      route={path:[rim]};
     if (kind==='step' && dist(a,foot)<1.65 && dist(a,foot)>0.55 && clear(b,foot)) route={path:[foot]};
     if (kind==='hide') route=hiding(a,b);
     if (kind==='stone' || kind==='copy') {
@@ -81,9 +85,16 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
     if (!s) return false;
     stop();
     p.w=walker(s.p,tangent(s.aim,s.p)); p.lift=groundLift(s.p);
-    cam.heading=tangent(s.aim,s.p);
+    cam.heading=rotate(tangent(s.aim,s.p),s.p,kind==='hide'?0.25:kind==='step'?0.64:0);
     Object.assign(h,{w:walker(s.h,tangent(s.aim,s.h)),lift:groundLift(s.h),stretch:0});
-    return start(kind);
+    if (!start(kind)) return false;
+    // Only the disposable comparison. Look from over open water so the
+    // player, shore and willow cannot come between us and the reflection.
+    if (kind==='pond') g.view={
+      pos:v.mul(DOCK.at(1.68,-3.2),RADIUS+2.15),
+      target:v.mul(DOCK.at(0.95,-1.62),RADIUS+0.26),up:rim
+    };
+    return true;
   }
   function action() {
     if (!g) return;
@@ -99,19 +110,19 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       g.you=p.w.f; g.me=h.w.f;
       beat(g.phase==='watch'?'miss':'match');
     }
-    else if (g.phase==='peek') { g.path=[g.edge]; beat('out','Out from behind the tree!'); }
+    else if (g.phase==='peek') { g.path=[g.edge]; beat('out','Out from behind the tree.'); }
     else { g.kneel=0; beat('up','A little push…'); }
   }
   function tick(dt,step,free) {
-    if (!free || (g && (h.mode!=='play' || dist(p.w.n,g.anchor)>0.8 || (g.time+=dt)>14))) {
+    if (!free || (g && (h.mode!=='play' || dist(p.w.n,g.anchor)>0.8 || (g.time+=dt)>16))) {
       idle=0; stop(); return false;
     }
     if (!g) {
-      if (h.mode!=='follow' || h.jump || visit.time<next || dist(p.w.n,h.w.n)>2.15) return false;
+      if (h.mode!=='follow' || h.jump || visit.time<next || dist(p.w.n,h.w.n)>2.15) { idle=0; return false; }
       idle+=dt;
       if (idle<2.6) return false;
       idle=0;
-      if (!['step','hide','stone','copy'].some(k=>k!==last && start(k))) return false;
+      if (!['pond','step','hide','stone','copy'].some(k=>k!==last && start(k))) return false;
     }
     if (h.jump) return false; // game.js owns the entire flight
     g.t+=dt;
@@ -137,6 +148,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       if (g.path.length) return true;
       if (g.phase==='out') beat('found');
       else if (g.kind==='hide') beat('still','Somebody is hiding.');
+      else if (g.kind==='pond') beat('tilt','Somebody in the pond.');
       else if (g.kind==='stone') {
         g.nose=offset(h.w.n,toward(h.w,p.w.n),{fox:0.42,bear:0.34,bunny:0.32,axolotl:0.38}[family()]);
         g.toes=offset(p.w.n,toward(p.w,h.w.n),0.33);
@@ -144,7 +156,19 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       } else if (g.kind==='copy') beat('watch','Somebody is watching your feet.');
       else beat('try','One very tall step.');
     }
-    if (g.kind==='stone') {
+    if (g.kind==='pond') {
+      face(water);
+      g.reflection=reduced?0:g.t*2;
+      if (g.t<2.35) pose('curious',0.31,0.29*Math.sin(g.t*2.3));
+      else if (g.t<3.6) {
+        pose('surprised',-0.14,0,0.26);
+        if (!reduced) h.lift+=0.17*flair*Math.sin(Math.PI*Math.min(1,(g.t-2.35)*1.7));
+      } else {
+        if (!g.said) { caption('A little bow. Hello.'); g.said=true; }
+        pose('happy',0.14+0.32*Math.max(0,Math.sin((g.t-3.6)*3.8)),0.06,0.12);
+        if (g.t>5.9) stop();
+      }
+    } else if (g.kind==='stone') {
       face(p.w.n);
       const returning=g.phase==='return', shy=g.phase==='shy';
       const k=g.phase==='nose'?0:shy?1:returning?1-smooth(Math.min(1,g.t/1.1)):smooth(Math.min(1,g.t/1.1));
@@ -173,7 +197,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
         turn(h.w,g.me,(g.t-0.48)/0.88,angle*(right?1:0.45));
         pose(g.t<1.3?'determined':right?'delighted':'confused',0,0.1*Math.sin(g.t*5));
         if (!right && g.t>1.62) beat('check','Half a turn. Was that it?');
-        if (right && g.t>1.38 && !g.said) { caption('Just like you!'); g.said=true; }
+        if (right && g.t>1.38 && !g.said) { caption('Just like you.'); g.said=true; }
         if (g.t>3) stop();
       }
     } else if (g.phase==='still') {
@@ -205,7 +229,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       }
       pose('determined',0.12);
       if (!g.leapt && g.t>(g.kneel==null?0.35:1.1)) { hop(top); g.leapt=true; }
-      else if (g.leapt && (g.kneel==null || g.t>2.45)) beat('proud','All the way up!');
+      else if (g.leapt && (g.kneel==null || g.t>2.45)) beat('proud','All the way up.');
     } else if (g.phase==='proud') {
       face(p.w.n); pose('proud',-0.22,0,0.2,0.12);
       if (g.t>2) { pose('happy'); hop(foot); beat('down'); }

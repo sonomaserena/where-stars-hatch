@@ -1,5 +1,6 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
+import { impression } from '../render/pond.js';
 import { glance } from './stills.js';
 import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
@@ -857,6 +858,11 @@ function draw(f, dt = 1 / 60) {
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
+  }
+  if (HOST === 'web') {
+    const holder = !indoors && f.reflection != null && !H.hidden && P.creature?.entity;
+    if (P.imprint && P.imprint.holder !== holder) { P.imprint.destroy(); P.imprint=null; }
+    if (holder) (P.imprint ??= impression(holder)).sync(f.reflection);
   }
   P.eyes.local(P.H.eyesAt, null, [1, Math.max(0.1, H.eyes), 1]);
   P.earL.local([-P.H.earAt[0], P.H.earAt[1], P.H.earAt[2]], quatMul(quatAxis([0, 0, 1], 0.22 + H.ears[0] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[0] * 0.3)));

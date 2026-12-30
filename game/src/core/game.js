@@ -1209,7 +1209,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
   function frameCamera(dt) {
     const follow = held?.on ? heldPose() : cameraPose({ n: player.w.n, f: player.w.f }, cam);
-    let pose = follow;
+    let pose = games?.current?.view || follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
       const b = cam.held === 'plant' ? plantingView : cam.held === 'nest' ? NEST_VIEW : cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : cam.held === 'garden' ? gardenPose() : benchPose(), t = smooth(cam.blend);
@@ -1830,7 +1830,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     P.marmalade = nestVisit.marmalade.you || ['both', 'you'].includes(heldMarmalade); frame.hatchling.marmalade = nestVisit.marmalade.little || ['both', 'little'].includes(heldMarmalade);
     P.phase = planting?.phase; P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const play = games?.current;
-    if (typeof HOST === "undefined" || HOST === "web") frame.stone=play?.stone;
+    if (typeof HOST === "undefined" || HOST === "web") { frame.stone=play?.stone; frame.reflection=play?.reflection; }
     if (play?.kneel != null) Object.assign(P,{clip:'KneelDown',rate:0,loop:false,phase:play.kneel});
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);
@@ -1933,6 +1933,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function turnBy(dt) {
     if (Math.abs(push.x) + Math.abs(push.y) + Math.abs(push.z) < 1e-5 && !settled()) return; const k = 1 - Math.exp(-dt * (reducedMotion ? 30 : 6)), V = VIEWS[cam.view];
     if (settled()) { turnSeat(dt, k); for (const a in push) push[a] *= 1 - k; return; }
+    if (games?.current?.view) games.current.view=null;
     cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, push.x * k); const [low, high] = cam.view === 'planet' ? [0.02, 1.5] : [Math.min(V.pitch, STEADY.low), STEADY.high]; V.pitch = clamp(V.pitch + push.y * k, low, high);
     const lim = cam.view === 'planet' ? [RADIUS * 1.7, RADIUS * 5.7] : [1.2, 9]; V.distance = clamp(V.distance * Math.exp(push.z * k), lim[0], lim[1]); for (const a in push) push[a] *= 1 - k;
   }
