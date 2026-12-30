@@ -100,3 +100,18 @@ test('a flower that’s growing can be held too, and bare soil can’t', () => {
   const g = createGame({ garden, now, wallTime: () => now, canPlant: () => true, season: 'summer', start: 'moongarden' }); run(g, 0.2); g.tap('soil:3'); run(g, 3); assert.equal(g.held, 'soil:3'); assert.ok(on(seen(g, face(g))), String(seen(g, face(g))));
   const u = evening({ start: 'moongarden', canPlant: () => true }); u.tap('soil:4'); assert.equal(u.held, null);
 });
+
+test('Photo selects without an action and circles without advancing a visit', () => {
+  const g = evening(), state = () => structuredClone([g.visit, g.frame.player, g.frame.hatchling, g.events, g.player.auto]);
+  const before = state(), eye = g.frame.camera.pos;
+  g.photoHold('hatchling');
+  assert.equal(g.held,'hatchling');
+  g.turnCamera(.75,.1); g.zoom(.8);
+  let camera;
+  for (let i=0;i<120;i++) camera = g.reframe(1/30);
+  assert.notDeepEqual(camera.pos,eye);
+  assert.deepEqual(state(),before);
+  const t = g.visit.time;
+  g.update(1/30,STILL);
+  assert.equal(g.visit.time,t+1/30);
+});

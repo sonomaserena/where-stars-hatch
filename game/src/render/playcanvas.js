@@ -628,7 +628,7 @@ export function createRenderer(canvas, { lost } = {}) {
     /** Getting dressed's own pieces, over the cottage that's already there (2.17) */
     nook: HOST === 'web' ? stars => nookScene(app, fine, { house: house.house, layer: roomLayer, key: roomKey, stars, felt }) : null,
     halos: list => halos(fine, app, list, [app.scene.layers.getLayerByName('World').id]),
-    playback(rate) { app.timeScale = rate; },
+    playback(rate) { const previous = app.timeScale; app.timeScale = rate; return previous; },
     start(step) {
       // the trees stand still, so the shade under them is drawn every other frame
       let turn = 0; app.on('update', dt => { if (landSun.enabled) landSun.light.shadowUpdateMode = held || turn++ & 1 ? SHADOWUPDATE_NONE : SHADOWUPDATE_THISFRAME; step(dt); });

@@ -79,7 +79,7 @@ export function lensStudio(pc, app, camera, straight) {
     /** Gets the shaders on their way before they're needed. */
     warm: shaders,
     /** W: { focus, film: { name, strength }, paint(g, w, h), sky: a word that changes when the sky does, stage } or null to go back to sleep */
-    look(W, dt = 0, quiet = false) { if (W) shaders(); else if (want) { clear(); sky?.texture.destroy(); sky = null; skyFor = ''; } want = W; clock += dt; if (clock > 1 / 12) { clock = 0; if (!quiet) seed = Math.floor(Math.random() * 97); } },
+    look(W, dt = 0, quiet = false) { if (W) shaders(); else if (want || dot) { dot?.destroyTextureBuffers(); dot?.destroy(); dot = null; clear(); sky?.texture.destroy(); sky = null; skyFor = ''; } want = W; clock += dt; if (clock > 1 / 12) { clock = 0; if (!quiet) seed = Math.floor(Math.random() * 97); } },
     /** How far off whatever's drawn at x, y is (0 to 1 from the top left), in metres straight ahead. null: nothing there but sky, or nothing drawn yet */
     metresAt(x, y) {
       if (!set || !made()) return null; dot ||= new pc.RenderTarget({ colorBuffer: texture(1, 1, pc.PIXELFORMAT_RGBA8, pc.FILTER_NEAREST), depth: false });
@@ -102,11 +102,17 @@ export function lensStudio(pc, app, camera, straight) {
             cam.renderTarget = null; clear(); sky.canvas.width = sky.canvas.height = 1;      // everything it needed goes before the picture's own canvas is made (D-152)
             // the chip draws from the bottom up, so it's turned over where it lies, a row at a time
             const row = w * 4, held = new Uint8Array(row); for (let y = 0; y < h >> 1; y++) { const a = y * row, b = (h - 1 - y) * row; held.set(data.subarray(a, a + row)); data.copyWithin(a, b, b + row); data.set(held, b); }
-            const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.buffer), w, h), 0, 0); return c;
+            // Crop during the existing copy. No second full-size canvas on the phone.
+            const [x,y,a,b] = W.frame?.crop(w,h) || [0,0,w,h];
+            const c = document.createElement('canvas'); c.width = a; c.height = b;
+            const g = c.getContext('2d');
+            g.putImageData(new ImageData(new Uint8ClampedArray(data.buffer), w, h), -x, -y);
+            W.frame?.decorate(g,a,b);
+            return c;
           } catch (err) { if (gl.isContextLost()) return null; cam.renderTarget = null; clear(); console.warn('a still at ' + w + ' by ' + h + ' didn’t work out: ' + err.message); }
         }
         return null;
-      } finally { still = null; cam.renderTarget = null; clear(); skyFor = ''; }
+      } finally { still = null; cam.renderTarget = null; clear(); sky?.texture.destroy(); sky = null; skyFor = ''; }
     },
   };
 }

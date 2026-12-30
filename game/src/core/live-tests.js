@@ -7,6 +7,16 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'stills', title: 'Photographs', tab: 'You', start: cleanChoices({age:'hatchling',place:'garden'}),
+  steps: [
+    { title: 'Photo → Adjust → Hold moment. Drag and pinch. Only the view moves. Release without a jump.', patch:{}, play:true },
+    { title: 'Tap yourself with Focus off. Try Look here. Tap your little one, then Adjust → Look here. No greeting?', patch:{}, play:true },
+    { title: 'Try Story, Square and Wide with stitches and mark. Check the edges, Save and close. Repeat with None.', patch:{}, play:true },
+    { title: 'Cancel the timer once. Start again and walk into the picture. Done should restore play.', patch:{}, play:true },
+    { title: 'In the orchard, focus on moving Juniper. Try Look here.', place:'orchard', patch:{}, play:true },
+    { title: 'Inside, hold and turn to both limits. Check the tripod, then Done and walk.', place:'cottage', patch:{}, play:true },
+  ],
+}, {
   id: 'getting-dressed', title: 'Getting dressed', tab: 'You', retired: true, start: cleanChoices({ ...deep, dressing: 'new', age: 'egg' }),
   dress: [
     { title: 'Deep skin, Natural black, thick brows, Nose bridge. Does each one read, close and turned?', look: deep, near: 1 },

@@ -160,6 +160,10 @@ export function createRooms({ fov = 50 } = {}) {
       if (inWash(w.x, w.z) && w.floor === 'ground') cam.look('washroom'); else if (cam.nook === 'washroom' && dir) cam.leave();
       follow(dt); view = cam.step(dt, w, shape, quiet); return R.frame();
     },
+    reframe(dt, aspect) {
+      view = cam.step(dt, w, aspect, quiet);
+      return { pos: toWorld(...view.pos), target: toWorld(...view.target), up: F.u, fov: view.fov };
+    },
     frame() {
       view ||= cam.step(1 / 60, w, shape, quiet); const F_ = w.face, G = pet.face;
       const b = w.bed, P = b && bedPose(), t = b?.t || 0, ended = b?.out ? 1 - part(t, 0, 0.5) : 1;

@@ -73,3 +73,41 @@ test('a still is at most 2048 long on a phone or tablet, and steps down if it ha
   assert.deepEqual(stillSizes(2388, 1668), [[2048, 1431], [1536, 1073]]);                          // an iPad's own screen is already past the cap
   assert.equal(stillSizes(1440, 900, { handheld: false })[0][0], 3072); assert.equal(stillSizes(1440, 900, { handheld: false, limit: 2048 })[0][0], 2048);
 });
+
+import { crop, personAt, glance, countdown } from '../src/app/stills.js';
+import { project } from '../src/core/movement.js';
+
+test('preview and stills keep the centred aperture, including the phone fallbacks', () => {
+  for (const [w,h] of [[390,844],[844,390],...stillSizes(780,1688)]) {
+    assert.deepEqual(crop(w,h,'Screen'),[0,0,w,h]);
+    for (const [shape,a,b] of [['Story',9,16],['Wide',16,9],['Square',1,1]]) {
+      const [x,y,u,v] = crop(w,h,shape);
+      assert.equal(u*b,v*a);
+      assert.ok(x>=0 && y>=0 && (x<a || y<b));
+      assert.ok(Math.abs(2*x+u-w)<=1 && Math.abs(2*y+v-h)<=1);
+    }
+  }
+});
+
+test('Focus off uses the play ray, including the doll on a tripod and moving Juniper', () => {
+  const player = {pos:[0,50,0]}, S = {drawn:{player},pose:{pos:[0,51,5],target:[0,51,0],up:[0,1,0],fov:45}};
+  const company = [{id:'you'},{id:'juniper'}];
+  assert.equal(personAt(S,1,.5,.5,[],company),'you');
+  for (const x of [-1,1]) {
+    const centre = [x,51,0], point = project(S.pose,45,1,centre);
+    assert.equal(personAt(S,1,...point,[{id:'juniper',centre,radius:.4}],company),'juniper');
+    const angle = glance({...player,quat:[0,0,0,1]},[x,51,0]);
+    assert.equal(angle,.7*x);
+  }
+});
+
+test('three seconds, one shutter, and cancelling leaves no delayed shutter', t => {
+  t.mock.timers.enable({ apis:['setInterval'] });
+  const calls = [], start = () => countdown(n => calls.push(n), () => calls.push('click'));
+  const cancel = start();
+  t.mock.timers.tick(1000); cancel(); t.mock.timers.tick(4000);
+  assert.deepEqual(calls,[3,2]);
+  start();
+  for (let i=0; i<4; i++) t.mock.timers.tick(1000);
+  assert.deepEqual(calls,[3,2,3,2,1,'click']);
+});

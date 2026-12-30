@@ -1187,7 +1187,14 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (telling && (cam.override !== 'talk' || talk0.who !== told)) { if (cam.blend > 0.3) slide(); cam.override = 'talk'; talk0 = { who: told, side: null, far: player.mode === 'sitting' ? 4.5 : undefined }; }
     else if (!telling && cam.override === 'talk') { cam.override = player.mode === 'sitting' ? player.perch ? 'garden' : 'bench' : null; if (cam.override) slide(); }
     cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
-    beside(dt); const follow = held?.on ? heldPose() : cameraPose({ n: player.w.n, f: player.w.f }, cam);
+    beside(dt);
+    const pose = frameCamera(dt);
+    fadeTrees(pose, dt, telling, told);
+    buildFrame(sky, pose);
+    return frame;
+  }
+  function frameCamera(dt) {
+    const follow = held?.on ? heldPose() : cameraPose({ n: player.w.n, f: player.w.f }, cam);
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
@@ -1196,8 +1203,10 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     }
     // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once
     if (glide) { const t = smooth(Math.min(1, glide.t += dt / (reducedMotion ? 0.15 : 0.9))); if (t >= 1) glide = null; else pose = { pos: v.lerp(glide.from.pos, pose.pos, t), target: v.lerp(glide.from.target, pose.target, t), up: v.norm(v.lerp(glide.from.up, pose.up, t)) }; }
-    cam.lastPose = pose; pose = drawIn(pose, dt);
-
+    cam.lastPose = pose;
+    return drawIn(pose, dt);
+  }
+  function fadeTrees(pose, dt, telling, told) {
     // trees step aside: anything you walk into, or that hides you or the little one, fades (D-017)
     const seen = cam.view === 'planet' ? [] : [surface(player.w.n, player.lift + 1.0)];
     if (seen.length && dist(hatch.w.n, player.w.n) < 6 && !(hatch.mode === 'hollow' && hatch.hollowT)) seen.push(surface(hatch.w.n, 0.3));
@@ -1210,9 +1219,6 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     const hidden = treesInTheWay(player.w.n, pose.pos, seen);
     hidden.delete(shaken);
     frame.treesChanged = stepFades(frame.trees, hidden, dt, reducedMotion);
-
-    buildFrame(sky, pose);
-    return frame;
   }
 
   // The everyday lens (D-138): narrower, from further back, so whoever you're looking at stays the size they were and the garden behind them
@@ -1961,6 +1967,19 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
     },
     birdsong, orchard, get button() { return button; }, speak, spoken, nestVisit, letGo, rodAt(grip, tip) { rodSeen = { grip, tip }; },
+    // Photo uses the same hold and view limits, skipping the entire simulation while time is held.
+    ...(typeof HOST === 'undefined' || HOST === 'web' ? {
+      photoHold(id) { if (holdable(id)) takeHold(id); },
+      reframe(dt) {
+        if (cam.tripod) return cam.tripod;
+        turnBy(dt); stepHold(dt);
+        const goal = VIEWS[cam.view];
+        for (const key of ['distance','pitch','lift']) cam[key] += (goal[key]-cam[key])*Math.min(1,dt*3.5);
+        const pose = frameCamera(dt);
+        fadeTrees(pose,dt);
+        return pose;
+      },
+    } : {}),
     /** Who or what the camera has hold of, by the name it's tapped by, or null */
     get held() { return held?.id || null; },
     get stage() { return stageOf(garden.hatched); },

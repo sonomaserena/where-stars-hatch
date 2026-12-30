@@ -1,5 +1,6 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
+import { glance } from './stills.js';
 import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
 import { readScenery, scheduleScenery } from '../platform/landscape-cache.js';
@@ -587,6 +588,10 @@ function takePortrait(stage) {
     // the budling turned further, so one of its buds shows; both framed alike, so the bigger one looks bigger
     P.creature.set(floor, basisQuat([0, 1, 0], v.norm(stage === 'hatchling' ? [0.32, 0, 1] : [0.85, 0, 1])), [S, S, S]); P.creature.show(true);
     const pose = creaturePose(P.creatureBones, { t: 0.4, moving: false, asleep: false, eyes: 1, ears: [0, 0], wiggle: 0, reduced: true, tail: P.creatureTail });
+    if (HOST === 'web' && photo?.state.gazing === 'it') {
+      const head = P.creatureBones.head, [x,,z] = pose.turns[head] || [0,0,0];
+      pose.turns[head] = [x, glance(H,photo.state.base.pos), z];
+    }
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, 1, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
@@ -745,6 +750,14 @@ const lately = real => { const now = performance.now(), near = Object.entries(T)
 let test = null, lastTest = null, lastFar = null, lastRooms = [], lastMemory = [], farShapes = 0, far = null, savePending = 0;
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
+  if (HOST === 'web' && photo?.state.frozen) {
+    const delta = Math.min(.08, real), f = photo.state.drawn;
+    const base = indoors ? rooms.reframe(delta,R.aspect) : game.reframe(delta);
+    const c = photo.through(base,f,delta,R.aspect);
+    R.setCamera(c.pos,c.target,c.up,c.fov);
+    if (!indoors && game.frame.treesChanged) game.frame.trees.forEach((k,i) => trees.fade(i,k));
+    return;
+  }
   clock += dt;
   if (!document.hidden && !firstFrame) played += real;
   if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
@@ -787,6 +800,10 @@ function drawRing(f, dt) {
   const P = parts, h = !indoors && !photo?.on ? f.held : null; if (h) { if (P.ringFor !== h.id) P.ringIn = 0; P.ringFor = h.id; P.ringAt = h; } else if (!P.ringAt) return;
   P.ringIn = reduced() || photo?.on || indoors ? (h ? 1 : 0) : Math.min(1, Math.max(0, P.ringIn + (h ? dt / 0.35 : -dt / 0.2))); P.ring.show(P.ringIn > 0.01); if (P.ringIn <= 0) { P.ringAt = P.ringFor = null; return; }
   const { pos, size } = P.ringAt, n = v.norm(pos), side = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], k = size * smooth(P.ringIn); P.ring.set(v.add(pos, v.mul(n, 0.012)), basisQuat(n, tangent(side, n)), [k, 0.4, k]);
+}
+function photoAct(id, actor, act) {
+  if (HOST === 'web' && photo?.state.gazing === id) act.yaw = glance(actor,photo.state.base.pos)*180/Math.PI;
+  return act;
 }
 function draw(f, dt = 1 / 60) {
   if (photo) f = photo.light(f, dt);
@@ -978,7 +995,7 @@ function drawButton(b) {
   const P = parts; P.button.show(b.show); P.pebble.show(b.show); if (!b.show) return;
   P.pebble.set(b.pebble.pos, b.pebble.quat);
   const place = a => { if (a !== 'hat') return a; const { pos, ahead } = P.bird.crown(perch()), n = v.norm(pos); return { pos: v.add(pos, v.mul(n, STITCH(SEASON))), quat: basisQuat(n, tangent(ahead, n)) }; };
-  const a = place(b.from), at = b.to ? along(a, place(b.to), b.k) : a, { turns, chest, more } = rig(P.buttonX, b.pose);
+  const a = place(b.from), at = b.to ? along(a, place(b.to), b.k) : a, { turns, chest, more } = rig(P.buttonX, HOST === 'web' && photo?.state.gazing === 'button' ? { ...b.pose, hy:glance(at,photo.state.base.pos) } : b.pose);
   more.shade = b.shade; P.button.pose(turns, chest, more); P.button.set(at.pos, at.quat);
   if (TRY) P.buttonTrial = at;
   game.button.seen(v.add(at.pos, v.mul(v.norm(at.pos), 0.13)));
@@ -990,7 +1007,7 @@ function drawAngler(f, dt) {
   if (!A.show) { P.rodDown = null; P.dangle.show(false); return; }
   const fresh = P.rodDown == null, timed = A.clip === 'MakeRoom' || A.clip === 'Lift', fishing = A.clip === 'Lift' ? 0.3 : 0.5;
   him.play(A.clip, 1, timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
-  him.live(dt, { lively, act: { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw } });
+  him.live(dt, { lively, act: photoAct('angler', A, { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw }) });
   const want = A.clip === 'Button' ? 1 : 0; P.rodDown = fresh ? want : P.rodDown + clamp(want - P.rodDown, -dt * 2.2, dt * 2.2);
   const rod = rodAt(him.bone(ROD.bone), A, P.rodDown), k = smooth(P.rodDown); P.rod.set(rod.pos, rod.quat); game.rodAt(rod.pos, rod.tip);      // so the view from the bench can keep it off people's faces
   const up = v.norm(A.pos), snag = him.bone(BUTTON_AT.bone, BUTTON_AT.p).pos, hang = corkAt(snag, A);
@@ -1002,14 +1019,14 @@ function drawAngler(f, dt) {
 function drawGardener(f, dt) {
   const P = parts, G = f.gardener, them = P.gardener, seen = !!G.show && !indoors && !!P.moonGarden, lively = !reduced(); them.show(seen); P.tools.show(seen && them.whole()); if (!seen) { P.gardenerSeen = false; return; }
   const fresh = !P.gardenerSeen; P.gardenerSeen = true; them.set(G.pos, G.quat);
-  them.play(G.clip, 1, Math.min(0.9995, G.at / them.durations[G.clip]), fresh ? 0 : 0.45); them.live(dt, { lively, act: gardenerAct(G, lively) });
+  them.play(G.clip, 1, Math.min(0.9995, G.at / them.durations[G.clip]), fresh ? 0 : 0.45); them.live(dt, { lively, act: photoAct('gardener', G, gardenerAct(G, lively)) });
   for (const n in TOOLS) P.tools.set(n, toolAt(P.tools.paths, n, G)); P.tools.pour(dt, MOON_GARDEN.n, { wet: G.clip === 'Water' && them.whole() });
 }
 // Juniper, and the twig they get out of a pocket when there are branches to think about
 function drawJuniper(f, dt) {
   const P = parts, J = f.juniper, them = P.juniper, seen = !!J.show && !indoors, lively = !reduced(); them.show(seen); if (!seen) { P.juniperSeen = false; return; }
   const fresh = !P.juniperSeen; P.juniperSeen = true; them.set(J.pos, J.quat); P.twig.show(!!J.twig);
-  them.play(J.clip, 1, Math.min(0.9995, J.at / them.durations[J.clip]), fresh ? 0 : 0.4); them.live(dt, { lively, act: juniperAct(J, lively) });
+  them.play(J.clip, 1, Math.min(0.9995, J.at / them.durations[J.clip]), fresh ? 0 : 0.4); them.live(dt, { lively, act: photoAct('juniper', J, juniperAct(J, lively)) });
 }
 const juniperAct = (J, lively) => { const a = birdPose({ face: TRY?.juniperface || J.face, talk: J.talk, t: J.t }, { lively }); a.yaw += J.yaw; return a; };
 const gardenerAct = (G, lively) => { const a = birdPose({ face: TRY?.gardenerface || G.face, talk: G.talk, t: G.t }, { lively }); a.yaw += G.yaw; return a; };
@@ -1040,7 +1057,7 @@ function drawHer(Bd, dt, seen) {
   if (!seen || !P.bird.whole()) { for (const k in P.lap) P.lap[k].show(false); return; }
   const act = birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut }), busy = !!(act.point || act.fix || her.now.point || her.now.fix);
   const M = P.moves(Bd, dt, { fresh: !P.birdSeen, lively, busy, choice: pick === 'Hat' || pick === 'Greeting' ? pick : '' });
-  her.set(Bd.pos, Bd.quat); her.play(M.clip, 1, M.at / her.durations[M.clip], M.fade); her.live(dt, { lively, act });
+  her.set(Bd.pos, Bd.quat); her.play(M.clip, 1, M.at / her.durations[M.clip], M.fade); her.live(dt, { lively, act: photoAct('birdsong', Bd, act) });
   const lap = M.held ? HER.inHerLap(M.held, M.at, her.now.fix || 0) : {};
   for (const k in P.lap) { const t = lap[k]; P.lap[k].show(!!t); if (t) P.lap[k].set(v.add(Bd.pos, HER.turned(Bd.quat, t.pos)), quatMul(Bd.quat, t.quat)); }
 }
@@ -1636,14 +1653,14 @@ function bindInput() {
     pinch = null; canvas.setPointerCapture(e.pointerId);
     // press and hold on the hatchling, the Angler, Mrs. Birdsong or Button opens Look Closer (D-031); an ordinary tap keeps its meaning
     clearTimeout(holdTimer);
-    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', angler: 'angler', gardener: 'gardener', juniper: 'juniper', button: 'button', player: 'player' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
+    if (!(HOST === 'web' && photo?.on) && touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (!(HOST === 'web' && photo?.on) && t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', angler: 'angler', gardener: 'gardener', juniper: 'juniper', button: 'button', player: 'player' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
   });
   canvas.addEventListener('pointermove', e => {
     const t = touches.get(e.pointerId); if (!t) return;
     const px = t.x, py = t.y; t.x = e.clientX; t.y = e.clientY;
     if (touches.size === 1) {
       if (!t.live) { if (Math.hypot(t.x - t.sx, t.y - t.sy) < DEAD) return; t.live = true; t.tap = false; t.lead = lead(3); t.lead.start(t.x, t.y); return; }
-      if (indoors && t.left) return; const m = t.lead.pull(t.x, t.y); if (!m) return; if (indoors) rooms.cam.turn(m[0] * TURN, m[1] * TILT); else { const k = game.held || game.player.mode === 'sitting' ? 1 : SLOWER; game.turnCamera(m[0] * TURN * k, m[1] * TILT * k); }
+      if (indoors && t.left && !photo?.state.frozen) return; const m = t.lead.pull(t.x, t.y); if (!m) return; if (indoors) rooms.cam.turn(m[0] * TURN, m[1] * TILT); else { const k = game.held || game.player.mode === 'sitting' ? 1 : SLOWER; game.turnCamera(m[0] * TURN * k, m[1] * TILT * k); }
     } else if (touches.size === 2) {
       const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
       if (!pinch) { pinch = { start: d, last: d, live: false }; return; }
@@ -1672,7 +1689,13 @@ function bindInput() {
   $('journal-btn').onclick = openJournal;
   $('bond-btn').onclick = openBond;
   $('home-btn').onclick = () => { if (indoors) leaveCottage(); else game.act('home'); };
-  photo = createPhoto({ R, rooms, game: () => game, indoors: () => indoors, reduced, audio, print });
+  let playback;
+  photo = createPhoto({ R, rooms, game: () => game, indoors: () => indoors, reduced, audio, print,
+    pause(on) {
+      clearTimeout(tapped); tapped = null; dropStick(); keys.clear(); stamp = 0;
+      if (on) playback = R.playback(0); else R.playback(playback);
+    },
+  });
   $('bond').addEventListener('click', e => { const b = e.target.closest('[data-aspect]'); if (b && garden.charts && garden.birth) openChart(garden, { aspect: +b.dataset.aspect }); });
   pocketState();
   $('chart-btn').onclick = () => openChart(garden);
@@ -1734,10 +1757,10 @@ function rayAt(x, y) { const c = $('scene').getBoundingClientRect(), p = photo?.
 const pickAt = (x, y) => { const hit = indoors ? null : pick(rayAt(x, y), game.targets()); return hit?.id === 'player' && (!parts.player?.grips || photo?.on) ? null : hit; };
 let tapped = null;
 function tapAt(x, y) {
-  if (speech.open) { speech.turn(); return; }
+  if (speech.open && !photo?.state.frozen) { speech.turn(); return; }
   if (photo.tapped(x / innerWidth, y / innerHeight)) return;
   // indoors one tap walks somewhere or sits you down, and two look closely at a thing, so the first waits a moment to see if there's a second
-  if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
+  if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors || photo?.state.frozen) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
   const hit = pickAt(x, y); if (hit?.id === 'player') offerYou(); else if (hit) game.tap(hit.id); else game.letGo();      // the ground, or the sky: the camera lets go of whoever it had
 }
 function openMenu() {

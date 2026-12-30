@@ -79,3 +79,14 @@ test('Look here turns you to the camera and back again, inside and out, and walk
   go(60); assert.ok(dot(g.player.w.f, f) > 0.998, 'and back');
   go(30, {}, cam); go(20, { x: 0, y: 1 }, cam); const on = [...g.player.w.f]; go(40); assert.ok(dot(g.player.w.f, on) > 0.99, 'once you’ve walked, there’s nothing to turn back to');
 });
+
+test('framing a held moment moves only the cottage camera and obeys the tripod', () => {
+  const r = inside(), before = structuredClone([r.walker,r.pet]), eye = r.frame().camera.pos;
+  r.cam.turn(.7,.1);
+  let camera;
+  for (let i=0;i<90;i++) camera = r.reframe(1/30,.5);
+  assert.notDeepEqual(camera.pos,eye);
+  r.cam.hold(true); r.cam.turn(-2,.1);
+  assert.deepEqual(r.reframe(.1,.5),camera);
+  assert.deepEqual([r.walker,r.pet],before);
+});

@@ -41,6 +41,9 @@ On all the time, indoors and out, since [D-138](decisions.md#d-138--the-better-l
 
 **Adjust** has everything else:
 
+- **On the private host (2.5 A)**, Hold moment stops the scene while you turn or zoom. Release before you ask someone to look or set the timer. Tap a companion or resident to select them, then choose Look here in Adjust. This asks for a small head turn. Circle into view if you're behind them. Your own Look here stays where it was.
+- **3 s timer** sets the tripod down and closes Adjust. Walk with the stick. The shutter becomes Cancel until it fires. A tripod you set yourself stays put.
+- **Frame** starts at Screen, with no thread or mark. Choose Story (9:16), Square (1:1) or Wide (16:9). The shaded edges stay out of the JPEG. Honey, Starlight and the little corner mark are optional.
 - **Tripod** holds the camera still while you walk, sit, climb and open doors.
 - **Indoors,** one tap goes to Full Cutaway, Hearth, Loft or Low Miniature.
 - **Portrait** swaps the everyday lens for a 32° one, so a face close to keeps its own shape. The camera doesn't move. It only turns, and never past the edges of the wide picture, so no wall can get in the way.
