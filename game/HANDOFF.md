@@ -10,10 +10,14 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Test room → Test rug play.** Hide controls, sit, tap a long and a short gap, then Your turn. See the connection ends the sit and lights Mercury. Close the chart. Reopen Test and choose Next, then Hide controls and sit for each comparison. Check the bunny’s extra tap, a quiet fox without a chart link, Interrupt during the axolotl’s reply, then Sleep during another. Walk, turn and try Photo after leaving. Repeat with sound off and Reduce Motion. Animals → Rug play retains the comparisons. Back to my garden ends testing.
 
+**Qualification.** Implementation checkpoint c6a5102c, final build game-bc7f8cdf1a. Change hook selected 27 test files. Only the handoff anchor failed before the section existed, then all three plan checks passed. Final presentation edits passed syntax, six voice checks and both builds (hosted index 112,721 bytes, single 16,776,832 of 16,777,216). Branch register agreed across 81 other heads.
+
+One isolated 390 × 844 touch Chromium session. Slow software rendering timed out at drawer startup. Continued in place with continuous drawing paused and requested frames. Actual taps produced a two-beat echo, highlighted the bear’s Sun conjunction Mercury at wheel index 6, and produced two beats from one with the bunny. The first exit locator picked a hidden Look Closer button. Used the visible Get up and then consolidated the buttons in source. Checked quiet fox, interrupt and sleep with axolotl, return to Idle, Photo and Done, thumbstick travel and pet following. Empty game errors. Local storage contained only the Test room preference. No hardware timing claim.
+
 ### Build learning
 
 - An explicit handover lets someone pause to think. An automatic silence threshold would mistake slow playing for a finished rhythm. Six taps hand over automatically. Alternate slightly long and short gaps and add a last beat only on squares and oppositions. The focused timing tests cover slow frames and cancellation. Judge the feel on the phone.
-- Reuse the two models on the existing felt stage, sitting back on the kneeling clip instead of floating in a chair pose. Keep room navigation paused and restore the room layer through the existing stage exit. The little rest is local because cottage time waits. No bedtime or growth callback. Assess the shared framing across families on the phone.
+- Reuse the two models on the existing felt stage, sitting back on the kneeling clip instead of floating in a chair pose. Keep room navigation paused and restore the room layer through the existing stage exit. The little rest is local because cottage time waits. No bedtime or growth callback. The first bear frame overlapped faces. A 36° spine correction in the live comparison separated the faces with the bunny, now applied only on this rug. Recheck with all four on the phone.
 - Use the pretend chart solver rather than injecting a contact. All four families have deterministic comparisons, including a wheel with no Mercury line. Keep the unfiltered index when lighting the wheel.
 
 ## 2.10 — Garden games (04C)

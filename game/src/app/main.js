@@ -1192,6 +1192,8 @@ function spotTick(dt) {
     you.set(v.add(floor, [-.24,0,0]), basisQuat([0,1,0],[.68,0,.73]));
     you.play('KneelDown', 0, .999, 0);
     you.live(dt, { lively:!still, act:birdPose({face:pair.beat ? 'laugh' : 'glad', t:spot.t}, {lively:!still}) });
+    // Sit back on the heels so the planting lean leaves both faces visible.
+    you.bend('Spine', [1,0,0], -36);
     you.bend('UpperArm.L', [1,0,0], 24, pair.hand);
     you.bend('Head', [1,0,0], 10, pair.hand);
   }

@@ -5,19 +5,18 @@ export function sitTogether({ garden, trial, box, notes, close, chart }) {
   const contact = garden.birth && mercury(garden.charts);
   const play = rhythm(contact);
   const stage = box.querySelector('#spot-stage');
-  const hidden = [...stage.children].filter(el => !el.hidden);
+  const exit = stage.querySelector('[data-close]');
+  const previous = [exit.textContent, exit.getAttribute('aria-label')];
+  const hidden = [...stage.children].filter(el => el !== exit && !el.hidden);
   hidden.forEach(el => el.hidden = true);
-  const exit = document.createElement('button');
-  exit.className = 'pill spot-close';
   exit.textContent = 'Get up';
-  exit.dataset.close = '';
-  stage.append(exit);
+  exit.setAttribute('aria-label', 'Get up');
   const label = stage.getAttribute('aria-label');
   stage.setAttribute('role', 'group');
   stage.setAttribute('aria-label', 'You and your little one on the rug');
   stage.tabIndex = -1;
   const style = document.createElement('style');
-  style.textContent = '#closer-body.rug{text-align:center} .rug button{min-height:46px;touch-action:manipulation} .rug #beat{min-width:8em;background:#784568;color:white;font-size:21px} .rug output{display:block;min-height:28px;color:#784568;letter-spacing:.35em}';
+  style.textContent = '#closer-body.rug{text-align:center} .rug .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px} .rug #line{margin:12px auto;color:#784568} .rug button:disabled{opacity:.6} .rug button{min-height:46px;touch-action:manipulation} .rug #beat{min-width:8em;background:#784568;color:white;font-size:21px} .rug output{display:block;min-height:28px;color:#784568;letter-spacing:.35em}';
   notes.classList.add('rug');
   notes.innerHTML = `<h2 id="spot-name">${contact ? 'Copycat' : 'A quiet sit'}</h2>
     <p id="turn"></p><output></output>
@@ -26,6 +25,7 @@ export function sitTogether({ garden, trial, box, notes, close, chart }) {
     <div class="row"><button id="rest">${trial === 'sleep' ? 'Sleep' : 'Rest a little'}</button>
     ${trial === 'interrupt' ? '<button id="interrupt">Interrupt</button>' : ''}
     </div>`;
+  for (const button of notes.querySelectorAll('button')) button.classList.add('pill');
   notes.append(style);
   const find = s => notes.querySelector(s);
   const tap = find('#beat'), answer = find('#answer');
@@ -35,7 +35,7 @@ export function sitTogether({ garden, trial, box, notes, close, chart }) {
     find('#turn').textContent = {
       quiet:'Just the two of you, shoulder to shoulder.',
       ready:'Tap a rhythm. Say “Your turn” when you’re ready.',
-      listening:'Two ears are listening.',
+      listening:'Your little one is listening.',
       reply:'Here it comes…',
       again:contact?.cheat ? 'Was that one more?' : 'Almost the same. Tap again?',
       sleep:'One little yawn. Sleep tight.'
@@ -85,7 +85,8 @@ export function sitTogether({ garden, trial, box, notes, close, chart }) {
       document.removeEventListener('visibilitychange', interrupt);
       window.removeEventListener('pagehide', close);
       hidden.forEach(el => el.hidden = false);
-      exit.remove();
+      exit.textContent = previous[0];
+      exit.setAttribute('aria-label', previous[1]);
       stage.tabIndex = 0;
       stage.setAttribute('role', 'img');
       stage.setAttribute('aria-label', label);
