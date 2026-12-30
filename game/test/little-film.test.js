@@ -5,7 +5,7 @@ import { v } from '../src/core/math.js';
 import { reach } from '../src/core/stage.js';
 import { COTTAGE_FRAME as house } from '../src/core/world.js';
 import { toWorld } from '../src/core/rooms.js';
-import { ACTIVE_FEATURES } from '../src/core/live-tests.js';
+import { FEATURES, ACTIVE_FEATURES } from '../src/core/live-tests.js';
 
 test('one eased turn keeps the subject in place in the picture and leaves the camera alone', () => {
   const view = { pos:[0,1,4], target:[0,1,0], up:[0,1,0] }, pivot = [1,1,0];
@@ -65,8 +65,11 @@ test('saved type and extension follow bytes even if the recorder supplied a misl
   await assert.rejects(filmFile(['unknown']));
 });
 
-test('only the film checklist launches', () => {
-  assert.deepEqual(ACTIVE_FEATURES.map(f=>f.id),['little-films']);
+test('accepted film checklist is retired but its scenario remains', () => {
+  const film = FEATURES.find(f => f.id === 'little-films');
+  assert.ok(film?.retired);
+  assert.ok(film.steps.length > 0);
+  assert.ok(!ACTIVE_FEATURES.some(f => f.id === 'little-films'));
 });
 
 test('film lifecycle releases the compositor, tracks, mix and preview on success, hide, failure and exit', async t => {
