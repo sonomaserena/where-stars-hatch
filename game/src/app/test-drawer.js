@@ -132,6 +132,9 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
           btn(cycle ? 'Stop' : 'Cycle animals', () => spin('family'), !!cycle)),
           picker(detail, detail === 'family' ? 'Animal' : 'Try'), picker('age'));
         if (HOST === 'web' && now.age === 'hatchling') {
+          panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
+            stop(); lens('Play'); change({rug, mood:'', move:'', pose:''}, 'cottage', hide);
+          })));
           panel.append(row(choose('Garden game', [['','Garden games'],...Object.entries(GARDEN_GAMES)], '', key => {
             if (key) { stop(); change({mood:'',move:'',pose:''}, 'dock', hide, key); }
           })));

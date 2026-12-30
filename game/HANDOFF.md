@@ -4,6 +4,18 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.11 — Playing on the rug
+
+**To try on iPhone Safari.** From main c53076b2, hosted only. 2.10 remains approved. Walk toward the middle of the cottage with an awake Hatchling, then choose Sit on the rug. No score, save field, discovery, growth or outdoor game changes. The first confirmed Mercury line on the full ranked wheel determines the response for this pilot alone. Keep cross-planet selection open.
+
+**Test room → Test rug play.** Hide controls, sit, tap a long and a short gap, then Your turn. See the connection ends the sit and lights Mercury. Close the chart. Reopen Test and choose Next, then Hide controls and sit for each comparison. Check the bunny’s extra tap, a quiet fox without a chart link, Interrupt during the axolotl’s reply, then Sleep during another. Walk, turn and try Photo after leaving. Repeat with sound off and Reduce Motion. Animals → Rug play retains the comparisons. Back to my garden ends testing.
+
+### Build learning
+
+- An explicit handover lets someone pause to think. An automatic silence threshold would mistake slow playing for a finished rhythm. Six taps hand over automatically. Alternate slightly long and short gaps and add a last beat only on squares and oppositions. The focused timing tests cover slow frames and cancellation. Judge the feel on the phone.
+- Reuse the two models on the existing felt stage, sitting back on the kneeling clip instead of floating in a chair pose. Keep room navigation paused and restore the room layer through the existing stage exit. The little rest is local because cottage time waits. No bedtime or growth callback. Assess the shared framing across families on the phone.
+- Use the pretend chart solver rather than injecting a contact. All four families have deterministic comparisons, including a wheel with no Mercury line. Keep the unfiltered index when lighting the wheel.
+
 ## 2.10 — Garden games (04C)
 
 December 30, 2026 · **Accepted on iPhone Safari; 2.10 Done.** A `c2d6ca25`, B `ad8c39e2`, C `10cad020`. From main `013f7b63`; private build `game-87f2fd8208`. Hosted, visit-only. In a pretend garden choose Animals → Garden games after picking a Hatchling. No new assets or rig changes.

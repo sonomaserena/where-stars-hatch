@@ -13,6 +13,7 @@ import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
 import * as HER from '../core/birdsong.js';
+import { sitTogether } from './rug-play.js';
 import * as YOU from '../core/you.js';
 import { buttonParts, rig, shiver, FACES as BIRD, idle as idleBird, between as betweenBird } from '../core/felt-button.js';
 import * as POND from '../core/felt-frog.js';
@@ -1120,9 +1121,32 @@ async function sitting() {
     R.setCamera(v.add(C.pos, floor), v.add(C.target, floor), C.up, C.fov, C.shift); const s = await take(R, { focus: studioFocus(C.away, face, C.fov), paint: paintCloth, sky: 'cloth ' + spot.dark, stage: true, part: spot.part }, [Math.round(H * 0.8), H]); spot.last = s; print.show(s.blob);
   } catch (err) { console.error(err); showCaption('The picture didn’t come out. Try once more.'); } finally { spot.busy = false; }
 }
+let rug;
+function canSit() {
+  const w = rooms.walker;
+  return indoors && !moving && !photo?.on && !spot.open && !rooms.auto && !rooms.cam.nook &&
+    !w.seat && !w.bed && w.floor === 'ground' && Math.hypot(w.x, w.z - .65) < 1.65 &&
+    rooms.pet.on && !rooms.pet.nap && !game.frame.hatchling.asleep && game.stage === 'hatchling' && parts.creature;
+}
+function openRug() {
+  if (!canSit()) return;
+  clearTimeout(tapped); tapped = null; dropStick(); liveDrawer?.hide();
+  $('game').classList.add('spot');
+  hangCloth((lastFrame?.sky?.stars ?? 0) > .5 ? 'night' : 'day');
+  Object.assign(spot, {open:true, who:'rug', yaw:0, eyes:1, rings:null, seen:null, look:0, part:null});
+  spotView('full', true);
+  $('spotlight').hidden = false;
+  rug = sitTogether({garden, trial:TRY?.rug, box:$('spotlight'), notes:$('closer-body'), close:closeCloser, chart:openChart});
+}
 function closeCloser() {
   if (!spot.open) return;
   spot.open = false; spot.pointers.clear();
+  if (HOST === 'web' && rug) {
+    rug.dispose(); rug = null; dropStick();
+    parts.player.size(YOU.SIZE);
+    parts.player.play('Idle', 1, 0, 0);
+    $('action').focus({preventScroll:true});
+  }
   $('spotlight').hidden = true; $('game').classList.remove('spot');
   R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (spot.who === 'angler') { parts.angler.size(1); parts.rodDown = null; } if (spot.who === 'gardener') { parts.gardener.size(1); parts.gardenerSeen = false; } if (spot.who === 'juniper') { parts.juniper.size(1); parts.juniperSeen = false; }
   // you, exactly as you were: the same size, the same moment of whatever you were doing. draw() puts back your place, your hand and your apple
@@ -1156,16 +1180,31 @@ function spotTick(dt) {
   for (let i = 0; i < 2; i++) { if (spot.earT[i] > 0) { spot.earT[i] += dt; if (spot.earT[i] > 0.45) spot.earT[i] = 0; } else if (Math.random() < dt * 0.15) spot.earT[i] = 0.01; }
   const ears = spot.earT.map(t => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0));
   const O = SPOT.at, floor = [O[0], O[1] + 0.042, O[2]], f = [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)];
+  let pair;
+  if (HOST === 'web' && rug) {
+    spot.zoom = spot.tZoom = 0;
+    pair = rug.frame(rooms.pet.nap || game.frame.hatchling.asleep, still);
+    if (!pair) return;
+    spot.wiggle = pair.beat;
+    f[0] = -.68; f[2] = .73;
+    const you = P.player;
+    you.size(.42);
+    you.set(v.add(floor, [-.24,0,0]), basisQuat([0,1,0],[.68,0,.73]));
+    you.play('KneelDown', 0, .999, 0);
+    you.live(dt, { lively:!still, act:birdPose({face:pair.beat ? 'laugh' : 'glad', t:spot.t}, {lively:!still}) });
+    you.bend('UpperArm.L', [1,0,0], 24, pair.hand);
+    you.bend('Head', [1,0,0], 10, pair.hand);
+  }
   const sq = 1 - Math.sin(Math.min(1, spot.wiggle) * Math.PI) * 0.1;
   const stage = spot.preview?.stage || garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, m = standIn(stage);   // S frames it; m draws it
   const facing = basisQuat([0, 1, 0], f), trail = trails.spot.step(facing, dt, still);   // dragged round, the frills trail
-  P.creature.set(floor, facing, [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
+  P.creature.set(HOST === 'web' && pair ? v.add(floor,[.24,0,0]) : floor, facing, [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
   drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
-  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail, trail, ...chosen(spot.t) });
+  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail, trail, ...(HOST === 'web' && pair ? {asleep:pair.asleep, eyes:pair.asleep ? 0 : spot.eyes, expression:pair.expression} : chosen(spot.t)) });
   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
   for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
-  spotCamera({ at: 0.365 * S, tall: 0.52 * S, out: 0.2 * S }, floor, [P.creature], dt);
+  spotCamera({ at: 0.365 * S, tall: 0.52 * S, out: 0.2 * S }, floor, HOST === 'web' && pair ? [P.player,P.creature] : [P.creature], dt);
 }
 // The portrait studio (D-136): from all of someone, ears, wings and tail, to their face and on to the stitching. who: everything that has to be in
 // the picture. It's measured as they are now, and only ever grows while the page is open, so a wave or a flicked ear can't be cut off
@@ -1386,6 +1425,7 @@ function bindCloser() {
   // drag to turn it, pinch or scroll to come closer, and once you're close, drag up or down to look over the rest of it; a tap without a drag gets a happy wiggle
   const d2 = () => { const [a, b] = [...spot.pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   stage.addEventListener('pointerdown', e => {
+    if (HOST === 'web' && rug) return;
     if (e.target.closest('button')) return;
     spot.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); stage.setPointerCapture(e.pointerId);
     spot.pinch = spot.pointers.size === 2 ? d2() : 0; spot.moved = spot.pointers.size === 1 ? 0 : 99;
@@ -1517,7 +1557,8 @@ async function enterCottage({ with: together = true } = {}) {
     // you wait on the step, not behind a curtain, if the rooms aren't ready
     if (!parts.cottage?.furnished) { const t = setTimeout(() => showCaption('Somebody’s lighting the lamps. The door will open in a moment.'), 500); try { const h = parts.cottage || await cottageBuilt; if (!h) throw new Error('the cottage isn’t here yet'); await furnishHouse(h); } finally { clearTimeout(t); } }
     $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260); speech.forget(); speech.close(); hintCard?.remove();
-    rooms.enter({ with_: together && !!garden.hatched, still: reduced() }); indoors = true; roomT = game.visit.time;
+    rooms.enter({ with_: together && !!garden.hatched, still: reduced() }); if (HOST === 'web' && TRY?.rug) rooms.walker.z = 1.3;
+    indoors = true; roomT = game.visit.time;
     indoorFolk(); R.room.show(true); pace.fresh();
     $('game').classList.add('indoors'); $('home-btn').querySelector('span').textContent = 'Go outside'; $('caption').classList.remove('on'); if (game.tripod) photo.hold(false);
     audio.ambience('hearth', true); audio.ambience('clock', true);
@@ -1526,15 +1567,19 @@ async function enterCottage({ with: together = true } = {}) {
   finally { $('fade').classList.remove('full', 'on'); setTimeout(() => $('fade').classList.remove('warm'), 700); moving = false; }
 }
 async function leaveCottage() {
+  if (HOST === 'web' && rug) closeCloser();
   if (moving || !indoors) return; moving = true; dropStick();
   $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260);
   indoors = false; noGoodnight(); $('game').classList.remove('abed'); R.room.show(false); pace.fresh(); game.comeOut(rooms.pet.on); photo.hold(false);
   $('game').classList.remove('indoors'); $('home-btn').querySelector('span').textContent = 'Go inside'; audio.ambience('hearth', false); audio.ambience('clock', false);
   await blink(60); $('fade').classList.remove('full', 'on'); setTimeout(() => $('fade').classList.remove('warm'), 700); moving = false;
 }
-function roomAct(id) { const then = rooms.act(id); if (then === 'out') leaveCottage(); }
+function roomAct(id) {
+  if (HOST === 'web' && id === 'room:rug') return openRug();
+  const then = rooms.act(id); if (then === 'out') leaveCottage(); }
 function roomStep(dt, inp) {
   room = rooms.update(dt, moving || $('fade').classList.contains('on') ? {} : inp, R.aspect); roomT += dt; if (rooms.leaving) { rooms.leaving = false; leaveCottage(); return; }
+  if (HOST === 'web' && !room.action && canSit()) room.action = {id:'room:rug', label:'Sit on the rug'};
   const B = room.bed, down = !!B && !rooms.walker.bed?.out; if (down !== abed) { abed = down; $('game').classList.toggle('abed', down); if (down) { dropStick(); photo.set(false); } else noGoodnight(); } if (B?.settled && $('goodnight').hidden && !moving) goodnight(game.bedtime());
   const o = lastFrame || game.frame, gone = { ...o.angler, show: false }, p = room.pet, t = roomT;
   draw({ ...o, player: { ...o.player, ...room.player, holding: null }, camera: room.camera, action: room.action, angler: gone, gardener: { ...o.gardener, show: false }, juniper: { ...o.juniper, show: false }, birdsong: { ...o.birdsong, show: false }, frog: { ...o.frog, visible: false, ripples: [] }, halos: o.halos.map(h => ({ ...h, size: 0 })), fireflies: [], treesChanged: false, marksChanged: false, weather: null,

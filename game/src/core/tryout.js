@@ -5,6 +5,7 @@ import { residents, animals, contours, stages } from './hearthspeech.js';
 // chosen looks; that way the Look Closer notes, Our chart and the Bond Book all agree with what is on screen.
 // The founder's own garden is never opened, changed or saved from here (main.js keeps it in memory only).
 // Engine-free.
+import { mercury } from './rug.js';
 import { elements, elementOf, signOf, ELEMENTS, PLANETS, CHART_VERSION } from './chart.js';
 import { inherit, FAMILIES } from './hatching.js';
 import { traits, profileOf, MARK_OF, VENUS_SHAPE, SPOTS } from './traits.js';
@@ -41,6 +42,7 @@ export const CHOICES = {
   outfit: ['Your clothes', OUTFITS.map(o => [o.key, o.label])],
   // the single page has no room for any of these
   ...(typeof HOST === 'undefined' || HOST === 'web' ? { brow: ['Your brows', Object.entries(LOOKS_OF_FACE.brow)], freckles: ['Your freckles', Object.entries(LOOKS_OF_FACE.freckles)], beautyMark: ['Your beauty mark', Object.entries(LOOKS_OF_FACE.beautyMark)],
+    rug: ['Rug play', [['','From the charts'],['ordinary','Copycat'],['cheat','Extra tap'],['quiet','No Mercury contact'],['interrupt','Interruption'],['sleep','Sleep']]],
     dressing: ['Getting dressed', [['', 'Go straight to the garden'], ['new', 'Just after the births'], ['half', 'Coming back half-way through'], ['older', 'A garden from before it']]] } : {}),
   pose: ['Your pose', [['', 'Whatever the moment brings'], ['Idle', 'Standing'], ['Walk', 'Walking in place'], ['Jog', 'Running in place'], ['Greeting', 'Waving'], ['Sit', 'Sitting down'], ['KneelDown', 'Kneeling down'], ['Plant', 'Planting']]],
   hands: ['Your hands', [['', 'Whatever the moment brings'], ['open', 'Open and empty'], ['hold', 'Holding an apple'], ['repeat', 'Closing and letting go, over and over']]],
@@ -98,7 +100,7 @@ export const GROUPS = [
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The orchard', ['juniper', 'juniperface']],
   ['The dock and the hill', ['angler', 'frog', 'bird', 'button', 'talk']],
-  ['The cottage', ['house', 'mailbox', 'cupboard']],
+  ['The cottage', [...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : []), 'house', 'mailbox', 'cupboard']],
   ['The Nest', ['nest', 'marmalade', 'strands']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
   ['Voices and words', ['speaker', 'feeling', 'callAge', 'words']],
@@ -166,7 +168,14 @@ export function chartsFor(choices, seed = 11, limit = 4000) {
     return ch;
   };
   // then the rest, by moving points only within their own element, so the animal and colors stay put
-  const missing = ch => { const got = looksOf(ch); return RULES.filter(([k]) => (k === 'habit' ? c.habit && !quirksOf(ch).some(q => q.kind === c.habit) : got[k] !== c[k])); };
+  const missing = ch => { const got = looksOf(ch); const misses = RULES.filter(([k]) => (k === 'habit' ? c.habit && !quirksOf(ch).some(q => q.kind === c.habit) : got[k] !== c[k]));
+    if ((typeof HOST === 'undefined' || HOST === 'web') && c.rug) {
+      const line = mercury(ch);
+      const want = ['interrupt','sleep'].includes(c.rug) ? 'ordinary' : c.rug;
+      if ((line ? line.cheat ? 'cheat' : 'ordinary' : 'quiet') !== want) misses.push(['rug', 38]);
+    }
+    return misses;
+  };
   const cost = l => l.reduce((n, [, w]) => n + w, 0);
   let best = null, bestCost = Infinity, ch = null, h = Infinity;
   for (let i = 0, stuck = 0; i < limit && bestCost > 0; i++) {

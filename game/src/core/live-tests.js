@@ -7,6 +7,16 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'rug', title: 'Rug play', tab: 'Animals',
+  start: cleanChoices({ family:'bear', age:'hatchling', place:'cottage', rug:'ordinary' }),
+  steps: [
+    { title:'Sit on the rug. Tap slowly, then twice quickly. Your turn gives the rhythm to the bear. See the connection.', patch:{} },
+    { title:'Sit again. Does the bunny sneak in another tap?', patch:{family:'bunny',rug:'cheat'} },
+    { title:'Sit quietly with the fox. No game or chart link?', patch:{family:'fox',rug:'quiet'} },
+    { title:'Tap with the axolotl. Interrupt the reply. Walk and check following.', patch:{family:'axolotl',rug:'interrupt'} },
+    { title:'Sit again. Tap, then try Sleep. Check walking and Photo afterwards.', patch:{rug:'sleep'} },
+  ],
+}, {
   id: 'games', title: 'Garden games', tab: 'Animals', retired: true,
   start: cleanChoices({family:'bear',age:'hatchling',place:'dock',evening:'pause'}),
   steps: [
@@ -78,7 +88,7 @@ export const FOLK = {
   angler: ['Angler', 'dock'], frog: ['Pond frog', 'dock'], bird: ['Mrs. Birdsong', 'hill'], button: ['Button', 'hill'],
 };
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
-export const ANIMAL = ['family', 'age', ...LOOKS];
+export const ANIMAL = ['family', 'age', ...LOOKS, ...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : [])];
 export const NATURAL = Object.fromEntries(['hands', 'pose', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
 const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
