@@ -182,25 +182,24 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
 
   let eye, hand, sewn;
   if (!live) {
-  // ---- what they replace: her old skin, its fringe, and the short fibres that lay on it ----
-  for (const { mi } of old) mi.visible = false;
-  for (const { mi, name } of all) if (/^Fuzz\.\d Skin felt/.test(name)) mi.visible = false;
-  const loose = all.find(x => x.name === 'Loose wool' && x.mi.skinInstance);
-  if (loose && skin.bald.length) { const ix = [], keep = [], m = loose.mi.mesh; m.getIndices(ix); for (let i = 0; i < ix.length; i += 3) { const r = Math.floor(ix[i] / 5); if (!(skin.bald[r >> 3] >> (r & 7) & 1)) keep.push(ix[i], ix[i + 1], ix[i + 2]); } m.setIndices(keep); m.update(PRIMITIVE_TRIANGLES); }
+    // ---- what they replace: her old skin, its fringe, and the short fibres that lay on it ----
+    for (const { mi } of old) mi.visible = false;
+    for (const { mi, name } of all) if (/^Fuzz\.\d Skin felt/.test(name)) mi.visible = false;
+    const loose = all.find(x => x.name === 'Loose wool' && x.mi.skinInstance);
+    if (loose && skin.bald.length) { const ix = [], keep = [], m = loose.mi.mesh; m.getIndices(ix); for (let i = 0; i < ix.length; i += 3) { const r = Math.floor(ix[i] / 5); if (!(skin.bald[r >> 3] >> (r & 7) & 1)) keep.push(ix[i], ix[i + 1], ix[i + 2]); } m.setIndices(keep); m.update(PRIMITIVE_TRIANGLES); }
 
-  // ---- her face, sewn ----
-  const at = { vertex_position: SEMANTIC_POSITION, vertex_normal: SEMANTIC_NORMAL }, thread = (id, uTone, uTwist, uFine = 0, uFlat = 0, uNear = 0) => { const m = cloth(id, PIECE_VS, YARN_FS, at, { both: true }); m.setParameter('uTone', uTone); m.setParameter('uTwist', uTwist); m.setParameter('uFine', uFine); m.setParameter('uFlat', uFlat); m.setParameter('uNear', uNear); return m; };
-  eye = cloth('eye', PIECE_VS, EYE_FS, at); const glint = cloth('glint', PIECE_VS, GLINT_FS, at); eye.setParameter('uR', [0.036, 0.068]); eye.setParameter('uDeep', deep); eye.setParameter('uFine', 0); glint.setParameter('uFine', 0); eye.setParameter('uNear', 0); glint.setParameter('uNear', 0);
-  const mouth = cloth('mouth', '#define DYED\n' + PIECE_VS, MOUTH_FS, { ...at, vertex_color: SEMANTIC_COLOR }, { both: true }); mouth.setParameter('uFine', 0); mouth.setParameter('uNear', 0.008);
-  const on = c => c.map(x => x * deep);   // on deep skin the thread is a darker brown, or the smile can't be seen
-  const YARN = on([0.50, 0.30, 0.225]); sewn = { smile: thread('smile', YARN, 300, -0.0012, 1, 0.012), lash: thread('lash', on([0.36, 0.22, 0.165]), 420, 0, 1, 0.006), wire: thread('wire', [0.62, 0.42, 0.235], 260, 0.0035) };
-  hand = cloth('hand', PIECE_VS, HAND_FS, at); hand.setParameter('uTone', tone); hand.setParameter('uFine', 0); hand.setParameter('uNear', 0);
-  sewn.fluff = thread('fluff', tone.map((x, i) => (x + pale[i]) / 2), 0, 0, 1);
-  for (const { r, mi, name } of all) {
-    const who = r.entity.name;
-    if (name === 'Eye felt') mi.material = eye; else if (name === 'Eye light') mi.material = glint; else if (name === 'Lash thread') mi.material = sewn.lash; else if (name === 'Brass') mi.material = sewn.wire; else if (who === 'Smile') mi.material = sewn.smile; else if (who === 'Mouth') mi.material = mouth; else if (who === 'Finger wool') mi.material = sewn.fluff; else if (name === 'Skin felt' && !mi.skinInstance) mi.material = hand;
-  }
-
+    // ---- her face, sewn ----
+    const at = { vertex_position: SEMANTIC_POSITION, vertex_normal: SEMANTIC_NORMAL }, thread = (id, uTone, uTwist, uFine = 0, uFlat = 0, uNear = 0) => { const m = cloth(id, PIECE_VS, YARN_FS, at, { both: true }); m.setParameter('uTone', uTone); m.setParameter('uTwist', uTwist); m.setParameter('uFine', uFine); m.setParameter('uFlat', uFlat); m.setParameter('uNear', uNear); return m; };
+    eye = cloth('eye', PIECE_VS, EYE_FS, at); const glint = cloth('glint', PIECE_VS, GLINT_FS, at); eye.setParameter('uR', [0.036, 0.068]); eye.setParameter('uDeep', deep); eye.setParameter('uFine', 0); glint.setParameter('uFine', 0); eye.setParameter('uNear', 0); glint.setParameter('uNear', 0);
+    const mouth = cloth('mouth', '#define DYED\n' + PIECE_VS, MOUTH_FS, { ...at, vertex_color: SEMANTIC_COLOR }, { both: true }); mouth.setParameter('uFine', 0); mouth.setParameter('uNear', 0.008);
+    const on = c => c.map(x => x * deep);   // on deep skin the thread is a darker brown, or the smile can't be seen
+    const YARN = on([0.50, 0.30, 0.225]); sewn = { smile: thread('smile', YARN, 300, -0.0012, 1, 0.012), lash: thread('lash', on([0.36, 0.22, 0.165]), 420, 0, 1, 0.006), wire: thread('wire', [0.62, 0.42, 0.235], 260, 0.0035) };
+    hand = cloth('hand', PIECE_VS, HAND_FS, at); hand.setParameter('uTone', tone); hand.setParameter('uFine', 0); hand.setParameter('uNear', 0);
+    sewn.fluff = thread('fluff', tone.map((x, i) => (x + pale[i]) / 2), 0, 0, 1);
+    for (const { r, mi, name } of all) {
+      const who = r.entity.name;
+      if (name === 'Eye felt') mi.material = eye; else if (name === 'Eye light') mi.material = glint; else if (name === 'Lash thread') mi.material = sewn.lash; else if (name === 'Brass') mi.material = sewn.wire; else if (who === 'Smile') mi.material = sewn.smile; else if (who === 'Mouth') mi.material = mouth; else if (who === 'Finger wool') mi.material = sewn.fluff; else if (name === 'Skin felt' && !mi.skinInstance) mi.material = hand;
+    }
   }
   // ---- each frame: her bones, and how near she is ----
   const list = new Float32Array(16 * NB); let light = { up: null, dir: [-0.38, 0.86, 0.59], sky: [1, 1, 1], lamp: [0, 0, 0, 0] }, thick = -1;
@@ -237,7 +236,8 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
     sewn.fluff.setParameter('uTone', next.map((x, i) => (x + pale[i]) / 2));
     hand.setParameter('uTone', next);
   }
-  return { step, blush, retint, dispose() { each.vb.destroy(); for (const m of mats) m.destroy(); }, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
+  return { step, blush, retint, get coverage() { return { triangles: idx.length / 3, strands: fur.instancingCount }; },
+    dispose() { each.vb.destroy(); for (const m of mats) m.destroy(); }, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
 }
 
 // What her skin is made of: its shape and bones, the blush baked into her picture, and which of her old short fibres lay on

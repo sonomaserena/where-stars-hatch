@@ -56,8 +56,6 @@ export function ownClothes(body) {
     on(yes) { for (const { mi, was } of own) { mi.visible = yes && was; mi.undressed = !yes; } for (const bare of shared) bare(!yes); } };
 }
 
-/** doll.wearOutfit(outfit, fetch): one of OUTFITS in core/you.js. The first has no file, and is her own clothes. True once it's on her, false if something else was asked for meanwhile.
- *  open, release: how the game loads a container and lets go of it. ready(group): resolves true once every piece has been drawn. changed(): the shadow no longer fits. */
 // The supplement is in garment bind space. Reject malformed palettes before allocating a draw.
 export function checkPatch(bytes, live) {
   const { bones, pos, nor, col, jnt, wgt, idx } = unpack(bytes), n = pos.length / 3;
@@ -72,6 +70,8 @@ export function checkPatch(bytes, live) {
   for (let i = 0; i < wgt.length; i += 4) if (wgt[i] + wgt[i+1] + wgt[i+2] + wgt[i+3] !== 255) throw Error('Invalid skin weight');
 }
 
+/** doll.wearOutfit(outfit, fetch): one of OUTFITS in core/you.js. The first has no file, and is her own clothes. True once it's on her, false if something else was asked for meanwhile.
+ *  open, release: how the game loads a container and lets go of it. ready(group): resolves true once every piece has been drawn. changed(): the shadow no longer fits. */
 export function wardrobe(doll, body, { supplement, tone, baseTone, wool, grain, open, release, ready, changed }) {
   const own = ownClothes(body); let worn = null, asked = 0;
   const retint = doll.retint;
@@ -94,7 +94,7 @@ export function wardrobe(doll, body, { supplement, tone, baseTone, wool, grain, 
           let applied = tone;
           const dye = () => redye(raw, baseTone, tone);
           const draw = supplement(group, own, dye(), tone);
-          patch = { dispose: draw.dispose, step(light) { draw.light(light); draw.step(); },
+          patch = { dispose: draw.dispose, get coverage() { return draw.coverage; }, step(light) { draw.light(light); draw.step(); },
             tint() { if (applied !== tone) { draw.retint(dye(), tone); applied = tone; } } };
         }
         placed(group);

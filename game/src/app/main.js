@@ -810,7 +810,9 @@ function draw(f, dt = 1 / 60) {
   if (snapshot?.outfit) for (const i of treesInTheWay(v.norm(f.player.pos), lens.pos, [lens.target, f.player.pos])) trees.fade(i, 0);
   R.setCamera(lens.pos, lens.target, lens.up, lens.fov, inspect ? [0, liveDrawer.height / innerHeight] : null); P.player.entity && R.under(P.player, !f.player.lying && !inThere);
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
-  P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: indoors ? room.bed?.quilt || 0 : 0, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
+  // The flared skirt sits proud of the quilt over her knees. Allow room only for this cut.
+  const quilt = indoors ? (room.bed?.quilt || 0) * (P.player?.dressed === 'golden-pinafore' ? 1.22 : 1) : 0;
+  P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: quilt, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
@@ -1724,7 +1726,10 @@ async function swapTest() {
     await blink(2000);
     const result = timing.take();
     await redrawn;
-    rows.push(line(label, result) + ' · ' + count());
+    const skin = parts.player.outfit()?.patch?.coverage;
+    // These two draws share her layer. Break them out without adding them to the camera total again.
+    const detail = skin ? ', exposed skin ' + skin.triangles + ' triangles, ' + skin.strands + ' fibres (' + skin.strands * 6 + ' triangles)' : '';
+    rows.push(line(label, result) + ' · ' + count() + detail);
   }
   await applyTrial({ ...TRY, outfit: 'default' }); await blink(1500); timing.open();
   await sample('Before');
@@ -2027,7 +2032,6 @@ async function applyTrial(next, place) {
     if (trial.missed.length) message = 'The closest match differs in ' + trial.missed.map(k => LABEL[k]).join(' and ') + '.';
     if (next.age === 'budling' && parts.creatureStage !== 'budling') message += ' This family still uses a larger hatchling.';
   }
-  if (changes.includes('skin')) changeDye?.(next.skin);
   if (changes.includes('hair')) {
     const style = YOU.hairOf(next.hair);
     await parts.player.changeHair(await fetchFile(style.file), YOU.hairColourOf(next.haircolour));
@@ -2040,6 +2044,8 @@ async function applyTrial(next, place) {
     if (!await parts.player.wearOutfit(YOU.outfitOf(next.outfit), fetchFile)) throw new Error('Something else was chosen first.');
     TRY.outfit = next.outfit; lightShadows().catch(console.error);
   }
+  // A checklist step can change both. Keep the previous dye until the outfit commits.
+  if (changes.includes('skin')) changeDye?.(next.skin);
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
   Object.assign(TRY, next);

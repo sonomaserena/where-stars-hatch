@@ -143,9 +143,82 @@ def bake(m):
     h+=b' '*(-len(h)%4)
     (ROOT/'assets/residents/player-outfit-golden-pinafore-skin.bin').write_bytes(struct.pack('<I',len(h))+h+data)
 bake(skin)
-gold=[1,.485,.095]
+
+# Kit 4 continuous seam, here sewn directly to interpolated skirt triangles.
+WORLD=.30
+def cord_line(p, n, r, shade=1., sides=6, closed=False, flat=1., W=None, uvw=None):
+    """A thin roll along a path, half sunk. p: points, n: which way is out."""
+    p = np.asarray(p, float); k = len(p); d = np.roll(p, -1, 0) - np.roll(p, 1, 0)
+    if not closed: d[0], d[-1] = p[1] - p[0], p[-1] - p[-2]
+    d = unit(d); b = unit(np.cross(d, n)); nn = np.cross(b, d); t = np.arange(sides + 1) / sides * TAU; r = np.broadcast_to(r, k)[:, None, None]
+    o = b[:, None] * np.cos(t)[None, :, None] + nn[:, None] * np.sin(t)[None, :, None] * flat; v = p[:, None] + o * r; nr = unit(b[:, None] * np.cos(t)[None, :, None] + nn[:, None] * np.sin(t)[None, :, None] / flat); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    if closed: v = np.concatenate([v, v[:1]]); nr = np.concatenate([nr, nr[:1]]); L = np.r_[L, L[-1] + np.linalg.norm(p[0] - p[-1])]
+    K = len(v); f = grid(sides + 1, K); v, nr = v.reshape(-1, 3), nr.reshape(-1, 3); a = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); f = f if (a * nr[f[:, 0]]).sum() > 0 else f[:, ::-1]
+    base = np.concatenate([p, p[:1]]) if closed else p; w = (np.concatenate([W, W[:1]]) if closed else W); sh = np.broadcast_to(shade, K)
+    return {'v': v, 'n': nr, 'uv': np.c_[np.tile(t / TAU * .05, K), np.repeat(L, sides + 1)] / WORLD, 'f': f, 'c': np.c_[np.repeat(np.repeat(sh, sides + 1)[:, None], 3, 1), np.ones(K * (sides + 1))], 'W': np.repeat(w, sides + 1, 0), 'grow': np.full(K * (sides + 1), .3)}
+def stitch(dest,u,y,r,lift=.003,sides=5,closed=False):
+    x=(u%1)*96
+    z=np.clip((y-.342)/(.735-.342)*22,0,21.99999)
+    a=x.astype(int); b=z.astype(int)
+    f=a+b*97
+    dx=x-a; dz=z-b
+    # grid() splits each cell on the descending diagonal.
+    L=np.maximum(dx+dz-1,0)
+    ids=f[:,None]+[0,1,97,98]
+    weights=np.c_[1-dx-dz+L,dx-L,dz-L,L]
+    def pull(k):return np.einsum('ij,ijk->ik',weights,outer[k][ids])
+    n=unit(pull('n'))
+    dest.append(cord_line(pull('v')+n*lift,n,r,W=pull('W'),sides=sides,closed=closed,flat=.84))
+cream,olive,wood,trim=[],[],[],[]
+for y,r in [(.354,.009),(.723,.009)]:
+    u=np.arange(144)/144
+    stitch(trim,u,np.full_like(u,y),r,closed=True)
+for u in [.25,.75]:
+    y=np.linspace(.35,.723,25)
+    stitch(trim,np.full_like(y,u),y,.005)
+def leaf(dest,u,y,dx,dy,r):
+    t=np.linspace(0,1,5)
+    stitch(dest,u+t*dx/2.45,y+t*dy,.001+r*np.sin(np.pi*t)**.7,.006,5)
+def flower(u,y,s):
+    for a in np.arange(6)*TAU/6:
+        leaf(cream,u,y,s*.037*np.sin(a),s*.037*np.cos(a),s*.009)
+    leaf(trim,u-.004,y,.018,0,.009)
+for mid in [0,.5]:
+    for sign in [-1,1]:
+        x=mid+sign*.108
+        t=np.linspace(0,1,13)
+        stitch(olive,x+sign*.017*t*t,.40+.19*t,.005)
+        for i in range(5):
+            k=.14+.16*i
+            leaf(olive,x+sign*.017*k*k,.40+.19*k,sign*(-1)**(i+1)*(.082-.007*i),.042,.016-i*.001)
+        flower(x+.018*sign,.606,.74)
+        flower(mid+.053*sign,.52,.83)
+        flower(mid+.175*sign,.448,.87)
+    for y,s in [(.415,1.15),(.58,.93),(.678,.68)]:flower(mid,y,s)
+# Turned wooden discs, darker recessed centres and two thread bars on each.
+for sign in [-1,1]:
+    for side in [-1,1]:
+        C=np.array([.157*sign,.851,.03+side*.209])
+        N=unit(np.array([[.37*sign,.08,side]],float))[0]
+        X=unit(np.cross([0,1,0],N));Y=np.cross(N,X)
+        def disc(u,v):
+            R=np.interp(v,np.arange(8),[.001,.039,.044,.044,.036,.031,.028,.001])
+            H=np.interp(v,np.arange(8),[-.014,-.014,-.007,.008,.016,.016,.01,.01])
+            return C+H[:,None]*N+R[:,None]*(np.cos(TAU*u)[:,None]*X+np.sin(TAU*u)[:,None]*Y)
+        m=panel(disc,lambda p:p-C,top,20,7,(0,7))
+        m['c'][-42:,:3]*=.56
+        wood.append(m)
+        for t in [-1,1]:
+            P=C+.012*N+t*.006*Y+np.linspace(-.013,.013,4)[:,None]*X
+            cream.append(cord_line(P,np.tile(N,(4,1)),.003,W=top(P)))
+gold=[1,.535,.138]
 loose=strands(outer,2800,np.array(gold),long=.017,lift=.04,stray=.04)
-write(sys.argv[1],[('Pinafore',[('Gold',joined(cloth))]),('Limb shade',[('Shadow',skin)]),('Loose wool',[('Loose',loose)])],{
+pieces=[('Gold',joined(cloth)),('Daisies',joined(cream)),('Leaves',joined(olive)),('Buttons',joined(wood)),('Binding',joined(trim))]
+write(sys.argv[1],[('Pinafore',pieces),('Limb shade',[('Shadow',skin)]),('Loose wool',[('Loose',loose)])],{
     'Gold':('Cloth felt',gold,tile('felt',1,1,.30,512),{'doubleSided':True}),
+    'Daisies':('Thread',[1,.88,.62],None,{}),
+    'Leaves':('Thread',[.20,.212,.051],None,{}),
+    'Binding':('Thread',[1,.61,.19],None,{}),
+    'Buttons':('Wood',[.58,.30,.092],None,{}),
     'Shadow':('Cloth felt',gold,None,{}),
     'Loose':('Loose wool',(1,1,1),None,{'doubleSided':True})})

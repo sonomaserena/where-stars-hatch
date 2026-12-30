@@ -290,6 +290,14 @@
       "target": "concept-art/wardrobe/outfit-turnarounds/star-hoodie/turnaround.webp",
       "state": "matches",
       "note": "Kit 4 of 2.19 (D-179). Serena, December 30, 2026, iPhone Safari (game-3892e604d5): “Approved”. See experiments/player-outfits/star-hoodie/beside-art.jpg and the player handoff."
+    },
+    {
+      "id": "player-outfit-golden-pinafore",
+      "model": "assets/residents/light/player-outfit-golden-pinafore.glb",
+      "sha256": "b3f8220914e78874f86a0823db9f6ec7ddf2fd7b7c865f1b7b85dc7a08934683",
+      "target": "concept-art/wardrobe/outfit-turnarounds/golden-pinafore/turnaround.webp",
+      "state": "unchecked",
+      "note": "Kit 5 of 2.19 (D-179). Awaiting Serena’s iPhone review. See the player handoff."
     }
   ]
 }

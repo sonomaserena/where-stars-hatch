@@ -8,8 +8,10 @@ import { tmpdir } from 'node:os';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { Mat4, Vec3 } from 'playcanvas';
-import { sameBind, wardrobe } from '../src/render/player-outfit.js';
-import { OUTFITS, outfitOf } from '../src/core/you.js';
+import { checkPatch, sameBind, wardrobe } from '../src/render/player-outfit.js';
+import { SKINS, TONE, OUTFITS, outfitOf } from '../src/core/you.js';
+
+import { pack, unpack, redye } from '../src/render/felt-skin.js';
 
 const dir = new URL('../../assets/residents/', import.meta.url).pathname, box = mkdtempSync(tmpdir() + '/outfit-'); copyFileSync(dir + 'draco/draco_decoder_gltf.js', box + '/d.cjs');
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'draco3d.decoder': await createRequire(import.meta.url)(box + '/d.cjs')({ wasmBinary: readFileSync(dir + 'draco/draco_decoder_gltf.wasm') }) });
@@ -36,7 +38,9 @@ for (const { key, file } of files) test(`${key} is cut on her own bones and keep
       assert.ok(J.getArray().every(joint => joint < 22));
       assert.ok(!p.getAttribute('JOINTS_1') && !p.getAttribute('WEIGHTS_1'));
       assert.ok(raw instanceof Uint8Array); for (let i = 0; i < raw.length; i += 4) assert.equal(raw[i] + raw[i + 1] + raw[i + 2] + raw[i + 3], 255);
-      for (let i = 0; i < P.getCount(); i += 23) {
+      // The dress has no sleeves or trouser legs. Check every limb witness on its shadow mesh.
+      const stride = mesh.getName() === 'Limb shade' ? 1 : 23;
+      for (let i = 0; i < P.getCount(); i += stride) {
         P.getElement(i, a); J.getElement(i, j); W.getElement(i, w); assert.ok(j.every(x => x < 22));
         const at = new Vec3(...a), one = new Vec3(), blend = new Mat4(), t = new Vec3(); blend.data.fill(0);
         for (let q = 0; q < 4; q++) if (w[q]) { new Mat4().mul2(pose[j[q]], hers.inverseBindPose[j[q]]).data.forEach((x, k) => { blend.data[k] += w[q] * x; }); pose[j[q]].transformPoint(skin.inverseBindPose[j[q]].transformPoint(at, t), t); one.add(t.mulScalar(w[q])); }
@@ -84,5 +88,23 @@ test('the projecting hood and its lining stay on the chest when the head turns',
       }
     }
     assert.ok(fold && lip, path);
+  }
+});
+
+test('pinafore skin follows live binds, all eight dyes start from the original, broken draws are rejected', () => {
+  const live = { skin: hers, bones: hers.boneNames.map(name => ({ name })) };
+  const file = outfitOf('golden-pinafore').skinFile;
+  const read = prefix => new Uint8Array(readFileSync(dir + prefix + file + '.bin'));
+  const bytes = read('light/');
+  for (const source of [bytes, read('')]) checkPatch(source, live);
+  const original = unpack(bytes);
+  assert.equal(original.flat.length, original.pos.length / 3);
+  const dyes = SKINS.map(({tone}) => unpack(redye(bytes, TONE, tone)));
+  assert.equal(new Set(dyes.map(s => s.col.slice(0,3).join())).size, 8);
+  for (const skin of dyes) for (const k of ['pos','nor','jnt','wgt','idx','flat']) assert.deepEqual(skin[k], original[k]);
+  assert.deepEqual(bytes, read('light/'));
+  for (const breakIt of [s => s.idx[0] = 65535, s => s.wgt[0]--, s => s.jnt[0] = 255,
+    s => s.bones[0].name = 'lost', s => s.bones[1].ibp[12] += .1]) {
+    const bad = unpack(bytes); breakIt(bad); assert.throws(() => checkPatch(pack(bad), live));
   }
 });

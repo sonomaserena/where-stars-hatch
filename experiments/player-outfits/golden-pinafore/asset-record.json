@@ -31,7 +31,7 @@
     },
     "geometry": {
       "status": "pass",
-      "note": "Open blockout. Blender 4.3.2 inspect_blend.py on plain cut.glb (embedded Python 3.13.5, standalone 3.12). Seven cloth components, five anatomical shells. No nonfinite points or zero-area faces. Open borders at panel seams, lining, leg holes and fibres. Static mesh only.",
+      "note": "Open blockout. Blender 4.3.2 inspect_blend.py on plain cut.glb (embedded Python 3.13.5, standalone 3.12). Seven cloth components, five anatomical shells. No nonfinite points or zero-area faces. Open borders at panel seams, lining, leg holes and fibres. Static mesh only. Final cut also passed Blender without nonfinite points or zero-area faces.",
       "evidence": [
         "experiments/player-outfits/golden-pinafore/make.py"
       ]
@@ -44,17 +44,44 @@
       ]
     },
     "runtime": {
-      "status": "pending",
-      "note": "",
-      "evidence": []
+      "status": "pass",
+      "note": "Hosted game-68e0944fbf. Chromium 375 × 547 touch. 18 Clothes test rows and zero game errors. All 10 directions, restored wool and matching shadows. GPU calls suppressed during control tests. Final bed-only fix checked in game-9840f3e2f7, see bed.jpg. Safari verdict pending.",
+      "evidence": [
+        "design/handoff-player.md",
+        "experiments/player-outfits/golden-pinafore/moving.jpg"
+      ]
     }
   },
-  "artifacts": {},
+  "artifacts": {
+    "master": {
+      "path": "assets/residents/player-outfit-golden-pinafore.glb",
+      "sha256": "9d5eeec175361646833f93c1514dd0e701bc1f25e87ed297872ed444ce2e51dd"
+    },
+    "runtime": {
+      "path": "assets/residents/light/player-outfit-golden-pinafore.glb",
+      "sha256": "b3f8220914e78874f86a0823db9f6ec7ddf2fd7b7c865f1b7b85dc7a08934683"
+    },
+    "shade": {
+      "path": "assets/residents/light/player-outfit-golden-pinafore-shade.bin",
+      "sha256": "37c0accefdad3a9daeac03ddb2234fc9c663c00fa719e5cfc919522b59aacbfb"
+    },
+    "skin": {
+      "path": "assets/residents/player-outfit-golden-pinafore-skin.bin",
+      "sha256": "9f5ec9d463931dcde4599ed80d5e6878cdff7acc50723c7c03ddc3f264538802"
+    },
+    "lightSkin": {
+      "path": "assets/residents/light/player-outfit-golden-pinafore-skin.bin",
+      "sha256": "9090fa1941763722f24cc40fa5c02ca4740f31206be219ff93858da926eb41dd"
+    }
+  },
   "checkpoints": [
-    "ee03be6c first open blockout. Subsequent plain.jpg and make.py checkpoint fixes the strap path, lining and wrist. Rebuild from source before using."
+    "ee03be6c first open blockout",
+    "d114c32e plain pattern and wrist transfer, rebuild with finish.sh"
   ],
   "failures": [
-    "First crop in the live garden: skin interrupted both straps over the shoulder. Adjust the path before decorating."
+    "The first hem showed above the settled quilt. See bed.jpg before and after the kit-specific lift.",
+    "First crop in the live garden: skin interrupted both straps over the shoulder. Adjust the path before decorating.",
+    "Sampling the recessed palm end copied the dark cuff shadow onto bare arms. Sample the outer palm for shading, retaining local weights. A fuller throat covers stray chin yarn without raising the neckline."
   ],
   "measurements": {
     "credits": 0,
@@ -62,7 +89,33 @@
     "repairAttempts": null
   },
   "visual": {
-    "status": "pending",
-    "conceptRevision": "CH-12 r01 and Golden Pinafore turnaround"
+    "status": "to try",
+    "conceptRevision": "CH-12 r01 and Golden Pinafore turnaround",
+    "materialRecipes": [
+      "Cloth felt",
+      "Thread",
+      "Wood",
+      "Loose wool",
+      "Skin felt"
+    ],
+    "textureMaps": [
+      "512 square Gold colour and normal",
+      "Shared skin tile"
+    ],
+    "uvScale": "0.30 rest units",
+    "bakeSettings": {
+      "positionBits": 13,
+      "normalBits": 8,
+      "webpQuality": 86
+    },
+    "seasonVariants": [],
+    "tintContract": "Skin only, from original bytes in YOU.TONE",
+    "lightingProfile": "Dry noon, garden",
+    "comparisonEvidence": [
+      "experiments/player-outfits/golden-pinafore/plain.jpg",
+      "experiments/player-outfits/golden-pinafore/beside-art.jpg",
+      "experiments/player-outfits/golden-pinafore/moving.jpg"
+    ],
+    "deviceMeasurements": null
   }
 }
