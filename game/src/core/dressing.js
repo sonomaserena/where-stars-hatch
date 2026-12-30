@@ -8,8 +8,8 @@ import { SKINS, HAIR, HAIR_COLOURS, OUTFITS, OUTFIT_KEYS } from './you.js';
 
 export const FACE = {
   brow: { arched: 'Arched', straight: 'Straight', thick: 'Thick', rounded: 'Soft rounded', angled: 'Sharply angled', tapered: 'Fine tapered' },
-  freckles: { none: 'None', dusting: 'Subtle cheek dusting', scatter: 'Existing scatter', bridge: 'Nose bridge', dense: 'Dense scatter' },
-  beautyMark: { none: 'None', underEye: 'Existing under-eye', cheek: 'Outer cheek', mouth: 'Near mouth' },
+  freckles: { none: 'None', dusting: 'Subtle cheek dusting', scatter: 'Scattered freckles', bridge: 'Nose bridge', dense: 'Dense scatter' },
+  beautyMark: { none: 'None', underEye: 'Under the eye', cheek: 'Outer cheek', mouth: 'Near mouth' },
 };
 export const BROWS = Object.keys(FACE.brow), NAME_LENGTH = 40;   // the birth page's own limit
 const keys = list => list.map(x => x.key);

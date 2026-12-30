@@ -1,6 +1,7 @@
 // The music has to survive an iPhone: sound only starts inside a finished touch, and a call or another app can take it away.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 let touching = false, made = null;
 const param = () => new Proxy({ value: 0 }, { get: (o, k) => (k in o ? o[k] : () => {}) });
@@ -57,3 +58,7 @@ test('Planet has music of its own to turn off, and what is left still plays on a
   const quiet = createAudio(); quiet.set('music', false); assert.equal(quiet.farMusic, false, 'until it is touched, it follows Music'); quiet.set('farMusic', true); assert.equal(quiet.farMusic, true); quiet.close(); if (was) Object.defineProperty(globalThis, 'navigator', was); else delete globalThis.navigator;
 });
 test('it stays quiet until something asks for sound', () => { made = null; const audio = createAudio(); touch(); assert.equal(made, null); audio.close(); });
+test('getting dressed has no music of its own yet, and nothing stands in for it (AUD-003)', () => {
+  const code = readFileSync(new URL('../src/platform/audio.js', import.meta.url), 'utf8'), cue = JSON.parse(readFileSync(new URL('../../design/audio-register.json', import.meta.url), 'utf8'));
+  assert.match(code, /if \(!on\.music \|\| mode === 'dressing'\) return;/); assert.match(JSON.stringify(cue).match(/\{[^{}]*AUD-003[^{}]*/)[0], /pending-verification/);
+});

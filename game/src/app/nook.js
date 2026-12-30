@@ -7,6 +7,7 @@ import { quatAxis, quatMul, basisQuat } from '../core/math.js';
 import { toWorld } from '../core/rooms.js';
 import { COTTAGE_FRAME } from '../core/world.js';
 import { redye } from '../render/felt-skin.js';
+import { reactionAt } from '../core/reactions.js';
 import { createSwap, together } from './swap.js';
 
 const COLLAR = [0, -0.03, -0.17];      // from the bone her head turns on
@@ -37,10 +38,22 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
   let yaw = 0, facing = 0, near = 0, close = 0, free = null, clock = 0;
   const say = (what, ...more) => tray[what]?.(...more), [ax, ay, az] = DRESSING.at, stand = toWorld(ax, ay, az), up = COTTAGE_FRAME.u;
   const inward = (() => { const a = DRESSING.toward * RAD, { r, f } = COTTAGE_FRAME; return basisQuat(up, r.map((x, i) => -x * Math.sin(a) - f[i] * Math.cos(a))); })();
+  // a pat of new hair, or a glance at a new sleeve (core/reactions.js). Anything else you do lets it go: the arm comes down quickly and the next waits for it
+  let doing = null, next = null; const GO = 0.18;
+  const rest = () => { next = null; if (doing) doing.left ??= GO; };
+  function react(was, now) { if (reduced()) return; const kind = was.outfit !== now.outfit && was.hair === now.hair ? 'glance' : was.hair !== now.hair || was.haircolour !== now.haircolour ? 'pat' : null; if (kind) next = { kind, style: now.hair, t: 0 }; }
+  function moment(dt) {
+    if (reduced()) return doing = next = null;
+    if (!doing) { doing = next; next = null; if (!doing) return null; }
+    doing.t += Math.min(dt, 0.1); if (doing.left != null) doing.left -= dt;
+    const f = doing.left <= 0 ? null : reactionAt(doing.kind, doing.t, doing.style); if (!f) { doing = null; return null; }
+    if (doing.left != null) { const k = doing.left / GO; f.k *= k; for (const x in f.head) f.head[x] *= k; }
+    return f;
+  }
   function step(dt) {
-    const { R, player, house } = made, still = reduced(), size = [innerWidth, innerHeight]; clock += dt;
+    const { R, player, house } = made, still = reduced(), size = [innerWidth, innerHeight], f = moment(dt); clock += dt;
     facing = still ? yaw : ease(facing, yaw, 9, dt); close = still ? near : ease(close, near, 6, dt);
-    player.set(stand, quatMul(quatAxis(up, facing), inward)); player.play('Idle', still ? 0 : 1); player.live(dt, { lively: !still, act: {} });
+    player.set(stand, quatMul(quatAxis(up, facing), inward)); player.play('Idle', still ? 0 : 1); player.live(dt, { lively: !still, act: f?.head || {} }); if (f) player.hold(f.arm, f.k);
     const s = dressingShot(size, free || undefined, close); R.setCamera(toWorld(...s.pos), toWorld(...s.target), up, s.fov, s.shift); R.under(player, true);
     house.step(dt, { hour: 'twilight', within: true, glow: 1, quiet: still }); scene.open(true); R.room.light(0.6); scene.light(house.lamps);
   }
@@ -66,9 +79,9 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
   // the saved look changes only once the doll has. Anything it has on that this build can't draw is left alone
   async function change(target, commit) {
     if (locked || phase !== 'dressing') return false;
-    wish = target; const how = await put(drawable(target, AVAILABLE), () => change(target, commit));
+    rest(); const before = swap.on; wish = target; const how = await put(drawable(target, AVAILABLE), () => change(target, commit));
     if (how === 'failed') wish = null; if (how !== 'on' || locked) return false;
-    wish = null; const kept = commit(); say('worn'); return kept;
+    wish = null; react(before, swap.on); const kept = commit(); say('worn'); return kept;
   }
   let wish = null; const now = () => wish || dressing.state.look;
   return {
@@ -78,7 +91,7 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
       show(state, look) { wanted = look; if (phase === 'shut') arrive(look); else if (phase === 'dressing' && !wish && !same(look)) put(look); },
       offer() { say('offer', true); }, problem(kind) { say('problem', kind, () => kind === 'save' && dressing.flush()); },
       // ready was kept: the two of them leave the window, and it holds still until the garden's here
-      hide() { say('offer', false); if (phase !== 'dressing') { if (phase === 'opening') { opening++; phase = 'shut'; } return; } phase = 'held'; scene.pair(false); near = 0; yaw = Math.round(facing / (2 * Math.PI)) * 2 * Math.PI; say('leaving'); },
+      hide() { say('offer', false); if (phase !== 'dressing') { if (phase === 'opening') { opening++; phase = 'shut'; } return; } phase = 'held'; rest(); scene.pair(false); near = 0; yaw = Math.round(facing / (2 * Math.PI)) * 2 * Math.PI; say('leaving'); },
     },
     /** part: whatever was chosen, one thing or several */
     choose(part) { const target = { ...now(), ...part }; return change(target, () => dressing.apply(target)); },
@@ -96,7 +109,7 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
     /** what the tray leaves of the screen, in its own pixels, or null for all of it */
     frame(rect) { free = rect; },
     /** The evening's ready to be drawn. Everything goes back as it was, once */
-    close() { if (phase === 'gone' || phase === 'shut') return; phase = 'gone'; opening++; scene?.dispose(); scene = null; made?.R.room.show(false); made = swap = null; shown(false); say('gone'); },
+    close() { if (phase === 'gone' || phase === 'shut') return; phase = 'gone'; doing = next = null; opening++; scene?.dispose(); scene = null; made?.R.room.show(false); made = swap = null; shown(false); say('gone'); },
     /** Where the label in the back of your collar is on the screen, or null while your back's not to us */
     collar() {
       if (phase !== 'dressing' || Math.cos(facing) > -0.7) return null;
@@ -111,6 +124,6 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
     },
     /** how far you've turned from facing us, from -π to π, and how close we are */
     get turned() { return Math.atan2(Math.sin(yaw), Math.cos(yaw)); }, get near() { return near; },
-    get up() { return phase === 'dressing' || phase === 'held'; }, get phase() { return phase; }, get lit() { return !!scene?.lit; }, get wearing() { return swap?.on; }, get waiting() { return !!swap?.waiting; }, tray,
+    get up() { return phase === 'dressing' || phase === 'held'; }, get phase() { return phase; }, get lit() { return !!scene?.lit; }, get wearing() { return swap?.on; }, get waiting() { return !!swap?.waiting; }, get doing() { return doing?.kind || null; }, tray,
   };
 }

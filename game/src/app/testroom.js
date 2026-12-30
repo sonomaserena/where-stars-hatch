@@ -1,4 +1,5 @@
 import { animals } from '../core/hearthspeech.js';
+import { createStore, localBackend } from '../core/save.js';
 import { FEATURES, needsRestart } from '../core/live-tests.js';
 import { testDrawer } from './test-drawer.js';
 // Only crossing the save boundary or starting a different scenario needs a new
@@ -15,7 +16,9 @@ export function openChoices() {
   const c = read('sessionStorage', OPEN);
   return c && typeof c === 'object' ? cleanChoices(c) : null;
 }
-export function leaveTestRoom() { try { sessionStorage.removeItem(OPEN); } catch {} }
+// the pretend garden that Getting dressed keeps in this tab. Your own is in the device's storage, which this never opens
+const forget = () => { if (HOST === 'web') try { createStore(localBackend(sessionStorage)).clear(); } catch {} };
+export function leaveTestRoom() { forget(); try { sessionStorage.removeItem(OPEN); } catch {} }
 
 export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, enter, live }) {
   if (!TEST_ROOM) return;
@@ -34,7 +37,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
   // choices that wait on another: a first evening has nobody waiting, a grown one's book is already full
   const dim = () => {
     const c = choices, off = { feeling: animals.includes(c.speaker), callAge: !animals.includes(c.speaker),
-      plots: !!c.planting, growth: !!c.planting, mood: ['egg', 'waking'].includes(c.age), move: !MOVES[c.family] || ['egg', 'waking'].includes(c.age), arrive: c.evening === 'first' || ['egg', 'waking'].includes(c.age), pages: c.age !== 'hatchling', habit: ['egg', 'waking', 'sleepy'].includes(c.age),
+      plots: !!c.planting, growth: !!c.planting, age: !!c.dressing, mood: ['egg', 'waking'].includes(c.age), move: !MOVES[c.family] || ['egg', 'waking'].includes(c.age), arrive: c.evening === 'first' || ['egg', 'waking'].includes(c.age), pages: c.age !== 'hatchling', habit: ['egg', 'waking', 'sleepy'].includes(c.age),
       evening: c.age === 'egg', light: c.age === 'waking', clock: c.age === 'waking', place: ['egg', 'waking'].includes(c.age) };
     for (const s of room.querySelectorAll('select[data-k]')) { s.disabled = !!off[s.dataset.k]; if (s.dataset.k === 'move') for (const o of s.options) o.hidden = o.disabled = !!o.value && !MOVES[c.family]?.includes(o.value); }
   };
@@ -68,7 +71,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
     try {
       sessionStorage.setItem(OPEN, JSON.stringify(now));
       sessionStorage.setItem(PREF, JSON.stringify(pref));
-      localStorage.setItem(LAST, JSON.stringify(now));
+      localStorage.setItem(LAST, JSON.stringify({ ...now, dressing: '' }));
     } catch { /* Live changes still work if the phone cannot remember them. */ }
   };
   async function launch(c, feature = null) {
@@ -79,10 +82,10 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
     const pref = read('sessionStorage', PREF) || {};
     try {
       sessionStorage.setItem(PREF, JSON.stringify(feature ?
-        { tab: feature.tab, feature: feature.id, step: 0 } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','you','faraway','bed'].includes(c.place) }));
+        { tab: feature.tab, feature: feature.id, step: 0, dress: pref.dress, dressSmall: pref.dressSmall } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','you','faraway','bed'].includes(c.place) }));
       sessionStorage.setItem(OPEN, JSON.stringify(c));
     } catch { go.disabled = false; show('This browser cannot remember your choices.'); return; }
-    try { localStorage.setItem(LAST, JSON.stringify(c)); } catch {}
+    forget(); try { localStorage.setItem(LAST, JSON.stringify({ ...c, dressing: '' })); } catch {}
     location.reload();
   }
   function advanced(c, key = 'place') {
@@ -119,7 +122,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
   $('testroom-leave').onclick = leave;
   if (now) {
     $('testroom-btn').hidden = true;
-    enter().then(() => {
+    enter({ launch, leave, pref: read('sessionStorage', PREF) || {}, remember: extra => { try { sessionStorage.setItem(PREF, JSON.stringify({ ...read('sessionStorage', PREF), ...extra })); } catch {} } }).then(() => {
       $('testroom-btn').hidden = false;
       drawer = testDrawer({ now, ...live, launch, advanced, leave, remember, pref: read('sessionStorage', PREF) || {}, note });
       live.ready(drawer);

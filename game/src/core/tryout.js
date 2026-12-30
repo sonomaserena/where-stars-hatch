@@ -16,6 +16,7 @@ import { expressions } from './expressions.mjs';
 import { MOST_STRANDS } from './nest.js';
 import { NEIGHBOURS } from './faraway.js';
 import { SKINS, HAIR, HAIR_COLOURS, OUTFITS } from './you.js';
+import { FACE as LOOKS_OF_FACE, readDressing } from './dressing.js';
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const COLOR = { fire: 'Peach', earth: 'Sage', air: 'Butter yellow', water: 'Lavender' };
@@ -38,6 +39,9 @@ export const CHOICES = {
   hair: ['Your hair', HAIR.map(h => [h.key, h.label])],
   haircolour: ['Your hair colour', HAIR_COLOURS.map(c => [c.key, c.label])],
   outfit: ['Your clothes', OUTFITS.map(o => [o.key, o.label])],
+  // the single page has no room for any of these
+  ...(typeof HOST === 'undefined' || HOST === 'web' ? { brow: ['Your brows', Object.entries(LOOKS_OF_FACE.brow)], freckles: ['Your freckles', Object.entries(LOOKS_OF_FACE.freckles)], beautyMark: ['Your beauty mark', Object.entries(LOOKS_OF_FACE.beautyMark)],
+    dressing: ['Getting dressed', [['', 'Go straight to the garden'], ['new', 'Just after the births'], ['half', 'Coming back half-way through'], ['older', 'A garden from before it']]] } : {}),
   pose: ['Your pose', [['', 'Whatever the moment brings'], ['Idle', 'Standing'], ['Walk', 'Walking in place'], ['Jog', 'Running in place'], ['Greeting', 'Waving'], ['Sit', 'Sitting down'], ['KneelDown', 'Kneeling down'], ['Plant', 'Planting']]],
   hands: ['Your hands', [['', 'Whatever the moment brings'], ['open', 'Open and empty'], ['hold', 'Holding an apple'], ['repeat', 'Closing and letting go, over and over']]],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
@@ -88,7 +92,7 @@ export const CHOICES = {
 export const LOOKS = ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot'];      // what makes one little one look different from another
 export const GROUPS = [
   ['Where and when', ['place', 'season', 'weather', 'light', 'clock', 'moon', 'evening']],
-  ['You', ['skin', 'hair', 'haircolour', 'outfit', 'pose', 'hands']],
+  ['You', ['skin', 'hair', 'haircolour', 'outfit', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['brow', 'freckles', 'beautyMark', 'dressing'] : []), 'pose', 'hands']],
   ['The little one', ['family', 'age', 'mood', 'move', 'arrive', 'pages', 'habit']],
   ['How it looks', LOOKS],
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
@@ -110,6 +114,7 @@ export function cleanChoices(c) {
 export const MOVES = { axolotl: ['cheer', 'rock', 'stretch'], bear: ['cheer', 'rock', 'stretch', 'paw', 'lounge'], fox: ['cheer', 'stretch', 'pounce', 'swish'] };   // who has moves of their own to choose
 export function settle(c) {
   const out = cleanChoices(c), own = ELEMENT_OF_FAMILY[out.family];
+  if (typeof HOST === 'undefined' || HOST === 'web') { if (out.dressing === 'older') { if (['egg', 'waking'].includes(out.age)) out.age = 'hatchling'; } else if (out.dressing) out.age = 'egg'; }      // you get dressed before the egg, except in a garden that had none of this
   if (out.move && !MOVES[out.family]?.includes(out.move)) out.move = '';
   if (out.coatA !== out.coatB || out.coatA === own) return { choices: out, note: '' };
   const kin = FAMILIES[out.coatA];
@@ -204,6 +209,10 @@ export function tryoutGarden(choices, settings = null) {
   if (settings) g.settings = { ...g.settings, ...settings };
   g.settings.festiveDecor = c.season === 'festival';
   g.birdsong.strands = Number(c.strands);
+  if (typeof HOST === 'undefined' || HOST === 'web') {
+    const { skin, hair, haircolour, outfit, brow, freckles, beautyMark } = c, look = { skin, hair, haircolour, outfit, brow, freckles, beautyMark, name: 'Rowan' };
+    if (c.dressing && c.dressing !== 'older') g.dressing = readDressing({ status: 'draft', look, ...(c.dressing === 'half' ? { tab: 'hair', page: 1 } : { tab: 'you', page: 0 }) });
+  }
   if (c.age === 'egg') return { garden: g, missed };
   const kin = inherit(charts), quirks = quirksOf(charts);
   if (c.habit) quirks.sort((x, y) => (y.kind === c.habit) - (x.kind === c.habit));   // the chosen one shows first

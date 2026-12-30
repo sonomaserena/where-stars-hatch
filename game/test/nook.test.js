@@ -107,14 +107,14 @@ test('hair and clothes go on together or not at all, then the dye, brows and fac
 });
 
 // the nook with a pretend room and doll, and the real rules behind it
-function room({ failing = false } = {}) {
+function room({ failing = false, still = true } = {}) {
   globalThis.innerWidth = 360; globalThis.innerHeight = 800;
-  const log = [], g = { birth: { a: { name: 'Rowan' } }, dressing: { status: 'draft', look: { ...LOOK, name: 'Rowan' }, tab: 'you', page: 0 } }, gates = {}, state = { failing, saves: true };
-  const piece = { wear: () => true, drop: () => log.push('dropped') }, player = { skinKey: 'brown', set() {}, play() {}, live() {}, readyHair: b => (gates[b] ||= later()).p.then(() => piece), readyOutfit: async () => piece, dyeHair() {}, applyFace() {}, retint() { log.push('skin'); } };
+  const log = [], g = { birth: { a: { name: 'Rowan' } }, dressing: { status: 'draft', look: { ...LOOK, name: 'Rowan' }, tab: 'you', page: 0 } }, gates = {}, state = { failing, saves: true, still };
+  const piece = { wear: () => true, drop: () => log.push('dropped') }, player = { skinKey: 'brown', set() {}, play() {}, live(dt, o) { state.act = o.act; }, hold(arm, k) { state.held = [Object.keys(arm)[0], k]; }, readyHair: b => (gates[b] ||= later()).p.then(() => piece), readyOutfit: async () => piece, dyeHair() {}, applyFace() {}, retint() { log.push('skin'); } };
   const scene = { lit: true, open() {}, light() {}, pair(on) { this.lit = on; log.push('pair ' + on); }, dispose: () => log.push('disposed') }, R = { nook: () => (log.push('scene'), scene), room: { show: on => log.push('room ' + on), light() {} }, air() {}, setCamera(...a) { log.shot = a; }, under() {} };
   let step = null; const tray = { problem: (k, again) => { log.push('problem ' + k); state.again = again; } };
-  const nook = createNook({ open: async () => { log.push('open'); if (state.failing) throw new Error('offline'); return { R, player, house: { step() {}, lamps: [] }, stars: ['#fff', '#eee'], fetchFile: async k => k, original: file('residents/player-scalp-skin.bin') }; }, draw: f => { step = f; }, reduced: () => true, shadows: async () => {}, tray });
-  const dressing = createDressing({ garden: () => g, save: () => ({ ok: state.saves }), lasting: () => true, begin: () => { log.push('begin'); return Promise.resolve(); }, view: nook.view, win: {}, doc: null }); nook.serve(dressing); return { nook, dressing, g, log, gates, state, step: () => step(1 / 60) };
+  const nook = createNook({ open: async () => { log.push('open'); if (state.failing) throw new Error('offline'); return { R, player, house: { step() {}, lamps: [] }, stars: ['#fff', '#eee'], fetchFile: async k => k, original: file('residents/player-scalp-skin.bin') }; }, draw: f => { step = f; }, reduced: () => state.still, shadows: async () => {}, tray });
+  const dressing = createDressing({ garden: () => g, save: () => ({ ok: state.saves }), lasting: () => true, begin: () => { log.push('begin'); return Promise.resolve(); }, view: nook.view, win: {}, doc: null }); nook.serve(dressing); return { nook, dressing, g, log, gates, state, step: (dt = 1 / 60) => { state.held = null; step(dt); return state.held; } };
 }
 const beat = () => new Promise(r => setTimeout(r, 5));
 test('I’m ready, pressed twice in the middle of a change: one evening, in the last whole look', async () => {
@@ -138,11 +138,11 @@ test('Surprise me and then Undo bring back the same look, saved both times', asy
   assert.ok(await nook.surprise(() => 0.5)); assert.notDeepEqual(g.dressing.look, was); assert.ok(await nook.undo()); assert.deepEqual(g.dressing.look, was);
 });
 
-test('players aren’t sent here yet: only the Test room’s own address opens it', () => {
+test('players aren’t sent here yet: only the Test room opens it, and its garden is never the real one', () => {
   for (const q of ['', '?snap=hair', '?dressing=1', '?snap=outfit']) assert.equal(dressingSnapshot(q), null);
   const { dressing, choices } = dressingSnapshot('?snap=dressing&hair=afro&skin=deep&brow=thick&freckles=1'); assert.deepEqual(readDressing(dressing), dressing); assert.deepEqual([dressing.look.hair, dressing.look.freckles, dressing.look.beautyMark, choices.age], ['afro', 'scatter', 'none', 'egg']); assert.throws(() => dressingSnapshot('?snap=dressing&brow=bushy'));
   const main = readFileSync(new URL('../src/app/main.js', import.meta.url), 'utf8');
-  assert.match(main, /const nookShot = TEST_ROOM && HOST === 'web' && !snapshot && dressingSnapshot\(/); assert.match(main, /const nook = HOST === 'web' && nookShot \? createNook/); assert.match(main, /view: nook\?\.view/);
+  assert.match(main, /const nookShot = TEST_ROOM && HOST === 'web' && !snapshot && dressingSnapshot\(/); assert.match(main, /const rehearsing = HOST === 'web' && !nookShot && TRY\?\.dressing;/); assert.match(main, /dressUp = HOST === 'web' && \(nookShot \|\| dressTest\);/); assert.match(main, /const nook = HOST === 'web' && dressUp \? createNook/); assert.match(main, /const store = TRY \? createStore\(rehearsing \? localBackend\(globalThis\.sessionStorage\) : null\) : ownStore;/); assert.match(main, /view: nook\?\.view/);
   assert.equal(main.match(/R\.start\(/g).length, 1); assert.equal(main.match(/= createRenderer\(/g).length, 1);
 });
 
@@ -198,4 +198,19 @@ test('a copy taken after a failed save has the look that wasn’t kept', async (
   await nook.choose({ skin: 'deep', name: 'Pip' }); assert.equal(g.dressing.look.name, 'Rowan'); assert.ok(dressing.unsaved);
   assert.deepEqual([dressing.copy.dressing.look.skin, dressing.copy.dressing.look.name, dressing.copy.birth], ['deep', 'Pip', g.birth]);
   state.saves = true; assert.ok(state.again()); assert.equal(g.dressing.look.name, 'Pip'); assert.ok(!dressing.unsaved);
+});
+
+test('new hair or dye is patted, new clothes are glanced at, and a skin or a face is neither (2.17 D)', async () => {
+  const { nook, dressing, gates, step, state } = room({ still: false }); (gates['player-hair-afro'] = later()).ok(); dressing.enter('return'); await beat();
+  const after = async part => { assert.ok(await nook.choose(part)); step(0.05); const kind = nook.doing; let seen = null; for (let i = 0; i < 60; i++) seen = step(0.05) || seen; assert.equal(nook.doing, null, 'never ended'); assert.deepEqual(state.act, {}); return [kind, seen?.[0]]; };
+  assert.deepEqual(await after({ hair: 'afro' }), ['pat', 'UpperArm.R']); assert.deepEqual(await after({ haircolour: 'auburn' }), ['pat', 'UpperArm.R']); assert.deepEqual(await after({ outfit: 'star-hoodie' }), ['glance', 'UpperArm.L']);
+  for (const part of [{ skin: 'deep' }, { brow: 'thick' }, { freckles: 'dense' }, { beautyMark: 'cheek' }]) assert.deepEqual(await after(part), [null, undefined]);
+});
+test('a change lets go of the pat before the next, a failed one starts nothing, and Reduce Motion has neither', async () => {
+  const quiet = console.error; console.error = () => {}; const { nook, dressing, gates, step, state } = room({ still: false }); dressing.enter('return'); await beat();
+  await nook.choose({ haircolour: 'auburn' }); for (let i = 0; i < 16; i++) step(0.05); assert.equal(state.held[1], 1);
+  const slow = nook.choose({ hair: 'afro' }); await beat(); step(0.05); assert.ok(state.held[1] < 1 && state.held[1] > 0, 'it jumped'); for (let i = 0; i < 4; i++) step(0.05); assert.equal(nook.doing, null);
+  gates['player-hair-afro'].no(new Error('offline')); assert.equal(await slow, false); assert.equal(step(0.05), null); assert.equal(nook.wearing.hair, 'buns'); console.error = quiet;
+  await nook.choose({ outfit: 'star-hoodie' }); for (let i = 0; i < 10; i++) step(0.05); assert.equal(nook.doing, 'glance'); state.still = true; assert.equal(step(0.05), null); assert.equal(nook.doing, null); assert.deepEqual(state.act, {});
+  await nook.choose({ outfit: 'default' }); assert.equal(step(0.05), null);
 });

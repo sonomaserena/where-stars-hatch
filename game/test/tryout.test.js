@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHOICES, GROUPS, LOOKS, cleanChoices, settle, shuffleLooks, chartsFor, looksOf, choicesFrom, dateFor, tryoutGarden, HOUR } from '../src/core/tryout.js';
-import { validate } from '../src/core/save.js';
+import { validate, encode, decode } from '../src/core/save.js';
 import { createGame } from '../src/core/game.js';
 import { stageOf } from '../src/core/growth.js';
 import { moonTonight, season } from '../src/core/sky.js';
@@ -79,4 +79,12 @@ test('hair and its colour are chosen apart from each other and your skin, start 
   for (const [hair] of CHOICES.hair[1]) for (const [haircolour] of CHOICES.haircolour[1]) { const c = cleanChoices({ hair, haircolour, skin: 'deep' }); assert.deepEqual([c.hair, c.haircolour, c.skin], [hair, haircolour, 'deep']); assert.deepEqual(shuffleLooks(c).hair, hair); }
   assert.deepEqual([cleanChoices({ hair: 'gone', haircolour: 3 }).hair, cleanChoices({}).haircolour], ['buns', 'honey']);
   assert.deepEqual(tryoutGarden({ hair: 'afro', haircolour: 'dark-brown' }).garden, tryoutGarden({}).garden);
+});
+test('Getting dressed starts from a pretend garden that saves and opens again', () => {
+  for (const [kind, tab, page] of [['new', 'you', 0], ['half', 'hair', 1], ['older']]) {
+    const c = settle(cleanChoices({ dressing: kind, freckles: 'dense', brow: 'thick' })).choices, g = tryoutGarden(c).garden, kept = decode(encode(g)); assert.ok(kept.ok);
+    if (tab) { assert.equal(c.age, 'egg'); assert.deepEqual([g.dressing.status, g.dressing.tab, g.dressing.page, g.dressing.look.freckles, g.dressing.look.name], ['draft', tab, page, 'dense', 'Rowan']); assert.deepEqual(kept.data.dressing, g.dressing); } else { assert.notEqual(c.age, 'egg'); assert.equal(g.dressing, undefined); }
+    assert.ok(g.pretend);
+  }
+  assert.equal(cleanChoices({}).dressing, '');
 });

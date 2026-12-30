@@ -1,10 +1,41 @@
 // What's waiting for the founder, newest first. Each goes once she accepts it. The permanent choices stay in tryout.
-import { LOOKS, MOVES, CHOICES } from './tryout.js';
+import { LOOKS, MOVES, CHOICES, cleanChoices } from './tryout.js';
 
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
 
-export const FEATURES = [];
+// Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
+const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
+export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'getting-dressed', title: 'Getting dressed', tab: 'You', start: cleanChoices({ ...deep, dressing: 'new', age: 'egg' }),
+  dress: [
+    { title: 'Deep skin, Natural black, thick brows, Nose bridge. Does each one read, close and turned?', look: deep, near: 1 },
+    { title: 'Now Fine tapered brows, Dense scatter and the outer cheek. Easy to tell from the last?', look: { ...deep, brow: 'tapered', freckles: 'dense', beautyMark: 'cheek' }, near: 1 },
+    { title: 'No freckles and no mark. Then tap all eight skins. Does the tick always match you?', look: { ...deep, brow: 'arched', freckles: 'none', beautyMark: 'none' }, near: 1 },
+    { title: 'The Afro and the hoodie. Does your hand pat your hair without sinking in?', look: { hair: 'afro', outfit: 'star-hoodie' }, near: 0 },
+    { title: 'Two buns. The same pat, then try a new dye.', look: { hair: 'buns', haircolour: 'auburn' }, near: 0 },
+    { title: 'Try on any clothes. A glance at the sleeve, and nothing if Reduce Motion is on.', look: { outfit: 'golden-pinafore' }, near: 0 },
+    { title: 'Drag, pinch, Closer and Turn. Then change your name with the keyboard up.' },
+    { title: 'Surprise me, fast, a few times. Then Undo. Tick and doll should agree.' },
+    { title: 'Turn the phone. Try larger text, page zoom and VoiceOver. Anything cut off?' },
+    { title: 'Reload the page. The same look, on the same page?' },
+    { title: 'Compare → Make the next save fail, and change something. Does Save a copy reach Files?' },
+    { title: 'Compare → Time the changes. Copy me the report.' },
+    { title: 'I’m ready. The stars leave the window, then the egg. Compare → Start again also lets you press it straight away.' },
+  ],
+  older: [{ title: 'A garden from before this. Is the offer plain beside Return to garden? Try yes, then start again and just press Return to garden.' }],
+  steps: [
+    { title: 'Did the two stars come together as the egg, just once?', patch: {}, play: true },
+    { title: 'Once it’s hatched: are you in the look you chose, face and all?', patch: {}, view: 'Body' },
+    { title: 'Last, start Getting dressed again. Under Compare, choose Start again, an older garden.', patch: {} },
+  ],
+}] : [];
+/** Looks to put side by side while you're dressing, any time. */
+export const COMPARE = typeof HOST === 'undefined' || HOST === 'web' ? [
+  ['Nose bridge, on Deep', { ...deep }, 1], ['Dense scatter, on Deep', { ...deep, freckles: 'dense' }, 1], ['Thick brows, on Deep', { ...deep, freckles: 'none', beautyMark: 'none' }, 1], ['Fine tapered brows, on Deep', { ...deep, brow: 'tapered', freckles: 'none', beautyMark: 'none' }, 1],
+  ['Nothing on the face', { freckles: 'none', beautyMark: 'none' }, 1], ['Under the eye', { beautyMark: 'underEye' }, 1], ['Outer cheek', { beautyMark: 'cheek' }, 1], ['Near mouth', { beautyMark: 'mouth' }, 1],
+  ['Afro and hoodie', { hair: 'afro', outfit: 'star-hoodie' }, 0], ['Two buns and jumper', { hair: 'buns', outfit: 'default' }, 0], ['Long straight and cardigan', { hair: 'straight', outfit: 'embroidered-cardigan' }, 0],
+] : [];
 export const FOLK = {
   juniper: ['Juniper', 'orchard', 'juniperface'], gardener: ['Gardener', 'moongarden', 'gardenerface'],
   angler: ['Angler', 'dock'], frog: ['Pond frog', 'dock'], bird: ['Mrs. Birdsong', 'hill'], button: ['Button', 'hill'],
@@ -12,7 +43,7 @@ export const FOLK = {
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
 export const ANIMAL = ['family', 'age', ...LOOKS];
 export const NATURAL = Object.fromEntries(['hands', 'pose', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
-const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
+const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
   if (!before) return true;
   const ordinary = c => ['hatchling', 'budling'].includes(c.age);

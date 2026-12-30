@@ -26,7 +26,7 @@ async function open(size, query = '') {
   const context = await browser.newContext({ viewport: { width: size[0], height: size[1] }, hasTouch: true, reducedMotion: 'reduce' }), page = await context.newPage();
   page.on('pageerror', e => problems.push(`${size} ${query}: ${e.message}`));
   await page.route('**/*', r => { const p = new URL(r.request().url()).pathname; return p === '/' ? r.fulfill({ contentType: 'text/html', body: html }) : p === '/check.js' ? r.fulfill({ contentType: 'text/javascript', body: js }) : p === '/skin.bin' ? r.fulfill({ body: skin }) : r.fulfill({ status: 404 }); });
-  await page.goto('http://tray.test/?' + query); if (!/legacy|shut/.test(query)) await page.waitForFunction(() => window.state?.free);
+  await page.goto('http://tray.test/?' + query); await page.waitForFunction(free => free ? window.state?.free : window.state, !/legacy|shut/.test(query));
   return page;
 }
 const tap = (page, name, role = 'button') => page.getByRole(role, { name, exact: true }).click(), look = page => page.evaluate(() => dressing.state.look);
@@ -44,21 +44,23 @@ await Promise.all(sizes.map(async ([w, h, query = '']) => {
 }));
 { // every choice, by tap and then by keyboard, and nothing else moves
   const page = await open([390, 844]); let n = 0;
+  // every tick on the page is what's on the doll, never what was only asked for
+  const honest = async when => assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#tray .choice[aria-checked=true]')].filter(b => !Object.values(nook.wearing).includes(b.dataset.key)).map(b => b.dataset.key)), [], 'a tick without the thing itself, after ' + when);
   for (const tab of ['You', 'Hair', 'Clothes']) { await tap(page, tab, 'tab'); for (;;) {
-    for (const key of await page.$$eval('#tray .choice', l => l.map(b => b.dataset.key))) { await page.click(`#tray .choice[data-key="${key}"]`); await page.waitForSelector(`#tray .choice[data-key="${key}"][aria-checked=true]`); n++; }
+    for (const key of await page.$$eval('#tray .choice', l => l.map(b => b.dataset.key))) { await page.click(`#tray .choice[data-key="${key}"]`); await page.waitForSelector(`#tray .choice[data-key="${key}"][aria-checked=true]`); await honest('a tap on ' + key); n++; }
     const next = page.locator('#tray .turner > button').last(); if (await next.getAttribute('aria-disabled') === 'true') break; await next.click(); } }
   assert.equal(n, 8 + 6 + 5 + 4 + 13 + 9 + 7); assert.equal((await look(page)).name, 'Wren');
   await page.locator('#tray-clothes').focus(); await page.keyboard.press('ArrowRight'); assert.equal(await page.evaluate(() => document.activeElement.id), 'tray-you');
   for (;;) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement.classList.contains('choice'))) break; } await page.keyboard.press('Home'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter'); await page.waitForFunction(() => dressing.state.look.skin === 'light');
   const order = []; for (let i = 0; i < 8; i++) { await page.keyboard.press('Tab'); order.push(await page.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent)); }
   assert.deepEqual(order.map(x => x.replace(/ · .*/, '')), ['Show the back', 'Turn left', 'Closer', 'Turn right', 'Your name', 'Undo', 'Surprise me', 'I’m ready']);
-  await tap(page, 'Undo'); await page.waitForFunction(() => dressing.state.look.skin !== 'light'); assert.equal(await page.getByRole('button', { name: 'Undo', exact: true }).getAttribute('aria-disabled'), 'true');
+  await tap(page, 'Undo'); await page.waitForFunction(() => dressing.state.look.skin !== 'light'); assert.equal(await page.getByRole('button', { name: 'Undo', exact: true }).getAttribute('aria-disabled'), 'true'); await honest('Undo');
   await page.evaluate(() => nook.choose({ skin: 'light-medium' })); assert.equal(await page.getAttribute('#tray .choice[aria-checked=true]', 'data-key'), 'light-medium', 'the tick lagged behind');
   // turning the page while hair is on its way keeps the hair, and the tick waits for it
   await tap(page, 'Hair', 'tab'); await page.evaluate(() => { state.slow = 400; }); await page.click('#tray .choice[data-key=afro]'); assert.equal(await page.getAttribute('#tray .choice[data-key=afro]', 'aria-checked'), 'false');
-  await page.getByRole('button', { name: /^Next/ }).click(); await page.waitForFunction(() => dressing.state.look.hair === 'afro');
+  await page.getByRole('button', { name: /^Next/ }).click(); await page.waitForFunction(() => dressing.state.look.hair === 'afro'); await honest('a page turned while hair loads');
   // one that can't be had
-  await page.evaluate(() => { state.slow = 0; state.fail = true; }); await page.click('#tray .choice >> nth=0'); await page.locator('#tray .word p', { hasText: 'That one didn’t come' }).waitFor(); assert.equal((await look(page)).hair, 'afro'); await page.evaluate(() => { state.fail = false; }); await tap(page, 'Try again'); await page.waitForFunction(() => dressing.state.look.hair !== 'afro'); assert.equal(await page.locator('#tray .word').isVisible(), false);
+  await page.evaluate(() => { state.slow = 0; state.fail = true; }); await page.click('#tray .choice >> nth=0'); await page.locator('#tray .word p', { hasText: 'That one didn’t come' }).waitFor(); assert.equal((await look(page)).hair, 'afro'); await honest('one that didn’t come'); await page.evaluate(() => { state.fail = false; }); await tap(page, 'Try again'); await page.waitForFunction(() => dressing.state.look.hair !== 'afro'); assert.equal(await page.locator('#tray .word').isVisible(), false);
   // your name: blank, cancelled, kept, and long
   const kept = await look(page); await page.click('#tray .label'); await page.fill('#tray-name', '  '); await tap(page, 'Save'); assert.match(await page.textContent('#tray-wrong'), /stay Wren/); await page.keyboard.press('Escape'); assert.equal((await look(page)).name, 'Wren'); assert.ok(await page.evaluate(() => document.activeElement.classList.contains('label')));
   await page.click('#tray .label'); await page.fill('#tray-name', ' <b>Pip</b> '); await page.keyboard.press('Enter'); await page.waitForFunction(() => dressing.state.look.name === '<b>Pip</b>'); assert.deepEqual({ ...await look(page), name: 'Wren' }, kept); assert.equal(await page.locator('#tray .label b b').count(), 0);

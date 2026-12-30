@@ -466,7 +466,7 @@ export function createRenderer(canvas, { lost } = {}) {
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
       doll.retint = skin.retint; let dyed = hairDye; doll.dyeHair = c => dyeHair(DYES, e, dyed = c);
-      if (HOST === 'web' && wardrobe) { let put; doll.applyFace = (look, tone, bytes) => (put ||= playerFace(app, e, skin, acts))(look, tone, bytes); }
+      if (HOST === 'web' && wardrobe) { let put; doll.root = e; doll.applyFace = (look, tone, bytes) => (put ||= playerFace(app, e, skin, acts))(look, tone, bytes); }
       const cast = doll.shadows; doll.shadows = want => { cast(want); for (const l of shades) l.settle(); };
       /** own, style, clothes: the shapes for the body, for a style of hair made on its own and for a change of clothes. False if one was made for another model, and nothing changes */
       doll.shadeWith = (own, style, clothes) => {

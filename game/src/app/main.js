@@ -55,6 +55,7 @@ import { testCamera } from './test-camera.js';
 import { treesInTheWay } from '../core/foliage.js';
 import { ANIMAL, SPEED_CHECK } from '../core/live-tests.js';
 import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
+import { dressingDrawer } from './test-drawer.js';
 import { growing } from '../core/moonGarden.js';
 import { toolAt, TOOLS } from '../core/gardener.js';
 import { HOLDS } from '../core/juniper.js';
@@ -100,10 +101,15 @@ const speed = (() => {
 const TRY = (snapshot || nookShot)?.choices || (speed ? { ...speedChoices, outfit: YOU.outfitOf(speed.outfit).key } : openChoices()), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed && !snapshot && !nookShot ? ownStore.load().data : null;
 const testLens = TRY && testCamera();
 let liveDrawer, changeDye, changeHair;
-const store = TRY ? createStore(null) : ownStore;
+const rehearsing = HOST === 'web' && !nookShot && TRY?.dressing;
+const store = TRY ? createStore(rehearsing ? localBackend(globalThis.sessionStorage) : null) : ownStore;
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
 if (nookShot) pretend.garden.dressing = nookShot.dressing;
-let loaded = TRY ? { data: pretend.garden, status: 'pretend' } : store.load();
+// The Test room's Getting dressed: the real way in and the real saving, with a pretend garden kept in this tab alone, so a reload comes back to it
+const dressTest = rehearsing ? { trouble: {}, starts: 0 } : null, dressUp = HOST === 'web' && (nookShot || dressTest);
+if (dressTest) dressTest.begun = new Promise((ok, no) => Object.assign(dressTest, { ok, no }));
+const resumed = dressTest && store.load().data;
+let loaded = TRY ? { data: resumed || pretend.garden, status: 'pretend' } : store.load();
 let garden = loaded.data;
 function playCall(name, opts = {}, animal = garden?.hatched) {
   if (name === 'trill') audio.play(animal?.family || 'bunny', { ...opts, stage: animal?.stage });
@@ -169,7 +175,7 @@ const mossReady = later(first, [assetOf(filesOf(TEXTILES.MAT_MOSS_TERRAIN)[0])])
 const canPlant = () => liveBed && !!parts.moonGarden && !!parts.player?.clips?.includes('Plant');
 const liveBed = !TRY || !!TRY.planting;
 // Who the player is: what the Test room says, or the look this garden's player chose (2.17). Null for a garden without one, which keeps what it has always had
-const lookFor = g => { const look = (!TRY || nookShot) && readLook(g); return look ? drawable(look) : TRY && !nookShot ? TRY : null; };
+const lookFor = g => { const look = (!TRY || dressUp) && readLook(g); return look ? drawable(look) : TRY && !nookShot ? TRY : null; };
 const playerNow = look => Promise.all(YOU.filesFor(look?.hair).map(fetchFile)).then(bytes => {
   mark('playerFiles');
   const [model, grain, js, wasm, skin, hair] = bytes;
@@ -204,14 +210,20 @@ $('return').onclick = () => {
   births.open({ mode: 'existing', onLater: () => dressing.enter('later'), onDone: r => { dressing.enter('born', { saved: withBirths(garden, r).ok }); } });
 };
 // getting dressed comes between the births and the egg (D-163). Players have no view of it until it can be played all the way through, and without one this only begins the evening
-const tray = HOST === 'web' && nookShot ? createTray({ words: () => wordSize(TRY?.words), exportCopy: g => { const text = store.exportText(g); return handOver(text).then(ok => ok ? '' : text); } }) : undefined;
-const nook = HOST === 'web' && nookShot ? createNook({ open: openNook, draw: drawWith, reduced: () => reduced(), shadows: () => lightShadows(), mark, tray, shown(on) {
+const tray = HOST === 'web' && dressUp ? createTray({ words: () => wordSize(TRY?.words), exportCopy: g => { const text = store.exportText(g); return handOver(text).then(ok => ok ? '' : text); } }) : undefined;
+const nook = HOST === 'web' && dressUp ? createNook({ open: openNook, draw: drawWith, reduced: () => reduced(), shadows: () => lightShadows(), mark, tray, shown(on) {
   // the garden's own buttons wait their turn
   if (on) { const style = document.createElement('style'); style.textContent = '#game.dressing > :not(#scene, #fade, #error) { visibility: hidden }'; document.head.append(style); $('title').hidden = true; }
   $('game').classList.toggle('dressing', on);
 } }) : null;
-const dressing = createDressing({ garden: () => garden, save: keepGarden, lasting: () => store.persistent || !!TRY, begin, view: nook?.view, pretend: !!TRY, scenario: !!nook });
+const dressing = createDressing({ garden: () => garden, save: keepGarden, lasting: () => store.persistent || !!TRY, begin: HOST === 'web' && dressTest ? beginOnce : begin, view: nook?.view, pretend: !!TRY, scenario: !!nook });
 nook?.serve(dressing); tray?.serve(nook, dressing);
+// counts the evenings that start, and tells the Test room what you came out wearing
+function beginOnce(g) {
+  dressTest.starts++; const from = performance.now(), look = readLook(g), evening = begin(g);
+  if (look) { const { name, ...on } = drawable(look); Object.assign(TRY, on); }
+  evening.then(() => { dressTest.took = performance.now() - from; dressTest.ok(); }, dressTest.no); return evening;
+}
 function withBirths(g, r, fresh) {
   g.birth = r.birth; g.charts = r.charts; g.birthSync = r.birthSync;
   if (fresh) dressing.prepare(g);
@@ -265,17 +277,17 @@ async function makeScene(look) {
       try { await you.wearOutfit(YOU.outfitOf(look.outfit), fetchFile); mark('outfitReady'); }
       catch (error) { if (snapshot || nook) throw error; console.error(error); if (TRY) TRY.outfit = 'default'; }      // her own clothes are still on her
     }
-    if (HOST === 'web' && look && look !== TRY) you.applyFace(look, tone, original);
+    if (HOST === 'web' && look && (look !== TRY || plainFace(TRY) === false)) you.applyFace(look, tone, original);
     if (TRY) {
       // Always dye the original. A swatch might also have been tapped while the body was arriving.
       changeDye = key => {
         const next = YOU.toneOf(key);
         you.retint(redye(original, YOU.TONE, next), next); you.skinKey = key;
       };
-      if (!nookShot && YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
+      if (!dressUp && YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
       changeHair = key => you.dyeHair(YOU.hairColourOf(key));
     }
-    if (nook) parts.asMade = original;      // every other skin is dyed from this while you're choosing
+    if (HOST === 'web' && (nook || TRY)) parts.asMade = original;      // every other skin is dyed from this while you're choosing
     you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); you.grips = {}; parts.player = you; mark('playerReady'); lightShadows().catch(e => { if (snapshot) window.snapshotFailed = true; console.error(e); });
   } catch (error) { you?.show(false); you?.entity.destroy(); throw error; } finally { spent(files); }
 }
@@ -1460,12 +1472,13 @@ const furnishHouse = async (h, files) => {
 };
 /** For getting dressed: the same renderer, player and cottage the evening goes on to use. Safe to ask again after any of it fails */
 async function openNook(look) {
+  audio.mode('dressing');
   graphics?.start(); started = true;
   $('births').hidden = $('start').hidden = true; $('loading').hidden = false; $('loading-text').textContent = 'Getting dressed…';
   await openScene(look);
   const h = parts.cottage || await raiseCottage(await cottageReady || await Promise.all(cottageFiles().map(fetchFile)));
   await furnishRooms(h); R.room.include(parts.player.entity);
-  return { R, player: parts.player, house: h, stars: inherit(garden.charts).colours, fetchFile, original: parts.asMade };
+  return { R, player: parts.player, house: h, stars: inherit(garden.charts).colours, fetchFile: dressTest ? async k => { if (dressTest.trouble.change) { dressTest.trouble.change = false; throw new Error('pretend: it didn’t come'); } return fetchFile(k); } : fetchFile, original: parts.asMade };
 }
 async function enterCottage({ with: together = true } = {}) {
   if (moving || indoors) return; moving = true; dropStick();
@@ -1561,7 +1574,8 @@ function noteEvening() {
 }
 // on this device, and nothing more: no note of the evening, and no account copy
 function keepGarden(g) {
-  if (TRY) return { ok: true };
+  if (TRY && !(HOST === 'web' && dressTest)) return { ok: true };
+  if (HOST === 'web' && dressTest?.trouble.save) { dressTest.trouble.save = false; return { ok: false, error: 'pretend' }; }
   const r = store.save(g);
   if (r.ok) saves.ok++; else saves.failed++;
   return r;
@@ -2060,6 +2074,8 @@ async function lightShadows() {
     }
   }
 }
+// a face with nothing chosen for it is left the way she was made
+const plainFace = c => c.brow === 'arched' && c.freckles === 'none' && c.beautyMark === 'none';
 async function applyTrial(next, place) {
   if (!TRY || !game.rehearse || spot.open || far?.up || moving) throw new Error('Come back to the garden first.');
   const changes = Object.keys(next).filter(k => next[k] !== TRY[k]);
@@ -2102,6 +2118,7 @@ async function applyTrial(next, place) {
   }
   // A checklist step can change both. Keep the previous dye until the outfit commits.
   if (changes.includes('skin')) changeDye?.(next.skin);
+  if (HOST === 'web' && (['brow', 'freckles', 'beautyMark'].some(k => changes.includes(k)) || changes.includes('skin') && !plainFace(next))) parts.player.applyFace(next, YOU.toneOf(next.skin), parts.asMade);
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
   Object.assign(TRY, next);
@@ -2109,6 +2126,10 @@ async function applyTrial(next, place) {
   return message;
 }
 
+function dressNote() {
+  const you = parts.player, look = readLook(garden), same = !look || you.style === look.hair && (you.dressed || 'default') === look.outfit && you.skinKey === look.skin;
+  return `${dressTest.starts === 1 ? 'One evening' : dressTest.starts + ' evenings'} started, ${(dressTest.took / 1000).toFixed(1)} s after I’m ready. ${same ? 'You’re in the look you chose.' : 'This isn’t the look you chose.'}`;
+}
 if (nookShot) {      // the address can ask to start turned (in degrees) or close
   const at = setInterval(() => { if (nook.phase === 'opening') return; clearInterval(at); nook.turn(nookShot.turn * Math.PI / 180); nook.look(nookShot.close); }, 50);
   dressing.enter('return');
@@ -2136,9 +2157,15 @@ else setUpTestRoom({
   },
   listen: (key, mood, stage) => audio.listen(key, { mood, stage }),
   now: TRY, ownGarden: () => (TRY ? own : garden),
-  note: () => (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : ''),
+  note: () => dressTest?.starts ? dressNote() : (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : ''),
   beforeLeaving: async () => { if (TRY || !garden || !started) return; writeSave(); await Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]); },
-  enter: async () => {
+  enter: async room => {
+    if (HOST === 'web' && dressTest) {
+      const bar = dressingDrawer({ ...room, kind: TRY.dressing, nook, dressing, trouble: dressTest.trouble, facts: () => ({ opened: T.nookReady, ...R.memory(), draws: R.stats().drawCalls, errors: errors.length }) });
+      if (TRY.dressing !== 'older' || garden.dressing) dressing.enter('return');
+      try { await dressTest.begun; } catch (err) { leaveTestRoom(); throw err; } finally { bar.gone(); }
+      return;
+    }
     try { await begin(garden); } catch (err) { leaveTestRoom(); throw err; }   // the next opening is the founder's own garden
     // after the evening's own first hint has had its turn
     if (TRY.habit && ['hatchling', 'budling'].includes(TRY.age)) setTimeout(showHabit, 7000);

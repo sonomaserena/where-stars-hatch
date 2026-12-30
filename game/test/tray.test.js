@@ -55,7 +55,7 @@ test('a spot in the nook is found on the screen, wherever the tray leaves you', 
 
 test('only the hosted Test room has the tray, and its pictures stay small', () => {
   const main = read('src/app/main.js');
-  assert.match(main, /const tray = HOST === 'web' && nookShot \? createTray\(/);
+  assert.match(main, /const tray = HOST === 'web' && dressUp \? createTray\(/);
   const files = readdirSync(new URL('../assets/dressing/', import.meta.url)), want = [...AVAILABLE.hair.flatMap(k => [`hair-${k}-front.webp`, `hair-${k}-back.webp`]), ...AVAILABLE.outfit.map(k => `outfit-${k}-front.webp`)];
   assert.deepEqual(files.sort(), want.sort());
   assert.ok(files.reduce((n, f) => n + statSync(new URL('../assets/dressing/' + f, import.meta.url)).size, 0) <= 512 * 1024);

@@ -156,7 +156,7 @@ export function createAudio() {
     if (ctx) ambTick(t0());
     if (!ctx) return;
     const now = t0(); if (mode === 'faraway') return faraway(now);
-    if (!on.music) return;
+    if (!on.music || mode === 'dressing') return;
     if (mode === 'lullaby') return lullaby(now);
     if (now >= nextChord) {
       const c = CHORDS[chord % CHORDS.length]; chord++;
@@ -293,10 +293,12 @@ export function createAudio() {
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? LOUD : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
     night(k) { night = Math.max(0, Math.min(1, k)); },
-    // 'lullaby' (title, births, egg), 'garden' (the evening's pads and plucks) or 'faraway' (Planet: music of its own, over the hush of space)
+    // 'lullaby' (title, births, egg), 'garden' (the evening's pads and plucks) or 'faraway' (Planet: music of its own, over the hush of space).
+    // 'dressing' is quiet: Little Portraits (AUD-003) belongs there, and nothing stands in for it until the approved recording is here
     mode(m) {
       if (m === mode) return; const was = mode; mode = m; this.ambience('far-music', m === 'faraway'); if (!ctx) return; announce();
       if (m === 'faraway' || was === 'faraway') { settle(m === 'faraway' ? 1.2 : 0.5); if (m === 'faraway') { space?.stop(t0()); space = hushOfSpace(); } else { space?.stop(t0() + 4); space = null; } }
+      if (m !== 'faraway' && was !== 'faraway' && (m === 'dressing' || was === 'dressing')) musicBus.gain.setTargetAtTime(on.music && m !== 'dressing' ? LOUD : 0, t0(), 0.6);
       nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); nextSnore = t0() + 14; farShot = t0() + 8;
     },
     once, get farMusic() { return hasFar(); },

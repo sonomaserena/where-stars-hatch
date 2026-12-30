@@ -1,6 +1,6 @@
 import { CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
-import { SPEED_CHECK, FEATURES, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
+import { SPEED_CHECK, FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
 const tabs = ['You', 'Animals', 'Folk', 'World', 'Places', 'More'];
 const views = ['Play', 'Body', 'Face', 'Hand', 'Animal', 'Resident', 'Lock'];
@@ -123,7 +123,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       const name = CHOICES.skin[1].find(([v]) => v === now.skin)[1];
       panel.append(row(el('strong', name + ' skin'), btn(cycle ? 'Stop' : 'Cycle skins', () => spin('skin'), cycle === 'skin')), strip, picker('hair', 'Hair'), picker('haircolour', 'Hair colour'),
         btn(cycle === 'haircolour' ? 'Stop' : 'Cycle hair colours', () => spin('haircolour'), cycle === 'haircolour'),
-        ...(CHOICES.outfit[1].length > 1 ? [picker('outfit', 'Clothes')] : []), picker('pose', 'Pose'), picker('hands', 'Hands'));
+        ...(CHOICES.outfit[1].length > 1 ? [picker('outfit', 'Clothes')] : []), ...(HOST === 'web' ? [picker('brow', 'Brows'), picker('freckles', 'Freckles'), picker('beautyMark', 'Beauty mark')] : []), picker('pose', 'Pose'), picker('hands', 'Hands'));
     } else if (tab === 'Animals') {
       if (!['hatchling','budling'].includes(now.age)) panel.append(btn('Choose a new age', () => advanced(now, 'age')));
       else {
@@ -173,4 +173,42 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   let height = panel.offsetHeight;
   new ResizeObserver(() => { height = panel.offsetHeight; }).observe(panel);
   return { hide, show, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
+}
+
+// ---------- while you're getting dressed (2.17). Hosted only, so its styles travel in here ----------
+const barLook = `#dress-tests{position:fixed;z-index:20;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);width:min(100%,460px);padding:6px 10px;background:var(--paper);color:var(--ink);border-radius:0 0 16px 16px;box-shadow:0 4px 18px #24163838;font-size:14px;line-height:1.25}
+#dress-tests p{margin:0 0 5px;font-weight:700}#dress-tests div{display:flex;gap:6px}#dress-tests :is(button,select){min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:13px;background:var(--paper2);color:inherit;font-weight:800;padding:2px 8px}#dress-tests select{flex:1;min-width:0;font-size:16px}#dress-tests textarea{display:block;width:100%;height:130px;margin-top:6px;font-size:16px}
+#dress-tests.small{width:auto;left:auto;right:env(safe-area-inset-right);transform:none;padding:0;background:none;box-shadow:none}#dress-tests.small>:not(.open){display:none}#dress-tests:not(.small)>.open{display:none}#dress-tests [hidden]{display:none}`;
+const beat = () => new Promise(requestAnimationFrame);
+/** Every change in turn, twice over: how long each takes, the frames in the second after it, and what's left in memory once she's back as she was */
+async function timeChanges(nook, facts, say) {
+  const was = { ...nook.wearing }, rounds = [], mb = f => ((f.pictures + f.shapes) / 1048576).toFixed(1) + ' MB, ' + f.draws + ' draw calls', start = facts();
+  const looks = [{ hair: 'afro', outfit: 'star-hoodie' }, { hair: 'braids' }, { outfit: 'embroidered-cardigan' }, { skin: was.skin === 'light' ? 'deep' : 'light' }, { hair: 'buns', outfit: 'default' }];
+  for (let round = 1; round <= 2; round++) {
+    for (const look of looks) {
+      say('Timing the changes, ' + round + ' of 2…'); const from = performance.now(); if (!await nook.choose(look)) { rounds.push(Object.values(look).join(' + ') + ': not on'); continue; }
+      const took = performance.now() - from; let last = await beat(), n = 0, worst = 0; const t0 = last; while (last - t0 < 1000) { const t = await beat(); worst = Math.max(worst, t - last); last = t; n++; }
+      rounds.push(`${Object.values(look).join(' + ')}: ${Math.round(took)} ms, then ${(n * 1000 / (last - t0)).toFixed(0)} fps, slowest frame ${Math.round(worst)} ms`);
+    }
+    await nook.choose(was); await beat(); await beat(); rounds.push(`After round ${round}: ${mb(facts())}`);
+  }
+  return ['Where Stars Hatch · getting dressed · ' + BUILD_ID, navigator.userAgent, `${innerWidth} × ${innerHeight} at ${devicePixelRatio}×`, `Page opened to dressed: ${(start.opened / 1000).toFixed(1)} s`, 'Before: ' + mb(start), ...rounds, 'Errors: ' + facts().errors].join('\n');
+}
+/** The checklist and the comparisons, along the top while the tray has the bottom. kind: which way in this was. trouble: { save, change }, each good for one failure */
+export function dressingDrawer({ kind, nook, dressing, trouble, facts, launch, leave, pref, remember }) {
+  if (!document.getElementById('dress-look')) { const style = el('style', barLook); style.id = 'dress-look'; document.head.append(style); }
+  const feature = FEATURES.find(f => f.dress), steps = kind === 'older' && dressing.phase === 'idle' ? feature.older : feature.dress, bar = el('section'), line = el('p'), out = el('textarea'), copy = btn('Copy the report', async () => { try { await navigator.clipboard.writeText(out.value); copy.textContent = 'Copied'; } catch { out.select(); } });
+  let at = Math.min(pref.dress || 0, steps.length - 1), busy = false; bar.id = 'dress-tests'; bar.setAttribute('aria-label', 'Test room'); line.setAttribute('role', 'status'); out.readOnly = true; out.setAttribute('aria-label', 'The report'); out.hidden = copy.hidden = true;
+  const small = yes => { bar.classList.toggle('small', yes); remember({ dressSmall: yes }); }, tell = text => { line.textContent = text; };
+  const wear = async (look, near) => { if (nook.phase !== 'dressing') return; nook.face(); nook.look(near || 0); if (look && await nook.choose(look) === false && Object.keys(look).some(k => nook.wearing[k] !== look[k])) tell('That one didn’t go on. Try it again.'); };
+  const go = (to, on = true) => { at = Math.max(0, Math.min(steps.length - 1, to)); tell(`${at + 1}/${steps.length}  ${steps[at].title}`); back.disabled = !at; next.disabled = at === steps.length - 1; remember({ dress: at }); if (on && steps[at].look) wear(steps[at].look, steps[at].near); };
+  const back = btn('‹', () => go(at - 1), null, 'Previous check'), next = btn('›', () => go(at + 1), null, 'Next check'), again = d => () => launch({ ...feature.start, dressing: d, ...(d === 'older' ? { age: 'hatchling' } : {}) }, feature);
+  const does = [...COMPARE.map(([label, look, near]) => [label, () => wear(look, near)]),
+    ['Make the next save fail', () => { trouble.save = true; tell('The next change won’t be kept. Try again will keep it.'); }], ['Make the next new hair or clothes fail', () => { trouble.change = true; tell('The next hair or clothes won’t come. Try again will bring them.'); }],
+    ['Time the changes, about half a minute', async () => { if (busy || nook.phase !== 'dressing') return; busy = true; try { out.value = await timeChanges(nook, facts, tell); out.hidden = copy.hidden = false; copy.textContent = 'Copy the report'; } finally { busy = false; go(at, false); } }],
+    ['Start again, just after the births', again('new')], ['Start again, half-way through', again('half')], ['Start again, an older garden', again('older')], ['Back to my garden', leave]];
+  const pick = choose('Compare', [['', 'Compare…'], ...does.map(([label], i) => [String(i), label])], '', v => { pick.value = ''; if (v && !busy) does[v][1](); });
+  const open = btn('Test', () => small(false)), tools = el('div'); open.className = 'open'; tools.append(back, next, pick, btn('Hide', () => small(true))); bar.append(open, line, tools, out, copy); document.body.append(bar);
+  small(!!pref.dressSmall); go(at, false);
+  return { gone() { bar.remove(); } };
 }
