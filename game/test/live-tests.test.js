@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
 import { createGame } from '../src/core/game.js';
-import { FEATURES, COMPARE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
+import { FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
 import { testCamera } from '../src/app/test-camera.js';
 
 const start = cleanChoices({ place: 'orchard', season: 'autumn', family: 'bunny', planting: 'fast' });
@@ -30,6 +30,14 @@ test('accepted dressing keeps the permanent scenario and comparisons rather than
   assert.equal(f.start.dressing, 'new');
   assert.equal(f.start.age, 'egg');
   assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
+});
+
+test('accepted stills and dressing are absent from active checklist launch menus', () => {
+  for (const id of ['stills', 'getting-dressed']) {
+    assert.equal(FEATURES.find(f => f.id === id)?.retired, true);
+    assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
+  }
+  assert.deepEqual(ACTIVE_FEATURES, FEATURES.filter(f => !f.retired));
 });
 
 test('cycling wraps, respects each family and leaves other controls alone', () => {

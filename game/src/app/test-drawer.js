@@ -1,6 +1,6 @@
 import { CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
-import { SPEED_CHECK, FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
+import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
 const tabs = ['You', 'Animals', 'Folk', 'World', 'Places', 'More'];
 const views = ['Play', 'Body', 'Face', 'Hand', 'Animal', 'Resident', 'Lock'];
@@ -33,7 +33,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   panel.id = 'live-tests'; panel.setAttribute('aria-label', 'Test room'); panel.hidden = true;
   document.body.append(panel);
   let tab = tabs.includes(pref.tab) ? pref.tab : 'You', folk = Object.hasOwn(FOLK, pref.folk) ? pref.folk : 'juniper';
-  let feature = FEATURES.find(f => f.id === pref.feature) || FEATURES[0];
+  let feature = ACTIVE_FEATURES.find(f => f.id === pref.feature) || ACTIVE_FEATURES[0];
   let step = feature && !feature.retired && pref.feature === feature.id && feature.steps[pref.step] ? pref.step : -1;
   let view = 'Play', lastView = 'Play', cycle = '', timer, rate = 1, busy = false, detail = 'family', season = now.season;
   const msg = el('div', '', 'tr-msg'); msg.setAttribute('role', 'status');
@@ -146,7 +146,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       for (const [k, name] of Object.entries(PLACES)) grid.append(btn(name, () => change({}, k, hide)));
       panel.append(grid);
     } else {
-      if (FEATURES.length) panel.append(row(...(step >= 0 ? [btn('End checklist', () => guide(-1))] : FEATURES.map(f => btn('Test ' + f.title.toLowerCase(), () => launch(f.start, f))))));
+      if (ACTIVE_FEATURES.length) panel.append(row(...(step >= 0 ? [btn('End checklist', () => guide(-1))] : ACTIVE_FEATURES.map(f => btn('Test ' + f.title.toLowerCase(), () => launch(f.start, f))))));
       panel.append(row(btn('Two-minute speed test', () => runSpeed(false)), btn('Long speed test', () => runSpeed(true))), el('p', SPEED_CHECK));
       if (runSwaps) panel.append(row(btn('Clothes test, about 40 seconds', async () => {
         if (busy) return; busy = true; hide();

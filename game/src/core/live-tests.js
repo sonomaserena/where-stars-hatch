@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'stills', title: 'Photographs', tab: 'You', start: cleanChoices({age:'hatchling',place:'garden'}),
+  id: 'stills', title: 'Photographs', tab: 'You', retired: true, start: cleanChoices({age:'hatchling',place:'garden'}),
   steps: [
     { title: 'Photo → Adjust → Hold moment. Drag and pinch. Only the view moves. Release without a jump.', patch:{}, play:true },
     { title: 'Tap yourself with Focus off. Try Look here. Tap your little one, then Adjust → Look here. No greeting?', patch:{}, play:true },
@@ -40,6 +40,8 @@ export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
     { title: 'Last, start Getting dressed again. Under Compare, choose Start again, an older garden.', patch: {} },
   ],
 }] : [];
+// Both Test room menus list only outstanding checklists; retained scenarios still support comparisons.
+export const ACTIVE_FEATURES = FEATURES.filter(f => !f.retired);
 /** Looks to put side by side while you're dressing, any time. */
 export const COMPARE = typeof HOST === 'undefined' || HOST === 'web' ? [
   ['Nose bridge, on Deep', { ...deep }, 1], ['Dense scatter, on Deep', { ...deep, freckles: 'dense' }, 1], ['Thick brows, on Deep', { ...deep, freckles: 'none', beautyMark: 'none' }, 1], ['Fine tapered brows, on Deep', { ...deep, brow: 'tapered', freckles: 'none', beautyMark: 'none' }, 1],

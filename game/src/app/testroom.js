@@ -1,6 +1,6 @@
 import { animals } from '../core/hearthspeech.js';
 import { createStore, localBackend } from '../core/save.js';
-import { FEATURES, needsRestart } from '../core/live-tests.js';
+import { ACTIVE_FEATURES, needsRestart } from '../core/live-tests.js';
 import { testDrawer } from './test-drawer.js';
 // Only crossing the save boundary or starting a different scenario needs a new
 // page on that garden; a mark in this tab's session storage says which one, so closing the tab, or Back to my
@@ -107,7 +107,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
   $('testroom-start').onclick = () => launch(choices);
   $('testroom-custom').onclick = () => advanced(choices);
   let last = $('testroom-feature');
-  FEATURES.forEach((f, i) => {
+  ACTIVE_FEATURES.forEach((f, i) => {
     const b = i ? last.cloneNode() : last; if (i) { b.removeAttribute('id'); last.after(b); last = b; }
     b.hidden = false; b.textContent = 'Test ' + f.title.toLowerCase(); b.onclick = () => launch(f.start, f);
   });
