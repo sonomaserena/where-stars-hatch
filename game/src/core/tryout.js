@@ -232,3 +232,6 @@ export function tryoutGarden(choices, settings = null) {
   if (c.age === 'budling') { H.stage = 'budling'; H.marks = { hatchling: H.at, budling: ago(3) }; H.growth = { sleepy: ago(4), tucked: ago(3.5), grew: ago(3), woke: ago(3) }; }
   return { garden: g, missed };
 }
+
+export const GARDEN_GAMES = typeof HOST === 'undefined' || HOST === 'web' ?
+  { hide:'Hide and seek', step:'Tall step' } : {};

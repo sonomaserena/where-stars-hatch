@@ -1,4 +1,4 @@
-import { CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { GARDEN_GAMES, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -54,14 +54,14 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     toggle.textContent = 'Hide'; toggle.setAttribute('aria-expanded', 'true'); render();
   };
   const message = text => { msg.textContent = text || ''; };
-  async function change(patch, place, done) {
+  async function change(patch, place, done, game) {
     if (busy) return;
     const settled = settle({ ...now, ...patch, ...(place ? { place } : {}) });
     if (needsRestart(now, settled.choices)) { stop(); advanced(settled.choices, Object.keys(patch)[0]); return; }
     busy = true; panel.setAttribute('aria-busy', 'true');
     message('Changing…');
     try {
-      const info = await apply(settled.choices, place);
+      const info = await apply(settled.choices, place, game);
       message(info || settled.note);
       done?.();
       persist();
@@ -131,6 +131,11 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
         panel.append(row(choose('Change', keys.map(k => [k, title(k)]), detail, k => { detail = k; stop(); render(); }),
           btn(cycle ? 'Stop' : 'Cycle animals', () => spin('family'), !!cycle)),
           picker(detail, detail === 'family' ? 'Animal' : 'Try'), picker('age'));
+        if (HOST === 'web' && now.age === 'hatchling') {
+          panel.append(row(choose('Garden game', [['','Garden games'],...Object.entries(GARDEN_GAMES)], '', key => {
+            if (key) { stop(); change({mood:'',move:'',pose:''}, 'dock', hide, key); }
+          })));
+        }
       }
     } else if (tab === 'Folk') {
       const visit = key => change({}, FOLK[key][1], () => { folk = key; lens('Resident'); });

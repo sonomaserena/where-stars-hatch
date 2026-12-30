@@ -31,6 +31,7 @@ import { TRIP, homeward } from './felt-frog.js';
 import { ANGLER, GARDENER, JUNIPER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER, WAYMARK_LINES } from './content.js';
 import { createWeather } from './weather.js';
 import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
+import { gardenGames } from './garden-games.js';
 import { quirksOf } from './quirks.js';
 import { FEELS, feeling, admiration } from './feelings.js';
 import { EARS } from './creatures.js';
@@ -240,6 +241,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const ownEars = text => EARS[garden.hatched?.family] === 'frills' ? text.replace(/\bears\b/g, 'frills').replace(/\bear\b/g, 'frill') : text;
 
   function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
+  const games = typeof HOST === 'undefined' || HOST === 'web' ?
+    gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family,wave}) : null;
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
   /** Sat down. Only "Stand up" gets you off a bench (D-106), so a tap that would mean walking somewhere does nothing. */
   const settled = () => player.mode === 'sitting';
@@ -744,6 +747,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   // ---------- ending the evening ----------
   // through the purple door (D-134). Once the rooms can be walked in, going in is just going in, and the evening ends upstairs at the beds
   function goIn() {
+    games?.stop();
     if (hatch.mode === 'cushion') { tuck(); return; }
     if (!rooms.open) return goInside();
     letGo(); player.auto = null; player.speed = 0; setPlayerClip('Idle'); emit('indoors', { with: COMES.includes(hatch.mode) });
@@ -751,6 +755,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const COMES = ['follow', 'bench', 'garden', 'favourite', 'lead', 'quirk', 'hollow', 'apple'], rooms = { open: false };
   /** Back out on the mat, facing the garden, with the little one beside you if it came in. */
   function comeOut(together) {
+    games?.stop();
     player.w.n = DOORWAY; player.w.f = tangent(COTTAGE_FRAME.f, DOORWAY); player.lift = groundLift(DOORWAY); player.mode = 'free'; player.perch = null; player.auto = null; player.speed = 0; setPlayerClip('Idle');
     if (together) Object.assign(hatch, { mode: 'follow', asleep: false, jump: null, speed: 0, w: walker(COTTAGE.at(0.55, 4.3), COTTAGE_FRAME.f) });
     cam.view = 'wander'; cam.override = null; cam.blend = 0; cam.heading = tangent(rotate(COTTAGE_FRAME.f, DOORWAY, Math.PI - 0.45), DOORWAY);      // from the garden, looking back at the open door as you come out of it
@@ -766,7 +771,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       tucked: hatch.mode === 'tucked', grew: visit.measured }) };
   }
   /** The evening's over, because you've chosen to go */
-  function turnIn() { if (!visit.ended) { garden.flags.eveningsEnded++; visit.ended = true; } emit('save'); }
+  function turnIn() {
+    games?.stop(); if (!visit.ended) { garden.flags.eveningsEnded++; visit.ended = true; } emit('save'); }
 
   // ---------- what can be tapped ----------
   function targets() {
@@ -792,6 +798,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     return player.mode === 'sitting' ? list.filter(t => t.id !== (player.perch ? 'gardenbench' : 'bench')) : list;
   }
   function tap(id) {
+    games?.stop();
     if (planting || nestVisit.on) return;
     if (id === 'beds') {
       bed = bed ? bed - 1 : latestBed(garden.seeds); row = null;
@@ -906,6 +913,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     return null;
   }
   function act(id) {
+    if (id?.startsWith('play:')) return games?.respond(id);
+    games?.stop();
     if (id === 'nest:out') return nestVisit.leave();
     if (planting || nestVisit.on) return;
     if (id === 'nest:in') return goToNest();
@@ -1223,6 +1232,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (shaken >= 0 && seen.length) seen.push(surface(TREES[shaken].n, TREES[shaken].crown));   // and whatever hides the tree itself
     const hidden = treesInTheWay(player.w.n, pose.pos, seen);
     hidden.delete(shaken);
+    const game = games?.current;
+    if (game?.tree != null && !treesInTheWay(player.w.n,pose.pos,seen.slice(0,1)).has(game.tree)) hidden.delete(game.tree);
     frame.treesChanged = stepFades(frame.trees, hidden, dt, reducedMotion);
   }
 
@@ -1655,13 +1666,18 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // body language (D-032): lean, tilt, ears held and standing tall ease toward what the moment asks
     for (const key in h.pose) { h.pose[key] += (h.poseTo[key] - h.pose[key]) * Math.min(1, dt * 7); h.poseTo[key] = 0; }
     if (h.mode === 'bench') h.onBenchT = (h.onBenchT || 0) + dt; else h.onBenchT = 0;
+    if (games?.tick(dt,stepToward, garden.hatched && !grown() && !h.asleep && !h.holding && !h.stretch &&
+        !visit.ended && visit.sleepyAt == null && !quirkTest && !held && !gazed && !cam.override && !cam.tripod &&
+        cam.view !== 'planet' && !teller() && !player.auto && player.mode==='free' && player.speed<0.1 &&
+        !orchard.held && !orchard.st.carried && !orchard.st.gift && !planting && !nestVisit.on)) return;
     // a hop up onto the bench or the cushion, or down again
     if (h.jump) {
       h.speed = 0;   // in the air, not walking
       h.jump.t = Math.min(1, h.jump.t + dt / 0.55);
       const t = smooth(h.jump.t);
       h.w.n = v.norm(v.lerp(h.jump.from, h.jump.to, t));
-      h.lift = h.jump.h0 + (h.jump.h1 - h.jump.h0) * t + Math.sin(Math.PI * h.jump.t) * 0.35 * slow;
+      const heightT = h.jump.mode !== "play" ? t : h.jump.h1 > h.jump.h0 ? Math.min(1,t*2) : Math.max(0,t*2-1);
+      h.lift = h.jump.h0 + (h.jump.h1 - h.jump.h0) * heightT + Math.sin(Math.PI * h.jump.t) * (h.jump.arc ?? 0.35 * slow);
       turnToward(h.w, h.jump.face, dt * 10);
       if (h.jump.t >= 1) { h.mode = h.jump.mode; h.jump = null; if (h.mode === 'bench' && !h.firstHop) { caption(HATCHLING.hopUp); h.firstHop = true; } }
       return;
@@ -1813,6 +1829,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     P.hidden = nestVisit.youHidden; frame.hatchling.hidden = nestVisit.littleHidden;
     P.marmalade = nestVisit.marmalade.you || ['both', 'you'].includes(heldMarmalade); frame.hatchling.marmalade = nestVisit.marmalade.little || ['both', 'little'].includes(heldMarmalade);
     P.phase = planting?.phase; P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
+    const play = games?.current;
+    if (play?.kneel != null) Object.assign(P,{clip:'KneelDown',rate:0,loop:false,phase:play.kneel});
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);
     { // pitch tips it forward from its feet (nose down), roll leans it to one side
@@ -1831,8 +1849,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
       h.besideT = ['bench', 'garden'].includes(h.mode) && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
-      H.feeling = hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
-        croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null;
+      H.feeling = play?.face || (hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
+        croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null);
       H.paw = !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
       H.lounge = bear && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
       // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your
@@ -1904,7 +1922,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     frame.button = button.frame(); frame.button.show = frame.birdsong.show;
     frame.orchard = orchard.frame(); frame.player.holding = orchard.held ? 'apple' : null;
     frame.held = ring();
-    frame.action = action();
+    frame.action = games?.action() || action();
     frame.hour = visit.hour;
   }
 
@@ -1920,6 +1938,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   // Only the disposable garden gets these controls. Keep its clock, orchard, player and
   // journal intact when changing a resident's rehearsal or stepping to another landmark.
   function rehearse(c, changes) {
+    games?.stop();
     if (changes.includes('weather')) { heldWeather = c.weather; weather = makeWeather(); }
     if (changes.includes('gardener')) { heldGardener = c.gardener; gardener = makeGardener(); }
     if (changes.includes('juniper')) { heldJuniper = c.juniper; juniper = makeJuniper(); }
@@ -1931,6 +1950,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     }
   }
   function jump(place) {
+    games?.stop();
     if (opening || nestVisit.on || player.mode !== 'free' || player.auto || planting || cam.tripod) return false;
     const { walkerHere, beside, heading } = arrival(place);
     held = null; gazed = null;
@@ -1943,8 +1963,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
 
   return {
-    ...(garden.pretend ? { rehearse, jump } : {}),
-    comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
+    stopGame: games?.stop,
+    ...(garden.pretend ? { rehearse, jump, tryGame(kind) {
+      if (!games || !garden.hatched || grown() || !jump('dock')) return false;
+      return games.tryGame(kind);
+    } } : {}),
+    comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { if (on) games?.stop(); cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
     update, tap, act, targets, events, garden, flowerBed,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; }, get gardener() { return gardener; }, get juniper() { return juniper; },

@@ -1,0 +1,161 @@
+// Visit-only play. No garden, chart, save or discovery callbacks.
+import { v, tangent, smooth, clamp } from './math.js';
+import { DOCK, RADIUS, TREES, OBSTACLES, dist, onWalkway, groundRise } from './world.js';
+import { walker, toward, turnToward } from './movement.js';
+
+const offset = (n, d, m) => v.norm(v.add(n, v.mul(d, m / RADIUS)));
+const between = (a,b,k) => v.norm(v.lerp(a,b,k));
+const foot = DOCK.at(DOCK.jetty.x,1.48), top = DOCK.at(DOCK.jetty.x,0.8);
+const dry = n => !onWalkway(n) && groundRise(n) === 0 &&
+  OBSTACLES.every(([q,r,,,soft]) => dist(n,q) > (soft ? 0.39 : r + 0.3));
+function clear(a,b) {
+  const count = Math.ceil(dist(a,b) / 0.12);
+  for (let i=0; i<=count; i++) if (!dry(between(a,b,i/count))) return false;
+  return true;
+}
+
+function hiding(p,h) {
+  for (const [tree,{n,kind}] of TREES.entries()) {
+    if (['nightcap','apple','willow','mitten'].includes(kind) || dist(p,n)<1.65 || dist(p,n)>3.2) continue;
+    const out = tangent(p,n), side = v.cross(n,out);
+    for (const sign of [1,-1]) {
+      const edge = offset(n,side,0.86*sign), peek = offset(offset(n,out,-0.48),side,0.54*sign);
+      const back = offset(n,out,-0.66);
+      if (clear(h,edge) && clear(edge,peek) && clear(peek,back))
+        return {tree,peek,edge,back,path:[edge,peek,back]};
+    }
+  }
+}
+
+// Staging for the disposable garden uses the same routes and landings as free play.
+function stage(kind) {
+  if (kind==='hide') {
+    for (const {n} of TREES) {
+      const d = tangent([1,0,0],n), p = offset(n,d,2.2), h = offset(p,v.cross(n,d),0.93);
+      if (dry(p) && hiding(p,h)) return {p,h,aim:n};
+    }
+    return;
+  }
+  return {p:DOCK.at(1.76,1.72),h:DOCK.at(1.12,2.32),aim:foot};
+}
+
+export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,wave}) {
+  let g, next = 32, last, idle = 0;
+  function stop() {
+    if (!g) return;
+    next = visit.time + 55;
+    last = g.kind; idle = 0;
+    if (h.jump?.mode==='play') h.jump = null;
+    if (h.mode==='play') Object.assign(h,{mode:'follow',lift:groundLift(h.w.n),speed:0,hop:0});
+    if (g.kneel != null && p.clip==='KneelDown') Object.assign(p,{clip:'Idle',rate:1,loop:true});
+    g = null;
+  }
+  function beat(phase,line) {
+    g.phase = phase; g.t = 0;
+    if (line) caption(line);
+  }
+  function start(kind) {
+    const a=p.w.n, b=h.w.n;
+    let route;
+    if (kind==='step' && dist(a,foot)<1.65 && dist(a,foot)>0.55 && clear(b,foot)) route={path:[foot]};
+    if (kind==='hide') route=hiding(a,b);
+    if (!route) return false;
+    h.mode='play';
+    g={kind,...route,anchor:a,time:0,face:'curious'};
+    beat('go');
+    return true;
+  }
+  function tryGame(kind) {
+    const s=stage(kind);
+    if (!s) return false;
+    stop();
+    p.w=walker(s.p,tangent(s.aim,s.p)); p.lift=groundLift(s.p);
+    cam.heading=tangent(s.aim,s.p);
+    Object.assign(h,{w:walker(s.h,tangent(s.aim,s.h)),lift:groundLift(s.h),stretch:0});
+    return start(kind);
+  }
+  function action() {
+    if (!g) return;
+    const label = g.phase==='peek' ? 'Found you' : g.phase==='feet' && g.t>0.62 ? 'Give a little push' : null;
+    if (label) return {id:'play:'+g.phase,label};
+  }
+  function respond(id) {
+    if (action()?.id!==id) return;
+    if (g.phase==='peek') { g.path=[g.edge]; beat('out','Out from behind the tree!'); }
+    else { g.kneel=0; beat('up','A little push…'); }
+  }
+  function tick(dt,step,free) {
+    if (!free || (g && (h.mode!=='play' || dist(p.w.n,g.anchor)>0.8 || (g.time+=dt)>14))) {
+      idle=0; stop(); return false;
+    }
+    if (!g) {
+      if (h.mode!=='follow' || h.jump || visit.time<next || dist(p.w.n,h.w.n)>2.15) return false;
+      idle+=dt;
+      if (idle<2.6) return false;
+      idle=0;
+      if (!['step','hide'].some(k=>k!==last && start(k))) return false;
+    }
+    if (h.jump) return false; // game.js owns the entire flight
+    const t=g.t+=dt, d=dist(h.w.n,p.w.n);
+    const flair={bear:0.7,fox:1.05,bunny:1.2,axolotl:0.9}[family()] || 1;
+    const tilt=(reduced?0.38:1)*flair;
+    function pose(face,pitch=0,roll=0,ears=0,tall=0) {
+      g.face=face;
+      Object.assign(h.poseTo,{pitch:pitch*tilt,roll:roll*tilt,ears,tall:tall*tilt});
+    }
+    const face = n=>turnToward(h.w,toward(h.w,n),dt*7);
+    const hop = to=>{
+      h.jump={t:0,from:h.w.n,to,h0:h.lift,h1:groundLift(to),face:toward(h.w,to),mode:'play',arc:reduced?0:0.23*flair};
+    };
+    h.speed=0; h.hop=0; h.lift=groundLift(h.w.n);
+    if (g.path.length) {
+      const goal=g.path[0];
+      if (dist(h.w.n,goal)>0.055) {
+        if (t>6) { stop(); return false; }
+        if (face(goal)<0.25) step(goal,1.65*flair,dt);
+        return true;
+      }
+      g.path.shift(); g.t=0;
+      if (g.path.length) return true;
+      if (g.phase==='out') beat('found');
+      else if (g.kind==='hide') beat('still','Somebody is hiding.');
+      else beat('try','One very tall step.');
+    }
+    if (g.phase==='still') {
+      face(p.w.n); pose('mischievous',0.1,0,-0.16);
+      const wrong=v.dot(cam.heading,toward(p.w,h.w.n))<0.5;
+      if (g.t>(wrong?0.55:2.2)) beat('peek',wrong?'A little peep behind you.':'A little peep.');
+    } else if (g.phase==='peek') {
+      h.w.n=between(g.back,g.peek,smooth(Math.min(1,g.t*2)));
+      face(p.w.n); pose('curious',0,-0.21,0.18);
+      if (g.t>3.6) { g.path=[g.edge]; beat('out'); }
+    } else if (g.phase==='found') {
+      face(p.w.n); pose('delighted',-0.15,0,0.22,0.08);
+      if (!reduced) h.lift+=0.23*flair*Math.max(0,Math.sin(Math.min(1,g.t*2)*Math.PI));
+      if (g.t>1.65) stop();
+    } else if (g.phase==='try') {
+      face(top);
+      const effort=smooth(clamp((g.t-0.6)/0.6,0,1))*(1-smooth(clamp((g.t-1.3)/0.55,0,1)));
+      h.w.n=between(foot,top,0.37*effort);
+      h.lift=0.16*effort*(reduced?0.3:1);
+      pose('determined',0.21,0.11*Math.sin(g.t*12),-0.18);
+      if (g.t>1.95) beat('feet','Down again. Four little feet.');
+    } else if (g.phase==='feet') {
+      pose(g.t<1?'upset':'determined',0.38,0.08,-0.2);
+      if (g.t>2.8) beat('up');
+    } else if (g.phase==='up') {
+      if (g.kneel!=null) {
+        turnToward(p.w,toward(p.w,h.w.n),dt*7);
+        g.kneel=clamp(Math.min(g.t,2.45-g.t)/1.1,0,1);
+      }
+      pose('determined',0.12);
+      if (!g.leapt && g.t>(g.kneel==null?0.35:1.1)) { hop(top); g.leapt=true; }
+      else if (g.leapt && (g.kneel==null || g.t>2.45)) beat('proud','All the way up!');
+    } else if (g.phase==='proud') {
+      face(p.w.n); pose('proud',-0.22,0,0.2,0.12);
+      if (g.t>2) { pose('happy'); hop(foot); beat('down'); }
+    } else stop();
+    return !!g;
+  }
+  return {tick,stop,tryGame,action,respond,get current(){return g;}};
+}

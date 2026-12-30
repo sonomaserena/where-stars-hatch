@@ -1498,6 +1498,7 @@ async function openNook(look) {
   return { R, player: parts.player, house: h, stars: inherit(garden.charts).colours, fetchFile: dressTest ? async k => { if (dressTest.trouble.change) { dressTest.trouble.change = false; throw new Error('pretend: it didn’t come'); } return fetchFile(k); } : fetchFile, original: parts.asMade };
 }
 async function enterCottage({ with: together = true } = {}) {
+  game?.stopGame?.();
   if (moving || indoors) return; moving = true; dropStick();
   try {
     // you wait on the step, not behind a curtain, if the rooms aren't ready
@@ -2099,7 +2100,7 @@ async function lightShadows() {
 }
 // a face with nothing chosen for it is left the way she was made
 const plainFace = c => c.brow === 'arched' && c.freckles === 'none' && c.beautyMark === 'none';
-async function applyTrial(next, place) {
+async function applyTrial(next, place, gameName) {
   if (!TRY || !game.rehearse || spot.open || far?.up || moving) throw new Error('Come back to the garden first.');
   const changes = Object.keys(next).filter(k => next[k] !== TRY[k]);
   let message = '';
@@ -2144,6 +2145,7 @@ async function applyTrial(next, place) {
   if (HOST === 'web' && (['brow', 'freckles', 'beautyMark'].some(k => changes.includes(k)) || changes.includes('skin') && !plainFace(next))) parts.player.applyFace(next, YOU.toneOf(next.skin), parts.asMade);
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
+  if (HOST === 'web' && gameName && !game.tryGame(gameName)) throw new Error('Wait for the garden to wake up.');
   Object.assign(TRY, next);
   if (changes.includes('clock') || changes.includes('light')) setTheLight();
   return message;

@@ -274,3 +274,11 @@ The order of what comes next is in the [build plan](../design/build-plan.md). Th
 Keep the game private: the founder plays through the private test page. Ask the founder before releasing to players, spending money, buying assets or deploying publicly. Never overwrite the doll or hatchling files in `assets/`. Use synthetic data only.
 
 Founder bandwidth (AGENTS.md): decide routine things yourself. Don't send menus of options. Escalate only real money, privacy, public release or identity, each with a recommendation and a default. Write to the founder in conversational prose; use they/them for the founder, and "he" for the doll.
+
+## 2.10 — Garden games (04C)
+
+From main `013f7b63`. Hosted, visit-only. In a pretend garden choose Animals → Garden games after picking a Hatchling. No new assets or rig changes.
+
+### Build learning
+
+- A. The first jetty plank has a measured 0.19 m top and a dry approach. Use its existing lift and the normal flight with the rise before crossing the lip, including under Reduce Motion. The synthetic step test caught an uninitialised flight clock and a proud face lingering into descent. Give the foot glance time before offering help. Keep the hiding tree solid only while it leaves the player visible.
