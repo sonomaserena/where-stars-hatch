@@ -1,0 +1,64 @@
+{
+  "assetId": "CH-12-golden-pinafore",
+  "sourceRevision": "8692471c Golden Pinafore turnaround and crop, CH-12 r01",
+  "route": "CH-10 rest space, cloth.py, Skin felt bake and fold reduction",
+  "intent": {
+    "requiredGaps": [
+      "Open square neck front and back",
+      "Separate armholes and leg openings"
+    ],
+    "allowedConnections": [
+      "Straps over shoulders",
+      "Weighted wrist, neck and shoe overlaps",
+      "Turned lining and bloomers"
+    ],
+    "movingParts": [
+      "Live 22-joint skin"
+    ],
+    "rangeOfMotion": [
+      "Seven player clips, lie, grip"
+    ],
+    "targetCamera": "Garden and Look Closer",
+    "budgetBasis": "36,759 including cloth fibres, count skin separately"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Viewed CH-12, original turnaround and crop. Buttercup A-line, square openings, parallel straps. Prove the lining and removable anatomy before decoration. Keep independent shoes and omit flower.",
+      "evidence": [
+        "design/build-packets/2.19-05-golden-pinafore.md"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "Open blockout. Blender 4.3.2 inspect_blend.py on plain cut.glb (embedded Python 3.13.5, standalone 3.12). Seven cloth components, five anatomical shells. No nonfinite points or zero-area faces. Open borders at panel seams, lining, leg holes and fibres. Static mesh only.",
+      "evidence": [
+        "experiments/player-outfits/golden-pinafore/make.py"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {},
+  "checkpoints": [],
+  "failures": [
+    "First crop in the live garden: skin interrupted both straps over the shoulder. Adjust the path before decorating."
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-12 r01 and Golden Pinafore turnaround"
+  }
+}

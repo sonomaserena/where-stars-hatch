@@ -407,7 +407,7 @@ export function createRenderer(canvas, { lost } = {}) {
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
     // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. fur: how much wool their skin grows, against the usual. calm: whether motion is reduced, for hair that swings. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false, wardrobe = null }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], baseTone, lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false, wardrobe = null }) {
       if (!decoderStarted) {
         wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
         decoderStarted = true;
@@ -438,7 +438,7 @@ export function createRenderer(canvas, { lost } = {}) {
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
       const skin = feltSkin(app, e, { tone, camera, fibres: Math.round(FIBRES * fur), baked, hats: hat ? [hat] : [], rose });
       if (hair) app.on('update', dt => { passed += dt; });
-      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; skin.light(felt.at(e.getPosition())); skin.step(); });
+      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); doll.outfit?.()?.patch?.step(light); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       let shades = [];      // light shapes for their shadow (D-171), once somebody hands them over
@@ -493,7 +493,8 @@ export function createRenderer(canvas, { lost } = {}) {
         worn = next; on = replacement; swing = motion;
       };
       // a change of clothes (player-outfit.js), for the player alone
-      wardrobe?.(doll, e, { wool, grain: weave, release, open: bytes => loadAsset('container', bytes, 'model/gltf-binary', name + ' outfit.glb'), ready: group => preparePlayer(app, group, group, foreground),
+      wardrobe?.(doll, e, { wool, tone, baseTone,
+        supplement: (group, live, baked, tone) => feltSkin(app, group, { camera, live, baked, tone, fibres: 8800 }), grain: weave, release, open: bytes => loadAsset('container', bytes, 'model/gltf-binary', name + ' outfit.glb'), ready: group => preparePlayer(app, group, group, foreground),
         changed() { for (const l of shades) l.destroy(); shades = []; doll.shaded = ''; doll.newSleeve(); } });
       doll.preparePlayer = () => preparePlayer(app, holder, e);
       // prepared as soon as they arrive, out of sight or not, and two pieces a frame, so the phone isn't doing all of them at

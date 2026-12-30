@@ -250,12 +250,12 @@ async function begin(g) {
   if (files.error) throw files.error;
   try {
     const original = files.skin, tone = YOU.toneOf(TRY?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
-    const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced, wardrobe: HOST === 'web' ? wardrobe : null });
+    const you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(TRY?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced, baseTone: YOU.TONE, wardrobe: HOST === 'web' ? wardrobe : null });
     you.style = YOU.hairOf(TRY?.hair).key; you.skinKey = TRY?.skin; mark('playerBuilt');
     you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
     if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
     if (firstClothes) {
-      try { await you.wearOutfit(YOU.outfitOf(TRY.outfit), async () => { const b = await clothesFile; if (b.error) throw b.error; return b; }); mark('outfitReady'); }
+      try { await you.wearOutfit(YOU.outfitOf(TRY.outfit), async key => { if (key !== firstClothes) return fetchFile(key); const b = await clothesFile; if (b.error) throw b.error; return b; }); mark('outfitReady'); }
       catch (error) { if (snapshot) throw error; console.error(error); TRY.outfit = 'default'; }      // her own clothes are still on her
     }
     if (TRY) {

@@ -1,7 +1,8 @@
 // The player's clothes (CH-12 and CH-15, build plan 2.19): one whole outfit taken off and another put on while she moves. An outfit is a small
 // model of its own, from experiments/player-outfits. It brings a skeleton only so the two can be compared. What's worn follows the bones she already has.
 // The lavender jumper and brown trousers are part of her body. They're hidden while something else is worn, never changed, so they always come back.
-import { Entity, IndexBuffer, BUFFER_STATIC, INDEXFORMAT_UINT16, INDEXFORMAT_UINT32, SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT } from 'playcanvas';
+import { redye, unpack } from './felt-skin.js';
+import { PROJECTION_ORTHOGRAPHIC, Entity, IndexBuffer, BUFFER_STATIC, INDEXFORMAT_UINT16, INDEXFORMAT_UINT32, SEMANTIC_BLENDINDICES, SEMANTIC_BLENDWEIGHT } from 'playcanvas';
 
 const OWN = /^(Fuzz\.\d Knit|Knit|Cloth felt)$/;      // hers from the start, all of it
 const SHARED = /^(Shoe felt|Loose wool)$/;      // partly shoe. The trousers' ochre stitches are in with the shoes, and one pile of wool lies over everything
@@ -57,24 +58,56 @@ export function ownClothes(body) {
 
 /** doll.wearOutfit(outfit, fetch): one of OUTFITS in core/you.js. The first has no file, and is her own clothes. True once it's on her, false if something else was asked for meanwhile.
  *  open, release: how the game loads a container and lets go of it. ready(group): resolves true once every piece has been drawn. changed(): the shadow no longer fits. */
-export function wardrobe(doll, body, { wool, grain, open, release, ready, changed }) {
+// The supplement is in garment bind space. Reject malformed palettes before allocating a draw.
+export function checkPatch(bytes, live) {
+  const { bones, pos, nor, col, jnt, wgt, idx } = unpack(bytes), n = pos.length / 3;
+  if (!n || n > 65535 || nor.length !== pos.length || !pos.every(Number.isFinite) || !nor.every(Number.isFinite) ||
+    [col, jnt, wgt].some(a => a.length !== n * 4) || !idx.length || idx.length % 3 || idx.some(i => i >= n) ||
+    jnt.some(i => i >= bones.length) || bones.some(({ name, ibp, back }) => {
+      const i = live.skin.boneNames.indexOf(name);
+      return live.bones[i]?.name !== name || ibp.length !== 16 || back.length !== 16 ||
+        !ibp.every((v, k) => Math.abs(v - live.skin.inverseBindPose[i].data[k]) < FAR) ||
+        !back.every((v, k) => v === +(k % 5 === 0));
+    })) throw Error('Invalid outfit skin');
+  for (let i = 0; i < wgt.length; i += 4) if (wgt[i] + wgt[i+1] + wgt[i+2] + wgt[i+3] !== 255) throw Error('Invalid skin weight');
+}
+
+export function wardrobe(doll, body, { supplement, tone, baseTone, wool, grain, open, release, ready, changed }) {
   const own = ownClothes(body); let worn = null, asked = 0;
-  const swap = (key, next) => { changed(); own.on(!next); if (worn) { worn.group.destroy(); release(worn.asset); } worn = next; doll.dressed = doll.wanted = key; };
+  const retint = doll.retint;
+  doll.retint = (bytes, next) => { retint(bytes, next); tone = next; worn?.patch?.tint(); };
+  const discard = ({ group, asset, patch }) => { group?.destroy(); patch?.dispose(); release(asset); };
+  const swap = (key, next) => { changed(); own.on(!next); if (worn) discard(worn); worn = next; doll.dressed = doll.wanted = key; };
   const placed = group => { for (const r of group.findComponents('render')) r.layers = [...own.layers]; };
   doll.dressed = doll.wanted = 'default'; doll.outfit = () => worn;
-  doll.wearOutfit = async ({ key, file, look }, fetch) => {
+  doll.wearOutfit = async ({ key, file, skinFile, look }, fetch) => {
     const turn = ++asked; doll.wanted = key; if (key === doll.dressed) return true; if (!file) { swap(key, null); return true; }
     const lost = error => { if (turn === asked) doll.wanted = doll.dressed; throw error; };      // what she had on stays on
-    const bytes = await fetch(file).catch(lost); if (turn !== asked) return false;
-    const asset = await open(bytes).catch(lost); let group;
+    const [bytes, raw] = await Promise.all([fetch(file), skinFile && fetch(skinFile)]).catch(lost); if (turn !== asked) return false;
+    const asset = await open(bytes).catch(lost); let group, patch;
     try {
       if (turn === asked) {
-        group = dressOutfit(wool, bindOutfit(asset.resource, own), grain, look); placed(group);
+        group = bindOutfit(asset.resource, own);
+        dressOutfit(wool, group, grain, look);
+        if (skinFile) {
+          checkPatch(raw, own);
+          let applied = tone;
+          const dye = () => redye(raw, baseTone, tone);
+          const draw = supplement(group, own, dye(), tone);
+          patch = { dispose: draw.dispose, step(light) { draw.light(light); draw.step(); },
+            tint() { if (applied !== tone) { draw.retint(dye(), tone); applied = tone; } } };
+        }
+        placed(group);
         body.addChild(group);      // over the old one, and unseen, until it has all been drawn once
         if (!await ready(group) && turn === asked) throw Error('Could not draw the new clothes.');
+        if (patch) {
+          patch.tint();
+          for (const mi of group.findByName('Limb shade').render.meshInstances)
+            mi.isVisibleFunc = cam => cam.projection === PROJECTION_ORTHOGRAPHIC;
+        }
       }
-    } catch (error) { group?.destroy(); release(asset); lost(error); }
-    if (turn !== asked) { group?.destroy(); release(asset); return false; }
-    placed(group); swap(key, { group, asset }); return true;      // she may have gone indoors meanwhile
+    } catch (error) { discard({ group, asset, patch }); lost(error); }
+    if (turn !== asked) { discard({ group, asset, patch }); return false; }
+    placed(group); swap(key, { group, asset, patch }); return true;      // she may have gone indoors meanwhile
   };
 }
