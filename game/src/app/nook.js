@@ -1,7 +1,7 @@
 // Getting dressed, on the screen (2.17, D-163): opens the nook, keeps you standing in it, and puts each change on. What's saved and where a garden goes
-// next is app/dressing.js. The cottage's own part is render/nook.js. The tray (checkpoint C) is given to `tray`, and calls choose, surprise, undo, ready, turn and close.
+// next is app/dressing.js. The cottage's own part is render/nook.js. The tray (app/tray.js) is given to `tray`, and calls choose, surprise, undo, ready, turn, look and frame.
 import { AVAILABLE, drawable, surprise } from '../core/dressing.js';
-import { DRESSING, dressingShot } from '../core/stage.js';
+import { DRESSING, dressingShot, onScreen } from '../core/stage.js';
 import { hairOf, hairColourOf, outfitOf, toneOf, TONE } from '../core/you.js';
 import { quatAxis, quatMul, basisQuat } from '../core/math.js';
 import { toWorld } from '../core/rooms.js';
@@ -9,6 +9,7 @@ import { COTTAGE_FRAME } from '../core/world.js';
 import { redye } from '../render/felt-skin.js';
 import { createSwap, together } from './swap.js';
 
+const COLLAR = [0, -0.03, -0.17];      // from the bone her head turns on
 const PARTS = ['skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark'], RAD = Math.PI / 180, ease = (x, to, k, dt) => Math.abs(to - x) < 1e-3 ? to : x + (to - x) * (1 - Math.exp(-dt * k));
 
 /** What a doll needs for a look: hair and clothes made ready together, and then everything put on at once. Whatever a dye or a face needs is already here */
@@ -30,7 +31,7 @@ export const dresser = ({ player, fetchFile, original }) => async (look, on) => 
 };
 
 /** open(look)      the renderer, the player and the furnished cottage: { R, player, house, stars, fetchFile, original }
- *  draw(step)      take over the picture. shown(yes): the nook's on the screen, or the garden's back. tray: what the tray wants told: ready(), waiting(yes), problem(kind, again), leaving() */
+ *  draw(step)      take over the picture. shown(yes): the nook's on the screen, or the garden's back. tray: what the tray wants told: ready(), waiting(yes), worn(), problem(kind, again), offer(yes), leaving(), gone() */
 export function createNook({ open, draw, reduced, shadows, shown = () => {}, mark = () => {}, tray = {} }) {
   let dressing, made = null, scene = null, swap = null, wanted = null, phase = 'shut', opening = 0, locked = false;      // phase: shut, opening, dressing, held (the evening's on its way), gone
   let yaw = 0, facing = 0, near = 0, close = 0, free = null, clock = 0;
@@ -53,6 +54,7 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
       if (wanted) await put(wanted);
     } catch (error) { if (mine !== opening) return; console.error(error); phase = 'shut'; say('problem', 'open', () => arrive(wanted || look)); }
   }
+  const same = look => !swap.waiting && PARTS.every(k => look[k] === swap.on[k]);
   const only = look => Object.fromEntries(PARTS.map(k => [k, look[k]]));
   // puts a look on and says how it went: 'on', 'overtaken' or 'failed'
   async function put(look, again = () => put(look)) {
@@ -66,16 +68,17 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
     if (locked || phase !== 'dressing') return false;
     wish = target; const how = await put(drawable(target, AVAILABLE), () => change(target, commit));
     if (how === 'failed') wish = null; if (how !== 'on' || locked) return false;
-    wish = null; return commit();
+    wish = null; const kept = commit(); say('worn'); return kept;
   }
   let wish = null; const now = () => wish || dressing.state.look;
   return {
     serve(d) { dressing = d; },
     view: {
-      show(state, look) { wanted = look; if (phase === 'shut') arrive(look); else if (phase === 'dressing') put(look); },
-      offer() { say('offer'); }, problem(kind) { say('problem', kind, () => kind === 'save' && dressing.flush()); },
+      // turning a page also comes here. It mustn't let go of hair that's still on its way, or fetch what's already on
+      show(state, look) { wanted = look; if (phase === 'shut') arrive(look); else if (phase === 'dressing' && !wish && !same(look)) put(look); },
+      offer() { say('offer', true); }, problem(kind) { say('problem', kind, () => kind === 'save' && dressing.flush()); },
       // ready was kept: the two of them leave the window, and it holds still until the garden's here
-      hide() { if (phase !== 'dressing') { if (phase === 'opening') { opening++; phase = 'shut'; } return; } phase = 'held'; scene.pair(false); near = 0; yaw = Math.round(facing / (2 * Math.PI)) * 2 * Math.PI; say('leaving'); },
+      hide() { say('offer', false); if (phase !== 'dressing') { if (phase === 'opening') { opening++; phase = 'shut'; } return; } phase = 'held'; scene.pair(false); near = 0; yaw = Math.round(facing / (2 * Math.PI)) * 2 * Math.PI; say('leaving'); },
     },
     /** part: whatever was chosen, one thing or several */
     choose(part) { const target = { ...now(), ...part }; return change(target, () => dressing.apply(target)); },
@@ -93,7 +96,21 @@ export function createNook({ open, draw, reduced, shadows, shown = () => {}, mar
     /** what the tray leaves of the screen, in its own pixels, or null for all of it */
     frame(rect) { free = rect; },
     /** The evening's ready to be drawn. Everything goes back as it was, once */
-    close() { if (phase === 'gone' || phase === 'shut') return; phase = 'gone'; opening++; scene?.dispose(); scene = null; made?.R.room.show(false); made = swap = null; shown(false); },
+    close() { if (phase === 'gone' || phase === 'shut') return; phase = 'gone'; opening++; scene?.dispose(); scene = null; made?.R.room.show(false); made = swap = null; shown(false); say('gone'); },
+    /** Where the label in the back of your collar is on the screen, or null while your back's not to us */
+    collar() {
+      if (phase !== 'dressing' || Math.cos(facing) > -0.7) return null;
+      const size = [innerWidth, innerHeight], s = dressingShot(size, free || undefined, close); return onScreen({ ...s, pos: toWorld(...s.pos), target: toWorld(...s.target) }, size, made.player.bone('Head', COLLAR).pos, up);
+    },
+    /** A small picture of what you have on, for the tray's own cards: only you, on plain parchment, always from the same place. For tools/snap-dressing.mjs */
+    portrait(px, { back = false, clothes = false } = {}) {
+      const { R, player, house } = made, whole = house.house.root, high = clothes ? 0.52 : 1.2, tall = clothes ? 1.02 : 1.5, [wide, deep] = [innerWidth, innerHeight], pos = dressingShot([wide, deep]).pos;
+      whole.enabled = false; player.set(stand, quatMul(quatAxis(up, back ? Math.PI : 0), inward)); player.play('Idle', 0); player.live(0, { lively: false, act: {} });
+      R.setCamera(toWorld(...pos), toWorld(ax, ay + high, az), up, 2 * Math.atan(tall / 2 * deep / Math.min(wide, deep) / Math.hypot(DRESSING.back, DRESSING.high - high)) / RAD, [0, 0]); R.under(player, false);
+      try { return R.snapshot(px, (g, w) => { g.fillStyle = '#fff3df'; g.fillRect(0, 0, w, w); }); } finally { whole.enabled = true; }
+    },
+    /** how far you've turned from facing us, from -π to π, and how close we are */
+    get turned() { return Math.atan2(Math.sin(yaw), Math.cos(yaw)); }, get near() { return near; },
     get up() { return phase === 'dressing' || phase === 'held'; }, get phase() { return phase; }, get lit() { return !!scene?.lit; }, get wearing() { return swap?.on; }, get waiting() { return !!swap?.waiting; }, tray,
   };
 }

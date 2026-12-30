@@ -188,3 +188,14 @@ test('restyling wool and thread keeps the dye and live expression weights', () =
     }
   }
 });
+test('turning a page while hair is on its way neither loses the hair nor asks for it twice (2.17 C)', async () => {
+  const { nook, dressing, g, gates, log } = room(); dressing.enter('return'); await beat();
+  const slow = nook.choose({ hair: 'afro' }); await beat(); assert.ok(dressing.go('hair', 1)); await beat();
+  assert.ok(nook.waiting); gates['player-hair-afro'].ok(); assert.ok(await slow); assert.equal(g.dressing.look.hair, 'afro'); assert.ok(!log.includes('dropped'));
+});
+test('a copy taken after a failed save has the look that wasn’t kept', async () => {
+  const { nook, dressing, g, state } = room(); dressing.enter('return'); await beat(); state.saves = false;
+  await nook.choose({ skin: 'deep', name: 'Pip' }); assert.equal(g.dressing.look.name, 'Rowan'); assert.ok(dressing.unsaved);
+  assert.deepEqual([dressing.copy.dressing.look.skin, dressing.copy.dressing.look.name, dressing.copy.birth], ['deep', 'Pip', g.birth]);
+  state.saves = true; assert.ok(state.again()); assert.equal(g.dressing.look.name, 'Pip'); assert.ok(!dressing.unsaved);
+});

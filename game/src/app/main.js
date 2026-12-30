@@ -46,9 +46,10 @@ import { accountBackend } from '../platform/account.js';
 import { createBirths } from './births.js';
 import { createDressing } from './dressing.js';
 import { openChart } from './chartview.js';
-import { createSpeech } from './speech.js';
+import { createSpeech, wordSize } from './speech.js';
 import { hairSnapshot, outfitSnapshot, dressingSnapshot } from './hair-snapshot.js';
 import { createNook } from './nook.js';
+import { createTray } from './tray.js';
 import { drawable, readLook } from '../core/dressing.js';
 import { testCamera } from './test-camera.js';
 import { treesInTheWay } from '../core/foliage.js';
@@ -203,13 +204,14 @@ $('return').onclick = () => {
   births.open({ mode: 'existing', onLater: () => dressing.enter('later'), onDone: r => { dressing.enter('born', { saved: withBirths(garden, r).ok }); } });
 };
 // getting dressed comes between the births and the egg (D-163). Players have no view of it until it can be played all the way through, and without one this only begins the evening
-const nook = HOST === 'web' && nookShot ? createNook({ open: openNook, draw: drawWith, reduced: () => reduced(), shadows: () => lightShadows(), mark, shown(on) {
+const tray = HOST === 'web' && nookShot ? createTray({ words: () => wordSize(TRY?.words), exportCopy: g => { const text = store.exportText(g); return handOver(text).then(ok => ok ? '' : text); } }) : undefined;
+const nook = HOST === 'web' && nookShot ? createNook({ open: openNook, draw: drawWith, reduced: () => reduced(), shadows: () => lightShadows(), mark, tray, shown(on) {
   // the garden's own buttons wait their turn
   if (on) { const style = document.createElement('style'); style.textContent = '#game.dressing > :not(#scene, #fade, #error) { visibility: hidden }'; document.head.append(style); $('title').hidden = true; }
   $('game').classList.toggle('dressing', on);
 } }) : null;
 const dressing = createDressing({ garden: () => garden, save: keepGarden, lasting: () => store.persistent || !!TRY, begin, view: nook?.view, pretend: !!TRY, scenario: !!nook });
-nook?.serve(dressing);
+nook?.serve(dressing); tray?.serve(nook, dressing);
 function withBirths(g, r, fresh) {
   g.birth = r.birth; g.charts = r.charts; g.birthSync = r.birthSync;
   if (fresh) dressing.prepare(g);
@@ -1579,18 +1581,19 @@ function writeSave() {
 let downloadsP = null;
 const downloads = () => downloadsP || (downloadsP = (async () => { if (HOST !== 'claude') return null; try { return (await window.claude?.use?.('downloads')) || null; } catch { return null; } })());
 setTimeout(downloads, 0);
-async function exportGarden() {
-  writeSave();
-  const text = store.exportText(garden), name = 'where-stars-hatch-garden-' + new Date().toLocaleDateString('en-CA') + '.json';
+async function exportGarden() { writeSave(); const text = store.exportText(garden); if (!await handOver(text)) { $('export-box').hidden = false; $('export-text').value = text; } }
+/** Gives you a garden's text as a file. False if this viewer won't */
+async function handOver(text) {
+  const name = 'where-stars-hatch-garden-' + new Date().toLocaleDateString('en-CA') + '.json';
   try {
     const dl = await Promise.race([downloads(), new Promise(r => setTimeout(() => r(null), 1500))]);
-    if (dl) { await dl.save({ filename: name, data: text }); return; }
+    if (dl) { await dl.save({ filename: name, data: text }); return true; }
     if (HOST !== 'claude') {   // an ordinary browser saves the file itself
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
-      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return true;
     }
   } catch { /* fall back to copying the text */ }
-  $('export-box').hidden = false; $('export-text').value = text;
+  return false;
 }
 
 // ---------- input ----------

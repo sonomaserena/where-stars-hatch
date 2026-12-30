@@ -6,7 +6,7 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
-import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { filesFor } from './src/core/you.js';
 import { ALL_FILES, assetOf } from './src/look/textileRegistry.js';
@@ -242,6 +242,16 @@ for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, COT
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);
+}
+// the small pictures on the dressing tray's cards (2.17), for the hosted page alone. The tray asks for them by name and does without any that aren't here
+if (HOSTED) {
+  const dir = 'assets/dressing/', pictures = {};
+  for (const file of existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.webp')).sort() : []) {
+    const bytes = readFileSync(dir + file), stem = file.slice(0, -5);
+    pictures[stem] = `a/dressing-${stem}.${sha256(bytes).slice(0, 12)}.webp`;
+    writeFileSync(OUT + '/' + pictures[stem], bytes);
+  }
+  writeFileSync(OUT + '/dressing.json', JSON.stringify(pictures));
 }
 if (HOSTED) codeBlock = `<script type="application/json" id="manifest">${JSON.stringify(manifest)}</script>`;
 const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));

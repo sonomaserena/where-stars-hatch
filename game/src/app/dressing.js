@@ -48,6 +48,7 @@ export function createDressing({ garden, save, lasting, begin, view = null, cata
   return {
     get phase() { return phase; },
     get state() { return state; },
+    get unsaved() { return unsaved; },
     /** Put the first look on a new garden, before its first save, so the births and the look are written together. */
     prepare(g) { if (view && (!pretend || scenario)) g.dressing = firstDraft(g, catalogue, rng); },
     /** On the title: ask a garden from before this, once, beside Continue. */
@@ -79,6 +80,8 @@ export function createDressing({ garden, save, lasting, begin, view = null, cata
     surprise: () => phase === 'dressing' && change({ type: 'apply', look: surprise(state.look, catalogue, rng) }),
     undo: () => change({ type: 'undo' }),
     go: (tab, page, pages) => change({ type: 'go', tab, page, pages }, true),
+    /** The garden with whatever is on now, kept or not, for a copy to put somewhere safe. */
+    get copy() { return state ? { ...garden(), dressing: { status: 'draft', look: state.look, tab: state.tab, page: state.page } } : garden(); },
     /** Write whatever is waiting. Also the Retry for a change that wasn't kept. */
     flush,
     /** I'm ready: saved first, then the evening, once. False means it's still open, and why has been shown.

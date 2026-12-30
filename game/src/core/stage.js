@@ -37,6 +37,12 @@ export function dressingShot([wide, high], free = { x: 0, y: 0, w: wide, h: high
   const metre = Math.min(free.w / frame[0], free.h / frame[1]);      // pixels to a metre, where you stand
   return { pos, target, fov: 2 * Math.atan(high / 2 / metre / far) / RAD, shift: [(2 * free.x + free.w) / wide - 1, 1 - (2 * free.y + free.h) / high] };
 }
+/** Where a spot falls on the screen in a shot like that one, in its pixels. up: which way is up in the shot's own measure */
+export function onScreen({ pos, target, fov, shift }, [wide, high], at, up = [0, 1, 0]) {
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = a => a.map(x => x / Math.hypot(...a)), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const f = unit(target.map((x, i) => x - pos[i])), r = unit(cross(f, up)), d = at.map((x, i) => x - pos[i]), k = dot(d, f) * Math.tan(fov * RAD / 2);
+  return { x: (1 + dot(d, r) / k / (wide / high) + shift[0]) / 2 * wide, y: (1 - dot(d, cross(r, f)) / k - shift[1]) / 2 * high };
+}
 /** A weighted spring: gets there without ever passing it. soft: about how many seconds that takes. */
 export function spring(s, want, soft, dt) { const w = 2 / Math.max(0.01, soft), x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), d = s.x - want, t = (s.v + w * d) * dt; s.v = (s.v - w * t) * e; s.x = want + (d + t) * e; return s.x; }
 /** How far round the camera may go to look at a spot and still look in through the open front, not through a wall. */
