@@ -29,3 +29,32 @@ for(const family of families) for(const kind of ['hide','step']) test(kind+' wit
   assert.equal(g.visit.pagesFound,0);
   assert.equal(g.garden.hatched.growth,undefined);
 });
+import {v,rotate} from '../src/core/math.js';
+for(const family of families) for (const kind of ['stone','copy']) test(kind+' with '+family,()=>{
+  const g=make(family), h=g.debug.hatch, faces=new Set(), turns=[];
+  assert.ok(g.tryGame(kind));
+  let far=0, near=5, back=false;
+  for(let i=0;i<300 && h.mode==='play';i++){
+    const {hatchling:H,stone,action}=tick(g);
+    faces.add(H.feeling);
+    if (stone) {
+      const m=dist(stone.n,g.player.w.n);
+      far=Math.max(far,m);near=Math.min(near,m);
+      if (faces.has('delighted') && m>1) back=true;
+    }
+    if (action?.id==='play:roll' && family!=='bear') g.act(action.id);
+    if (action?.id==='play:watch' || action?.id==='play:check') {
+      const f=g.player.w.f;
+      g.camera.heading=rotate(g.camera.heading,g.player.w.n,0.5);
+      assert.equal(tick(g).action.id,action.id);
+      assert.ok(v.dot(f,g.player.w.f)>0.999);
+      turns.push(f); g.act(action.id);
+    }
+  }
+  if(kind==='copy') {
+    assert.equal(turns.length,2);
+    assert.ok(v.dot(...turns)<-0.99 && v.dot(turns[0],g.player.w.f)>0.99);
+    assert.ok(faces.has('confused') && faces.has('delighted'));
+  } else assert.ok(far>1 && near<0.35 && (family==='bear'?faces.has('bashful'):back),[far,near,...faces].join());
+  assert.equal(h.mode,'follow'); assert.ok(!g.frame.stone);
+});

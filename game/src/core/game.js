@@ -242,7 +242,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
 
   function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
   const games = typeof HOST === 'undefined' || HOST === 'web' ?
-    gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family,wave}) : null;
+    gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family}) : null;
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
   /** Sat down. Only "Stand up" gets you off a bench (D-106), so a tap that would mean walking somewhere does nothing. */
   const settled = () => player.mode === 'sitting';
@@ -1830,6 +1830,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     P.marmalade = nestVisit.marmalade.you || ['both', 'you'].includes(heldMarmalade); frame.hatchling.marmalade = nestVisit.marmalade.little || ['both', 'little'].includes(heldMarmalade);
     P.phase = planting?.phase; P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const play = games?.current;
+    if (typeof HOST === "undefined" || HOST === "web") frame.stone=play?.stone;
     if (play?.kneel != null) Object.assign(P,{clip:'KneelDown',rate:0,loop:false,phase:play.kneel});
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);

@@ -1,5 +1,5 @@
 // Visit-only play. No garden, chart, save or discovery callbacks.
-import { v, tangent, smooth, clamp } from './math.js';
+import { v, rotate, tangent, smooth, clamp } from './math.js';
 import { DOCK, RADIUS, TREES, OBSTACLES, dist, onWalkway, groundRise } from './world.js';
 import { walker, toward, turnToward } from './movement.js';
 
@@ -36,10 +36,11 @@ function stage(kind) {
     }
     return;
   }
+  if (kind==='copy' || kind==='stone') return {p:DOCK.at(2.1,2.8),h:DOCK.at(1.32,3.1),aim:DOCK.at(2.1,1.5)};
   return {p:DOCK.at(1.76,1.72),h:DOCK.at(1.12,2.32),aim:foot};
 }
 
-export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,wave}) {
+export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
   let g, next = 32, last, idle = 0;
   function stop() {
     if (!g) return;
@@ -59,6 +60,16 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,wav
     let route;
     if (kind==='step' && dist(a,foot)<1.65 && dist(a,foot)>0.55 && clear(b,foot)) route={path:[foot]};
     if (kind==='hide') route=hiding(a,b);
+    if (kind==='stone' || kind==='copy') {
+      // Approach from one side, clear of the player's feet.
+      for (const sign of [-1,1]) {
+        const side=v.cross(a,cam.heading), corner=offset(a,side,sign*0.98);
+        const spot=offset(corner,cam.heading,kind==='stone'?1.25:0.55);
+        if (dist(b,corner)<2.4 && clear(b,corner) && clear(corner,spot) && clear(spot,a)) {
+          route={path:[corner,spot]}; break;
+        }
+      }
+    }
     if (!route) return false;
     h.mode='play';
     g={kind,...route,anchor:a,time:0,face:'curious'};
@@ -76,12 +87,19 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,wav
   }
   function action() {
     if (!g) return;
-    const label = g.phase==='peek' ? 'Found you' : g.phase==='feet' && g.t>0.62 ? 'Give a little push' : null;
+    const label = g.phase==='roll' && g.t>1.2 ? 'Roll it back' :
+      g.phase==='watch' ? 'Turn round' : g.phase==='check' ? 'Turn again' :
+      g.phase==='peek' ? 'Found you' : g.phase==='feet' && g.t>0.62 ? 'Give a little push' : null;
     if (label) return {id:'play:'+g.phase,label};
   }
   function respond(id) {
     if (action()?.id!==id) return;
-    if (g.phase==='peek') { g.path=[g.edge]; beat('out','Out from behind the tree!'); }
+    if (g.phase==='roll') beat('return','Back it comes.');
+    else if (g.kind==='copy') {
+      g.you=p.w.f; g.me=h.w.f;
+      beat(g.phase==='watch'?'miss':'match');
+    }
+    else if (g.phase==='peek') { g.path=[g.edge]; beat('out','Out from behind the tree!'); }
     else { g.kneel=0; beat('up','A little push…'); }
   }
   function tick(dt,step,free) {
@@ -93,10 +111,10 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,wav
       idle+=dt;
       if (idle<2.6) return false;
       idle=0;
-      if (!['step','hide'].some(k=>k!==last && start(k))) return false;
+      if (!['step','hide','stone','copy'].some(k=>k!==last && start(k))) return false;
     }
     if (h.jump) return false; // game.js owns the entire flight
-    const t=g.t+=dt, d=dist(h.w.n,p.w.n);
+    g.t+=dt;
     const flair={bear:0.7,fox:1.05,bunny:1.2,axolotl:0.9}[family()] || 1;
     const tilt=(reduced?0.38:1)*flair;
     function pose(face,pitch=0,roll=0,ears=0,tall=0) {
@@ -111,7 +129,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,wav
     if (g.path.length) {
       const goal=g.path[0];
       if (dist(h.w.n,goal)>0.055) {
-        if (t>6) { stop(); return false; }
+        if (g.t>6) { stop(); return false; }
         if (face(goal)<0.25) step(goal,1.65*flair,dt);
         return true;
       }
@@ -119,9 +137,46 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,wav
       if (g.path.length) return true;
       if (g.phase==='out') beat('found');
       else if (g.kind==='hide') beat('still','Somebody is hiding.');
+      else if (g.kind==='stone') {
+        g.nose=offset(h.w.n,toward(h.w,p.w.n),{fox:0.42,bear:0.34,bunny:0.32,axolotl:0.38}[family()]);
+        g.toes=offset(p.w.n,toward(p.w,h.w.n),0.33);
+        beat('nose','A pebble. One little nudge.');
+      } else if (g.kind==='copy') beat('watch','Somebody is watching your feet.');
       else beat('try','One very tall step.');
     }
-    if (g.phase==='still') {
+    if (g.kind==='stone') {
+      face(p.w.n);
+      const returning=g.phase==='return', shy=g.phase==='shy';
+      const k=g.phase==='nose'?0:shy?1:returning?1-smooth(Math.min(1,g.t/1.1)):smooth(Math.min(1,g.t/1.1));
+      g.stone={n:between(g.nose,g.toes,k),spin:reduced?0:k*10};
+      if (g.phase==='nose') {
+        pose('curious',0.52*clamp((g.t-0.36)*2,0,1));
+        if (g.t>1.1) beat('roll');
+      } else if (returning) {
+        pose(g.t<1?'surprised':'delighted',g.t<1?0.22:-0.12,0,0.2);
+        if (g.t>2.6) stop();
+      } else if (shy) {
+        pose('bashful',0.23,-0.14,-0.2);
+        if (g.t>2.1) stop();
+      } else {
+        pose('happy',g.t<0.55?0.32:-0.19);
+        if (g.t>4.7) beat('shy','A shy little smile.');
+      }
+    } else if (g.kind==='copy') {
+      if (['watch','check'].includes(g.phase)) {
+        face(p.w.n); pose(g.phase==='watch'?'curious':'confused',0,0.16);
+        if (g.t>3.6) stop();
+      } else {
+        const right=g.phase==='match', angle=reduced?1.2:Math.PI;
+        const turn=(w,f,k,a)=>{ w.f=rotate(f,w.n,smooth(clamp(k,0,1))*a); };
+        turn(p.w,g.you,g.t/0.88,angle);
+        turn(h.w,g.me,(g.t-0.48)/0.88,angle*(right?1:0.45));
+        pose(g.t<1.3?'determined':right?'delighted':'confused',0,0.1*Math.sin(g.t*5));
+        if (!right && g.t>1.62) beat('check','Half a turn. Was that it?');
+        if (right && g.t>1.38 && !g.said) { caption('Just like you!'); g.said=true; }
+        if (g.t>3) stop();
+      }
+    } else if (g.phase==='still') {
       face(p.w.n); pose('mischievous',0.1,0,-0.16);
       const wrong=v.dot(cam.heading,toward(p.w,h.w.n))<0.5;
       if (g.t>(wrong?0.55:2.2)) beat('peek',wrong?'A little peep behind you.':'A little peep.');

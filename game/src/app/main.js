@@ -808,6 +808,13 @@ function photoAct(id, actor, act) {
 function draw(f, dt = 1 / 60) {
   if (photo) f = photo.light(f, dt);
   const P = parts, away = indoors && gardenAway; gardenAway = indoors;
+  if (HOST === 'web') {
+    if (f.stone && !indoors) {
+      const {n,spin}=f.stone, stone=P.playStone ??= R.node(pebbleMesh(0.23),'prop');
+      const roll=quatAxis([1,0,0],spin);
+      stone.set(v.mul(n,RADIUS+0.045*Math.abs(Math.sin(spin))),quatMul(basisQuat(n,tangent(f.player.pos,n)),roll));
+    } else if (P.playStone) { P.playStone.entity.destroy(); P.playStone.material.destroy(); P.playStone=null; }
+  }
   P.player.set(f.player.pos, f.player.quat);
   const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere; P.player.marmalade?.(!!f.player.marmalade);      // in the Nest, with the door shut
   if (snapshot?.pose) P.player.play(snapshot.pose, 0, snapshot.phase, 0);
