@@ -103,3 +103,32 @@ Green Overalls on in 166 ms, straight from Star Hoodie: 62 frames over 2 s, aver
 Star Hoodie on in 114 ms, straight from Green Overalls: 63 frames over 2 s, average 29.9 fps, typical frame 32.0 ms, slowest 5% 40.0 ms, worst 75.0 ms, 33.3% of frames slower than 30 fps · draw calls 194, her triangles 163498, memory 373.0 MB
 Errors: 0
 ```
+
+## Golden Pinafore · 2.19 Kit 5
+
+December 30, 2026 · ff575c8e. Serena approves progression with the neck ridge still open (D-179). Lavender started at 13.3 fps versus 20.4 in the Hoodie report. Pinafore took 459–857 ms. The 5,433 ms sweater change is an outlier. Lavender returned to 370.2 MB. The session does not isolate a cause or assign all slowdown to the dress.
+
+```
+Where Stars Hatch · clothes test · game-9840f3e2f7
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7.5 Mobile/15E148 Safari/604.1
+375 × 547 at 2× · hair buns
+Before: 27 frames over 2 s, average 13.3 fps, typical frame 64.0 ms, slowest 5% 170.0 ms, worst 219.0 ms, 100.0% of frames slower than 30 fps · draw calls 186, her triangles 161413, memory 370.2 MB
+Golden Pinafore on in 857 ms: 50 frames over 3 s, average 17.5 fps, typical frame 44.0 ms, slowest 5% 93.0 ms, worst 381.0 ms, 98.0% of frames slower than 30 fps · draw calls 199, her triangles 163418, memory 374.4 MB, exposed skin 6912 triangles, 3029 fibres (18174 triangles)
+Lavender jumper on in 11 ms: 46 frames over 2 s, average 22.6 fps, typical frame 44.0 ms, slowest 5% 48.0 ms, worst 51.0 ms, 100.0% of frames slower than 30 fps · draw calls 186, her triangles 161413, memory 370.2 MB
+Golden Pinafore on in 682 ms: 50 frames over 3 s, average 18.6 fps, typical frame 47.0 ms, slowest 5% 71.0 ms, worst 329.0 ms, 100.0% of frames slower than 30 fps · draw calls 199, her triangles 163430, memory 374.4 MB, exposed skin 6912 triangles, 3031 fibres (18186 triangles)
+Lavender jumper on in 6 ms: 41 frames over 2 s, average 20.4 fps, typical frame 48.0 ms, slowest 5% 57.0 ms, worst 60.0 ms, 100.0% of frames slower than 30 fps · draw calls 68, her triangles 161413, memory 370.2 MB
+Golden Pinafore on in 705 ms: 44 frames over 3 s, average 16.1 fps, typical frame 53.0 ms, slowest 5% 72.0 ms, worst 326.0 ms, 100.0% of frames slower than 30 fps · draw calls 77, her triangles 163448, memory 374.4 MB, exposed skin 6912 triangles, 3034 fibres (18204 triangles)
+Lavender jumper on in 6 ms: 36 frames over 2 s, average 18.0 fps, typical frame 54.0 ms, slowest 5% 65.0 ms, worst 85.0 ms, 100.0% of frames slower than 30 fps · draw calls 68, her triangles 161413, memory 370.2 MB
+Golden Pinafore on in 685 ms: 41 frames over 3 s, average 15.2 fps, typical frame 54.0 ms, slowest 5% 75.0 ms, worst 337.0 ms, 100.0% of frames slower than 30 fps · draw calls 199, her triangles 163436, memory 374.4 MB, exposed skin 6912 triangles, 3032 fibres (18192 triangles)
+Lavender jumper on in 7 ms: 35 frames over 2 s, average 17.0 fps, typical frame 58.0 ms, slowest 5% 67.0 ms, worst 67.0 ms, 100.0% of frames slower than 30 fps · draw calls 68, her triangles 161413, memory 370.2 MB
+Golden Pinafore on in 548 ms, straight from Lavender jumper: 42 frames over 3 s, average 16.5 fps, typical frame 54.0 ms, slowest 5% 78.0 ms, worst 253.0 ms, 100.0% of frames slower than 30 fps · draw calls 77, her triangles 163418, memory 374.4 MB, exposed skin 6912 triangles, 3029 fibres (18174 triangles)
+Star Sweater on in 5433 ms, straight from Golden Pinafore: 38 frames over 7 s, average 5.1 fps, typical frame 57.0 ms, slowest 5% 293.0 ms, worst 4927.0 ms, 100.0% of frames slower than 30 fps · draw calls 73, her triangles 160553, memory 382.7 MB
+Golden Pinafore on in 579 ms, straight from Star Sweater: 63 frames over 3 s, average 24.4 fps, typical frame 35.0 ms, slowest 5% 63.0 ms, worst 241.0 ms, 54.0% of frames slower than 30 fps · draw calls 199, her triangles 163448, memory 374.4 MB, exposed skin 6912 triangles, 3034 fibres (18204 triangles)
+Blue Jumpsuit on in 418 ms, straight from Golden Pinafore: 62 frames over 2 s, average 25.6 fps, typical frame 37.0 ms, slowest 5% 41.0 ms, worst 170.0 ms, 85.5% of frames slower than 30 fps · draw calls 195, her triangles 142941, memory 377.2 MB
+Golden Pinafore on in 505 ms, straight from Blue Jumpsuit: 51 frames over 3 s, average 20.1 fps, typical frame 45.0 ms, slowest 5% 58.0 ms, worst 247.0 ms, 100.0% of frames slower than 30 fps · draw calls 77, her triangles 163418, memory 374.4 MB, exposed skin 6912 triangles, 3029 fibres (18174 triangles)
+Green Overalls on in 373 ms, straight from Golden Pinafore: 50 frames over 2 s, average 21.1 fps, typical frame 45.0 ms, slowest 5% 57.0 ms, worst 155.0 ms, 100.0% of frames slower than 30 fps · draw calls 74, her triangles 143509, memory 374.5 MB
+Golden Pinafore on in 479 ms, straight from Green Overalls: 45 frames over 3 s, average 18.0 fps, typical frame 50.0 ms, slowest 5% 69.0 ms, worst 232.0 ms, 100.0% of frames slower than 30 fps · draw calls 199, her triangles 163442, memory 374.4 MB, exposed skin 6912 triangles, 3033 fibres (18198 triangles)
+Star Hoodie on in 326 ms, straight from Golden Pinafore: 46 frames over 2 s, average 19.7 fps, typical frame 48.0 ms, slowest 5% 56.0 ms, worst 160.0 ms, 100.0% of frames slower than 30 fps · draw calls 192, her triangles 137692, memory 375.1 MB
+Golden Pinafore on in 459 ms, straight from Star Hoodie: 42 frames over 2 s, average 17.1 fps, typical frame 54.0 ms, slowest 5% 67.0 ms, worst 218.0 ms, 100.0% of frames slower than 30 fps · draw calls 199, her triangles 163430, memory 374.4 MB, exposed skin 6912 triangles, 3031 fibres (18186 triangles)
+Errors: 0
+```
