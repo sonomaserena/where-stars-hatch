@@ -288,8 +288,8 @@
       "model": "assets/residents/light/player-outfit-star-hoodie.glb",
       "sha256": "125e5b3fd86b075a94bf791666ecc4413a2922fbbf8eb77787fbef9669cd69b2",
       "target": "concept-art/wardrobe/outfit-turnarounds/star-hoodie/turnaround.webp",
-      "state": "unchecked",
-      "note": "Kit 4 of 2.19 (D-179). To try on iPhone Safari. See experiments/player-outfits/star-hoodie/beside-art.jpg and the player handoff."
+      "state": "matches",
+      "note": "Kit 4 of 2.19 (D-179). Serena approved game-3892e604d5 on iPhone Safari. See experiments/player-outfits/star-hoodie/beside-art.jpg and the player handoff."
     }
   ]
 }

@@ -48,7 +48,7 @@
     },
     "runtime": {
       "status": "pass",
-      "note": "Hosted Chromium. Matched shadows and advancing Jog through all 20 swap directions. Test room Clothes test returned 16 rows and zero game errors. Rasterization suppressed between captures. See the handoff. iPhone review pending.",
+      "note": "Hosted Chromium. Matched shadows and advancing Jog through all 20 swap directions. Test room Clothes test returned 16 rows and zero game errors. Rasterization suppressed between captures. See the handoff. Serena approved game-3892e604d5 on iPhone Safari. See experiments/player-outfits/phone-baseline.md.",
       "evidence": [
         "design/handoff-player.md"
       ]
@@ -80,7 +80,7 @@
     "repairAttempts": null
   },
   "visual": {
-    "status": "to try",
+    "status": "pass",
     "conceptRevision": "CH-15 r01 and Star Hoodie turnaround",
     "materialRecipes": [
       "Cloth felt",

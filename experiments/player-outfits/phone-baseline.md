@@ -78,3 +78,28 @@ Blue Jumpsuit on in 102 ms, straight from Green Overalls: 64 frames over 2 s, av
 Green Overalls on in 68 ms, straight from Blue Jumpsuit: 69 frames over 2 s, average 33.4 fps, typical frame 30.0 ms, slowest 5% 37.0 ms, worst 37.0 ms, 24.6% of frames slower than 30 fps · draw calls 202, her triangles 155527, memory 372.6 MB
 Errors: 0
 ```
+
+## Star Hoodie · 2.19 Kit 4
+
+```text
+Where Stars Hatch · clothes test · game-3892e604d5
+Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.7.5 Mobile/15E148 Safari/604.1
+375 × 547 at 2× · hair buns
+Before: 41 frames over 2 s, average 20.4 fps, typical frame 49.0 ms, slowest 5% 56.0 ms, worst 62.0 ms, 100.0% of frames slower than 30 fps · draw calls 70, her triangles 187219, memory 368.1 MB
+Star Hoodie on in 476 ms: 47 frames over 2 s, average 18.9 fps, typical frame 46.0 ms, slowest 5% 111.0 ms, worst 154.0 ms, 100.0% of frames slower than 30 fps · draw calls 194, her triangles 163498, memory 373.0 MB
+Lavender jumper on in 5 ms: 43 frames over 2 s, average 21.4 fps, typical frame 47.0 ms, slowest 5% 50.0 ms, worst 57.0 ms, 100.0% of frames slower than 30 fps · draw calls 70, her triangles 187219, memory 368.1 MB
+Star Hoodie on in 236 ms: 44 frames over 2 s, average 19.8 fps, typical frame 48.0 ms, slowest 5% 57.0 ms, worst 138.0 ms, 100.0% of frames slower than 30 fps · draw calls 74, her triangles 163498, memory 373.0 MB
+Lavender jumper on in 4 ms: 42 frames over 2 s, average 20.7 fps, typical frame 48.0 ms, slowest 5% 51.0 ms, worst 53.0 ms, 100.0% of frames slower than 30 fps · draw calls 70, her triangles 187219, memory 368.1 MB
+Star Hoodie on in 257 ms: 43 frames over 2 s, average 19.1 fps, typical frame 50.0 ms, slowest 5% 55.0 ms, worst 147.0 ms, 100.0% of frames slower than 30 fps · draw calls 194, her triangles 163498, memory 373.0 MB
+Lavender jumper on in 4 ms: 39 frames over 2 s, average 19.5 fps, typical frame 52.0 ms, slowest 5% 55.0 ms, worst 58.0 ms, 100.0% of frames slower than 30 fps · draw calls 70, her triangles 187219, memory 368.1 MB
+Star Hoodie on in 287 ms: 48 frames over 2 s, average 21.1 fps, typical frame 43.0 ms, slowest 5% 79.0 ms, worst 145.0 ms, 100.0% of frames slower than 30 fps · draw calls 74, her triangles 163498, memory 373.0 MB
+Lavender jumper on in 4 ms: 47 frames over 2 s, average 23.2 fps, typical frame 42.0 ms, slowest 5% 48.0 ms, worst 66.0 ms, 100.0% of frames slower than 30 fps · draw calls 188, her triangles 187219, memory 368.1 MB
+Star Hoodie on in 219 ms, straight from Lavender jumper: 47 frames over 2 s, average 21.3 fps, typical frame 45.0 ms, slowest 5% 49.0 ms, worst 127.0 ms, 100.0% of frames slower than 30 fps · draw calls 74, her triangles 163498, memory 373.0 MB
+Star Sweater on in 421 ms, straight from Star Hoodie: 46 frames over 2 s, average 18.9 fps, typical frame 49.0 ms, slowest 5% 64.0 ms, worst 237.0 ms, 100.0% of frames slower than 30 fps · draw calls 75, her triangles 186359, memory 380.6 MB
+Star Hoodie on in 179 ms, straight from Star Sweater: 53 frames over 2 s, average 23.9 fps, typical frame 42.0 ms, slowest 5% 55.0 ms, worst 101.0 ms, 73.6% of frames slower than 30 fps · draw calls 194, her triangles 163498, memory 373.0 MB
+Blue Jumpsuit on in 186 ms, straight from Star Hoodie: 62 frames over 2 s, average 28.5 fps, typical frame 33.0 ms, slowest 5% 43.0 ms, worst 139.0 ms, 38.7% of frames slower than 30 fps · draw calls 197, her triangles 168747, memory 375.1 MB
+Star Hoodie on in 144 ms, straight from Blue Jumpsuit: 59 frames over 2 s, average 27.6 fps, typical frame 35.0 ms, slowest 5% 42.0 ms, worst 108.0 ms, 61.0% of frames slower than 30 fps · draw calls 74, her triangles 163498, memory 373.0 MB
+Green Overalls on in 166 ms, straight from Star Hoodie: 62 frames over 2 s, average 28.4 fps, typical frame 34.0 ms, slowest 5% 42.0 ms, worst 103.0 ms, 48.4% of frames slower than 30 fps · draw calls 76, her triangles 169315, memory 372.5 MB
+Star Hoodie on in 114 ms, straight from Green Overalls: 63 frames over 2 s, average 29.9 fps, typical frame 32.0 ms, slowest 5% 40.0 ms, worst 75.0 ms, 33.3% of frames slower than 30 fps · draw calls 194, her triangles 163498, memory 373.0 MB
+Errors: 0
+```
