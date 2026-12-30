@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'games', title: 'Garden games', tab: 'Animals',
+  id: 'games', title: 'Garden games', tab: 'Animals', retired: true,
   start: cleanChoices({family:'bear',age:'hatchling',place:'dock',evening:'pause'}),
   steps: [
     { title:'Choose Hide and seek below. Look away, then back. Tap Found you.', patch:{} },
