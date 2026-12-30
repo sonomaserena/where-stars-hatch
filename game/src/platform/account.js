@@ -1,7 +1,8 @@
 // The garden's account copy: one private document per player in the private host's store, which survives
 // new builds of the page (the page's own storage does not). Only this player can read it, not even the
-// page's owner. Resolves { backend, why }: backend is { get, set } over that document, or null with the
-// reason it isn't available (outside the host, signed out, or the host didn't answer).
+// page's owner. Resolves { backend, why, who }: backend is { get, set } over that document, or null with the
+// reason it isn't available (outside the host, signed out, or the host didn't answer). who is the player's id
+// there, only for telling one account from another.
 export async function accountBackend(wait = 6000) {
   // the hosted build (D-034) keeps the garden on this device only: no account copy, and no waiting for one
   if (HOST !== 'claude') return { backend: null, why: 'kept on this device only' };
@@ -21,7 +22,7 @@ export async function accountBackend(wait = 6000) {
     if (!id) return { backend: null, why: id === undefined ? 'the host did not answer in time' : 'no signed-in player' };
     const ref = db.doc('data/users/' + id + '/garden');
     return {
-      why: '',
+      why: '', who: id,
       backend: {
         get: async () => { const s = await ref.get(); const d = s.exists ? s.data() : null; return typeof d?.envelope === 'string' ? d.envelope : null; },
         set: text => ref.set({ envelope: text }),

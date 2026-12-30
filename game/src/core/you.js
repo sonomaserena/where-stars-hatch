@@ -33,7 +33,7 @@ export const HAIR_COLOURS = [
 ];
 // Whole changes of clothes (CH-12 and CH-15, build plan 2.19), only the ones that are made. The first is part of her body and needs no file. The rest are
 // fetched when they're worn, so the single page, which has no room to carry them, doesn't offer them. weave: how big the finest grain lies on each cloth
-export const OUTFITS = [{ key: 'default', label: 'Lavender jumper' },
+const MADE = [{ key: 'default', label: 'Lavender jumper' },
   { key: 'star-sweater', label: 'Star Sweater', file: 'player-outfit-star-sweater', look: { weave: { Knit: 0.46, Ribbing: 0.51, 'Cloth felt': 0.41 },
     looks: { knit: { glow: [0.42, 0.44, 0.27], hollow: [0.40, 0.42, 0.28] }, rib: { glow: [0.38, 0.40, 0.25], hollow: [0.40, 0.42, 0.28] } } } },
   { key: 'blue-jumpsuit', label: 'Blue Jumpsuit', file: 'player-outfit-blue-jumpsuit', look: { weave: { 'Cloth felt': 0.51 }, brass: [0.72, 0.54, 0.29] } },
@@ -41,7 +41,10 @@ export const OUTFITS = [{ key: 'default', label: 'Lavender jumper' },
   { key: 'star-hoodie', label: 'Star Hoodie', file: 'player-outfit-star-hoodie', look: { weave: { 'Cloth felt': 0.51, Ribbing: 0.46 } } },
   { key: 'golden-pinafore', label: 'Golden Pinafore', file: 'player-outfit-golden-pinafore', skinFile: 'player-outfit-golden-pinafore-skin', look: { weave: { 'Cloth felt': 0.5 } } },
   { key: 'embroidered-cardigan', label: 'Embroidered Cardigan', file: 'player-outfit-embroidered-cardigan', skinFile: 'player-outfit-embroidered-cardigan-skin', fibres: 1600, look: { weave: { Knit: 0.47, 'Cloth felt': 0.50 } } },
-].filter(o => !o.file || typeof HOST === 'undefined' || HOST === 'web');
+];
+export const OUTFITS = MADE.filter(o => !o.file || typeof HOST === 'undefined' || HOST === 'web');
+// every outfit there is, even where it isn't offered, so a saved one is still known
+export const OUTFIT_KEYS = MADE.map(o => o.key);
 export const outfitOf = key => OUTFITS.find(o => o.key === key) || OUTFITS[0];
 export const hairOf = key => HAIR.find(h => h.key === key) || HAIR[0];
 export const hairColourOf = key => HAIR_COLOURS.find(c => c.key === key) || HAIR_COLOURS[0];

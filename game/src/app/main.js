@@ -44,6 +44,7 @@ import { createAudio } from '../platform/audio.js';
 import { readCompanion } from '../platform/companion-file.js';
 import { accountBackend } from '../platform/account.js';
 import { createBirths } from './births.js';
+import { createDressing } from './dressing.js';
 import { openChart } from './chartview.js';
 import { createSpeech } from './speech.js';
 import { hairSnapshot, outfitSnapshot } from './hair-snapshot.js';
@@ -109,23 +110,24 @@ let mirror = createMirror(null), started = false, mirrorHeld = false;
 const account = { status: 'checking', why: '' };
 const accountReady = (async () => {
   if (TRY) { account.status = 'pretend'; return; }
-  const { backend, why } = await accountBackend();
+  const { backend, why, who } = await accountBackend();
   account.why = why;
   mirror = createMirror(backend, { timeout: 6000 });
   const r = await mirror.load();
   account.status = r.status; account.seq = r.result?.seq; account.savedAt = r.result?.savedAt;
   if (r.status === 'unavailable' && !account.why) account.why = mirror.state.lastError;
-  if (chooseGarden(loaded, r.result) !== 'remote') return;
+  const sameAccount = store.keptWith(who);
+  if (chooseGarden(loaded, r.result) !== 'remote') { if (r.status !== 'unavailable') store.nowWith(who); return; }
   if (started) { mirrorHeld = true; account.status = 'newer with the account, kept as it was'; return; } // never overwrite it with an older garden
-  const data = withLocalOnly(r.result.data, garden);
-  store.adoptFrom(data, r.result.seq);
+  const data = withLocalOnly(r.result.data, garden, { sameAccount });
+  if (store.adoptFrom(data, r.result.seq).ok) store.nowWith(who);
   garden = data; account.used = true;
   loaded = { ...loaded, data, status: 'account', seq: r.result.seq, savedAt: r.result.savedAt };
 })();
 const titleWait = Promise.race([accountReady, new Promise(r => setTimeout(r, 7000))]);
 $('play').disabled = $('return').disabled = true;
 $('play-sub').textContent = 'Looking for your garden…';
-titleWait.then(() => { $('play').disabled = $('return').disabled = false; titleState(); });
+titleWait.then(() => { $('play').disabled = $('return').disabled = false; titleState(); dressing.invite(); });
 function titleState() {
   $('play-sub').textContent = 'Start a garden: enter two births';
   if (garden) {
@@ -186,15 +188,18 @@ mark('titleShown');
 const births = createBirths({ openChart });
 $('play').onclick = () => {
   if (garden && !confirmFresh()) return;
-  births.open({ mode: 'new', onBack: () => {}, onDone: r => { const g = newGarden(); withBirths(g, r); begin(g); } });
+  births.open({ mode: 'new', onBack: () => {}, onDone: r => { const g = newGarden(); dressing.enter('born', { saved: withBirths(g, r, true).ok }); } });
 };
 $('return').onclick = () => {
-  if (garden.birth) return begin(garden);
-  births.open({ mode: 'existing', onLater: () => begin(garden), onDone: r => { withBirths(garden, r); begin(garden); } });
+  if (garden.birth) return dressing.enter('return');
+  births.open({ mode: 'existing', onLater: () => dressing.enter('later'), onDone: r => { dressing.enter('born', { saved: withBirths(garden, r).ok }); } });
 };
-function withBirths(g, r) {
+// getting dressed comes between the births and the egg (D-163). It has no view until the nook is built, and until then this only begins the evening
+const dressing = createDressing({ garden: () => garden, save: keepGarden, lasting: () => store.persistent || !!TRY, begin, pretend: !!TRY });
+function withBirths(g, r, fresh) {
   g.birth = r.birth; g.charts = r.charts; g.birthSync = r.birthSync;
-  garden = g; writeSave();   // kept on the device straight away; with the account only if chosen
+  if (fresh) dressing.prepare(g);
+  garden = g; return writeSave();   // kept on the device straight away; with the account only if chosen
 }
 let freshArmed = false;
 function confirmFresh() {
@@ -1510,11 +1515,17 @@ function noteEvening() {
   if (!e) { e = { evening: garden.visits, startedAt: new Date().toISOString() }; h.push(e); while (h.length > 8) h.shift(); }
   Object.assign(e, { played: Math.round(vis.time), scene: vis.scene || 'first', talked: vis.talkCount, asked: [...vis.asked], frog: vis.frogFoundThisVisit, sat: Math.round(vis.sitTime) });
 }
+// on this device, and nothing more: no note of the evening, and no account copy
+function keepGarden(g) {
+  if (TRY) return { ok: true };
+  const r = store.save(g);
+  if (r.ok) saves.ok++; else saves.failed++;
+  return r;
+}
 function writeSave() {
   noteEvening();
   if (TRY) { lastSaveNote = 'This is a pretend garden in the test room, so nothing here is kept. Your own garden is safe.'; return { ok: true }; }
-  const r = store.save(garden);
-  if (r.ok) saves.ok++; else saves.failed++;
+  const r = keepGarden(garden);
   const withAccount = account.status === 'none' || account.status === 'found' || account.status === 'damaged';
   if (r.ok && withAccount && !mirrorHeld) lastPush = mirror.push(encode(forMirror(garden), store.seq));
   lastSaveNote = !store.persistent && !withAccount ? 'This viewer keeps no saved data, so this garden lasts only while the page is open. Save a copy to keep it.'

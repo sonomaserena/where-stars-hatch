@@ -12,11 +12,14 @@
 // mirrored to the host's per-person store (a private document only this player can read), and on opening
 // the page the newer of the two, by seq, is the one played. Anything named in LOCAL_ONLY never leaves the
 // device unless the player chose to keep their births with their account (birthSync): it is stripped
-// before mirroring and kept from the device copy when the account copy wins.
+// before mirroring and kept from the device copy when the account copy wins. How the player looks and what
+// they're called (`dressing`, D-163) never goes there at all, whatever birthSync says.
+
+import { readDressing } from './dressing.js';
 
 export const FORMAT = 'where-stars-hatch/garden';
 export const VERSION = 1;
-const KEYS = { a: 'wsh.garden.a', b: 'wsh.garden.b', head: 'wsh.garden.head' };
+const KEYS = { a: 'wsh.garden.a', b: 'wsh.garden.b', head: 'wsh.garden.head', account: 'wsh.garden.account' };
 
 // Fields that stay on this device: the two birth records and the charts made from them (AGENTS.md:
 // local-first, shared only with an informed opt-in). They go into the account copy only when the player
@@ -44,6 +47,7 @@ export function newGarden(now = Date.now()) {
     settings: { music: true, sounds: true, voices: true, cozyDecor: true, festiveDecor: true, reducedMotion: null, farMusic: null }, // null: follow the device, and for Planet's music, follow Music
     birthSync: false,                             // the player's choice: births go with the account copy too
     // birth: { a, b, enteredAt } and charts: { a, b, choice } arrive when the two births are entered
+    // dressing: { status, look, tab, page } arrives with getting dressed (dressing.js)
   };
 }
 
@@ -105,6 +109,9 @@ export function decode(text) {
   if (env.checksum !== checksum(JSON.stringify(env.data))) return { ok: false, error: 'The garden file is damaged: its check doesn’t match its contents.' };
   let data;
   try { data = migrate(env.version, env.data); } catch (e) { return { ok: false, error: 'The garden file can’t be used: ' + e.message + '.' }; }
+  // a look that can't be read is let go, and never costs anyone the garden
+  const dressing = readDressing(data.dressing);
+  if (dressing) data.dressing = dressing; else delete data.dressing;
   const problems = validate(data);
   if (problems.length) return { ok: false, error: 'The garden file is damaged: ' + problems.join('; ') + '.' };
   return { ok: true, data, seq: env.seq || 0, savedAt: env.savedAt, version: env.version };
@@ -171,6 +178,9 @@ export function createStore(backend) {
     // check an imported file and return a preview; adopt() replaces the garden only when called
     preview(text) { const r = decode(String(text).trim()); return r.ok ? { ok: true, data: r.data, summary: summary(r.data), savedAt: r.savedAt } : r; },
     adopt(data) { return this.save(data); },
+    // whose account this device's garden was last kept with, as a short mark and never the account's own id
+    keptWith(who) { try { return !!who && be.get(KEYS.account) === checksum(who); } catch { return false; } },
+    nowWith(who) { try { if (who) be.set(KEYS.account, checksum(who)); } catch { /* unknown next time, so a look isn't carried over */ } },
     clear() { try { for (const k of Object.values(KEYS)) be.remove(k); seq = 0; return true; } catch { return false; } },
   };
 }
@@ -187,15 +197,19 @@ export function localBackend(storage) {
 
 // ---------- the account copy ----------
 const clone = x => JSON.parse(JSON.stringify(x));
-export function forMirror(data) { const d = clone(data); if (!d.birthSync) for (const k of LOCAL_ONLY) delete d[k]; return d; }
+export function forMirror(data) { const d = clone(data); delete d.dressing; if (!d.birthSync) for (const k of LOCAL_ONLY) delete d[k]; return d; }
 // The account copy won (it is newer). Its births are used only if the player chose to keep them with the
-// account; otherwise this device's own are kept (or none, on a new device).
-export function withLocalOnly(remote, local) {
+// account; otherwise this device's own are kept (or none, on a new device). The look is only ever this
+// device's own, and only for the same garden kept with the same account (sameAccount). In doubt, it's left out.
+export function withLocalOnly(remote, local, { sameAccount = false } = {}) {
   const d = clone(remote);
   for (const k of LOCAL_ONLY) {
     if (d.birthSync && d[k] !== undefined) continue;
     delete d[k]; if (local && local[k] !== undefined) d[k] = clone(local[k]);
   }
+  delete d.dressing;
+  const mine = sameAccount && local?.createdAt === d.createdAt && readDressing(local.dressing);
+  if (mine) d.dressing = clone(mine);
   return d;
 }
 
