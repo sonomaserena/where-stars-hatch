@@ -87,6 +87,9 @@ export function reduce(state, action) {
   return state;
 }
 
+/** Hosted opening is enabled; an unrelated pretend garden or the single page must still go straight in. */
+export const canOpenDressing = (host, pretend, scenario) => host === 'web' && (!pretend || !!scenario);
+
 /** Where a garden goes next. entry: { kind, pretend, scenario }
  *  kind      'new' before the births, 'born' once they're in, 'return' for Continue, 'later' when the births were put off
  *  pretend   the Test room or a snapshot, which goes straight in unless a dressing scenario was asked for

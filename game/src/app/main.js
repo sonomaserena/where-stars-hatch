@@ -50,7 +50,7 @@ import { createSpeech, wordSize } from './speech.js';
 import { hairSnapshot, outfitSnapshot, dressingSnapshot } from './hair-snapshot.js';
 import { createNook } from './nook.js';
 import { createTray } from './tray.js';
-import { drawable, readLook } from '../core/dressing.js';
+import { canOpenDressing, drawable, readLook } from '../core/dressing.js';
 import { testCamera } from './test-camera.js';
 import { treesInTheWay } from '../core/foliage.js';
 import { ANIMAL, SPEED_CHECK } from '../core/live-tests.js';
@@ -86,7 +86,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // A one-use request, independent of any existing Test room choices.
 const SPEED_KEY = 'wsh-speed-run';
 const snapshot = TEST_ROOM && HOST === 'web' && (hairSnapshot(location.search) || outfitSnapshot(location.search));
-// Getting dressed, looked at with a pretend garden. It's the only way in until it can be played all the way through (2.17)
+// Getting dressed, looked at with a pretend garden; the normal hosted opening is also enabled (2.17).
 const nookShot = TEST_ROOM && HOST === 'web' && !snapshot && dressingSnapshot(location.search);
 const speed = (() => {
   if (!TEST_ROOM || snapshot || nookShot) return null;
@@ -106,7 +106,7 @@ const store = TRY ? createStore(rehearsing ? localBackend(globalThis.sessionStor
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
 if (nookShot) pretend.garden.dressing = nookShot.dressing;
 // The Test room's Getting dressed: the real way in and the real saving, with a pretend garden kept in this tab alone, so a reload comes back to it
-const dressTest = rehearsing ? { trouble: {}, starts: 0 } : null, dressUp = HOST === 'web' && (nookShot || dressTest);
+const dressTest = rehearsing ? { trouble: {}, starts: 0 } : null, dressUp = canOpenDressing(HOST, !!TRY, !!(nookShot || dressTest));
 if (dressTest) dressTest.begun = new Promise((ok, no) => Object.assign(dressTest, { ok, no }));
 const resumed = dressTest && store.load().data;
 let loaded = TRY ? { data: resumed || pretend.garden, status: 'pretend' } : store.load();
@@ -209,7 +209,7 @@ $('return').onclick = () => {
   if (garden.birth) return dressing.enter('return');
   births.open({ mode: 'existing', onLater: () => dressing.enter('later'), onDone: r => { dressing.enter('born', { saved: withBirths(garden, r).ok }); } });
 };
-// getting dressed comes between the births and the egg (D-163). Players have no view of it until it can be played all the way through, and without one this only begins the evening
+// Getting dressed comes between the births and the egg (D-163); if this build or pretend scenario has no view, begin as before.
 const tray = HOST === 'web' && dressUp ? createTray({ words: () => wordSize(TRY?.words), exportCopy: g => { const text = store.exportText(g); return handOver(text).then(ok => ok ? '' : text); } }) : undefined;
 const nook = HOST === 'web' && dressUp ? createNook({ open: openNook, draw: drawWith, reduced: () => reduced(), shadows: () => lightShadows(), mark, tray, shown(on) {
   // the garden's own buttons wait their turn
@@ -275,7 +275,7 @@ async function makeScene(look) {
     if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
     if (clothesOf(look)) {
       try { await you.wearOutfit(YOU.outfitOf(look.outfit), fetchFile); mark('outfitReady'); }
-      catch (error) { if (snapshot || nook) throw error; console.error(error); if (TRY) TRY.outfit = 'default'; }      // her own clothes are still on her
+      catch (error) { if (snapshot || nook?.phase === 'opening') throw error; console.error(error); if (TRY) TRY.outfit = 'default'; }      // her own clothes are still on her
     }
     if (HOST === 'web' && look && (look !== TRY || plainFace(TRY) === false)) you.applyFace(look, tone, original);
     if (TRY) {
@@ -287,7 +287,7 @@ async function makeScene(look) {
       if (!dressUp && YOU.toneOf(TRY.skin) !== tone) changeDye(TRY.skin);
       changeHair = key => you.dyeHair(YOU.hairColourOf(key));
     }
-    if (HOST === 'web' && (nook || TRY)) parts.asMade = original;      // every other skin is dyed from this while you're choosing
+    if (HOST === 'web' && (nook?.phase === 'opening' || TRY)) parts.asMade = original;      // every other skin is dyed from this while you're choosing
     you.attach(CARRY.apple.bone, parts.heldApple, YOU.APPLE.at, YOU.APPLE.turn); parts.heldApple.local(null, null, Array(3).fill(CARRY.apple.scale / YOU.SIZE)); you.grips = {}; parts.player = you; mark('playerReady'); lightShadows().catch(e => { if (snapshot) window.snapshotFailed = true; console.error(e); });
   } catch (error) { you?.show(false); you?.entity.destroy(); throw error; } finally { spent(files); }
 }

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { EVERYTHING, readDressing, readLook, drawable, roll, surprise, firstDraft, reduce, route } from '../src/core/dressing.js';
+import { EVERYTHING, canOpenDressing, readDressing, readLook, drawable, roll, surprise, firstDraft, reduce, route } from '../src/core/dressing.js';
 import { createDressing } from '../src/app/dressing.js';
 import { createStore, newGarden, encode, decode, forMirror, withLocalOnly, chooseGarden } from '../src/core/save.js';
 import { createGame } from '../src/core/game.js';
@@ -33,6 +33,14 @@ function title({ garden = null, backend = memory(), lasting = true, view = true,
     born(r = births()) { g = newGarden(); Object.assign(g, r); D.prepare(g); const ok = store.save(g).ok; return D.enter('born', { saved: ok }); } };
 }
 const legacy = (more = {}) => ({ ...newGarden(Date.UTC(2026, 11, 5)), ...births(), visits: 4, ...more });
+
+test('normal hosted opening has the dressing view; single page and unrelated tests do not', () => {
+  assert.equal(canOpenDressing('web', false, false), true);
+  assert.equal(canOpenDressing('web', true, true), true);
+  assert.equal(canOpenDressing('web', true, false), false);
+  for (const pretend of [false, true]) for (const scenario of [false, true])
+    assert.equal(canOpenDressing('claude', pretend, scenario), false);
+});
 
 test('every way in goes to the right place', () => {
   const at = (dressing, entry = { kind: 'return' }, more) => route(legacy({ ...(dressing && { dressing }), ...more }), entry).to;
