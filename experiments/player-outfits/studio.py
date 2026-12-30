@@ -1,12 +1,13 @@
 """Pictures of the player in an outfit, outside the game. From the repository root:
-  python3 experiments/player-outfits/studio.py OUT.jpg '[[{"outfit":"star-sweater","hair":"bob","clip":"Idle","at":0.5},{"yaw":-35,"zoom":1.9,"y":0.6}], ...]' [columns] [outfit files to use instead of the packed ones]"""
+  python3 experiments/player-outfits/studio.py OUT.jpg '[[{"outfit":"star-sweater","hair":"bob","clip":"Idle","at":0.5},{"yaw":-35,"zoom":1.9,"y":0.6}], ...]' [columns] [outfit files, with any -skin.bin, to use instead of the packed ones]
+"plain": true draws skin in one grey with no felt or wool, to judge a join by its shape."""
 import base64, functools, glob, re, http.server, io, json, os, shutil, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(HERE + '/../..'); R = ROOT + '/assets/residents'; V = ROOT + '/asset-foundry/felt-yarn-character/viewer'; out, plan = sys.argv[1], json.loads(sys.argv[2]); cols = int(sys.argv[3]) if len(sys.argv) > 3 else 4
 D = tempfile.mkdtemp(prefix='outfit-')
 for a, b in (('light/player-bare.glb', 'body.glb'), ('player-scalp-skin.bin', 'scalp.bin'), *((f'light/player-hair-{s}.glb', s + '.glb') for s in ('bob', 'straight', 'waves', 'braids', 'locs', 'buns', 'crop', 'shaved', 'curls'))): shutil.copy(f'{R}/{a}', f'{D}/{b}')
-for f in (sys.argv[4:] or glob.glob(R + '/light/player-outfit-*.glb')): shutil.copy(f, D + '/' + re.sub('^player-outfit-', '', os.path.basename(f)))
+for f in (sys.argv[4:] or glob.glob(R + '/light/player-outfit-*.glb') + glob.glob(R + '/light/player-outfit-*-skin.bin')): shutil.copy(f, D + '/' + re.sub('^player-outfit-', '', os.path.basename(f)))
 [shutil.copy(f'{V}/{f}', D) for f in ('felt-grain.webp', 'draco/draco_decoder_gltf.js', 'draco/draco_decoder_gltf.wasm')]
 open(D + '/index.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><link rel="icon" href="data:,"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas><script type="module" src="b.js"></script>')
 subprocess.run(['npx', '--yes', 'esbuild@0.27.0', HERE + '/studio.js', '--bundle', '--minify', '--format=esm', f'--outfile={D}/b.js', '--log-level=warning'], check=True, env={**os.environ, 'NODE_PATH': ROOT + '/game/node_modules'})

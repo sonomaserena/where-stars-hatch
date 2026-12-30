@@ -107,3 +107,13 @@ for (const { key, skinFile: file } of files.filter(o => o.skinFile)) test(key + 
     const bad = unpack(bytes); breakIt(bad); assert.throws(() => checkPatch(pack(bad), live));
   }
 });
+
+test('the Pinafore’s throat never swells past the chest below it, and reaches her chin', () => {
+  for (const at of ['light/', '']) {
+    const { pos, jnt, wgt, bones } = unpack(new Uint8Array(readFileSync(dir + at + 'player-outfit-golden-pinafore-skin.bin'))), head = bones.findIndex(b => b.name === 'Head'), line = [];
+    for (let i = 0; i < pos.length / 3; i++) { const [x, y, z] = pos.subarray(i * 3, i * 3 + 3); if (Math.abs(x) < 0.004 && z > 0 && y > 0.89) line.push([y, z, i]); }
+    line.sort((a, b) => a[0] - b[0]); assert.ok(line.length > 8);
+    let least = line[0][1]; for (const [y, z] of line) { assert.ok(z < least + 0.004, `${at || 'full'}: a ridge at ${y.toFixed(3)}`); least = Math.min(least, z); }      // it was 0.026
+    const [y, , top] = line.at(-1); assert.ok(y > 1.08); let held = 0; for (let k = top * 4; k < top * 4 + 4; k++) if (jnt[k] === head) held += wgt[k]; assert.equal(held, 255);
+  }
+});

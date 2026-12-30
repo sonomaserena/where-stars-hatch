@@ -294,10 +294,10 @@
     {
       "id": "player-outfit-golden-pinafore",
       "model": "assets/residents/light/player-outfit-golden-pinafore.glb",
-      "sha256": "b3f8220914e78874f86a0823db9f6ec7ddf2fd7b7c865f1b7b85dc7a08934683",
+      "sha256": "8a729777f4244469562196793e25213e50dd5e50f8d0668374f061671e7fe9e6",
       "target": "concept-art/wardrobe/outfit-turnarounds/golden-pinafore/turnaround.webp",
       "state": "matches",
-      "note": "Kit 5 of 2.19 (D-179). Serena, December 30, 2026, iPhone Safari (game-9840f3e2f7, ff575c8e) “I approve Golden Pinafore for progression to Kit 6, with a recorded refinement item.” Open for the consolidated wardrobe pass after Kit 6 review. Raised necklace-like ridge under the chin at the neck/chest join, front and side. Investigate original neck and supplementary skin overlap, normals, weights and fibres. Preserve the square neckline and dress design. See experiments/player-outfits/phone-baseline.md."
+      "note": "Kit 5 of 2.19 (D-179). Serena, December 30, 2026, iPhone Safari (game-9840f3e2f7, ff575c8e) “I approve Golden Pinafore for progression to Kit 6, with a recorded refinement item.” Open for the consolidated wardrobe pass after Kit 6 review. The raised, necklace-like ridge under the chin is repaired in game-8ef123604c and waits for her look on the phone. See experiments/player-outfits/golden-pinafore/neck.jpg."
     },
     {
       "id": "player-outfit-embroidered-cardigan",

@@ -67,13 +67,22 @@ cloth=[outer,lining,bodice,*straps,*pairs(panel(bloom,axis,leg,32,10,(.363,.56))
 for m in straps:
     r=m['v'].reshape(-1,9,3)
     r[:,[0,-1]]-=.013*m['n'].reshape(-1,9,3)[:,[0,-1]]
-def neck(u,y):
-    a=Curve([.795,.895,.961,1.008,1.045,1.09],[.257,.266,.264,.237,.176,.094])(y)
-    # Fill below the tilted chin with the same felt as the chest.
-    throat=.049*smooth(.927,1.02,y)*np.maximum(0,np.cos(TAU*u))**3
-    return polar(u,y,a,.77*a+throat)
+# Her own neck is a short column that belongs to Head and runs into the chin. This skin starts at the chest, narrows with that
+# column and ends inside the chin. Never wider at the throat than at the chest, or it reads as a necklace and bites the straps.
+# THROAT is about as slim as it goes: seven hairstyles share a scrap of yarn from the neck to the chin, just behind it.
+SIDE=Curve([.795,.895,.961,1.008,1.045,1.09],[.257,.266,.264,.237,.176,.094])
+THROAT=Curve([.795,.895,.93,.97,1.005,1.035,1.055,1.072,1.1],[.198,.205,.2035,.197,.189,.186,.186,.188,.186])
+ROWS=Curve([0,.25,1],[.795,.93,1.085])   # a quarter behind the bodice, the rest from chest to chin
+front=lambda c:np.maximum(0,c)**1.2
+def neck(u,t):
+    y=ROWS(t);a=SIDE(y)
+    return polar(u,y,a,mix(.77*a,THROAT(y),front(np.cos(TAU*u))))
 def neckW(p):
-    return blend(top(p),one('Head'),smooth(.972,1.076,p[:,1]))
+    # The throat turns with the column behind it, so it still covers when she kneels and looks up. Under the straps the skin
+    # stays with the chest until just below the chin, because the straps do.
+    x,y,z=(p-[0,0,.03]).T
+    k=np.maximum(0,z/np.maximum(np.hypot(x,z),1e-9))**3
+    return blend(top(p),one('Head'),mix(smooth(1.0,1.085,y),smooth(.95,1.06,y),k))
 def arm(u,x):
     r=Curve([.125,.21,.29,.36,.47,.55,.64,.68,.715],[.03,.099,.108,.10,.091,.094,.09,.089,.053])(x)
     return A3(x,.941+r*np.cos(TAU*u),.019+r*1.09*np.sin(TAU*u))
@@ -85,7 +94,7 @@ def armW(p):
 def shin(u,y):
     r=Curve([.112,.17,.23,.31,.39,.44],[.082,.103,.108,.114,.116,.09])(y)
     return polar(u,y,r,r*1.1)+[.18,0,0]
-anatomy=[panel(neck,radial,neckW,48,16,(.795,1.09)),
+anatomy=[panel(neck,radial,neckW,48,16),
     *pairs(panel(arm,lambda p:(p-[0,.941,.019])*[0,1,1],armW,28,32,(.125,.715))),
     *pairs(panel(shin,axis,leg,28,16,(.112,.44)))]
 skin=joined(anatomy)
@@ -127,16 +136,31 @@ def wrists(m,col):
     m['n'][edge]=unit(blend(m['n'][edge],sample(rest('nor',0)),strength*.82))
     col[edge]=blend(col[edge],sample(read('col','B',4)),strength)
 
+def chin(m,col):
+    """The last 3 cm of the neck take the light and dye of the chin they run into."""
+    raw=(ROOT/'assets/residents/player-scalp-skin.bin').read_bytes()
+    n=struct.unpack_from('<I',raw)[0]
+    h=json.loads(raw[4:4+n])
+    read=lambda k,t,d:np.frombuffer(raw,t,h['parts'][k][1],4+n+h['parts'][k][0]).reshape(-1,d)
+    at=read('pos','<f4',3)   # Head is unmoved in the bake, so these are already in rest space
+    under=(abs(at[:,1]-1.085)<.03)&(np.hypot(at[:,0],at[:,2]-.03)>.15)
+    edge=(m['v'][:,1]>1.045)&(abs(m['v'][:,0])<.25)
+    d,i=cKDTree(at[under]).query(m['v'][edge],24)
+    a=1/(.012+d)**2
+    a/=a.sum(1)[:,None]
+    col[edge]=blend(col[edge],np.einsum('ij,ijk->ik',a,read('col','B',4)[under][i]),smooth(1.045,1.075,m['v'][edge,1]))
+
 def bake(m):
     x,y,z=m['v'].T
     ao=(.72+.28*smooth(.16,.24,y))*(1-.27*smooth(.95,1.08,y))*(1-.19*np.clip((y-.24)*8,0,1)*(y<.46))
     col=np.c_[np.tile([246,201,167],(len(y),1)),np.rint(255*ao)]
     wrists(m,col)
+    chin(m,col)
     j,w=four(m['W'])
     used,J=np.unique(j,return_inverse=True)
     bones=[dict(name=NAMES[i],ibp=IBM.reshape(22,16)[i].tolist(),back=np.eye(4).ravel().tolist()) for i in used]
     parts={};data=bytearray()
-    for k,a,t in [('pos',m['v'],'<f4'),('nor',m['n'],'<f4'),('col',col,'B'),('jnt',J,'B'),('wgt',w,'B'),('idx',m['f'],'<u2'),('flat',((y<.175)|((y>.33)&(y<.5))|(x**2>.64**2)),'B'),('bald',[],'B')]:
+    for k,a,t in [('pos',m['v'],'<f4'),('nor',m['n'],'<f4'),('col',col,'B'),('jnt',J,'B'),('wgt',w,'B'),('idx',m['f'],'<u2'),('flat',((y<.175)|((y>.33)&(y<.5))|(x**2>.64**2)|(y>1.05)),'B'),('bald',[],'B')]:
         v=np.asarray(a,dtype=t)
         parts[k]=[len(data),v.size];data.extend(v.tobytes());data.extend(bytes(-len(data)%4))
     h=json.dumps(dict(bones=bones,parts=parts),separators=(',',':')).encode()

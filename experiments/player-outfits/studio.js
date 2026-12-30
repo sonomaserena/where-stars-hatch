@@ -13,17 +13,22 @@ lamp('key', LIT.key, { castShadows: true, shadowType: pc.SHADOW_VSM_16F, vsmBlur
 fy.draco({ js: near('draco_decoder_gltf.js'), wasm: near('draco_decoder_gltf.wasm') }); app.start(); app.autoRender = false;
 const load = (f, type) => new Promise((ok, no) => app.assets.loadFromUrlAndFilename(near(f), f.split('?')[0], type, (e, a) => (e ? no(e) : ok(a.resource)))), grain = await load('felt-grain.webp', 'texture'); grain.addressU = grain.addressV = pc.ADDRESS_REPEAT; grain.anisotropy = 8;
 const once = n => new Promise(r => app.once(n, r)), res = await load('body.glb', 'container'), hair = {}, clothes = {}; let on = null;
-window.STUDIO = { async wear({ outfit = 'default', hair: style = 'bob', skin: key = 'very-light', colour = 'honey', clip = 'Idle', at = 0, clay = false }) {
-  on?.e.destroy(); const e = fy.stand(res, { grain, looks: LOOKS }).entity; app.root.addChild(e);
+const grey = new pc.StandardMaterial(); grey.diffuse = new pc.Color(.62, .60, .58); grey.gloss = .25; grey.cull = pc.CULLFACE_NONE; grey.update();
+window.STUDIO = { async wear({ outfit = 'default', hair: style = 'bob', skin: key = 'very-light', colour = 'honey', clip = 'Idle', at = 0, clay = false, plain = false }) {
+  on?.patch?.dispose(); on?.e.destroy(); const e = fy.stand(res, { grain, looks: LOOKS }).entity; app.root.addChild(e);
   for (const m of new Set(e.findComponents('render').flatMap(r => r.meshInstances.map(mi => mi.material)))) if (DYE[m.name] && !m.dyed) { m.dyed = true; const d = m.diffuse, k = DYE[m.name]; m.diffuse = new pc.Color(d.r * k[0], d.g * k[1], d.b * k[2]); m.update(); }
   e.addComponent('anim', { activate: true, speed: 0 }); const a = res.animations.find(x => x.resource.name === clip); e.anim.assignAnimation(clip, a.resource, undefined, 1, true); const pose = () => { e.anim.baseLayer.activeStateCurrentTime = at * a.resource.duration; }; pose();
   if (style !== 'none') wearHair(fy, e, hair[style] ||= await load(style + '.glb', 'container')); dyeHair(pc, e, HAIR_COLOURS.find(x => x.key === colour)); const tone = toneOf(key);
-  const skin = feltSkin(app, e, { tone, camera, fibres: Math.round(15000 * WOOL), baked: redye(await bytes('scalp.bin'), TONE, tone) }), own = ownClothes(e); let group = null;
-  own.on(outfit === 'default'); if (outfit !== 'default') { group = dressOutfit(fy, bindOutfit(clothes[outfit] ||= await load(outfit + '.glb', 'container'), own), grain, OUTFITS.find(o => o.key === outfit).look); e.addChild(group); if (clay) for (const m of new Set(group.findComponents('render').flatMap(r => r.meshInstances.map(mi => mi.material)))) { m.diffuse = new pc.Color(.62, .60, .58); m.diffuseMap = m.name.startsWith('Fuzz') ? m.diffuseMap : null; m.diffuseVertexColor = false; m.update(); } }
-  on = { e, skin, own, group, pose };
+  const skin = plain ? { step() {} } : feltSkin(app, e, { tone, camera, fibres: Math.round(15000 * WOOL), baked: redye(await bytes('scalp.bin'), TONE, tone) }), own = ownClothes(e); let group = null, patch = null;
+  own.on(outfit === 'default'); if (outfit !== 'default') { group = dressOutfit(fy, bindOutfit(clothes[outfit] ||= await load(outfit + '.glb', 'container'), own), grain, OUTFITS.find(o => o.key === outfit).look); e.addChild(group); const { skinFile } = OUTFITS.find(o => o.key === outfit), under = group.findByName('Limb shade');
+    if (skinFile && !plain) { under.enabled = false; patch = feltSkin(app, group, { camera, live: own, tone, fibres: OUTFITS.find(o => o.key === outfit).fibres || 8800, baked: redye(await bytes(outfit + '-skin.bin'), TONE, tone) }); }
+    if (clay) for (const m of new Set(group.findComponents('render').flatMap(r => r.meshInstances.map(mi => mi.material)))) { m.diffuse = new pc.Color(.62, .60, .58); m.diffuseMap = m.name.startsWith('Fuzz') ? m.diffuseMap : null; m.diffuseVertexColor = false; m.update(); } }
+  // plain: no felt or wool, only shapes in one grey, so a join has nothing to hide behind
+  if (plain) for (const r of e.findComponents('render')) for (const mi of r.meshInstances) { if (/^Fuzz|Loose wool/.test(mi.material.name)) mi.visible = false; else if (mi.material.name === 'Skin felt' || r.entity.name === 'Limb shade') mi.material = grey; }
+  on = { e, skin, own, group, pose, patch };
 }, async shot({ yaw = 0, pitch = 2, zoom = 1, y = 1.03, x = 0, back = LIT.background } = {}) {
   camera.camera.clearColor = new pc.Color().fromString(back);
   const tall = 2.35 / zoom, dist = tall / 2 / Math.tan(FOV * Math.PI / 360), a = yaw * Math.PI / 180, p = pitch * Math.PI / 180;
-  for (let i = 0; i < 4; i++) { const drawn = once('frameend'); app.once('update', () => { on.pose(); const r = on.e.findByName('Root'), q = r.getLocalPosition(); r.setLocalPosition(q.x, q.y, 0); camera.setPosition(x + Math.sin(a) * Math.cos(p) * dist, y + Math.sin(p) * dist, Math.cos(a) * Math.cos(p) * dist); camera.lookAt(x, y, 0); on.skin.step(); }); app.renderNextFrame = true; await drawn; }
+  for (let i = 0; i < 4; i++) { const drawn = once('frameend'); app.once('update', () => { on.pose(); const r = on.e.findByName('Root'), q = r.getLocalPosition(); r.setLocalPosition(q.x, q.y, 0); camera.setPosition(x + Math.sin(a) * Math.cos(p) * dist, y + Math.sin(p) * dist, Math.cos(a) * Math.cos(p) * dist); camera.lookAt(x, y, 0); on.skin.step(); on.patch?.step(); }); app.renderNextFrame = true; await drawn; }
   return canvas.toDataURL('image/jpeg', 0.95);
 }, get on() { return on; }, pc, app };

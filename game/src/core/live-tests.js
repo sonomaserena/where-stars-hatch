@@ -7,7 +7,24 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 
 const dressed = { outfit: 'embroidered-cardigan', hair: 'crop', haircolour: 'dark-brown', skin: 'medium', light: 'noon', hands: '', pose: '' };
 const body = (title, patch = {}) => ({ title, patch: { ...dressed, ...patch }, view: 'Body' });
-export const FEATURES = OUTFITS.some(o => o.key === dressed.outfit) ? [{
+// The Pinafore's neck, repaired December 30, 2026. A short crop leaves the whole join in view.
+const pinny = { ...dressed, outfit: 'golden-pinafore' };
+const neck = (title, patch = {}) => ({ title, patch: { ...pinny, ...patch }, view: 'Body' });
+const waiting = [{
+  id: pinny.outfit, title: 'Pinafore neck', tab: 'You',
+  start: cleanChoices({ place: 'garden', family: 'bunny', weather: 'dry', clock: 'hold', ...pinny }),
+  steps: [
+    neck('Look under her chin, then turn her to the side. Is the ridge gone?'),
+    neck('Tilt up from below. Her throat should run straight into her chin.', { hair: 'fade', skin: 'very-light' }),
+    neck('Waving. Watch her neck and both straps.', { pose: 'Greeting' }),
+    neck('Sitting. Look at the front, then the side.', { pose: 'Sit' }),
+    neck('Kneeling, she looks up. Check for a gap or a fold at her throat.', { pose: 'KneelDown', skin: 'deep' }),
+    neck('Try Cycle skins, then Stop. Do chin, neck and chest match?'),
+    neck('Long hair. Is there loose yarn under her chin?', { hair: 'locs' }),
+    neck('Lavender again. Check her collar and sleeves.', { outfit: 'default' }),
+    { title: 'Walk a little. Then More → Clothes test and copy the report.', patch: { ...pinny, hair: 'buns' }, play: true },
+  ],
+}, {
   id: dressed.outfit, title: 'Embroidered Cardigan', tab: 'You',
   start: cleanChoices({ place: 'garden', family: 'bunny', weather: 'dry', clock: 'hold', ...dressed }),
   steps: [
@@ -23,7 +40,8 @@ export const FEATURES = OUTFITS.some(o => o.key === dressed.outfit) ? [{
     body('Lavender again. Check her sleeves and trousers.', { outfit: 'default' }),
     { title: 'Walk a little. Then More → Clothes test and copy the report.', patch: { ...dressed, hair: 'buns' }, play: true },
   ],
-}] : [];
+}];
+export const FEATURES = waiting.filter(f => OUTFITS.some(o => o.key === f.id));
 export const FOLK = {
   juniper: ['Juniper', 'orchard', 'juniperface'], gardener: ['Gardener', 'moongarden', 'gardenerface'],
   angler: ['Angler', 'dock'], frog: ['Pond frog', 'dock'], bird: ['Mrs. Birdsong', 'hill'], button: ['Button', 'hill'],

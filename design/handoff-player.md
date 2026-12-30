@@ -186,6 +186,27 @@ Built and accepted by Serena on her iPhone, December 28, 2026 ([D-166](decisions
 - **Skirt.** Cut one gathered shell. The front follows the thighs more than the seat, with a continuous blend across the middle, a turned lining and separate bloomer legs. Transfer thread weights on the grid triangles before lifting the stitches. Keep this approach for Kit 6’s pleats but test its own front edges and waist through Sit, Plant and rising. The doll’s legs are short and her own shoes cover more shin than the drawing.
 - **Garden.** Ochre on the shaded side and pale buttercup in direct sun. Lifted the green and blue channels from the first plain trial to soften the brown in shade. Keep the dress dye local. The first rendered frame can show the previous pose when the clip changes. Compare the actual limb positions before labelling a frame.
 
+### Neck repair · Golden Pinafore · To try
+
+Private iPhone Safari review, game-8ef123604c. Serena authorised this one repair on December 30, 2026. [Before and after](../experiments/player-outfits/golden-pinafore/neck.jpg) · [record](../experiments/player-outfits/golden-pinafore/asset-record.json). The Cardigan is still **To try** and unchanged. 2.19 stays open.
+
+- **What the ridge was.** The added throat itself. The skin went up the chest at 0.205, swelled to 0.231 under the chin, then dived to 0.12. Her own neck is a column about 0.14 deep, all Head, that widens into the chin. The bulge also cut notches in the inner edge of both straps. Fibres and light only made it plainer: it shows in the grey fitting.
+- **Why it was there.** Seven hairstyles (afro, bob, braids, curls, locs, puffs, waves) share a scrap of yarn that runs from the neck to the chin. When she kneels or plants, her head tips back 26° and her own neck swings forward. The bulge hid both.
+- **The repair.** `neck()` and `neckW()` in [make.py](../experiments/player-outfits/golden-pinafore/make.py). The front follows the column in (0.205 to 0.186) and ends inside the chin. The throat turns with her head. The skin beside the straps stays with her chest. The top 3 cm take their light and dye from the chin. No change to the neckline, garment, arms, shins, doll, hair, shader or wardrobe code.
+- **Measured.** Through seven clips her own neck comes through by 0.0006 at most (was 0.0072) and the yarn by 0.0075 (was 0.0213). Kneeling, 14% of sampled strap points sit under skin (was 24%).
+- **Looked at.** Plain, then felted, then in the garden at noon with the crop: front, side and low in Idle, Greeting, Sit and KneelDown beside the old build. New build only: Walk, Jog and Plant from the side and low, eight skins, and locs, curls, bob and afro standing and kneeling. No ridge, gap or tone step in these.
+- **Swaps.** Chromium touch, 375 × 547. The checklist's first eight steps, 15 changes through every outfit, five quick taps (the last won) and lavender restored: no hidden pieces, shadow fitted, zero errors. The last step is the phone's Clothes test, not run here.
+- **Cost.** The same 6,912 skin triangles, 8,800-fibre pool and skin file size. 4.2 MB over lavender, as in the [Safari report](../experiments/player-outfits/phone-baseline.md). The phone's own speed is unmeasured until Serena's report.
+- **Still there.** A fleck of that yarn beside her throat, seen from below with long hair, the same as before. It belongs to the hair. Kneeling and planting still press skin over a little of each strap. Bed and apple grip weren't repeated, since nothing they touch changed.
+- **Way back.** Revert the repair commit. It restores the skin, both garment files, the shadow and their fingerprints together.
+
+### Build learning · Neck repair
+
+- **Choice:** slim the added skin to her own neck. Considered no throat at all (uncovers the column and the yarn), a straight full throat (covers, but thick) and a flare into the chin (a lip from below). **Evidence:** neck.jpg and the figures above. **Next use:** measure the doll's own surface before adding skin over it, then test coverage through the clips in numbers.
+- **Choice:** judge the join in plain grey first (`"plain": true` in studio.py). **Evidence:** it showed the strap notches and the lip that wool blurred. **Next use:** any skin or garment join.
+- **Choice:** let the skin under a strap follow what the strap follows. **Evidence:** turning it with the head broke the strap when she knelt. **Next use:** straps, collars and hoods.
+- **Geometry-first workflow.** It suited a seam repair without a high-poly sculpt. This doesn't qualify it for a new character.
+
 ### Kit 6 · Embroidered Cardigan · To try
 
 Private iPhone Safari review, game-113854cf1f. Phase 2.19 stays open. [Packet](build-packets/2.19-06-embroidered-cardigan.md) · [CH-12 beside garden](../experiments/player-outfits/embroidered-cardigan/beside-art.jpg) · [motion](../experiments/player-outfits/embroidered-cardigan/moving.jpg) · [bed](../experiments/player-outfits/embroidered-cardigan/bed.jpg) · [record](../experiments/player-outfits/embroidered-cardigan/asset-record.json).
@@ -204,7 +225,7 @@ Private iPhone Safari review, game-113854cf1f. Phase 2.19 stays open. [Packet](b
 - **Fit.** Kept the panels as one open arc with rolled borders and the same lower blend as the lap, instead of free ends. The embroidery inherits barycentric weights before lifting. Twenty pleats and a turned closed lining fit the existing short legs. The blouse points are small under the chin and read less distinctly than on CH-12. Purple goes plum in shade and lighter mauve in sun. The rose warms toward coral. Both read darker than the corresponding hair dyes. Judge the contrast and cuff contacts on the phone before changing anything.
 - **Coverage.** Full sleeves and the blouse cover the wrist and chest openings. Reused only the shin bake with a local fibre budget instead of copying 6,912 skin triangles and the 8,800-strand pool. Kit 5 retains its original allocation. This saves geometry without establishing a phone speedup. Compare within the new Safari run, especially the starting lavender timing, cold sweater stall, repeated returns and errors. Kit 3 changed in 63–88 ms, Hoodie in 114–476 ms, Pinafore in 459–857 ms on different baselines.
 
-**After Serena’s review, only if authorized.** Consolidate the Pinafore neck join investigation above, waistband and lining compression, quilt height against face and skirt, neckline yarn, long hair and raised cuffs, hidden hood and straps, belt tails and knee stitches, and wardrobe load pauses, baseline drift, retained and peak memory. Preserve the approved silhouettes and all hair. No refinement or phase closure implied by this build.
+**After Serena’s review, only if authorized.** Consolidate waistband and lining compression, quilt height against face and skirt, neckline yarn, long hair and raised cuffs, hidden hood and straps, belt tails and knee stitches, and wardrobe load pauses, baseline drift, retained and peak memory. Preserve the approved silhouettes and all hair. No refinement or phase closure implied by this build.
 
 ### Preparation · December 29, 2026
 
