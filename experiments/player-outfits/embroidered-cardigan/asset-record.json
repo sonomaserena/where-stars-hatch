@@ -29,6 +29,32 @@
       "evidence": [
         "design/build-packets/2.19-06-embroidered-cardigan.md"
       ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "Blender 4.3.2 inspect_blend.py, open and final cuts. No nonfinite vertices or zero area faces. Panel, thread, UV and leg borders expected. Separate sleeves and shins, turned wrists, lined skirt with capped centre.",
+      "evidence": [
+        "experiments/player-outfits/embroidered-cardigan/make.py",
+        "experiments/player-outfits/embroidered-cardigan/plain.jpg",
+        "design/handoff-player.md"
+      ]
+    },
+    "articulation": {
+      "status": "pass",
+      "note": "Light mesh and shin bake, seven clips in six views with lower samples, five longer hairstyles in three poses. Continuous front across the lap, compression in Sit. Visible hands, collar points small, straight hair hides most back flowers.",
+      "evidence": [
+        "experiments/player-outfits/embroidered-cardigan/moving.jpg",
+        "experiments/player-outfits/embroidered-cardigan/beside-art.jpg",
+        "design/handoff-player.md"
+      ]
+    },
+    "runtime": {
+      "status": "pass",
+      "note": "Hosted Chromium with local instrumentation. See handoff for live drawer, changes, resource limits and bed evidence. Safari and founder decision pending.",
+      "evidence": [
+        "experiments/player-outfits/embroidered-cardigan/bed.jpg",
+        "design/handoff-player.md"
+      ]
     }
   },
   "artifacts": {
@@ -53,8 +79,13 @@
       "sha256": "f6efdf1fcf7e7a0c35bb4f7439db84ae3ba3482f12e97b823da94e12b32e595d"
     }
   },
-  "checkpoints": [],
-  "failures": [],
+  "checkpoints": [
+    "126b3584 open fitting",
+    "b1f950f6 dressed, before qualification"
+  ],
+  "failures": [
+    "Grass blocked the initial low view when additional scenery arrived. Reapplied the player layer filter before each pose."
+  ],
   "measurements": {
     "credits": 0,
     "elapsedMinutes": null,
@@ -85,7 +116,12 @@
     "seasonVariants": [],
     "tintContract": "Skin only, from original bytes in YOU.TONE",
     "lightingProfile": "Dry noon, garden",
-    "comparisonEvidence": [],
+    "comparisonEvidence": [
+      "experiments/player-outfits/embroidered-cardigan/plain.jpg",
+      "experiments/player-outfits/embroidered-cardigan/beside-art.jpg",
+      "experiments/player-outfits/embroidered-cardigan/moving.jpg",
+      "experiments/player-outfits/embroidered-cardigan/bed.jpg"
+    ],
     "deviceMeasurements": null
   }
 }
