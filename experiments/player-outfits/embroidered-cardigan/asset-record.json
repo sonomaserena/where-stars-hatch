@@ -1,0 +1,70 @@
+{
+  "assetId": "CH-12-embroidered-cardigan",
+  "sourceRevision": "8692471c Cardigan turnaround and front crop, CH-12 r01",
+  "route": "CH-10 rest space, cloth.py, Skin felt bake and fold reduction",
+  "intent": {
+    "requiredGaps": [
+      "Open front over buttoned cream blouse",
+      "Separate sleeves with turned cuffs",
+      "Separate legs and independent shoes"
+    ],
+    "allowedConnections": [
+      "Collar at neck, sleeves at shoulders",
+      "Raised borders over waistband, no welded panels",
+      "Closed lining, bloomers, shins into shoes"
+    ],
+    "movingParts": [
+      "Live 22-joint skin"
+    ],
+    "rangeOfMotion": [
+      "Seven player clips, lie, grip"
+    ],
+    "targetCamera": "Garden and Look Closer",
+    "budgetBasis": "36,759 including cloth fibres, count skin separately"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Reviewed all three views and collection. Open CH-10 T pose, live skeleton. Inspect hem below and front edges during hip flexion. No spectacles or footwear.",
+      "evidence": [
+        "design/build-packets/2.19-06-embroidered-cardigan.md"
+      ]
+    }
+  },
+  "artifacts": {},
+  "checkpoints": [],
+  "failures": [],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "to try",
+    "conceptRevision": "CH-12 r01 and Embroidered Cardigan turnaround",
+    "materialRecipes": [
+      "Cloth felt",
+      "Thread",
+      "Wood",
+      "Loose wool",
+      "Skin felt",
+      "Knit"
+    ],
+    "textureMaps": [
+      "Stocking stitch 512",
+      "Rose felt 256",
+      "Shared skin tile"
+    ],
+    "uvScale": "0.30 rest units",
+    "bakeSettings": {
+      "positionBits": 13,
+      "normalBits": 8,
+      "webpQuality": 86
+    },
+    "seasonVariants": [],
+    "tintContract": "Skin only, from original bytes in YOU.TONE",
+    "lightingProfile": "Dry noon, garden",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}
