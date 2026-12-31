@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "decision": "D-032–D-034; D-055; D-056; D-141; D-183",
+  "decision": "D-032–D-034; D-055; D-056; D-141; D-183; D-191",
   "scope": "Audio production identities, separate from visual asset register. Required scope except explicit exclusions; preserve excluded IDs for traceability; no runtime implementation implied.",
   "specification": "design/audio-spec.md",
   "entries": [
@@ -125,7 +125,7 @@
       "requirement": "required",
       "status": "accepted",
       "asset": "assets/audio/hearth-src036-v1.m4a",
-      "note": "Edited field recording, SRC-036 (CC0). Plays under the goodnight card until the cottage interior exists (D-058). D-183: accepted asset remains the baseline; planned in-context comparison/re-edit or better authentic recording. No replacement accepted."
+      "note": "Edited field recording, SRC-036 (CC0). Plays under the goodnight card until the cottage interior exists (D-058). D-183: accepted asset remains the baseline; planned in-context comparison/re-edit or bounded ElevenLabs audition per D-191; Sound Conservatory fallback. No replacement accepted."
     },
     {
       "id": "AUD-013",
@@ -137,7 +137,7 @@
       "requirement": "required",
       "status": "accepted",
       "asset": "assets/audio/clock-src061-v2.m4a",
-      "note": "Edited field recording, SRC-061 (CC0). Plays under the goodnight card until the cottage interior exists. Accepted at the softer level December 24, 2026 (D-060). D-183: accepted asset remains the baseline; planned in-context comparison/re-edit or better authentic recording. No replacement accepted."
+      "note": "Edited field recording, SRC-061 (CC0). Plays under the goodnight card until the cottage interior exists. Accepted at the softer level December 24, 2026 (D-060). D-183: accepted asset remains the baseline; planned in-context comparison/re-edit or bounded ElevenLabs audition per D-191; Sound Conservatory fallback. No replacement accepted."
     },
     {
       "id": "AUD-014",

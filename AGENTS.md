@@ -68,6 +68,7 @@ Record branch/SHA, completed and remaining work, decisions, evidence, known defe
 - Residents/player: [Make a resident](asset-foundry/make-a-resident/SKILL.md) (D-103), [felt and yarn](asset-foundry/felt-yarn-character/SKILL.md) (D-082)
 - Movement/rigging: [Animation Workshop](research/animation-workshop.md) (D-071)
 - New/revised 3D assets: [Asset Foundry](asset-foundry/README.md) (D-020); outfits: [Make outfit](asset-foundry/make-outfit/SKILL.md)
+- Sound/music: [current ElevenLabs-first routing](design/audio-spec.md#audio-production-routing-d-191) (D-191); Sound Conservatory in reserve, not mandatory for each real-world sound.
 - Studio sheets: [Studio agent](studio-agent/README.md) (D-041)
 - Look-dev: keep standalone pages on `lookdev-pbr`, off main
 - Explorations for another AI: dossier rule (D-051) in Making and changing art

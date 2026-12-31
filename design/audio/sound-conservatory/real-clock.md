@@ -1,5 +1,7 @@
 # The Real Clock
 
+**Routing update, December 31, 2026:** [D-191](../../audio-spec.md#audio-production-routing-d-191) supersedes the recording-only default in this historical pilot. ElevenLabs first for ordinary new effects and original music; use this recordings workflow only if needed for exact fidelity, scarce credits, unavailable/unsuitable generation or an explicitly assigned recording. Preserve approved recordings, receipts and listening evidence; the agent handles downloads and processing.
+
 The second sound brought into the game under [D-057](../../decisions.md#d-057--authentic-recordings-for-sounds-of-the-world), following the [`sound-conservatory`](https://github.com/sonomaserena/The-Skill-House/tree/main/skills/sound-conservatory) skill that the [Real Hearth pilot](hearth-pilot.md) became. Started December 19, 2026.
 
 **The sound in the world.** AUD-013, the clock in the cottage. The [cottage specification](../../cottage-spec.md) makes it Saturn's object, a carved clock with brass, and lists clock ticks among the interior's sounds. Serena accepted T1 Little Cottage Clock in Round 5A, a built-in-code study of one small, fairly bright tick a second with no chime, over T2 Old Pendulum Clock. T1 is now only the character a real clock should match. The cottage still has no interior, so the clock will first be heard where the hearth is, under the goodnight card, and both move indoors when the interior is built.

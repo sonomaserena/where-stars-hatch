@@ -1,5 +1,7 @@
 # The Sound Conservatory — Integrated Development & Living Woodland Pilot Plan
 
+**Routing update, December 31, 2026:** [D-191](../../audio-spec.md#audio-production-routing-d-191) supersedes the recording-only default in this historical pilot. ElevenLabs first for ordinary new effects and original music; use this recordings workflow only if needed for exact fidelity, scarce credits, unavailable/unsuitable generation or an explicitly assigned recording. Preserve approved recordings, receipts and listening evidence; the agent handles downloads and processing.
+
 **Version 0.2 · 14 December 2026 (Pacific time)**  
 Where Stars Hatch | The Sound of Little Stars | Phase 4B — Audio Identity  
 **Status:** Founder-approved direction; implementation and creative acceptance open.  

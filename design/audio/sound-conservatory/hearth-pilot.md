@@ -1,5 +1,7 @@
 # The Real Hearth: authentic sound pilot
 
+**Routing update, December 31, 2026:** [D-191](../../audio-spec.md#audio-production-routing-d-191) supersedes the recording-only default in this historical pilot. ElevenLabs first for ordinary new effects and original music; use this recordings workflow only if needed for exact fidelity, scarce credits, unavailable/unsuitable generation or an explicitly assigned recording. Preserve approved recordings, receipts and listening evidence; the agent handles downloads and processing.
+
 **December 15, 2026 · Founder-requested plan ([D-057](../../decisions.md)).** This is the first pilot of the authentic-sound workflow. It builds on the [Sound Conservatory plan v0.2](Sound_Conservatory_Integrated_Development_Living_Woodland_Pilot_v0.2.md) and replaces that plan's habit of synthesizing real-world sounds when a recording couldn't be reached. Status: steps 0–2 done and room 1 sent for listening, December 15, 2026 (see [progress](#progress)). Steps marked **founder** wait on Serena's action or yes.
 
 ## Why the fireplace
