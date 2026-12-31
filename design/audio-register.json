@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "decision": "D-032–D-034; D-055; D-056; D-141",
+  "decision": "D-032–D-034; D-055; D-056; D-141; D-183",
   "scope": "Audio production identities, separate from visual asset register. Required scope except explicit exclusions; preserve excluded IDs for traceability; no runtime implementation implied.",
   "specification": "design/audio-spec.md",
   "entries": [
@@ -18,11 +18,12 @@
       "id": "AUD-002",
       "name": "The Little Universe",
       "category": "music",
-      "action": "retain-existing",
-      "context": "Garden, indoor and normal overlays",
+      "action": "adapt-existing",
+      "context": "Outdoor garden and ordinary overlays; current indoor treatment remains fallback until AUD-024 accepted",
       "source": "game/src/platform/audio.js",
       "requirement": "required",
-      "status": "pending-verification"
+      "status": "pending-verification",
+      "note": "D-183: audition an original refined garden score against the existing pads/plucks; preserve current music until listening approval."
     },
     {
       "id": "AUD-003",
@@ -124,7 +125,7 @@
       "requirement": "required",
       "status": "accepted",
       "asset": "assets/audio/hearth-src036-v1.m4a",
-      "note": "Edited field recording, SRC-036 (CC0). Plays under the goodnight card until the cottage interior exists (D-058)."
+      "note": "Edited field recording, SRC-036 (CC0). Plays under the goodnight card until the cottage interior exists (D-058). D-183: accepted asset remains the baseline; planned in-context comparison/re-edit or better authentic recording. No replacement accepted."
     },
     {
       "id": "AUD-013",
@@ -136,7 +137,7 @@
       "requirement": "required",
       "status": "accepted",
       "asset": "assets/audio/clock-src061-v2.m4a",
-      "note": "Edited field recording, SRC-061 (CC0). Plays under the goodnight card until the cottage interior exists. Accepted at the softer level December 24, 2026 (D-060)."
+      "note": "Edited field recording, SRC-061 (CC0). Plays under the goodnight card until the cottage interior exists. Accepted at the softer level December 24, 2026 (D-060). D-183: accepted asset remains the baseline; planned in-context comparison/re-edit or better authentic recording. No replacement accepted."
     },
     {
       "id": "AUD-014",
@@ -237,6 +238,16 @@
       "source": "ElevenLabs sound effects; no real-world source (D-057)",
       "requirement": "required",
       "status": "accepted"
+    },
+    {
+      "id": "AUD-024",
+      "name": "Cottage theme (working title)",
+      "category": "music",
+      "action": "new-composition",
+      "context": "Cottage interior; gentle crossfade to/from garden",
+      "source": "Original quiet felt piano/soft strings; approved D-183 direction, pending budget and audition",
+      "requirement": "required",
+      "status": "pending-verification"
     }
   ]
 }
