@@ -2,6 +2,10 @@
 
 December 27, 2026. For a fresh session, Claude Code or Codex. Serena has reopened speed work (build plan 8.8).
 
+## Build learning · 8.8 hosted loading, December 31
+
+[Audit and ranked next pass](../research/hosted-loading-8.8.md) at `31b21f42`. Measure the current player and companion waits first. `8ef49d4a` already removed the stand-in after the reports below. Separate normal input from the timed walk’s Planet prefetch. Keep D-135 room preload because dressing also uses the furnished house. No new phone result or implementation. 2.12 stays on hold for Claude.
+
 ## The job
 
 Get the garden and the cottage to at least 30 pictures a second on Serena's iPhone, without spoiling the look. Everything is in `main`.
