@@ -32,12 +32,14 @@ test('accepted dressing keeps the permanent scenario and comparisons rather than
   assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
 });
 
-test('accepted stills, little films, dressing, garden faces, garden games and rug play are absent from active checklist launch menus', () => {
-  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug']) {
+test('accepted stills, little films, dressing, garden faces, garden games, rug play and looking back are absent from active checklist launch menus', () => {
+  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions']) {
     assert.equal(FEATURES.find(f => f.id === id)?.retired, true);
     assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
   }
   assert.deepEqual(ACTIVE_FEATURES, FEATURES.filter(f => !f.retired));
+  assert.equal(FEATURES.find(f => f.id === 'introductions').start.introductions, 'first');
+  assert.deepEqual(cleanChoices({ introductions: 'known' }).introductions, 'known');
 });
 
 test('cycling wraps, respects each family and leaves other controls alone', () => {

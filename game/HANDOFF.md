@@ -6,11 +6,13 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.13 — The first three look back
 
-Main from 2c64f7dc. Check for distinct looks on approach, readable names once per garden only while visible, held with Reduced Motion, no takeover of cameras, movement, wildlife, conversations, photos or chores. Preserve the Gardener and Juniper.
+December 31, 2026 · **Accepted on iPhone Safari; 2.13 Done.** Main from 2c64f7dc. Check for distinct looks on approach, readable names once per garden only while visible, held with Reduced Motion, no takeover of cameras, movement, wildlife, conversations, photos or chores. Preserve the Gardener and Juniper.
 
 Rollback before save edits. Version 1 at 2c64f7dc uses two checked slots. Only additive introduction bits are at risk. Detect repeat or missing names by reopening a pre-change v1 fixture and a newly encoded garden. Revert the code to this revision if needed, retain both slots and recover a damaged head from the checked alternate or the player's pre-change v1 export. No existing progress needs conversion.
 
-**To try on Serena’s iPhone.** Private Test room → Test looking back → Hide controls. Start a fresh pretend garden each run. Use Test → Folk → Next for the dock. Leave and return, reload this tab and revisit both places, then repeat from a fresh test with Reduced Motion. The check uses tab storage only. Ordinary gardens remember names with the normal save. 2.12 stays with Claude on hold.
+**Founder acceptance.** Serena completed Test looking back and reported that the tests all worked well; explicitly approved on her iPhone (game-2568d9ad9f, implementation abf1467c). Functional review is accepted for the first three residents. No separate quantitative phone performance or VoiceOver result was supplied. Retire only the one-tap launch; retain the Introductions choices, Folk comparisons and ordinary encounters. 6.2 carries the reusable presenter to further residents, preserving the Gardener and Juniper’s accepted greetings. 2.12 remains held for Claude; 2.14 is not authorised by this closure.
+
+**Completed phone checklist (historical; no repeat required).** Private Test room → Test looking back → Hide controls. Start a fresh pretend garden each run. Use Test → Folk → Next for the dock. Leave and return, reload this tab and revisit both places, then repeat from a fresh test with Reduced Motion. The check uses tab storage only. Ordinary gardens remember names with the normal save. 2.12 stays with Claude on hold.
 
 **Evidence.** Hosted game-2568d9ad9f, fallback 16,777,032 bytes. Node change hook syntax passed but the timed test step expired with Chromium active. Recovered with node --test --test-concurrency=2 on the 43 selected files (427 passed, two failures). Restored the exact old garden shape and isolated the Test room name store from dressing. All 77 tests in nook, dressing, introductions, live-tests and save passed on recheck. Separate gate tests 5/5. The 104 focused checks included Gardener and Juniper.
 
