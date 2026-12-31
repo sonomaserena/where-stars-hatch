@@ -44,6 +44,29 @@ Founder-approved, December 31, 2026 ([D-188](../design/decisions.md#d-188--rig-f
 
 **D-194 — reuse the fitted rig.** Follow [reusable rigs, placed contacts and clip sources](../research/animation-workshop.md#reusable-rigs-placed-contacts-and-clip-sources-d-194). Verify rest/bind space and motion mapping; use targeted Blender IK as an authoring aid, then bake/check actual deformation. Consider [Meshy's own fitted-rig pilot](../research/meshy.md#in-this-project) for one newly assigned compatible, approved source before other auto-riggers. Transfer only demonstrably useful weights/pivots to our required rig; never replace accepted player/resident or species skeletons. No blanket auto-rig, speculative spend or extra gate; Bear's D-187 hold remains.
 
+### Rig reports inside geometry and articulation (D-188–194)
+
+At provisional binding and on each raw/packed export, run from the repo root with the locked game dev tools (`npm ci --prefix game --ignore-scripts`), Node 24 and Blender on PATH. For D-190 use an existing local `gltf-validator` or isolate the reviewed Apache-2.0 build outside the repository. No candidate leaves the machine.
+
+```sh
+# Optional local D-190 setup, once
+npm install --prefix /tmp/rig-format --ignore-scripts --no-audit --no-fund gltf-validator@2.0.0-dev.3.10
+export NODE_PATH=/tmp/rig-format/node_modules
+# One command per candidate
+node asset-foundry/rig.mjs player assets/residents/light/player-bare.glb
+node asset-foundry/rig.mjs bear assets/hatchlings/hatchling-bear-felt.glb
+# Claude, only when 2.12 resumes, substitute the actual candidate path
+node asset-foundry/rig.mjs bear /path/to/bear-budling.glb
+```
+
+Keep JSON with the asset record's checkpoint evidence. Exit 1 means measured failure (including format errors), 2 means incomplete without a known failure. Check unverified/skipped fields even on failure. Review warnings and visual limits at the existing gate. The single-skin profiles check ordered parents, finite nonsingular binds and one four-slot influence set on skinned triangles. Player uses wardrobe binds and rest TRS. Bear permits refitted translations with matching inverse binds. Raw, bundled Draco and EXT_meshopt decoding supplement Khronos where compressed payloads are opaque.
+
+Blender evaluates linear skinning in local Y-up space at centre ±1/60 s. Player replays reference Greeting (1 s) and Plant (1.2 s), Bear uses live paw impact (.82 s) and stretch (2 s). Values are maxima divided by rest height. Inspect edge extension, separation of coincident vertices (split), frame-to-frame displacement of one supporting sole point, and deviation of one highly weighted point from rigid attachment. Review welded boundary edges and new nonadjacent triangle intersections vs bind geometry. Counts depend on topology. Limits in [contacts.py](validators/contacts.py) are rounded fixture observations per motion. They flag changes, cannot certify holes or penetration, and need recalibration on different proportions. Check actual floor, sliding over longer steps, face, fibres, folds, carried objects and leaf/ear clearance visually. Static extras, shader deformation, morphs and fitted stage-specific motion are outside this replay.
+
+For known contacts append a JSON file path, e.g. `[{"pose":"paw","vertices":[12,34],"maxGap":0.003}]`. Replace example IDs with the two intended attachment points in decoded skinned node/primitive order, zero-based and concatenated. Set the allowed distance from the fit as a fraction of height. Re-map after packing. Exceeding it on any sampled frame fails.
+
+**Build learning (f8ee45ba inputs, Blender 4.3.2).** Reuse the two bind policies above. Default player pose differs from bind, and intentional layers can separate or cross. Keep explicit contact failures distinct from heuristic warnings. [Focused regressions](regressions/rig.test.mjs) exercise both fixtures and damaged binaries. D-190 dev.3.10 reports light player (59a3316f) 1 error (skin without mesh at /nodes/31/skin), 8 warnings, Draco unsupported by Khronos. Bear (060b7bd8) has 0 errors and 42,032 zero-weight joint warnings. Preserve these accepted files. No new character qualification or 2.12 work.
+
 ### Bounded qualification before wider reuse
 
 On the next separately assigned complex resident or companion, with approved art and required motion reference, qualify this route on **one** representative asset. Do not start a pilot now merely because this guidance is approved. Retain existing accepted masters and runtime unchanged; work in the assignment's disposable experiment/checkpoint. Compare with a relevant existing WSH workflow, using the same framing, rig and material target where possible. Record source/runtime triangle and fibre counts, texture/GLB size, shape and pose outcomes, real browser/phone frame time and memory where available, time/repair attempts, and actual differences from the reference. No universal speed or polygon target, no claim of automatic success, no new spending or extra founder sign-off. Use the existing asset record and [Build learning](../governance/build-learning/SKILL.md) handoff; promote only qualified reusable helpers. If a script is unavailable or the route fails, report it and retain the existing qualified approach. Do not mark a technique proven until evidence exists.
@@ -98,4 +121,4 @@ Use the [visual-development pipeline](rendering/visual-development.md), [materia
 
 Initial release is a bounded foundation: shared instructions, manifest, GLB/record checks, regression fixtures, Blender diagnostics and component helper, visual review procedure and failure recovery. The exact next suitable authorized asset should exercise these tools, measure credits, elapsed time, repair attempts and first-pass outcomes, and promote only demonstrated helpers. Run regression tests when tooling changes. No broad refactoring, speculative asset generation, additional paid service, package installation, public deployment or replacement of accepted masters that already match their approved art.
 
-Full glTF validation (D-190), selective compression, automated pose-clearance checks, contact sheet rendering, family master/rig/material libraries and build/CI integration are incremental follow-ups after actual environment validation. Measure benefits against comparable assignments; no fabricated productivity gains. Rollback tooling changes with normal git history without deleting validated assets or evidence.
+Wider glTF validation (D-190), selective compression, broader pose-clearance checks, contact sheet rendering, family master/rig/material libraries and build/CI integration are incremental follow-ups after actual environment validation. Measure benefits against comparable assignments; no fabricated productivity gains. Rollback tooling changes with normal git history without deleting validated assets or evidence.

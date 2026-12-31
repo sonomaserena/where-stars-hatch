@@ -32,6 +32,18 @@ const io = await reader();
 export async function decode(bytes) {
   const check = inspectGlb(bytes, b => new TextDecoder('utf8',{fatal:true}).decode(b));
   if (!check.ok) throw Error(check.errors.join(', '));
+  // Reject ambiguous parents before the document loader reparents nodes.
+  const view = new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  const doc = JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+view.getUint32(12,true))));
+  const seen = new Map();
+  for (const [parent,n] of (doc.nodes||[]).entries()) for (const child of n.children||[]) {
+    if (seen.has(child)) throw Error('multiple parents at node '+child);
+    for (let i=parent;i!==undefined;i=seen.get(i)) if (i===child) throw Error("node cycle");
+    seen.set(child,parent);
+  }
+  for (const v of doc.bufferViews||[]) for (const key of Object.keys(v.extensions||{})) {
+    if (key!=='EXT_meshopt_compression') throw Error('unsupported bufferView extension '+key);
+  }
   return (await io.readBinary(new Uint8Array(bytes))).getRoot();
 }
 
@@ -64,7 +76,8 @@ function skeleton(root) {
   const inverseBindPose = rows(ib).map(data=>({data}));
   const bones = joints.map((n,i)=>{
     const parent = n.getParentNode(), up = joints.indexOf(parent);
-    requireCheck(!parent || up>=0,'unexpected joint wrapper');
+    requireCheck(up<i,'joint cycle or forward parent');
+    requireCheck(!parent || up>=0 || (i===0 && close(parent.getWorldMatrix(),[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1])),'unexpected joint wrapper');
     requireCheck(affine(n.getMatrix()) && affine(inverseBindPose[i].data) &&
       Math.abs(Math.hypot(...n.getRotation())-1)<2e-4,'invalid bind '+i);
     return {name:n.getName(),up,t:n.getTranslation(),q:n.getRotation(),s:n.getScale()};
@@ -74,6 +87,7 @@ function skeleton(root) {
 
 export function contract(root, ref, family) {
   const a = skeleton(root), b = skeleton(ref);
+  requireCheck(new Set(a.boneNames).size===a.bones.length,'duplicate joint');
   requireCheck(a.bones.length===(family==='player'?22:21),'joint count');
   a.bones.forEach(({name,up,t,q,s},i)=>{
     const r = b.bones[i];
