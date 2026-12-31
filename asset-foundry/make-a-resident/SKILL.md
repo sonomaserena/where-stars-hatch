@@ -72,7 +72,7 @@ Slice every join. The Gardener's apron looked finished while it was still solid,
 
 ### 5. Fit the bones
 
-`rig.py` fits the doll's sixteen bones to the sculpt, so standing, walking, waving, sitting and jogging work at once. Then add only the bones this person's own movements need, such as fingers, thumbs, coat panels or ribbons. Keep the sixteen in their order.
+`rig.py` fits the sixteen shared resident deform bones to the sculpt, so standing, walking, waving, sitting and jogging work at once. Then add only the bones this person's own movements need, such as fingers, thumbs, coat panels or ribbons. Keep the sixteen in their order; the approved playable doll's own 22-joint live rig and outfit bind space remain separate. Follow [D-194 reusable rigs and placed contacts](../../research/animation-workshop.md#reusable-rigs-placed-contacts-and-clip-sources-d-194); a Meshy fitted-rig draft is a candidate starting point, never a replacement for the shared rig. Verify rest-pose offsets and weight transfer, and bake any targeted authoring IK before export.
 
 ### 6. Make their movements
 
