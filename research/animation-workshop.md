@@ -11,6 +11,8 @@
 
 Requests to Muse and its results travel through the agents' crosswalk, where Muse goes by Pilcrow (connected December 21, 2026). It doesn't check on its own yet, so a request waits until Serena opens Muse. When Muse's video limit runs out, the work moves to [Google Flow](google-flow/README.md). The results are stored unchanged under `design/animation-references/`, with checksums, as the clips and rig test are.
 
+**Notes-first handoff (December 31, 2026).** Give the builder the approved art reference, a short timecoded movement/pose summary, relevant rig and contact requirements, a few useful frames where needed, and links to the source clips. Reuse the vetted motion-study notes before opening video. Inspect only the specific clip segment or flagged frames needed to resolve an actual uncertainty; do not load every video, contact sheet, transcript or unrelated motion by default. Pilcrow can prepare missing reference evidence ahead of an assigned build. Preserve all original evidence and the existing fitted-rig, motion and phone acceptance checks. This is a context/usage guard, not another production step or approval gate.
+
 ## The idea
 
 (The sections below still read as the proposal she approved.)
