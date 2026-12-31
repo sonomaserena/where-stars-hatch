@@ -55,7 +55,7 @@ export const ANGLER = {
     likes: 'The dry end of the bench. Company, best of all when everybody has something to do with their hands.',
     hat: '“Caught this hat once. Still fits.”',
     tune: '“That little bit I hum is mine.”',
-    now: { Fish: 'Watching the float.', Lift: 'Lifting the tip of the rod, just to see.', MakeRoom: 'Shifting along to make room.', Button: '“Working a loop out of my sleeve. You can see how well it’s going.”' },
+    now: { Sit: 'Resting on the bench.', Fish: 'Watching the float.', Lift: 'Lifting the tip of the rod, just to see.', MakeRoom: 'Shifting along to make room.', Button: '“Working a loop out of my sleeve. You can see how well it’s going.”' },
   },
   // volunteered once, on a later visit after the tune's ending (Volume I, D)
   breathe: 'Took two notes out. I can breathe now.',
@@ -671,6 +671,8 @@ export const BOND = {
       opposition: 'the far side of everything is in view, so {n} has to look over to it.' },
     stillness: { title: 'It can keep still longer than anyone',
       observe: '{n} goes perfectly still, watching the float the way the Angler does. Not even an ear moves.',
+      observePad: '{n} goes perfectly still, watching the pink lily. Not even an ear moves.',
+      resolvePad: 'You keep still. The lily pad stirs. {n} gives one tiny squeak, then goes still again.',
       respond: 'Keep still with it',
       resolve: 'You keep still. The float bobs, once. {n} gives one tiny squeak, then goes still again.',
       does: 'When something is worth waiting for, it can wait longer than anyone, and it learned how from watching the Angler.',

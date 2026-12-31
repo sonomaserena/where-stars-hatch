@@ -83,7 +83,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
     const pref = read('sessionStorage', PREF) || {};
     try {
       sessionStorage.setItem(PREF, JSON.stringify(feature ?
-        { tab: feature.tab, feature: feature.id, step: 0, dress: pref.dress, dressSmall: pref.dressSmall } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','you','faraway','bed'].includes(c.place) }));
+        { tab: feature.tab, folk: feature.folk, feature: feature.id, step: 0, dress: pref.dress, dressSmall: pref.dressSmall } : { tab: pref.tab, folk: pref.folk, open: !['egg','waking'].includes(c.age) && !['closer','you','faraway','bed'].includes(c.place) }));
       sessionStorage.setItem(OPEN, JSON.stringify(c));
     } catch { go.disabled = false; show('This browser cannot remember your choices.'); return; }
     forget(); try { localStorage.setItem(LAST, JSON.stringify({ ...c, dressing: '' })); } catch {}

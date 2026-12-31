@@ -12,7 +12,8 @@ const firstEvening = () => { const garden = newGarden(Date.UTC(2026, 11, 5)); cr
 
 test('the second evening: asleep on the doormat, a snag, then a question', () => {
   const garden = firstEvening();
-  const g = createGame({ garden, seed: 3 });
+  const g = createGame({ garden, seed: 3, season: 'summer', hour: 18.5 });
+  g.visit.heardFrog = true; // isolate the snag conversation after the dusk clue
   const start = g.events.splice(0);
   assert.equal(g.visit.scene, 'doorstep');
   assert.ok(!start.some(e => e.type === 'diary'), 'the diary line waits for it to wake');

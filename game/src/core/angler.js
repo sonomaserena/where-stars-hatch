@@ -3,6 +3,29 @@
 import { v, clamp, smooth, hex, quatMul, quatFromY as alongY } from './math.js';
 import { readGlb } from './creatures.js';
 
+import { RADIUS } from './world.js';
+import { EVENING } from './sky.js';
+import { DARK } from './juniper.js';
+
+// Morning is a separate sky blend over the afternoon clock. Packing ends fishing
+// immediately, even when company keeps him on the bench a little longer.
+export function anglerDay({ hour, morning }, season) {
+  if (!morning && hour >= DARK) return 'packed';
+  return season !== 'winter' && (morning || hour >= EVENING.frog) ? 'fish' : 'rest';
+}
+
+// A conservative sphere around the seated body. Reject the far side of
+// the planet too, or looking downhill could hold him there all night.
+export function dockInView({ pos, target, up }, seat, aspect, fov) {
+  const centre = v.add(seat, v.mul(v.norm(seat), .7)), d = v.sub(centre, pos);
+  const closest = v.add(pos, v.mul(d, clamp(-v.dot(pos, d) / v.dot(d, d), 0, 1)));
+  if (v.len(closest) < RADIUS - 1) return false;
+  const forward = v.norm(v.sub(target, pos)), right = v.norm(v.cross(forward, up));
+  const depth = v.dot(forward, d), t = Math.tan(fov * Math.PI / 360);
+  const inside = (axis, slope) => Math.abs(v.dot(axis, d)) <= depth * slope + Math.hypot(1, slope);
+  return depth > -1 && inside(right, t * aspect) && inside(v.cross(right, forward), t);
+}
+
 const ramp = (t, a, b) => smooth((t - a) / (b - a));
 // Making room is two small scoots to his right, his left hand flat on the seat he's giving up. The clip was made with the
 // slide in it (experiments/resident-rigs/angler_moves.py, `room`), so this has to stay the same curve: his feet are planted by it.

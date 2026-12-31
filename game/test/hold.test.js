@@ -65,7 +65,7 @@ test('the bench opens looking at the water, just as it did', () => {
   const g = sit(), raw = g.camera.lastPose; assert.ok(v.len(v.sub(raw.pos, [0, 1, 2].map(i => DOCK.frame.o[i] + DOCK.frame.r[i] * -0.72 + DOCK.frame.u[i] * 3.1 + DOCK.frame.f[i] * 5.3))) < 0.02);
 });
 test('from the bench you can look all the way round. Both faces are clear from the pond side, the water never comes near, and nothing but Stand up gets you up', () => {
-  const g = sit(), turned = []; let low = 9;
+  const g = sit({ hour: 18.5 }), turned = []; let low = 9;
   run(g, 9, STILL, f => { g.turnCamera(0.03, -0.02); low = Math.min(low, v.len(f.camera.pos) - RADIUS); turned.push(g.debug.seat.turn); }); assert.ok(Math.max(...turned) > 3 && Math.min(...turned) < -3, 'all the way round'); assert.ok(low > 0.9, 'over the water: ' + low);
   g.debug.seat.turn = Math.PI; run(g, 4); const L = g.debug.faces(); assert.equal(L.length, 3, 'you, the Angler and the little one'); for (const p of L) assert.ok(on(seen(g, p)), 'in the picture ' + seen(g, p));
   assert.ok(!hidden(g.frame.camera.pos, L, [{ a: g.frame.rod.grip, b: g.frame.rod.tip, r: 0.05 }]), 'the rod isn’t across anybody'); const float = seen(g, g.frame.rod.tip); assert.ok(on(float, 0), 'and it comes out toward you');

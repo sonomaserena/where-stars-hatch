@@ -18,7 +18,7 @@ test('he slides exactly as his planted feet do in the clip', () => {
   for (const name of ['Fish', 'Lift', 'Button']) assert.ok(g.json.animations.some(x => x.name === name), name);
 });
 test('he shifts to his right when you come, and only then can the little one hop up', () => {
-  const g = createGame({ garden: newGarden(), start: 'dock' }), A = g.debug.angler, seen = new Set(); for (let i = 0; i < 40; i++) g.update(1 / 30, { x: 0, y: 0 });
+  const g = createGame({ garden: newGarden(), start: 'dock', season: 'summer', hour: 18.5 }), A = g.debug.angler, seen = new Set(); for (let i = 0; i < 40; i++) g.update(1 / 30, { x: 0, y: 0 });
   assert.equal(A.room, null, 'the Test room puts you down before he has seen you'); g.debug.teleport(DOCK.at(-2.2, 0.6));
   for (let i = 0; i < 30 * 9; i++) { g.update(1 / 30, { x: 0, y: 0 }); seen.add(g.frame.angler.clip); if (A.room < ROOM.free) assert.ok(A.shift); }
   assert.deepEqual([...seen].slice(0, 2), ['MakeRoom', 'Fish']); assert.equal(A.shift, null); assert.ok(Math.abs(A.seat[0] - DOCK.seats.anglerEnd[0]) < 1e-9);

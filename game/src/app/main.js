@@ -26,7 +26,7 @@ import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, twigMesh, strapButtonMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
-import { rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
+import { dockInView, rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
 import { graphicsLog } from '../platform/graphics-log.js';
 import { createPace } from '../core/pace.js';
@@ -803,7 +803,7 @@ function step(dt) {
 
   let ix = input.x, iy = input.y;
   if (keys.size) { ix = (keys.has('d') || keys.has('arrowright')) - (keys.has('a') || keys.has('arrowleft')); iy = (keys.has('w') || keys.has('arrowup')) - (keys.has('s') || keys.has('arrowdown')); }
-  const inp = { x: ix, y: iy };
+  const inp = { x: ix, y: iy, photo: !!photo?.on, dockInView: parts.dockInView };
   if (test) test.tick(dt, inp);
   if (far?.up) { far.tick(real); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits under the view from far away (D-122)
   if (spot.open) { spotTick(real); return; }   // Look Closer pauses the evening; only its stage draws
@@ -855,7 +855,7 @@ function lookBack(f, dt) {
     return free && ready ? amount : 0;
   }
   const A = f.angler, B = f.birdsong, st = game.button.st;
-  P.lookAngler = greet('angler', 'The Angler', A.pos, A.show && P.angler && !P.due.angler && !A.talk && ['Fish','Lift'].includes(A.clip), garden.angler);
+  P.lookAngler = greet('angler', 'The Angler', A.pos, A.show && P.angler && !P.due.angler && !A.talk && ['Fish','Lift','Sit'].includes(A.clip), garden.angler);
   P.lookHer = greet('birdsong', 'Mrs. Birdsong', B.pos, B.show && !P.due.birdsong && P.moves && P.bird.whole() && !B.act && !B.atScope && B.clip !== 'Walk' && !TRY?.bird, garden.birdsong);
   const centre = game.button.target().centre;
   P.lookButton = greet('button', 'Button', v.sub(centre, v.mul(v.norm(centre), .13)),
@@ -948,6 +948,9 @@ function draw(f, dt = 1 / 60) {
   const lens = snapshot || inspect ? testLens.frame(c, f, P, liveDrawer?.folk, R.aspect) : c;
   // The game fades trees for its play camera. The outfit orbit may be inside a different crown.
   if (snapshot?.outfit) for (const i of treesInTheWay(v.norm(f.player.pos), lens.pos, [lens.target, f.player.pos])) trees.fade(i, 0);
+  // Keep the seated silhouette through distance culling while the last
+  // rendered lens can still see it, including a locked Test room camera.
+  P.dockInView = !indoors && dockInView(lens, f.angler.pos, R.aspect, lens.fov || R.wide);
   R.setCamera(lens.pos, lens.target, lens.up, lens.fov, inspect ? [0, liveDrawer.height / innerHeight] : null); P.player.entity && R.under(P.player, !f.player.lying && !inThere);
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   // The flared skirt sits proud of the quilt over her knees. Allow room only for this cut.
@@ -1081,11 +1084,12 @@ function drawButton(b) {
 // the Angler: his clip, his face, and the rod in his hand with its line out to the cork, or caught on his button
 const stretch = (node, from, to) => { const d = v.sub(to, from), l = v.len(d); node.set(from, quatFromY(v.mul(d, 1 / (l || 1))), [1, l, 1]); };
 function drawAngler(f, dt) {
-  const P = parts, A = f.angler, him = P.angler, lively = !reduced(); for (const n of [P.rod, P.line, P.float]) n.show(A.show);
+  const P = parts, A = f.angler, him = P.angler, lively = !reduced(); for (const n of [P.rod, P.line, P.float]) n.show(A.show && A.fishing);
   if (!A.show) { P.rodDown = null; P.dangle.show(false); return; }
   const fresh = P.rodDown == null, timed = A.clip === 'MakeRoom' || A.clip === 'Lift', fishing = A.clip === 'Lift' ? 0.3 : 0.5;
-  him.play(A.clip, 1, timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
+  him.play(A.clip, 1, A.clip === 'Sit' ? 0.9995 : timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
   him.live(dt, { lively, act: photoAct('angler', A, { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw || (HOST === 'web' && P.lookAngler && !photo?.on ? P.lookAngler * clamp(glance(A, f.player.pos)*57.3,-30,30) : 0) }) });
+  if (!A.fishing) { P.rodDown = 0; P.dangle.show(false); return; }
   const want = A.clip === 'Button' ? 1 : 0; P.rodDown = fresh ? want : P.rodDown + clamp(want - P.rodDown, -dt * 2.2, dt * 2.2);
   const rod = rodAt(him.bone(ROD.bone), A, P.rodDown), k = smooth(P.rodDown); P.rod.set(rod.pos, rod.quat); game.rodAt(rod.pos, rod.tip);      // so the view from the bench can keep it off people's faces
   const up = v.norm(A.pos), snag = him.bone(BUTTON_AT.bone, BUTTON_AT.p).pos, hang = corkAt(snag, A);
@@ -1161,7 +1165,7 @@ const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice
 function openCloser(who = '') {
   if (spot.open) return;
   liveDrawer?.hide();
-  if (who === 'player' ? !parts.player?.grips || lastFrame?.player.hidden || !game.act('closer:preview') : who === 'juniper' ? !parts.juniper || !game.act('closer:preview') : who === 'gardener' ? !parts.gardener || !game.act('closer:preview') : who === 'angler' ? !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
+  if (who === 'player' ? !parts.player?.grips || lastFrame?.player.hidden || !game.act('closer:preview') : who === 'juniper' ? !parts.juniper || !game.act('closer:preview') : who === 'gardener' ? !parts.gardener || !game.act('closer:preview') : who === 'angler' ? !lastFrame?.angler.show || !parts.angler?.live || !game.act('closer:preview') : who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
   spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'player' ? 'You, on a felt rug. Drag to turn round.' : who === 'juniper' ? 'Juniper on a felt rug. Drag to turn them round.' : who === 'gardener' ? 'The Gardener on a felt rug. Drag to turn them round.' : who === 'angler' ? 'The Angler on a felt rug. Drag to turn them round.' : who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
   closerOffer?.remove(); closerOffer = null;
   R.lens.look(null); $('game').classList.add('spot');
@@ -1402,7 +1406,7 @@ function renderNotes(formOpen = false) {
   const mood = F.mode === 'tucked' || F.mode === 'cushion' ? 'Asleep on its cushion by the door' : F.mode === 'sleepy' || F.mode === 'homeward' ? 'Very sleepy, and taking you home'
     : F.mode === 'growing' ? 'Just awake, and finding out how big it is' : F.holding === 'apple' || F.mode === 'fetch' ? 'Carrying something, very carefully'
     : F.mode === 'hollow' ? 'Curled up in the hollow under the Mitten Spruce' : F.asleep ? 'Sleepy, curled up for a nap' : F.mode === 'favourite' ? 'Happy, in its favourite spot' : F.mode === 'apple' ? 'Thinking about apples'
-    : F.mode === 'bench' ? 'Sitting with the Angler, watching the float' : F.mode === 'garden' ? 'Up on the Moon Garden’s bench beside you' : F.mode === 'quirk' ? 'Busy with one of its habits' : F.mode === 'admire' ? 'Showing itself off for you' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
+    : F.mode === 'bench' ? lastFrame.angler.fishing ? 'Sitting with the Angler, watching the float' : 'Sitting on the bench by the pond' : F.mode === 'garden' ? 'Up on the Moon Garden’s bench beside you' : F.mode === 'quirk' ? 'Busy with one of its habits' : F.mode === 'admire' ? 'Showing itself off for you' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
   const colour = (H.profile?.coat || [t.coat.a.colour])[0];
   const stage = H.stage && STAGES.includes(H.stage) ? H.stage : 'hatchling', nowAt = STAGES.indexOf(stage);
   const stages = STAGES.map((s, i) => `<figure class="${i === nowAt ? 'now' : ''}">${silhouette(fam, s)}<figcaption>${STAGE_NAME[s]}, ${i === nowAt ? 'now' : i < nowAt ? 'before' : 'someday'}</figcaption></figure>`).join('');
@@ -1532,7 +1536,7 @@ function card(cls, html) {
 // The speech card (D-089): src/app/speech.js. While it's up the walking controls and the bottom menu are away
 const putAway = on => { $('game').classList.toggle('talking', on); if (!on) return; dropStick(); dropOffer(); hintCard?.remove(); hideRemark(); for (const b of document.querySelectorAll('[data-view]')) b.classList.remove('on'); if (performance.now() - captionAt < 1600) { const t = $('caption').textContent; speech.wait(() => showCaption(t)); } $('caption').classList.remove('on'); };
 const speech = createSpeech({ size: TRY?.words || '', game: () => game, play: (voice, mood) => voice && playCall(voice, { mood }), closer: who => openCloser(who),
-  closerFor: voice => voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : voice === 'angler' && parts.angler?.live ? 'angler' : voice === 'gardener' && parts.gardener ? 'gardener' : voice === 'juniper' && parts.juniper ? 'juniper' : '',
+  closerFor: voice => voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : voice === 'angler' && lastFrame?.angler.show && parts.angler?.live ? 'angler' : voice === 'gardener' && parts.gardener ? 'gardener' : voice === 'juniper' && parts.juniper ? 'juniper' : '',
   settle: () => handleEvents(), shown: () => putAway(true), gone: () => putAway(false) });
 // narration, one line at a time. Lines held back by the speech card follow each other once it has gone
 let captionAt = -1e9, captionEnds = 0;

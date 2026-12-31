@@ -207,6 +207,10 @@ export function dateFor(choices) {
   const hours = Array.from({ length: 24 }, (_, h) => new Date(2026, MONTH[c.season], day.getDate(), h));
   return c.moon === 'full' ? hours.reduce((a, b) => (off(b) < off(a) ? b : a)) : day;
 }
+// Shortcuts to the garden's own controls. Winter needs a fresh landscape.
+export const ANGLER_TIMES = [['afternoon','Afternoon'], ['dusk','Dusk'], ['night','Dark'], ['morning','Morning'], ['winter','Winter dusk (restart)']];
+export const anglerTime = light => ({ angler:'', clock:'hold', light: light === 'winter' ? 'dusk' : light,
+  ...(light === 'winter' ? { season:'winter', place:'dock', evening:'first' } : {}) });
 export const HOUR = { noon: 12, afternoon: 17.2, sunset: 18, dusk: 18.8, night: 20.6, morning: 17.2 };
 const PLACE = { name: 'Pretend town', region: '', country: '', countryCode: '', lat: 40, lon: 0, tz: 'UTC' };
 export function tryoutGarden(choices, settings = null) {

@@ -1,4 +1,4 @@
-import { GARDEN_GAMES, CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { ANGLER_TIMES, anglerTime, GARDEN_GAMES, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -143,6 +143,14 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     } else if (tab === 'Folk') {
       const visit = key => change({}, FOLK[key][1], () => { folk = key; lens('Resident'); });
       panel.append(row(choose('Resident', Object.entries(FOLK).map(([k,[t]]) => [k,t]), folk, visit), btn('Visit', () => visit(folk))), picker(folk, 'Pose'));
+      if (HOST === 'web' && folk === 'angler') panel.append(row(el('strong','Schedule'),
+        choose('Schedule', [['','Choose a time'], ...ANGLER_TIMES], '', time => {
+          if (!time) return;
+          stop();
+          const patch = anglerTime(time);
+          if (patch.season) launch({ ...now, ...patch });
+          else change(patch);
+        })));
       if (FOLK[folk][2]) panel.append(picker(FOLK[folk][2], 'Face'));
     } else if (tab === 'World') {
       panel.append(picker('light'), picker('weather'),

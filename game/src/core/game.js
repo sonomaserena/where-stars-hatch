@@ -18,7 +18,7 @@ import { createButton } from './songbird.js';
 import { talkSide, talkPose } from './speech.js';
 import { createGardener } from './gardener.js';
 import { createJuniper, DARK, local as inOrchard } from './juniper.js';
-import { anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
+import { anglerDay, anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose, inTheWay } from './movement.js';
@@ -112,7 +112,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const sing = () => { frog.puff = 1; frog.sangAt = visit.time; frog.ripples.push(0); };
   // the camera starts a little to one side, so the path and the lantern show past the player
   const cam = { heading, ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null, near: 0, aside: 0, shift: null };
-  const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
+  const visit = { time: 0, hour: openingHour, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
     scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [],
     morning: morning && wakesBigger ? 1 : 0, sleepyAt: null, blanket: 0, measured: false };
@@ -136,8 +136,16 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
 
   // later evenings: the Angler is busy with a snag on even visits, and in a receptive pause otherwise
-  angler.activity = !returning ? 'cast' : garden.visits % 2 === 0 ? 'snag' : 'pause';
-  angler.snagT = 0; angler.snagSaid = false; angler.pauseT = 0;
+  const needsWelcome = () => !garden.angler.met || (!returning && !visit.heardFrog && !garden.journal.pondFrog);
+  function schedule(unseen) {
+    const day = anglerDay(visit, season);
+    if (unseen) angler.gone = day === 'packed' && !needsWelcome() && !heldAngler;
+    angler.fishing = !angler.gone && season !== 'winter' && (day === 'fish' || !!heldAngler);
+    angler.activity = angler.gone ? 'away' : !angler.fishing ? 'pause' : !returning ? 'cast'
+      : garden.visits % 2 === 0 && angler.snagT <= 16 ? 'snag' : 'pause';
+    if (!angler.fishing) angler.lift = null;
+  }
+  angler.snagT = 0; schedule(true); angler.snagSaid = false; angler.pauseT = 0;
 
   // what the hatchling was doing when you came back: one scene in turn, staged before the first frame
   if (returning && !opening && wakesBigger) {
@@ -356,6 +364,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     emit('sound', { name: 'shuffle' });
   }
   function talk() {
+    if (angler.gone) return;
     turnToward(player.w, toward(player.w, seatPoint(angler.seat)), Math.PI);
     visit.talkCount++;
     const a = garden.angler;
@@ -379,7 +388,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     } else {
       // ordinary lines in turn, never the same one twice running
       let i = a.lineCursor % ANGLER.ordinary.length;
-      if (i === a.lastLine) i = (i + 1) % ANGLER.ordinary.length;
+      while (i === a.lastLine || (!angler.fishing && ANGLER.ordinary[i].aside)) i = (i + 1) % ANGLER.ordinary.length;
       a.lineCursor = i + 1; a.lastLine = i;
       const line = ANGLER.ordinary[i];
       if (line.aside) caption(line.aside);
@@ -406,11 +415,11 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
   function answer(t) {
     const T = ANGLER.topics[t];
-    if (!T || visit.personalDone || !visit.offers?.includes(t)) return;
+    if (angler.gone || !T || visit.personalDone || !visit.offers?.includes(t)) return;
     visit.personalDone = true; visit.asked.push(t);
     garden.angler.heard[t] = garden.visits;
     say(ANGLER.name, T.answer, { voice: 'angler', beats: T.beats });
-    if (T.after) emit('caption', { text: T.after, delay: 2.2 });
+    if (T.after && (t !== 'tune' || angler.fishing)) emit('caption', { text: T.after, delay: 2.2 });
     emit('save');
   }
 
@@ -473,7 +482,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
 
   // ---------- the frog ----------
   function lookAtFrog() {
-    if (!frog.visible) { caption(visit.heardFrog ? ANGLER.emptyPad : FROG.notYet); return; }
+    if (!frog.visible) { caption(visit.heardFrog && angler.fishing ? ANGLER.emptyPad : FROG.notYet); return; }
     if (settled()) { if (!player.perch) inspectFrog(); return; }      // from the dock's bench you lean over and look, and stay sitting
     walkTo(at(D.lookSpot[0], D.lookSpot[1]), 'inspect', 0.2);
   }
@@ -778,12 +787,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function targets() {
     if (opening) return opening.phase === 'egg' ? [{ id: 'egg', centre: opening.at(egg.height * 0.5), radius: 0.45 }] : [];
     const list = [
-      { id: 'angler', centre: surface(seatPoint(angler.seat), 0.8), radius: 0.55 },
       { id: 'hatchling', centre: surface(hatch.w.n, hatch.lift + 0.3 * STAGE_SCALE[stageOf(garden.hatched)]), radius: 0.32 * STAGE_SCALE[stageOf(garden.hatched)] },
       { id: 'frog', centre: surface(at(D.lily[0], D.lily[1]), 0.12), radius: 0.3 },
       { id: 'bench', centre: surface(seatPoint(D.seats.player), 0.45), radius: 0.45 },
       { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
     ];
+    if (!angler.gone) list.unshift({ id: 'angler', centre: surface(seatPoint(angler.seat), 0.8), radius: 0.55 });
     if (dist(player.w.n, M.n) < 14) list.push({ id: 'gardener', centre: surface(gardener.at().n, gardener.eye - 0.45), radius: 0.5 });
     if (byJuniper(11)) list.push({ id: 'juniper', centre: surface(juniper.at().n, juniper.eye - 0.45), radius: 0.5 });
     list.push(...birdsong.targets(), ...(birdsong.home ? [] : [button.target()]), ...orchard.targets());
@@ -809,6 +818,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       return label ? caption(label) : requestSeed(i);
     }
     if (opening) { if (id === 'egg') warmEgg(); return; }
+    if (id === 'angler' && angler.gone) return;
     if (settled() && !(['hatchling', 'angler', 'frog'].includes(id) && !player.perch || id === 'hatchling' || id === 'gardener' && byGardener(2.1) || id.startsWith('waymark:'))) return;
     emit('sound', { name: 'tap' });
     if (!settled()) { if (holdable(id)) takeHold(id); else if (['frog', 'bench', 'gardenbench', 'door'].includes(id) || id.startsWith('waymark:')) letGo(); }
@@ -900,7 +910,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (hatch.mode === 'waiting' && visit.scene === 'cushion' && dist(player.w.n, CUSHION.n) < 3) return { id: 'wake', label: 'Wake it gently' };
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
-    if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
+    if (!angler.gone && near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
     if (player.mode === 'free' && !orchard.held && near(M.n, 3.65) && canPlant() && !near(benchEnd(nearEnd()), 0.85)) return { id: 'plant', label: 'Plant a seed' };
     if (byGardener(1.9) && gardener.free) return { id: 'gardener', label: 'Talk' };
     const b = birdsong.action(player.w.n); if (b) return b;
@@ -1036,6 +1046,13 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (visit.dayAt != null && visit.time > visit.dayAt) { if (!visit.saidDay) { visit.saidDay = true; caption(GROWTH.day); } visit.morning = Math.max(0, visit.morning - dt / 10); }
     if (visit.morning <= 0) visit.hour = Math.min(EVENING.hold, visit.hour + rate * dt);
     visit.blanket += ((visit.blanketTo || 0) - visit.blanket) * Math.min(1, dt * 3);
+    // Juniper's unseen boundary plus the previous drawn frame, a camera hold
+    // and the dock's own commitments. Culling alone never means he left.
+    angler.inView = !!input?.dockInView;
+    schedule(!angler.inView && dist(player.w.n, PLACES.dock) > 14 && cam.view !== 'planet' && !frame.angler.show &&
+      !input?.photo && !cam.tripod && held?.id !== 'angler' && teller() !== 'angler' &&
+      player.auto?.then !== 'talk' && (!settled() || player.perch) && hatch.mode !== 'bench' && !angler.shift);
+    if (!angler.fishing) rodSeen = null;
     weather.update(dt, visit.hour, heldNest ? !!MOMENTS[birdsong.home]?.weather : null);      // it clears as she comes out
     if (weather.wet && !visit.saidWet && weather.falling && visit.time > 14) { visit.saidWet = true; caption(WEATHER[season === 'winter' ? 'snow' : 'rain']); }
     if (visit.saidWet && !weather.falling && !visit.saidDry) { visit.saidDry = true; caption(WEATHER[season === 'winter' ? 'snowOver' : 'rainOver']); }
@@ -1128,7 +1145,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // ---- the Angler makes room when the hatchling comes near ----
     const nearBench = dist(player.w.n, at(D.bench.x, D.bench.z)) < 3.4;
     // close enough to see it happen: the Angler shifts along once the player is nearly at the bench
-    if (!angler.madeRoom && visit.time > 1 && dist(player.w.n, at(D.bench.x, D.bench.z)) < 2.4) makeRoom();
+    if (!angler.gone && !angler.madeRoom && visit.time > 1 && dist(player.w.n, at(D.bench.x, D.bench.z)) < 2.4) makeRoom();
     if (angler.shift) {
       const t = scoot(angler.room);
       angler.seat = [angler.shift.from[0] + (angler.shift.to[0] - angler.shift.from[0]) * t, angler.shift.from[1]];
@@ -1140,20 +1157,20 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     angler.bob += dt;
     angler.tip = angler.activity === 'snag' ? 0.2 + Math.sin(angler.bob * 2.3) * 0.05 : Math.sin(angler.bob * 0.7) * 0.04 + (Math.sin(angler.bob * 0.23) > 0.92 ? 0.12 : 0);
     if (angler.lift != null && (angler.lift += dt) >= LIFT) angler.lift = null;
-    if (angler.lift == null && (angler.kick === 1 || Math.sin(angler.bob * 0.23) > 0.995)) angler.lift = 0;
+    if (angler.fishing && angler.lift == null && (angler.kick === 1 || Math.sin(angler.bob * 0.23) > 0.995)) angler.lift = 0;
     angler.kick = Math.max(0, (angler.kick || 0) - dt * 2.5); angler.tip += Math.sin(angler.kick * Math.PI) * 0.14;
     if (angler.activity === 'snag' && nearBench && angler.madeRoom && !angler.shift) {
       angler.snagT += dt;
       if (!visit.snagSeen && angler.snagT > 2.5) { visit.snagSeen = true; hatch.snagAt = visit.time; caption(ANGLER.snag.seen); }
       if (angler.snagT > 16) { angler.activity = 'pause'; caption(ANGLER.snag.freed); }
-    } else if (angler.activity === 'pause' && returning && nearBench) {
+    } else if (angler.fishing && angler.activity === 'pause' && returning && nearBench) {
       angler.pauseT += dt;
       if (!visit.sawKnee && angler.pauseT > 3) { visit.sawKnee = true; caption(ANGLER.knee); }
     }
-    if (nearBench) {
+    if (nearBench && !angler.gone) {
       if (visit.nearDockSince < 0) visit.nearDockSince = visit.time;
       if (!visit.metAngler && visit.time - visit.nearDockSince > 5) hint('tap');
-      if (!visit.ambientShown && visit.time - visit.nearDockSince > 9 && !visit.metAngler) { visit.ambientShown = true; const i = garden.visits % ANGLER.ambient.length; if (i === 0) emit('remark', { who: 'angler', text: ANGLER.ambient[0] }); else caption(ANGLER.ambient[i]); }
+      if (angler.fishing && !visit.ambientShown && visit.time - visit.nearDockSince > 9 && !visit.metAngler) { visit.ambientShown = true; const i = garden.visits % ANGLER.ambient.length; if (i === 0) emit('remark', { who: 'angler', text: ANGLER.ambient[0] }); else caption(ANGLER.ambient[i]); }
       if (garden.journal.pondFrog && !visit.satTogether && player.mode === 'free') hint('sit');
     } else visit.nearDockSince = -1;
     if (visit.sitTime > 25 || (visit.hour > 19.7 && visit.metAngler)) hint('home');
@@ -1280,7 +1297,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   /** Whoever or whatever this is, for the camera: where they stand (feet), their middle (aim), their face, how far off suits them (base) and how wide their ring is. null: not there now */
   function subject(id) {
     if (PEOPLE.includes(id)) {
-      if (id === 'juniper' && juniper.gone || id === 'birdsong' && birdsong.home) return null;
+      if (id === 'angler' && angler.gone || id === 'juniper' && juniper.gone || id === 'birdsong' && birdsong.home) return null;
       const { n, eye } = speaker(id); return { feet: surface(n, groundLift(n)), aim: surface(n, eye - 0.32), face: surface(n, eye), base: 3.9, ring: 0.4 };
     }
     if (id === 'hatchling') { if (hatch.mode === 'waiting') return null; const k = STAGE_SCALE[stageOf(garden.hatched)], n = hatch.w.n; return { feet: surface(n, hatch.lift), aim: surface(n, hatch.lift + 0.26 * k), face: surface(n, hatch.lift + 0.38 * k), base: 3.1, ring: 0.36 * k }; }
@@ -1333,7 +1350,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
   // the faces of whoever's on the bench with you, and the middle of them
   function sitters() {
-    const mine = surface(player.w.n, player.lift + 0.98), L = [mine]; if (player.perch) L[0] = inGarden([RAIL, SIZE.seat + 0.68, player.perch.side * 0.31]).pos; else L.push(anglerHead());
+    const mine = surface(player.w.n, player.lift + 0.98), L = [mine]; if (player.perch) L[0] = inGarden([RAIL, SIZE.seat + 0.68, player.perch.side * 0.31]).pos; else if (!angler.gone) L.push(anglerHead());
     if (['bench', 'garden'].includes(hatch.mode)) L.push(surface(hatch.w.n, hatch.lift + 0.38 * STAGE_SCALE[stageOf(garden.hatched)])); return L;
   }
   function seatMiddle() { return player.perch || cam.held === 'garden' ? inGarden([RAIL - 0.1, SIZE.seat + 0.42, 0]).pos : surface(seatPoint([-0.85, 1.2]), 0.78); }
@@ -1348,7 +1365,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (Math.abs(push.x) + Math.abs(push.y) > 1e-3) seat.still = 0; else seat.still = (seat.still || 0) + dt;
     seat.turn += push.x * k; seat.turn = Math.atan2(Math.sin(seat.turn), Math.cos(seat.turn)); seat.tilt = clamp(tilt + push.y * k, SEAT.low, SEAT.high) - p.high; seat.zoom = clamp(seat.zoom * Math.exp(push.z * k), SEAT.near, SEAT.back);
     if (player.perch || seat.still < 0.4 || Math.abs(seat.turn) < 0.5 || cam.override !== 'bench') return;
-    const r = rodSeen || frame.rod, things = [post(at(D.lantern[0], D.lantern[1]), 0, D.lantern[2], 0.08)]; if (r.grip && r.tip) things.push({ a: r.grip, b: r.tip, r: 0.05 });
+    const r = rodSeen || frame.rod, things = [post(at(D.lantern[0], D.lantern[1]), 0, D.lantern[2], 0.08)]; if (angler.fishing && r?.grip && r.tip) things.push({ a: r.grip, b: r.tip, r: 0.05 });
     const look = sitters(), eye = turn => seatPose(benchOpens, seatMiddle(), { ...seat, turn: seat.turn + turn }).pos, turn = clearTurn(eye, look, things, { most: 0.8, spare: 0.1 });
     if (hidden(eye(0), look, things, 0.06)) seat.turn += Math.sign(turn) * Math.min(Math.abs(turn), dt * (reducedMotion ? 9 : 0.35));
   }
@@ -1396,7 +1413,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     return (garden.bond.together || 0) - last >= (found.length ? PACE.between : PACE.first);
   }
   const ENDING = { showoff: 2.4, circles: 5, chatter: 3.4, preen: 2.2, pounce: 2.2, tiptoe: 3, stillness: 4, zoomies: 4, staring: 3.6, digging: 3.2 };
-  const quirkLine = (kind, key) => ownEars(BOND.kinds[kind][key].replace(/\{n\}/g, garden.hatched.name));
+  const quirkLine = (kind, key) => ownEars(BOND.kinds[kind][kind === 'stillness' && !angler.fishing ? key + 'Pad' : key].replace(/\{n\}/g, garden.hatched.name));
   const quirkOpen = () => hatch.mode === 'quirk' && hatch.q.phase === 'do' && hatch.q.t > 0.8;
   function quirkReady(kind, nearBench) {
     const h = hatch, follow = h.mode === 'follow', sp = QUIRK_SPOT[kind];
@@ -1516,7 +1533,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       turnToward(h.w, facePond(h.w.n), dt * 3);
       pose(0.14, 0, 0.55, 0.1);   // sat up very straight, leaning to the float, ears pricked
       if (R && t > 2.2 && t < 2.6) h.lift += Math.sin(Math.PI * (t - 2.2) / 0.4) * 0.1;
-      if (R && t > 2.2 && once('bob')) { angler.kick = 1; h.squish = 0.45; h.earT = [0.01, 0.01]; emit('sound', { name: 'trill', gain: 0.5 }); }
+      if (R && t > 2.2 && once('bob')) { if (angler.fishing) angler.kick = 1; h.squish = 0.45; h.earT = [0.01, 0.01]; emit('sound', { name: 'trill', gain: 0.5 }); }
     } else if (k === 'zoomies') {
       if (!R) {
         // a wide loop round you, ears flat, and back the other way, faster
@@ -1679,7 +1696,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       const heightT = h.jump.mode !== "play" ? t : h.jump.h1 > h.jump.h0 ? Math.min(1,t*2) : Math.max(0,t*2-1);
       h.lift = h.jump.h0 + (h.jump.h1 - h.jump.h0) * heightT + Math.sin(Math.PI * h.jump.t) * (h.jump.arc ?? 0.35 * slow);
       turnToward(h.w, h.jump.face, dt * 10);
-      if (h.jump.t >= 1) { h.mode = h.jump.mode; h.jump = null; if (h.mode === 'bench' && !h.firstHop) { caption(HATCHLING.hopUp); h.firstHop = true; } }
+      if (h.jump.t >= 1) { h.mode = h.jump.mode; h.jump = null; if (h.mode === 'bench' && !h.firstHop) { if (!angler.gone) caption(HATCHLING.hopUp); h.firstHop = true; } }
       return;
     }
     // growing up (design 5): sleepy once the last page is found, the walk home, the cushion, the waking
@@ -1773,7 +1790,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       if (!player.perch || player.mode !== 'sitting') hopDown('follow');
       return;
     }
-    const wantsBench = nearBench && angler.madeRoom && !angler.shift && player.mode !== 'standing' && !player.auto
+    const wantsBench = nearBench && (angler.gone || angler.madeRoom) && !angler.shift && player.mode !== 'standing' && !player.auto
       && !(fav?.via && player.mode === 'free' && dist(player.w.n, fav.via) < dist(player.w.n, benchSeat));      // stand where the jetty begins, and one who loves the jetty waits to go out on it
     if (h.mode === 'follow' && wantsBench && dist(player.w.n, benchSeat) < 2.0) {
       const front = at(D.seats.hatchling[0], D.seats.hatchling[1] - 0.45);
@@ -1875,25 +1892,29 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     const key = marks.map(m => m.stage + (m.reached ? 1 : 0)).join();
     frame.marksChanged = key !== frame.marksKey; frame.marksKey = key; frame.marks = marks;
     frame.morning = visit.morning;
-    const A = frame.angler, held = heldMoment(heldAngler, angler.bob);
+    const A = frame.angler, held = angler.fishing && heldMoment(heldAngler, angler.bob);
+    A.gone = angler.gone; A.fishing = angler.fishing;
     const seat = seatPoint(held ? [D.seats.anglerStart[0] + ROOM.far * (held.clip === 'MakeRoom' ? scoot(held.at) : held.moved ? 1 : 0), D.seats.anglerStart[1]] : angler.seat);
     A.pos = surface(seat); A.quat = basisQuat(seat, facePond(seat));
-    const now = held || anglerClip({ room: angler.room, lift: angler.lift, snagged: angler.activity === 'snag' }); A.clip = now.clip; A.at = now.at;
+    const now = held || anglerClip({ room: angler.room, lift: angler.lift, snagged: angler.activity === 'snag' }); A.clip = !A.fishing && now.clip !== 'MakeRoom' ? 'Sit' : now.clip; A.at = now.at;
     // he looks round at you while he's talking to you
-    A.face = anglerFace(A.clip, A.at); A.talk = angler.talk; A.t = angler.bob; A.yaw = angler.heed > 0 && (A.clip === 'Fish' || A.clip === 'Lift') ? glance(signedAngle(facePond(seat), toward({ n: seat }, player.w.n), seat)) : 0;
+    A.face = anglerFace(A.clip, A.at); A.talk = angler.talk; A.t = angler.bob; A.yaw = angler.heed > 0 && ['Fish', 'Lift', 'Sit'].includes(A.clip) ? glance(signedAngle(facePond(seat), toward({ n: seat }, player.w.n), seat)) : 0;
     { const g = frame.gardener, G = gardener.S, w = gardener.at(); Object.assign(g, { pos: w.pos, quat: w.quat, clip: G.clip, at: G.at, face: G.face, yaw: G.yaw, talk: G.talk, t: G.bob, eye: gardener.eye }); }
     // the rod: held at the lap, reaching out over the water to the float
-    const fr = D.frame, grip = surface(at(angler.seat[0] + 0.12, angler.seat[1] - 0.32), 0.42);
-    const floatN = at(D.float[0], D.float[1]), floatP = surface(floatN, 0.03 + Math.sin(angler.bob * 1.7) * 0.008);
-    const out = tangent(v.sub(floatP, grip), seat), reach = v.norm(v.add(out, v.mul(seat, 0.62 + angler.tip * 2)));
-    const tip = v.add(grip, v.mul(reach, 1.65));
-    frame.rod = { grip, quat: quatFromY(reach), length: 1.65, tip, float: floatP, floatQuat: basisQuat(floatN, fr.f),
-      line: { pos: floatP, quat: quatFromY(v.norm(v.sub(tip, floatP))), length: v.len(v.sub(tip, floatP)) } };
+    if (!A.fishing) frame.rod = null;
+    else {
+      const fr = D.frame, grip = surface(at(angler.seat[0] + 0.12, angler.seat[1] - 0.32), 0.42);
+      const floatN = at(D.float[0], D.float[1]), floatP = surface(floatN, 0.03 + Math.sin(angler.bob * 1.7) * 0.008);
+      const out = tangent(v.sub(floatP, grip), seat), reach = v.norm(v.add(out, v.mul(seat, 0.62 + angler.tip * 2)));
+      const tip = v.add(grip, v.mul(reach, 1.65));
+      frame.rod = { grip, quat: quatFromY(reach), length: 1.65, tip, float: floatP, floatQuat: basisQuat(floatN, fr.f),
+        line: { pos: floatP, quat: quatFromY(v.norm(v.sub(tip, floatP))), length: v.len(v.sub(tip, floatP)) } };
+    }
     const lily = at(D.lily[0], D.lily[1]);
     frame.frog = { visible: frog.visible, pos: surface(lily, 0.05), quat: basisQuat(lily, tangent(v.sub(D.at(D.lookSpot[0], D.lookSpot[1]), lily), lily)),
       ahead: tangent(v.sub(D.at(D.lookSpot[0], D.lookSpot[1]), lily), lily), t: visit.time, away: frog.away, sang: visit.time - frog.sangAt,
       puff: 1 + Math.sin((1 - frog.puff) * Math.PI) * (frog.puff > 0 ? 0.9 : 0),
-      ripples: frog.ripples.map(r => ({ pos: surface(lily, 0.045), quat: basisQuat(lily, fr.f), scale: 0.15 + r * 0.35, alpha: 1 - r / 2.2 })) };
+      ripples: frog.ripples.map(r => ({ pos: surface(lily, 0.045), quat: basisQuat(lily, D.frame.f), scale: 0.15 + r * 0.35, alpha: 1 - r / 2.2 })) };
     const fl = clamp((visit.hour - 18.2) / 0.5, 0, 1);
     frame.fireflies = fl <= 0 ? [] : flies.map(f => {
       const a = f.a + visit.time * f.s, x = f.c[0] + Math.cos(a) * f.r * 0.5, z = f.c[1] + Math.sin(a * 1.3) * f.r * 0.4;
@@ -1914,7 +1935,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     frame.halos.push(frame.lamp, frame.haze);
     // only the residents near enough to matter are drawn and animated (the planet view shows everyone)
     const wide = cam.view === 'planet';
-    frame.angler.show = wide || dist(player.w.n, PLACES.dock) < 9;
+    frame.angler.show = !A.gone && (wide || angler.inView || dist(player.w.n, PLACES.dock) < 9);
     frame.gardener.show = wide || dist(player.w.n, M.n) < 13;
     { const J = juniper.S, w = juniper.at(); Object.assign(frame.juniper, { pos: w.pos, quat: w.quat, clip: J.clip, at: J.at, face: J.face, yaw: J.yaw, talk: J.talk, t: J.bob, eye: juniper.eye, twig: J.twig, gone: J.gone, show: !J.gone && (wide || dist(player.w.n, w.n) < 11) }); }
     frame.birdsong.show = !birdsong.home && (wide || dist(player.w.n, PLACES.hill) < 9);

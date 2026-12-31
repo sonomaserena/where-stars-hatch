@@ -1,5 +1,5 @@
 // Test scenarios and current founder checklists. A retired checklist keeps its scenario and comparisons.
-import { LOOKS, MOVES, CHOICES, cleanChoices } from './tryout.js';
+import { anglerTime, LOOKS, MOVES, CHOICES, cleanChoices } from './tryout.js';
 
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
@@ -7,6 +7,16 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'angler-day', title: 'Angler’s day', tab: 'Folk', folk: 'angler',
+  start: cleanChoices({age:'hatchling', place:'dock', evening:'pause', arrive:'reeds', introductions:'first', season:'summer', weather:'dry'}),
+  steps: [
+    { title:'Hide. Approach, leave and come back. One name? Quiet hands, feet down, no rod? Talk and hold for Look Closer.', patch:anglerTime('afternoon') },
+    { title:'Fishing again? Ask about the frog. Take a photo and sit beside him.', patch:anglerTime('dusk') },
+    { title:'Still beside you, gear put away? Stand up, walk up the hill and come back. Empty bench? Listen and tap the frog.', patch:anglerTime('night') },
+    { title:'Come back down from the hill. Is he fishing again? Reload and check his name stays away.', place:'hill', patch:anglerTime('morning') },
+    { title:'Choose Winter dusk under Schedule for a fresh garden. In Garden, turn on Reduce motion. Check the frog clue, bench and photo without a rod.', place:'dock', patch:{} },
+  ],
+}, {
   id: 'introductions', title: 'Looking back', tab: 'Folk', retired: true,
   start: cleanChoices({age:'hatchling', place:'hill', introductions:'first', button:'chair', weather:'dry'}),
   steps: [
