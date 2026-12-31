@@ -254,7 +254,9 @@ if (HOSTED) {
   writeFileSync(OUT + '/dressing.json', JSON.stringify(pictures));
 }
 if (HOSTED) codeBlock = `<script type="application/json" id="manifest">${JSON.stringify(manifest)}</script>`;
-const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));
+// Keep standalone loader comments in source, outside the single-page byte budget.
+const template = readFileSync('index.html', 'utf8');
+const page = (HOSTED ? template : template.replace(/^ *\/\/[^\n]*\n/gm, '')).replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));
 if (!HOSTED && Buffer.byteLength(page) > LIMIT) throw new Error('page is over the 16 MiB limit: ' + Buffer.byteLength(page));
 writeFileSync(OUT + '/index.html', page);
 console.log(id, HOSTED ? 'hosted' : 'single page', 'code ' + codeBytes.length + ' bytes', 'index.html ' + Buffer.byteLength(page) + ' bytes');

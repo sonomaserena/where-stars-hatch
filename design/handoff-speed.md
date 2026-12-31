@@ -4,7 +4,25 @@ December 27, 2026. For a fresh session, Claude Code or Codex. Serena has reopene
 
 ## Build learning · 8.8 hosted loading, December 31
 
-[Audit and ranked next pass](../research/hosted-loading-8.8.md) at `31b21f42`. Measure the current player and companion waits first. `8ef49d4a` already removed the stand-in after the reports below. Separate normal input from the timed walk’s Planet prefetch. Keep D-135 room preload because dressing also uses the furnished house. No new phone result or implementation. 2.12 stays on hold for Claude.
+[Audit and ranked next pass](../research/hosted-loading-8.8.md) at `31b21f42`. Measure the current player and companion waits first. `8ef49d4a` already removed the stand-in after the reports below. Separate normal input from the timed walk’s Planet prefetch. Keep D-135 room preload because dressing also uses the furnished house. The audit alone had no new phone result or implementation. 2.12 stays on hold for Claude.
+
+## Rank 1 loading report
+
+Acceptance on main from audit `bc67d5c2` — bounded founder-only observations with no extra requests or stored personal data. Check shared promises, retries, transfer and ambiguous cache evidence, streamed unpack boundaries, preparation stages, ordinary input and door control separately from scripted waits. Preserve D-135 and the 16 MiB page. iPhone evidence pending the next private build.
+
+**To try · iPhone evidence pending the next authorised private build.** No deployment, speed claim or founder acceptance. Main source build `game-51948e150d`. In game/, `node --test test/{loading,speed,timing,landscape-cache,cottage,build-plan}.test.js` passed 27 checks. `node build.mjs` produced 16,776,907 bytes (309 spare), `node build.mjs --host` produced a 113,122-byte index and 3,559,553-byte module. The hosted `--players` module omits the collector. No browser or journey run.
+
+1. In iPhone Safari use **Test room → Set up a garden**. Under **Where and when** choose In the garden, Winter, Dry, Sunset, Hold the light still and Later: Angler resting, Mrs. Birdsong knitting. Under **You** go straight to the garden. Under **The little one** choose Bunny and Hatchling. Use the same look, network and cool power conditions throughout. Tap **Play this**. This reload starts a pretend session and may already reuse title downloads. Label cache state unknown unless independently established. Never clear garden data for this test.
+2. Hide the controls with **Hide** if open. As soon as possible hold the stick into open ground until you see movement. Tap **Go inside** once, try moving inside, then **Go outside**. Note any early Goodnight screen instead of entry, stalls, visual or sound issues, companion behaviour and reloads. If necessary retry once when the cottage appears.
+3. **Garden → For the founder → Loading report → Copy results**. If selected, choose Copy. Paste privately with the visible response and any pauses. Save the report before reloading. Reload that same tab once with settings unchanged, repeat and label the second report warm attempt. Keep a confirmed cold/warm comparison pending if the first was unverified. No timed test needed.
+
+### Build learning
+
+- The separate report avoids general Results' personal fields. First 160 asset calls in request order and up to two door visits, local to the page. Reuse means the loader already held a promise. A unique fetch timing in the request window can show network or cache evidence. Missing or ambiguous evidence stays unknown. Landscape reuse has independent marks. Only the post-response tail of streamed inflation is observable. The fibre callback includes tile work before assembly. Neither measures CPU time.
+- `firstFrame` and delayed `pictured` are markers. First moved frame follows actual player displacement under steering and the draw call. Observe screen response separately. Door tap to entry includes approach, entry to furnished captures remaining room wait, control follows transition unlock. Scripted readiness and Planet waits belong only to the benchmark.
+- The first offline build exceeded the limit by 1,292 bytes. Kept hosted-only diagnostics out of the offline path where possible and omitted standalone loader comments from generated offline HTML. Retain the exact size check on every change. No compression or preload change.
+
+**Resume** — Phase 8.8 Rank 1 only on main, audit bc67d5c2, approved light residents and ASTC intact. Read AGENTS.md, governance/build-learning/SKILL.md, this handoff and research/hosted-loading-8.8.md. Record iPhone evidence [paste reports and observations or pending]. Respect unknown cache evidence, D-135 and ordinary versus benchmark waits. Stop before deployment or optimisation. 2.12 on hold for Claude.
 
 ## The job
 

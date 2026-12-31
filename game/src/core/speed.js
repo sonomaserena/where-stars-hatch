@@ -20,10 +20,20 @@ export const sampling = (ms, frames) => ms < 600 || (frames < 8 && ms < 2400);
 
 // Only named milestones, never player data or the general diagnostic log.
 export function launchLine(marks, walk) {
-  const steps = ['titleShown', 'landscapeCached', 'decorReady', 'landscapeReady', 'landscapeFallback', 'engineStart', 'worldReady', 'creatureFiles', 'creatureFibres', 'creatureFallback',
-    'firstFrame', 'landscapeWrite', 'landscapeStored', 'landscapeSkipped', 'playerFiles', 'playerBuilt', 'playerReady', 'cottageReady', 'anglerReady', 'roomsReady', 'nestReady', 'birdsongReady', 'buttonFibres', 'buttonFallback', 'buttonReady'];
+  const steps = ['titleShown', 'play', 'returnTap', 'nookStart', 'nookReady', 'begin',
+    'landscapeRead', 'landscapeCached', 'landscapeChecked', 'decorReady', 'landscapeReady', 'landscapeFallback',
+    'engineStart', 'rendererReady', 'playerFiles', 'playerBuildStart', 'playerBuilt', 'shaderStart', 'shaderReady',
+    'outfitStart', 'outfitReady', 'outfitFailed', 'playerReady', 'worldStart', 'groveWait', 'treesPlanted', 'worldReady',
+    'creatureWait', 'creatureFiles', 'creaturePrepared', 'creatureFibres', 'creatureFallback', 'creatureBuilt',
+    'firstFrame', 'pictured', 'landscapeWrite', 'landscapeStored', 'landscapeSkipped', 'cottageReady', 'anglerReady',
+    'roomsReady', 'roomsRehearsed', 'nestReady', 'birdsongReady', 'buttonFibres', 'buttonFallback', 'buttonReady',
+    'gardenerReady', 'juniperReady', 'moonGardenReady', 'waymarksReady'];
+  const benchmark = Number.isFinite(walk);
+  if (benchmark) steps.push('benchmarkWait', 'benchmarkReadyCheckEnd', 'benchmarkPlanetStart',
+    'benchmarkPlanetEnd', 'benchmarkRecheck', 'benchmarkRecheckEnd');
   return 'Milliseconds from reload: ' + steps.filter(key => Number.isFinite(marks[key]))
-    .map(key => key + ' ' + marks[key]).join(', ') + ', walk ' + walk;
+    .sort((a, b) => marks[a] - marks[b]).map(key => key + ' ' + marks[key]).join(', ') +
+    (benchmark ? ', walk ' + walk : '');
 }
 
 export function lapChange(first, last, start, repeat, end) {

@@ -62,6 +62,7 @@ import { dressingDrawer } from './test-drawer.js';
 import { growing } from '../core/moonGarden.js';
 import { toolAt, TOOLS } from '../core/gardener.js';
 import { HOLDS } from '../core/juniper.js';
+import { loadingLog, ordinaryWaits } from '../core/loading.js';
 import { speedChoices, speedStop, sampling, launchLine, lapChange } from '../core/speed.js';
 import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
@@ -101,6 +102,12 @@ const speed = (() => {
   } catch {}
   return null;
 })();
+const loading = TEST_ROOM && HOST === 'web' ? loadingLog() : null;
+if (loading) window.__asset.trace = loading.trace;
+const ordinary = TEST_ROOM && HOST === 'web' && !speed && !snapshot && !nookShot ? ordinaryWaits() : null;
+function loadMark(key) {
+  if (TEST_ROOM && HOST === 'web') T[key] = Math.round(performance.now());
+}
 const TRY = (snapshot || nookShot)?.choices || (speed ? { ...speedChoices, outfit: YOU.outfitOf(speed.outfit).key } : openChoices()), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY && !speed && !snapshot && !nookShot ? ownStore.load().data : null;
 const testLens = TRY && testCamera();
 let liveDrawer, changeDye, changeHair;
@@ -206,9 +213,11 @@ mark('titleShown');
 const births = createBirths({ openChart });
 $('play').onclick = () => {
   if (garden && !confirmFresh()) return;
+  loadMark('play');
   births.open({ mode: 'new', onBack: () => {}, onDone: r => { const g = newGarden(); dressing.enter('born', { saved: withBirths(g, r, true).ok }); } });
 };
 $('return').onclick = () => {
+  loadMark('returnTap');
   if (garden.birth) return dressing.enter('return');
   births.open({ mode: 'existing', onLater: () => dressing.enter('later'), onDone: r => { dressing.enter('born', { saved: withBirths(garden, r).ok }); } });
 };
@@ -271,14 +280,18 @@ async function makeScene(look) {
   if (!files || files.error || !files.model) files = await playerNow(look);
   let you;
   try {
+    loadMark('playerBuildStart');
     const original = files.skin, tone = YOU.toneOf(look?.skin); files.skin = redye(original, YOU.TONE, tone);      // the one skin file, dyed before anything is built from it
     you = await R.loadResident(files, { name: 'The player', tone, looks: YOU.LOOKS, dye: YOU.DYE, fur: YOU.WOOL, hairDye: YOU.hairColourOf(look?.haircolour), strides: ['Walk', 'Jog'], once: YOU.ONCE, calm: reduced, baseTone: YOU.TONE, wardrobe: HOST === 'web' ? wardrobe : null });
     you.style = YOU.hairOf(look?.hair).key; you.skinKey = look?.skin; mark('playerBuilt');
     you.size(YOU.SIZE); R.stage.include(you); R.room.include(you.entity);
+    loadMark('shaderStart');
     if (!await you.preparePlayer()) throw new Error('The player could not finish drawing');
+    loadMark('shaderReady');
     if (clothesOf(look)) {
+      loadMark('outfitStart');
       try { await you.wearOutfit(YOU.outfitOf(look.outfit), fetchFile); mark('outfitReady'); }
-      catch (error) { if (snapshot || nook?.phase === 'opening') throw error; console.error(error); if (TRY) TRY.outfit = 'default'; }      // her own clothes are still on her
+      catch (error) { loadMark('outfitFailed'); if (snapshot || nook?.phase === 'opening') throw error; console.error(error); if (TRY) TRY.outfit = 'default'; }      // her own clothes are still on her
     }
     if (HOST === 'web' && look && (look !== TRY || plainFace(TRY) === false)) you.applyFace(look, tone, original);
     if (TRY) {
@@ -298,6 +311,7 @@ async function makeScene(look) {
 let raised = null;
 const raiseCottage = files => raised ||= Promise.resolve(files).then(async b => b && R.buildCottage(b, SEASON, fetchFile).finally(() => spent(b))).then(h => { if (h) { parts.cottage = h; mark('cottageReady'); } else raised = null; return h; }, error => { raised = null; throw error; });
 async function begin(g) {
+  loadMark('begin');
   if (!scene) graphics?.start();
   garden = g; started = true;
   $('births').hidden = true;
@@ -307,8 +321,10 @@ async function begin(g) {
   const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
   say('Getting dressed…', 30);
   const cacheKey = HOST === 'web' ? [BUILD_ID, SEASON, HER.SEAT_FRONT] : null;
+  loadMark('landscapeRead');
   const cached = cacheKey && await readScenery(cacheKey);
   if (cached) mark('landscapeCached');
+  loadMark('landscapeChecked');
   const prepare = cached ? null : startLandscape(LANDSCAPE_WORKER);
   // Let the browser paint the loading screen and continue loading the player.
   await blink(0);
@@ -322,6 +338,7 @@ async function begin(g) {
   const prepared = await landscape;
   if (!prepared) mark('landscapeFallback');
   await openScene(lookFor(g));
+  loadMark('worldStart');
   const terrain = prepared?.terrain ?? buildPlanet();
   R.meadow.ground(terrain, SEASON);
   const meadow = prepared?.meadow ?? plantMeadow();
@@ -338,6 +355,7 @@ async function begin(g) {
   R.addStatic(decor.glow, 'glow');
   // the real trees (D-115) are asked for with the title, so they're nearly always here by now. On a slow line plain ones stand in, and
   // the real ones take their places when they come
+  loadMark('groveWait');
   const planted = await Promise.race([groveReady, new Promise(r => setTimeout(r, 5000, 'late'))]), plantTrees = l => { const plain = trees; trees = R.plantGrove(openGrove(l[0]), haloMesh()); spent(l); plain?.remove(); applyGardenDecor(); game?.frame.trees.forEach((k, i) => trees.fade(i, k)); mark('treesPlanted'); }, sorry = err => { console.error(err); errors.push('The trees: ' + (err.message || err)); };
   if (planted && planted !== 'late') try { plantTrees(planted); } catch (err) { trees = null; sorry(err); }
   if (!trees) { trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)), decor.bushes); if (planted === 'late') groveReady.then(b => b && plantTrees(b)).catch(sorry); }
@@ -464,11 +482,15 @@ let sceneTris = 0, creatureInfo = 'placeholder';
 // The model for a family at a stage (D-036): a budling's own where one is made, else the hatchling standing
 // in. Fetched, checked, painted and loaded out of sight; showCreature puts it in place of the one before.
 async function readyCreature(family, stage, look = lookNow()) {
+  const openingStage = key => { if (!T.firstFrame) loadMark(key); };
+  openingStage('creatureWait');
   const m = modelFor(family, stage), b = await creatureFile(m.key);
   if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + m.key + ' file ' + b.check);
   if (!T.firstFrame) mark('creatureFiles');
   const prep = prepareCreature(b.bytes, family, look, m.stage);
+  openingStage('creaturePrepared');
   const c = await R.loadCreature(prep.glb, { ...prep, onFibres: ok => { if (!T.firstFrame) mark(ok ? 'creatureFibres' : 'creatureFallback'); } }); c.show(false);
+  openingStage('creatureBuilt');
   return { c, prep, b, family };
 }
 function showCreature({ c, prep, b, family }, keepOld = false, look = lookNow()) {
@@ -742,7 +764,7 @@ function showMeet(e) {
 
 // ---------- each frame ----------
 const input = { x: 0, y: 0 }, keys = new Set(); let dropStick = () => {};
-let seenFirst; const pictured = new Promise(r => { seenFirst = r; }); pictured.then(() => R.aside());   // the first picture is on the screen
+let seenFirst; const pictured = new Promise(r => { seenFirst = r; }); pictured.then(() => { loadMark('pictured'); R.aside(); });   // the first picture is on the screen
 const pace = createPace(), timing = createTiming(), hitches = createHitches(); let peopleDrawn = [], costing = false, lastCosts = [], roomCosts = [];
 // coming back to the page isn't a slow frame
 document.addEventListener('visibilitychange', () => { stamp = 0; });
@@ -776,10 +798,13 @@ function step(dt) {
   if (far?.up) { far.tick(real); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits under the view from far away (D-122)
   if (spot.open) { spotTick(real); return; }   // Look Closer pauses the evening; only its stage draws
   if (indoors) { roomStep(dt, inp); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits outside (D-061)
+  const before = ordinary?.watching() && Math.hypot(ix, iy) > 0.15 && !test && !document.hidden
+    ? game.player.w.n.slice() : null;
   if (heldLight) game.visit.hour = HOUR[TRY.light];
   let left = dt, f, marks = false, trees = false; do { f = game.update(Math.min(left, 0.09), inp); marks ||= !!f.marksChanged; trees ||= !!f.treesChanged; left -= 0.09; } while (left > 0.001); if (marks) f.marksChanged = true; if (trees) f.treesChanged = true;      // a slow frame is still the time it took (D-135)
   lastFrame = f;
   draw(f, dt);
+  if (before) ordinary.step(before, game.player);
   handleEvents();
   if (savePending && clock > savePending) { savePending = 0; writeSave(); }
 }
@@ -1544,6 +1569,7 @@ const furnishHouse = async (h, files) => {
 };
 /** For getting dressed: the same renderer, player and cottage the evening goes on to use. Safe to ask again after any of it fails */
 async function openNook(look) {
+  loadMark('nookStart');
   audio.mode('dressing');
   graphics?.start(); started = true;
   $('births').hidden = $('start').hidden = true; $('loading').hidden = false; $('loading-text').textContent = 'Getting dressed…';
@@ -1556,8 +1582,10 @@ async function enterCottage({ with: together = true } = {}) {
   game?.stopGame?.();
   if (moving || indoors) return; moving = true; dropStick();
   try {
+    ordinary?.enter();
     // you wait on the step, not behind a curtain, if the rooms aren't ready
     if (!parts.cottage?.furnished) { const t = setTimeout(() => showCaption('Somebody’s lighting the lamps. The door will open in a moment.'), 500); try { const h = parts.cottage || await cottageBuilt; if (!h) throw new Error('the cottage isn’t here yet'); await furnishHouse(h); } finally { clearTimeout(t); } }
+    ordinary?.furnished();
     $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260); speech.forget(); speech.close(); hintCard?.remove();
     rooms.enter({ with_: together && !!garden.hatched, still: reduced() }); if (HOST === 'web' && TRY?.rug) rooms.walker.z = 1.3;
     indoors = true; roomT = game.visit.time;
@@ -1565,16 +1593,18 @@ async function enterCottage({ with: together = true } = {}) {
     $('game').classList.add('indoors'); $('home-btn').querySelector('span').textContent = 'Go outside'; $('caption').classList.remove('on'); if (game.tripod) photo.hold(false);
     audio.ambience('hearth', true); audio.ambience('clock', true);
     for (const t = performance.now(); performance.now() - t < 1500;) { await blink(50); if (R.made && parts.cottage.ready && performance.now() - t > 90) break; }      // until there's nothing left to pop in
-  } catch (err) { console.error(err); showHint('The door’s stuck. Give it a moment and try again.'); }
-  finally { $('fade').classList.remove('full', 'on'); setTimeout(() => $('fade').classList.remove('warm'), 700); moving = false; }
+  } catch (err) { ordinary?.control(false); console.error(err); showHint('The door’s stuck. Give it a moment and try again.'); }
+  finally { $('fade').classList.remove('full', 'on'); setTimeout(() => $('fade').classList.remove('warm'), 700); moving = false; if (indoors) ordinary?.control(true); }
 }
 async function leaveCottage() {
   if (HOST === 'web' && rug) closeCloser();
   if (moving || !indoors) return; moving = true; dropStick();
+  ordinary?.leave();
   $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260);
   indoors = false; noGoodnight(); $('game').classList.remove('abed'); R.room.show(false); pace.fresh(); game.comeOut(rooms.pet.on); photo.hold(false);
   $('game').classList.remove('indoors'); $('home-btn').querySelector('span').textContent = 'Go inside'; audio.ambience('hearth', false); audio.ambience('clock', false);
   await blink(60); $('fade').classList.remove('full', 'on'); setTimeout(() => $('fade').classList.remove('warm'), 700); moving = false;
+  ordinary?.outside();
 }
 function roomAct(id) {
   if (HOST === 'web' && id === 'room:rug') return openRug();
@@ -1698,6 +1728,7 @@ function bindInput() {
     if (d > max) { dx *= max / d; dy *= max / d; }
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
     input.x = dx / max; input.y = -dy / max;
+    if (!indoors && !moving && !test) ordinary?.steer(input.x, input.y);
   };
   stick.addEventListener('pointerdown', e => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stickMove(e); e.preventDefault(); });
   stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
@@ -1737,11 +1768,16 @@ function bindInput() {
   };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('wheel', e => { (indoors ? rooms.cam : game).zoom(Math.exp(e.deltaY * 0.001)); e.preventDefault(); }, { passive: false });
-  addEventListener('keydown', e => { if (e.target.tagName !== 'TEXTAREA') keys.add(e.key.toLowerCase()); });
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'TEXTAREA') return;
+    const key = e.key.toLowerCase();
+    keys.add(key);
+    if (!indoors && !moving && !test && /^(w|a|s|d|arrow(up|down|left|right))$/.test(key)) ordinary?.steer(1, 0);
+  });
   addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
   addEventListener('blur', () => keys.clear());
 
-  $('action').onclick = () => { const id = $('action').dataset.id; if (id) { if (indoors) roomAct(id); else game.act(id); } };
+  $('action').onclick = () => { const id = $('action').dataset.id; if (id) { if (indoors) roomAct(id); else { if (id === 'door') ordinary?.tap(); game.act(id); } } };
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
     if (far && b.dataset.view === 'planet') return far.open();
     const view = game.setView(b.dataset.view);
@@ -1749,7 +1785,7 @@ function bindInput() {
   };
   $('journal-btn').onclick = openJournal;
   $('bond-btn').onclick = openBond;
-  $('home-btn').onclick = () => { if (indoors) leaveCottage(); else game.act('home'); };
+  $('home-btn').onclick = () => { if (indoors) leaveCottage(); else { ordinary?.tap(); game.act('home'); } };
   let playback;
   photo = createPhoto({ R, rooms, game: () => game, indoors: () => indoors, reduced, audio, print,
     pause(on) {
@@ -1778,6 +1814,18 @@ function bindInput() {
   $('import-check').onclick = checkImport;
   $('title-btn').onclick = reopen;
   $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
+  if (TEST_ROOM && HOST === 'web' && ordinary) {
+    $('loading-report').hidden = false;
+    $('loading-report').onclick = () => {
+      $('menu').hidden = true;
+      $('copy').textContent = 'Copy results';
+      $('results').querySelector('h2').textContent = 'Loading report';
+      $('results').querySelector('.ask').hidden = true;
+      $('report').textContent = ['Where Stars Hatch · loading · ' + BUILD_ID, launchLine(T),
+        ...ordinary.report(), ...loading.report()].join('\n');
+      $('results').hidden = false;
+    };
+  }
   if (TEST_ROOM) $('speed-note').textContent = SPEED_CHECK;
   $('test-btn').hidden = $('long-test').hidden = !TEST_ROOM;
   $('test-btn').onclick = () => startTest();
@@ -1822,7 +1870,7 @@ function tapAt(x, y) {
   if (photo.tapped(x / innerWidth, y / innerHeight)) return;
   // indoors one tap walks somewhere or sits you down, and two look closely at a thing, so the first waits a moment to see if there's a second
   if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors || photo?.state.frozen) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
-  const hit = pickAt(x, y); if (hit?.id === 'player') offerYou(); else if (hit) game.tap(hit.id); else game.letGo();      // the ground, or the sky: the camera lets go of whoever it had
+  const hit = pickAt(x, y); if (hit?.id === 'player') offerYou(); else if (hit) { if (hit.id === 'door') ordinary?.tap(); game.tap(hit.id); } else game.letGo();      // the ground, or the sky: the camera lets go of whoever it had
 }
 function openMenu() {
   writeSave();
@@ -1935,15 +1983,20 @@ async function runSpeed() {
     !parts.cottage && 'cottage', !T.playerReady && 'player',
     (!T.anglerReady || !parts.angler.whole()) && 'Angler'
   ].filter(Boolean);
+  loadMark('benchmarkWait');
   await waitFor(() => !pending().length, 25);
+  loadMark('benchmarkReadyCheckEnd');
   // Fetch Planet before the clock starts.
   if (far) {
+    loadMark('benchmarkPlanetStart');
     const word = setTimeout(() => showCaption('A few pictures to fetch first. Then the walk begins.'), 700);
     try { await Promise.race([far.fetch().catch(() => {}), blink(40000)]); }
-    finally { clearTimeout(word); }
+    finally { clearTimeout(word); loadMark('benchmarkPlanetEnd'); }
   }
   // Planet can take long enough for late models to finish. Check at the actual start.
+  loadMark('benchmarkRecheck');
   if (!await waitFor(() => !pending().length, 15)) skipped('Still loading at walk start: ' + pending().join(', '));
+  loadMark('benchmarkRecheckEnd');
   reset('garden');
   const startSize = () => {
     const { width, height } = R.stats();
@@ -2029,7 +2082,9 @@ async function runSpeed() {
       innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · winter, dry, 18:00',
       'Outfit: ' + YOU.outfitOf(parts.player?.dressed).label + ' · draw calls ' + drawn,
       'Play before launch: ' + speed.seconds + ' s · first picture to walk: ' + (walkStart - T.firstFrame) + ' ms',
+      'Benchmark only · scripted waits and walk',
       launchLine(T, walkStart),
+      ...(loading?.report() || []),
       ...(graphics?.report() || []),
       'First picture after reload: ' + T.firstFrame + ' ms · music ' + (audio.info().playing ? 'on' : 'off'),
       'Drawing scale changes since walk began: ' + (changes.join(', ') || 'none'),
@@ -2074,6 +2129,8 @@ async function runSpeed() {
   };
 }
 function showResults() {
+  $('results').querySelector('h2').textContent = 'Results';
+  $('results').querySelector('.ask').hidden = false;
   noteEvening();
   const s = R.stats(), f = n => Math.round(n), vis = game.visit;
   const lines = [
