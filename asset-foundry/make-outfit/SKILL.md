@@ -8,7 +8,7 @@ metadata:
 
 # Make an outfit
 
-Read [the audit and packet index](../../design/handoff-player.md#219--first-six-outfits), current AGENTS.md and [Making and changing art](../../governance/making-art.md). Follow Folkcraft Flow, Make a resident, felt and yarn, Animation Workshop and [Foundry checks](../README.md). Work one packet at a time. Qualify Star Sweater before scaling. No Meshy, paid generation or replacement doll. Whole changes of clothes only. Shoes, capes, glasses, hair flowers and other accessories remain independent. Preserve the lavender turtleneck and brown trousers as default.
+Read [the audit and packet index](../../design/handoff-player.md#219--first-six-outfits), current AGENTS.md and [Making and changing art](../../governance/making-art.md). Follow Folkcraft Flow, Make a resident, felt and yarn, Animation Workshop and [Foundry checks](../README.md). Work one packet at a time. Qualify Star Sweater before scaling. No Meshy or paid generation for these controlled body-fitting wardrobe packets, and no replacement doll. This outfit-specific restriction is not a rule for new character bodies, companions or other assets; those follow [Making and changing art](../../governance/making-art.md#hybrid-asset-production). Whole changes of clothes only. Shoes, capes, glasses, hair flowers and other accessories remain independent. Preserve the lavender turtleneck and brown trousers as default.
 
 ## Shape in studio, colour in garden
 

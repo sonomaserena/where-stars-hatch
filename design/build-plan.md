@@ -10,7 +10,7 @@ Last checked against the game itself on December 24, 2026 ([D-109](decisions.md#
 
 ## On the clock
 
-Nothing has a deadline now. Meshy carries on: Serena moved to Premium on December 24, 2026 ([D-113](decisions.md#d-113--meshy-carries-on-with-premium)). It makes sculpts for Phase 6 one resident at a time, as each one's turn comes ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)), and nobody goes into the game early.
+Nothing has a deadline now. Meshy carries on: Serena moved to Premium on December 24, 2026 ([D-113](decisions.md#d-113--meshy-carries-on-with-premium)). Use included credits for assigned complex organic sculpts across the game under [D-186](decisions.md#d-186--use-the-meshy-subscription-for-the-game); Meshy is not reserved for Phase 6. Residents still proceed one at a time as each one's turn comes ([D-132](decisions.md#d-132--one-neighbour-at-a-time-and-the-gardener-is-next)), and nobody goes into the game early.
 
 - **In the game and accepted:** the Gardener, at the Moon Garden ([D-147](decisions.md#d-147--the-gardener-moves-into-the-moon-garden)), written down December 27, 2026. A frame rate beside them hasn't been read yet, because the timed test doesn't go there ([D-152](decisions.md#d-152--one-copy-of-everything-so-the-phone-has-room)).
 - **In the game and accepted:** Juniper, in the orchard ([D-150](decisions.md#d-150--juniper-moves-into-the-orchard)), December 27, 2026. A frame rate beside them hasn't been read yet.
