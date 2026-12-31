@@ -1,7 +1,7 @@
 import { HAIR } from '../src/core/you.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
+import { ANGLER_TIMES, anglerTime, cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
 import { createGame } from '../src/core/game.js';
 import { FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
 import { testCamera } from '../src/app/test-camera.js';
@@ -32,14 +32,17 @@ test('accepted dressing keeps the permanent scenario and comparisons rather than
   assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
 });
 
-test('accepted stills, little films, dressing, garden faces, garden games, rug play and looking back are absent from active checklist launch menus', () => {
-  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions']) {
+test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back and the Angler’s day are absent from active checklist launch menus', () => {
+  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day']) {
     assert.equal(FEATURES.find(f => f.id === id)?.retired, true);
     assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
   }
   assert.deepEqual(ACTIVE_FEATURES, FEATURES.filter(f => !f.retired));
   assert.equal(FEATURES.find(f => f.id === 'introductions').start.introductions, 'first');
   assert.deepEqual(cleanChoices({ introductions: 'known' }).introductions, 'known');
+  assert.equal(FEATURES.find(f => f.id === 'angler-day').folk, 'angler');
+  assert.deepEqual(ANGLER_TIMES.map(([time]) => time), ['afternoon', 'dusk', 'night', 'morning', 'winter']);
+  assert.deepEqual(anglerTime('winter'), { angler:'', clock:'hold', light:'dusk', season:'winter', place:'dock', evening:'first' });
 });
 
 test('cycling wraps, respects each family and leaves other controls alone', () => {
