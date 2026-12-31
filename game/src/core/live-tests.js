@@ -7,6 +7,16 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'introductions', title: 'Looking back', tab: 'Folk',
+  start: cleanChoices({age:'hatchling', place:'hill', introductions:'first', button:'chair', weather:'dry'}),
+  steps: [
+    { title:'Hide controls. Walk up to Button and Mrs. Birdsong. Head tilt and a look over her glasses? Gold names below each, clear as you turn, then gone?', patch:{} },
+    { title:'Walk away and back. Looks alone? Talk, walk and take a photo. No names in the picture?', patch:{} },
+    { title:'Go close to the Angler. A gentle glance and one name? Watch his line. Does the frog carry on without a name?', place:'dock', patch:{frog:'still'} },
+    { title:'Return to the dock, then reload this tab. Revisit hill and dock. Looks but no names?', patch:{} },
+    { title:'Turn on Reduced Motion. Start Test looking back again in a fresh pretend garden. All three looks and names stay until you leave?', patch:{} },
+  ],
+}, {
   id: 'rug', title: 'Rug play', tab: 'Animals', retired: true,
   start: cleanChoices({ family:'bear', age:'hatchling', place:'cottage', rug:'ordinary' }),
   steps: [

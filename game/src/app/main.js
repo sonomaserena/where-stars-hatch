@@ -1,6 +1,7 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { impression } from '../render/pond.js';
+import { introductions } from './introductions.js';
 import { glance } from './stills.js';
 import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, quatFromY, tangent, clamp, smooth } from '../core/math.js';
@@ -8,7 +9,7 @@ import { readScenery, scheduleScenery } from '../platform/landscape-cache.js';
 import { startLandscape } from './landscape.js';
 import { plantMeadow } from '../core/meadow.js';
 import { openGrove } from '../core/grove.js';
-import { MOON_GARDEN, NEST, WAYMARKS, RADIUS, OBSTACLES, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
+import { dist, MOON_GARDEN, NEST, WAYMARKS, RADIUS, OBSTACLES, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
@@ -112,6 +113,7 @@ const TRY = (snapshot || nookShot)?.choices || (speed ? { ...speedChoices, outfi
 const testLens = TRY && testCamera();
 let liveDrawer, changeDye, changeHair;
 const rehearsing = HOST === 'web' && !nookShot && TRY?.dressing;
+const nameTrial = HOST === 'web' && !rehearsing && TRY?.introductions === 'first' && createStore(localBackend(globalThis.sessionStorage));
 const store = TRY ? createStore(rehearsing ? localBackend(globalThis.sessionStorage) : null) : ownStore;
 const pretend = TRY && tryoutGarden(TRY, own?.settings);
 if (nookShot) pretend.garden.dressing = nookShot.dressing;
@@ -121,6 +123,14 @@ if (dressTest) dressTest.begun = new Promise((ok, no) => Object.assign(dressTest
 const resumed = dressTest && store.load().data;
 let loaded = TRY ? { data: resumed || pretend.garden, status: 'pretend' } : store.load();
 let garden = loaded.data;
+if (nameTrial) {
+  const previous = nameTrial.load().data;
+  if (previous) {
+    garden.angler.named = previous.angler.named;
+    garden.birdsong.named = previous.birdsong.named;
+    garden.birdsong.buttonNamed = previous.birdsong.buttonNamed;
+  }
+}
 function playCall(name, opts = {}, animal = garden?.hatched) {
   if (name === 'trill') audio.play(animal?.family || 'bunny', { ...opts, stage: animal?.stage });
   else audio.play(name, opts);
@@ -803,6 +813,7 @@ function step(dt) {
   if (heldLight) game.visit.hour = HOUR[TRY.light];
   let left = dt, f, marks = false, trees = false; do { f = game.update(Math.min(left, 0.09), inp); marks ||= !!f.marksChanged; trees ||= !!f.treesChanged; left -= 0.09; } while (left > 0.001); if (marks) f.marksChanged = true; if (trees) f.treesChanged = true;      // a slow frame is still the time it took (D-135)
   lastFrame = f;
+  if (HOST === 'web') lookBack(f, dt);
   draw(f, dt);
   if (before) ordinary.step(before, game.player);
   handleEvents();
@@ -827,6 +838,28 @@ function drawRing(f, dt) {
   const P = parts, h = !indoors && !photo?.on ? f.held : null; if (h) { if (P.ringFor !== h.id) P.ringIn = 0; P.ringFor = h.id; P.ringAt = h; } else if (!P.ringAt) return;
   P.ringIn = reduced() || photo?.on || indoors ? (h ? 1 : 0) : Math.min(1, Math.max(0, P.ringIn + (h ? dt / 0.35 : -dt / 0.2))); P.ring.show(P.ringIn > 0.01); if (P.ringIn <= 0) { P.ringAt = P.ringFor = null; return; }
   const { pos, size } = P.ringAt, n = v.norm(pos), side = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], k = size * smooth(P.ringIn); P.ring.set(v.add(pos, v.mul(n, 0.012)), basisQuat(n, tangent(side, n)), [k, 0.4, k]);
+}
+function lookBack(f, dt) {
+  const root = $('game'), P = parts;
+  const free = game.player.mode === 'free' && !game.opening && !document.hidden && !photo?.on && !indoors &&
+    !root.matches('.talking,.clean,.spot,.far') && !document.body.classList.contains('testing') && veils.every(el => el.hidden);
+  const show = P.introduce ??= introductions(root);
+  function greet(id, name, pos, ready, memory, key = 'named') {
+    const d = dist(game.player.w.n, v.norm(pos));
+    const point = free && ready && d < 3.6 && project(f.camera, f.camera.fov || R.wide, R.aspect, pos);
+    const amount = show(id, name, d, dt, reduced(), point, memory[key], () => {
+      memory[key] = true;
+      if (nameTrial) nameTrial.save(garden);
+      else savePending = clock + .1;
+    });
+    return free && ready ? amount : 0;
+  }
+  const A = f.angler, B = f.birdsong, st = game.button.st;
+  P.lookAngler = greet('angler', 'The Angler', A.pos, A.show && P.angler && !P.due.angler && !A.talk && ['Fish','Lift'].includes(A.clip), garden.angler);
+  P.lookHer = greet('birdsong', 'Mrs. Birdsong', B.pos, B.show && !P.due.birdsong && P.moves && P.bird.whole() && !B.act && !B.atScope && B.clip !== 'Walk' && !TRY?.bird, garden.birdsong);
+  const centre = game.button.target().centre;
+  P.lookButton = greet('button', 'Button', v.sub(centre, v.mul(v.norm(centre), .13)),
+    f.button.show && P.button && st.seenAt && !st.trip && !st.answer && !st.ask && st.doing !== 'asleep', garden.birdsong, 'buttonNamed');
 }
 function photoAct(id, actor, act) {
   if (HOST === 'web' && photo?.state.gazing === id) act.yaw = glance(actor,photo.state.base.pos)*180/Math.PI;
@@ -1034,7 +1067,13 @@ function drawButton(b) {
   const P = parts; P.button.show(b.show); P.pebble.show(b.show); if (!b.show) return;
   P.pebble.set(b.pebble.pos, b.pebble.quat);
   const place = a => { if (a !== 'hat') return a; const { pos, ahead } = P.bird.crown(perch()), n = v.norm(pos); return { pos: v.add(pos, v.mul(n, STITCH(SEASON))), quat: basisQuat(n, tangent(ahead, n)) }; };
-  const a = place(b.from), at = b.to ? along(a, place(b.to), b.k) : a, { turns, chest, more } = rig(P.buttonX, HOST === 'web' && photo?.state.gazing === 'button' ? { ...b.pose, hy:glance(at,photo.state.base.pos) } : b.pose);
+  const a = place(b.from), at = b.to ? along(a, place(b.to), b.k) : a;
+  let pose = b.pose;
+  if (HOST === 'web' && P.lookButton && !photo?.on) {
+    const k = P.lookButton;
+    pose = { ...pose, hy: pose.hy * (1-k) + k * glance(at, game.frame.player.pos), hz: pose.hz * (1-k) + .34*k };
+  }
+  const { turns, chest, more } = rig(P.buttonX, HOST === 'web' && photo?.state.gazing === 'button' ? { ...b.pose, hy:glance(at,photo.state.base.pos) } : pose);
   more.shade = b.shade; P.button.pose(turns, chest, more); P.button.set(at.pos, at.quat);
   if (TRY) P.buttonTrial = at;
   game.button.seen(v.add(at.pos, v.mul(v.norm(at.pos), 0.13)));
@@ -1046,7 +1085,7 @@ function drawAngler(f, dt) {
   if (!A.show) { P.rodDown = null; P.dangle.show(false); return; }
   const fresh = P.rodDown == null, timed = A.clip === 'MakeRoom' || A.clip === 'Lift', fishing = A.clip === 'Lift' ? 0.3 : 0.5;
   him.play(A.clip, 1, timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
-  him.live(dt, { lively, act: photoAct('angler', A, { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw }) });
+  him.live(dt, { lively, act: photoAct('angler', A, { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw || (HOST === 'web' && P.lookAngler && !photo?.on ? P.lookAngler * clamp(glance(A, f.player.pos)*57.3,-30,30) : 0) }) });
   const want = A.clip === 'Button' ? 1 : 0; P.rodDown = fresh ? want : P.rodDown + clamp(want - P.rodDown, -dt * 2.2, dt * 2.2);
   const rod = rodAt(him.bone(ROD.bone), A, P.rodDown), k = smooth(P.rodDown); P.rod.set(rod.pos, rod.quat); game.rodAt(rod.pos, rod.tip);      // so the view from the bench can keep it off people's faces
   const up = v.norm(A.pos), snag = him.bone(BUTTON_AT.bone, BUTTON_AT.p).pos, hang = corkAt(snag, A);
@@ -1095,6 +1134,11 @@ function drawHer(Bd, dt, seen) {
   const P = parts, her = P.bird, lively = !reduced(), shown = TRY?.bird ? birdTry(clock) : { act: Bd.act, cuffOut: Bd.cuffOut }, pick = birdHeld?.[0] ?? TRY?.bird;
   if (!seen || !P.bird.whole()) { for (const k in P.lap) P.lap[k].show(false); return; }
   const act = birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut }), busy = !!(act.point || act.fix || her.now.point || her.now.fix);
+  if (HOST === 'web' && P.lookHer && !photo?.on && !busy) {
+    const k = P.lookHer, listen = birdPose({ gesture:'listen', t:2 });
+    act.lens = k * listen.lens; act.pitch = k * listen.pitch; act.up = k * listen.up;
+    act.yaw = k * glance(Bd, game.frame.player.pos)*57.3;
+  }
   const M = P.moves(Bd, dt, { fresh: !P.birdSeen, lively, busy, choice: pick === 'Hat' || pick === 'Greeting' ? pick : '' });
   her.set(Bd.pos, Bd.quat); her.play(M.clip, 1, M.at / her.durations[M.clip], M.fade); her.live(dt, { lively, act: photoAct('birdsong', Bd, act) });
   const lap = M.held ? HER.inHerLap(M.held, M.at, her.now.fix || 0) : {};

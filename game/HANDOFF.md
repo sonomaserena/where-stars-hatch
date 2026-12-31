@@ -4,6 +4,24 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.13 — The first three look back
+
+Main from 2c64f7dc. Check for distinct looks on approach, readable names once per garden only while visible, held with Reduced Motion, no takeover of cameras, movement, wildlife, conversations, photos or chores. Preserve the Gardener and Juniper.
+
+Rollback before save edits. Version 1 at 2c64f7dc uses two checked slots. Only additive introduction bits are at risk. Detect repeat or missing names by reopening a pre-change v1 fixture and a newly encoded garden. Revert the code to this revision if needed, retain both slots and recover a damaged head from the checked alternate or the player's pre-change v1 export. No existing progress needs conversion.
+
+**To try on Serena’s iPhone.** Private Test room → Test looking back → Hide controls. Start a fresh pretend garden each run. Use Test → Folk → Next for the dock. Leave and return, reload this tab and revisit both places, then repeat from a fresh test with Reduced Motion. The check uses tab storage only. Ordinary gardens remember names with the normal save. 2.12 stays with Claude on hold.
+
+**Evidence.** Hosted game-2568d9ad9f, fallback 16,777,032 bytes. Node change hook syntax passed but the timed test step expired with Chromium active. Recovered with node --test --test-concurrency=2 on the 43 selected files (427 passed, two failures). Restored the exact old garden shape and isolated the Test room name store from dressing. All 77 tests in nook, dressing, introductions, live-tests and save passed on recheck. Separate gate tests 5/5. The 104 focused checks included Gardener and Juniper.
+
+One 390 × 844 Chromium session. After the first frame, suppressed WebGL draw calls in the tab because software rendering took over a minute per frame. Checked DOM labels for Mrs. Birdsong and Button at distinct hill positions, fade, then the Angler held under Reduced Motion through a rod lift, and all three persisted flags after reload. No visual approval, device performance or VoiceOver result implied. The read-only branch checker flags the existing missing ChatGPT and Claude Chat strings in AGENTS.md. No governance edits.
+
+### Build learning
+
+- Writing default false flags broke the exact v1 round trip in dressing.test.js. Write only on display. Absence means unseen, including for people you've talked to. The existing checked store loads these optional fields unchanged.
+- A proximity caption could spend a name behind the Test drawer or before a model loads. The hosted presenter in src/app/introductions.js waits for an available pose and on-screen anchor. Each resident has their own clock, using the Gardener and Juniper’s 2.8/3.6 approach and departure distances. For 6.2 reuse that presenter and leave their accepted captions intact.
+- The listening gesture normally switches off with motion. Sample its held glasses pose for Mrs. Birdsong and apply the existing head controls to Button and the Angler. Keep the gold line in the DOM, outside the photo canvas and the size-limited fallback. Check pose legibility and spacing on the phone.
+
 ## 2.11 — Playing on the rug
 
 December 30, 2026 · **Accepted on iPhone Safari; 2.11 Done.** From main c53076b2, hosted only. 2.10 remains approved. Walk toward the middle of the cottage with an awake Hatchling, then choose Sit on the rug. No score, save field, discovery, growth or outdoor game changes. The first confirmed Mercury line on the full ranked wheel determines the response for this pilot alone. Keep cross-planet selection open.

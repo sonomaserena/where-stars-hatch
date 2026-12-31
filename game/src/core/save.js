@@ -33,6 +33,8 @@ export function newGarden(now = Date.now()) {
     visits: 0,
     lastVisitAt: null,
     journal: {},                                  // id -> { foundAt, visit }
+    // D-102. angler.named, birdsong.named and birdsong.buttonNamed are written only on display.
+    // Absence means unseen, so opening an older garden preserves its exact version 1 shape.
     angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1, heard: {} }, // heard: topic -> visit it was told on
     hatchling: { diaryCursor: 0, returnCursor: 0, admireCursor: 0 },
     seeds: [],

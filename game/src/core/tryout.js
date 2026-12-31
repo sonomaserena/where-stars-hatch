@@ -43,6 +43,7 @@ export const CHOICES = {
   // the single page has no room for any of these
   ...(typeof HOST === 'undefined' || HOST === 'web' ? { brow: ['Your brows', Object.entries(LOOKS_OF_FACE.brow)], freckles: ['Your freckles', Object.entries(LOOKS_OF_FACE.freckles)], beautyMark: ['Your beauty mark', Object.entries(LOOKS_OF_FACE.beautyMark)],
     rug: ['Rug play', [['','From the charts'],['ordinary','Copycat'],['cheat','Extra tap'],['quiet','No Mercury contact'],['interrupt','Interruption'],['sleep','Sleep']]],
+    introductions: ['Introductions', [['','Ordinary garden'], ['first','First meeting, remember in this tab'], ['known','Already introduced']]],
     dressing: ['Getting dressed', [['', 'Go straight to the garden'], ['new', 'Just after the births'], ['half', 'Coming back half-way through'], ['older', 'A garden from before it']]] } : {}),
   pose: ['Your pose', [['', 'Whatever the moment brings'], ['Idle', 'Standing'], ['Walk', 'Walking in place'], ['Jog', 'Running in place'], ['Greeting', 'Waving'], ['Sit', 'Sitting down'], ['KneelDown', 'Kneeling down'], ['Plant', 'Planting']]],
   hands: ['Your hands', [['', 'Whatever the moment brings'], ['open', 'Open and empty'], ['hold', 'Holding an apple'], ['repeat', 'Closing and letting go, over and over']]],
@@ -99,7 +100,7 @@ export const GROUPS = [
   ['How it looks', LOOKS],
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The orchard', ['juniper', 'juniperface']],
-  ['The dock and the hill', ['angler', 'frog', 'bird', 'button', 'talk']],
+  ['The dock and the hill', ['angler', 'frog', 'bird', 'button', 'talk', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['introductions'] : [])]],
   ['The cottage', [...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : []), 'house', 'mailbox', 'cupboard']],
   ['The Nest', ['nest', 'marmalade', 'strands']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
@@ -216,6 +217,7 @@ export function tryoutGarden(choices, settings = null) {
   g.birth = { a: { name: 'Rowan', date: '2000-01-01', time: '12:00', place: PLACE }, b: { name: 'Wren', date: '2000-01-01', time: '12:00', place: PLACE }, enteredAt: ago(20), sample: true };
   g.charts = { ...charts, choice: 0 };
   if (settings) g.settings = { ...g.settings, ...settings };
+  if (c.introductions === 'known') g.angler.named = g.birdsong.named = g.birdsong.buttonNamed = true;
   g.settings.festiveDecor = c.season === 'festival';
   g.birdsong.strands = Number(c.strands);
   if (typeof HOST === 'undefined' || HOST === 'web') {
