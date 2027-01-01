@@ -10,7 +10,7 @@ def run(jobs,dpr=1,w=720,h=1280,wear=None):
         b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); pg=b.new_page(viewport={'width':w,'height':h})
         pg.on('console',lambda m:print('LOG',m.text[:1500]) if 'Driver' not in m.text else 0); pg.on('pageerror',lambda e:print('ERR',str(e)[:900]))
         if wear: pg.add_init_script('window.__WEAR='+json.dumps(wear))
-        pg.goto(HERE + '/dist/test.html'); pg.wait_for_function('window.AXO',timeout=60000); pg.evaluate(f'AXO.size({w},{h},{dpr})')
+        pg.goto(HERE + '/dist/test.html'); pg.wait_for_function('window.AXO',timeout=15000); pg.evaluate(f'AXO.size({w},{h},{dpr})')
         for js in jobs:
             d=pg.evaluate(f"({js},document.getElementById('c').toDataURL('image/png'))"); r.append(Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGB'))
         print(pg.evaluate('JSON.stringify(AXO.info())')); b.close()

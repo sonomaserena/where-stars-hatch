@@ -29,6 +29,7 @@ for (name,(f,*_)),d in zip(jobs,D):
     v=d['v']; z=FIN[f]; fin=np.where(zn==z)[0]; free=fin[V0[fin,2]<-1.55] if f!='curl' else fin[V0[fin,2]<-1.6]; bd=d['buds']; r={}
     hide=~np.isin(zn,[x for x in(2,4,5) if x!=z]); r['low']=v[hide,1].min(); r['belly']=v[zn==1,1].min(); r['paws']=[v[(zn==9)&(sx*s>0),1].min() for s in(1,-1)]; r['feet']=[v[(zn==10)&(sx*s>0),1].min() for s in(1,-1)]; r['fin']=v[fin,1].min()
     r['fin in body']=max(inside(v,tor,v[free]).max(),inside(v,head,v[free]).max()); b=np.concatenate(bd); r['bud in head']=inside(v,head,b).max(); r['bud in fin']=float((cKDTree(v[fin]).query(b)[0]<.02).mean())
+    r['bud off']=[float(cKDTree(np.r_[v[tor[0]],v[zn==9]]).query(x)[0].min()) if inside(v,tor,x).max()==0 else 0. for x in bd]; r['bud sunk']=[float(inside(v,tor,x).max()) for x in bd]      # are the buds still sewn on?
     r['paw in head']=inside(v,head,v[paw]).max(); r['gap']=max(float(np.percentile(np.where(inside(v,p,v[i])>0,0,cKDTree(v[p[0]]).query(v[i])[0]),50)) for i,p in root.values())
     e=hide[E[:,0]]; L=np.linalg.norm(v[E[e,0]]-v[E[e,1]],axis=1); r['pull']=float(np.percentile(L/L0[e],99.5))
     if d['stone'] and d['held']>.99:
@@ -36,7 +37,7 @@ for (name,(f,*_)),d in zip(jobs,D):
     R.setdefault((name,f),[]).append((r,v))
 g=lambda l,k,h:float(h(h(np.ravel(r[k])) for r,_ in l if k in r)); lines=[]
 for (m,f),l in R.items():
-    a=f"{m:16s} {f:5s} tummy {g(l,'belly',min):6.3f}  paws {g(l,'paws',min):6.3f}..{g(l,'paws',max):5.3f}  feet {g(l,'feet',min):6.3f}..{g(l,'feet',max):5.3f}  fin low {g(l,'fin',min):6.3f}  fin in body {g(l,'fin in body',max):.3f}  bud in head {g(l,'bud in head',max):.3f}  bud touching fin {g(l,'bud in fin',max):.2f}  paw in head {g(l,'paw in head',max):.3f}  gap {g(l,'gap',max):.3f}  stretched {g(l,'pull',max):.2f}"
+    a=f"{m:16s} {f:5s} tummy {g(l,'belly',min):6.3f}  paws {g(l,'paws',min):6.3f}..{g(l,'paws',max):5.3f}  feet {g(l,'feet',min):6.3f}..{g(l,'feet',max):5.3f}  fin low {g(l,'fin',min):6.3f}  fin in body {g(l,'fin in body',max):.3f}  bud in head {g(l,'bud in head',max):.3f}  bud off him {g(l,'bud off',max):.3f} sewn in {g(l,'bud sunk',min):.3f}..{g(l,'bud sunk',max):.3f}  bud touching fin {g(l,'bud in fin',max):.2f}  paw in head {g(l,'paw in head',max):.3f}  gap {g(l,'gap',max):.3f}  stretched {g(l,'pull',max):.2f}"
     if any('pad to stone' in r for r,_ in l): a+=f"  | paw to stone {g(l,'pad to stone',max):.3f}  tummy to stone {g(l,'stone to tummy',min):.3f}..{g(l,'stone to tummy',max):.3f}  stone pushed in {g(l,'stone in him',max):.3f}"
     lines.append(a)
 # does a paw slide while it carries him? The ground moves back under him by one stride each round

@@ -40,11 +40,11 @@ const frillSet=(p,t,up=0,back=0)=>{const U=Array.isArray(up)?up:[up,up];frills(p
 const finSet=(p,{yaw=Z,roll=0,pitch=0,t=Z,gather=1,long=1,dip=Z,wave=[0,0,0,0]})=>{const c=C(roll),s=S(roll);p.tail1={r:eq(qm(qm(qa(0,1,0,yaw[0]||0),qa(1,0,0,pitch)),qa(0,0,1,roll))),t,s:[gather,1,long]};
   for(let i=1;i<4;i++)p['tail'+(i+1)]={r:eq(qm(qa(s,c,0,yaw[i]||0),qa(1,0,0,(dip[i-1]||0)+wave[i])))};p.tail1.r[0]+=wave[0]};
 const sitFin=(p,t,sw=0)=>{const w=k=>S(t*PI2/3.4-k*.8)*.028;
-  if(FIN==='sweep')finSet(p,{yaw:[.98+sw*.5,.04+sw*.4,-.04+sw*.3,-.06+sw*.2],roll:.84,pitch:.36,t:[-.28,.12,.20],gather:.64,long:1.0,wave:[w(0),w(1),w(2),w(3)]});
+  if(FIN==='sweep')finSet(p,{yaw:[.98+sw*.5,.04+sw*.4,-.04+sw*.3,-.06+sw*.2],roll:.92,pitch:.36,t:[-.24,.12,.16],gather:.57,long:1.0,wave:[w(0),w(1),w(2),w(3)]});
   else if(FIN==='short')finSet(p,{yaw:[.34+sw*.6,.16+sw*.3,.08,.05],roll:.30,pitch:.27,t:[-.04,.04,.03],wave:[w(0),w(1),w(2),w(3)*1.3]});
   else finSet(p,{yaw:[.34+sw*.6,0,0,0],roll:.10,pitch:0,wave:[w(0),w(1),w(2)*1.4,w(3)*2]})};
 const trail=(p,sway,t,up=.10)=>{const s=k=>sway(k);if(FIN==='curl')finSet(p,{yaw:[s(0)*.8,s(1)*.3,s(2)*.2,0],pitch:up*.2,wave:[0,S(t*3.1)*.03,S(t*3.1-.6)*.04,S(t*3.1-1.2)*.06]});
-  else finSet(p,{yaw:[s(0),s(1),s(2),s(3)],pitch:up,gather:FIN==='sweep'?.80:.92,dip:[-up*.5,-up*.45,-up*.25],wave:[0,S(t*3.1)*.03,S(t*3.1-.6)*.04,S(t*3.1-1.2)*.05]})};
+  else finSet(p,{yaw:[s(0),s(1),s(2),s(3)],pitch:up,gather:FIN==='sweep'?.80:.92,dip:[up*.10,0,-up*.30],wave:[0,S(t*3.1)*.03,S(t*3.1-.6)*.04,S(t*3.1-1.2)*.05]})};
 // ---- sitting, looking slowly from side to side ----
 export const LOOK=8.4,YAW=.52;
 const breathe=t=>S(t*PI2/3.4);
@@ -53,12 +53,14 @@ const blinkAt=t=>{t=mod(t,LOOK);const b=a=>hold(a,a+.12,a+.19,a+.36,t);return Ma
 const lag=(t,tau,n=18)=>{let s=0,w=0;for(let i=0;i<n;i++){const d=i/n*tau*4,k=Math.exp(-d/tau);s+=turn(t-d)*k;w+=k}return s/w};
 const sitPaws=p=>paws(p,[WR,Z],[AN,Z]);
 export function rest(t){const b=breathe(t),p={yaw:0,air:0,f:CALM,bud:[b*.02,S(t*PI2/3.4-.5)*.02]};p.chest={s:[1+b*.007,1+b*.008,1+b*.009]};p.head={r:[0,0,S(t*.8)*.010],t:[0,b*.010,0]};frillSet(p,t);sitFin(p,t);return p}
+// sitting with his fin straight out behind him and lifted, as his corrected profile has it
+export const straight=t=>{const p=rest(t);finSet(p,{pitch:.26,gather:.90,dip:[.10,.04,-.06],yaw:[0,0,0,0]});return p};
 export function look(t,calm=0){const g=1-calm,y=turn(t)*g,yb=lag(t,.16)*g,l=lag(t,.16)*g,l2=lag(t,.30)*g,v=(turn(t+.03)-turn(t-.03))/.06*g,b=breathe(t),p=rest(t);p.f=blink(CALM,blinkAt(t));
   p.chest.r=[0,yb*YAW*.20,0];p.head={r:[Math.abs(v)*.03,(y-yb*.20)*YAW,S(t*.8)*.010-lag(t,.26)*.06*g],t:[0,b*.010-Math.abs(v)*.008,0]};
   frills(p,(i,m)=>{const[a,c]=ripple(t,i,m);return[[0,(y-l)*YAW*.30*m,a+Math.abs(v)*.012],[0,(y-l2)*YAW*.42*m,c]]});sitFin(p,t,(l2-y)*.10);sitPaws(p);return p}
 // ---- standing, and the unhurried waddle ----
 const FZ=.60,BZ=-.42,BX=.98,UP=.13;
-const standBody=(t,low=0)=>{const b=breathe(t),p={yaw:0,air:0,f:blink(CALM,blinkAt(t)),bud:[b*.02,b*.02]};p.hips={r:[.03,0,0],t:[0,UP-low,0]};p.chest={r:[-.03,0,0],t:[0,.02,.02],s:[1,1+b*.006,1]};p.head={t:[0,.02+b*.008,.05]};frillSet(p,t,.05,.10);trail(p,k=>S(t*1.5-k*.7)*.05,t,.12);return p};
+const standBody=(t,low=0)=>{const b=breathe(t),p={yaw:0,air:0,f:blink(CALM,blinkAt(t)),bud:[b*.02,b*.02]};p.hips={r:[.03,0,0],t:[0,UP-low,0]};p.chest={r:[-.03,0,0],t:[0,.02,.02],s:[1,1+b*.006,1]};p.head={t:[0,.02+b*.008,.05]};frillSet(p,t,.05,.10);trail(p,k=>S(t*1.5-k*.7)*.05,t,.20);return p};
 export const stand=t=>{const p=standBody(t);level(p,[0,0,0]);paws(p,[[WR[0],WR[1],FZ],Z],[[BX,AN[1],BZ],[0,-.12,0]]);return p};
 export const STEP=1.44,STRIDE=.50,SW=.32;   // one full round of four steps, how far it carries him, and how much of it each paw is in the air
 // a back paw lifts, the front paw on the same side follows just after, then the other side. ph counts rounds; his back bends side to side as a newt's does, and the fin follows late
@@ -68,7 +70,7 @@ export function walk(ph,t){const p=standBody(t),u=mod(ph,1),w=S((u+.05)*PI2),w2=
   p.head.t=[0,.02-dip*.014,.05];level(p,[dip*.045-.01,-w*.03,-w*.045]);const R=STRIDE*(1-SW)/2;
   paws(p,s=>{const f=s==='L'?fl:fr;return[[WR[0]+.03,WR[1]+f.air*.17,FZ+f.q*R],[f.air*.42,0,0]]},s=>{const f=s==='L'?hl:hr;return[[BX,AN[1]+f.air*.13,BZ+f.q*R],[f.air*.34,-.12,0]]});
   frills(p,(i,m)=>{const[a,b]=ripple(t,i,m);return[[0,.10+w2(.7+i*.25)*.04,.03+a+S((u*2+.05)*PI2-.8-i*.3)*.045],[0,.10+w2(1.3)*.06,b+S((u*2+.05)*PI2-1.6-i*.3)*.075]]});
-  trail(p,k=>-w2(.55+k*.65)*(.20+.02*k),t,.12);p.bud=[hl.land*.05,hr.land*.05];p.f=blink(CALM,mod(t*.23,1)<.05?1:0);return p}
+  trail(p,k=>-w2(.55+k*.65)*(.20+.02*k),t,.20);p.bud=[hl.land*.05,hr.land*.05];p.f=blink(CALM,mod(t*.23,1)<.05?1:0);return p}
 // ---- the nap. He folds down and curls, and each fin finds its own place to rest ----
 export function nap(t){const b=S(t*PI2/3.9),p={yaw:FIN==='sweep'?-.05:-.18,air:0,f:ASLEEP.slice(),bud:[b*.03,b*.03]},short=FIN==='short',A=short?1.75:FIN==='curl'?1.35:2.10;
   // hips come round to his left, so his back makes a C and his chin has both paws under it
@@ -76,7 +78,7 @@ export function nap(t){const b=S(t*PI2/3.9),p={yaw:FIN==='sweep'?-.05:-.18,air:0
   p.head={t:[short||FIN==='curl'?.02:.0,-.62+b*.008,short?.52:.34]};level(p,short?[.10,.42,-.10]:FIN==='curl'?[.08,.16,.10]:[.06,.20,.09]);
   return settle(p,t,b)}
 // how the long fin lies over his paws: fitted by drape.py so it covers both, touches the ground and pushes into nothing
-const DRAPE=[-1.364,-0.912,0.08,0.18,0.051,-0.052,0.18,-0.171,0.359,0.232,0.009,-0.086];
+const DRAPE=[-1.38,-0.773,-0.078,0.094,0.17,0.004,0.12,-0.098,0.051,0.181,-0.045,-0.106];
 function settle(p,t,b){const short=FIN==='short',H=fk(p,'head').x;
   const sx=FIN==='sweep'?.20:0;put(p,1,'L',[H[0]+.44+sx,.30,H[2]+.72-sx*.5],[0,-.30,0]);put(p,1,'R',[-(H[0]-.30+sx),.30,H[2]+.74],[0,.20-sx*1.5,0]);
   const hp=fk(p,'hips');for(const[s,d]of[['L',[.62,-.20,.28]],['R',[-.62,-.20,.28]]]){const x=add(hp.x,qv(hp.q,d)),h=eq(hp.q)[1];put(p,0,s,[s==='L'?x[0]:-x[0],.27,x[2]],[0,s==='L'?h:-h,0])}

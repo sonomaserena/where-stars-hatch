@@ -16,17 +16,20 @@ IX={b[0]:i for i,b in enumerate(BONES)}; AT={b[0]:np.array(b[2],float) for b in 
 # ---------- colours, as the corrected views wear them ----------
 C=lambda *a:np.array(a,float)/255
 mix=lambda a,b,t:a*(1-t[:,None])+b*t[:,None]
-PINK,PALE,DEEP,CREAM=C(246,172,172),C(252,196,190),C(232,140,146),C(253,222,200)
-FRILL,FLIT,FDEEP,EDGE=C(240,140,150),C(248,166,170),C(218,104,122),C(252,196,182)
+PINK,PALE,DEEP,CREAM=C(248,174,163),C(254,202,184),C(234,138,136),C(254,221,193)
+FRILL,FLIT,FDEEP,EDGE=C(240,138,146),C(248,164,164),C(216,100,120),C(253,190,166)
 BLUSH=V(.735,1.80)
 def felt(p): c=np.tile(PINK,(len(p),1)); c=mix(c,DEEP,ss(.15,-.9,noise(p*2.6+4))*.30); return mix(c,PALE,ss(.1,.8,noise(p*2.1+9))*.45)
 def col_head(p):
-    x,y,z=p.T; c=felt(p); c=mix(c,PALE,ss(2.2,2.8,y)*.45); c=mix(c,DEEP,ss(.10,-.45,z)*.25); c=mix(c,CREAM,ss(1.78,1.40,y+.30*np.abs(x)**2)*ss(.0,.55,z)*.72)
-    r=np.hypot((np.abs(x)-BLUSH[0])/.27,(y-BLUSH[1])/.20)*(1+.10*noise(p*8)); return mix(c,C(246,128,138),ss(1.25,.25,r)*ss(.05,.35,z)*.60)
+    x,y,z=p.T; c=felt(p); c=mix(c,PALE,ss(2.2,2.8,y)*.45); c=mix(c,DEEP,ss(.10,-.45,z)*.25); c=mix(c,CREAM,ss(1.92,1.50,y+.26*np.abs(x)**2)*ss(.0,.55,z)*.82)
+    r=np.hypot((np.abs(x)-BLUSH[0])/.27,(y-BLUSH[1])/.20)*(1+.10*noise(p*8)); return mix(c,C(246,128,138),ss(1.25,.25,r)*ss(.05,.35,z)*.44)
 def col_body(p): x,y,z=p.T; c=felt(p); c=mix(c,DEEP,ss(.45,.0,y)*.40); return mix(c,PALE,ss(.7,1.2,y)*ss(0,-.4,z)*.35)
 def col_limb(p): c=felt(p); c=mix(c,PALE,ss(.42,.10,p[:,1])*.55); return mix(c,C(240,150,150),ss(-.15,-.35,noise(p*5))*.15)
-def col_petal(st):
-    def g(p): s,t=st.T; c=np.tile(FRILL,(len(p),1)); c=mix(c,FDEEP,ss(.45,.0,s)*.55); c=mix(c,FLIT,ss(.1,.8,noise(p*3+2))*.5); e=np.maximum(np.abs(t),ss(.55,1,s)); return mix(c,EDGE,ss(.80,1.0,e)*.60)
+def col_petal(st,fin=0):
+    def g(p):
+        s,t=st.T; c=np.tile(FRILL,(len(p),1)); c=mix(c,FDEEP,ss(.45,.0,s)*.55); c=mix(c,FLIT,ss(.1,.8,noise(p*3+2))*.5); e=np.maximum(np.abs(t)**2,ss(.40,1,s)); c=mix(c,EDGE,ss(.80,1.0,e)*.60) if not fin else mix(mix(c,C(252,172,164),ss(.35,.9,s)*.7),EDGE,ss(.86,.97,e)*.9)
+        if fin: c=mix(c,FDEEP,ss(.15,-1,np.cos(np.pi*fin*t))*ss(.1,.4,s)*ss(1.0,.7,s)*.42)        # the pleats' shaded folds
+        return c
     return g
 def col_pad(p): return mix(np.tile(C(238,128,140),(len(p),1)),C(250,162,166),ss(0,.7,noise(p*9))*.5)
 # ---------- gather the pieces ----------
@@ -74,7 +77,7 @@ def wtail(name):
         for i in range(4): u=ss(b[i]-g_,b[i]+g_,d) if i else 1; dn=1-ss(b[i+1]-g_,b[i+1]+g_,d) if i<3 else 1; w[:,IX[f'tail{i+1}']]=r*u*dn
         return w
     return g
-for k,z in TZ.items(): add_piece(k,z,col_petal(TAIL[k]['st']),wtail(k))
+for k,z in TZ.items(): add_piece(k,z,col_petal(TAIL[k]['st'],dict(sweep=9,short=7,curl=4)[k]),wtail(k))
 # ---------- soft shade: how much sky each spot can see past his other pieces ----------
 o=0; vs,ts,ns,cs,zs,ws=[],[],[],[],[],[]
 for v,t,n,c,zn,w in P: vs.append(v);ts.append(t+o);ns.append(n);cs.append(c);zs.append(np.full(len(v),zn));ws.append(w/w.sum(1,keepdims=True)); o+=len(v)
@@ -103,11 +106,10 @@ def onfin(name,s,t,off=.010):      # a line drawn on a fin's upper face, given a
     if name not in onfin.c: onfin.c[name]=(I_(st_[face]*[1,1],v_[face]),I_(st_[face],n_[face]))
     q=np.c_[s,t]; p=onfin.c[name][0](q)+onfin.c[name][1](q)*off; return p[~np.isnan(p[:,0])]
 onfin.c={}
-for nm,ribs,edge in(('sweep',9,.93),('short',7,.92),('curl',6,.90)):
+for nm,ribs,edge in(('sweep',9,.945),('short',7,.935),('curl',6,.90)):
     z=TZ[nm]
     if nm!='curl':
-        tt=np.linspace(-.955,.955,140); add('edge',onfin(nm,edge+.018*np.sin(tt*26),tt),z); 
-        for sd in(1,-1): s_=np.linspace(.16,edge-.0,40); add('edge',onfin(nm,s_,sd*(.955+0*s_)),z)
+        sl=np.linspace(.13,edge-.035,30); tt=np.linspace(-.955,.955,260); sd_=np.r_[sl,edge-.03*np.abs(tt/.955)**30,sl[::-1]]; td_=np.r_[0*sl-.955,tt,0*sl+.955]; add('edge',onfin(nm,sd_,td_,.018),z)      # one cord, all the way round the scallops
         for i in range(ribs):
             t0=-1+(2*i+1)/ribs; s_=np.linspace(.20,.80 if i%2 else .72,24); add('vein',onfin(nm,s_,t0*(.97+.03*s_)),z)
             for sd in(1,-1): u=np.linspace(0,1,12); add('veinlet',onfin(nm,.46+.24*u,t0+sd*(.62/ribs)*u**.8),z)
@@ -115,11 +117,12 @@ for nm,ribs,edge in(('sweep',9,.93),('short',7,.92),('curl',6,.90)):
     else:
         for sd in(1,-1): s_=np.linspace(.14,.97,70); add('edge',onfin(nm,s_,sd*(.86+.05*np.sin(s_*38))),z)
         for t0 in(-.5,0,.5): s_=np.linspace(.16,.90,40); add('vein',onfin(nm,s_,t0+0*s_),z)
+add('bib',fall(MESH['torso'],np.c_[np.zeros(30),np.linspace(1.12,.20,30),np.full(30,2.4)],(0,0,-1),.001),1)
 # toes: a thread between each, and a little wave of cream across every wrist
 for nm,h,big,z in(('armL',AR,1.14,9),('footL',HR,1.10,10)):
     f=V(np.sin(h['f']),0,np.cos(h['f'])); s=np.cross(V(0,1,0),f); m_=MESH[nm]
     for x in(-.162,0,.162):
-        y=np.linspace(.36,.06,12); p=h['at']+s*(x*big)+f*1.2; p=np.c_[np.full(12,p[0]),y*big,np.full(12,p[2])]; q=fall(m_,p,-f,.001)
+        y=np.linspace(.285,.05,12); p=h['at']+s*(x*big)+f*1.2; p=np.c_[np.full(12,p[0]),y*big,np.full(12,p[2])]; q=fall(m_,p,-f,.001)
         for sx in(1,-1): add('toe',q*V(sx,1,1),z)
     an=np.linspace(-1.25,1.25,60); ang=V(0,.50 if z==9 else .47,0); cen=h['at']+f*(-.10 if z==9 else -.14); d=(np.sin(an)[:,None]*s+np.cos(an)[:,None]*f); o_=cen+d*1.3+np.c_[0*an,ang[1]+.016*np.sin(an*14)-.055*np.cos(an),0*an]; q=fall(m_,o_,-d,.006)
     for sx in(1,-1): add('cuff',q*V(sx,1,1),z)
@@ -129,7 +132,10 @@ def online(g,s,t,sd,off=.010): return g['at'](np.asarray(s,float),np.asarray(t,f
 for i,g in enumerate(FR):
     for sd in(1,-1):
         def sew(sh,k_,s,t,**e): VENUS[sh].append(dict(k=k_,p=R(online(g,s,t,sd)),z=3,i=i,**e))
-        sew('waves','wave',*g['edge'](.085,.030,.215,'wave'),r=.0235); sew('scallops','wave',*g['edge'](.085,.036,.175,'scallop'),r=.0235)
+        if sd>0:      # the face turned to you wears one loose line along a side and round the tip, as the corrected front view has it: waves along the top, scallops hung below
+            a_=(.40,.99); b_=(.01,.60); u_=g['up']
+            sew('waves','wave',*g['edge'](.155,.045,.50,'wave',part=a_ if u_>0 else b_),r=.032); sew('scallops','wave',*g['edge'](.140,.060,.33,'scallop',part=(b_ if u_>0 else a_) if i else (a_ if u_>0 else b_)),r=.032)
+        else: sew('waves','wave',*g['edge'](.095,.030,.44,'wave'),r=.027); sew('scallops','wave',*g['edge'](.095,.040,.33,'scallop'),r=.027)
         for sh in('teardrop','sprig'): sew(sh,'wave',*g['edge'](.055,0,.2,'line'),r=.017)
         vt=[(0,.24,.82,0)]+[(x,a0,a1,x) for x in(.34,-.34) for a0,a1 in((.34,.62),(.52,.78))]
         x=np.linspace(0,1,16)
@@ -142,11 +148,11 @@ rg=np.random.default_rng(9); PEARL=[]; cand=[]
 while len(PEARL)<30:
     back=rg.random()<.45; o_=V(rg.uniform(-.70,.70),rg.uniform(.62,1.22) if not back else rg.uniform(1.75,2.72),-3.); q=fall(MESH['head' if back else 'torso'],[o_],(0,0,1),.004)
     if len(q) and abs(q[0][0])>.09 and all(np.linalg.norm(q[0]-x)>.20 for x,_ in PEARL) and not(.25<abs(q[0][0])<.95 and .9<q[0][1]<1.6 and not back): PEARL.append((q[0],0 if back else 1))
-for p,z in PEARL: d=V(.012,0,0); add('pearl',np.linspace(p-d,p+d,6),z,r=round(float(rg.uniform(.015,.024)),4))
+for p,z in PEARL: d=V(.012,0,0); add('pearl',np.linspace(p-d,p+d,6),z,r=round(float(rg.uniform(.021,.032)),4))
 onface=lambda xy,off=.010:fall(MESH['head'],np.c_[xy,np.full(len(xy),2.8)],(0,0,-1),off); MARKS={}
 b=np.linspace(rad(112),rad(368),34); MY=2.50; MARKS['crescent']=[dict(k='moon',p=R(onface(np.c_[.004+.125*np.cos(b),MY+.115*np.sin(b)],.022)),z=0,r=.072)]
 MARKS['petals']=[dict(k='petal',p=R(onface(np.c_[x+np.linspace(-.5,.5,14)*.11,np.full(14,y)],.010)),z=0,r=r) for x,y,r in((0,2.56,.062),(-.19,2.50,.050),(.19,2.50,.050),(0,2.39,.038))]
-MARKS['freckles']=[dict(k='freckle',p=R(onface(np.c_[x+(np.linspace(0,1,14)-.5)*.034,np.full(14,y)],.004)),z=0,r=.033) for m in(1,-1) for x,y in((m*.62,1.79),(m*.72,1.86),(m*.72,1.71),(m*.82,1.79),(m*.60,1.67))]
+MARKS['freckles']=[dict(k='freckle',p=R(onface(np.c_[x+(np.linspace(0,1,14)-.5)*.050,np.full(14,y)],.006)),z=0,r=.037) for m in(1,-1) for x,y in((m*.765,1.875),(m*.885,1.835),(m*.665,1.765),(m*.790,1.715))]
 MARKS['blush']=[]
 # ---------- face: soft patches that follow his head ----------
 SK=trimesh.Trimesh(taubin(OUT['head'][0],lap(tri(OUT['head'][1]),len(OUT['head'][0])),10),tri(OUT['head'][1]),process=False)
@@ -154,11 +160,18 @@ def patch(c0,R0,U0,xs,ys):
     g=np.stack(np.meshgrid(xs,ys,indexing='xy'),-1).reshape(-1,2); N=nrm(np.cross(R0,U0)); N=N if N[2]>0 else -N; l=fall(SK,c0+g[:,:1]*R0+g[:,1:]*U0+N*1.4,-N,0); assert len(l)==len(g),(len(l),len(g)); G=l.reshape(len(ys),len(xs),3); nn=nrm(np.cross(np.gradient(G,axis=1),np.gradient(G,axis=0))).reshape(-1,3); nn*=np.sign(nn@N)[:,None]; return dict(p=R(G.reshape(-1,3)),n=R(nn),uv=R(g),nx=len(xs),ny=len(ys))
 EYEAT=(.54,2.06); e0=fall(SK,[(*EYEAT,2.8)],(0,0,-1),0); near=np.linalg.norm(SK.vertices-e0,axis=1)<.18; en=nrm(SK.vertex_normals[near].mean(0)*V(.80,.40,1)); eu=nrm(V(0,1,0)-en*en[1]); er=np.cross(eu,en)
 EYE=patch(e0[0],er,eu,np.linspace(-.28,.28,27),np.linspace(-.30,.40,33)); MOUTH=patch(V(0,1.855,.9),V(1,0,0),V(0,1,0),np.linspace(-.33,.33,35),np.linspace(-.36,.12,31))
-# ---------- each bud's crescent, in the bud's own space: on its rear face, turned in toward the other ----------
-BM=trimesh.Trimesh(OUT['budflat'][0],tri(OUT['budflat'][1]),process=False); look_=nrm(BR.T@nrm(V(.10,.35,-1.))); ru=nrm(V(0,1,0)-look_*look_[1]); rr=np.cross(ru,look_)
-cb=np.linspace(rad(62),rad(298),30); CRES=[]
-for face in(1,-1): q=np.c_[face*.088*np.cos(cb),.100*np.sin(cb)]; o_=V(0,.27,0)+q[:,:1]*rr+q[:,1:]*ru+look_*1.2; CRES.append(R(fall(BM,o_,-look_,.014)))
-BUDS=dict(at=R(BUD['at']),q=None,H=BUD['H'],R=BUD['R'],up=R(BR[:,1]),crescent=CRES)
+# ---------- each bud's crescents, in the bud's own space, turned in toward each other ----------
+BM=trimesh.Trimesh(OUT['budflat'][0],tri(OUT['budflat'][1]),process=False); cb=np.linspace(rad(62),rad(298),30); CRES=[]
+def budframe(s): y=BR[:,1]*[s,1,1]; x=nrm(V(1,0,0)-y*y[0]); return np.stack([x,y,np.cross(x,y)],1)
+for s in(1,-1):      # his own left bud, then his right. Each wears one behind and one in front, so a moon shows whichever way he faces
+    both=[]
+    for dx,dz in((.05,-1.),(.62,.85)):
+        F_=budframe(s).T; look_=nrm(F_@nrm(V(dx*s,.16,dz))); ru=nrm(F_@V(0,1,0)-look_*(look_@(F_@V(0,1,0)))); rr=F_@V(1,0,0); rr=nrm(rr-look_*(rr@look_)-ru*(rr@ru)); q=np.c_[-s*.105*np.cos(cb),.125*np.sin(cb)]
+        o_=V(0,BUD['H']*.42,0)+q[:,:1]*rr+q[:,1:]*ru+look_*1.2; p_=fall(BM,o_,-look_,0); dp=p_@look_; from scipy.ndimage import gaussian_filter1d as gf1,maximum_filter1d as mx1; both.append(R(p_+(gf1(mx1(dp,11,mode='nearest'),3,mode='nearest')-dp+.006)[:,None]*look_))        # lies over the petals' creases, as one piece of gold
+    CRES.append(both)
+def seat(s):      # the patch of his back each bud is sewn to, and which bones move it, so a bud goes where its patch goes
+    a_=BUD['at']*[s,1,1]; i_=np.where(zn==1)[0]; d_=np.linalg.norm(v[i_]-a_,axis=1); k_=np.argsort(d_)[:24]; w_=w[i_[k_]].mean(0); o_=np.argsort(-w_)[:4]; o_=o_[w_[o_]>.01]; return [[int(b_),round(float(w_[b_]/w_[o_].sum()),4)] for b_ in o_]
+BUDS=dict(seat=[seat(1),seat(-1)],at=R(BUD['at']),q=None,H=BUD['H'],R=BUD['R'],up=R(BR[:,1]),crescent=CRES)
 # ---------- write the GLB ----------
 bl=b''; bv=[]; ac=[]
 def put(a,ct,ty,norm=False,target=34962,mm=False):
