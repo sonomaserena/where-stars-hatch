@@ -38,6 +38,8 @@ test('accepted stills, little films, dressing, garden faces, garden games, rug p
     assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
   }
   assert.deepEqual(ACTIVE_FEATURES, FEATURES.filter(f => !f.retired));
+  const fox = ACTIVE_FEATURES.find(f => f.id === 'fox-budling');   // the one waiting for Serena (2.12)
+  assert.equal(fox.start.family + fox.start.age + fox.tab, 'foxbudlingAnimals'); assert.equal(fox.steps.length, 6);
   const newt = FEATURES.find(f => f.id === 'axolotl-budling');   // accepted, with its scenario retained
   assert.equal(newt.start.family + newt.start.age + newt.tab, 'axolotlbudlingAnimals'); assert.equal(newt.steps.length, 6);
   const bear = FEATURES.find(f => f.id === 'bear-budling');

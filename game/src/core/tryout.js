@@ -50,7 +50,7 @@ export const CHOICES = {
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
-  move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Sitting back on its rump'], ['pounce', 'Pouncing'], ['swish', 'Sweeping its tail'], ...(typeof HOST === 'undefined' || HOST === 'web' ? [['peek', 'Looking back at its buds'], ['carry', 'Up, with something to carry'], ['flare', 'Spreading its frills'], ['paddle', 'Paddling in place, by the dock']] : [])]],
+  move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Sitting back on its rump'], ['pounce', 'Pouncing'], ['swish', 'Sweeping its tail'], ...(typeof HOST === 'undefined' || HOST === 'web' ? [['peek', 'Looking back at its buds'], ['carry', 'Up, with something to carry'], ['tall', 'Stepping high'], ['flare', 'Spreading its frills'], ['paddle', 'Paddling in place, by the dock']] : [])]],
   coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
   markA: ['First Moon mark', list(MARK)], markB: ['Second Moon mark', [...list(MARK)].reverse()],
   earA: ['Left ear pattern', list(EAR)], earB: ['Right ear pattern', [...list(EAR)].reverse()],
@@ -116,14 +116,14 @@ export function cleanChoices(c) {
 // Two people with the same strongest element always hatch that element's animal, so for any other animal the
 // second color gives way to the animal's own. Returns the choices as the game can really make them, and why.
 export const MOVES = { axolotl: ['cheer', 'rock', 'stretch'], bear: ['cheer', 'rock', 'stretch', 'paw', 'lounge'], fox: ['cheer', 'stretch', 'pounce', 'swish'] };   // who has moves of their own to choose
-/** What this animal can be asked for at the age it is. Once he's grown (2.12) the bear has two more, and the axolotl has his own instead of her hop */
+/** What this animal can be asked for at the age it is. Once he's grown (2.12) the bear has two more, and the axolotl has his own instead of her hop; the fox has three more */
 export const movesOf = c => {
-  if ((typeof HOST === 'undefined' || HOST === 'web') && c.age === 'budling') { if (c.family === 'bear') return [...MOVES.bear, 'peek', 'carry']; if (c.family === 'axolotl') return ['rock', 'stretch', 'flare', 'peek', 'carry', 'paddle']; }
+  if ((typeof HOST === 'undefined' || HOST === 'web') && c.age === 'budling') { if (c.family === 'bear') return [...MOVES.bear, 'peek', 'carry']; if (c.family === 'fox') return [...MOVES.fox, 'peek', 'carry', 'tall']; if (c.family === 'axolotl') return ['rock', 'stretch', 'flare', 'peek', 'carry', 'paddle']; }
   return MOVES[c.family];
 };
-export const PLAYERS = ['bear', 'axolotl'];   // who goes on playing once they're grown (2.12)
+export const PLAYERS = ['bear', 'axolotl', 'fox'];   // who goes on playing once they're grown (2.12)
 /** ...and which garden games */
-export const gamesFor = c => Object.entries(GARDEN_GAMES).filter(([k]) => c.age === 'hatchling' || c.age === 'budling' && PLAYERS.includes(c.family) && k !== 'step');
+export const gamesFor = c => Object.entries(GARDEN_GAMES).filter(([k]) => c.age === 'hatchling' || c.age === 'budling' && PLAYERS.includes(c.family) && (k !== 'step' || c.family === 'fox'));
 export function settle(c) {
   const out = cleanChoices(c), own = ELEMENT_OF_FAMILY[out.family];
   if (typeof HOST === 'undefined' || HOST === 'web') { if (out.dressing === 'older') { if (['egg', 'waking'].includes(out.age)) out.age = 'hatchling'; } else if (out.dressing) out.age = 'egg'; }      // you get dressed before the egg, except in a garden that had none of this

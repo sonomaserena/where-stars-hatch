@@ -925,7 +925,7 @@ function draw(f, dt = 1 / 60) {
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) });
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod, tall: H.tall, spring: H.spring } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
@@ -1188,7 +1188,7 @@ const afloat = near => { const n = DOCK.at(-0.1, -2.05); return dist(v.norm(near
 // a feeling or a move chosen in the test room, held or played over and over
 function chosen(t) {
   if (!TRY) return null;
-  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move && TRY.move !== 'paddle' ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' || TRY.move === 'carry' ? true : TRY.move === 'peek' || TRY.move === 'flare' || TRY.move === 'pounce' || TRY.move === 'swish' ? t % 8 - 1 : t % 6 - 1 } : {}) };
+  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move && TRY.move !== 'paddle' ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' || TRY.move === 'carry' ? true : TRY.move === 'tall' ? t : TRY.move === 'peek' || TRY.move === 'flare' || TRY.move === 'pounce' || TRY.move === 'swish' ? t % 8 - 1 : t % 6 - 1 } : {}) };
 }
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser(who = '') {
@@ -1664,7 +1664,7 @@ async function enterCottage({ with: together = true } = {}) {
     if (!parts.cottage?.furnished) { const t = setTimeout(() => showCaption('Somebody’s lighting the lamps. The door will open in a moment.'), 500); try { const h = parts.cottage || await cottageBuilt; if (!h) throw new Error('the cottage isn’t here yet'); await furnishHouse(h); } finally { clearTimeout(t); } }
     ordinary?.furnished();
     $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260); speech.forget(); speech.close(); hintCard?.remove();
-    rooms.enter({ with_: together && !!garden.hatched, still: reduced() }); if (HOST === 'web' && TRY?.rug) rooms.walker.z = 1.3;
+    rooms.enter({ with_: together && !!garden.hatched, still: reduced(), grown: garden.hatched?.stage === 'budling' }); if (HOST === 'web' && TRY?.rug) rooms.walker.z = 1.3;
     indoors = true; roomT = game.visit.time;
     indoorFolk(); R.room.show(true); pace.fresh();
     $('game').classList.add('indoors'); $('home-btn').querySelector('span').textContent = 'Go outside'; $('caption').classList.remove('on'); if (game.tripod) photo.hold(false);

@@ -11,9 +11,9 @@ const c255 = (...a) => a.map(x => x / 255), SILK = c255(226, 112, 30), GOLD = c2
 export const CREAM = [254, 209, 160], TIP = [255, 222, 188], COCOA = [156, 83, 43];   // the second felt, wherever the model says cut < 0: his mask, the end of his tail, his socks
 // How each star colour dyes his coat (red, green, blue). Sage and lavender are measured from CH-04's colour pairs, a little deeper to
 // allow for the garden's warm light; peach and butter are matched to them by eye. Plain mixing turned a lavender fox bubblegum pink.
-const DYE = { '#ff9f86': [1.02, 1.06, 1.26], '#98cc86': [0.92, 1.20, 1.60], '#ffd866': [1.04, 1.29, 1.10], '#ad94ea': [0.98, 1.18, 1.86] };
-const STRANDS = 0.5, SOAK = 0.25;   // and how many of his orange curls are that person's own colour, felted in, and how much orange those soak up
-const SILK_DEPTH = 0.8;             // an ear pattern is stitched in the colour of the person whose Venus shaped it, this much deeper
+export const DYE = { '#ff9f86': [1.02, 1.06, 1.26], '#98cc86': [0.92, 1.20, 1.60], '#ffd866': [1.04, 1.29, 1.10], '#ad94ea': [0.98, 1.18, 1.86] };
+export const STRANDS = 0.5, SOAK = 0.25;   // and how many of his orange curls are that person's own colour, felted in, and how much orange those soak up
+export const SILK_DEPTH = 0.8;             // an ear pattern is stitched in the colour of the person whose Venus shaped it, this much deeper
 const BOTH = 1.18;   // a mark both people's Moons gave him is a little bigger
 export const SAMPLE = [{ shape: 'teardrop' }, { shape: 'waves' }];   // the sheet's couple, worn until there are charts
 const MARK = { crescent: 'crescent', spots: 'petals', freckles: 'freckles' };   // the game's names for his marks, and the model's

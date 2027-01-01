@@ -40,8 +40,8 @@ test('you can see both people in him: the first person’s own colour runs throu
   assert.ok(left > 80 && !right, `a lavender sprig in the first person’s ear only: ${left}, ${right}`);
 });
 
-test('his Budling is dressed just as before, whatever the Hatchling wears', () => {
-  const { coat, tint } = BUDLINGS.fox; assert.equal(coat.base, '#D99258'); assert.equal(coat.tip, '#FFF3DF'); assert.equal(coat.eye, '#3b2f4a'); assert.deepEqual(tint, { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.3], rim: ['A', 0.2] });
+test('grown up, he keeps the felt colours he hatched with, and takes the two people’s the same way', () => {
+  const { coat, tint } = BUDLINGS.fox; assert.deepEqual(coat, FAMILIES.fox.coat); assert.deepEqual(tint, FAMILIES.fox.tint);
 });
 
 test('his three tails: curled up over his back, sitting short, or swept round along the ground', () => {

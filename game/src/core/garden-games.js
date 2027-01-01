@@ -2,6 +2,8 @@
 import { v, rotate, tangent, smooth, clamp } from './math.js';
 import { DOCK, RADIUS, TREES, OBSTACLES, dist, onWalkway, groundRise } from './world.js';
 import { walker, toward, turnToward } from './movement.js';
+import { TREAD, TALL } from './budling-fox-pose.js';
+import { BUDLINGS } from './creatures.js';
 
 const offset = (n, d, m) => v.norm(v.add(n, v.mul(d, m / RADIUS)));
 const between = (a,b,k) => v.norm(v.lerp(a,b,k));
@@ -43,6 +45,7 @@ function stage(kind) {
 }
 
 export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,grown=()=>false}) {
+  const springy=()=>(typeof HOST === 'undefined' || HOST === 'web') && grown() && family()==='fox';
   let g, next = 32, last, idle = 0;
   function stop() {
     if (!g) return;
@@ -57,9 +60,9 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     g.phase = phase; g.t = 0;
     if (line) caption(line);
   }
-  // Grown, he fetches the pebble: up on his hind legs with it, a slow walk over, and down again. He hasn't a hop, so a step too tall for him waits.
+  // Grown, he fetches the pebble: up on his hind legs with it, a slow walk over, and down again. The fox has his hop still, so he goes up the tall step by himself; for the others it waits.
   function start(kind) {
-    if (grown() && kind==='step') return false;
+    if (grown() && kind==='step' && !springy()) return false;
     const a=p.w.n, b=h.w.n;
     let route;
     if (kind==='pond' && onWalkway(a) && onWalkway(b) && dist(a,rim)>0.7 && dist(a,rim)<2.1)
@@ -138,7 +141,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     const hop = to=>{
       h.jump={t:0,from:h.w.n,to,h0:h.lift,h1:groundLift(to),face:toward(h.w,to),mode:'play',arc:reduced?0:0.23*flair};
     };
-    const big=grown(), webbed=(typeof HOST === 'undefined' || HOST === 'web') && big && family()==='axolotl', ahead=()=>offset(h.w.n,h.w.f,webbed?0.305:0.34);   // as far out as their own paws close on it
+    const big=grown(), webbed=(typeof HOST === 'undefined' || HOST === 'web') && big && family()!=='bear', ahead=()=>offset(h.w.n,h.w.f,springy()?0.272:webbed?0.305:0.34);   // as far out as their own paws close on it
     // big paws step round; they don't spin where they are
     const round = n=>{ if (face(n)>(big?0.1:0) && big) h.speed=0.32; };
     h.speed=0; h.hop=0; h.lift=groundLift(h.w.n);
@@ -239,6 +242,15 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
       round(p.w.n); pose('delighted',-0.15,0,0.22,0.08);
       if (!reduced && !big) h.lift+=0.23*flair*Math.max(0,Math.sin(Math.min(1,g.t*2)*Math.PI));
       if (g.t>1.65) stop();
+    } else if (g.phase==='try' && springy()) {
+      // grown: four high steps toward it, one paw at a time, then he gathers himself and springs
+      const a=face(top); g.tall=reduced?null:g.t;
+      if (a<0.1 && !reduced) h.w.n=offset(h.w.n,toward(h.w,top),TREAD/BUDLINGS.fox.bones.unit*dt);
+      pose('determined');
+      if (g.t>(reduced?1.2:TALL)) { g.tall=null; hop(top); beat('proud','All the way up.'); }
+    } else if (g.phase==='proud' && big) {
+      if (g.t<2) { round(p.w.n); pose('proud',-0.1,0,0.2); }
+      else { pose('happy'); if (face(foot)>0.1) h.speed=0.32; else { hop(foot); beat('down'); } }
     } else if (g.phase==='try') {
       face(top);
       const effort=smooth(clamp((g.t-0.6)/0.6,0,1))*(1-smooth(clamp((g.t-1.3)/0.55,0,1)));

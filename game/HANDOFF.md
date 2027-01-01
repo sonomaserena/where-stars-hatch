@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — Standalone packaging
 
-**To try.** From main `8532dc96`, the standalone page went from 16,777,171 to 15,912,391 bytes (864,825 free under 16 MiB). Build `game-5786076154`. The Fox and Bunny keep their current Budlings. Bear and Axolotl still use their larger Hatchlings offline. No new character work assigned.
+**To try.** From main `8532dc96`, the standalone page went from 16,777,171 to 15,912,391 bytes (864,825 free under 16 MiB). Build `game-5786076154`. The Fox and Bunny keep their current Budlings. Bear and Axolotl still use their larger Hatchlings offline. (Since then the Fox uses his too, with 1,212,790 bytes free.) No new character work assigned.
 
 **Build learning.** Compare embedded images across GLBs before trimming content. The player body repeats three images already packed for hair (694,110 raw bytes). The standalone build now uses the hair image table for the body too. The existing loader inflates four image blocks when restoring the body, including one unique image. Check the reconstructed GLBs against their original hashes after any packing change. Hosted assets stay separate.
 
@@ -16,13 +16,49 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Fox
 
-**To try.** The Fox Budling (CH-34) is a provisional studio character in the private Development Room → Characters, waiting for Serena's iPhone approval. Built from main `7d34e45b` on `claude/stoic-ramanujan-fr7f32`; the room pins `7ee1be4b` and was published from `lookdev-pbr` `418a41a8`. No game file changed, and accepted Hatchlings, Bear and Axolotl are untouched. [Studio record](../experiments/fox-budling/README.md), [comparison](../assets/fox-budling/studio-comparison.jpg), [movement numbers](../assets/fox-budling/evidence/movement-check.txt).
+**To try · January 1, 2027.** Serena tested the Fox Budling in the private Development Room on her iPhone and approves his appearance (`7ee1be4b`). He's now in the private game, with one checklist: **Test the grown Fox**. 2.12 stays Partly built: after him comes the Bunny. No Bunny, 2.20 or 2.21 work is assigned.
 
-**Decisions.** The old fox sculpt was rejected against CH-34. One authorized Meshy sculpt was made for 20 included credits (1,555 left) after a verified transfer into Blender; that authority is now used. Ruff and buds are built by hand, because the sculpt grew four buds and a solid ruff. Faces come from expressions r02 only.
+**How he's put together.** `assets/budlings/budling-fox-felt.glb` is the studio's file, unchanged. `src/core/budling-fox.js` dresses him, `src/core/budling-fox-pose.js` moves him, and `src/render/budling-fox.js` is his cloth: the Hatchling's, with each difference written out as a change, so it stops with an error if the Hatchling's ever moves under it. A test holds every pose, step and face to the studio's numbers. The four Hatchlings, the Bear, the Axolotl and the Bunny Budling came out identical by fingerprint (coat, wool, stitches, poses). No save changes: age, charts and genetics are read as before, and his voice is the existing Hearthspeech.
 
-**Remaining.** Serena's studio verdict. Only then: game integration, his four Budling games, standalone weight (864,825 bytes spare before him), and his Test room checklist. Not tested: a real iPhone, its speed, or anything in the game.
+**What's new since the studio, for Serena's eye.** He wears his two people's colours by the Hatchling's own rule: the first through his coat in curls of its own, the second in his ruff and ear linings, each in an ear stitch and a bud. When one Moon gives a crescent and the other petals, the petals open above the crescent, a little smaller, and the one that would lie under it is left out ([pictures](../assets/fox-budling/evidence/garden-r01.jpg)).
 
-**Stop here** until she answers. No Bunny, 2.20 or 2.21.
+**His cheeks and his buds.** As his cheek comes down or round, the bud on that side is laid further back along his side, and nothing else in the pose changes (`tuck`). How deep they meet, in his units (he is 3.2 tall), all three tails:
+
+| | Before | Now |
+| --- | ---: | ---: |
+| Asleep | .14 | .04 |
+| Lying down, getting up | .20 | .06 |
+| Stretch | .16 | .04 |
+| Pounce | .11 | .04 |
+
+What it costs: in the bow and the stretch the buds sink a little deeper into the wool of his back (.28, from .24), and the soft end of his brush can graze a bud for a moment as he lies down (up to .17).
+
+**In the game's own movement.**
+
+- *Trot:* planted paws drift less than .026 m from .14 to 2.3 m/s.
+- *Hop:* he gathers for .3 s before every jump (bench, cushion, garden seat, tall step), and lands on his own feet. His happy hop is up for a third of a second, .15 m high. His buds still flutter in it and get him nowhere. With reduced motion he simply goes.
+- *Pounce:* he runs up on his feet, then pounces the last .25 m at most, up for a third of a second.
+- *Tall step:* enabled. Four high steps toward it, the spring, all four paws on the boards, then down again. No paw goes more than .02 m into the wood. He needs no push, so that part stays with the Hatchling.
+- *Pebble:* his paws meet its edge to within .036 m, standing and walking, and he sets it down with two paws.
+- *Between any two movements* nothing turns more than half a radian in a frame or travels more than .115 m. A thigh used to whip round as he got up; `blend` now keeps the leg from folding that short.
+
+**No Budling flies (D-201).** Serena's correction during this job. Nothing in the code let a Budling fly, but the garden still threw all of them about like Hatchlings. The pounce at your fingers carried the Bear and Axolotl .94 m through the air, and showing off held every one of them up for .7 s, turning. Jumps to a seat all took .55 s however low. Now all four share one short hop (`src/core/hops.js`); they run up before they pounce, hop on the spot to show off, and keep their feet down when they circle or chase their tails. So the accepted Bear and Axolotl move a little differently in those moments. Their looks, poses and games are untouched. The studio's own hop and pounce still hang a beat longer on the Fox's page; the garden plays the same pictures faster.
+
+**Budling games.** All five: Hide and seek, Pebble, Copycat, Somebody in the pond and Tall step. Left standing, he asks you to play, sweeps his brush and later looks round at his buds.
+
+**If his file can't be fetched,** the larger Fox Hatchling with its two wing buds stands in, the saved age stays Budling, and the next visit tries again. The single page now always uses this stand-in, like the Bear's and the Axolotl's, instead of the old fox sculpt. Those shared stand-in buds look dark in daylight; that is older, shared code, left alone here.
+
+**Weight.** Same scene, hosted, drawn triangles with wool: Hatchling 114,292, Bear 131,216, Fox 135,286, Axolotl 147,724. Download 1.88 MB (Bear 1.54, Axolotl 2.61). Standalone page 15,564,426 bytes, 1,212,790 free (864,825 before); its other 36 packed assets and images are byte for byte as they were.
+
+**Not supported, and left out on purpose:** open wings, as in the studio; the Hatchling's hop of surprise by the pond and when you find him; rug play, which stays with Hatchlings.
+
+**Evidence.** Build `game-ab462f25e0`. One hosted pass in headless Chromium, in four parts: two pairs of colours by day and dusk, the trot, tall step, landing, pebble, pounce, bow, nap, Look Closer, Hatchling and back, Bear and Axolotl and back, and a blocked download, then the new pounce again on the Fox, Bear and Axolotl. No page errors apart from that blocked file. **Not measured:** a real iPhone, its speed, heat and memory, and growing up overnight on a phone. Frame times from a software renderer were not taken.
+
+### Build learning
+
+- Say a grown animal's cloth as the Hatchling's with named changes. It is short, and it fails loudly.
+- A hop needs its gather. Without the wait before take-off the spring had to begin in one frame, and every jump in the garden showed it.
+- Time a jump by how things fall. Half a second in the air over 13 cm reads as floating, and floating reads as flight.
 
 ## 2.12 — The grown Axolotl
 
@@ -81,7 +117,7 @@ His two unworn fins are left out as he's dressed (6,800 to 13,000 triangles), an
 
 **Not supported, and left out on purpose:** a hop (so no Tall step, and he beams where the Hatchling jumps), a flutter over a puddle (waits for real puddles, 4.5), a deep play bow, and turning on planted paws. He still goes up to a seat or down by the lift every companion shares, with no climbing pose of his own. Rug play stays with Hatchlings.
 
-**Evidence.** Full suite 717/717. Both builds. One hosted pass in headless Chromium: loading, four colours, dusk, the pebble and a blocked download, with no page errors. Two rounds of colour pictures were retaken because a jumper, then a bush, stood in front of him. **Desktop limits:** the overnight growing-up change with the real file and the other three games by eye were not qualified by this browser pass. Serena subsequently completed the in-game checklist and approved. No separate quantitative iPhone Safari performance/heat/memory report or actual overnight-growth report was supplied.
+**Evidence.** Full suite 717/717. Both builds. Build `game-ab462f25e0`. One hosted pass in headless Chromium: loading, four colours, dusk, the pebble and a blocked download, with no page errors. Two rounds of colour pictures were retaken because a jumper, then a bush, stood in front of him. **Desktop limits:** the overnight growing-up change with the real file and the other three games by eye were not qualified by this browser pass. Serena subsequently completed the in-game checklist and approved. No separate quantitative iPhone Safari performance/heat/memory report or actual overnight-growth report was supplied.
 
 ### Build learning
 

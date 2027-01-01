@@ -7,6 +7,17 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'fox-budling', title: 'The grown Fox', tab: 'Animals',
+  start: cleanChoices({ family: 'fox', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause', coatA: 'fire', coatB: 'air' }),
+  steps: [
+    { title: 'Go close. Is this the Fox you approved? Look at his face, his ears and their rope, his ruff, his brush and his two feather buds.', patch: {}, view: 'Animal' },
+    { title: 'Lavender and sage, at dusk, with the long tail. Still soft, still a fox? Then try the other tails under Tail.', patch: { light: 'dusk', coatA: 'water', coatB: 'earth', tail: 'sweep' }, view: 'Animal' },
+    { title: 'Walk, run, turn and stop. Do his paws stay where he puts them? Then stand still a while: he bows, wiggles and pounces. Every hop should be short, and never look like flying.', patch: { light: 'afternoon', tail: 'curl' }, place: 'hill', play: true },
+    { title: 'Choose Tall step below and stand still. Does he step high, gather himself, spring up with all four paws on the boards, and hop down again?', patch: {}, place: 'dock' },
+    { title: 'Now Pebble. Does it rest between both paws, up and down again? Then try the other three games.', patch: {}, place: 'dock' },
+    { title: 'Under Age, go back to Hatchling, then Budling. Does each one come back as you left it?', patch: {} },
+  ],
+}, {
   id: 'axolotl-budling', title: 'The grown Axolotl', tab: 'Animals', retired: true,
   start: cleanChoices({ family: 'axolotl', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause', coatA: 'water', coatB: 'earth' }),
   steps: [

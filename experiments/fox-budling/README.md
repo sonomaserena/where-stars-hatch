@@ -2,13 +2,13 @@
 
 The Marigold Ember fox a year on (CH-34), built for phase 2.12 from [packet 03](../../design/build-packets/2.12-03-fox-budling.md), following the accepted [Bear](../bear-budling/README.md) and [Axolotl](../axolotl-budling/README.md).
 
-**Where he stands: To try.** He is a provisional studio character. Serena has not yet approved him, and no game file has changed.
+**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested him in the Development Room on her iPhone and approves his appearance, at `7ee1be4b`. That covers his shape, felt, face, roped ears, ruff, brush and two closed buds; keep all of them. His look and play in the garden are a separate check: he's in the private game, **to try** ([handoff](../../game/HANDOFF.md#212--the-grown-fox)).
 
 ![The approved sheet above this fox](../../assets/fox-budling/studio-comparison.jpg)
 
 ## His page
 
-Development Room → Characters → Fox, behind the owner's key (D-200). It is published from pinned commit `7ee1be4b` through the catalogue on `lookdev-pbr` (`418a41a8`, run 53154122643). Live, the room, this page and its script all refuse no key, a wrong key, a made-up guest link and a forged cookie. The room's own tests, with a stand-in key, show the owner gets in and a real guest link does not reach Characters. Opening the live page with the real key is Serena's to do; no agent holds it. He has no Worker or key of his own.
+Development Room → Characters → Fox, behind the owner's key (D-200). It is published from pinned commit `7ee1be4b` through the catalogue on `lookdev-pbr` (first at `418a41a8`, run 53154122643; marked Accepted since). Live, the room, this page and its script all refuse no key, a wrong key, a made-up guest link and a forged cookie. The room's own tests, with a stand-in key, show the owner gets in and a real guest link does not reach Characters. Opening the live page with the real key is Serena's to do; no agent holds it. He has no Worker or key of his own.
 
 ## How he was made
 
@@ -20,7 +20,7 @@ Development Room → Characters → Fox, behind the owner's key (D-200). It is p
 6. `blender -b -P master.py` writes the [editable master](../../assets/fox-budling/fox-budling-master.blend).
 7. `npm ci --ignore-scripts`, then `build.sh`, makes the page. `compare.py` makes the picture above, `phone.py` presses every button at iPhone size and `voice.py` counts his voice.
 
-**The model:** 1.9 MB, 28,117 points and 68,794 triangles drawn before wool and thread, with 34,000 strands of wool in the studio. Weigh this before he joins the garden.
+**The model:** 1.9 MB, 28,117 points and 68,794 triangles drawn before wool and thread, with 34,000 strands of wool in the studio. The garden draws the same 34,000 and weighs less than the Axolotl ([numbers](../../game/HANDOFF.md#212--the-grown-fox)).
 
 ## What was checked
 
@@ -35,7 +35,7 @@ Distances are in his own units: half the width of his head is about 1, and he is
 | Hop | 2.45 s. The brush trails, levels, rises after landing and settles. Paws slide up to .05 as he takes off and lands. |
 | Ruff | Never climbs to his mouth in any pose, and stays sewn on. While he lies down it brushes one paw. |
 | Joins | Ears, arms, thighs, brush and buds stay sewn in every pose and change of pose, with all three tails. |
-| Buds | Clear in most poses. Lying down, one presses up to .21 into his cheek on the way and .14 once asleep; .16 in the stretch and .11 in the pounce. |
+| Buds | Clear in most poses. Lying down, one presses up to .21 into his cheek on the way and .14 once asleep; .16 in the stretch and .11 in the pounce. In the garden each bud is laid back as his cheek comes near, which brings those to about .04–.06. |
 | Carrying | Both pads meet the pebble, which stays .2 clear of his bib. |
 | Faces | Neutral and thirteen, from r02 only, with blink and fades. |
 | Charts | Four colours a bud, four ear stitches a side, four Moon marks, three tails: all 23 choices pressed. |

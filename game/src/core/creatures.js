@@ -12,6 +12,7 @@ import { prepareBear, bearPose } from './felt-bear.js';
 import { prepareFox, foxPose } from './felt-fox.js';
 import { prepareBudling, budlingPose, dye } from './budling-bear.js';
 import { prepareAxolotl, axolotlBudlingPose } from './budling-axolotl.js';
+import { prepareGrownFox, foxBudlingPose } from './budling-fox.js';
 import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
@@ -107,10 +108,6 @@ function budlingOf(family, rest) {
   const H = FAMILIES[family];
   return { ornament: H.ornament, ...rest, coat: { ...H.coat, ...rest.coat }, tint: { ...H.tint, ...rest.tint } };
 }
-// The fox budling's ears are deep cups tilted back as they rise: the cup's front is told from its back by a
-// plane across the ear (EAR_FACE), and the ear from the head by being outside the crown (CROWN).
-const EAR_FACE = [0, 0.315, 0.949], CROWN = ['ell', 1.0, 1.06, [0, 1.3, 0.15], [0.72, 0.43, 0.68]];
-const EAR = [CROWN, ['ax', 0.1, 0.18], ['y', 1.42, 1.52]];
 // The felt ones (2.12) are fetched, so only the hosted game has them: the single page has no room, and draws the Hatchling bigger instead.
 export const BUDLINGS = {
   ...(typeof HOST === 'undefined' || HOST === 'web' ? { bear: { // CH-30, as Serena accepted him in the studio, January 1, 2027: budling-bear.js dresses and moves him, render/budling-bear.js is his cloth
@@ -128,29 +125,15 @@ export const BUDLINGS = {
     coat: FAMILIES.axolotl.coat, tint: FAMILIES.axolotl.tint, ornament: 'frill', bud: null,
     face: { eyes: [0.54, 2.06], cheeks: [0.735, 1.8], mouth: [0.08, 1.85], brow: 2.41 },
     bones: { ...FAMILIES.axolotl.bones, felt: 'budling-axolotl', unit: 3.802, hops: true, planted: true },
+  },
+  fox: { // CH-34, as Serena accepted him in the studio, January 1, 2027: budling-fox.js dresses him, budling-fox-pose.js moves him, render/budling-fox.js is his cloth
+    felt: 'budling-fox', file: 'budling-fox-felt.glb', sha256: '3f5dc627c83acf90641678d06b7ee222a814c066b23cf83d50690afaccbde48e',
+    height: 0.775, bounds: { floor: 0.004, top: 3.1979, under: -0.1898 },
+    rides: 1.343,   // so an apple in his mouth is the size it was in the Hatchling's
+    coat: FAMILIES.fox.coat, tint: FAMILIES.fox.tint, ornament: 'inner', bud: null,
+    face: { eyes: [0.395, 1.985], cheeks: [0.63, 1.775], mouth: [0.08, 1.81], brow: 2.31 },
+    bones: { ...FAMILIES.fox.bones, felt: 'budling-fox', unit: 4.1215, planted: true },
   } } : {}),
-  fox: budlingOf('fox', { // CH-34: cheek tufts, large ears with ember rims and cream insides, a full cream ruff, cocoa paws
-    file: 'budling-fox.glb', sha256: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997',
-    height: 0.775, bounds: { floor: 0.0006, top: 1.997 },   // (1.25 times the hatchling, floor to ear tips, as on CH-34's growth line)
-    // CH-34's own palette: Apricot, Ember, Cream and Cocoa
-    // (the rest is what the first fox hatchling wore, which this model was painted from)
-    coat: { base: '#D99258', belly: '#F4DFC0', muzzle: '#F4DFC0', inner: '#F4DFC0', tip: '#FFF3DF', nose: '#604038', blush: '#E98C91', eye: '#3b2f4a', freckle: '#A95B49', rim: '#B86B39', paw: '#79513C' },
-    tint: { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.3], rim: ['A', 0.2] },
-    zones: [
-      // the ruff: from under the chin down the chest to a point between the front legs, layered as the felt is
-      { color: 'belly', amount: 0.96, mask: [['ell', 1.0, 0.88, [0, 0.95, 0.42], [0.6, 0.62, 0.7]], ['z', 0.12, 0.28]] },
-      { color: 'tip', amount: 0.95, mask: [['ell', 1.0, 0.86, [0, 1.0, -1.35], [0.5, 0.5, 0.45]]] },   // the end of the brush
-      // the lower face: the muzzle and the cheeks under the eyes, out into the undersides of the tufts
-      { color: 'muzzle', amount: 0.93, mask: [['-y', -1.25, -1.16], ['y', 0.86, 0.95], ['z', 0.3, 0.55], ['ax', 0.74, 0.6]] },
-      { color: 'rim', amount: 1, mask: EAR },   // the whole ear, then its cup's front in cream, inside an ember band
-      { color: 'inner', amount: 0.97, mask: [...EAR, ['dot', 0.57, 0.65, EAR_FACE], ['ell', 1.0, 0.8, [0.42, 1.72, 0], [0.165, 0.22, 10], 'ax']] },
-      { color: 'nose', amount: 1, mask: [['ell', 1.0, 0.75, [0, 1.285, 1.0], [0.085, 0.055, 0.08]]] },
-      { color: 'paw', amount: 0.92, mask: [['-y', -0.16, -0.09], ['z', -0.36, -0.28]] },   // all four feet, clear of the brush
-    ],
-    face: { eyes: [0.25, 1.3], cheeks: [0.44, 1.19], mouth: [0.036, 1.22], spots: [[0.1, 0.25, 1], [-0.12, 0.12, 0.9], [0.05, -0.02, 0.8], [-0.04, 0.38, 0.8]], brow: 1.53 },
-    bud: [0.22, 0.82, -0.36],   // (high on the back either side of the spine, where CH-34's folded wings grow)
-    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], curl: 0.5, sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
-  }),
   bunny: budlingOf('bunny', { // CH-28: long lop ears cupped pink inside, a fuller pom-pom, two petal buds at the nape
     file: 'budling-bunny.glb', sha256: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3',
     height: 0.775, bounds: { floor: 0.0003, top: 1.934 },   // (1.25 times the hatchling, floor to the crown, as on CH-28's growth line)
@@ -373,7 +356,7 @@ function ornamentPiece(C, o, size = 1) {
 // venus: [A's, B's] { shape, colour } };
 // without it the hatchling wears its family's own felt and plain face.
 // stage: which model the bytes are (modelFor): a budling's own, or the hatchling's
-const PREPARE = { bunny: prepareBunny, bear: prepareBear, fox: prepareFox, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': prepareBudling, 'budling-axolotl': prepareAxolotl } : {}) };   // (the axolotl hatchling's are felt.js's)
+const PREPARE = { bunny: prepareBunny, bear: prepareBear, fox: prepareFox, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': prepareBudling, 'budling-axolotl': prepareAxolotl, 'budling-fox': prepareGrownFox } : {}) };   // (the axolotl hatchling's are felt.js's)
 export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'hatchling') {
   const model = modelFor(family, stage), spec = model.spec;
   if (spec.felt) return (PREPARE[spec.felt] || prepareFelt)(bytes, spec, look, model.stage);
@@ -501,7 +484,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
-const POSE = { bunny: bunnyPose, bear: bearPose, fox: foxPose, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': budlingPose, 'budling-axolotl': axolotlBudlingPose } : {}) };
+const POSE = { bunny: bunnyPose, bear: bearPose, fox: foxPose, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': budlingPose, 'budling-axolotl': axolotlBudlingPose, 'budling-fox': foxBudlingPose } : {}) };
 export function creaturePose(bones, s) {
   if (bones.felt) return (POSE[bones.felt] || feltPose)(bones, s);
   const t = s.t, still = !!s.reduced, wig = still ? 0 : s.wiggle || 0, sleep = !!s.asleep, moving = !!s.moving;

@@ -35,6 +35,7 @@ import { gardenGames } from './garden-games.js';
 import { quirksOf } from './quirks.js';
 import { FEELS, feeling, admiration } from './feelings.js';
 import { EARS } from './creatures.js';
+import { hopArc, hopLift, HOP_TIME, REACH } from './hops.js';
 import { traits, profileOf, COLOUR_NAME } from './traits.js';
 const BIRDSONG_LOOK = BIRDSONG.hatchling, BIRDSONG_NEST = BIRDSONG.nest;
 import { place } from './mesh.js';
@@ -251,7 +252,11 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
   const games = typeof HOST === 'undefined' || HOST === 'web' ?
     gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family,grown}) : null;
-  const plays = () => garden.hatched && (!grown() || ['bear', 'axolotl'].includes(garden.hatched.family));   // the bear and the axolotl go on playing once they're grown (2.12)
+  // his own hop and pounce, in their own seconds (SPRING and LEAPS in budling-fox-pose.js, which only the hosted game carries; budling-fox.test.js holds them together)
+  const SPRING = { up: 0.72, down: 1.24 }, LEAPS = { up: 2.20, down: 2.52 }, CROUCH = 0.30, GATHERED = LEAPS.up - 0.35;
+  const hopAt = (t, from, long) => (t < from ? SPRING.up + t - from : t < from + long ? SPRING.up + (t - from) / long * (SPRING.down - SPRING.up) : SPRING.down + t - from - long);
+  const springs = () => (typeof HOST === 'undefined' || HOST === 'web') && grown() && garden.hatched?.family === 'fox';   // grown, the fox gathers himself before he leaves the ground, and lands on his own four paws
+  const plays = () => garden.hatched && (!grown() || ['bear', 'axolotl', 'fox'].includes(garden.hatched.family));   // the bear, the axolotl and the fox go on playing once they're grown (2.12)
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
   /** Sat down. Only "Stand up" gets you off a bench (D-106), so a tap that would mean walking somewhere does nothing. */
   const settled = () => player.mode === 'sitting';
@@ -545,7 +550,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (hatch.mode !== 'waiting') return;
     if (visit.scene === 'cushion') { startGrowing(); return; }
     if (hatch.asleep) {
-      hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = LONG_STRETCH[garden.hatched?.family] && !reducedMotion ? LONG_STRETCH[garden.hatched.family] : 1.5;
+      hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = LONG_STRETCH[garden.hatched?.family] && !reducedMotion ? LONG_STRETCH[garden.hatched.family] + (springs() ? 0.6 : 0) : 1.5;
       caption(HATCHLING.returns[0].wake); emit('sound', { name: 'trill' });
       diary(2.5);
     } else hatch.mode = visit.scene === 'bench' ? 'bench' : 'follow';
@@ -1487,13 +1492,14 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       const c = t % 2.8;
       if (!R && beat(2.8)) emit('sound', { name: 'hop' });
       if (R && once('hop')) emit('sound', { name: 'hop' });
-      if (c < 0.7 && (!R || t < 0.7)) { spin(Math.PI * 2 / 0.7, Math.sin(Math.PI * c / 0.7) * (R ? 0.36 : 0.3)); pose(-0.15, 0, 0.5, 0.05); }
+      if (grown() && c < 1 && (!R || t < 1)) { faceYou(6); if (springs()) h.spring = hopAt(c, 0.35, HOP_TIME); h.lift += hopLift(c, 0.35); pose(-0.15, 0, 0.5, 0.05); }
+      else if (c < 0.7 && (!R || t < 0.7)) { spin(Math.PI * 2 / 0.7, Math.sin(Math.PI * c / 0.7) * (R ? 0.36 : 0.3)); pose(-0.15, 0, 0.5, 0.05); }   // (a Budling hops where it is, and its buds flutter: see below)
       else { faceYou(6); pose(-0.2, Math.sin(t * 5) * 0.08, 0.55, 0.12); }   // chin up, ears up, standing tall: did you see?
       if (R && t > 0.75 && once('pleased')) { h.squish = 1; h.earT = [0.01, 0.01]; h.eyesClosedUntil = visit.time + 0.9; emit('sound', { name: 'trill' }); }
     } else if (k === 'circles') {
       // three turns round on the spot, a flop, then up and round again, never quite right
       const c = R ? t : t % 9, turning = R ? t < 2.4 : c < 7.2;
-      if (turning) { h.lieTo = 0; h.w.f = rotate(h.w.f, h.w.n, 2.6 * dt); walk(h.w, h.w.f, 0.95 * dt); h.speed = 0.95; h.hopT += dt * 5; h.lift += Math.abs(Math.sin(h.hopT)) * 0.07; pose(0.3, 0.12, 0, 0); }   // nose down, sniffing out the spot
+      if (turning) { h.lieTo = 0; h.w.f = rotate(h.w.f, h.w.n, 2.6 * dt); walk(h.w, h.w.f, 0.95 * dt); h.speed = 0.95; h.hopT += dt * 5; if (!grown()) h.lift += Math.abs(Math.sin(h.hopT)) * 0.07; pose(0.3, 0.12, 0, 0); }   // nose down, sniffing out the spot
       else { h.lieTo = 1; if (once(R ? 'settled' : 'flop' + Math.floor(t / 9))) { h.squish = 0.7; emit('sound', { name: R ? 'trill' : 'tap', gain: 0.6 }); } if (R) { faceYou(3); h.eyesClosedUntil = t > 3.4 ? visit.time + 0.3 : 0; } }
     } else if (k === 'chatter') {
       // the frog croaks, it trills back; round and round, until you stop to listen and they both go quiet
@@ -1502,7 +1508,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       frog.croakT = 0;
       if ((!R || t < 1.6) && beat(period)) { sing(); emit('sound', { name: 'croak' }); q.reply = true; }
       if (q.reply && c > 0.65) { q.reply = false; h.squish = 0.8; h.earT = [0.01, 0.12]; emit('sound', { name: 'trill' }); }
-      if (c > 0.65 && c < 1.05) { h.lift += Math.sin(Math.PI * (c - 0.65) / 0.4) * 0.14; pose(-0.3, 0, 0.6, 0.12); }   // a little hop, chin up: its answer
+      if (springs() && c > 0.35 && c < 1.4 && (!R || t < 1.5)) h.spring = hopAt(c, 0.65, HOP_TIME);
+      if (c > 0.65 && c < 1.05) { h.lift += grown() ? hopLift(c, 0.65) : Math.sin(Math.PI * (c - 0.65) / 0.4) * 0.14; pose(-0.3, 0, 0.6, 0.12); }   // a little hop, chin up: its answer
       else pose(0.12, 0, 0.45, 0);   // leaning in to listen
     } else if (k === 'preen') {
       // one ear, then the other, smoothed very carefully
@@ -1515,24 +1522,28 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
         // round and round after its tail, then a dizzy wobble
         const c = t % 2.6;
         if (beat(2.6)) emit('sound', { name: 'hop' });
-        if (c < 1.6) { spin(7.5, Math.abs(Math.sin(t * 12)) * 0.1); pose(0.25, -0.2, 0.3, -0.12); }   // crouched, chasing round
+        if (grown() && c < 1.6) { spin(4.5, 0); h.speed = 0.7; pose(0.25, -0.2, 0.3, -0.12); }   // (a Budling keeps its feet on the ground for it)
+        else if (c < 1.6) { spin(7.5, Math.abs(Math.sin(t * 12)) * 0.1); pose(0.25, -0.2, 0.3, -0.12); }   // crouched, chasing round
         else { h.w.f = rotate(h.w.f, h.w.n, Math.sin(t * 9) * dt * 2.2); pose(0, Math.sin(t * 6) * 0.22, -0.2, 0); }   // dizzy
       } else {
         // and then your fingers, which are much more interesting
-        const j = Math.min(1, t / 0.5);
-        h.w.n = v.norm(v.lerp(q.from, q.to, smooth(j))); h.lift += Math.sin(Math.PI * j) * (garden.hatched.family === 'fox' ? 0.2 : 0.32); faceYou(10); pose(j < 1 ? 0.2 : -0.15, 0, 0.5, 0);
+        // (a Budling runs up on its own feet and pounces only the last little way. The fox's own pounce takes him up; the others have the one small hop)
+        const near = dist(h.w.n, q.to), big = grown();
+        if (big && !q.sprung) { if (near > REACH && (q.ran = (q.ran || 0) + dt) < 3) { q.t = 0; stepToward(q.to, 2.1, dt); return; } q.sprung = true; q.from = h.w.n; if (near > REACH) q.to = v.norm(v.lerp(h.w.n, q.to, REACH / near)); }
+        const j = springs() ? clamp((t - LEAPS.up + GATHERED) / (LEAPS.down - LEAPS.up), 0, 1) : Math.min(1, t / (big ? HOP_TIME : 0.5));
+        h.w.n = v.norm(v.lerp(q.from, q.to, big ? j : smooth(j))); if (!big) h.lift += Math.sin(Math.PI * j) * (garden.hatched.family === 'fox' ? 0.2 : 0.32); else if (!springs()) h.lift += hopLift(t); if (!big || near > 0.1) faceYou(10); pose(j < 1 ? 0.2 : -0.15, 0, 0.5, 0);
         if (j >= 1 && once('land')) { h.squish = 1; h.earT = [0.01, 0.2]; emit('sound', { name: 'hop' }); }
       }
     } else if (k === 'tiptoe') {
       // hop after hop at the top of the hill, to see that little bit further
       turnToward(h.w, toward(h.w, QUIRK_SPOT.tiptoe.view), dt * 4);
-      if (!R) { const c = t % 1.5; if (c < 0.6) h.lift += Math.sin(Math.PI * c / 0.6) * 0.32; pose(-0.35, 0, 0.6, 0.16); if (beat(1.5)) { h.earT = [0.01, 0.01]; emit('sound', { name: 'hop', gain: 0.7 }); } }   // stretched tall, gazing up and out
+      if (!R) { const c = t % 1.5; if (springs()) h.spring = c > 1.2 ? hopAt(c - 1.5, 0, HOP_TIME) : c < 0.65 ? hopAt(c, 0, HOP_TIME) : null; if (grown()) h.lift += hopLift(c); else if (c < 0.6) h.lift += Math.sin(Math.PI * c / 0.6) * 0.32; pose(-0.35, 0, 0.6, 0.16); if (beat(1.5)) { h.earT = [0.01, 0.01]; emit('sound', { name: 'hop', gain: 0.7 }); } }   // stretched tall, gazing up and out
       else { pose(-0.15, 0, 0.3, 0); if (t > 1.2 && once('content')) { h.squish = 0.5; h.eyesClosedUntil = visit.time + 1.2; } }
     } else if (k === 'stillness') {
       // not an ear, not a blink: watching the float the way the Angler does, until the float bobs
       turnToward(h.w, facePond(h.w.n), dt * 3);
       pose(0.14, 0, 0.55, 0.1);   // sat up very straight, leaning to the float, ears pricked
-      if (R && t > 2.2 && t < 2.6) h.lift += Math.sin(Math.PI * (t - 2.2) / 0.4) * 0.1;
+      if (R && t > 2.2 && t < 2.6) h.lift += grown() ? hopLift(t, 2.2) : Math.sin(Math.PI * (t - 2.2) / 0.4) * 0.1;
       if (R && t > 2.2 && once('bob')) { if (angler.fishing) angler.kick = 1; h.squish = 0.45; h.earT = [0.01, 0.01]; emit('sound', { name: 'trill', gain: 0.5 }); }
     } else if (k === 'zoomies') {
       if (!R) {
@@ -1552,7 +1563,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       turnToward(h.w, toward(h.w, lilyN), dt * 3);
       if (!R || t < 0.8) pose(0.42, 0, 0.6, 0.04);   // leaning right out over the water
       if (R && t > 0.8 && once('ring')) { frog.ripples.push(0); h.squish = 0.6; }
-      if (R && t > 0.8 && t < 1.2) h.lift += Math.sin(Math.PI * (t - 0.8) / 0.4) * 0.12;   // a start, back from the edge
+      if (R && t > 0.8 && t < 1.2) h.lift += grown() ? hopLift(t, 0.8) : Math.sin(Math.PI * (t - 0.8) / 0.4) * 0.12;   // a start, back from the edge
       if (R && t > 1.8 && t < 2.6) { h.still = false; faceYou(4); pose(-0.1, 0, 0.5, 0); }
     } else if (k === 'digging') {
       // earth flying, nose right down in it; then patted back down, very carefully
@@ -1680,6 +1691,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (h.mode === 'nest') return;      // nestVisit.js has it
     if (h.mode === 'waking') { h.wakeT -= dt; if (h.wakeT <= 0) { h.mode = 'follow'; h.wokeAt = visit.time; } return; }
     h.lie += (h.lieTo - h.lie) * Math.min(1, dt * 4);
+    h.spring = null;
     // body language (D-032): lean, tilt, ears held and standing tall ease toward what the moment asks
     for (const key in h.pose) { h.pose[key] += (h.poseTo[key] - h.pose[key]) * Math.min(1, dt * 7); h.poseTo[key] = 0; }
     if (h.mode === 'bench') h.onBenchT = (h.onBenchT || 0) + dt; else h.onBenchT = 0;
@@ -1690,13 +1702,19 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // a hop up onto the bench or the cushion, or down again
     if (h.jump) {
       h.speed = 0;   // in the air, not walking
-      h.jump.t = Math.min(1, h.jump.t + dt / 0.55);
-      const t = smooth(h.jump.t);
+      const arc = grown() ? h.jump.hop ??= hopArc(h.jump.h0, h.jump.h1) : null, long = arc ? arc.long : 0.55;   // a Budling's is a real hop (hops.js)
+      if (springs() && !reducedMotion) {
+        h.jump.wait ??= CROUCH;
+        if (h.jump.wait > 0) { h.jump.wait -= dt; h.spring = SPRING.up - Math.max(0, h.jump.wait); turnToward(h.w, h.jump.face, dt * 10); return; }
+        h.spring = hopAt(Math.min(1, h.jump.t + dt / long), 0, 1);
+      }
+      h.jump.t = Math.min(1, h.jump.t + dt / long);
+      const t = arc ? h.jump.t : smooth(h.jump.t);
       h.w.n = v.norm(v.lerp(h.jump.from, h.jump.to, t));
       const heightT = h.jump.mode !== "play" ? t : h.jump.h1 > h.jump.h0 ? Math.min(1,t*2) : Math.max(0,t*2-1);
-      h.lift = h.jump.h0 + (h.jump.h1 - h.jump.h0) * heightT + Math.sin(Math.PI * h.jump.t) * (h.jump.arc ?? 0.35 * slow);
+      h.lift = arc ? arc.at(h.jump.t) : h.jump.h0 + (h.jump.h1 - h.jump.h0) * heightT + Math.sin(Math.PI * h.jump.t) * (h.jump.arc ?? 0.35 * slow);
       turnToward(h.w, h.jump.face, dt * 10);
-      if (h.jump.t >= 1) { h.mode = h.jump.mode; h.jump = null; if (h.mode === 'bench' && !h.firstHop) { if (!angler.gone) caption(HATCHLING.hopUp); h.firstHop = true; } }
+      if (h.jump.t >= 1) { if (springs() && !reducedMotion) h.landedAt = visit.time; h.mode = h.jump.mode; h.jump = null; if (h.mode === 'bench' && !h.firstHop) { if (!angler.gone) caption(HATCHLING.hopUp); h.firstHop = true; } }
       return;
     }
     // growing up (design 5): sleepy once the last page is found, the walk home, the cushion, the waking
@@ -1865,20 +1883,21 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     H.eyes = hatch.eyes;
     H.stretch = hatch.stretch; H.cheer = hatch.cheerAt == null ? null : visit.time - hatch.cheerAt; H.rock = hatch.mode === 'favourite' && hatch.favT ? hatch.favT - 0.8 : null; H.drowsy = drowsy;   // for a companion with moves of her own (felt.js)
     { // how it feels about what's going on, and how the bear and the fox keep you company while you stand about
-      const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
+      const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', reynard = springs(), stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
       h.besideT = ['bench', 'garden'].includes(h.mode) && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
       H.feeling = play?.face || (hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
         croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null);
       H.paw = play?.pat != null ? play.pat : !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
       if (typeof HOST === 'undefined' || HOST === 'web') {   // grown, he looks back over his shoulder at his own two buds; and the axolotl, before that, spreads his frills
-        const newt = garden.hatched?.family === 'axolotl' && grown(), look = (stood - 24) % 40; H.peek = (bear && grown() || newt) && stood > 24 && look < (newt ? 7 : 6.4) ? look : null; H.flare = newt && stood > 6 && stood < 10.6 ? stood - 6 : null;
+        const newt = garden.hatched?.family === 'axolotl' && grown(), look = (stood - 24) % 40; H.peek = (bear && grown() || newt || reynard) && stood > 24 && look < (newt ? 7 : 6.4) ? look : null; H.flare = newt && stood > 6 && stood < 10.6 ? stood - 6 : null;
       }
       H.lounge = bear && H.peek == null && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
       // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your
       // fingers he's after, the wiggle is over and he's already leaping (2.05 seconds in: LEAP in felt-fox.js)
-      H.pounce = !fox ? null : h.mode === 'quirk' && h.q.kind === 'pounce' && h.q.phase === 'resolve' ? 2.05 + h.q.t : stood > 6 && stood < 10.6 ? stood - 6 : null;
-      H.swish = fox && stood > 14 && (stood - 14) % 22 < 5.6 ? (stood - 14) % 22 : null;
+      H.pounce = !fox ? null : h.mode === 'quirk' && h.q.kind === 'pounce' && h.q.phase === 'resolve' && !(reynard && !h.q.sprung) ? (reynard ? GATHERED : 2.05) + h.q.t : stood > 6 && stood < 10.6 ? stood - 6 : null;
+      H.swish = fox && stood > 14 && (stood - 14) % 22 < 5.6 && !(reynard && H.peek != null) ? (stood - 14) % 22 : null;
+      if (typeof HOST === 'undefined' || HOST === 'web') { H.tall = play?.tall ?? null; H.spring = !reynard ? null : h.spring ?? (h.landedAt != null && visit.time - h.landedAt < 0.35 ? SPRING.down + visit.time - h.landedAt : null); }
     }
     H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish; H.speed = hatch.speed || 0; H.bounce = H.moving && hatch.hop === 1 ? hatch.bounce || 0 : 0;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0) + hatch.pose.ears);

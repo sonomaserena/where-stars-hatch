@@ -164,8 +164,8 @@ test('or leave it sleeping, and find it grown on the next visit; it waits for yo
   assert.equal(h.mode, 'waiting', 'still asleep until you come');
   assert.deepEqual(g.frame.action, { id: 'wake', label: 'Wake it gently' });
   g.act('wake');
-  ev = run(g, 30);
-  assert.equal(h.mode, 'follow');
+  ev = run(g, 20);
+  assert.equal(h.mode, 'follow');   // (before he first thinks of a game, which a grown fox now does)
   assert.ok(garden.hatched.growth.woke);
   // later visits are ordinary ones
   const next = open(garden);

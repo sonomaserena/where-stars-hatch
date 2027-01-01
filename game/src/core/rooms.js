@@ -8,6 +8,7 @@ import { WALK_SPEED, JOG_SPEED, WALK_RATE, JOG_ON, JOG_OFF, COTTAGE_FRAME } from
 export const PACE_IN = { walk: 1.15, jog: 1.9, trot: 1.75, stairs: 1.15 };
 import { v, basisQuat, clamp } from './math.js';
 import { place } from './mesh.js';
+import { hopArc } from './hops.js';
 
 const RAD = Math.PI / 180, F = COTTAGE_FRAME, BODY = 0.17, WALL = 3.5, L = PLAN.loft;
 export const toWorld = (x, y, z) => place(F, x, PLAN.up + y, z);
@@ -112,7 +113,7 @@ export function createRooms({ fov = 50 } = {}) {
     if (!pet.on) return;
     if (w.bed && !crumbs.length || pet.knit) {      // onto the knit, once it's caught you up, and curled up there
       const want = w.bed && !w.bed.out ? 1 : 0; if (!pet.knit && Math.hypot(pet.x - HOP[0], pet.z - HOP[1]) > 0.06) { const dx = HOP[0] - pet.x, dz = HOP[1] - pet.z, d = Math.hypot(dx, dz), m = Math.min(d, 1.3 * dt); pet.x += dx / d * m; pet.z += dz / d * m; turnPet(dx, dz, dt * 10); pet.speed = 1.3; pet.hopT += dt * 5; pet.bounce = Math.abs(Math.sin(pet.hopT)) * 0.07 * (quiet ? 0.3 : 1); return; }
-      pet.knit = clamp(pet.knit + (want ? dt : -dt) / (quiet ? 0.05 : 0.6), 0, 1); const k = part(pet.knit, 0, 1); pet.x = HOP[0] + (KNIT[0] - HOP[0]) * k; pet.z = HOP[1] + (KNIT[2] - HOP[1]) * k; pet.y = L.deck + KNIT[1] * k; pet.bounce = 0.22 * Math.sin(Math.PI * k); pet.speed = 0; turnPet(pet.knit === 1 ? -0.8 : 0, pet.knit === 1 ? 0.6 : want ? -1 : 1, dt * 5);
+      const arc = pet.grown ? hopArc(0, KNIT[1]) : null; pet.knit = clamp(pet.knit + (want ? dt : -dt) / (quiet ? 0.05 : arc ? arc.long : 0.6), 0, 1); const k = arc ? pet.knit : part(pet.knit, 0, 1); pet.x = HOP[0] + (KNIT[0] - HOP[0]) * k; pet.z = HOP[1] + (KNIT[2] - HOP[1]) * k; pet.y = L.deck + KNIT[1] * k; pet.bounce = arc ? arc.at(pet.knit) - KNIT[1] * k : 0.22 * Math.sin(Math.PI * k); pet.speed = 0; turnPet(pet.knit === 1 ? -0.8 : 0, pet.knit === 1 ? 0.6 : want ? -1 : 1, dt * 5);
       pet.nap = clamp(pet.nap + (want && pet.knit === 1 ? dt : -dt * 3) / 1.4, 0, 1); return;
     }
     if (w.bed) { const t = crumbs[0], d = Math.hypot(t.x - pet.x, t.z - pet.z), m = Math.min(d, 1.8 * dt); if (d < 0.07) crumbs.shift(); else { pet.x += (t.x - pet.x) / d * m; pet.z += (t.z - pet.z) / d * m; pet.y += (t.y - pet.y) * Math.min(1, dt * 12); turnPet(t.x - pet.x, t.z - pet.z, dt * 10); } pet.speed = 1.8; pet.hopT += dt * 5.5; pet.bounce = Math.abs(Math.sin(pet.hopT)) * 0.07 * (quiet ? 0.3 : 1); return; }
@@ -127,7 +128,7 @@ export function createRooms({ fov = 50 } = {}) {
   const R = {
     walker: w, pet, cam, get auto() { return auto; },
     /** In through the front door. with_: whether the little one comes too */
-    enter({ with_ = false, still = false } = {}) { Object.assign(w, { x: 0, z: 2.75, y: 0, floor: 'ground', s: 0, face: [0, -1], speed: 0, gait: 'Walk', clip: 'Idle', rate: 1, loop: true, seat: null, bed: null, off: [0, 0] }); Object.assign(pet, { on: with_, x: 0.35, z: 3.1, y: 0, face: [0, -1], speed: 0, bounce: 0, knit: 0, nap: 0 }); crumbs = []; auto = null; quiet = still; cam.enter(w.x, w.y, w.z); },
+    enter({ with_ = false, still = false, grown = false } = {}) { Object.assign(w, { x: 0, z: 2.75, y: 0, floor: 'ground', s: 0, face: [0, -1], speed: 0, gait: 'Walk', clip: 'Idle', rate: 1, loop: true, seat: null, bed: null, off: [0, 0] }); Object.assign(pet, { grown, on: with_, x: 0.35, z: 3.1, y: 0, face: [0, -1], speed: 0, bounce: 0, knit: 0, nap: 0 }); crumbs = []; auto = null; quiet = still; cam.enter(w.x, w.y, w.z); },
     calm(on) { quiet = on; },
     /** As game.gaze: standing still, you turn to look at the camera (on), or back the way you were facing */
     gaze(on, dt) {
