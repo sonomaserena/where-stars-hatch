@@ -1,0 +1,43 @@
+{
+ "id": "01a2d0ea-f4f7-759a-a37d-c66d4b216ac0",
+ "type": "multi-image-to-3d",
+ "what": "Axolotl Budling (CH-32), whole body in the approved seated pose, six frills, two closed buds, tail straight behind",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 20,
+ "balance": {
+  "before": 1595,
+  "after": 1575
+ },
+ "date": "2027-01-01",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "topology": "triangle",
+  "target_polycount": 200000,
+  "source": "research/google-flow/CH-32-axolotl-budling-uploads/{front,side,back}.png (the corrected CH-32 helper views), prepared by experiments/axolotl-budling/cut_views.py",
+  "images": [
+   {
+    "file": "experiments/axolotl-budling/views/front.png",
+    "sha256": "de6b66b5555c083467a0ddc76bd9e40b79ea88377434616ecea02c9a8b8d6590"
+   },
+   {
+    "file": "experiments/axolotl-budling/views/side.png",
+    "sha256": "f591609e01e4c31ac195765f62a1505fea38cebf3870bae458c8b5c68cbb6669"
+   },
+   {
+    "file": "experiments/axolotl-budling/views/back.png",
+    "sha256": "66afcb2d937e401cefe1baeec8e2109cc1c41974ff412a7466b0930acda2629b"
+   }
+  ]
+ },
+ "output": {
+  "file": "assets/axolotl-budling/meshy/01a2d0ea-f4f7/model.glb.xz",
+  "triangles": 200000,
+  "unpackedBytes": 8296060,
+  "unpackedSha256": "5bf253e58aef44d302b0d3ba3c3074adf72a1a8506dbce7570d88bb9e222df3d"
+ },
+ "transferCheck": "Before spending: Bear's sculpt 01a2d086 was downloaded from Meshy, matched its recorded SHA-256 (22075195...3ed1) and opened in Blender 4.3.2 here.",
+ "rights": "Made on Serena's Meshy Premium plan from her own approved art and its corrected helper pictures (research/meshy.md)."
+}
