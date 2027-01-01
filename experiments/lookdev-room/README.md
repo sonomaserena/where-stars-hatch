@@ -272,6 +272,9 @@ requested only the list and selected studio pages and bundles. Continuous
 software rendering timed out during input. A bounded retry with animation
 frames paused exercised controls and navigation. The owner subsequently approved the reorganised Development Room. Character asset approval remains separate, and no new quantitative iPhone motion report was supplied. Keep loading checks separate from animation timing.
 
+**Fox: Accepted, January 1, 2027.** Serena tested the pinned Fox (`7ee1be4b`) on her iPhone and approves his
+appearance. That supersedes the saved studio's earlier review note. His game review is separate.
+
 ## Development Room · Accepted January 1, 2027
 
 Acceptance criteria from 35fb243c: five sections without a renderer, maps or
