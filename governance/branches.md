@@ -116,6 +116,8 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 
 ## Ongoing ownership
 
+**Unfinished 2.14 B** · `checkpoint/ch01-winter-fit` from `6ef187bd`, Codex to Claude. Work tip `3cecf2fe0149e50a5cd7e928e889b6c4f8fe7565` followed by this register entry. Preserve outside main. Right earflap tie crosses the raised sleeve during a turn after the one permitted correction. See [asset record](../assets/angler/asset-record.json) for reproduction. No deployment or phone test.
+
 The private release workflow (`.github/workflows/deploy.yml`, D-037 in the playable-slice lineage) reached main on December 10, 2026 by a full-history merge of `claude/fox-budling-concept-redesign-ak2d1i`, so main now contains the live build tagged `deployed` and its ancestry guard holds. Pushes to main that change `game/` or the budling models deploy to the private Worker behind the unchanged gate. Before that merge, main's game files equalled that branch's `da08c9a` plus main's own sky, decoration and expression changes, which the merge keeps. The Bunny Budling is accepted, and the remaining budlings are on hold at the founder's request. The remaining closed refs can be cleaned up only after their referenced artifacts and any external dependencies are accounted for and destructive cleanup is authorized.
 
 ## Read-only check
