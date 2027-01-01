@@ -12,7 +12,7 @@ import { tangent, v } from '../game/src/core/math.js';
 import { DOOR, STAIRS } from '../game/src/core/rooms.js';
 import { encode, decode } from '../game/src/core/save.js';
 import { KEEP } from '../game/src/core/timing.js';
-import { stickBudget, watchLeg } from './journey-check.mjs';
+import { stickBudget, watchLeg, exitSettle } from './journey-check.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 execFileSync(process.execPath, ['build.mjs', '--host'], { cwd: 'game', timeout: 180000 });
@@ -48,7 +48,7 @@ async function observe() {
       floor: inside ? w.floor : 'garden', s: w.s, auto: !!rooms.auto,
       p: inside ? [w.x, w.z] : player.w.n, h: inside ? [rooms.pet.x, rooms.pet.z] : hatch.w.n,
       mode: inside ? (rooms.pet.on ? 'together' : 'alone') : hatch.mode,
-      speed: inside ? w.speed : player.speed, petSpeed: hatch.speed,
+      time: game.debug.visit.time, speed: inside ? w.speed : player.speed, petSpeed: hatch.speed,
       yaw: rooms.cam.yaw, heading: cam.heading, action: a.hidden ? null : a.dataset.id,
       fading: document.querySelector('#fade').classList.contains('full'),
       frames: timing.size, memory: R.memory(), copies, fallback: ['body', 'eyes', 'earL', 'earR'].some(k => parts[k].entity.enabled),
@@ -87,7 +87,7 @@ async function until(name, reached, distance = () => Infinity, steer) {
   }
 }
 
-async function walk(name, target, tolerance) {
+async function walk(name, target, tolerance, sample) {
   leg = name;
   const outside = state.floor === 'garden';
   const scene = state.floor;
@@ -99,7 +99,7 @@ async function walk(name, target, tolerance) {
   await page.mouse.move(cx, cy);
   await page.mouse.down();
   try {
-    await until(name, s => distance(s) < tolerance, distance, async ({ p, heading, yaw, floor }) => {
+    await until(name, s => { sample?.(s, false); return distance(s) < tolerance; }, distance, async ({ p, heading, yaw, floor }) => {
       assert.equal(floor, scene);
       let x, y;
       if (outside) {
@@ -188,10 +188,11 @@ try {
   await until('outside', s => s.floor === 'garden' && !s.fading);
   assert.ok(dist(state.p, DOORWAY) < 0.1);
   const from = state.h, outsideBytes = state.memory.pictures + state.memory.shapes;
-  await walk('dock path', COTTAGE.at(0, 12), 0.35);
+  const settled = exitSettle(state.p);
+  await walk('dock path', COTTAGE.at(0, 12), 0.35, settled);
   input = 'released';
-  await until('rejoined', s => s.floor === 'garden' && s.mode === 'follow' && s.speed < 0.05 &&
-    s.petSpeed < 0.05 && dist(from, s.h) > 4 && dist(s.p, s.h) < 1.2);
+  await until('rejoined', s => settled(s, s.floor === 'garden' && s.mode === 'follow' && s.speed < 0.05 &&
+    s.petSpeed < 0.05 && dist(from, s.h) > 4));
   assert.equal(await saveCheck(), identity);
   const timing = await page.evaluate(() => __wsh.timing.recent());
   await observe();

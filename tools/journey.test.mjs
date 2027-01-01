@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stickBudget, watchLeg } from './journey-check.mjs';
+import { stickBudget, watchLeg, exitSettle } from './journey-check.mjs';
 import { groundOK, STAIRS } from '../game/src/core/rooms.js';
 
 test('blocked walker, delayed frames and missing scene change are distinct', () => {
@@ -31,4 +31,23 @@ test('1,500 polls during 12 slow stair frames do not exhaust controls or signal 
   assert.equal(inputs, 12);
   assert.throws(() => send(80), /input budget/);
   assert.equal(watch(150000, 82, 0, true), 'arrived');
+});
+
+test('D-185 recorded exit gaps and signed sides require a stable stop', () => {
+  const p = [0,1,0];
+  function sample(gap, side, time) {
+    const y = Math.cos(gap/15), x = side/15;
+    return {p, h:[x,y,-Math.sqrt(1-y*y-x*x)], time};
+  }
+  const check = exitSettle([0,Math.cos(.1),-Math.sin(.1)]);
+  check(sample(1.410,-1.147,0), false);
+  for (const [gap, side] of [[1.097,-.481],[1.410,1.147],[1.410,-.481],[1.51,-1.147],[1.09,-1]]) {
+    check(sample(gap,side,0),false);
+    assert.equal(check(sample(gap,side,0),true),false);
+    assert.throws(() => check(sample(gap,side,1),true), /out of bounds/);
+  }
+  for (const t of [2,2,2.4]) assert.equal(check(sample(1.410,-1.147,t), true), false);
+  assert.equal(check(sample(1.440,-1.147,2.6),true),false);
+  assert.equal(check(sample(1.410,-1.147,3),true),false);
+  assert.equal(check(sample(1.410,-1.147,3.6),true),true);
 });
