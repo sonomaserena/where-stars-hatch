@@ -7,6 +7,16 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'nearby', title: 'Walking together B', tab: 'Animals',
+  start: cleanChoices({ ...walkingPairs[0], place: 'doorstep', pause: 'investigate', weather: 'dry', evening: 'first', light: 'afternoon' }),
+  steps: [
+    { title: 'Stand still by the cottage for about 20 seconds. Watch the Bunny look around nearby and come back.', patch: { pause: 'investigate' }, place: 'doorstep', play: true },
+    { title: 'Walk away as the Bunny looks around. Does she come along straight away?', patch: { pause: 'investigate' }, place: 'doorstep', play: true },
+    { title: 'Watch her rest. Try Focus, Look here, Hold moment and the timer. Walk on when you’re ready.', patch: { pause: 'rest' }, place: 'doorstep', play: true },
+    { title: 'Compare Stay quietly with Natural under Animals → When you stop. Try each Walk together pair, then Take a look. Try Reduce Motion too.', patch: { pause: 'quiet' }, place: 'doorstep', play: true },
+    { title: 'Walk by the pond, play a game and visit a favourite place. Tell me the animal, age and where anything felt wrong.', patch: { pause: '' }, place: 'dock', play: true },
+  ],
+}, {
   id: 'walking-together', title: 'Walking together', tab: 'Animals', retired: true,
   start: cleanChoices({ ...walkingPairs[0], place: 'dock', weather: 'dry', evening: 'pause', light: 'afternoon' }),
   steps: [
@@ -181,7 +191,7 @@ export const FOLK = {
 };
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
 export const ANIMAL = ['family', 'age', ...LOOKS, ...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : [])];
-export const NATURAL = Object.fromEntries(['hands', 'pose', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
+export const NATURAL = Object.fromEntries(['hands', 'pose', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
 const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
   if (!before) return true;

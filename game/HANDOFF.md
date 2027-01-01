@@ -4,6 +4,18 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.20 — Walking together B
+
+**Partly built · To try on iPhone.** Main from `f8ce40c7`, A accepted. Test room → Walking together B starts a fresh pretend garden. Stand still for about 20 seconds. Animals → Walk together selects any pair. Animals → When you stop returns to the cottage path to replay Take a look, Rest nearby, Stay quietly or Natural. A game, favourite or other authored moment can still take the turn. Try walking away during interest, photographs and Reduce Motion. Report pair, age, route, any slip or lost framing and whether the timing feels right. Keep 2.20 open pending Serena. No 2.21, spending or public release.
+
+### Build learning
+
+- **Timing.** A private visit sequence uses the family, age, favourite and ordered habits. Draw once per cycle so a slow frame cannot buy more chances. Reuse the existing nose dip and turn to the doll for rest. Keep the blend off the shared pose to leave authored moments intact. The first comparison uses a first evening because a later return can start asleep. Keep the permanent selectors after retiring only B’s checklist on approval.
+- **Return.** Prefer a short retraced arc to a second rotating target. A 4 cm stopping tolerance left small offsets on repeated stops. Brake down to a short final checked step and measure the actual arc. See `game/test/nearby.test.js` for the eight pairs, blocked search, idle priority and interruptions.
+- **D-185, separately authorized exit oracle only (`10a0dabe`).** From the approved .65 m back and 1.12 m lateral, nominal gap ≈1.295 m. Allow .18 m arrival with rounding and curvature margin, 1.10–1.49 m and signed lateral −1.32 to −.92 m against final travel. Judge the first half-second with both centres within 1 cm, independent of facing and repeated polls. The [A traces](#220--walking-together-a) clear the unchanged 4 m travel requirement. The old 1.097/−.481 fails and A’s 1.410/−1.147 passes. No route, stall, time, save or memory criteria changed. `node --test tools/journey.test.mjs` passed four tests. Full D-185 journey deliberately unrun and unqualified.
+
+**Verification.** Build `game-a4ab3a75bb`, standalone 15,226,625 bytes, 1,550,591 free under 16 MiB. `node .claude/hooks/check-changes.mjs` passed changed script syntax then timed out at 120 seconds. Same 49 files passed directly, 555/555 in 174 seconds (from the pending diff, `node .claude/hooks/check-changes.mjs --list > /tmp/list`, then from game/ `node --test --test-reporter=spec --test-concurrency=2 $(cat /tmp/list)`). Isolated synthetic A exit replay passed the signed settle at tick 405, 8.504 m travel and 1.410 m gap. One local hosted Chromium comparison at 390 × 664 with the pretend Bunny Hatchling, simulated 30 Hz updates from B’s first step then Stay quietly at the same place. The five-step guide and four choices loaded. Search → approach → dwell → return travelled .800 m out, peaked at 1.749 m from the doll and returned to the starting point. Quiet stayed planted. Both ended in follow with no reported game errors. No device timing or iPhone acceptance inferred.
+
 ## 2.20 — Walking together A
 
 **Partly built · A accepted on iPhone, January 1, 2027.** Serena tested the live private build at `15f83037` and said: “Checkpoint A is done and I did the checklist in test room and they all clear, I approve.” Retire only Walking together A's checklist, keeping the scenario, steps and Animals → Walk together comparisons. Main from `77746697` after the private 2.12 deployment. [Packet](../design/build-packets/2.20-walking-together.md). Only ordinary outdoor follow changes. No B, Bloom, new art, save fields, rig edits or game timing changes. The accepted Test room → Walking together checklist started a fresh pretend garden. Animals → Walk together returns any of the eight pairs to the dock in Play. Try the path, jetty, reversal, both faces, focus and Look here, timer and held moment, Look Closer, cottage and Reduce Motion. Reopen an existing garden and check age and pages. Report pair, route and any slip, snap, lost framing or hitch. Founder acceptance is complete; instrumented iPhone performance remains unmeasured. No specific visual or functional issue was reported, so do not reopen A for desktop-only caveats.
@@ -18,7 +30,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **D-185 boundary.** Same synthetic Bunny Hatchling exit on `77746697` and A, both follow and both speeds zero. Displacement 8.235 → 8.504 m, centre gap 1.097 → 1.410 m, signed lateral −.481 → −1.147 m. The old <1.2 m oracle conflicts with this spacing. Journey files untouched and journey not run. Separate test-change approval required for migration. Keep the travel, stall, timing, save and memory requirements.
 
-**Next:** Checkpoint B is a separate assignment: bounded personality-led investigation, rest and natural return while the doll is stationary. Preserve accepted A travel spacing, scene and photography ownership. See the updated packet's B prompt for the narrow D-185 migration scope requiring explicit authorization. No 2.21 yet.
+**Next:** See [B above](#220--walking-together-b) for the current review and limited D-185 authorization.
 
 ## 2.12 — Standalone packaging
 

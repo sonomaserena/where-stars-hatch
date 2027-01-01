@@ -135,6 +135,11 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
           [String(i), CHOICES.family[1].find(([k]) => k === family)[1] + ' · ' + CHOICES.age[1].find(([k]) => k === age)[1]])], '', i => {
           if (i !== '') { stop(); lens('Play'); change(walkingPairs[i], 'dock', hide); }
         })));
+        if (HOST === 'web' && ['hatchling','budling'].includes(now.age)) panel.append(row(el('strong', title('pause')),
+          choose(title('pause'), [['replay', 'Compare…'], ...CHOICES.pause[1]], 'replay', pause => {
+            if (pause === 'replay') return;
+            stop(); lens('Play'); change({ pause, mood: '', move: '', pose: '' }, 'doorstep', hide);
+          })));
         if (HOST === 'web' && now.age === 'hatchling') {
           panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
             stop(); lens('Play'); change({rug, mood:'', move:'', pose:''}, 'cottage', hide);

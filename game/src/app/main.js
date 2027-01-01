@@ -459,7 +459,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = familyOf(garden);
-  game = createGame({ garden, canPlant, trialPlanting: TRY?.planting,
+  game = createGame({ garden, canPlant, trialPlanting: TRY?.planting, trialPause: TRY?.pause,
     reducedMotion: reduced(), season: SEASON, weather: '', ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button, angler: TRY.angler, gardener: TRY.gardener, juniper: TRY.juniper, hour: HOUR[TRY.light], frog: TRY.frog, talk: TRY.talk, nest: TRY.nest, marmalade: TRY.marmalade, weather: TRY.weather || (TRY.bird || TRY.place === 'hill' ? 'dry' : '') } : {}) });
   if (parts.cottage) game.rooms.open = true;
   if (TRY) setTheLight();
@@ -669,7 +669,7 @@ function showNight(e) {
   const fam = parts.creatureFamily, next = fam && parts.creatureStage === 'hatchling' && modelFor(fam, 'budling').stage === 'budling'
     ? ownModel(fam, 'budling').catch(err => { errors.push('budling: ' + (err.message || err)); return null; }) : null;
   setTimeout(async () => {
-    game = createGame({ garden, canPlant, trialPlanting: TRY?.planting,
+    game = createGame({ garden, canPlant, trialPlanting: TRY?.planting, trialPause: TRY?.pause,
       reducedMotion: reduced(), season: SEASON, morning: true, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime() + 864e5 } : {}) });
     heldLight = false;
     lastAction = ''; lastSky = ''; parts.birdSeen = false; parts.carry = 0;

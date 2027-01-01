@@ -49,6 +49,7 @@ export const CHOICES = {
   hands: ['Your hands', [['', 'Whatever the moment brings'], ['open', 'Open and empty'], ['hold', 'Holding an apple'], ['repeat', 'Closing and letting go, over and over']]],
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
+  pause: ['When you stop', [['', 'Natural'], ['investigate', 'Take a look'], ['rest', 'Rest nearby'], ['quiet', 'Stay quietly']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
   move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Settling down where it is'], ['pounce', 'Pouncing'], ['swish', 'Sweeping its tail'], ...(typeof HOST === 'undefined' || HOST === 'web' ? [['peek', 'Looking back at its buds'], ['carry', 'Up, with something to carry'], ['tall', 'Stepping high'], ['twitch', 'Flicking its ears'], ['flare', 'Spreading its frills'], ['paddle', 'Paddling in place, by the dock']] : [])]],
   coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
@@ -97,7 +98,7 @@ export const LOOKS = ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail'
 export const GROUPS = [
   ['Where and when', ['place', 'season', 'weather', 'light', 'clock', 'moon', 'evening']],
   ['You', ['skin', 'hair', 'haircolour', 'outfit', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['brow', 'freckles', 'beautyMark', 'dressing'] : []), 'pose', 'hands']],
-  ['The little one', ['family', 'age', 'mood', 'move', 'arrive', 'pages', 'habit']],
+  ['The little one', ['family', 'age', 'mood', 'move', 'pause', 'arrive', 'pages', 'habit']],
   ['How it looks', LOOKS],
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The orchard', ['juniper', 'juniperface']],
