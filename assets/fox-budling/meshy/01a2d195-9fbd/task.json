@@ -1,0 +1,47 @@
+{
+ "id": "01a2d195-9fbd-75ac-a821-787246858820",
+ "type": "multi-image-to-3d",
+ "what": "Fox Budling (CH-34), whole body in the approved seated pose, two folded buds, layered ruff, brush straight behind",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 20,
+ "balance": {
+  "before": 1575,
+  "after": 1555
+ },
+ "date": "2027-01-01",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "topology": "triangle",
+  "target_polycount": 200000,
+  "source": "concept-art/companions/CH-34-turnaround-r01.png, cut by experiments/fox-budling/cut_views.py",
+  "images": [
+   {
+    "file": "experiments/fox-budling/views/front.png",
+    "sha256": "3dd1908f15d382cee58598f6ecb4f7501c8293337f68c130cfb6a85aa37881d4"
+   },
+   {
+    "file": "experiments/fox-budling/views/threequarter.png",
+    "sha256": "cc35ffb2567ec896e6009fc8185eb1e140e8255d9df65fdd0f0ab040340975bd"
+   },
+   {
+    "file": "experiments/fox-budling/views/side.png",
+    "sha256": "c6a36b1a8cca2f35a35bc4ca363823c8befc487647378b42bb7ec48d907097e5"
+   },
+   {
+    "file": "experiments/fox-budling/views/back.png",
+    "sha256": "6a9868ab710dddcd6a65a7f503c25049d9a278ae50053f45b74f2f81e151f7a5"
+   }
+  ]
+ },
+ "output": {
+  "file": "assets/fox-budling/meshy/01a2d195-9fbd/model.glb.xz",
+  "triangles": 200000,
+  "unpackedBytes": 8276716,
+  "unpackedSha256": "4700496f632ea945a099af5303b87df3c81d820ab27b62d3f46d21124178c10c"
+ },
+ "transferCheck": "Before spending: the Axolotl's sculpt 01a2d0ea was downloaded from Meshy, matched its recorded SHA-256 (5bf253e5...2df3d) and imported into Blender 4.3.2 here.",
+ "rights": "Made on Serena's Meshy Premium plan from her own approved art (research/meshy.md)."
+}
