@@ -21,5 +21,10 @@
     "branch": "claude/gracious-ride-9nt9o9", "commit": "94f7f99790c1acfa89adeffbcd56e38e20d8ab04",
     "studio": "experiments/bunny-budling", "model": "bunny-budling.glb",
     "voice": "assets/hearthspeech/bunny.mp3"
+  },
+  {
+    "id": "carrying", "name": "Carrying them", "status": "Ready for review",
+    "branch": "claude/sharp-pasteur-dtch0h", "commit": "a66dc2e2c6927f57fe8c2186de41362ee06d5dca",
+    "studio": "experiments/carrying", "kit": "carrying"
   }
 ]
