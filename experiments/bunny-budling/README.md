@@ -2,7 +2,7 @@
 
 The pearl-cream lop a year on (CH-28), built for phase 2.12 from [packet 04](../../design/build-packets/2.12-04-bunny-budling.md), following the accepted [Bear](../bear-budling/README.md), [Axolotl](../axolotl-budling/README.md) and [Fox](../fox-budling/README.md).
 
-**Where she stands: accepted by Serena in the studio, January 1, 2027.** She tested her in the Development Room on her iPhone and approves her, at `94f7f997`. That covers her shape, felt, face, lop ears, pom, longer tails and two closed buds; keep all of them. She is in the private game, accepted there the same day except for her hop, which is corrected and **to try** ([handoff](../../game/HANDOFF.md#212--the-grown-bunny)). What the studio shows is not what the game adds: her two people's colours, her pace, her pounce and her place on a sloping lawn.
+**Where she stands: accepted by Serena in the studio, January 1, 2027.** She tested her in the Development Room on her iPhone and approves her, at `94f7f997`. That covers her shape, felt, face, lop ears, pom, longer tails and two closed buds; keep all of them. She is in the private game, fully accepted there the same day after Serena retested the corrected hop at deployed `d572d7db` ([handoff](../../game/HANDOFF.md#212--the-grown-bunny)). What the studio shows is not what the game adds: her two people's colours, her pace, her pounce and her place on a sloping lawn.
 
 ![The approved sheet above this bunny](../../assets/bunny-budling/studio-comparison.jpg)
 

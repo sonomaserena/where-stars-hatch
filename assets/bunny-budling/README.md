@@ -1,6 +1,6 @@
 # Bunny Budling (CH-28)
 
-Working masters for the Bunny Budling. **Accepted by Serena in the studio on her iPhone, January 1, 2027. Accepted in the private game the same day, except her hop, which is corrected and to try** ([handoff](../../game/HANDOFF.md#212--the-grown-bunny)). How she was made, what was checked and how to continue are in [the studio record](../../experiments/bunny-budling/README.md).
+Working masters for the Bunny Budling. **Accepted by Serena in the studio on her iPhone, January 1, 2027. Accepted in the private game the same day, including her corrected hop at deployed `d572d7db` after Serena retested it** ([handoff](../../game/HANDOFF.md#212--the-grown-bunny)). How she was made, what was checked and how to continue are in [the studio record](../../experiments/bunny-budling/README.md).
 
 - `meshy/01a2d1ff-e9ac/`: the one sculpt, as it came (`model.glb.xz`), and its record.
 - `bunny-budling-master.blend`: the editable, rigged master in quads, with a limbs-parted copy and the sculpt thinned for reference.

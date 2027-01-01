@@ -32,12 +32,16 @@ test('accepted dressing keeps the permanent scenario and comparisons rather than
   assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
 });
 
-test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back, the Angler’s day and winter, and the Bear, Axolotl and Fox Budlings are absent from active checklist launch menus', () => {
-  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day', 'angler-winter', 'bear-budling', 'axolotl-budling', 'fox-budling']) {
+test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back, the Angler’s day and winter, and all four Budlings are absent from active checklist launch menus', () => {
+  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day', 'angler-winter', 'bear-budling', 'axolotl-budling', 'fox-budling', 'bunny-budling', 'bunny-budling-first']) {
     assert.equal(FEATURES.find(f => f.id === id)?.retired, true);
     assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
   }
   assert.deepEqual(ACTIVE_FEATURES, FEATURES.filter(f => !f.retired));
+  const bunny = FEATURES.find(f => f.id === 'bunny-budling');
+  assert.equal(bunny.start.family + bunny.start.age + bunny.tab, 'bunnybudlingAnimals'); assert.equal(bunny.steps.length, 3);
+  const bunnyFirst = FEATURES.find(f => f.id === 'bunny-budling-first');
+  assert.equal(bunnyFirst.start.family + bunnyFirst.start.age + bunnyFirst.tab, 'bunnybudlingAnimals'); assert.equal(bunnyFirst.steps.length, 6);
   const fox = FEATURES.find(f => f.id === 'fox-budling');   // accepted, with its scenario retained
   assert.equal(fox.start.family + fox.start.age + fox.tab, 'foxbudlingAnimals'); assert.equal(fox.steps.length, 6);
   const newt = FEATURES.find(f => f.id === 'axolotl-budling');   // accepted, with its scenario retained

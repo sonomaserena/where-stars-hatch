@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'bunny-budling', title: 'The grown Bunny', tab: 'Animals',
+  id: 'bunny-budling', title: 'The grown Bunny', tab: 'Animals', retired: true,
   start: cleanChoices({ family: 'bunny', age: 'budling', place: 'hill', weather: 'dry', light: 'afternoon', evening: 'pause', coatA: 'fire', coatB: 'water' }),
   steps: [
     { title: 'Only her hop is new. Walk slowly, then run. Does she gather, push off with both hind feet, and land on her front paws first? Is it a bunny’s hop now?', patch: {}, place: 'hill', play: true },
@@ -15,7 +15,7 @@ export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
     { title: 'Here she is as a Hatchling. Walk and run again, then go back to Budling under Age. Do they move like the same bunny?', patch: { age: 'hatchling' }, place: 'hill', play: true },
   ],
 }, {
-  id: 'bunny-budling-first', title: 'The grown Bunny, the first time', tab: 'Animals', retired: true,   // accepted January 1, 2027, all but the third step
+  id: 'bunny-budling-first', title: 'The grown Bunny, the first time', tab: 'Animals', retired: true,   // initial phone review January 1, 2027; third step accepted after hop correction
   start: cleanChoices({ family: 'bunny', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause', coatA: 'fire', coatB: 'water' }),
   steps: [
     { title: 'Go close. Is this the Bunny you approved? Look at her face, her long ears and their plaited edge, her pom-pom and her two leaf buds.', patch: {}, view: 'Animal' },
