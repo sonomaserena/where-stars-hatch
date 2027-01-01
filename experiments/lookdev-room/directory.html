@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Where Stars Hatch · Development Room</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff3df;color:#4a3f5c;font:1rem/1.45 ui-rounded,system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:1.25rem 4vw 3rem}
+header{text-align:center;margin-bottom:1.25rem}
+img{display:block;width:min(100%,21rem);height:auto;margin:auto;border-radius:1rem}
+h1{font:normal 1.35rem Georgia,serif;margin:.65rem 0}
+details{background:#fffbf4;border:1px solid #d9cbd3;border-left:5px solid var(--trim);border-radius:1rem;margin:.65rem 0}
+summary{cursor:pointer;list-style:none;padding:.9rem 1rem;font:bold 1.16rem Georgia,serif}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;margin-top:-1.8rem}
+[open] summary:after{content:'−'}
+small{display:block;font:normal .88rem/1.4 system-ui;margin:.28rem 1rem 0 0}
+a,p{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.85rem 1rem;border-top:1px dashed #a99bc9;color:inherit;margin:0;text-underline-offset:3px}
+a small{margin:0;text-align:right}
+:focus-visible{outline:3px solid #34365f;outline-offset:2px}
+a:hover,summary:hover{background:#e8e4f5;border-radius:.85rem}
+</style>
+<main>
+<header><h1><img src="title.jpg" width="900" height="480" alt="Where Stars Hatch">Development Room</h1></header>
+<!--sections-->
+</main>
+<script>
+const query = new URLSearchParams(location.search)
+if (query.has('way') || query.has('view')) location.replace('stage'+location.search)
+else if (!location.pathname.startsWith('/g/')) {
+  // Only the gated response contains companion names, routes or decisions.
+  fetch('characters/list.json').then(r => r.json()).then(groups => {
+    for (const [id, html] of Object.entries(groups)) {
+      if (!html) continue
+      const section = document.getElementById(id)
+      section.querySelector('p')?.remove()
+      section.insertAdjacentHTML('beforeend', html)
+    }
+  }).catch(() => {
+    document.getElementById('people').insertAdjacentHTML('beforeend','<a href="characters/">Characters</a>')
+  })
+}
+</script>
+</html>

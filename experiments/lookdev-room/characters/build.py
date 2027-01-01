@@ -43,7 +43,7 @@ for entry in json.loads(Path('catalog.json').read_text()):
     marker = '<script type="module">/*BUNDLE*/</script>'
     if marker not in page:
         raise ValueError('Missing studio module slot in ' + studio)
-    back = '<a href="../" style="position:fixed;top:12px;left:12px;padding:12px;color:inherit;background:#fff9efeb;border-radius:24px">‹ Characters</a>'
+    back = '<a href="../" style="position:fixed;top:12px;left:12px;padding:12px;color:inherit;background:#fff9efeb;border-radius:24px">‹ Characters · ' + escape(entry['status']) + '</a>'
     (dest / 'index.html').write_text(page.replace(marker, back + '<script type="module" src="studio.js"></script>'))
     links.append(f'<a href="{slug}/">{escape(entry["name"])}<small>{escape(entry["status"])}</small></a>')
 (out / 'index.html').write_text(Path('index.html').read_text().replace('<!--studios-->', '\n'.join(links)))

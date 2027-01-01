@@ -8,11 +8,12 @@ export NODE_PATH=${NODE_PATH:-$PWD/$R/game/node_modules}
 "$NODE_PATH/.bin/esbuild" main.js --bundle ${MIN---minify} --format=esm --target=safari15.4 --supported:top-level-await=true --outfile=dist/b.js --log-level=warning
 
 printf "test.html\nbake.html\n" > dist/.assetsignore
-python3 -c "h=open('page.html').read();open('dist/index.html','w').write(h);open('dist/test.html','w').write(h.replace('/*TEST*/','window.__TEST=1'))"
 
 bash moon-garden/check.sh
 bash moon-garden/build.sh
 bash gardener/build.sh
 bash juniper/build.sh
 (cd characters && npm ci --ignore-scripts --no-audit --no-fund && python3 build.py)
-node --test characters/preview.test.mjs
+convert "$R/concept-art/branding/BRD-001-wordmark-r01.png" -crop 900x480+510+126 +repage -resize 600 -strip -quality 82 dist/title.jpg
+python3 directory.py
+node --test characters/preview.test.mjs directory.test.mjs

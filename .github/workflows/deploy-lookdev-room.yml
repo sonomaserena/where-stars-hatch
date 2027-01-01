@@ -30,6 +30,12 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: game/package-lock.json
+      - name: Ensure the BRD-001 sheet can be cropped for the directory
+        run: |
+          if ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends imagemagick
+          fi
       - name: Test and build
         run: |
           (cd game && npm ci --no-audit --no-fund)

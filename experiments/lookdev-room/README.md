@@ -1,4 +1,4 @@
-# The look-dev room
+# Where Stars Hatch · Development Room
 
 Choose **Moon Garden** for the [LM-01 Round 1 review and performance notes](moon-garden/README.md). The garden loads separately under the same room lock.
 
@@ -226,7 +226,7 @@ Its private page is `wsh-lookdev-room` on Cloudflare, published with Serena's OK
 
 ## Characters · To try
 
-Serena can use **Characters** beside **The Gardener** or bookmark
+Serena can open **Characters** → **All character studios** or bookmark
 `/characters/` after opening her usual private link. The static list fetches
 no models. Each Budling loads its own studio.js with the original model and
 optional voice embedded. Drag, pinch or scroll, tap to pat, swipe the face row,
@@ -259,7 +259,7 @@ older standalone deployments are unchanged.
    `node check.mjs`, `node --test gate.test.mjs` and `bash build.sh`
    (includes built-file tests). For a studio-only rebuild use
    `(cd characters && npm ci --ignore-scripts && python3 build.py)`
-   then `node --test characters/preview.test.mjs`. Check the phone layout,
+   then `python3 directory.py && node --test characters/preview.test.mjs`. Check the phone layout,
    requests and controls. Push only lookdev-pbr. Verify the existing Deploy
    the look-dev room run, anonymous 404s and owner review. No guest grant
    without Serena's direction. Revert the room change to restore 28614b70
@@ -270,3 +270,30 @@ requested only the list and selected studio pages and bundles. Continuous
 software rendering timed out during input. A bounded retry with animation
 frames paused exercised controls and navigation. Motion and iPhone feel are
 for Serena to review. Keep loading checks separate from animation timing.
+
+## Development Room · To try
+
+Acceptance criteria from 35fb243c: five sections without a renderer, maps or
+models at entry. Only documented pending previews in review. Each link opens
+a named stage with status, touch controls and a way back. Preserve ?way=1/2,
+the separate studios and the owner-only Characters boundary, including assets.
+Stop at Serena's iPhone review. No integration or new candidates.
+
+The directory build uses ImageMagick to extract the existing BRD-001 title
+panel. Run the full build first. The catalogue in directory.py incorporates
+characters/catalog.json, projecting restricted rows only under characters/.
+Keep decisions on the record, never infer them from publication. Check main
+at 5f9023ca, especially D-134, D-144, D-146 and D-150, before using older
+round notes here. The initial queue is empty. Everything is in Places &
+scenery. Each shared view uses stage?view=ID. The renderer still shares its
+base scene and doll diagnostics after selection. Local static servers must
+resolve /stage to stage.html like Worker Assets does.
+
+Library check, six gate tests and five built-file tests passed. At 390 × 844
+Chromium requested only HTML and the 59 KB title for guests, plus the gated
+list for the owner. The directory and character index navigated without a
+renderer. Keep the gate tests separate from mobile route simulation.
+Rollback by reverting this pass on lookdev-pbr to restore 35fb243c.
+A Winter tap timed out at 1× under software drawing. One retry at 0.5× with
+a longer timeout confirmed the snowy tree, selected season and Back with no
+page errors. Real iPhone motion and comfort remain unverified.
