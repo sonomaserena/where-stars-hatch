@@ -409,7 +409,7 @@ async function begin(g) {
   const himself = Promise.all([anglerReady, starts === 'dock' ? null : pictured]).then(async ([files]) => {
     if (!files) { parts.due.angler = false; return; }
     try {
-      const him = await R.loadResident(files, { name: 'The Angler', sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
+      const him = await R.loadResident(files, { name: 'The Angler', winter: HOST === 'web' && SEASON === 'winter' ? await fetchFile('angler-winter').catch(err => { console.error(err); return null; }) : null, sits: true, once: ['Sit', 'Greeting', 'Lift', 'MakeRoom', 'Brim'],
         looks: { hair2: { glow: [0.07, 0.032, 0.013], hollow: [0.30, 0.18, 0.10] }, hair: { glow: [0.40, 0.33, 0.22], hollow: [0.42, 0.28, 0.15] }, knit: { glow: [0.22, 0.20, 0.13], hollow: [0.22, 0.19, 0.10] } } });
       const made = rodMeshes(files.rod), old = [parts.rod, parts.float]; parts.rod = R.node(made.Rod, 'prop'); parts.float = R.node(made.Cork, 'prop'); for (const n of old) n.show(false);
       parts.dangle = R.node(lineMesh(), 'prop'); parts.dangle.show(false); R.stage.include(him); parts.angler = him; parts.rodDown = null; him.warm(); mark('anglerReady'); await lightShadows().catch(console.error);
@@ -1087,7 +1087,9 @@ function drawAngler(f, dt) {
   const P = parts, A = f.angler, him = P.angler, lively = !reduced(); for (const n of [P.rod, P.line, P.float]) n.show(A.show && A.fishing);
   if (!A.show) { P.rodDown = null; P.dangle.show(false); return; }
   const fresh = P.rodDown == null, timed = A.clip === 'MakeRoom' || A.clip === 'Lift', fishing = A.clip === 'Lift' ? 0.3 : 0.5;
-  him.play(A.clip, 1, A.clip === 'Sit' ? 0.9995 : timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
+  const lap = HOST === 'web' && him.lapLine && A.lap;
+  if (lap) { const c = lively || lap.held || lap.clip === 'LapRoom' ? lap.clip : 'LapRest'; him.play(c, 1, lap.at / him.durations[c] % 1, fresh ? 0 : 0.6); him.lapLine(true); }
+  else him.play(A.clip, 1, A.clip === 'Sit' ? 0.9995 : timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
   him.live(dt, { lively, act: photoAct('angler', A, { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw || (HOST === 'web' && P.lookAngler && !photo?.on ? P.lookAngler * clamp(glance(A, f.player.pos)*57.3,-30,30) : 0) }) });
   if (!A.fishing) { P.rodDown = 0; P.dangle.show(false); return; }
   const want = A.clip === 'Button' ? 1 : 0; P.rodDown = fresh ? want : P.rodDown + clamp(want - P.rodDown, -dt * 2.2, dt * 2.2);
@@ -1316,11 +1318,11 @@ function birdsongStage(dt) {
   spotCamera(P.button?.entity.enabled ? { at: 0.505, tall: 0.535, out: 0.12 } : { at: 0.47, tall: 0.45, out: 0.12 }, floor, P.button?.entity.enabled ? [P.bird, P.button] : [P.bird], dt);
 }
 // The Angler on the same rug, up on his feet for once. Tap him and he touches his hat brim, or waves
-const NODS = ['Brim', 'Greeting'];
+const NODS = ['Brim', 'Greeting'], MITTENS = ['Wave'];      // no brim to touch in winter, and the wave goes wide of the earflap
 function anglerStage(dt) {
-  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), him = P.angler, a = spot.t - (spot.tapped ?? -9), nod = NODS[(spot.taps || 0) % NODS.length], busy = a < him.durations[nod];
-  P.creature?.show(false); P.button?.show(false); P.pebble?.show(false); him.show(true); him.size(SMALL);
-  if (busy && !still) him.play(nod, 1, a / him.durations[nod], 0.25); else him.play('Idle', still ? 0 : 1, null, 0.4);
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), him = P.angler, a = spot.t - (spot.tapped ?? -9), nods = HOST === 'web' && him.lapLine ? MITTENS : NODS, nod = nods[(spot.taps || 0) % nods.length], busy = a < him.durations[nod];
+  P.creature?.show(false); P.button?.show(false); P.pebble?.show(false); him.show(true); him.size(SMALL); if (HOST === 'web') him.lapLine?.(false);
+  if (busy && !still) him.play(nod, 1, a / him.durations[nod], 0.25); else him.play('Idle', still ? 0 : 1, null, HOST === 'web' && still && him.lapLine ? 0 : 0.4);      // held still, a fade never finishes, and he'd keep the shape of the bench
   him.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
   him.live(dt, { lively: !still, act: birdPose({ face: busy ? 'glad' : 'neutral', t: spot.t }, { lively: !still }) });
   spotCamera({ at: 0.40, tall: 0.40, out: 0.12 }, floor, [him], dt);
@@ -1369,9 +1371,9 @@ function playerNotes() {
     <dl>${[['Hair', PLAYER.hair[parts.player.style]], PLAYER.look[0], ...PLAYER.clothes[parts.player.dressed || 'default'], ...PLAYER.look.slice(1), ...(parts.player.jamEnabled ? [PLAYER.jam] : [])].map(([t, d]) => `<dt>${esc(t)}</dt><dd><p>${esc(d)}</p></dd>`).join('')}</dl>`;
 }
 function anglerNotes() {
-  const N = ANGLER.notes, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
+  const N = ANGLER.notes, cold = HOST === 'web' && parts.angler?.lapLine && N.winter, h = garden.angler.heard, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(ANGLER.name)}</h2><p class="sub">${esc(N.sub)}</p>
-    <dl>${row('Usual place', N.place)}${row('Right now', N.now[lastFrame?.angler?.clip] || N.now.Fish)}${row('To look at', N.look)}${row('Likes', N.likes)}${h.hat ? row('The hat', N.hat) : ''}${h.tune ? row('The tune', N.tune) : ''}</dl>`;
+    <dl>${row('Usual place', N.place)}${row('Right now', cold && lastFrame?.angler?.clip === 'Sit' ? cold.lap : N.now[lastFrame?.angler?.clip] || N.now.Fish)}${row('To look at', cold ? cold.look : N.look)}${row('Likes', N.likes)}${h.hat ? row('The hat', N.hat) : ''}${h.tune ? row('The tune', N.tune) : ''}</dl>`;
 }
 function birdsongNotes() {
   const N = BIRDSONG.notes, B = lastFrame?.birdsong || {}, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;

@@ -236,7 +236,9 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
     sewn.fluff.setParameter('uTone', next.map((x, i) => (x + pale[i]) / 2));
     hand.setParameter('uTone', next);
   }
-  return { step, blush, retint, get thread() { return thread; }, get coverage() { return { triangles: idx.length / 3, strands: fur.instancingCount }; },
+  // their hands drawn back into the wrists, under mittens. The wool still grows in the same places, so the face doesn't change
+  const tuck = HOST === 'web' ? hands => { for (const u of used) for (const wrist in hands) if (hands[wrist].includes(u.node.name)) { u.node = sk0.bones.find(b => b.name === wrist); u.ibp.setScale(1e-3, 1e-3, 1e-3); } } : null;
+  return { step, blush, retint, tuck, get thread() { return thread; }, get coverage() { return { triangles: idx.length / 3, strands: fur.instancingCount }; },
     dispose() { each.vb.destroy(); for (const m of mats) m.destroy(); }, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
 }
 

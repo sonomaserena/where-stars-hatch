@@ -56,6 +56,10 @@ export const ANGLER = {
     hat: '“Caught this hat once. Still fits.”',
     tune: '“That little bit I hum is mine.”',
     now: { Sit: 'Resting on the bench.', Fish: 'Watching the float.', Lift: 'Lifting the tip of the rod, just to see.', MakeRoom: 'Shifting along to make room.', Button: '“Working a loop out of my sleeve. You can see how well it’s going.”' },
+    winter: typeof HOST === 'undefined' || HOST === 'web' ? {
+      look: 'A knitted hat with flaps over the ears and a bobble on top, and brown curls coming out from under it. The mittens match the scarf. The straw hat has the winter off.',
+      lap: 'Sorting out a length of line, a bit at a time.',
+    } : null,
   },
   // volunteered once, on a later visit after the tune's ending (Volume I, D)
   breathe: 'Took two notes out. I can breathe now.',

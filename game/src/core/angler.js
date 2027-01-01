@@ -6,6 +6,7 @@ import { readGlb } from './creatures.js';
 import { RADIUS } from './world.js';
 import { EVENING } from './sky.js';
 import { DARK } from './juniper.js';
+import { ROUND } from './lap-line.js';
 
 // Morning is a separate sky blend over the afternoon clock. Packing ends fishing
 // immediately, even when company keeps him on the bench a little longer.
@@ -39,6 +40,15 @@ export function heldMoment(name, t) {
   const clip = HELD[name]; if (!clip) return null;
   const long = clip === 'MakeRoom' ? ROOM.seconds : clip === 'Lift' ? LIFT : 0, at = long ? t % (long + 2.5) : 0;
   return !long || at < long ? { clip, at } : { clip: 'Fish', at: 0, moved: clip === 'MakeRoom' };
+}
+// In winter there's no fishing. He has a length of line in his lap to see to, in a slow round: rest, gather, guide, lay it down, look up
+// (experiments/resident-rigs/angler_winter.py, `beats`). A beat can be held still in the Test room.
+export const LAP_BEATS = { lapRest: 0.6, lapGather: 2.1, lapGuide: 4.9, lapLay: 6.6, lapUp: 9.5 };
+// clip, at: what he'd be doing anyway. t: seconds into the round. heeding: somebody has his attention, and his hands wait on his knees
+export function lapMoment({ clip, at, t, heeding, held = '' }) {
+  if (clip === 'MakeRoom') return { clip: 'LapRoom', at };
+  if (heeding) return { clip: 'LapRest', at: 0 };
+  return held in LAP_BEATS ? { clip: 'Lap', at: LAP_BEATS[held], held: true } : { clip: 'Lap', at: t % ROUND };
 }
 // what he's doing now. room: seconds since he began making room, or null. lift: seconds into raising the tip, or null
 export function anglerClip({ room = null, lift = null, snagged = false }) {

@@ -1,4 +1,5 @@
 import { startWorker } from '../app/landscape.js';
+import { wintry } from './angler-winter.js';
 import { lightShade } from './shade.js';
 import { preparePlayer, warmResident } from './prepare-player.js';
 import { wearHair, dyeHair, swayHair } from './player-hair.js';
@@ -413,7 +414,7 @@ export function createRenderer(canvas, { lost } = {}) {
     // poses: how they're held for a gesture (core/props.js). tone: their skin, from "skin" in their character file. looks: any
     // cloth of theirs that catches the light its own way, from the same file. rose: where their cheeks are, if their blush can deepen. once: clips that play through and stop. dye: a cloth's colour, nudged for the garden's light. fur: how much wool their skin grows, against the usual. calm: whether motion is reduced, for hair that swings. sits: they
     // never leave their seat, so the game does all the sliding along it
-    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], baseTone, lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false, wardrobe = null }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat, hair }, { name, tone, hairDye = null, rose = null, looks, armsIn = 0, free = [], baseTone, lap = null, poses = {}, once = ['Sit', 'Greeting'], sits = false, strides = [], dye = {}, fur = 1, calm = () => false, wardrobe = null, winter = null }) {
       if (!decoderStarted) {
         wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
         decoderStarted = true;
@@ -443,8 +444,10 @@ export function createRenderer(canvas, { lost } = {}) {
       holder.addChild(e); app.root.addChild(holder);
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
       const skin = feltSkin(app, e, { tone, camera, fibres: Math.round(FIBRES * fur), baked, hats: hat ? [hat] : [], rose });
+      let cold = null;      // the Angler's winter things, if it's winter and they fit
+      if (HOST === 'web' && winter) { let things; try { things = await loadAsset('container', winter, 'model/gltf-binary', name + ' winter.glb'); cold = wintry(app, e, things.resource, { wool, grain: weave, skin, material, durations }); } catch (error) { console.error(error); if (things) release(things); } }
       if (hair) app.on('update', dt => { passed += dt; });
-      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); doll.outfit?.()?.patch?.step(light); });
+      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); cold?.place(); doll.outfit?.()?.patch?.step(light); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       let shades = [];      // light shapes for their shadow (D-171), once somebody hands them over
@@ -470,6 +473,7 @@ export function createRenderer(canvas, { lost } = {}) {
         if (acts && act) { acts.move(act, dt, lid, fresh || !lively); if (rose) skin.blush(acts.now.rose || 0); } else who.blink(lid);
       };
       doll.retint = skin.retint; let dyed = hairDye; doll.dyeHair = c => dyeHair(DYES, e, dyed = c);
+      if (HOST === 'web' && cold) doll.lapLine = on => { if (cold.line.enabled !== on) cold.line.enabled = on; };
       if (HOST === 'web' && wardrobe) { let put; doll.root = e; doll.applyFace = (look, tone, bytes) => (put ||= playerFace(app, e, skin, acts))(look, tone, bytes); }
       const cast = doll.shadows; doll.shadows = want => { cast(want); for (const l of shades) l.settle(); };
       /** own, style, clothes: the shapes for the body, for a style of hair made on its own and for a change of clothes. False if one was made for another model, and nothing changes */

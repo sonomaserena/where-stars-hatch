@@ -493,7 +493,7 @@ def export(path):
     def put(a,kind,comp,target=None,norm=False,box=False):
         a = np.ascontiguousarray(a); acc.append({'bufferView':view(a.tobytes(),target),'componentType':comp,'count':len(a),'type':kind,**({'normalized':True} if norm else {}),**({'min':np.atleast_1d(a.min(0)).tolist(),'max':np.atleast_1d(a.max(0)).tolist()} if box else {})}); return len(acc)-1
     def picture(im,name): b = io.BytesIO(); im.save(b,'PNG'); images.append({'name':name,'mimeType':'image/png','bufferView':view(b.getvalue())}); return len(images)-1
-    colour,relief,shade = knitted(1.); plain = knitted(.35)[0]; pic = [picture(*q) for q in ((colour,'Heather'),(plain,'Wool'),(relief,'Stitches'),(shade,'Shade'))]
+    colour,relief,shade = knitted(.22); plain = knitted(.2)[0]; pic = [picture(*q) for q in ((colour,'Heather'),(plain,'Wool'),(relief,'Stitches'),(shade,'Shade'))]
     def yarn(name,dye,k): return {'name':name,'pbrMetallicRoughness':{'baseColorFactor':[*map(float,dye),1.],'metallicFactor':0,'baseColorTexture':{'index':pic[k]}},'normalTexture':{'index':pic[2]},'occlusionTexture':{'index':pic[3]}}
     mats = [yarn('Knit',SAGE,0),yarn('Ribbing',TEAL,1),yarn('Hair yarn',CREAM,1),{'name':'Loose wool','doubleSided':True,'pbrMetallicRoughness':{'metallicFactor':0}}]
     meshes = []

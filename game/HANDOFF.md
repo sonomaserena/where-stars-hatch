@@ -8,7 +8,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Partly built · Checkpoint A accepted on iPhone Safari (December 31, 2026).** From approved 2.13 main c952a628. Acceptance requires clock-driven fishing at morning and dusk, seated rest through afternoon and winter, safe unseen departure after dark, a reliable first welcome and frog clue, independent frog discovery, an empty usable bench and no stale props or targets. Check the fitted seat, hands and feet, names, conversation, Look Closer, photos, reload and Reduced Motion. No save changes or new art.
 
-[D-101 §2](../design/decisions.md#d-101--the-nest-and-where-the-angler-goes) and [Living Rhythm §5](../design/living-rhythm.md#5-residents-comings-and-goings). Checkpoint A's current runtime keeps CH-01’s everyday clothes in winter. The [winter clothing and seated motion references](../concept-art/characters/CH-01-winter-references.md) are now founder-accepted for B; the seasonal variant and line-in-lap motion remain unbuilt. No hill scene, new home, offline clock, rain shelter (4.5) or wider scheduling (4.7). Leave 2.12 on hold for Claude.
+[D-101 §2](../design/decisions.md#d-101--the-nest-and-where-the-angler-goes) and [Living Rhythm §5](../design/living-rhythm.md#5-residents-comings-and-goings). Checkpoint A's current runtime keeps CH-01’s everyday clothes in winter. The [winter clothing and seated motion references](../concept-art/characters/CH-01-winter-references.md) are founder-accepted, and built in Checkpoint B below. No hill scene, new home, offline clock, rain shelter (4.5) or wider scheduling (4.7). Leave 2.12 on hold for Claude.
 
 **Founder acceptance.** Serena completed Test angler’s day in the private build game-310a3e0c1c (3083e1f7) and explicitly reported that it checks out and she approves. Functional acceptance of A is recorded; no separate measured phone performance, detailed contact measurements or accessibility report was supplied. Retire only the one-tap checklist; retain the Folk → Angler Schedule options, scenarios and comparisons. The everyday costume and fitted Sit remain accepted for this checkpoint, not substitutes for the outstanding bundled winter costume and line-in-lap motion. Phase 2.14 remains Partly built; 2.12 stays held for Claude.
 
@@ -24,9 +24,27 @@ Headless Chromium, one Test room checklist, no journeys. A slow warm-up and firs
 - Packing away the gear and leaving are separate. Use Juniper’s far, non-planet rule with the drawn lens and interaction holds. A culled resident can still be present. See `test/angler-day.test.js`. Keep the frog’s ripple frame independent of rod construction, as the focused frog tests caught.
 - Sample CH-01’s fitted Sit endpoint on the same bench anchors and keep MakeRoom’s planted slide. A passed founder review; check the distinct winter costume and line-in-lap contact against the now-approved art without reopening the accepted schedule.
 
-### Checkpoint B — winter art ready; build not started
+### Checkpoint B — winter clothes and the line in his lap
 
-Serena accepted both Pilcrow sheets with technical notes on December 31, 2026. Use [the two references and build notes](../concept-art/characters/CH-01-winter-references.md). Preserve the accepted Angler identity, anatomy, fitted Sit, everyday outfit, schedule and separate rod/line/float handling. Fit only the winter clothing to the existing body and rig; keep the present bench, use quiet keyed mitten holds and a persistent lap-line prop with clean interruption and Reduced Motion behavior. Inspect which meshes/materials and attachment points are reusable before choosing a method. No extra art or character generation is required by these sheets. Check actual contact and clothing clearance in the fitted poses; do not reproduce the illustrated extra fingers. Use the existing schedule comparisons and add only a focused B phone checklist. B remains pending implementation and Serena’s phone acceptance; do not close 2.14 or resume 2.12 on this art approval alone.
+**To try · January 1, 2027.** 2.14 stays Partly built until Serena accepts B on her iPhone. Made to [the two winter sheets](../concept-art/characters/CH-01-winter-references.md), from Codex's saved fit (`checkpoint/ch01-winter-fit`, d6601a2c). No save changes, generation or spending.
+
+**What's there.** In winter the Angler has a sage earflap hat with cream braid, ties and a bobble, a teal scarf, teal mittens, a cream jumper and the olive coat, and sits with a coil of line. A twelve-second round: rest, gather, guide, lay down, look up. Speaking to him brings his hands to rest. He starts again from the beginning. Making room keeps one hand on the line. Reduced Motion holds the rest. Look Closer puts the line away and has its own wave, because the everyday one put his sleeve through the earflap. Other seasons load none of it.
+
+**Where it is.** `src/render/angler-winter.js` dresses him. If a file is missing or doesn't fit, he keeps his everyday clothes. `src/core/lap-line.js` is the line, `lapMoment` in `src/core/angler.js` the round, `angler.lap` in `game.js` its clock. `A.clip` still says Sit, so nothing that reads it changed. The model comes from `experiments/resident-rigs/angler_winter.py`. Hashes, measurements and commands are under `winter` in the [asset record](../assets/angler/asset-record.json).
+
+**Compromises to show Serena.** The coat is the accepted cardigan, which already had the sheet's pockets, buttons and stitches. It has no separate collar, and the scarf covers that place. The mittens are simple, with a thumb and no fingers. In the hat's shade the sage reads greener than the sheet.
+
+**Evidence.** The five tie collisions reproduced exactly, then cleared. Blender finds the clothes clear in 175 poses, including movements stopped halfway and head turns of 40°. Seat, legs and feet are identical to Sit. All 704 game tests pass. The single page is 16,776,251 bytes of 16,777,216 and doesn't carry the winter model. Headless Chromium, one pass and one retry of shots a message card had covered: every beat, the seat in front of and behind him, making room, Reduced Motion, Look Closer and summer, with no errors. [Pictures](../assets/angler/evidence/winter-b.jpg). Not seen: the middle of the wave, a real phone, and frame rate in winter (up to 44,567 more triangles on him, less what they cover). `asset-foundry/rig.mjs` has no profile for his 33 joints, so only its format check counts here (no errors).
+
+**Test room.** Test angler's winter, six steps. Folk → Angler → Pose holds each beat still in a winter garden. Schedule → Winter dusk starts one.
+
+**Seen, and left alone.** With Reduced Motion on, Look Closer held him in the shape of the bench, since a fade never finishes at a standstill. Fixed for winter only. His everyday Look Closer uses the same fade and wasn't checked.
+
+### Build learning, B
+
+- **Move a tie before shortening it.** Codex's shorter ties still met the sleeve. A map of the space round the raised arm showed 70 to 90 mm behind the shoulder, so the same ties sweep back. Map the free space first for any hanging piece. `bonnet()` in `angler_winter.py`.
+- **Work a held line out from the hands, don't animate it.** An animated line would come apart in a crossfade. This one is rebuilt from the bones each frame, and the fit check uses the same code. Reuse for anything held in two hands.
+- **Look at yarn in the garden's light.** Flecks that looked right in the studio turned the hat mustard and teal outdoors. Heather is .22 on the hat and .20 on the scarf.
 
 ## 2.13 — The first three look back
 

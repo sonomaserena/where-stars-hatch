@@ -18,7 +18,7 @@ import { createButton } from './songbird.js';
 import { talkSide, talkPose } from './speech.js';
 import { createGardener } from './gardener.js';
 import { createJuniper, DARK, local as inOrchard } from './juniper.js';
-import { anglerDay, anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
+import { LAP_BEATS, lapMoment, anglerDay, anglerClip, anglerFace, glance, heldMoment, scoot, ROOM, LIFT } from './angler.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose, inTheWay } from './movement.js';
@@ -105,7 +105,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   let gazed = null;      // the way you were facing, while you look at the camera (Photo mode's Look here)
   const hatch = { w: walker(nearby, player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
-  const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, room: null, lift: null, heed: 0, talk: 0, toldUntil: -1 };
+  const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0, lap: 0, room: null, lift: null, heed: 0, talk: 0, toldUntil: -1 };
   const makeGardener = () => createGardener({ season, held: heldGardener, reduced: reducedMotion });
   let gardener = makeGardener(); let gardenerTold = -1, askedGardener = false;
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false, sangAt: -9, away: -1, hopIn: heldFrog === 'hop' ? 1.5 : 12, asked: false }, hopRand = rng(seed + garden.visits + 31);
@@ -140,7 +140,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function schedule(unseen) {
     const day = anglerDay(visit, season);
     if (unseen) angler.gone = day === 'packed' && !needsWelcome() && !heldAngler;
-    angler.fishing = !angler.gone && season !== 'winter' && (day === 'fish' || !!heldAngler);
+    angler.fishing = !angler.gone && season !== 'winter' && (day === 'fish' || !!heldAngler && !(heldAngler in LAP_BEATS));
     angler.activity = angler.gone ? 'away' : !angler.fishing ? 'pause' : !returning ? 'cast'
       : garden.visits % 2 === 0 && angler.snagT <= 16 ? 'snag' : 'pause';
     if (!angler.fishing) angler.lift = null;
@@ -1154,7 +1154,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (angler.room != null) angler.room += dt;
     if (angler.room == null || angler.room >= ROOM.seconds) angler.heed = onCard === 'angler' ? (angler.away ? 0 : Math.max(1, angler.heed)) : Math.max(0, angler.heed - dt);   // spoken to while he's shifting along, he looks round once he's settled
     angler.talk = Math.max(0, angler.talk - dt);
-    angler.bob += dt;
+    angler.bob += dt; angler.lap = angler.heed > 0 || angler.room < ROOM.seconds && angler.room != null ? 0 : angler.lap + dt;      // he picks it up again from the beginning
     angler.tip = angler.activity === 'snag' ? 0.2 + Math.sin(angler.bob * 2.3) * 0.05 : Math.sin(angler.bob * 0.7) * 0.04 + (Math.sin(angler.bob * 0.23) > 0.92 ? 0.12 : 0);
     if (angler.lift != null && (angler.lift += dt) >= LIFT) angler.lift = null;
     if (angler.fishing && angler.lift == null && (angler.kick === 1 || Math.sin(angler.bob * 0.23) > 0.995)) angler.lift = 0;
@@ -1892,11 +1892,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     const key = marks.map(m => m.stage + (m.reached ? 1 : 0)).join();
     frame.marksChanged = key !== frame.marksKey; frame.marksKey = key; frame.marks = marks;
     frame.morning = visit.morning;
-    const A = frame.angler, held = angler.fishing && heldMoment(heldAngler, angler.bob);
+    const A = frame.angler, cold = (typeof HOST === 'undefined' || HOST === 'web') && season === 'winter', held = (angler.fishing || cold && heldAngler === 'room') && heldMoment(heldAngler, angler.bob);
     A.gone = angler.gone; A.fishing = angler.fishing;
     const seat = seatPoint(held ? [D.seats.anglerStart[0] + ROOM.far * (held.clip === 'MakeRoom' ? scoot(held.at) : held.moved ? 1 : 0), D.seats.anglerStart[1]] : angler.seat);
     A.pos = surface(seat); A.quat = basisQuat(seat, facePond(seat));
     const now = held || anglerClip({ room: angler.room, lift: angler.lift, snagged: angler.activity === 'snag' }); A.clip = !A.fishing && now.clip !== 'MakeRoom' ? 'Sit' : now.clip; A.at = now.at;
+    A.lap = cold ? lapMoment({ clip: A.clip, at: A.at, t: angler.lap, heeding: angler.heed > 0, held: heldAngler }) : null;
     // he looks round at you while he's talking to you
     A.face = anglerFace(A.clip, A.at); A.talk = angler.talk; A.t = angler.bob; A.yaw = angler.heed > 0 && ['Fish', 'Lift', 'Sit'].includes(A.clip) ? glance(signedAngle(facePond(seat), toward({ n: seat }, player.w.n), seat)) : 0;
     { const g = frame.gardener, G = gardener.S, w = gardener.at(); Object.assign(g, { pos: w.pos, quat: w.quat, clip: G.clip, at: G.at, face: G.face, yaw: G.yaw, talk: G.talk, t: G.bob, eye: gardener.eye }); }

@@ -7,6 +7,17 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'angler-winter', title: 'Angler’s winter', tab: 'Folk', folk: 'angler',
+  start: cleanChoices({age:'hatchling', arrive:'reeds', introductions:'known', weather:'dry', ...anglerTime('winter'), evening:'pause'}),
+  steps: [
+    { title:'Hide. Walk up to the bench. Knitted hat, scarf, mittens, coat? Is there line in his hands the whole time, and no rod?', patch:{} },
+    { title:'Stand in front of him for a slow count of twelve. Rest, gather, guide, lay it down, look up. Does the line stay in one piece?', patch:{angler:''} },
+    { title:'This one is held still. Pinch in. Do the sleeve, the hat ties and the scarf keep clear of each other?', patch:{angler:'lapGuide'}, view:'Resident' },
+    { title:'Tap him partway through. Do his hands go quiet, and start again once you’ve finished talking?', patch:{angler:''}, view:'Play' },
+    { title:'Hold on him for Look Closer, then tap him for a wave. Still him, in the face and the curls?', patch:{} },
+    { title:'Under Resident, choose Making room. Then turn on Reduce motion in Garden. Hands at rest, line still there?', patch:{} },
+  ],
+}, {
   id: 'angler-day', title: 'Angler’s day', tab: 'Folk', folk: 'angler', retired: true,
   start: cleanChoices({age:'hatchling', place:'dock', evening:'pause', arrive:'reeds', introductions:'first', season:'summer', weather:'dry'}),
   steps: [
@@ -122,6 +133,7 @@ export function needsRestart(before, after) {
   ));
 }
 export function optionsFor(c, key) {
+  if (key === 'angler') return CHOICES.angler[1].filter(([v]) => !v || v === 'room' || (c.season === 'winter') === v.startsWith('lap'));      // no rod in winter, and no lap line out of it
   return CHOICES[key][1].filter(([value]) => key === 'move' ? !value || MOVES[c.family]?.includes(value)
     : key !== 'age' || ['hatchling', 'budling'].includes(value));
 }

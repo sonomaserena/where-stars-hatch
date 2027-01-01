@@ -12,6 +12,8 @@ Fits the doll's sixteen bones to a sculpt, so the shared movements (Idle, Walk, 
 | `angler_colours.py` | Tells straw, ribbon, curls, skin and cloth apart by the sculpt's creases. Adds buttons and stitches |
 | `angler_moves.py` | Their ten movements, the contact checks, and the rigged file |
 | `angler_legs.py` | Counts any trouser that comes through the coat, and whether anyone could see it |
+| `angler_winter.py`, `angler_winter.sh` | The Angler's winter clothes and lap movements (2.14 B), and the packed file for the game |
+| `angler_winter_check.py`, `angler_line.mjs` | Whether any of it goes through anything else, in every pose, with the game's own line |
 | `scene.py`, `scene.js` | Pictures of the finished person playing their movements, with rod and bench |
 
 Run from the repository root. Needs numpy below 2.6, scipy, trimesh, embreex, rtree, networkx, numba, manifold3d and fast-simplification.

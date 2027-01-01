@@ -44,6 +44,7 @@ const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathna
   'mrs-birdsong-r02-hat-summer': ['mrs-birdsong-r02-hat-summer.bin', '121f8e81284123151c13f69b2ec9797533ea1e89a61beebedbccc98b4e068f9e'],
   'resident-angler': ['light/angler.glb', 'ec27182f3d7185eb80c69a3c302696185bc7bbf044e958bb24418bbc9a6a37ed'], 'resident-angler-shade': ['light/angler-shade.bin', '054590943fd7b46a3ebe2d412ad5e32abc5a9e3ee4f41cb8e2d186d4831c147b'],
   'resident-angler-skin': ['light/angler-skin.bin', '468d5587995a7c477f4e1d2ab97f3a9189f22c37987e852aaeaed0401821fee1'],
+  'angler-winter': ['light/angler-winter.glb', '5a46d2a549b76b820a3a5f89c2c337100a0f193ea88d0ee1f7356b51b64d74de'],
   'resident-angler-rod': ['angler-rod.glb', '35a3c106045503ce5d7598a4811b6939d76c92b71273fcc30b9947d17b6b9981'],
   'resident-gardener': ['light/gardener.glb', '412d202bc0f2b1b8409e437af93cc89800d718dda126a5af0634b3d0d3a6b6f6'], 'resident-gardener-shade': ['light/gardener-shade.bin', '98e7acefcf8432c51f158375432f0e2eea6f569c02151c72a6fcfc3c54e72963'],
   'resident-gardener-skin': ['light/gardener-skin.bin', '47b8efc7aad4c371795f299046a20376a3166a85b8945063e7a1a4c75735d2d3'],
