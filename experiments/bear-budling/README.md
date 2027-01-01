@@ -2,7 +2,7 @@
 
 The Woodland Bear a year on (CH-30), built for phase 2.12 from the [clean packet](../../design/build-packets/2.12-01-bear-budling.md). Serena resumed 2.12 for this bear only.
 
-**Where he stands: on his private studio page, waiting for Serena to look (January 1, 2027).** He isn't in the game. No game file has changed. Don't integrate him until she says yes to this page.
+**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private page on her iPhone and approved the Bear. That covers his sculpt, rig, proportions, embroidery and expressions; keep all of them. She asked for one change on the way into the game: soften the dye flecks. His look and play in the garden are a separate check.
 
 ![The approved sheet above, this bear below](../../assets/bear-budling/studio-comparison.jpg)
 
