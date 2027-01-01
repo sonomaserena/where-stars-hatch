@@ -1,5 +1,5 @@
 // Test scenarios and current founder checklists. A retired checklist keeps its scenario and comparisons.
-import { anglerTime, LOOKS, MOVES, CHOICES, cleanChoices } from './tryout.js';
+import { anglerTime, LOOKS, movesOf, CHOICES, cleanChoices } from './tryout.js';
 
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
@@ -7,6 +7,17 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'bear-budling', title: 'The grown Bear', tab: 'Animals',
+  start: cleanChoices({ family: 'bear', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause' }),
+  steps: [
+    { title: 'Go close. Is this the Bear you approved? Is the wool a soft honey now, without the speckles?', patch: {}, view: 'Animal' },
+    { title: 'The same look at dusk, in lavender and sage. Still soft?', patch: { light: 'dusk', coatA: 'water', coatB: 'earth' }, view: 'Animal' },
+    { title: 'Walk, run, turn and stop. Do his paws stay where he puts them? Does he sit back down gently?', patch: { light: 'afternoon' }, place: 'hill', play: true },
+    { title: 'Choose Pebble below and stand still. Does it rest in both paws? Are his two leaves clear of his head?', patch: {}, place: 'dock' },
+    { title: 'Now Hide and seek, Copycat and Somebody in the pond. Does he still feel like your bear?', patch: {} },
+    { title: 'Under Age, go back to Hatchling, then Budling. Does each one come back as you left it?', patch: {} },
+  ],
+}, {
   id: 'angler-winter', title: 'Angler’s winter', tab: 'Folk', folk: 'angler', retired: true,
   start: cleanChoices({age:'hatchling', arrive:'reeds', introductions:'known', weather:'dry', ...anglerTime('winter'), evening:'pause'}),
   steps: [
@@ -134,7 +145,7 @@ export function needsRestart(before, after) {
 }
 export function optionsFor(c, key) {
   if (key === 'angler') return CHOICES.angler[1].filter(([v]) => !v || v === 'room' || (c.season === 'winter') === v.startsWith('lap'));      // no rod in winter, and no lap line out of it
-  return CHOICES[key][1].filter(([value]) => key === 'move' ? !value || MOVES[c.family]?.includes(value)
+  return CHOICES[key][1].filter(([value]) => key === 'move' ? !value || movesOf(c)?.includes(value)
     : key !== 'age' || ['hatchling', 'budling'].includes(value));
 }
 export function nextValue(c, key, dir) {

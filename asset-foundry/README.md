@@ -55,7 +55,7 @@ export NODE_PATH=/tmp/rig-format/node_modules
 # One command per candidate
 node asset-foundry/rig.mjs player assets/residents/light/player-bare.glb
 node asset-foundry/rig.mjs bear assets/hatchlings/hatchling-bear-felt.glb
-# Claude, only when 2.12 resumes, substitute the actual candidate path
+# A Budling: substitute the actual candidate path
 node asset-foundry/rig.mjs bear /path/to/bear-budling.glb
 ```
 
@@ -66,6 +66,27 @@ Blender evaluates linear skinning in local Y-up space at centre ±1/60 s. Player
 For known contacts append a JSON file path, e.g. `[{"pose":"paw","vertices":[12,34],"maxGap":0.003}]`. Replace example IDs with the two intended attachment points in decoded skinned node/primitive order, zero-based and concatenated. Set the allowed distance from the fit as a fraction of height. Re-map after packing. Exceeding it on any sampled frame fails.
 
 **Build learning (f8ee45ba inputs, Blender 4.3.2).** Reuse the two bind policies above. Default player pose differs from bind, and intentional layers can separate or cross. Keep explicit contact failures distinct from heuristic warnings. [Focused regressions](regressions/rig.test.mjs) exercise both fixtures and damaged binaries. D-190 dev.3.10 reports light player (59a3316f) 1 error (skin without mesh at /nodes/31/skin), 8 warnings, Draco unsupported by Khronos. Bear (060b7bd8) has 0 errors and 42,032 zero-weight joint warnings. Preserve these accepted files. No new character qualification or 2.12 work.
+
+### From an approved studio to the garden
+
+Learned on the Bear Budling, January 1, 2027, for the three families still to come (Axolotl, Fox, Bunny). It adds to their own kits and doesn't authorise starting one. The working example is `game/src/core/budling-bear.js`, `game/src/render/budling-bear.js` and `game/test/budling-bear.test.js`.
+
+**Bring these in the kit,** because the garden needs all of them: the model and its SHA-256; its floor, top and height in metres; the eye, cheek, mouth and nose points; where wool grows and where it's cropped; one pose file with no page code in it; and a plain list of what this animal can't do yet.
+
+**Order of work**
+1. Record Serena's yes, then copy the model unchanged. If a byte has to change, it goes back to the studio.
+2. Before touching the Hatchling's code, take a fingerprint of its coat, wool, stitches, shaders and poses. Let it accept the Budling's numbers, and take the fingerprint again. It must match.
+3. Keep the studio's pose file as the authority. Carry its numbers across and test every pose against it.
+4. Give the walk the garden's pace. The studio step was made for about .14 m/s, and the garden asks for 2.3 or more. Lengthen and quicken the stride together, and keep a planted paw going back exactly as fast as the animal goes forward.
+5. Register it for the hosted game only. Add the hash in `creatures.js`, `build.mjs`, `assets/budlings/README.md` and `looks.json`, its maker in `fibres-worker.js`, and its choices in `tryout.js`.
+6. Look at the dye in the garden, by day and at dusk, in all four colours. Flecks that look lively on a plain page look like speckles out there.
+
+**What cost time**
+- *The single page has almost no room* (370 bytes). Write the `HOST` check out where it's used. Kept in a variable, the bundler couldn't see it, and 18 KB of Bear slipped into the page.
+- *Something carried* has to be fitted to the skinned paws with the real prop, then measured standing and walking.
+- *Going from fast to slow* shows faults that neither pace shows alone. Test every movement into every other, frame by frame.
+- *The Hatchling's play leans and hops with its whole body.* A bigger animal sinks its paws that way. Let its head do the leaning, have it step round to turn, and leave out a game it has no movement for.
+- *Pictures:* wake the animal, start a game to put it on open ground, and check what stands between it and the camera before taking a whole set.
 
 ### Bounded qualification before wider reuse
 

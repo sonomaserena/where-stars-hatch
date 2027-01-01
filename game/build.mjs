@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { filesFor } from './src/core/you.js';
 import { ALL_FILES, assetOf } from './src/look/textileRegistry.js';
 
+const HOSTED = process.argv.includes('--host');
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
 // the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
@@ -20,6 +21,7 @@ const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).path
   bear: '060b7bd81dfd4d87b7af1cd445ab7a36eef006d838f39419cd79709bccd94911', axolotl: '04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d' } };
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
+  ...(HOSTED ? { bear: '463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a' } : {}),   // the single page has no room for him, so his Hatchling stands in there
   fox: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997', bunny: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3' } };
 // recorded ambience (D-057, D-058): real field recordings prepared in the Sound Conservatory. Hosted build only:
 // the private single page has no room left under its 16 MiB limit, and the game stays quiet without them.
@@ -150,7 +152,7 @@ const STARPOST = { dir: new URL('../assets/starpost/', import.meta.url).pathname
 const FARAWAY = { dir: new URL('../assets/sky/garden/', import.meta.url).pathname, files: JSON.parse(readFileSync(new URL('../assets/sky/garden/files.json', import.meta.url))) };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
-const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
+const OUT = HOSTED ? 'dist-host' : 'dist';
 const sha256 = b => createHash('sha256').update(b).digest('hex');
 export const B85 = [...Array(94)].map((_, i) => String.fromCharCode(33 + i)).filter(c => !'<>&"\'`\\'.includes(c)).slice(0, 85).join('');
 function b85(bytes) {
@@ -186,7 +188,9 @@ const blocks = [];
 const end = id => `<i id="${id}-end" hidden></i>`;
 const worker = async name => HOSTED ? (await build({ entryPoints: ['src/app/' + name + '-worker.js'], bundle: true,
   minify: true, format: 'iife', write: false, target: ['safari16'] })).outputFiles[0].text : '';
-const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
+// what only the hosted game carries leaves the single page altogether, once nothing there asks for it
+const fetched = { name: 'fetched', setup(b) { b.onResolve({ filter: /\/budling-bear\.js$/ }, a => ({ path: join(a.resolveDir, a.path), sideEffects: false })); } };
+const r = await build({ plugins: [fetched], entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
   target: ['safari16'], legalComments: 'eof', define: { LANDSCAPE_WORKER: JSON.stringify(await worker('landscape')), FIBRES_WORKER: JSON.stringify(await worker('fibres')), HEARTHSPEECH: JSON.stringify(hearthspeech), BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
 const codeBytes = Buffer.from(r.outputFiles[0].contents);

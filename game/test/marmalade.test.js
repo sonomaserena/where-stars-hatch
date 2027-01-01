@@ -22,6 +22,7 @@ for (const f in FAMILIES) test(`the ${f}’s face gets sticky, and its eyes and 
   const P = prepareCreature(file(`hatchlings/${FAMILIES[f].file}`), f).felt(), face = faceOf(P); sound(onFace(P.coat.pos, P.coat.idx, face), face.eye, face.mouth);
 });
 for (const f in BUDLINGS) test(`so does the ${f} Budling’s`, () => {
+  if (BUDLINGS[f].felt) { const P = prepareCreature(file(`budlings/${BUDLINGS[f].file}`), f, null, 'budling').felt(), face = faceOf(P); return sound(onFace(P.coat.pos, P.coat.idx, face), face.eye, face.mouth); }   // one in felt wears it as the felt hatchlings do
   const bytes = file(`budlings/${BUDLINGS[f].file}`), { face } = prepareCreature(bytes.slice(), f, null, 'budling'), g = readGlb(bytes), p = g.json.meshes[0].primitives[0];
   const read = (i, T, n) => { const a = g.json.accessors[i], b = g.json.bufferViews[a.bufferView], o = (b.byteOffset || 0) + (a.byteOffset || 0); return new T(g.bin.slice(o, o + a.count * n * T.BYTES_PER_ELEMENT).buffer); };
   sound(onFace(read(p.attributes.POSITION, Float32Array, 3), read(p.indices, g.json.accessors[p.indices].componentType === 5125 ? Uint32Array : Uint16Array, 1), face), face.eye, face.mouth);

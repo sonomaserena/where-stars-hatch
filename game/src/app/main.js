@@ -491,7 +491,14 @@ function setTheLight() {
 let sceneTris = 0, creatureInfo = 'placeholder';
 // The model for a family at a stage (D-036): a budling's own where one is made, else the hatchling standing
 // in. Fetched, checked, painted and loaded out of sight; showCreature puts it in place of the one before.
-async function readyCreature(family, stage, look = lookNow()) {
+// One that can't be fetched or isn't what was sent leaves its own family's hatchling to stand in, as before; how old it is doesn't change.
+const readyCreature = HOST !== 'web' ? (...of) => ownModel(...of) : async (family, stage, look = lookNow()) => {
+  try { return await ownModel(family, stage, look); } catch (err) {
+    if (modelFor(family, stage).stage === 'hatchling') throw err;
+    errors.push(stage + ': ' + (err.message || err)); return ownModel(family, 'hatchling', look);
+  }
+};
+async function ownModel(family, stage, look = lookNow()) {
   const openingStage = key => { if (!T.firstFrame) loadMark(key); };
   openingStage('creatureWait');
   const m = modelFor(family, stage), b = await creatureFile(m.key);
@@ -511,6 +518,7 @@ function showCreature({ c, prep, b, family }, keepOld = false, look = lookNow())
   const coat = look?.coat || ['#e8bd77', '#a99bc9'];
   parts.buds = prep.buds.map((d, i) => { const n = R.node(budMesh(coat[i] || coat[0], i ? -1 : 1), 'prop'); c.attach(d.bone, n, d.p, d.r); n.show(false); return [n, d, i ? -1 : 1]; });
   parts.mouthApple = null;
+  if (HOST === 'web') { parts.grip = prep.grip ? R.node(null) : null; if (prep.grip) c.attach(prep.grip.bone, parts.grip, prep.grip.p); }   // where something he carries rests
   if (prep.hold) { const n = parts.mouthApple = R.node(appleMesh(), 'prop'); c.attach(prep.hold.bone, n, prep.hold.p); n.local(null, null, [1.4, 1.4, 1.4]); n.show(false); }
   Object.assign(parts, { creature: c, creatureEyes: eyes, creatureMouths: mouths, creatureFamily: family, creatureStage: prep.stage, creatureBones: prep.bones, creatureTail: prep.tail });
   creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
@@ -523,11 +531,11 @@ function showCreature({ c, prep, b, family }, keepOld = false, look = lookNow())
 // own little one comes back the moment the stage closes.
 // follow-through for the frills, one for the evening and one for Look Closer, so moving between them isn't a turn
 const trails = { world: makeTrail(), spot: makeTrail() };
-const CREATURE_KEYS = ['creature', 'creatureEyes', 'creatureFamily', 'creatureStage', 'creatureBones', 'creatureTail', 'buds', 'mouthApple'];
+const CREATURE_KEYS = ['creature', 'creatureEyes', 'creatureFamily', 'creatureStage', 'creatureBones', 'creatureTail', 'buds', 'mouthApple', 'grip'];
 async function previewBudling(fam) {
   if (spot.open || spot.preview || !parts.creature) return;
   let ready;
-  try { ready = await readyCreature(fam, 'budling'); } catch (err) { errors.push('preview: ' + (err.message || err)); showHint('The ' + fam + ' budling could not be loaded.'); return; }
+  try { ready = await ownModel(fam, 'budling'); } catch (err) { errors.push('preview: ' + (err.message || err)); showHint('The ' + fam + ' budling could not be loaded.'); return; }
   const keep = Object.fromEntries(CREATURE_KEYS.map(k => [k, parts[k]])), info = creatureInfo;
   showCreature(ready, true); creatureInfo = info; keep.creature.show(false);
   spot.preview = { keep, stage: 'budling', family: fam };
@@ -658,7 +666,7 @@ function showNight(e) {
   writeSave();
   // its budling model, where one is made, readied in the dark and put in its place before the morning shows
   const fam = parts.creatureFamily, next = fam && parts.creatureStage === 'hatchling' && modelFor(fam, 'budling').stage === 'budling'
-    ? readyCreature(fam, 'budling').catch(err => { errors.push('budling: ' + (err.message || err)); return null; }) : null;
+    ? ownModel(fam, 'budling').catch(err => { errors.push('budling: ' + (err.message || err)); return null; }) : null;
   setTimeout(async () => {
     game = createGame({ garden, canPlant, trialPlanting: TRY?.planting,
       reducedMotion: reduced(), season: SEASON, morning: true, ...(HOST === 'web' ? { stroll: HER.STROLL } : {}), ...(TRY ? { now: visitDate.getTime() + 864e5 } : {}) });
@@ -872,7 +880,8 @@ function draw(f, dt = 1 / 60) {
     if (f.stone && !indoors) {
       const {n,spin}=f.stone, stone=P.playStone ??= R.node(pebbleMesh(0.23),'prop');
       const roll=quatAxis([1,0,0],spin);
-      stone.set(v.mul(n,RADIUS+0.045*Math.abs(Math.sin(spin))),quatMul(basisQuat(n,tangent(f.player.pos,n)),roll));
+      P.stoneAt=[v.mul(n,RADIUS+0.045*Math.abs(Math.sin(spin))),quatMul(basisQuat(n,tangent(f.player.pos,n)),roll)];
+      stone.set(...P.stoneAt);
     } else if (P.playStone) { P.playStone.entity.destroy(); P.playStone.material.destroy(); P.playStone=null; }
   }
   P.player.set(f.player.pos, f.player.quat);
@@ -909,14 +918,18 @@ function draw(f, dt = 1 / 60) {
   if (!away) { drawOpening(f); drawOrchard(f); drawHome(f); }
   if (P.creature) {
     // the bunny's hop, the bear's step and the fox's trot are their own, so they start from the ground instead of the small lift the others bob along on
-    P.creature.set(P.creatureBones.hops && H.bounce && !reduced() ? v.sub(H.pos, v.mul(v.norm(H.pos), H.bounce)) : H.pos, H.quat, hs);
+    P.creature.set(P.creatureBones.hops && H.bounce && !reduced() ? v.sub(H.pos, v.mul(v.norm(H.pos), H.bounce)) : H.pos, HOST === 'web' && P.creatureBones.planted ? H.level : H.quat, hs);
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, expression: H.feeling || undefined, ...chosen(H.t) });
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, nod: H.nod } : {}), expression: H.feeling || undefined, ...chosen(H.t) });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
+    if (HOST === 'web' && P.playStone && P.grip && pose.held > 0) {   // from the grass into his paws, and back
+      const at = P.grip.entity.getPosition(), up = v.norm(H.pos);
+      P.playStone.set(v.lerp(P.stoneAt[0], v.sub([at.x, at.y, at.z], v.mul(up, 0.15 * 0.23)), pose.held), H.level);
+    }
   }
   if (HOST === 'web') {
     const holder = !indoors && f.reflection != null && !H.hidden && P.creature?.entity;
@@ -1161,7 +1174,7 @@ function birdTry(t) {
 // a feeling or a move chosen in the test room, held or played over and over
 function chosen(t) {
   if (!TRY) return null;
-  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' ? true : TRY.move === 'pounce' || TRY.move === 'swish' ? t % 8 - 1 : t % 6 - 1 } : {}) };
+  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' || TRY.move === 'carry' ? true : TRY.move === 'peek' || TRY.move === 'pounce' || TRY.move === 'swish' ? t % 8 - 1 : t % 6 - 1 } : {}) };
 }
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser(who = '') {
@@ -2293,7 +2306,7 @@ async function applyTrial(next, place, gameName) {
     if (indoors) indoorFolk();
     pretend.missed = trial.missed;
     if (trial.missed.length) message = 'The closest match differs in ' + trial.missed.map(k => LABEL[k]).join(' and ') + '.';
-    if (next.age === 'budling' && parts.creatureStage !== 'budling') message += ' This family still uses a larger hatchling.';
+    if (next.age === 'budling' && parts.creatureStage !== 'budling') message += HOST === 'web' && modelFor(hatched.family, 'budling').stage === 'budling' ? ' Its own model couldn’t be fetched, so a larger hatchling stands in.' : ' This family still uses a larger hatchling.';
   }
   if (changes.includes('hair')) {
     const style = YOU.hairOf(next.hair);

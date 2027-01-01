@@ -50,7 +50,7 @@ export const CHOICES = {
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
-  move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Sitting back on its rump'], ['pounce', 'Pouncing'], ['swish', 'Sweeping its tail']]],
+  move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Sitting back on its rump'], ['pounce', 'Pouncing'], ['swish', 'Sweeping its tail'], ...(typeof HOST === 'undefined' || HOST === 'web' ? [['peek', 'Looking back at its buds'], ['carry', 'Up, with something to carry']] : [])]],
   coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
   markA: ['First Moon mark', list(MARK)], markB: ['Second Moon mark', [...list(MARK)].reverse()],
   earA: ['Left ear pattern', list(EAR)], earB: ['Right ear pattern', [...list(EAR)].reverse()],
@@ -116,10 +116,14 @@ export function cleanChoices(c) {
 // Two people with the same strongest element always hatch that element's animal, so for any other animal the
 // second color gives way to the animal's own. Returns the choices as the game can really make them, and why.
 export const MOVES = { axolotl: ['cheer', 'rock', 'stretch'], bear: ['cheer', 'rock', 'stretch', 'paw', 'lounge'], fox: ['cheer', 'stretch', 'pounce', 'swish'] };   // who has moves of their own to choose
+/** What this animal can be asked for at the age it is. The Bear has two more once he's grown (2.12) */
+export const movesOf = c => (typeof HOST === 'undefined' || HOST === 'web') && c.family === 'bear' && c.age === 'budling' ? [...MOVES.bear, 'peek', 'carry'] : MOVES[c.family];
+/** ...and which garden games */
+export const gamesFor = c => Object.entries(GARDEN_GAMES).filter(([k]) => c.age === 'hatchling' || c.age === 'budling' && c.family === 'bear' && k !== 'step');
 export function settle(c) {
   const out = cleanChoices(c), own = ELEMENT_OF_FAMILY[out.family];
   if (typeof HOST === 'undefined' || HOST === 'web') { if (out.dressing === 'older') { if (['egg', 'waking'].includes(out.age)) out.age = 'hatchling'; } else if (out.dressing) out.age = 'egg'; }      // you get dressed before the egg, except in a garden that had none of this
-  if (out.move && !MOVES[out.family]?.includes(out.move)) out.move = '';
+  if (out.move && !movesOf(out)?.includes(out.move)) out.move = '';
   if (out.coatA !== out.coatB || out.coatA === own) return { choices: out, note: '' };
   const kin = FAMILIES[out.coatA];
   return { choices: { ...out, coatB: own }, note: `Two people who both bring ${COLOR[out.coatA].toLowerCase()} always hatch ${kin === 'axolotl' ? 'an' : 'a'} ${kin}, so this ${out.family} has ${COLOR[own].toLowerCase()} as its second colour.` };

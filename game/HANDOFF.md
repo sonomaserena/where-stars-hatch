@@ -4,6 +4,36 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.12 — The grown Bear
+
+**To try · January 1, 2027.** Serena accepted the Bear Budling in the studio on her iPhone and asked for softer dye flecks. He's now in the hosted private game. 2.12 stays Partly built: no Axolotl, Fox or Bunny, and no 2.20 or 2.21.
+
+**To check on the phone:** Test room → Test the grown Bear (six steps). Permanent controls: Animals → Age, Movement (two new ones for him, looking back at his buds and carrying) and Garden game.
+
+**How he's put together.** `assets/budlings/budling-bear.glb` is the studio's file, unchanged. `src/core/budling-bear.js` dresses and moves him; its poses are the studio's numbers, and a test compares the two. `src/render/budling-bear.js` is the Hatchling's cloth with a short list of swapped numbers, plus his two leaves. The Hatchling's file, wool, stitches, shaders and poses came out identical before and after (checked by fingerprint). No save changes: his age, charts and genetics are read as they always were, and his voice is the existing Hearthspeech at the Budling's pitch.
+
+**Flecks.** About a third of his curls carry the first person's colour, down from nearly half, and each soaks up .62 of the honey instead of .25. Looked at in the garden in all four colours, by day and at dusk ([pictures](../assets/bear-budling/evidence/garden-r01.jpg)).
+
+**If his file can't be fetched** or isn't the right one, the larger Bear Hatchling with its two wing buds stands in, the saved age stays Budling, and the next visit tries again. The single page always uses the stand-in: 16,776,846 bytes, 370 under the ceiling.
+
+**Grown games.** Pebble (he fetches one, rises, carries it over in both paws, sets it down and pats it to you), Hide and seek, Copycat and Somebody in the pond. He steps round instead of spinning, and his head does the leaning that the Hatchling's whole body does, so his paws stay put.
+
+**Measured on his skinned body.** Planted paws drift at most .026 m at any garden pace. The pebble touches both pads to within .012 m and never sinks deeper than .026 m, standing or walking. No joint turns more than .5 radians in a frame between any two movements. His leaves tuck under his head about as far as in the poses Serena approved, and no further.
+
+**Not supported, and left out on purpose:** a hop (so no Tall step, and he beams where the Hatchling jumps), a flutter over a puddle (waits for real puddles, 4.5), a deep play bow, and turning on planted paws. He still goes up to a seat or down by the lift every companion shares, with no climbing pose of his own. Rug play stays with Hatchlings.
+
+**Evidence.** Full suite 717/717. Both builds. One hosted pass in headless Chromium: loading, four colours, dusk, the pebble and a blocked download, with no page errors. Two rounds of colour pictures were retaken because a jumper, then a bush, stood in front of him. **Not checked:** iPhone Safari's speed, heat and memory with him in the garden, the overnight growing-up change with the real file, and the other three games by eye.
+
+### Build learning
+
+- Let the studio's pose file stay the authority and test the game against it. Copying by hand would have drifted unseen.
+- A pace change must not reshuffle which paw goes when. Moving from a run to a walk flicked a front paw .88 radians in a frame, until the pairing eased over a stride or two.
+- Fit what he carries to the skinned paws, not the bones. Halfway between his palms put the stone inside them; resting on both pads, it sits right.
+
+**Next prompt, after Serena has looked:**
+
+> Phase 2.12, Bear Budling only, from current `main`. Read `AGENTS.md` and `game/HANDOFF.md`, 2.12 — The grown Bear. Serena's words from her iPhone: [paste them here]. If she approved, record it in `design/build-plan.md` and `design/looks.json`, and retire only the `bear-budling` checklist in `game/src/core/live-tests.js`, keeping its start and every control. If she asked for changes, make only those, run the focused tests, deploy privately and stop for her again. Keep 2.12 Partly built. Don't start another family, 2.20 or 2.21.
+
 ## 2.14 — Checkpoint A
 
 **Done · both checkpoints accepted on iPhone Safari (A December 31, 2026; B January 1, 2027).** From approved 2.13 main c952a628. Acceptance requires clock-driven fishing at morning and dusk, seated rest through afternoon and winter, safe unseen departure after dark, a reliable first welcome and frog clue, independent frog discovery, an empty usable bench and no stale props or targets. Check the fitted seat, hands and feet, names, conversation, Look Closer, photos, reload and Reduced Motion. No save changes or new art.

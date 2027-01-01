@@ -9,6 +9,7 @@ import { Entity, Mesh, MeshInstance, ShaderMaterial, VertexBuffer, VertexFormat,
 import { NF, wool, yarn } from '../core/felt.js';
 import { bunnyCloth } from './felt-bunny.js';
 import { bearCloth } from './felt-bear.js';
+import { budlingBearCloth } from './budling-bear.js';
 import { foxCloth } from './felt-fox.js';
 import { buttonCloth } from './felt-button.js';
 import { frogCloth } from './felt-frog.js';
@@ -154,7 +155,7 @@ export const STAGE_KEY = [-0.53, 0.66, 0.53];
 export function feltStudio(app, camera) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8];
   const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, quad = null; const tiles = {}, strandOf = {};
-  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }), bear: bearCloth({ VERT, skin, air }), fox: foxCloth({ VERT, skin, air }), button: buttonCloth({ VERT, skin, air }), frog: frogCloth({ VERT, skin, air }) };
+  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }), bear: bearCloth({ VERT, skin, air }), fox: foxCloth({ VERT, skin, air }), button: buttonCloth({ VERT, skin, air }), frog: frogCloth({ VERT, skin, air }), ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': budlingBearCloth({ VERT, skin, air }) } : {}) };
   const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
   // streams: [[name, array, components, normalised]]
   function buffer(streams, count, first = 0) {
@@ -171,6 +172,7 @@ export function feltStudio(app, camera) {
   // what every companion of a kind shares, made the first time one is drawn and kept for the next
   function shared(kind) {
     const S = 1024, cloth = CLOTH[kind];
+    if ((typeof HOST === 'undefined' || HOST === 'web') && cloth.like) { shared(cloth.like); tiles[kind] = tiles[cloth.like]; strandOf[kind] = strandOf[cloth.like]; return; }   // grown up, he wears the same wool
     tiles[kind] ??= new Texture(gd, { name: 'wool-' + kind, width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S, cloth.tile, cloth.height)] });
     if (cloth.wool && !strandOf[kind]) {
       const s = [], si = [], n = cloth.bends; for (let i = 0; i <= n; i++) { s.push(i / n, -1, 0, i / n, 1, 0); if (i < n) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }

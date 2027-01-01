@@ -57,6 +57,15 @@
       "note": "Cold white where the sheet is warm cream. No wool or stitching. The ears lack their ornaments and rosy lining, and the buds are plain petals without veins."
     },
     {
+      "id": "bear-budling",
+      "model": "assets/budlings/budling-bear.glb",
+      "sha256": "463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a",
+      "target": "concept-art/companions/CH-30-turnaround-r01.png",
+      "motion": "design/animation-references/CH-30-bear-budling-01-getting-up-and-walking-r01.mp4",
+      "state": "unchecked",
+      "note": "Serena tested the private studio on her iPhone and approved him, January 1, 2027. He is in the private game to try from the same day, with the excessive dye flecks softened as she asked. She hasn't seen him in the game yet, so this stays unchecked. He has no hop, and his head does the leaning that the Hatchling's whole body does."
+    },
+    {
       "id": "player-hair-buns",
       "model": "assets/residents/light/player-hair-buns.glb",
       "sha256": "578ce4315735cb8bed00f1663ba46f9ced2a9386366f584ff94bee4f6db7e2af",

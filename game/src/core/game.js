@@ -250,7 +250,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
 
   function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
   const games = typeof HOST === 'undefined' || HOST === 'web' ?
-    gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family}) : null;
+    gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family,grown}) : null;
+  const plays = () => garden.hatched && (!grown() || garden.hatched.family === 'bear');   // the bear goes on playing once he's grown (2.12)
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
   /** Sat down. Only "Stand up" gets you off a bench (D-106), so a tap that would mean walking somewhere does nothing. */
   const settled = () => player.mode === 'sitting';
@@ -1683,7 +1684,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // body language (D-032): lean, tilt, ears held and standing tall ease toward what the moment asks
     for (const key in h.pose) { h.pose[key] += (h.poseTo[key] - h.pose[key]) * Math.min(1, dt * 7); h.poseTo[key] = 0; }
     if (h.mode === 'bench') h.onBenchT = (h.onBenchT || 0) + dt; else h.onBenchT = 0;
-    if (games?.tick(dt,stepToward, garden.hatched && !grown() && !h.asleep && !h.holding && !h.stretch &&
+    if (games?.tick(dt,stepToward, plays() && !h.asleep && !h.holding && !h.stretch &&
         !visit.ended && visit.sleepyAt == null && !quirkTest && !held && !gazed && !cam.override && !cam.tripod &&
         cam.view !== 'planet' && !teller() && !player.auto && player.mode==='free' && player.speed<0.1 &&
         !orchard.held && !orchard.st.carried && !orchard.st.gift && !planting && !nestVisit.on)) return;
@@ -1847,12 +1848,13 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     P.marmalade = nestVisit.marmalade.you || ['both', 'you'].includes(heldMarmalade); frame.hatchling.marmalade = nestVisit.marmalade.little || ['both', 'little'].includes(heldMarmalade);
     P.phase = planting?.phase; P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const play = games?.current;
-    if (typeof HOST === "undefined" || HOST === "web") { frame.stone=play?.stone; frame.reflection=play?.reflection; }
+    if (typeof HOST === "undefined" || HOST === "web") { frame.stone=play?.stone; frame.reflection=play?.reflection; frame.hatchling.carry=!!play?.carry; }
     if (play?.kneel != null) Object.assign(P,{clip:'KneelDown',rate:0,loop:false,phase:play.kneel});
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);
     { // pitch tips it forward from its feet (nose down), roll leans it to one side
       const P = hatch.pose, n0 = benchUp(hatch.w.n, hatch.square || 0), f0 = tangent(hatch.w.f, n0), r = v.cross(n0, f0), f1 = rotate(f0, r, P.pitch), n1 = rotate(n0, r, P.pitch);
+      if (typeof HOST === 'undefined' || HOST === 'web') H.level = basisQuat(n0, f0), H.nod = [P.pitch, P.roll];   // for one whose paws stay where they are: his head does it (budling-bear.js)
       H.quat = Math.abs(P.pitch) + Math.abs(P.roll) > 0.002 ? basisQuat(rotate(n1, f1, P.roll), f1) : basisQuat(n0, f0);
     }
     H.scale = [1 + (1 - squash) * 0.6, squash * (1 + stretch * 0.14), 1 + (1 - squash) * 0.6];
@@ -1869,8 +1871,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
       H.feeling = play?.face || (hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
         croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null);
-      H.paw = !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
-      H.lounge = bear && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
+      H.paw = play?.pat != null ? play.pat : !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
+      if (typeof HOST === 'undefined' || HOST === 'web') H.peek = bear && grown() && stood > 24 && (stood - 24) % 40 < 6.4 ? (stood - 24) % 40 : null;   // grown, he looks back over his shoulder at his own two buds
+      H.lounge = bear && H.peek == null && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
       // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your
       // fingers he's after, the wiggle is over and he's already leaping (2.05 seconds in: LEAP in felt-fox.js)
       H.pounce = !fox ? null : h.mode === 'quirk' && h.q.kind === 'pounce' && h.q.phase === 'resolve' ? 2.05 + h.q.t : stood > 6 && stood < 10.6 ? stood - 6 : null;
@@ -1989,7 +1992,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   return {
     stopGame: games?.stop,
     ...(garden.pretend ? { rehearse, jump, tryGame(kind) {
-      if (!games || !garden.hatched || grown() || !jump('dock')) return false;
+      if (!games || !plays() || !jump('dock')) return false;
       return games.tryGame(kind);
     } } : {}),
     comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { if (on) games?.stop(); cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },

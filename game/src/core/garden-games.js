@@ -42,7 +42,7 @@ function stage(kind) {
   return {p:DOCK.at(1.76,1.72),h:DOCK.at(1.12,2.32),aim:foot};
 }
 
-export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
+export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,grown=()=>false}) {
   let g, next = 32, last, idle = 0;
   function stop() {
     if (!g) return;
@@ -57,7 +57,9 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
     g.phase = phase; g.t = 0;
     if (line) caption(line);
   }
+  // Grown, he fetches the pebble: up on his hind legs with it, a slow walk over, and down again. He hasn't a hop, so a step too tall for him waits.
   function start(kind) {
+    if (grown() && kind==='step') return false;
     const a=p.w.n, b=h.w.n;
     let route;
     if (kind==='pond' && onWalkway(a) && onWalkway(b) && dist(a,rim)>0.7 && dist(a,rim)<2.1)
@@ -68,7 +70,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       // Approach from one side, clear of the player's feet.
       for (const sign of [-1,1]) {
         const side=v.cross(a,cam.heading), corner=offset(a,side,sign*0.98);
-        const spot=offset(corner,cam.heading,kind==='stone'?1.25:0.55);
+        const spot=offset(corner,cam.heading,kind!=='stone'?0.55:grown()?1.5:1.25);
         if (dist(b,corner)<2.4 && clear(b,corner) && clear(corner,spot) && clear(spot,a)) {
           route={path:[corner,spot]}; break;
         }
@@ -114,7 +116,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
     else { g.kneel=0; beat('up','A little push…'); }
   }
   function tick(dt,step,free) {
-    if (!free || (g && (h.mode!=='play' || dist(p.w.n,g.anchor)>0.8 || (g.time+=dt)>16))) {
+    if (!free || (g && (h.mode!=='play' || dist(p.w.n,g.anchor)>0.8 || (g.time+=dt)>(grown()?24:16)))) {
       idle=0; stop(); return false;
     }
     if (!g) {
@@ -136,6 +138,9 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
     const hop = to=>{
       h.jump={t:0,from:h.w.n,to,h0:h.lift,h1:groundLift(to),face:toward(h.w,to),mode:'play',arc:reduced?0:0.23*flair};
     };
+    const big=grown(), ahead=()=>offset(h.w.n,h.w.f,0.34);
+    // big paws step round; they don't spin where they are
+    const round = n=>{ if (face(n)>(big?0.1:0) && big) h.speed=0.32; };
     h.speed=0; h.hop=0; h.lift=groundLift(h.w.n);
     if (g.path.length) {
       const goal=g.path[0];
@@ -150,6 +155,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       else if (g.kind==='hide') beat('still','Somebody is hiding.');
       else if (g.kind==='pond') beat('tilt','Somebody in the pond.');
       else if (g.kind==='stone') {
+        if (big) { beat('lift','A pebble, held in two paws.'); return true; }
         g.nose=offset(h.w.n,toward(h.w,p.w.n),{fox:0.42,bear:0.34,bunny:0.32,axolotl:0.38}[family()]);
         g.toes=offset(p.w.n,toward(p.w,h.w.n),0.33);
         beat('nose','A pebble. One little nudge.');
@@ -157,17 +163,34 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       else beat('try','One very tall step.');
     }
     if (g.kind==='pond') {
-      face(water);
+      round(water);
       g.reflection=reduced?0:g.t*2;
       if (g.t<2.35) pose('curious',0.31,0.29*Math.sin(g.t*2.3));
       else if (g.t<3.6) {
         pose('surprised',-0.14,0,0.26);
-        if (!reduced) h.lift+=0.17*flair*Math.sin(Math.PI*Math.min(1,(g.t-2.35)*1.7));
+        if (!reduced && !big) h.lift+=0.17*flair*Math.sin(Math.PI*Math.min(1,(g.t-2.35)*1.7));
       } else {
         if (!g.said) { caption('A little bow. Hello.'); g.said=true; }
         pose('happy',0.14+0.32*Math.max(0,Math.sin((g.t-3.6)*3.8)),0.06,0.12);
         if (g.t>5.9) stop();
       }
+    } else if (g.kind==='stone' && ['lift','bring','lower'].includes(g.phase)) {
+      const to=offset(p.w.n,toward(p.w,h.w.n),0.88);
+      if (g.phase==='lift') {
+        g.at??=ahead(); g.carry=g.t>0.45;
+        pose('curious');
+        if (g.t>1.9) beat('bring');
+      } else if (g.phase==='bring') {
+        pose('happy'); g.at=ahead();
+        if (face(to)>0.12) h.speed=0.2;
+        else step(to,0.26,dt);
+        if (dist(h.w.n,to)<0.05) beat('lower');
+      } else {
+        face(p.w.n); g.at=ahead(); g.carry=g.t<0.35;
+        pose('determined');
+        if (g.t>1.8) { g.nose=g.at; g.toes=offset(p.w.n,toward(p.w,h.w.n),0.33); beat('nose','Down it goes. One little pat.'); }
+      }
+      if (g.at) g.stone={n:g.at,spin:0};
     } else if (g.kind==='stone') {
       face(p.w.n);
       const returning=g.phase==='return', shy=g.phase==='shy';
@@ -175,7 +198,8 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
       g.stone={n:between(g.nose,g.toes,k),spin:reduced?0:k*10};
       if (g.phase==='nose') {
         pose('curious',0.52*clamp((g.t-0.36)*2,0,1));
-        if (g.t>1.1) beat('roll');
+        g.pat=big?g.t:null;
+        if (g.t>(big?0.82:1.1)) { g.patted=g.t; beat('roll'); }
       } else if (returning) {
         pose(g.t<1?'surprised':'delighted',g.t<1?0.22:-0.12,0,0.2);
         if (g.t>2.6) stop();
@@ -183,34 +207,37 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family}) {
         pose('bashful',0.23,-0.14,-0.2);
         if (g.t>2.1) stop();
       } else {
-        pose('happy',g.t<0.55?0.32:-0.19);
+        pose('happy',g.t<0.55?0.32:-0.19); g.pat=big && g.t<1.7?g.patted+g.t:null;
         if (g.t>4.7) beat('shy','A shy little smile.');
       }
     } else if (g.kind==='copy') {
       if (['watch','check'].includes(g.phase)) {
-        face(p.w.n); pose(g.phase==='watch'?'curious':'confused',0,0.16);
+        round(p.w.n); pose(g.phase==='watch'?'curious':'confused',0,0.16);
         if (g.t>3.6) stop();
       } else {
         const right=g.phase==='match', angle=reduced?1.2:Math.PI;
         const turn=(w,f,k,a)=>{ w.f=rotate(f,w.n,smooth(clamp(k,0,1))*a); };
+        const long=big?1.3:0.88, late=long-0.88, mine=(g.t-0.48)/long;
         turn(p.w,g.you,g.t/0.88,angle);
-        turn(h.w,g.me,(g.t-0.48)/0.88,angle*(right?1:0.45));
+        turn(h.w,g.me,mine,angle*(right?1:0.45));
+        if (big && mine>-0.1 && mine<0.9) h.speed=0.35;
         pose(g.t<1.3?'determined':right?'delighted':'confused',0,0.1*Math.sin(g.t*5));
-        if (!right && g.t>1.62) beat('check','Half a turn. Was that it?');
-        if (right && g.t>1.38 && !g.said) { caption('Just like you.'); g.said=true; }
+        if (!right && g.t>1.62+late) beat('check','Half a turn. Was that it?');
+        if (right && g.t>1.38+late && !g.said) { caption('Just like you.'); g.said=true; }
         if (g.t>3) stop();
       }
     } else if (g.phase==='still') {
-      face(p.w.n); pose('mischievous',0.1,0,-0.16);
+      round(p.w.n); pose('mischievous',0.1,0,-0.16);
       const wrong=v.dot(cam.heading,toward(p.w,h.w.n))<0.5;
       if (g.t>(wrong?0.55:2.2)) beat('peek',wrong?'A little peep behind you.':'A little peep.');
     } else if (g.phase==='peek') {
-      h.w.n=between(g.back,g.peek,smooth(Math.min(1,g.t*2)));
-      face(p.w.n); pose('curious',0,-0.21,0.18);
+      if (big && !g.out && dist(h.w.n,g.peek)>0.05) { if (face(g.peek)<0.4) step(g.peek,0.95,dt); else h.speed=0.32; }
+      else { g.out=true; if (!big) h.w.n=between(g.back,g.peek,smooth(Math.min(1,g.t*2))); round(p.w.n); }
+      pose('curious',0,-0.21,0.18);
       if (g.t>3.6) { g.path=[g.edge]; beat('out'); }
     } else if (g.phase==='found') {
-      face(p.w.n); pose('delighted',-0.15,0,0.22,0.08);
-      if (!reduced) h.lift+=0.23*flair*Math.max(0,Math.sin(Math.min(1,g.t*2)*Math.PI));
+      round(p.w.n); pose('delighted',-0.15,0,0.22,0.08);
+      if (!reduced && !big) h.lift+=0.23*flair*Math.max(0,Math.sin(Math.min(1,g.t*2)*Math.PI));
       if (g.t>1.65) stop();
     } else if (g.phase==='try') {
       face(top);

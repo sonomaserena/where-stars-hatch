@@ -137,7 +137,7 @@ test('the fox budling: its recorded file, CH-34\'s felt and face, rig, brush and
   assert.ok(sleep.turns['ear.L'][2] !== 0 && sleep.turns['ear.R'][2] !== 0);
   // which model a family draws at each stage
   assert.deepEqual([modelFor('fox', 'budling').key, modelFor('fox').key, modelFor('fox', 'hatchling').key, modelFor('bunny', 'budling').key, modelFor('bear', 'budling').key, modelFor('bear', 'bloom').key],
-    ['budling-fox', 'hatchling-fox', 'hatchling-fox', 'budling-bunny', 'hatchling-bear', 'hatchling-bear']);
+    ['budling-fox', 'hatchling-fox', 'hatchling-fox', 'budling-bunny', 'budling-bear', 'hatchling-bear']);
 });
 
 // The Bunny Budling (D-040): CH-28's lop ears hanging beside the body, cupped pink inside; its two petal buds

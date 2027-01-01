@@ -1,4 +1,4 @@
-import { ANGLER_TIMES, anglerTime, GARDEN_GAMES, CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -135,7 +135,9 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
           panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
             stop(); lens('Play'); change({rug, mood:'', move:'', pose:''}, 'cottage', hide);
           })));
-          panel.append(row(choose('Garden game', [['','Garden games'],...Object.entries(GARDEN_GAMES)], '', key => {
+        }
+        if (HOST === 'web' && gamesFor(now).length) {
+          panel.append(row(choose('Garden game', [['','Garden games'],...gamesFor(now)], '', key => {
             if (key) { stop(); change({mood:'',move:'',pose:''}, 'dock', hide, key); }
           })));
         }

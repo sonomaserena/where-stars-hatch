@@ -35,10 +35,10 @@ export function prepareBear(bytes, spec, look, stage) {
   // fills his ears and his front. His muzzle, paw pads and nose are always his own. (He doesn't need fresh(): it turned a
   // lavender bear candy pink.)
   const plain = feltColours(spec), C = feltColours(spec, look), lean = k => C[k].map((x, i) => (x / Math.max(plain[k][i], 0.01)) ** (1 / 2.2));
-  const by = { base: DYE[look?.coat?.[0]?.toLowerCase()] || [1, 1, 1], inner: lean('inner'), belly: lean('belly') };
+  const by = spec.dye?.(look) || { base: DYE[look?.coat?.[0]?.toLowerCase()] || [1, 1, 1], inner: lean('inner'), belly: lean('belly') };
   const marks = look?.markings || [], mark = k => marks.find(m => m.kind === k), rosy = mark('blush'), rose = rosy && blend(c255(246, 112, 79), own(rosy.colour), 0.12);
   if (look?.coat) for (let i = 0; i < zone.length; i++) {
-    const z = zone[i]; if (z === 5 || z === 8) continue;
+    const z = zone[i]; if (z === 5 || z === 8 || z === 11) continue;
     const k = z === 4 ? by.inner : z === 2 ? blend([1, 1, 1], by.base, 0.35) : by.base;
     for (let j = 0; j < 3; j++) col[i * 4 + j] = Math.round(Math.min(1, col[i * 4 + j] / 255 * k[j]) * 255);
   }
@@ -108,8 +108,22 @@ export function onHead({ pos, zone, nor }, p) {
 const GROW = [{ d: 1, len: 0.115, st: 0.016 }, { d: 1, len: 0.105, st: 0.016 }, { d: 0.55, len: 0.050, st: 0.02, pale: [255, 244, 224] }, { d: 0.95, len: 0.080, st: 0.012 }, { d: 0.7, len: 0.070, st: 0, pale: [244, 172, 136] }, { d: 0 },
   { d: 1, len: 0.10, st: 0.03 }, { d: 1, len: 0.10, st: 0.03 }, { d: 0.45, len: 0.050, st: 0, pale: [255, 238, 212] }, { d: 1.2, len: 0.105, st: 0.025 }, { d: 1.8, len: 0.105, st: 0.025 }];
 export const CURLS = 24500;
-export function curls({ coat: { pos, nor, col, jnt, wgt, zone, idx }, X, lean, look, sewn }, count = CURLS) {
-  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, [ex, ey] = X.eyeAt, [bx, by] = X.blush;
+// The Hatchling's own numbers: what grows where, where his cream is, and where his wool is cropped or left out, as [how long, how quiet].
+// The Budling brings his (budling-bear.js).
+const HIS = { GROW, patch: patchAt, strands: STRANDS, soak: SOAK, cream: CREAM, trim(z, x, y, zz, ny, { eyeAt: [ex, ey], blush: [bx, by] }, spots) {
+  const ax = Math.abs(x); let near = 1, mute = 1;
+  if (z === 0) {   // clear of his eyes, brows, muzzle and marks, cropped along the seam, quiet over the blush
+    const e = zz > 0.2 ? Math.hypot((ax - ex) / 0.135, (y - ey) / 0.185) : 9, mz = zz > 0.45 ? Math.hypot(ax / 0.325, (y - 1.458) / 0.262) : 9, br = zz > 0.2 ? Math.hypot((ax - 0.42) / 0.13, (y - 2.12) / 0.06) : 9;
+    if (e < 1 || mz < 0.965 || br < 1) return;
+    near = Math.min(1, 0.34 + 0.62 * Math.min(e - 1, (br - 1) * 1.3, (mz - 1) * 1.6 + 0.20)) * (ax < 0.035 && (y > 1.7 || zz < 0) ? 0.4 : 1);
+    if (zz > 0.1) mute = Math.min(1, 0.20 + 0.80 * Math.max(0, Math.hypot((ax - bx) / 0.22, (y - by) / 0.17) - 0.5));
+    if (zz > 0.3 && spots.some(s => (s[0] - x) ** 2 + (s[1] - y) ** 2 < s[3] * s[3])) return;
+  } else if (z === 8) { if (Math.hypot(ax / 0.23, (y - 1.45) / 0.16) < 1 || y > 1.55) return; }
+  else if (z === 1 || z > 5) { if (y < 0.035 || (z === 1 && y > 1.02)) return; near = y < 0.2 ? 0.60 : z === 1 && ax < 0.035 ? 0.4 : 1; }
+  return [near, mute];
+} };
+export function curls({ coat: { pos, nor, col, jnt, wgt, zone, idx }, X, lean, look, sewn }, count = CURLS, { GROW, patch, strands, soak, cream: CREAM, trim } = HIS) {
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const spots = sewn.flatMap(m => m.p.map(q => [...q, m.r + 0.022])), tint = (rgb, k, much = 1) => rgb.map((c, j) => c * (1 + (k[j] - 1) * much));   // loose wool keeps clear of his Moon marks
   const CREAMS = GROW.map((_, z) => (z === 1 ? tint(CREAM, lean.belly) : CREAM)), PALE = GROW.map((G, z) => (G.pale ? tint(G.pale, z === 4 ? lean.inner : lean.base, z === 4 ? 0.85 : z === 2 ? 0.25 : 0) : tint([254, 192, 108], lean.base))), TIPS = GROW.map((_, z) => (z === 1 ? tint([255, 238, 208], lean.belly, 0.7) : [255, 238, 208]));
   const mine = look?.coat && own(look.coat[0]).map(x => x * 255); let deal = 11; const draw = () => (deal = (deal * 16807) % 2147483647) / 2147483647;   // (dealt separately, so no curl moves)
@@ -121,21 +135,13 @@ export function curls({ coat: { pos, nor, col, jnt, wgt, zone, idx }, X, lean, l
     const r = rnd() * total; let lo = 0, hi = F - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (sum[m] < r) lo = m + 1; else hi = m; }
     let a = rnd(), b = rnd(); if (a + b > 1) { a = 1 - a; b = 1 - b; }
     const w = 1 - a - b, [i0, i1, i2] = [idx[lo * 3], idx[lo * 3 + 1], idx[lo * 3 + 2]], z = zone[i0], G = GROW[z], at = (q, s, j) => q[i0 * s + j] * w + q[i1 * s + j] * a + q[i2 * s + j] * b;
-    const x = at(pos, 3, 0), y = at(pos, 3, 1), zz = at(pos, 3, 2), ax = Math.abs(x); let near = 1, mute = 1, cream = z === 8 || z === 2;
-    if (z === 0) {   // clear of his eyes, brows, muzzle and marks, cropped along the seam, quiet over the blush
-      const e = zz > 0.2 ? Math.hypot((ax - ex) / 0.135, (y - ey) / 0.185) : 9, mz = zz > 0.45 ? Math.hypot(ax / 0.325, (y - 1.458) / 0.262) : 9, br = zz > 0.2 ? Math.hypot((ax - 0.42) / 0.13, (y - 2.12) / 0.06) : 9;
-      if (e < 1 || mz < 0.965 || br < 1) continue;
-      near = Math.min(1, 0.34 + 0.62 * Math.min(e - 1, (br - 1) * 1.3, (mz - 1) * 1.6 + 0.20)) * (ax < 0.035 && (y > 1.7 || zz < 0) ? 0.4 : 1);
-      if (zz > 0.1) mute = Math.min(1, 0.20 + 0.80 * Math.max(0, Math.hypot((ax - bx) / 0.22, (y - by) / 0.17) - 0.5));
-      if (zz > 0.3 && spots.some(s => (s[0] - x) ** 2 + (s[1] - y) ** 2 < s[3] * s[3])) continue;
-    } else if (z === 8) { if (Math.hypot(ax / 0.23, (y - 1.45) / 0.16) < 1 || y > 1.55) continue; }
-    else if (z === 1 || z > 5) { if (y < 0.035 || (z === 1 && y > 1.02)) continue; near = y < 0.2 ? 0.60 : z === 1 && ax < 0.035 ? 0.4 : 1; }
-    if (patchAt(z, x, y, zz, at(nor, 3, 1)) < 0.01) cream = true;
+    const x = at(pos, 3, 0), y = at(pos, 3, 1), zz = at(pos, 3, 2), ny = at(nor, 3, 1), cut = trim(z, x, y, zz, ny, X, spots); if (!cut) continue;
+    const [near, mute] = cut, cream = z === 8 || z === 2 || patch(z, x, y, zz, ny) < 0.01;
     root.set([x, y, zz], n * 3); for (let j = 0; j < 3; j++) way[n * 4 + j] = at(nor, 3, j) * 127; way[n * 4 + 3] = at(col, 4, 3) / 255 * 127;
     const turn = rnd() * 6.283, q = rnd() * 2 - 1, s1 = Math.sqrt(1 - q * q); lie.set([s1 * Math.cos(turn) * 127, s1 * Math.sin(turn) * 127, q * 127, rnd() * 127], n * 4);
     const stray = rnd() < G.st, luck = rnd(), pale = (luck < 0.62 ? 0.30 + 0.60 * rnd() : 0) * mute, dark = luck > 0.80 ? (cream ? [0.955, 0.880, 0.780] : [0.900, 0.780, 0.600]) : [1, 1, 1], tip = G.pale || !cream ? PALE[z] : TIPS[z];
     for (let j = 0; j < 3; j++) { const base = cream && z !== 8 && z !== 2 ? CREAMS[z][j] : at(col, 4, j); tone[n * 4 + j] = Math.min(255, (base * (1 - pale) + tip[j] * pale) * dark[j]); } tone[n * 4 + 3] = 255;
-    if (mine && !cream && z !== 4 && draw() < STRANDS) { const l = 0.84 + 0.22 * draw(); for (let j = 0; j < 3; j++) tone[n * 4 + j] = Math.min(255, (mine[j] * (1 - SOAK) + tone[n * 4 + j] * SOAK) * l); }
+    if (mine && !cream && z !== 4 && draw() < strands) { const l = 0.84 + 0.22 * draw(); for (let j = 0; j < 3; j++) tone[n * 4 + j] = Math.min(255, (mine[j] * (1 - soak) + tone[n * 4 + j] * soak) * l); }
     const big = w > a ? (w > b ? i0 : i2) : a > b ? i1 : i2; for (let j = 0; j < 4; j++) { bone[n * 4 + j] = jnt[big * 4 + j]; hold[n * 4 + j] = wgt[big * 4 + j]; }
     shape.set([(stray ? G.len * (1 + rnd() * 0.7) : G.len * (0.70 + rnd())) * near, stray ? 0.08 + rnd() * 0.16 : 0.03 + rnd() * 0.10, (rnd() < 0.5 ? -1 : 1) * (stray ? 1 + rnd() * 2 : 1.9 + rnd() * 2), rnd() * 6.283], n * 4); n++;
   }
@@ -152,7 +158,7 @@ export function line(P, fine = 200) {
   const at = u => { const s = clamp(u, 0, 1) * len[fine]; let lo = 0, hi = fine; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (len[m] <= s) lo = m; else hi = m; } return raw((lo + (s - len[lo]) / Math.max(1e-9, len[hi] - len[lo])) / fine); };
   return { length: len[fine], at, points: n => Array.from({ length: n + 1 }, (_, i) => at(i / n)) };
 }
-export function stitches({ coat, X, look, sewn }) {
+export function stitches({ coat, X, look, sewn }, round) {
   const { tube, nearest, done } = needle(coat), { nor } = coat, S = Math.sin, PI = Math.PI;
   let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const leaf = r => s => r * Math.max(0.04, Math.max(0, S(PI * s ** 0.82)) ** 0.80), SHINY = 10;
@@ -161,7 +167,7 @@ export function stitches({ coat, X, look, sewn }) {
     if (t.k === 'toe') tube(line(t.p).points(12), 0.0105, c255(150, 82, 34), 2, 0.88, t.z);
     if (t.k !== 'seam') continue;
     const L = line(t.p), on = t.rim ? 3 : t.z, big = t.soft ? 0.75 : 1; tube(L.points(110), 0.0042, t.soft ? c255(226, 172, 112) : c255(200, 126, 58), 10, 0.92, on);
-    for (let s = 0.020; s + 0.080 < L.length; s += 0.104) {   // a cream running stitch, each one arched a little off the felt
+    for (let s = 0.020; s + 0.080 < L.length; s += t.dot ? 0.098 : 0.104) {   // a cream running stitch, each one arched a little off the felt
       const l = 0.068 * (0.90 + rnd() * 0.2) * big, i = nearest(L.at((s + l / 2) / L.length), on), up = [nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]];
       tube(Array.from({ length: 9 }, (_, j) => v.add(L.at((s + l * j / 8) / L.length), v.mul(up, S(j / 8 * PI) * 0.009 + 0.001))), 0.0108 * big, t.soft ? c255(238, 190, 128) : c255(255, 226, 170), 1.5, 0.93, on);
     }
@@ -173,7 +179,7 @@ export function stitches({ coat, X, look, sewn }) {
       if (k === 'leaf') tube(L.points(18), leaf(r), rgb, 0, 0.98, z, 0.35, 0.40); if (k === 'wave') tube(L.points(40), s => r * (0.42 + 0.58 * Math.max(0, S(PI * s)) ** 0.6), rgb, 0, 0.96, z, 0.35); } });
   for (const { k, p, r, z, colour } of sewn) { const L = line(p), c = own(colour);
     if (k === 'moon') tube(L.points(44), s => r * Math.max(0.05, Math.max(0, S(PI * s)) ** 0.85), blend(GOLD, c, 0.12), 0, 1, z, 1, 0.45, SHINY);
-    if (k === 'petal') tube(L.points(18), leaf(r), blend(PETAL, c, 0.12), 0, 1, z, 0.5, 0.45, SHINY);
+    if (k === 'petal') tube(L.points(18), round ? s => r * Math.sqrt(Math.max(0.02, 1 - (2 * s - 1) ** 2)) : leaf(r), blend(PETAL, c, 0.12), 0, 1, z, 0.5, 0.45, SHINY);
     if (k === 'freckle') tube(L.points(10), s => r * Math.sqrt(Math.max(0.02, 1 - (2 * s - 1) ** 2)), blend(FRECKLE, c, 0.10), 0, 1, z, 0.35, 0.8); }
   return done();
 }

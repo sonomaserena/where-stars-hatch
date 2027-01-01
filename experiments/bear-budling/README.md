@@ -2,7 +2,7 @@
 
 The Woodland Bear a year on (CH-30), built for phase 2.12 from the [clean packet](../../design/build-packets/2.12-01-bear-budling.md). Serena resumed 2.12 for this bear only.
 
-**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private page on her iPhone and approved the Bear. That covers his sculpt, rig, proportions, embroidery and expressions; keep all of them. She asked for one change on the way into the game: soften the dye flecks. His look and play in the garden are a separate check.
+**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private page on her iPhone and approved the Bear. That covers his sculpt, rig, proportions, embroidery and expressions; keep all of them. She asked for one change on the way into the game: soften the dye flecks. That's done, and he's in the private game **to try**; his look and play in the garden wait for her there ([handoff](../../game/HANDOFF.md#212--the-grown-bear)).
 
 ![The approved sheet above, this bear below](../../assets/bear-budling/studio-comparison.jpg)
 
@@ -54,4 +54,4 @@ The Python needs numpy, scipy, trimesh, embreex, scikit-image, fast-simplificati
 
 ## Picking this up
 
-> Continue phase 2.12, Bear Budling only, on `claude/sweet-sagan-7np0ke`. Read `AGENTS.md`, `design/build-packets/2.12-01-bear-budling.md` and `experiments/bear-budling/README.md`. The studio page is built and was waiting for Serena. Her words: [paste them here]. If she asked for changes, make them in `experiments/bear-budling`, rerun `check.py` and `rig.mjs`, run `publish.py` (no `--new`) and stop for her again. If she said yes, record it first. Then put only this Bear in the game: `assets/budlings/budling-bear.glb`, hosted, with the larger Hatchling as the stand-in; saved ages, both people's charts and the grown games kept; Test room controls and one short checklist; the single page under 16 MiB. Run the focused tests, one hosted pass, deploy privately, check the gate and mark it To try. Keep 2.12 Partly built. No Axolotl, other families, 2.20 or 2.21.
+The studio is finished. What's next for him is in the [game handoff](../../game/HANDOFF.md#212--the-grown-bear). For the three families still to come, start from [From an approved studio to the garden](../../asset-foundry/README.md#from-an-approved-studio-to-the-garden).
