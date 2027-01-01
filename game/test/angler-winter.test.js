@@ -51,7 +51,10 @@ test('making room keeps its own clock, and only winter has a lap line', () => {
   assert.equal(tick(winter({ angler: 'room' }), 1).lap.clip, 'LapRoom');
   assert.ok(optionsFor({ season: 'winter' }, 'angler').every(([k]) => !k || k === 'room' || k in LAP_BEATS));
   assert.ok(optionsFor({ season: 'summer' }, 'angler').every(([k]) => !(k in LAP_BEATS)));
-  assert.ok(!FEATURES.find(f => f.id === 'angler-winter').retired);
+  const feature = FEATURES.find(f => f.id === 'angler-winter');
+  assert.equal(feature.retired, true); // founder approved; the permanent scenario and poses stay
+  assert.equal(feature.folk, 'angler'); assert.equal(feature.start.season, 'winter');
+  assert.equal(feature.steps.length, 6);
 });
 
 test('the winter things are cut for his own bones and bring his four winter movements', () => {

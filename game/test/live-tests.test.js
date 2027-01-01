@@ -32,8 +32,8 @@ test('accepted dressing keeps the permanent scenario and comparisons rather than
   assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
 });
 
-test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back and the Angler’s day are absent from active checklist launch menus', () => {
-  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day']) {
+test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back and the Angler’s day and winter are absent from active checklist launch menus', () => {
+  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day', 'angler-winter']) {
     assert.equal(FEATURES.find(f => f.id === id)?.retired, true);
     assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
   }

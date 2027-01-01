@@ -114,7 +114,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/affectionate-pascal-mkviiv` | `76c714795b48fe2f744dfc0b87bfc6ddc71d0a2e` | 0 / 0 | 2.17 B | Integrated on main. Retain pending cleanup authority. |
 | `claude/busy-franklin-ve11mg` | `02f9c3f0194ce629afe2222ce061749cc2d31e24` | 0 / 0 | 2.17 deployment notes | Integrated on main. Retain pending cleanup authority. |
 | `checkpoint/ch01-winter-fit` | `d6601a2c80ec91b90773d2b01d2cc549b1be1e86` | 0 / 0 | 2.14 B fitted winter headwear checkpoint, Codex → Claude; from main `6ef187bd` | Merged into `main` with its history, January 1, 2027, and finished there. The five collisions are cleared. Retain until cleanup is authorized. |
-| `claude/wizardly-fermi-nwzfys` | `main` at the 2.14 B push | 0 / 0 | 2.14 B winter clothes and lap line; session branch required by the Claude Code cloud environment | Merged into `main`. Retain until cleanup is authorized. |
+| `claude/wizardly-fermi-nwzfys` | `905b1586476f1f4866d52a361d66f48018e9ea2e` | 0 / 0 | 2.14 B winter clothes and lap line; session branch required by the Claude Code cloud environment | Merged into `main`; accepted by Serena on iPhone Safari January 1, 2027. Retain until cleanup is authorized. |
 
 ## Ongoing ownership
 

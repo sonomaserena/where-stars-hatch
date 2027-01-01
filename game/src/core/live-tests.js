@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'angler-winter', title: 'Angler’s winter', tab: 'Folk', folk: 'angler',
+  id: 'angler-winter', title: 'Angler’s winter', tab: 'Folk', folk: 'angler', retired: true,
   start: cleanChoices({age:'hatchling', arrive:'reeds', introductions:'known', weather:'dry', ...anglerTime('winter'), evening:'pause'}),
   steps: [
     { title:'Hide. Walk up to the bench. Knitted hat, scarf, mittens, coat? Is there line in his hands the whole time, and no rod?', patch:{} },

@@ -137,7 +137,8 @@
     "repairAttempts": null
   },
   "winter": {
-    "status": "2.14 B built January 1, 2027. To try. Waiting for Serena on iPhone Safari. No spending, no generation.",
+    "status": "2.14 B accepted January 1, 2027 on iPhone Safari; Phase 2.14 Done. No spending, no generation.",
+    "founderAcceptance": "Serena completed Test Angler’s winter in game-d73ea7bd04 (1b507d6f), reported that the checklist passed, outfit is good and string stays intact, and explicitly approved. No separate quantitative phone timing or accessibility report supplied. Permanent pose and schedule comparisons retained.",
     "master": {
       "path": "assets/angler/rigged/CH-01-angler-winter-r01.glb",
       "sha256": "2b10d92b9c459965a0a6fa02a8cf519d822db53e6e4d1b36c3c44d40daeb8693"
