@@ -26,7 +26,7 @@ import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, twigMesh, strapButtonMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
-import { dockInView, rodAt, rodMeshes, corkAt, ROD, BUTTON_AT } from '../core/angler.js';
+import { dockInView, rodAt, rodMeshes, corkAt, REST_ARMS, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
 import { graphicsLog } from '../platform/graphics-log.js';
 import { createPace } from '../core/pace.js';
@@ -1104,6 +1104,14 @@ function drawAngler(f, dt) {
   if (lap) { const c = lively || lap.held || lap.clip === 'LapRoom' ? lap.clip : 'LapRest'; him.play(c, 1, lap.at / him.durations[c] % 1, fresh ? 0 : 0.6); him.lapLine(true); }
   else him.play(A.clip, 1, A.clip === 'Sit' ? 0.9995 : timed ? A.at / him.durations[A.clip] : fresh ? 0 : null, fresh ? 0 : fishing);
   him.live(dt, { lively, act: photoAct('angler', A, { ...birdPose({ face: A.face, talk: A.talk, t: A.t }, { lively }), yaw: A.yaw || (HOST === 'web' && P.lookAngler && !photo?.on ? P.lookAngler * clamp(glance(A, f.player.pos)*57.3,-30,30) : 0) }) });
+  // Ease each hand separately so the left can plant on the bench and
+  // return to his knee, even when the schedule changes mid-scoot.
+  if (!lap) for (const side in REST_ARMS) {
+    const rest = !A.fishing && !(side === 'L' && A.clip === 'MakeRoom') ? 1 : 0;
+    const key = 'rest' + side, k = fresh || !lively ? rest : P[key] + clamp(rest - P[key], -2 * dt, 2 * dt);
+    P[key] = k;
+    if (k) him.hold(REST_ARMS[side], smooth(k));
+  }
   if (!A.fishing) { P.rodDown = 0; P.dangle.show(false); return; }
   const want = A.clip === 'Button' ? 1 : 0; P.rodDown = fresh ? want : P.rodDown + clamp(want - P.rodDown, -dt * 2.2, dt * 2.2);
   const rod = rodAt(him.bone(ROD.bone), A, P.rodDown), k = smooth(P.rodDown); P.rod.set(rod.pos, rod.quat); game.rodAt(rod.pos, rod.tip);      // so the view from the bench can keep it off people's faces

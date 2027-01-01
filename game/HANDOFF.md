@@ -74,6 +74,14 @@ Headless Chromium, one Test room checklist, no journeys. A slow warm-up and firs
 - **Work a held line out from the hands, don't animate it.** An animated line would come apart in a crossfade. This one is rebuilt from the bones each frame, and the fit check uses the same code. Reuse for anything held in two hands.
 - **Look at yarn in the garden's light.** Flecks that looked right in the studio turned the hat mustard and teal outdoors. Heather is .22 on the hat and .20 on the scarf.
 
+### Everyday empty hands · follow-up to accepted 2.14
+
+From main 33b38d6b. Verify palms settle on the knees in afternoon conversation and after packing, the bench hand still plants during MakeRoom, and fishing resumes with connected tackle at dusk. Preserve morning fishing, seated fit, departure and winter.
+
+**To try · January 1, 2027.** 2.14 stays accepted. In the hosted comparison, Morning had tackle and Afternoon intentionally cleared it. Everyday Sit still held his hands forward. Only the arm chains now blend toward open palms, with the left released independently for the plank. Copying LapRest directly left the bare hands high. Pitching both upper arms down 13° brought the nearest hand and trouser vertices from 82–87 mm to 3–5 mm apart on the rigged master at Sit. Keep the lower body and winter clips untouched.
+
+Build game-e4b449caaf on the same game sources after fast-forward to ee6ee5d2. Hosted and standalone builds, 19 Angler tests and the change hook passed. Headless Chromium on locally served hosted files, original and corrected Schedule views with a retry for bare-hand fit. Afternoon dialogue, MakeRoom and the return to dusk fishing showed both hands easing down, the left planting and returning, and the tackle visible again at dusk. Winter showed the approved Lap animation. The final morning capture still caught an empty bench during startup despite Fish and enabled props. The earlier hosted pass showed the fishing pose before the last rest-only adjustment. Software rendering cannot establish phone smoothness. Serena can compare Test room → Folk → The Angler → Schedule, ending with Winter dusk (restart) in a fresh pretend garden. No new checklist.
+
 ## 2.13 — The first three look back
 
 December 31, 2026 · **Accepted on iPhone Safari; 2.13 Done.** Main from 2c64f7dc. Check for distinct looks on approach, readable names once per garden only while visible, held with Reduced Motion, no takeover of cameras, movement, wildlife, conversations, photos or chores. Preserve the Gardener and Juniper.

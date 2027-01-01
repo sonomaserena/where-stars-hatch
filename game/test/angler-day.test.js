@@ -126,3 +126,24 @@ test('winter overrides even a held snag and the first welcome still works', () =
   g.tap('angler');
   assert.ok(garden.angler.heardFrog);
 });
+
+test('talk and MakeRoom keep the tackle in sync through rest and return', () => {
+  const g = createGame({ garden: newGarden(), start:'dock', season:'summer', morning:true });
+  tick(g, 1.4);
+  g.debug.teleport(DOCK.at(-2.2, .6));
+  tick(g, .5);
+  g.speak({who:'angler', page:1, letters:70});
+  for (const [light, fishing] of [['morning',true], ['afternoon',false], ['dusk',true]]) {
+    g.visit.morning = light === 'morning' ? 1 : 0;
+    g.visit.hour = light === 'dusk' ? 18.8 : 17.2;
+    const a = tick(g, .6);
+    assert.equal(a.clip, 'MakeRoom');
+    assert.ok(a.talk > 0);
+    assert.equal(a.fishing, fishing);
+    if (fishing) assert.ok(g.frame.rod.line && g.frame.rod.float);
+    else assert.equal(g.frame.rod, null);
+  }
+  g.spoken();
+  assert.equal(tick(g, 7).clip, 'Fish');
+  assert.ok(g.frame.rod.line && g.frame.rod.float);
+});

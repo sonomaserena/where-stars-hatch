@@ -32,6 +32,18 @@ const ramp = (t, a, b) => smooth((t - a) / (b - a));
 // slide in it (experiments/resident-rigs/angler_moves.py, `room`), so this has to stay the same curve: his feet are planted by it.
 export const ROOM = { seconds: 5, stop: 2.92, free: 4.2, far: 0.34 };   // free: his hand comes away and the seat is yours
 export const scoot = t => (ramp(t, 1.28, 1.82) + ramp(t, 2.38, 2.92)) / 2;
+// CH-01 LapRest with the upper arms pitched down 13° for bare hands. Leave Sit
+// and the shifting weight of MakeRoom intact, without loading the winter outfit.
+export const REST_ARMS = { L: {}, R: {} };
+for (const [side, s] of [['L', 1], ['R', -1]]) {
+  const arm = REST_ARMS[side];
+  arm['UpperArm.' + side] = [-.73757, -.24452 * s, -.61528 * s, -.13280];
+  arm['Forearm.' + side] = [-.28662, .08845 * s, -.15922 * s, .94057];
+  arm['Hand.' + side] = [.08163, .14905 * s, -.25069 * s, .95304];
+  arm['Fingers.' + side] = [-.15477, -.02951 * s, .22288 * s, .96203];
+  arm['Thumb.' + side] = [.03841, .10517 * s, .0406 * s, .99288];
+}
+
 export const LIFT = 2.75;            // seconds he takes to raise the rod tip and let it down
 export const LOOPS = ['Fish', 'Button'];
 // a choice in the Test room, over and over with a rest between: which clip, and how far through it

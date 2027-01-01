@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createGame } from '../src/core/game.js';
 import { newGarden } from '../src/core/save.js';
 import { DOCK } from '../src/core/world.js';
-import { ROOM, LIFT, scoot, anglerClip, heldMoment, rodAt, rodMeshes, take, ROD } from '../src/core/angler.js';
+import { REST_ARMS, ROOM, LIFT, scoot, anglerClip, heldMoment, rodAt, rodMeshes, take, ROD } from '../src/core/angler.js';
 import { readGlb } from '../src/core/creatures.js';
 import { v, quatMul } from '../src/core/math.js';
 
@@ -43,4 +43,21 @@ test('spoken to while he shifts along, he looks round at you once he has settled
 test('his page keeps what he has not told you to himself', async () => {
   const { ANGLER } = await import('../src/core/content.js'), { hat, tune, now, ...open } = ANGLER.notes;
   assert.doesNotMatch(Object.values(open).join(' '), /hum|tune|caught this hat/i); for (const c of ['Fish', 'Lift', 'MakeRoom', 'Button']) assert.ok(now[c], c); assert.ok(hat && tune);
+});
+
+test('empty hands use the fitted lap rotations without moving the seat or feet', () => {
+  const g = readGlb(file('light/angler-winter.glb'));
+  const lap = g.json.animations.find(a => a.name === 'LapRest');
+  for (const side of ['L', 'R']) {
+    const arm = REST_ARMS[side];
+    assert.deepEqual(Object.keys(arm), ['UpperArm','Forearm','Hand','Fingers','Thumb'].map(n => n + '.' + side));
+    for (const [name, q] of Object.entries(arm)) {
+      const c = lap.channels.find(c => g.json.nodes[c.target.node].name === name && c.target.path === 'rotation');
+      const lapQ = take(g, lap.samplers[c.sampler].output);
+      const angle = 13 * Math.PI / 360;
+      const ref = name.startsWith('UpperArm.') ? quatMul([Math.sin(angle), 0, 0, Math.cos(angle)], lapQ) : lapQ;
+      const sign = Math.sign(q[3] * ref[3]);
+      assert.ok(q.every((x,i) => Math.abs(x - sign * ref[i]) < .00001), name);
+    }
+  }
 });
