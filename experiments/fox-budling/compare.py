@@ -3,7 +3,7 @@ import sys,numpy as np
 from shot import *
 from PIL import ImageDraw,ImageFont
 H=os.path.dirname(os.path.abspath(__file__)); C=660; BG=(251,236,216); INK=(106,59,32)
-V=[('Front',0,'front'),('Three-quarter',-.72,'threequarter'),('Side',1.5708,'side'),('Back',3.14159,'back')]
+V=[('Front',0,'front'),('Three-quarter',-.72,'threequarter'),('Side',-1.5708,'side'),('Back',3.14159,'back')]
 ims=run([f"FOX.layer.back('#fbecd8'),FOX.orbit({y},.04,1.0,1),FOX.show('rest',0)" for _,y,_ in V],1,1500,1200)
 def boxof(im,t=34): a=np.asarray(im).astype(int); m=np.abs(a-a[6,6]).sum(-1)>t; y=np.where(m.sum(1)>6)[0]; x=np.where(m.sum(0)>6)[0]; return x.min(),y.min(),x.max()+1,y.max()+1
 T=640; s=Image.new('RGB',(4*C,2*T+150),BG); d=ImageDraw.Draw(s); f=ImageFont.load_default(32); K=None

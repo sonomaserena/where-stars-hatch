@@ -35,8 +35,8 @@ const ear=(p,s,x=0,z=0,flop=0)=>{const m=s==='L'?1:-1;plusTo(p,'ear1.'+s,{r:[x*.
 const ears=(p,x,z=0,flop=0)=>{ear(p,'L',x,z,flop);ear(p,'R',x,z,flop)};
 // ---- one full brush, six bones, root to tip. up lifts each one toward his back, side swings it to his own left ----
 const TN=6,SEG=.27,shape=(up,side=[0,0,0,0,0,0],len=1,fat=1,deep=fat)=>({up,side,len,fat,deep});
-const TAILS={curl:shape([.42,.34,.36,.42,.52,.50],[.10,.05,.03,0,0,0],.98,1),short:shape([.50,.28,.30,.34,.30,.24],undefined,.66,.90),sweep:shape([.34,-.06,-.08,-.05,-.02,.16],[.44,.40,.36,.24,.10,.0],1.04,.96)};
-const HANG=shape([-.24,-.22,-.12,.0,.06,.10]),STREAM=shape([.06,.04,.05,.06,.06,.06]),FLICK=shape([.70,.40,.26,.12,.06,.0],undefined,1.10,.97),HIGH=shape([.56,.44,.44,.46,.44,.36],undefined,1),PROUD=shape([.72,.36,.10,.20,.42,.55],undefined,1.04,.94);
+const TAILS={curl:shape([.36,.30,.38,.52,.70,.62],[.10,.05,.03,0,0,0],1.04,1.20),short:shape([.44,.26,.30,.36,.40,.30],undefined,.70,1.02),sweep:shape([.34,-.06,-.08,-.05,-.02,.16],[.44,.40,.36,.24,.10,.0],1.04,.96)};
+const HANG=shape([-.16,-.16,-.12,.0,.06,.10]),STREAM=shape([.06,.04,.05,.06,.06,.06]),FLICK=shape([.70,.40,.26,.12,.06,.0],undefined,1.10,.97),HIGH=shape([.56,.44,.44,.46,.44,.36],undefined,1),PROUD=shape([.72,.36,.10,.20,.42,.55],undefined,1.04,.94);
 let TAIL='curl',HOME=TAILS.curl;export const wearTail=k=>{TAIL=k;HOME=TAILS[k]};
 const short=()=>TAIL==='short',mine=T=>short()?{...T,len:T.len*.68,fat:T.fat*.90,deep:T.deep*.90}:T;      // a short tail stays short whatever it is doing
 const mixT=(a,b,k)=>({up:mixF(a.up,b.up,k),side:mixF(a.side,b.side,k),len:lerp(a.len,b.len,k),fat:lerp(a.fat,b.fat,k),deep:lerp(a.deep,b.deep,k)});

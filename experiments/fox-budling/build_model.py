@@ -158,7 +158,7 @@ v32=v.astype('<f4'); assert len(v)<65536,len(v)
 at=dict(POSITION=put(v32,5126,'VEC3',mm=True),NORMAL=put(n.astype('<f4'),5126,'VEC3'),COLOR_0=put(np.round(np.clip(c,0,1)*255).astype('u1'),5121,'VEC4',True),JOINTS_0=put(j.astype('u1'),5121,'VEC4'),WEIGHTS_0=put(k8.astype('u1'),5121,'VEC4',True),_ZONE=put(zn.astype('<f4'),5126,'SCALAR'),_CUT=put(np.clip(cutv,-1,1).astype('<f4'),5126,'SCALAR'))
 ii=put(t.astype('<u2').reshape(-1),5123,'SCALAR',target=34963); ib=np.zeros((len(BONES),16),'<f4')
 for i,b in enumerate(BONES): m=np.eye(4); m[:3,3]=-np.array(b[2]); ib[i]=m.T.reshape(-1)
-ibm=put(ib,5126,'MAT4',target=None); bud=dict(attributes=dict(POSITION=put(bfv.astype('<f4'),5126,'VEC3',mm=True),NORMAL=put(nrm(bn).astype('<f4'),5126,'VEC3')),indices=put(bt.astype('<u2').reshape(-1),5123,'SCALAR',target=34963),material=0); nodes=[]
+ibm=put(ib,5126,'MAT4',target=None); bud=dict(attributes=dict(POSITION=put(bfv.astype('<f4'),5126,'VEC3',mm=True),NORMAL=put(nrm(bn).astype('<f4'),5126,'VEC3'),TEXCOORD_0=put(OUT['bud_uv'].astype('<f4'),5126,'VEC2')),indices=put(bt.astype('<u2').reshape(-1),5123,'SCALAR',target=34963),material=0); nodes=[]
 for nme,par,pos in BONES:
     pp=np.array(BONES[IX[par]][2]) if par else np.zeros(3); d=dict(name=nme,translation=np.round(np.array(pos)-pp,6).tolist()); ch=[i for i,b in enumerate(BONES) if b[1]==nme]
     if ch: d['children']=ch

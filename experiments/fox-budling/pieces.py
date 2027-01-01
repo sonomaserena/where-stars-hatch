@@ -39,7 +39,10 @@ def piece(k,lo,hi,h,quads,fn,blur=.6,twin=False,floor=True):
     m=trimesh.Trimesh(v,t,process=False); b=m.split(only_watertight=False); m=max(b,key=lambda x:len(x.faces)) if len(b)>1 else m; v,t=np.array(m.vertices),np.array(m.faces); vol=np.einsum('ij,ij->i',v[t[:,0]],np.cross(v[t[:,1]],v[t[:,2]])).sum(); t=t if vol>0 else t[:,::-1]
     DENSE[k]=(v,t,quads); print(f'{k:6s} dense {len(t)}',v.min(0).round(2),v.max(0).round(2),flush=True)
 # ---------- what each piece is ----------
-def f_head(p): d=smax(solid(p),own(p,['head'],REST('head')),.05); return smin(d,ell(p,(0,1.96,-.02),(.80,.62,.80)),.10)+0
+def f_head(p):
+    d=smax(solid(p),own(p,['head'],REST('head')),.05); d=smin(d,ell(p,(0,1.96,-.02),(.80,.62,.80)),.10)
+    for a,b,r in((V(.84,1.83,-.04),V(1.17,1.87,-.16),.16),(V(.80,1.68,.06),V(1.11,1.62,-.02),.13)): x=p*[1,1,1]; x[:,0]=np.abs(x[:,0]); d=smin(d,cap(x,a,b,r,.034),.08)      # two pointed tufts to each cheek
+    return d
 def f_torso(p):
     d=smax(solid(p),own(p,['torsoL','torsoR'],REST('torsoL','torsoR')),.05); c=smin(ell(p,(0,.56,-.26),(.64,.55,.49)),ell(p,(0,1.00,.06),(.52,.45,.46)),.25); c=smin(c,cap(p,(0,1.1,.0),(0,1.36,.0),.36,.26),.12); return smax(smax(smin(d,c,.10),c-.055,.06),-.745-p[:,2],.06)      # no more belly than he needs: nothing hangs between his legs when he stands
 # the ruff is cream leaves of felt laid over each other round a narrow collar, where the sheet has them: (where it is sewn, where its point falls, which way it faces, half width, how far it bows out)
@@ -80,16 +83,18 @@ def f_tail(p):
     s=tails(p); a=np.arctan2(p[:,0],p[:,1]-TR[1]); r=Pc(_RS,_RR)(np.clip(s,0,1)); r=r*(1+.030*np.sin(a*5+s*5.)*ss(.25,.5,s)*ss(1.,.85,s)+.018*np.sin(a*9-s*7)*ss(.2,.4,s)*ss(1,.9,s)); q=np.hypot(p[:,0],p[:,1]-TR[1]); d=(q-r)*.82; return smax(np.maximum(d,-s*LT-.14),(s-1.005)*LT,.02)
 # one folded bud, standing on y: plump felt petals wrapped round each other and not yet open, their points just parting, each with a midrib and veins
 BUD=dict(H=.74,R=.190); PETAL=[(.2,1.0,1.0,0,.10),(2.3,.97,1.0,0,.10),(4.4,.99,1.0,0,.10),(1.25,.90,1.02,.030,.16),(3.35,.86,1.02,.032,.20),(5.45,.90,1.02,.034,.16),(.35,.66,.80,.064,.10),(2.9,.62,.78,.066,.10)]      # which way it faces, how high, half width round the bud, how far out it lies, how its point flares
+UVS=[]
 def budmesh(nu=15,nw=12):
+    UVS.clear(); uv=UVS      # uv: how far from the petal's middle rib, and how far up it, for its sewn veins
     body=lambda y:BUD['R']*np.interp(y,[0,.06,.15,.28,.40,.55,.70,.84,.94,1],[.30,.52,.80,.98,1.,.92,.72,.44,.20,.05]); vs,qs,ids,o=[],[],[],0
     for i,(c0,y1,w,lay,fl) in enumerate(PETAL):
         u=np.linspace(0,1,nu+1); W=np.cos(np.linspace(0,np.pi,nw+1))[::-1]; U,W=np.meshgrid(u,W,indexing='ij'); hp=np.interp(U,[0,.12,.28,.45,.6,.75,.87,.95,1],[.75,.95,1.1,1.1,1.0,.80,.52,.25,.02])*w; Y=U*y1; r0=gaussian_filter(body(np.linspace(0,1,201)),4); r=np.interp(Y,np.linspace(0,1,201),r0)
-        a=c0+W*hp*np.minimum(1.,.55+.45*r/BUD['R']+.0)*1.05; k=np.sqrt(np.clip(1-W*W,0,1)); arc=np.abs(W)*hp*r; rb=np.exp(-(arc/.016)**2)*ss(.02,.15,U)*ss(1,.85,U); vein=np.cos((Y*BUD['H']-arc*.8)/.062*2*np.pi)*k*k*np.clip(np.abs(W)*4,0,1); f=fl*.34*np.clip(U-.62,0,1)**1.6*1.9
-        tp=1-.75*ss(.55,1,U); out=r+lay*tp*np.clip(U*6,.3,1)*np.clip(r/BUD['R']*1.6,.3,1)+f*(i>2)+.024*k*tp-.012*rb+.0030*vein+.010*np.clip(1-np.abs(np.abs(W)-.86)/.14,0,1)*ss(.1,.3,U); inn=out-.020*tp-.030*tp*k*np.clip(r/BUD['R'],0,1); inn=np.maximum(inn,.002)
-        P=lambda R_:np.stack([R_*np.cos(a)*1.06,Y*BUD['H'],R_*np.sin(a)*.96],-1); v,q=shell(P(out),P(inn)); q=outward(v,q); vs.append(v); qs.append(q+o); ids.append(np.full(len(v),i)); o+=len(v)
-    m=14; t=np.arange(m)/m*2*np.pi; pr=[(0.001,.03),(.09,.05),(.125,.2),(.13,.35),(.095,.47),(.05,.56),(.018,.615),(0.001,.632)]; v=np.array([[r*np.cos(x),y,r*np.sin(x)] for r,y in pr for x in t]); q=np.array([[k*m+j,(k+1)*m+j,(k+1)*m+(j+1)%m,k*m+(j+1)%m] for k in range(len(pr)-1) for j in range(m)]); vs.append(v); qs.append(outward(v,q)+o)      # the folded heart
+        a=c0+W*hp*np.minimum(1.,.55+.45*r/BUD['R']+.0)*1.05; k=np.sqrt(np.clip(1-W*W,0,1)); arc=np.abs(W)*hp*r; rb=np.exp(-(arc/.016)**2)*ss(.02,.15,U)*ss(1,.85,U); vein=np.cos((Y*BUD['H']-arc*.8)/.062*2*np.pi)*k*k*np.clip(np.abs(W)*4,0,1); f=fl*.10*np.clip(U-.62,0,1)**1.6*1.9
+        tp=1-.75*ss(.55,1,U); out=r+lay*tp*np.clip(U*6,.3,1)*np.clip(r/BUD['R']*1.6,.3,1)+f*(i>2)+.024*k*tp-.017*rb+.010*np.clip(1-np.abs(np.abs(W)-.86)/.14,0,1)*ss(.1,.3,U); inn=out-.020*tp-.030*tp*k*np.clip(r/BUD['R'],0,1); inn=np.maximum(inn,.002)
+        P=lambda R_:np.stack([R_*np.cos(a)*1.06,Y*BUD['H'],R_*np.sin(a)*.96],-1); v,q=shell(P(out),P(inn)); q=outward(v,q); vs.append(v); qs.append(q+o); ids.append(np.full(len(v),i)); o+=len(v); g=np.stack([W*hp*r,Y*BUD['H']],-1); uv+=[g.reshape(-1,2),g[:,1:-1].reshape(-1,2)]
+    m=14; t=np.arange(m)/m*2*np.pi; pr=[(0.001,.03),(.09,.05),(.125,.2),(.13,.35),(.095,.47),(.05,.56),(.018,.615),(0.001,.632)]; v=np.array([[r*np.cos(x),y,r*np.sin(x)] for r,y in pr for x in t]); q=np.array([[k*m+j,(k+1)*m+j,(k+1)*m+(j+1)%m,k*m+(j+1)%m] for k in range(len(pr)-1) for j in range(m)]); vs.append(v); qs.append(outward(v,q)+o); uv.append(np.full((len(v),2),9.))      # the folded heart
     return np.vstack(vs),np.vstack(qs)
-BUDAT=V(.42,1.09,-.26); by=nrm(V(.94,.28,-.04)); bx=nrm(V(.1,.1,1)-by*(V(.1,.1,1)@by)); bz=np.cross(bx,by); BR=np.stack([bx,by,bz],1)
+BUDAT=V(.48,1.10,-.10); by=nrm(V(.74,.24,-.62)); bx=nrm(V(.1,.1,1)-by*(V(.1,.1,1)@by)); bz=np.cross(bx,by); BR=np.stack([bx,by,bz],1)
 if __name__=='__main__':
     only=sys.argv[1:]
     J=dict(head=lambda:piece('head',(-1.25,1.15,-1.0),(1.25,2.75,1.2),.020,7000,f_head,twin=True),torso=lambda:piece('torso',(-.95,-.05,-1.0),(.95,1.75,.75),.022,1500,f_torso,twin=True),
@@ -106,7 +111,7 @@ if __name__=='__main__':
         if (fn*n[tri(q)[:,0]]).sum()<0: q=q[:,::-1]
         OUT.update({k+'_v':v,k+'_q':q,k+'_n':n}); e=np.sort(np.concatenate([q[:,[a,b]] for a,b in((0,1),(1,2),(2,3),(3,0))]),1); _,c=np.unique(e[e[:,0]!=e[:,1]],axis=0,return_counts=True); print(f'{k:6s} quads {len(q)} points {len(v)} open edges {(c==1).sum()} bad {(c>2).sum()}')
     rv,rq,ri=ruffmesh(); OUT.update(ruff_v=rv,ruff_q=rq,ruff_n=normals(rv,tri(rq))[0],ruff_i=ri); print('ruff quads',len(rq))
-    bv,bq=budmesh(); bn,_=normals(bv,tri(bq)); print('bud quads',len(bq)); OUT.update(bud_v=bv,bud_q=bq,bud_n=bn); np.savez(H+'/work/pieces.npz',**OUT)
+    bv,bq=budmesh(); bn,_=normals(bv,tri(bq)); print('bud quads',len(bq)); OUT.update(bud_v=bv,bud_q=bq,bud_n=bn,bud_uv=np.vstack(UVS)); np.savez(H+'/work/pieces.npz',**OUT)
     pal=dict(head=(236,140,70),torso=(226,126,60),ruff=(250,222,184),earL=(214,112,52),armL=(240,150,80),legL=(240,150,80),tail=(232,132,64)); vs,fa,cs,o=[],[],[],0
     for k in pal:
         for s in((1,-1) if k[-1]=='L' else (1,)): v,t=OUT[k+'_v'],tri(OUT[k+'_q']); vs.append(v*[s,1,1]); fa.append((t if s>0 else t[:,::-1])+o); cs.append(np.tile(pal[k],(len(v),1))); o+=len(v)

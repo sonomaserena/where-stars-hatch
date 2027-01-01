@@ -14,6 +14,16 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Verification.** Headless Chromium with the standalone HTML supplied locally and networking disabled started and returned matching SHA-256 for all 25 original assets and 12 image blocks via `window.__asset`. Hosted Chromium checked the body, buns, places and all four Budlings. All 259 hosted files under `a/` matched baseline. Phone timing and founder review remain unmeasured.
 
+## 2.12 — The grown Fox
+
+**To try.** The Fox Budling (CH-34) is a provisional studio character in the private Development Room → Characters, waiting for Serena's iPhone approval. Built from main `7d34e45b`. No game file changed, and accepted Hatchlings, Bear and Axolotl are untouched. [Studio record](../experiments/fox-budling/README.md), [comparison](../assets/fox-budling/studio-comparison.jpg), [movement numbers](../assets/fox-budling/evidence/movement-check.txt).
+
+**Decisions.** The old fox sculpt was rejected against CH-34. One authorized Meshy sculpt was made for 20 included credits (1,555 left) after a verified transfer into Blender; that authority is now used. Ruff and buds are built by hand, because the sculpt grew four buds and a solid ruff. Faces come from expressions r02 only.
+
+**Remaining.** Serena's studio verdict. Only then: game integration, his four Budling games, standalone weight (864,825 bytes spare before him), and his Test room checklist. Not tested: a real iPhone, its speed, or anything in the game.
+
+**Stop here** until she answers. No Bunny, 2.20 or 2.21.
+
 ## 2.12 — The grown Axolotl
 
 **Accepted · January 1, 2027.** Serena approved the Axolotl Budling in the private studio on her iPhone at `e28db884`, then completed his six-step checklist in the private game at deployed main `f9254647`: “Axolotl budling is done and I did the checklist in test room so it can be removed”. Retire only **Test the grown Axolotl**; keep the scenario, steps and all permanent controls. 2.12 stays Partly built: after him come the Fox and the Bunny. No 2.20 or 2.21.
