@@ -41,7 +41,7 @@ def piece(k,lo,hi,h,quads,fn,blur=.6,twin=False,floor=True):
 # ---------- what each piece is ----------
 def f_head(p): d=smax(solid(p),own(p,['head'],REST('head')),.05); return smin(d,ell(p,(0,1.96,-.02),(.80,.62,.80)),.10)+0
 def f_torso(p):
-    d=smax(solid(p),own(p,['torsoL','torsoR'],REST('torsoL','torsoR')),.05); c=smin(ell(p,(0,.56,-.26),(.64,.55,.49)),ell(p,(0,1.00,.06),(.52,.45,.46)),.25); c=smin(c,cap(p,(0,1.1,.0),(0,1.36,.0),.36,.26),.12); return smax(smin(d,c,.10),-.745-p[:,2],.06)
+    d=smax(solid(p),own(p,['torsoL','torsoR'],REST('torsoL','torsoR')),.05); c=smin(ell(p,(0,.56,-.26),(.64,.55,.49)),ell(p,(0,1.00,.06),(.52,.45,.46)),.25); c=smin(c,cap(p,(0,1.1,.0),(0,1.36,.0),.36,.26),.12); return smax(smax(smin(d,c,.10),c-.055,.06),-.745-p[:,2],.06)      # no more belly than he needs: nothing hangs between his legs when he stands
 # the ruff is cream leaves of felt laid over each other round a narrow collar, where the sheet has them: (where it is sewn, where its point falls, which way it faces, half width, how far it bows out)
 LEAF=[((0,1.28,.47),(0,.50,.66),(0,.1,1),.235,.13),                                                          # the long one at the bottom of the bib
  ((.18,1.28,.46),(.29,.69,.66),(.24,.1,1),.205,.13),((.36,1.27,.36),(.50,.88,.52),(.6,.1,.8),.175,.12),          # the tier beneath
@@ -70,26 +70,26 @@ def ruffmesh():
     m=40; th=np.arange(m)/m*2*np.pi; pr=[(.40,1.40),(.46,1.41),(.505,1.37),(.54,1.27),(.55,1.19),(.49,1.17),(.40,1.20)]; K=len(pr); v=np.array([[r*np.sin(t),y,r*np.cos(t)*1.0+.0] for r,y in pr for t in th]); q=np.array([[k*m+j,k*m+(j+1)%m,((k+1)%K)*m+(j+1)%m,((k+1)%K)*m+j] for k in range(K) for j in range(m)])
     q=q if np.einsum('ij,ij->',normals(v,tri(q))[0][2*m:3*m],v[2*m:3*m]*[1,0,1])>0 else q[:,::-1]; vs.append(v); qs.append(q+o); ids.append(np.full(len(v),99)); return np.vstack(vs),np.vstack(qs),np.concatenate(ids)
 def f_ear(p): d=smax(solid(p),own(p,['earL'],REST('earL')),.03); return smin(d,ell(p,(.66,2.22,-.38),(.25,.26,.17)),.10)
-def f_arm(p): d=smax(solid(p),own(p,['armL'],REST('armL')),.04); d=smax(d,.005-p[:,0],.02); return smin(d,cap(p,(.26,.55,.42),(.29,.98,.13),.185,.165),.12)
-def f_leg(p): d=smax(solid(p),own(p,['legL'],REST('legL')),.04); return smin(d,ell(p,(.50,.42,-.22),(.29,.38,.42)),.12)
+def f_arm(p): d=smax(solid(p),own(p,['armL'],REST('armL')),.04); d=smax(d,.005-p[:,0],.02); d=smin(d,cap(p,(.26,.55,.42),(.29,.98,.13),.185,.165),.12); return smax(d,np.minimum(cap(p,(.235,.16,.44),(.28,.60,.33),.25,.245),cap(p,(.28,.60,.33),(.29,.98,.13),.245,.19)),.05)
+def f_leg(p): d=smax(solid(p),own(p,['legL'],REST('legL')),.04); d=smin(d,ell(p,(.50,.42,-.22),(.29,.38,.42)),.12); return smax(d,smin(ell(p,(.53,.47,-.19),(.37,.49,.50)),cap(p,(.56,.13,-.02),(.56,.13,.25),.20,.22),.12),.05)
 # the brush, straight out behind: as plump as the sculpt's, which is .56 through the thick of it, narrowing to one soft point
-TR=V(0,.34,-.62); LT=1.62; TN=6; TJ=[0,.17,.34,.51,.67,.83]; _RS=[0,.08,.20,.36,.52,.66,.78,.88,.95,.985,1.]; _RR=[.17,.24,.365,.475,.520,.495,.410,.285,.160,.080,.035]
+TR=V(0,.34,-.62); LT=1.62; TN=6; TJ=[0,.17,.34,.51,.67,.83]; _RS=[0,.08,.20,.36,.52,.66,.78,.88,.95,.985,1.]; _RR=[.17,.24,.365,.475,.525,.490,.385,.250,.130,.065,.025]
 def tails(p): return (TR[2]-p[...,2])/LT
 def f_tail(p):
     from scipy.interpolate import PchipInterpolator as Pc
     s=tails(p); a=np.arctan2(p[:,0],p[:,1]-TR[1]); r=Pc(_RS,_RR)(np.clip(s,0,1)); r=r*(1+.030*np.sin(a*5+s*5.)*ss(.25,.5,s)*ss(1.,.85,s)+.018*np.sin(a*9-s*7)*ss(.2,.4,s)*ss(1,.9,s)); q=np.hypot(p[:,0],p[:,1]-TR[1]); d=(q-r)*.82; return smax(np.maximum(d,-s*LT-.14),(s-1.005)*LT,.02)
 # one folded bud, standing on y: plump felt petals wrapped round each other and not yet open, their points just parting, each with a midrib and veins
-BUD=dict(H=.64,R=.170); PETAL=[(.2,1.0,1.0,0,.10),(2.3,.97,1.0,0,.10),(4.4,.99,1.0,0,.10),(1.25,.90,1.02,.030,.16),(3.35,.86,1.02,.032,.20),(5.45,.90,1.02,.034,.16),(.35,.66,.80,.064,.10),(2.9,.62,.78,.066,.10)]      # which way it faces, how high, half width round the bud, how far out it lies, how its point flares
+BUD=dict(H=.74,R=.190); PETAL=[(.2,1.0,1.0,0,.10),(2.3,.97,1.0,0,.10),(4.4,.99,1.0,0,.10),(1.25,.90,1.02,.030,.16),(3.35,.86,1.02,.032,.20),(5.45,.90,1.02,.034,.16),(.35,.66,.80,.064,.10),(2.9,.62,.78,.066,.10)]      # which way it faces, how high, half width round the bud, how far out it lies, how its point flares
 def budmesh(nu=15,nw=12):
     body=lambda y:BUD['R']*np.interp(y,[0,.06,.15,.28,.40,.55,.70,.84,.94,1],[.30,.52,.80,.98,1.,.92,.72,.44,.20,.05]); vs,qs,ids,o=[],[],[],0
     for i,(c0,y1,w,lay,fl) in enumerate(PETAL):
         u=np.linspace(0,1,nu+1); W=np.cos(np.linspace(0,np.pi,nw+1))[::-1]; U,W=np.meshgrid(u,W,indexing='ij'); hp=np.interp(U,[0,.12,.28,.45,.6,.75,.87,.95,1],[.75,.95,1.1,1.1,1.0,.80,.52,.25,.02])*w; Y=U*y1; r0=gaussian_filter(body(np.linspace(0,1,201)),4); r=np.interp(Y,np.linspace(0,1,201),r0)
-        a=c0+W*hp*np.minimum(1.,.55+.45*r/BUD['R']+.0)*1.05; k=np.sqrt(np.clip(1-W*W,0,1)); arc=np.abs(W)*hp*r; rb=np.exp(-(arc/.016)**2)*ss(.02,.15,U)*ss(1,.85,U); vein=np.cos((Y*BUD['H']-arc*.8)/.062*2*np.pi)*k*k*np.clip(np.abs(W)*4,0,1); f=fl*.16*np.clip(U-.62,0,1)**1.6*1.9
+        a=c0+W*hp*np.minimum(1.,.55+.45*r/BUD['R']+.0)*1.05; k=np.sqrt(np.clip(1-W*W,0,1)); arc=np.abs(W)*hp*r; rb=np.exp(-(arc/.016)**2)*ss(.02,.15,U)*ss(1,.85,U); vein=np.cos((Y*BUD['H']-arc*.8)/.062*2*np.pi)*k*k*np.clip(np.abs(W)*4,0,1); f=fl*.34*np.clip(U-.62,0,1)**1.6*1.9
         tp=1-.75*ss(.55,1,U); out=r+lay*tp*np.clip(U*6,.3,1)*np.clip(r/BUD['R']*1.6,.3,1)+f*(i>2)+.024*k*tp-.012*rb+.0030*vein+.010*np.clip(1-np.abs(np.abs(W)-.86)/.14,0,1)*ss(.1,.3,U); inn=out-.020*tp-.030*tp*k*np.clip(r/BUD['R'],0,1); inn=np.maximum(inn,.002)
         P=lambda R_:np.stack([R_*np.cos(a)*1.06,Y*BUD['H'],R_*np.sin(a)*.96],-1); v,q=shell(P(out),P(inn)); q=outward(v,q); vs.append(v); qs.append(q+o); ids.append(np.full(len(v),i)); o+=len(v)
     m=14; t=np.arange(m)/m*2*np.pi; pr=[(0.001,.03),(.09,.05),(.125,.2),(.13,.35),(.095,.47),(.05,.56),(.018,.615),(0.001,.632)]; v=np.array([[r*np.cos(x),y,r*np.sin(x)] for r,y in pr for x in t]); q=np.array([[k*m+j,(k+1)*m+j,(k+1)*m+(j+1)%m,k*m+(j+1)%m] for k in range(len(pr)-1) for j in range(m)]); vs.append(v); qs.append(outward(v,q)+o)      # the folded heart
     return np.vstack(vs),np.vstack(qs)
-BUDAT=V(.36,1.17,-.36); by=nrm(V(.90,.24,-.20)); bx=nrm(V(.1,.1,1)-by*(V(.1,.1,1)@by)); bz=np.cross(bx,by); BR=np.stack([bx,by,bz],1)
+BUDAT=V(.42,1.09,-.26); by=nrm(V(.94,.28,-.04)); bx=nrm(V(.1,.1,1)-by*(V(.1,.1,1)@by)); bz=np.cross(bx,by); BR=np.stack([bx,by,bz],1)
 if __name__=='__main__':
     only=sys.argv[1:]
     J=dict(head=lambda:piece('head',(-1.25,1.15,-1.0),(1.25,2.75,1.2),.020,7000,f_head,twin=True),torso=lambda:piece('torso',(-.95,-.05,-1.0),(.95,1.75,.75),.022,1500,f_torso,twin=True),
