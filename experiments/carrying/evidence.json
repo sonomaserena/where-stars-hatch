@@ -1,0 +1,861 @@
+{
+ "units": "mm at the doll's own height of 1.9 m; the game draws her at 0.895 of it",
+ "who": {
+  "bear": {
+   "hair at rest: afro": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hair at rest: bob": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hair at rest: braids": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hair at rest: buns": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hair at rest: crop": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hair at rest: locs": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hair at rest: puffs": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hair at rest: straight": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7674
+   },
+   "hold": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 0.2
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 7.3,
+     "little one": 5.2
+    },
+    "wrist bend": {
+     "L": 23,
+     "R": 38
+    },
+    "feet moved": 3.2,
+    "loop joins within": 0.0
+   },
+   "overlap: bare": {
+    "body": {
+     "deepest": 38,
+     "points past 20 mm": 79
+    },
+    "forearms": {
+     "deepest": 39,
+     "points past 20 mm": 11
+    }
+   },
+   "overlap: blue-jumpsuit": {
+    "body": {
+     "deepest": 61,
+     "points past 20 mm": 9
+    },
+    "forearms": {
+     "deepest": 55,
+     "points past 20 mm": 9
+    }
+   },
+   "overlap: embroidered-cardigan": {
+    "body": {
+     "deepest": 43,
+     "points past 20 mm": 66
+    },
+    "forearms": {
+     "deepest": 19,
+     "points past 20 mm": 0
+    },
+    "legs": {
+     "deepest": 44,
+     "points past 20 mm": 38
+    }
+   },
+   "overlap: golden-pinafore": {
+    "body": {
+     "deepest": 63,
+     "points past 20 mm": 44
+    },
+    "forearms": {
+     "deepest": 60,
+     "points past 20 mm": 18
+    },
+    "legs": {
+     "deepest": 38,
+     "points past 20 mm": 36
+    }
+   },
+   "overlap: green-overalls": {
+    "body": {
+     "deepest": 62,
+     "points past 20 mm": 4
+    },
+    "forearms": {
+     "deepest": 63,
+     "points past 20 mm": 11
+    }
+   },
+   "overlap: star-hoodie": {
+    "body": {
+     "deepest": 60,
+     "points past 20 mm": 10
+    },
+    "forearms": {
+     "deepest": 56,
+     "points past 20 mm": 19
+    }
+   },
+   "overlap: star-sweater": {
+    "body": {
+     "deepest": 66,
+     "points past 20 mm": 199
+    },
+    "forearms": {
+     "deepest": 47,
+     "points past 20 mm": 17
+    }
+   },
+   "pickup": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 9.3
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 3.4
+    },
+    "biggest step a frame": {
+     "her": 93.1,
+     "little one": 37.5
+    },
+    "wrist bend": {
+     "L": 50,
+     "R": 98
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 0.7
+   },
+   "putdown": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 9.3
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 3.0
+    },
+    "biggest step a frame": {
+     "her": 93.5,
+     "little one": 37.9
+    },
+    "wrist bend": {
+     "L": 51,
+     "R": 99
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 0.7
+   },
+   "walk": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 0.2
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 10.5,
+     "little one": 4.2
+    },
+    "wrist bend": {
+     "L": 23,
+     "R": 37
+    },
+    "loop joins within": 0.0
+   }
+  },
+  "fox": {
+   "hair at rest: afro": {
+    "deepest": 127.7,
+    "points past 20 mm": 1340,
+    "of": 8389
+   },
+   "hair at rest: bob": {
+    "deepest": 128.1,
+    "points past 20 mm": 908,
+    "of": 8389
+   },
+   "hair at rest: braids": {
+    "deepest": 126.7,
+    "points past 20 mm": 852,
+    "of": 8389
+   },
+   "hair at rest: buns": {
+    "deepest": 141.1,
+    "points past 20 mm": 537,
+    "of": 8389
+   },
+   "hair at rest: crop": {
+    "deepest": 173.5,
+    "points past 20 mm": 364,
+    "of": 8389
+   },
+   "hair at rest: locs": {
+    "deepest": 127.7,
+    "points past 20 mm": 1421,
+    "of": 8389
+   },
+   "hair at rest: puffs": {
+    "deepest": 129.9,
+    "points past 20 mm": 863,
+    "of": 8389
+   },
+   "hair at rest: straight": {
+    "deepest": 22.6,
+    "points past 20 mm": 4,
+    "of": 8389
+   },
+   "hold": {
+    "palm off its patch": {
+     "L": 0.1,
+     "R": 0.1
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 0.3,
+     "little one": 0.2
+    },
+    "wrist bend": {
+     "L": 36,
+     "R": 72
+    },
+    "feet moved": 0.0,
+    "loop joins within": 0.0
+   },
+   "overlap: bare": {
+    "head": {
+     "deepest": 115,
+     "points past 20 mm": 360
+    },
+    "body": {
+     "deepest": 106,
+     "points past 20 mm": 103
+    },
+    "forearms": {
+     "deepest": 77,
+     "points past 20 mm": 236
+    }
+   },
+   "overlap: blue-jumpsuit": {
+    "body": {
+     "deepest": 81,
+     "points past 20 mm": 70
+    },
+    "forearms": {
+     "deepest": 84,
+     "points past 20 mm": 297
+    }
+   },
+   "overlap: embroidered-cardigan": {
+    "body": {
+     "deepest": 73,
+     "points past 20 mm": 32
+    },
+    "forearms": {
+     "deepest": 66,
+     "points past 20 mm": 166
+    }
+   },
+   "overlap: golden-pinafore": {
+    "body": {
+     "deepest": 68,
+     "points past 20 mm": 94
+    },
+    "forearms": {
+     "deepest": 72,
+     "points past 20 mm": 187
+    }
+   },
+   "overlap: green-overalls": {
+    "body": {
+     "deepest": 81,
+     "points past 20 mm": 82
+    },
+    "forearms": {
+     "deepest": 84,
+     "points past 20 mm": 310
+    }
+   },
+   "overlap: star-hoodie": {
+    "body": {
+     "deepest": 81,
+     "points past 20 mm": 107
+    },
+    "forearms": {
+     "deepest": 84,
+     "points past 20 mm": 328
+    }
+   },
+   "overlap: star-sweater": {
+    "body": {
+     "deepest": 73,
+     "points past 20 mm": 92
+    },
+    "forearms": {
+     "deepest": 76,
+     "points past 20 mm": 243
+    }
+   },
+   "pickup": {
+    "palm off its patch": {
+     "L": 4.7,
+     "R": 13.2
+    },
+    "palm slip a frame": {
+     "L": 2.9,
+     "R": 4.6
+    },
+    "biggest step a frame": {
+     "her": 103.8,
+     "little one": 71.1
+    },
+    "wrist bend": {
+     "L": 67,
+     "R": 79
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 2.0
+   },
+   "putdown": {
+    "palm off its patch": {
+     "L": 4.8,
+     "R": 13.2
+    },
+    "palm slip a frame": {
+     "L": 2.3,
+     "R": 4.3
+    },
+    "biggest step a frame": {
+     "her": 104.3,
+     "little one": 71.4
+    },
+    "wrist bend": {
+     "L": 67,
+     "R": 72
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 0.7
+   },
+   "walk": {
+    "palm off its patch": {
+     "L": 0.1,
+     "R": 0.1
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 10.5,
+     "little one": 2.8
+    },
+    "wrist bend": {
+     "L": 36,
+     "R": 73
+    },
+    "loop joins within": 0.0
+   }
+  },
+  "bunny": {
+   "hair at rest: afro": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7044
+   },
+   "hair at rest: bob": {
+    "deepest": 27.5,
+    "points past 20 mm": 18,
+    "of": 7044
+   },
+   "hair at rest: braids": {
+    "deepest": 16.4,
+    "points past 20 mm": 0,
+    "of": 7044
+   },
+   "hair at rest: buns": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7044
+   },
+   "hair at rest: crop": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7044
+   },
+   "hair at rest: locs": {
+    "deepest": 40.3,
+    "points past 20 mm": 48,
+    "of": 7044
+   },
+   "hair at rest: puffs": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 7044
+   },
+   "hair at rest: straight": {
+    "deepest": 12.2,
+    "points past 20 mm": 0,
+    "of": 7044
+   },
+   "hold": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 15.6
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 0.2
+    },
+    "biggest step a frame": {
+     "her": 0.8,
+     "little one": 0.2
+    },
+    "wrist bend": {
+     "L": 35,
+     "R": 58
+    },
+    "feet moved": 0.0,
+    "loop joins within": 0.0
+   },
+   "overlap: bare": {
+    "forearms": {
+     "deepest": 34,
+     "points past 20 mm": 13
+    }
+   },
+   "overlap: blue-jumpsuit": {
+    "forearms": {
+     "deepest": 28,
+     "points past 20 mm": 11
+    }
+   },
+   "overlap: embroidered-cardigan": {
+    "forearms": {
+     "deepest": 25,
+     "points past 20 mm": 6
+    }
+   },
+   "overlap: golden-pinafore": {
+    "forearms": {
+     "deepest": 19,
+     "points past 20 mm": 0
+    }
+   },
+   "overlap: green-overalls": {
+    "forearms": {
+     "deepest": 28,
+     "points past 20 mm": 9
+    }
+   },
+   "overlap: star-hoodie": {
+    "forearms": {
+     "deepest": 34,
+     "points past 20 mm": 21
+    }
+   },
+   "overlap: star-sweater": {
+    "forearms": {
+     "deepest": 25,
+     "points past 20 mm": 16
+    }
+   },
+   "pickup": {
+    "palm off its patch": {
+     "L": 1.5,
+     "R": 11.2
+    },
+    "palm slip a frame": {
+     "L": 1.2,
+     "R": 5.9
+    },
+    "biggest step a frame": {
+     "her": 78.9,
+     "little one": 46.5
+    },
+    "wrist bend": {
+     "L": 37,
+     "R": 60
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 2.7
+   },
+   "putdown": {
+    "palm off its patch": {
+     "L": 1.5,
+     "R": 10.9
+    },
+    "palm slip a frame": {
+     "L": 0.9,
+     "R": 6.3
+    },
+    "biggest step a frame": {
+     "her": 78.9,
+     "little one": 46.5
+    },
+    "wrist bend": {
+     "L": 36,
+     "R": 60
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 1.0
+   },
+   "walk": {
+    "palm off its patch": {
+     "L": 0.4,
+     "R": 13.6
+    },
+    "palm slip a frame": {
+     "L": 0.4,
+     "R": 0.4
+    },
+    "biggest step a frame": {
+     "her": 10.5,
+     "little one": 3.6
+    },
+    "wrist bend": {
+     "L": 37,
+     "R": 58
+    },
+    "loop joins within": 0.0
+   }
+  },
+  "axolotl": {
+   "hair at rest: afro": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hair at rest: bob": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hair at rest: braids": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hair at rest: buns": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hair at rest: crop": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hair at rest: locs": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hair at rest: puffs": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hair at rest: straight": {
+    "deepest": 0.0,
+    "points past 20 mm": 0,
+    "of": 5762
+   },
+   "hold": {
+    "palm off its patch": {
+     "L": 10.8,
+     "R": 0.2
+    },
+    "palm slip a frame": {
+     "L": 0.8,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 4.9,
+     "little one": 0.8
+    },
+    "wrist bend": {
+     "L": 19,
+     "R": 34
+    },
+    "feet moved": 0.0,
+    "loop joins within": 0.0
+   },
+   "overlap: bare": {
+    "body": {
+     "deepest": 28,
+     "points past 20 mm": 10
+    },
+    "forearms": {
+     "deepest": 31,
+     "points past 20 mm": 6
+    }
+   },
+   "overlap: blue-jumpsuit": {
+    "body": {
+     "deepest": 22,
+     "points past 20 mm": 1
+    },
+    "forearms": {
+     "deepest": 30,
+     "points past 20 mm": 10
+    }
+   },
+   "overlap: embroidered-cardigan": {
+    "forearms": {
+     "deepest": 17,
+     "points past 20 mm": 0
+    }
+   },
+   "overlap: golden-pinafore": {
+    "forearms": {
+     "deepest": 22,
+     "points past 20 mm": 1
+    }
+   },
+   "overlap: green-overalls": {
+    "body": {
+     "deepest": 18,
+     "points past 20 mm": 0
+    },
+    "forearms": {
+     "deepest": 24,
+     "points past 20 mm": 5
+    }
+   },
+   "overlap: star-hoodie": {
+    "forearms": {
+     "deepest": 33,
+     "points past 20 mm": 15
+    }
+   },
+   "overlap: star-sweater": {
+    "body": {
+     "deepest": 35,
+     "points past 20 mm": 9
+    },
+    "forearms": {
+     "deepest": 26,
+     "points past 20 mm": 9
+    }
+   },
+   "pickup": {
+    "palm off its patch": {
+     "L": 11.2,
+     "R": 2.3
+    },
+    "palm slip a frame": {
+     "L": 3.8,
+     "R": 1.3
+    },
+    "biggest step a frame": {
+     "her": 88.2,
+     "little one": 37.5
+    },
+    "wrist bend": {
+     "L": 48,
+     "R": 106
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 2.8
+   },
+   "putdown": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 2.3
+    },
+    "palm slip a frame": {
+     "L": 0.3,
+     "R": 0.9
+    },
+    "biggest step a frame": {
+     "her": 88.2,
+     "little one": 37.5
+    },
+    "wrist bend": {
+     "L": 48,
+     "R": 106
+    },
+    "frames off the ground with no hand holding": 0,
+    "feet moved": 0.9
+   },
+   "walk": {
+    "palm off its patch": {
+     "L": 4.5,
+     "R": 0.2
+    },
+    "palm slip a frame": {
+     "L": 0.7,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 10.5,
+     "little one": 2.9
+    },
+    "wrist bend": {
+     "L": 19,
+     "R": 33
+    },
+    "loop joins within": 0.0
+   }
+  },
+  "big-bear": {
+   "overlap: bare": {
+    "head": {
+     "deepest": 27,
+     "points past 20 mm": 11
+    },
+    "forearms": {
+     "deepest": 21,
+     "points past 20 mm": 1
+    },
+    "legs": {
+     "deepest": 28,
+     "points past 20 mm": 24
+    }
+   },
+   "try": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 0.2
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 65.5,
+     "little one": 3.7
+    },
+    "wrist bend": {
+     "L": 55,
+     "R": 62
+    },
+    "feet moved": 0.7
+   }
+  },
+  "big-fox": {
+   "overlap: bare": {
+    "forearms": {
+     "deepest": 14,
+     "points past 20 mm": 0
+    }
+   },
+   "try": {
+    "palm off its patch": {
+     "L": 0.2,
+     "R": 0.2
+    },
+    "palm slip a frame": {
+     "L": 0.0,
+     "R": 0.0
+    },
+    "biggest step a frame": {
+     "her": 66.3,
+     "little one": 3.6
+    },
+    "wrist bend": {
+     "L": 54,
+     "R": 43
+    },
+    "feet moved": 0.7
+   }
+  },
+  "big-bunny": {
+   "overlap: bare": {
+    "forearms": {
+     "deepest": 10,
+     "points past 20 mm": 0
+    },
+    "legs": {
+     "deepest": 8,
+     "points past 20 mm": 0
+    }
+   },
+   "try": {
+    "palm off its patch": {
+     "L": 15.0,
+     "R": 11.6
+    },
+    "palm slip a frame": {
+     "L": 5.9,
+     "R": 5.7
+    },
+    "biggest step a frame": {
+     "her": 68.2,
+     "little one": 3.4
+    },
+    "wrist bend": {
+     "L": 80,
+     "R": 84
+    },
+    "feet moved": 0.7
+   }
+  },
+  "big-axolotl": {
+   "overlap: bare": {
+    "legs": {
+     "deepest": 27,
+     "points past 20 mm": 17
+    }
+   },
+   "try": {
+    "palm off its patch": {
+     "L": 19.6,
+     "R": 24.6
+    },
+    "palm slip a frame": {
+     "L": 5.9,
+     "R": 5.8
+    },
+    "biggest step a frame": {
+     "her": 66.6,
+     "little one": 4.1
+    },
+    "wrist bend": {
+     "L": 73,
+     "R": 78
+    },
+    "feet moved": 0.7
+   }
+  }
+ }
+}
