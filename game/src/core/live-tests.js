@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'nearby', title: 'Walking together B', tab: 'Animals',
+  id: 'nearby', title: 'Walking together B', tab: 'Animals', retired: true,
   start: cleanChoices({ ...walkingPairs[0], place: 'doorstep', pause: 'investigate', weather: 'dry', evening: 'first', light: 'afternoon' }),
   steps: [
     { title: 'Stand still and watch. It walks a little way off, sniffs, looks about and comes back.', patch: { pause: 'investigate' }, place: 'doorstep', play: true },

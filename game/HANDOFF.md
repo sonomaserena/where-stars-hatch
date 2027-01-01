@@ -6,14 +6,14 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.20 — Walking together B
 
-**Partly built · B not accepted · correction built January 1, 2027, To try on iPhone.** Main from `ab1fbf58`, A accepted. Serena on the first B (`76cd3bac`): “I did see it wander a little bit maybe a step or two but none of the other stuff worked at all.” The checklist stays active. No approval, phase closure, 2.21, spending or public release.
+**Done · B accepted on iPhone, January 1, 2027.** A was accepted at `15f83037`. Serena did not accept the first B (`76cd3bac`): “I did see it wander a little bit maybe a step or two but none of the other stuff worked at all.” After the correction deployed at `c042c574`, she completed the six-step B checklist and approved: “Done. The checklist passed and I approve. The interface for the test was better also, I like that it also moves in real time as it does things so I know exactly what to look for”. Retire only Walking together B's checklist; retain its six scenarios, Animals → When you stop and Walk together comparisons, live status, Again and Next animal. Integrate the verified forward branch. 2.20 is Done; 2.21 is next, separate and unstarted.
 
 **What went wrong.** Replaying `76cd3bac` at 390 × 664 through its own buttons: starting the checklist opened the Test room over the bottom half of the screen and covered the Bunny. The one excursion ran behind it, then an 18–32 second cooldown began. Rest added about 4° of pitch and held back the usual lounge, so it could not be told from standing. This shows what that build does; it does not prove what happened on Serena's phone.
 
 **What it does now.**
 
 - **Take a look.** It goes .8–1.4 m, the longest clear way, into the view when nothing particular is near, and turns side-on. Hatchlings put their nose down, look up at you, sniff again and look about. Budlings sniff, then use what they already do: the Bear pats the ground, the Fox bows and pounces, the Axolotl spreads its frills, the Bunny flicks her ears. Then it looks at you and retraces the arc.
-- **Rest.** It walks up to 1 m, turns to you and goes down for about 9–15 seconds in a pose it already had: the grown Bunny's loaf, the nap for everyone else. Both Bears sit back first, as before, then lie on their tummies. They already sit when idle, so sitting alone did not show. `H.dozing` only draws the nap; `hatch.asleep` is never set.
+- **Rest.** It walks up to 1 m, turns to you and goes down for about 9–15 seconds in a pose it already had: the Bunny Budling's loaf, the nap for everyone else. Both Bears sit back first, as before, then lie on their tummies. They already sit when idle, so sitting alone did not show. `H.dozing` only draws the nap; `hatch.asleep` is never set.
 - **Leaving.** When you walk, it gets up in under half a second (`s.hurry`), paws still until it is up, then A takes over. Framing ends the moment but keeps the pose until you walk.
 - **Habits.** The idle clock waits during a moment and carries on from where it was. Games, favourites and the other authored moments still win in ordinary play.
 - **Test room.** Every choice starts on the cottage path, awake and settled, with the panel shut and a three-second countdown. A card at the top says what it is doing and what you should see, including staying still on purpose, walking away, framing, something else having its attention, or no clear ground. Again, Next animal and Next check replay it. Only this comparison holds back the other moments (`makeTrial` in `together.js`); Natural does not.
@@ -22,12 +22,12 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Verification.** Privately deployed at `c042c574` from `claude/festive-hopper-4e1yy4`; its workflow's tests, deploy and closed-gate check passed. Build `game-49fcbd3446`. Standalone 15,230,590 bytes, 1,546,626 free under 16 MiB. All 852 tests passed, run directly in two halves. `nearby.test.js` covers all eight pairs: every choice twice from a sleeping start, route and retrace, blocked ground, walking away and framing in each phase (Bunny Hatchling and Fox Budling), ordinary priority, and the skin itself against the ground with and without Reduce Motion. Hosted Chromium at 390 × 664, real buttons and elapsed frames at roughly 2–4 a second: look and rest for all eight pairs, walking away mid-rest for all eight, quiet, walking away mid-sniff and Photo focus with the Bunny Hatchling. The last pass on the final build covered the Bunny Hatchling and both Bears; the other five were seen on builds just before it. No page errors.
 
-**Not checked.** iPhone frame rate and feel, Reduce Motion in a browser, an ordinary Natural run in a browser, the full D-185 journey. Jumping to some tight spots by the dock or Moon Garden can leave A unable to settle; the card then says there is no clear ground. The Bear Budling's back can run off the right edge on a narrow screen while he lies down.
+**Remaining measurement limits.** Serena accepted the phone appearance and behaviour, including the real-time Test room interface; no instrumented iPhone frame-rate report. Reduce Motion and an ordinary Natural run were not checked in the desktop browser; the full D-185 journey remains unqualified. Jumping to some tight spots by the dock or Moon Garden can leave A unable to settle; the card then says there is no clear ground. The Bear Budling's back can run off the right edge on a narrow screen while he lies down.
 
 ### Build learning
 
 - **Compare with how it idles.** A pose that reads well alone may be what the animal is already doing. Measured on the skin with Reduce Motion, the Bear Budling's sit moved about 2 cm from standing; lying down moves about 24.
-- **Start from the real button.** Open the comparison the way the tester does, with the panel where it really is. Simulated steps missed that the panel hid the animal.
+- **Start from the real button, then keep attention on the action.** Open the comparison as Serena actually will. Simulated steps missed that the panel hid the companion. She explicitly preferred the corrected live countdown/phase/expected observation, Again, Next animal and Next check. Reuse this lightweight pattern in future multi-case Test room reviews: put controls out of the way, show actual state and provide one-tap replay/next case/check; wait until the relevant view is ready. No fixed wait guesses, automatic pass claims, extra gates or retrofitting accepted tests.
 - **Check the way down.** A pose can be clean at both ends and still pass through the ground between them.
 
 From the first B:
@@ -40,7 +40,7 @@ From the first B:
 
 ## 2.20 — Walking together A
 
-**Partly built · A accepted on iPhone, January 1, 2027.** Serena tested the live private build at `15f83037` and said: “Checkpoint A is done and I did the checklist in test room and they all clear, I approve.” Retire only Walking together A's checklist, keeping the scenario, steps and Animals → Walk together comparisons. Main from `77746697` after the private 2.12 deployment. [Packet](../design/build-packets/2.20-walking-together.md). Only ordinary outdoor follow changes. No B, Bloom, new art, save fields, rig edits or game timing changes. The accepted Test room → Walking together checklist started a fresh pretend garden. Animals → Walk together returns any of the eight pairs to the dock in Play. Try the path, jetty, reversal, both faces, focus and Look here, timer and held moment, Look Closer, cottage and Reduce Motion. Reopen an existing garden and check age and pages. Report pair, route and any slip, snap, lost framing or hitch. Founder acceptance is complete; instrumented iPhone performance remains unmeasured. No specific visual or functional issue was reported, so do not reopen A for desktop-only caveats.
+**A accepted on iPhone, January 1, 2027; 2.20 subsequently Done with B.** Serena tested the live private build at `15f83037` and said: “Checkpoint A is done and I did the checklist in test room and they all clear, I approve.” Retire only Walking together A's checklist, keeping the scenario, steps and Animals → Walk together comparisons. Main from `77746697` after the private 2.12 deployment. [Packet](../design/build-packets/2.20-walking-together.md). Only ordinary outdoor follow changes. No B, Bloom, new art, save fields, rig edits or game timing changes. The accepted Test room → Walking together checklist started a fresh pretend garden. Animals → Walk together returns any of the eight pairs to the dock in Play. Try the path, jetty, reversal, both faces, focus and Look here, timer and held moment, Look Closer, cottage and Reduce Motion. Reopen an existing garden and check age and pages. Report pair, route and any slip, snap, lost framing or hitch. Founder acceptance is complete; instrumented iPhone performance remains unmeasured. No specific visual or functional issue was reported, so do not reopen A for desktop-only caveats.
 
 ### Build learning
 
@@ -52,7 +52,7 @@ From the first B:
 
 **D-185 boundary.** Same synthetic Bunny Hatchling exit on `77746697` and A, both follow and both speeds zero. Displacement 8.235 → 8.504 m, centre gap 1.097 → 1.410 m, signed lateral −.481 → −1.147 m. The old <1.2 m oracle conflicts with this spacing. Journey files untouched and journey not run. Separate test-change approval required for migration. Keep the travel, stall, timing, save and memory requirements.
 
-**Next:** See [B above](#220--walking-together-b) for the current review and limited D-185 authorization.
+**Next:** See the [accepted B record above](#220--walking-together-b). Preserve both checkpoints and the D-185 full-journey qualification boundary.
 
 ## 2.12 — Standalone packaging
 
