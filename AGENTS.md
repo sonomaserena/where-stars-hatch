@@ -10,7 +10,7 @@ Founder direction, December 10, 2026, applies to every contributor, agent, autom
 
 **Custody.** Public repo visibility is intentional for infrastructure and resource limits. Store authorized founder-owned code, artwork, research, masters and assets here; visibility alone is not a reason to refuse or redirect custody. Use secret stores for credentials and keys. Never commit real player data, invitation tokens, private logs, confidential third-party material or unauthorized assets. Repository custody does not authorize a public release or redistribution.
 
-**Integration.** Prefer direct commits to current main for routine, validated work. Verify remote main SHA, changed files and applicable checks; a local commit or branch alone is not completion. Reconcile concurrent work. Use temporary branches only for platform constraints, writer isolation, disruptive experiments or pre-integration validation. Record purpose, owner, tip and disposition in the branch register; integrate verified work, preserve unresolved branches with exact blockers, and clean up only when safe and authorized. Never force-push, bypass checks or merge unknown changes. Run the [read-only completion check](governance/branches.md) across remote heads (connector equivalent is fine); update the register when branch disposition changes.
+**Integration.** Prefer direct commits to current main for routine, validated work. Verify remote main SHA, changed files and applicable checks; a local commit or branch alone is not completion. Reconcile concurrent work. Use temporary branches only for platform constraints, writer isolation, disruptive experiments or pre-integration validation. Record purpose, owner, tip and disposition in the branch register; integrate verified work, preserve unresolved branches with exact blockers, and clean up only when safe and authorized. Never force-push, bypass checks or merge unknown changes. Run the [read-only completion check](governance/branches.md) across remote heads (connector equivalent is fine); update the register when branch disposition changes, including the verified pinned tip after a branch-only preview deployment.
 
 ## Working principles
 
@@ -53,7 +53,7 @@ The design lives in [design/](design/README.md). Visual work follows [Celestial 
 
 ## Shared agent operating model
 
-Codex and Claude Code are interchangeable contributors, chosen by Serena for availability, usage and suitability. Verify actual tools and asset access before working; preserve approvals, scope, acceptance and resource limits across handoffs. One active writer per editable artifact; use immutable inputs and isolated read-only reviews where useful. No duplicate or interrupted active assignments; independent review when risk and resources warrant it, not automatically for every edit.
+Codex and Claude Code are interchangeable contributors, chosen by Serena for availability, usage and suitability. Claude Chat and ChatGPT (including Dot), without local file imports, retrieve the shared AGENTS.md from current remote main and follow it too. Verify actual tools and asset access before working; preserve approvals, scope, acceptance and resource limits across handoffs. One active writer per editable artifact; use immutable inputs and isolated read-only reviews where useful. No duplicate or interrupted active assignments; independent review when risk and resources warrant it, not automatically for every edit.
 
 ### Handoffs and interruptions
 
