@@ -9,5 +9,11 @@
     "branch": "claude/quirky-maxwell-w94kd2", "commit": "e28db8840f96ddc1ac3be9187dcb65fd10ca552c",
     "studio": "experiments/axolotl-budling", "model": "axolotl-budling.glb",
     "voice": "assets/hearthspeech/axolotl.mp3"
+  },
+  {
+    "id": "fox", "name": "Fox", "status": "Provisional",
+    "branch": "claude/stoic-ramanujan-fr7f32", "commit": "7ee1be4b1323e15f62770b85110c0033860c2a89",
+    "studio": "experiments/fox-budling", "model": "fox-budling.glb",
+    "voice": "assets/hearthspeech/fox.mp3"
   }
 ]
