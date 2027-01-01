@@ -25,7 +25,7 @@ New founder-supplied tree turnarounds and four-season sheets, and material/fabri
 - [CH-01-the-angler](characters/CH-01-the-angler.png). For the accepted seasonal variant only, see [winter clothing and seated line-preparation references](characters/CH-01-winter-references.md) (Phase 2.14 B; founder accepted December 31, 2026 with technical notes).
 - [CH-02-mrs-birdsong](characters/CH-02-mrs-birdsong.png)
 - [CH-03-button](characters/CH-03-button.png)
-- [CH-17-the-gardener](characters/CH-17-the-gardener.png): original identity and tool plate. Turnaround work uses the accepted [r01 supplement](characters/CH-17-identity-turnaround-r01.png) ([plan and review](engine/plans/CH-17-identity-turnaround-r01.md)); this plate still governs the standalone tool studies.
+- [CH-17-the-gardener](characters/CH-17-the-gardener.png): original identity and tool plate. Turnaround work uses the accepted [r01 supplement](characters/CH-17-identity-turnaround-r01.png) ([plan and review](engine/plans/CH-17-identity-turnaround-r01.md)); this plate still governs the standalone tool studies. For the seasonal supplement, see [winter clothing reference](characters/CH-17-winter-references.md).
 - [CH-18-the-cartographer](characters/CH-18-the-cartographer.png): original identity and tool plate. Turnaround work uses the accepted [r01 supplement](characters/CH-18-identity-turnaround-r01.png) ([plan and review](engine/plans/CH-18-identity-turnaround-r01.md)); this plate still governs the standalone map-folio, compass and other tool studies.
 - [CH-19-the-mothkeeper](characters/CH-19-the-mothkeeper.png)
 - [CH-20-juniper](characters/CH-20-juniper.png)
