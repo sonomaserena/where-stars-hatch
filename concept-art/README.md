@@ -28,7 +28,7 @@ New founder-supplied tree turnarounds and four-season sheets, and material/fabri
 - [CH-17-the-gardener](characters/CH-17-the-gardener.png): original identity and tool plate. Turnaround work uses the accepted [r01 supplement](characters/CH-17-identity-turnaround-r01.png) ([plan and review](engine/plans/CH-17-identity-turnaround-r01.md)); this plate still governs the standalone tool studies. For the seasonal supplement, see [winter clothing reference](characters/CH-17-winter-references.md).
 - [CH-18-the-cartographer](characters/CH-18-the-cartographer.png): original identity and tool plate. Turnaround work uses the accepted [r01 supplement](characters/CH-18-identity-turnaround-r01.png) ([plan and review](engine/plans/CH-18-identity-turnaround-r01.md)); this plate still governs the standalone map-folio, compass and other tool studies.
 - [CH-19-the-mothkeeper](characters/CH-19-the-mothkeeper.png)
-- [CH-20-juniper](characters/CH-20-juniper.png)
+- [CH-20-juniper](characters/CH-20-juniper.png) For the seasonal supplement, see [winter vest and neck warmer reference](characters/CH-20-winter-references.md).
 - [CH-21-bramble](characters/CH-21-bramble.png)
 - [CH-22-mallow](characters/CH-22-mallow.png)
 - [CH-23-clover](characters/CH-23-clover.png)

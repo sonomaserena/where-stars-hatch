@@ -2,7 +2,7 @@
 
 **Art accepted · January 1, 2027.** Pilcrow reports Serena's acceptance in Crosswalk `#c6beau`, following her assigned review of `#x3xtnu`; Serena supplied the matching JPEG in the founder chat. This supplements, never replaces, the [approved everyday identity turnaround](CH-17-identity-turnaround-r01.png). D-199, [seasonal lives and clothing](../../design/living-rhythm.md#seasonal-lives-and-clothing-d-199) and 4.7/6.2 govern use. No fitted outfit, winter gameplay or in-game acceptance is claimed.
 
-- [Winter clothing turnaround and layers](CH-17-winter-clothing-r01.jpg) — Studio-compatible rendered JPEG of Serena's supplied art attachment `image(6).jpg`, 1920 × 1280, 722286 bytes, SHA-256 `b5f6896e589ee85f69f6e446dadba3376911736fda5b66e717b006e05b1dca3f`; registered in manifest.tsv.
+- [Winter clothing turnaround and layers](CH-17-winter-clothing-r01.jpg) — Exact original JPEG attachment supplied by Serena `image(6).jpg`, 1920 × 1280, 722314 bytes, SHA-256 `25e0efa6d0f2da0f0cad0cb5d2cced984a0c98be650a38cec732216484bcd032`; registered in manifest.tsv.
 - [Original Pilcrow WebP](source/CH-17-winter-clothing-r01.webp) — byte-preserved original from the founder's authorized Drive handoff; 700634 bytes, SHA-256 `1634c0d1eae4cdc7c5acc7e5c31849eef5529f00b1296d8f25d0a6896d86ff5b` independently matched to Drive metadata. The Studio currently indexes PNG/JPEG only, so this source is preserved separately, not disguised as another file format or duplicated in the manifest.
 
 ## Artistic target
