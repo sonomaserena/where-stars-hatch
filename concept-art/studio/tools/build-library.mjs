@@ -4,6 +4,7 @@
 // Usage: node concept-art/studio/tools/build-library.mjs [--check]
 // Thumbnails are made separately by tools/build-thumbs.py (Pillow).
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { crc32 } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { compile } from '../../engine/brief.mjs';
 import { buildProduction } from './build-production.mjs';
@@ -15,9 +16,51 @@ const read = (u) => readFileSync(u);
 export const THUMB_WIDTH = 360;
 export const thumbName = (sha) => `library/thumbs/${sha.slice(0, 16)}.jpg`;
 
-function pngSize(buf) {
-  if (buf.toString('latin1', 1, 4) !== 'PNG') throw Error('not a PNG');
-  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+// Validate the container before using its dimensions. Pillow decodes pixels for thumbnails.
+export function imageSize(buf, path) {
+  const invalid = () => { throw Error(`${path}: invalid or mismatched PNG/JPEG reference`); };
+  if (/\.png$/i.test(path) && buf.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {
+    let width, height, data = false;
+    for (let pos = 8; pos + 12 <= buf.length;) {
+      const size = buf.readUInt32BE(pos);
+      const type = buf.toString('ascii', pos + 4, pos + 8);
+      const end = pos + 8 + size;
+      if (end + 4 > buf.length || crc32(buf.subarray(pos + 4, end)) !== buf.readUInt32BE(end)) invalid();
+      if (pos === 8) {
+        if (type !== 'IHDR' || size !== 13) invalid();
+        width = buf.readUInt32BE(16);
+        height = buf.readUInt32BE(20);
+        if (!width || !height || width > 0x7fffffff || height > 0x7fffffff) invalid();
+      } else if (type === 'IDAT' && size) data = true;
+      else if (type === 'IEND' && !size && data && end + 4 === buf.length) return { width, height };
+      pos = end + 4;
+    }
+  }
+
+  // Skip length-prefixed metadata (including embedded previews) to the JPEG frame and first scan.
+  if (/\.jpe?g$/i.test(path) && buf[0] === 0xff && buf[1] === 0xd8) {
+    let frame;
+    for (let pos = 2; pos < buf.length;) {
+      if (buf[pos++] !== 0xff) invalid();
+      while (buf[pos] === 0xff) pos++;
+      const marker = buf[pos++];
+      if (pos + 2 > buf.length || marker === 0 || (marker >= 0xd0 && marker <= 0xd9)) invalid();
+      const size = buf.readUInt16BE(pos);
+      if (size < 2 || pos + size > buf.length) invalid();
+      if ([0xc0, 0xc1, 0xc2].includes(marker)) {
+        if (frame || size < 11 || size !== 8 + 3 * buf[pos + 7]) invalid();
+        const height = buf.readUInt16BE(pos + 3), width = buf.readUInt16BE(pos + 5);
+        if (!width || !height) invalid();
+        frame = { width, height };
+      } else if (marker === 0xda) {
+        if (!frame || size < 8 || size !== 6 + 2 * buf[pos + 2] ||
+            buf.indexOf(Buffer.from([0xff, 0xd9]), pos + size) <= pos + size) invalid();
+        return frame;
+      }
+      pos += size;
+    }
+  }
+  invalid();
 }
 const titleCase = (s) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -129,11 +172,11 @@ export function buildLibrary() {
     const buf = read(new URL(path, art));
     const actual = createHash('sha256').update(buf).digest('hex');
     if (actual !== sha256) throw Error(`${path}: checksum ${actual} does not match manifest ${sha256}`);
-    const stem = path.split('/').pop().replace(/\.png$/, '');
+    const stem = path.split('/').pop().replace(/\.(?:png|jpe?g)$/i, '');
     const m = /^([A-Z]+-?\d+[A-Z]?)-(.*)$/.exec(stem);
     const code = m ? m[1] : null;
     return { path: `concept-art/${path}`, folder: path.split('/').slice(0, -1).join('/'), code, title: titleCase(m ? m[2] : stem),
-      bytes: Number(bytes), sha256, ...pngSize(buf), thumb: thumbName(sha256), origin: { manifest: 'concept-art/manifest.tsv', originalName: driveName },
+      bytes: Number(bytes), sha256, ...imageSize(buf, path), thumb: thumbName(sha256), origin: { manifest: 'concept-art/manifest.tsv', originalName: driveName },
       plans: plans.filter((p) => p.code && code === p.code).map((p) => p.id) };
   });
   const projectFiles = readdirSync(new URL('projects/', studio)).filter((f) => f.endsWith('.json')).sort().map((f) => [f, JSON.parse(read(new URL('projects/' + f, studio)))]);

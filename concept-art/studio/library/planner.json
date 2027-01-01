@@ -6,36 +6,36 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "dd0714fd2ba50f67ea85535175428d58b402557b03f6011c32b0492073a7facc",
+   "sha256": "b61cdb582ad14c60e708e25df24edfca5b7d054a9716462995d047d131b1242c",
    "version": 6,
-   "identities": 251,
+   "identities": 257,
    "collections": 47,
-   "assignments": 224,
+   "assignments": 233,
    "requirement": {
-    "required": 215,
+    "required": 224,
     "conditional": 8,
     "optional": 1
    },
    "approach": {
-    "group": 58,
-    "focus": 150,
-    "system": 16
+    "group": 61,
+    "focus": 154,
+    "system": 18
    },
    "status": {
-    "art-approved": 224
+    "art-approved": 233
    }
   },
   "plans": {
-   "saved": 235,
-   "approved": 117,
-   "guides": 193,
-   "validGuides": 190,
-   "assignmentsWithPlan": 224
+   "saved": 244,
+   "approved": 125,
+   "guides": 202,
+   "validGuides": 199,
+   "assignmentsWithPlan": 233
   },
   "dispositions": {
    "active-writer": 6,
    "deferred": 0,
-   "preserve-accepted": 218,
+   "preserve-accepted": 227,
    "artwork-correction": 0,
    "resume-plan": 0,
    "add-guide": 0,
@@ -46,7 +46,7 @@
   "requiredDispositions": {
    "active-writer": 6,
    "deferred": 0,
-   "preserve-accepted": 209,
+   "preserve-accepted": 218,
    "artwork-correction": 0,
    "resume-plan": 0,
    "add-guide": 0,
@@ -94,7 +94,7 @@
    "studioValidation": {
     "error": 0,
     "warning": 12,
-    "info": 33
+    "info": 43
    }
   }
  },
@@ -297,6 +297,32 @@
    }
   },
   {
+   "id": "T07-species-turnaround",
+   "code": "T07",
+   "purpose": "species-turnaround",
+   "category": "tree",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "environment-tree@1",
+   "subjects": [
+    "T07"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 7
+   },
+   "target": "T07-species-turnaround-r01",
+   "plan": {
+    "id": "T07-species-turnaround-r01",
+    "status": "art-approved"
+   }
+  },
+  {
    "id": "G01-patch-study",
    "code": "G01",
    "purpose": "patch-study",
@@ -314,7 +340,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 7
+    "order": 8
    },
    "target": "G01-patch-study-r01",
    "plan": {
@@ -340,7 +366,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 8
+    "order": 9
    },
    "target": "G02-patch-study-r01",
    "plan": {
@@ -366,7 +392,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 9
+    "order": 10
    },
    "target": "G03-patch-study-r01",
    "plan": {
@@ -392,7 +418,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 10
+    "order": 11
    },
    "target": "G04-patch-study-r01",
    "plan": {
@@ -418,7 +444,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 11
+    "order": 12
    },
    "target": "G05-patch-study-r01",
    "plan": {
@@ -444,7 +470,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 12
+    "order": 13
    },
    "target": "G06-patch-study-r01",
    "plan": {
@@ -472,7 +498,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 13
+    "order": 14
    },
    "target": "COL-002-overview-r01",
    "plan": {
@@ -500,7 +526,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 14
+    "order": 15
    },
    "target": "COL-003-overview-r01",
    "plan": {
@@ -528,7 +554,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 15
+    "order": 16
    },
    "target": "COL-004-overview-r01",
    "plan": {
@@ -555,7 +581,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 17,
-    "order": 16
+    "order": 17
    },
    "target": "COL-005-overview-r01",
    "plan": {
@@ -583,7 +609,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 17,
-    "order": 17
+    "order": 18
    },
    "target": "COL-006-overview-r01",
    "plan": {
@@ -610,7 +636,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 17,
-    "order": 18
+    "order": 19
    },
    "target": "COL-007-overview-r01",
    "plan": {
@@ -642,7 +668,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 3,
-    "order": 19
+    "order": 20
    },
    "target": "COL-008-overview-r01",
    "plan": {
@@ -672,7 +698,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 3,
-    "order": 20
+    "order": 21
    },
    "target": "COL-009-overview-r01",
    "plan": {
@@ -700,7 +726,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 3,
-    "order": 21
+    "order": 22
    },
    "target": "COL-010-overview-r01",
    "plan": {
@@ -726,7 +752,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 3,
-    "order": 22
+    "order": 23
    },
    "target": "MAT-015-surface-study-r01",
    "plan": {
@@ -755,7 +781,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 23
+    "order": 24
    },
    "target": "COL-011-overview-r01",
    "plan": {
@@ -782,7 +808,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
-    "order": 24
+    "order": 25
    },
    "target": "COL-012-overview-r01",
    "plan": {
@@ -813,7 +839,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
-    "order": 25
+    "order": 26
    },
    "target": "ARC-001-exterior-r01",
    "plan": {
@@ -844,7 +870,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
-    "order": 26
+    "order": 27
    },
    "target": "ARC-001-interior-r01",
    "plan": {
@@ -879,7 +905,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
-    "order": 27
+    "order": 28
    },
    "target": "COL-013-overview-r02",
    "plan": {
@@ -905,7 +931,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 28
+    "order": 29
    },
    "target": "LM-01-supplement-r01",
    "plan": {
@@ -931,7 +957,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 29
+    "order": 30
    },
    "target": "LM-02-supplement-r01",
    "plan": {
@@ -957,7 +983,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 30
+    "order": 31
    },
    "target": "LM-03-supplement-r01",
    "plan": {
@@ -983,7 +1009,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 31
+    "order": 32
    },
    "target": "LM-06-supplement-r01",
    "plan": {
@@ -1009,7 +1035,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 32
+    "order": 33
    },
    "target": "LM-07-supplement-r01",
    "plan": {
@@ -1035,7 +1061,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 33
+    "order": 34
    },
    "target": "LM-08-supplement-r01",
    "plan": {
@@ -1061,7 +1087,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 34
+    "order": 35
    },
    "target": "LM-10-supplement-r01",
    "plan": {
@@ -1090,7 +1116,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 35
+    "order": 36
    },
    "target": "COL-014-overview-r01",
    "plan": {
@@ -1119,7 +1145,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 36
+    "order": 37
    },
    "target": "COL-015-overview-r01",
    "plan": {
@@ -1147,7 +1173,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 37
+    "order": 38
    },
    "target": "COL-016-overview-r01",
    "plan": {
@@ -1176,7 +1202,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 17,
-    "order": 38
+    "order": 39
    },
    "target": "COL-017-overview-r01",
    "plan": {
@@ -1204,7 +1230,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 17,
-    "order": 39
+    "order": 40
    },
    "target": "COL-018-overview-r01",
    "plan": {
@@ -1231,7 +1257,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 17,
-    "order": 40
+    "order": 41
    },
    "target": "COL-019-overview-r01",
    "plan": {
@@ -1257,7 +1283,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 17,
-    "order": 41
+    "order": 42
    },
    "target": "PRP-008-light-and-mount-r01",
    "plan": {
@@ -1283,7 +1309,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 42
+    "order": 43
    },
    "target": "PRP-009-light-and-mount-r01",
    "plan": {
@@ -1310,7 +1336,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 43
+    "order": 44
    },
    "target": "COL-020-overview-r01",
    "plan": {
@@ -1338,7 +1364,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 44
+    "order": 45
    },
    "target": "COL-021-overview-r01",
    "plan": {
@@ -1365,7 +1391,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 45
+    "order": 46
    },
    "target": "COL-022-overview-r01",
    "plan": {
@@ -1406,7 +1432,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 46
+    "order": 47
    },
    "target": "COL-023-overview-r01",
    "plan": {
@@ -1432,7 +1458,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 47
+    "order": 48
    },
    "target": "WLD-001-anatomy-motion-r01",
    "plan": {
@@ -1458,7 +1484,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 48
+    "order": 49
    },
    "target": "WLD-002-anatomy-motion-r01",
    "plan": {
@@ -1484,7 +1510,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 49
+    "order": 50
    },
    "target": "WLD-003-anatomy-motion-r01",
    "plan": {
@@ -1510,7 +1536,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 50
+    "order": 51
    },
    "target": "WLD-004-anatomy-motion-r01",
    "plan": {
@@ -1536,7 +1562,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 51
+    "order": 52
    },
    "target": "WLD-005-anatomy-motion-r01",
    "plan": {
@@ -1562,7 +1588,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 52
+    "order": 53
    },
    "target": "WLD-006-anatomy-motion-r01",
    "plan": {
@@ -1588,7 +1614,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
-    "order": 53
+    "order": 54
    },
    "target": "CH-10-identity-turnaround-r01",
    "plan": {
@@ -1614,7 +1640,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
-    "order": 54
+    "order": 55
    },
    "target": "CH-10-expressions-r01",
    "plan": {
@@ -1640,7 +1666,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
-    "order": 55
+    "order": 56
    },
    "target": "CH-01-identity-turnaround-r01",
    "plan": {
@@ -1666,7 +1692,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
-    "order": 56
+    "order": 57
    },
    "target": "CH-01-expressions-r01",
    "plan": {
@@ -1692,7 +1718,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
-    "order": 57
+    "order": 58
    },
    "target": "CH-02-identity-turnaround-r01",
    "plan": {
@@ -1718,7 +1744,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
-    "order": 58
+    "order": 59
    },
    "target": "CH-02-expressions-r01",
    "plan": {
@@ -1744,7 +1770,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
-    "order": 59
+    "order": 60
    },
    "target": "CH-03-identity-turnaround-r01",
    "plan": {
@@ -1770,7 +1796,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
-    "order": 60
+    "order": 61
    },
    "target": "CH-03-expressions-r01",
    "plan": {
@@ -1796,7 +1822,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 22,
-    "order": 61
+    "order": 62
    },
    "target": "CH-17-identity-turnaround-r01",
    "plan": {
@@ -1822,7 +1848,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
-    "order": 62
+    "order": 63
    },
    "target": "CH-17-expressions-r01",
    "plan": {
@@ -1848,7 +1874,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 22,
-    "order": 63
+    "order": 64
    },
    "target": "CH-18-identity-turnaround-r01",
    "plan": {
@@ -1874,7 +1900,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
-    "order": 64
+    "order": 65
    },
    "target": "CH-18-expressions-r01",
    "plan": {
@@ -1900,7 +1926,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 22,
-    "order": 65
+    "order": 66
    },
    "target": "CH-19-identity-turnaround-r01",
    "plan": {
@@ -1926,7 +1952,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
-    "order": 66
+    "order": 67
    },
    "target": "CH-19-expressions-r01",
    "plan": {
@@ -1952,7 +1978,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 22,
-    "order": 67
+    "order": 68
    },
    "target": "CH-20-identity-turnaround-r01",
    "plan": {
@@ -1978,7 +2004,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 68
+    "order": 69
    },
    "target": "CH-20-expressions-r01",
    "plan": {
@@ -2004,7 +2030,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 22,
-    "order": 69
+    "order": 70
    },
    "target": "CH-21-identity-turnaround-r01",
    "plan": {
@@ -2030,7 +2056,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 70
+    "order": 71
    },
    "target": "CH-21-expressions-r01",
    "plan": {
@@ -2056,7 +2082,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 23,
-    "order": 71
+    "order": 72
    },
    "target": "CH-22-identity-turnaround-r01",
    "plan": {
@@ -2082,7 +2108,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 72
+    "order": 73
    },
    "target": "CH-22-expressions-r01",
    "plan": {
@@ -2108,7 +2134,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 23,
-    "order": 73
+    "order": 74
    },
    "target": "CH-23-identity-turnaround-r01",
    "plan": {
@@ -2134,7 +2160,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 74
+    "order": 75
    },
    "target": "CH-23-expressions-r01",
    "plan": {
@@ -2160,7 +2186,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 23,
-    "order": 75
+    "order": 76
    },
    "target": "CH-24-identity-turnaround-r01",
    "plan": {
@@ -2186,7 +2212,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 76
+    "order": 77
    },
    "target": "CH-24-expressions-r01",
    "plan": {
@@ -2212,7 +2238,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 23,
-    "order": 77
+    "order": 78
    },
    "target": "CH-25-identity-turnaround-r01",
    "plan": {
@@ -2238,7 +2264,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 78
+    "order": 79
    },
    "target": "CH-25-expressions-r01",
    "plan": {
@@ -2264,7 +2290,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 23,
-    "order": 79
+    "order": 80
    },
    "target": "CH-26-identity-turnaround-r01",
    "plan": {
@@ -2290,7 +2316,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 80
+    "order": 81
    },
    "target": "CH-26-expressions-r01",
    "plan": {
@@ -2316,7 +2342,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 23,
-    "order": 81
+    "order": 82
    },
    "target": "CH-27-identity-turnaround-r01",
    "plan": {
@@ -2342,7 +2368,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 25,
-    "order": 82
+    "order": 83
    },
    "target": "CH-27-expressions-r01",
    "plan": {
@@ -2382,7 +2408,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 32,
-    "order": 83
+    "order": 84
    },
    "target": "COL-024-overview-r01",
    "plan": {
@@ -2410,7 +2436,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 84
+    "order": 85
    },
    "target": "CH-04-growth-lineup-r01",
    "plan": {
@@ -2436,7 +2462,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 85
+    "order": 86
    },
    "target": "CH-04-hatchling-turnaround-r01",
    "plan": {
@@ -2462,7 +2488,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
-    "order": 86
+    "order": 87
    },
    "target": "CH-04-hatchling-expressions-r02",
    "plan": {
@@ -2488,7 +2514,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 87
+    "order": 88
    },
    "target": "CH-34-turnaround-r01",
    "plan": {
@@ -2514,7 +2540,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
-    "order": 88
+    "order": 89
    },
    "target": "CH-34-expressions-r02",
    "plan": {
@@ -2540,7 +2566,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 89
+    "order": 90
    },
    "target": "CH-35-turnaround-r01",
    "plan": {
@@ -2566,7 +2592,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
-    "order": 90
+    "order": 91
    },
    "target": "CH-35-expressions-r02",
    "plan": {
@@ -2594,7 +2620,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 91
+    "order": 92
    },
    "target": "CH-05-growth-lineup-r01",
    "plan": {
@@ -2620,7 +2646,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 92
+    "order": 93
    },
    "target": "CH-05-hatchling-turnaround-r01",
    "plan": {
@@ -2646,7 +2672,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
-    "order": 93
+    "order": 94
    },
    "target": "CH-05-hatchling-expressions-r01",
    "plan": {
@@ -2672,7 +2698,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 94
+    "order": 95
    },
    "target": "CH-30-turnaround-r01",
    "plan": {
@@ -2698,7 +2724,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
-    "order": 95
+    "order": 96
    },
    "target": "CH-30-expressions-r01",
    "plan": {
@@ -2724,7 +2750,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 96
+    "order": 97
    },
    "target": "CH-31-turnaround-r01",
    "plan": {
@@ -2750,7 +2776,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
-    "order": 97
+    "order": 98
    },
    "target": "CH-31-expressions-r01",
    "plan": {
@@ -2778,7 +2804,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 98
+    "order": 99
    },
    "target": "CH-06-growth-lineup-r01",
    "plan": {
@@ -2804,7 +2830,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 99
+    "order": 100
    },
    "target": "CH-06-hatchling-turnaround-r01",
    "plan": {
@@ -2830,7 +2856,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
-    "order": 100
+    "order": 101
    },
    "target": "CH-06-hatchling-expressions-r01",
    "plan": {
@@ -2856,7 +2882,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 101
+    "order": 102
    },
    "target": "CH-28-turnaround-r01",
    "plan": {
@@ -2882,7 +2908,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
-    "order": 102
+    "order": 103
    },
    "target": "CH-28-expressions-r01",
    "plan": {
@@ -2908,7 +2934,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 103
+    "order": 104
    },
    "target": "CH-29-turnaround-r01",
    "plan": {
@@ -2934,7 +2960,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
-    "order": 104
+    "order": 105
    },
    "target": "CH-29-expressions-r01",
    "plan": {
@@ -2962,7 +2988,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 105
+    "order": 106
    },
    "target": "CH-07-growth-lineup-r01",
    "plan": {
@@ -2988,7 +3014,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
-    "order": 106
+    "order": 107
    },
    "target": "CH-07-hatchling-turnaround-r01",
    "plan": {
@@ -3014,7 +3040,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
-    "order": 107
+    "order": 108
    },
    "target": "CH-07-hatchling-expressions-r01",
    "plan": {
@@ -3040,7 +3066,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 108
+    "order": 109
    },
    "target": "CH-32-turnaround-r01",
    "plan": {
@@ -3066,7 +3092,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
-    "order": 109
+    "order": 110
    },
    "target": "CH-32-expressions-r01",
    "plan": {
@@ -3092,7 +3118,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
-    "order": 110
+    "order": 111
    },
    "target": "CH-33-turnaround-r01",
    "plan": {
@@ -3118,7 +3144,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
-    "order": 111
+    "order": 112
    },
    "target": "CH-33-expressions-r01",
    "plan": {
@@ -3144,7 +3170,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 10,
-    "order": 112
+    "order": 113
    },
    "target": "CH-13-hatching-r01",
    "plan": {
@@ -3170,7 +3196,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 10,
-    "order": 113
+    "order": 114
    },
    "target": "CH-09-genetics-r01",
    "plan": {
@@ -3196,7 +3222,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 28,
-    "order": 114
+    "order": 115
    },
    "target": "CH-11-collection-r01",
    "plan": {
@@ -3222,7 +3248,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 28,
-    "order": 115
+    "order": 116
    },
    "target": "CH-14-collection-r01",
    "plan": {
@@ -3248,7 +3274,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 28,
-    "order": 116
+    "order": 117
    },
    "target": "CH-12-collection-r01",
    "plan": {
@@ -3274,7 +3300,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 28,
-    "order": 117
+    "order": 118
    },
    "target": "CH-15-collection-r01",
    "plan": {
@@ -3300,7 +3326,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 28,
-    "order": 118
+    "order": 119
    },
    "target": "CH-16-collection-r01",
    "plan": {
@@ -3324,7 +3350,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 28,
-    "order": 119
+    "order": 120
    },
    "target": "COL-025-overview-r01",
    "plan": {
@@ -3358,7 +3384,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 29,
-    "order": 120
+    "order": 121
    },
    "target": "COL-026-overview-r01",
    "plan": {
@@ -3391,7 +3417,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 29,
-    "order": 121
+    "order": 122
    },
    "target": "COL-027-overview-r01",
    "plan": {
@@ -3424,7 +3450,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 31,
-    "order": 122
+    "order": 123
    },
    "target": "COL-028-overview-r01",
    "plan": {
@@ -3461,7 +3487,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 31,
-    "order": 123
+    "order": 124
    },
    "target": "COL-028-overlay-comparison-r01",
    "plan": {
@@ -3487,7 +3513,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 10,
-    "order": 124
+    "order": 125
    },
    "target": "LGT-001-phase-comparison-r01",
    "plan": {
@@ -3513,7 +3539,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 10,
-    "order": 125
+    "order": 126
    },
    "target": "LGT-002-atmosphere-r01",
    "plan": {
@@ -3542,7 +3568,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 29,
-    "order": 126
+    "order": 127
    },
    "target": "COL-029-overview-r01",
    "plan": {
@@ -3570,7 +3596,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 29,
-    "order": 127
+    "order": 128
    },
    "target": "COL-030-overview-r01",
    "plan": {
@@ -3596,7 +3622,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 29,
-    "order": 128
+    "order": 129
    },
    "target": "FX-008-particle-study-r01",
    "plan": {
@@ -3622,7 +3648,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 10,
-    "order": 129
+    "order": 130
    },
    "target": "SKY-001-sky-comparison-r01",
    "plan": {
@@ -3648,12 +3674,38 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 10,
-    "order": 130
+    "order": 131
    },
    "target": "SKY-002-symbolic-gardens-r01",
    "plan": {
     "id": "SKY-002-symbolic-gardens-r01",
     "status": "retrospective"
+   }
+  },
+  {
+   "id": "SKY-003-overview",
+   "code": "SKY-003",
+   "purpose": "overview",
+   "category": "cosmos",
+   "approach": "group",
+   "requirement": "required",
+   "family": "atmosphere-phases@1",
+   "subjects": [
+    "SKY-003"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 132
+   },
+   "target": "SKY-003-overview-r01",
+   "plan": {
+    "id": "SKY-003-overview-r01",
+    "status": "approved"
    }
   },
   {
@@ -3674,7 +3726,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
-    "order": 131
+    "order": 133
    },
    "target": "ARC-001-blueprint-r02",
    "plan": {
@@ -3705,7 +3757,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 132
+    "order": 134
    },
    "target": "ARC-001-furnished-r01",
    "plan": {
@@ -3736,7 +3788,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 133
+    "order": 135
    },
    "target": "ARC-001-synastry-r01",
    "plan": {
@@ -3767,7 +3819,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 134
+    "order": 136
    },
    "target": "ARC-001-atmosphere-r01",
    "plan": {
@@ -3798,7 +3850,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
-    "order": 135
+    "order": 137
    },
    "target": "ARC-012-stair-clearance-r01",
    "plan": {
@@ -3831,7 +3883,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 136
+    "order": 138
    },
    "target": "FUR-001-sleeping-arrangements-r01",
    "plan": {
@@ -3863,7 +3915,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 137
+    "order": 139
    },
    "target": "FUR-002-growth-bed-r01",
    "plan": {
@@ -3897,7 +3949,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 138
+    "order": 140
    },
    "target": "FUR-015-hearth-and-cake-r01",
    "plan": {
@@ -3930,7 +3982,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 139
+    "order": 141
    },
    "target": "FUR-018-dressing-nook-r01",
    "plan": {
@@ -3962,7 +4014,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 140
+    "order": 142
    },
    "target": "FUR-012-correspondence-r01",
    "plan": {
@@ -3993,7 +4045,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 141
+    "order": 143
    },
    "target": "PRP-010-working-orrery-r01",
    "plan": {
@@ -4024,7 +4076,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 142
+    "order": 144
    },
    "target": "PRP-013-clock-motion-r01",
    "plan": {
@@ -4055,7 +4107,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 143
+    "order": 145
    },
    "target": "PRP-014-aquatic-bowl-r01",
    "plan": {
@@ -4094,7 +4146,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
-    "order": 144
+    "order": 146
    },
    "target": "COL-031-overview-r01",
    "plan": {
@@ -4143,7 +4195,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
-    "order": 145
+    "order": 147
    },
    "target": "COL-032-overview-r01",
    "plan": {
@@ -4191,7 +4243,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 146
+    "order": 148
    },
    "target": "COL-033-overview-r01",
    "plan": {
@@ -4233,7 +4285,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
-    "order": 147
+    "order": 149
    },
    "target": "COL-034-overview-r01",
    "plan": {
@@ -4270,7 +4322,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 148
+    "order": 150
    },
    "target": "COL-035-overview-r01",
    "plan": {
@@ -4301,7 +4353,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
-    "order": 149
+    "order": 151
    },
    "target": "COL-036-overview-r01",
    "plan": {
@@ -4332,7 +4384,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 150
+    "order": 152
    },
    "target": "COL-037-overview-r01",
    "plan": {
@@ -4363,7 +4415,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 151
+    "order": 153
    },
    "target": "COL-038-overview-r01",
    "plan": {
@@ -4390,7 +4442,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 20,
-    "order": 152
+    "order": 154
    },
    "target": "COL-039-overview-r01",
    "plan": {
@@ -4422,7 +4474,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 20,
-    "order": 153
+    "order": 155
    },
    "target": "COL-040-overview-r01",
    "plan": {
@@ -4450,7 +4502,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 21,
-    "order": 154
+    "order": 156
    },
    "target": "COL-041-overview-r01",
    "plan": {
@@ -4478,7 +4530,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 21,
-    "order": 155
+    "order": 157
    },
    "target": "COL-042-overview-r01",
    "plan": {
@@ -4504,7 +4556,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 156
+    "order": 158
    },
    "target": "BOT-009-species-study-r01",
    "plan": {
@@ -4530,7 +4582,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 157
+    "order": 159
    },
    "target": "BOT-010-species-study-r01",
    "plan": {
@@ -4556,7 +4608,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 158
+    "order": 160
    },
    "target": "BOT-011-species-study-r01",
    "plan": {
@@ -4582,7 +4634,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 159
+    "order": 161
    },
    "target": "BOT-012-species-study-r01",
    "plan": {
@@ -4608,7 +4660,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 160
+    "order": 162
    },
    "target": "BOT-013-species-study-r01",
    "plan": {
@@ -4634,7 +4686,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
-    "order": 161
+    "order": 163
    },
    "target": "BOT-014-species-study-r01",
    "plan": {
@@ -4660,7 +4712,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 162
+    "order": 164
    },
    "target": "BOT-015-species-study-r01",
    "plan": {
@@ -4686,7 +4738,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 163
+    "order": 165
    },
    "target": "BOT-016-species-study-r01",
    "plan": {
@@ -4712,7 +4764,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 164
+    "order": 166
    },
    "target": "BOT-017-species-study-r01",
    "plan": {
@@ -4738,7 +4790,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 165
+    "order": 167
    },
    "target": "BOT-018-species-study-r01",
    "plan": {
@@ -4764,7 +4816,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 166
+    "order": 168
    },
    "target": "BOT-019-species-study-r01",
    "plan": {
@@ -4790,7 +4842,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 167
+    "order": 169
    },
    "target": "BOT-020-species-study-r01",
    "plan": {
@@ -4816,7 +4868,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
-    "order": 168
+    "order": 170
    },
    "target": "BOT-021-species-study-r01",
    "plan": {
@@ -4842,7 +4894,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
-    "order": 169
+    "order": 171
    },
    "target": "BOT-022-species-study-r01",
    "plan": {
@@ -4868,7 +4920,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 2,
-    "order": 170
+    "order": 172
    },
    "target": "BOT-023-species-study-r01",
    "plan": {
@@ -4894,7 +4946,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
-    "order": 171
+    "order": 173
    },
    "target": "BOT-024-species-study-r01",
    "plan": {
@@ -4920,7 +4972,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
-    "order": 172
+    "order": 174
    },
    "target": "BOT-025-species-study-r01",
    "plan": {
@@ -4946,7 +4998,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
-    "order": 173
+    "order": 175
    },
    "target": "BOT-026-species-study-r01",
    "plan": {
@@ -4972,7 +5024,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 174
+    "order": 176
    },
    "target": "BOT-027-species-study-r01",
    "plan": {
@@ -4998,7 +5050,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 175
+    "order": 177
    },
    "target": "BOT-029-species-study-r01",
    "plan": {
@@ -5024,7 +5076,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 176
+    "order": 178
    },
    "target": "BOT-030-species-study-r01",
    "plan": {
@@ -5050,7 +5102,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 177
+    "order": 179
    },
    "target": "BOT-031-species-study-r01",
    "plan": {
@@ -5076,7 +5128,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 178
+    "order": 180
    },
    "target": "BOT-033-species-study-r01",
    "plan": {
@@ -5102,7 +5154,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 179
+    "order": 181
    },
    "target": "BOT-034-species-study-r01",
    "plan": {
@@ -5128,7 +5180,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 180
+    "order": 182
    },
    "target": "BOT-035-species-study-r01",
    "plan": {
@@ -5154,7 +5206,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 181
+    "order": 183
    },
    "target": "BOT-036-species-study-r01",
    "plan": {
@@ -5186,7 +5238,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
-    "order": 182
+    "order": 184
    },
    "target": "BOT-037-habitat-composition-r01",
    "plan": {
@@ -5212,7 +5264,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 20,
-    "order": 183
+    "order": 185
    },
    "target": "WLD-007-anatomy-motion-r01",
    "plan": {
@@ -5238,7 +5290,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 20,
-    "order": 184
+    "order": 186
    },
    "target": "WLD-008-anatomy-motion-r01",
    "plan": {
@@ -5264,7 +5316,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 21,
-    "order": 185
+    "order": 187
    },
    "target": "WLD-009-anatomy-motion-r01",
    "plan": {
@@ -5290,7 +5342,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 21,
-    "order": 186
+    "order": 188
    },
    "target": "WLD-010-anatomy-motion-r01",
    "plan": {
@@ -5316,7 +5368,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 20,
-    "order": 187
+    "order": 189
    },
    "target": "WLD-011-anatomy-motion-r01",
    "plan": {
@@ -5342,7 +5394,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 20,
-    "order": 188
+    "order": 190
    },
    "target": "WLD-012-anatomy-motion-r01",
    "plan": {
@@ -5368,7 +5420,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 20,
-    "order": 189
+    "order": 191
    },
    "target": "WLD-013-anatomy-motion-r01",
    "plan": {
@@ -5394,7 +5446,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 21,
-    "order": 190
+    "order": 192
    },
    "target": "WLD-014-anatomy-motion-r01",
    "plan": {
@@ -5420,7 +5472,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 21,
-    "order": 191
+    "order": 193
    },
    "target": "WLD-015-anatomy-motion-r01",
    "plan": {
@@ -5446,7 +5498,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 21,
-    "order": 192
+    "order": 194
    },
    "target": "WLD-016-anatomy-motion-r01",
    "plan": {
@@ -5487,7 +5539,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 19,
-    "order": 193
+    "order": 195
    },
    "target": "COL-023-availability-r01",
    "plan": {
@@ -5528,7 +5580,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
-    "order": 194
+    "order": 196
    },
    "target": "COL-035-meadow-composition-r01",
    "plan": {
@@ -5554,7 +5606,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
-    "order": 195
+    "order": 197
    },
    "target": "PRP-023-mailbox-function-r01",
    "plan": {
@@ -5580,12 +5632,38 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
-    "order": 196
+    "order": 198
    },
    "target": "PRP-024-book-and-interface-r01",
    "plan": {
     "id": "PRP-024-book-and-interface-r01",
     "status": "retrospective"
+   }
+  },
+  {
+   "id": "PRP-024-neighbours",
+   "code": "PRP-024",
+   "purpose": "neighbours",
+   "category": "prop",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "PRP-024"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 199
+   },
+   "target": "PRP-024-neighbours-r01",
+   "plan": {
+    "id": "PRP-024-neighbours-r01",
+    "status": "approved"
    }
   },
   {
@@ -5607,7 +5685,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
-    "order": 197
+    "order": 200
    },
    "target": "PRP-029-fold-and-flight-r01",
    "plan": {
@@ -5633,7 +5711,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
-    "order": 198
+    "order": 201
    },
    "target": "PRP-030-bottle-function-r01",
    "plan": {
@@ -5660,7 +5738,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 26,
-    "order": 199
+    "order": 202
    },
    "target": "COL-043-overview-r01",
    "plan": {
@@ -5687,7 +5765,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 26,
-    "order": 200
+    "order": 203
    },
    "target": "COL-044-overview-r01",
    "plan": {
@@ -5715,7 +5793,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 26,
-    "order": 201
+    "order": 204
    },
    "target": "COL-045-overview-r01",
    "plan": {
@@ -5742,7 +5820,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 26,
-    "order": 202
+    "order": 205
    },
    "target": "COL-046-overview-r01",
    "plan": {
@@ -5773,7 +5851,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
-    "order": 203
+    "order": 206
    },
    "target": "COL-047-overview-r01",
    "plan": {
@@ -5801,12 +5879,64 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 26,
-    "order": 204
+    "order": 207
    },
    "target": "CH-03-delivery-motion-r01",
    "plan": {
     "id": "CH-03-delivery-motion-r01",
     "status": "retrospective"
+   }
+  },
+  {
+   "id": "CH-36-overview",
+   "code": "CH-36",
+   "purpose": "overview",
+   "category": "people",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-36"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 208
+   },
+   "target": "CH-36-overview-r01",
+   "plan": {
+    "id": "CH-36-overview-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "CH-37-overview",
+   "code": "CH-37",
+   "purpose": "overview",
+   "category": "people",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-37"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 209
+   },
+   "target": "CH-37-overview-r01",
+   "plan": {
+    "id": "CH-37-overview-r01",
+    "status": "approved"
    }
   },
   {
@@ -5839,7 +5969,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
-    "order": 205
+    "order": 210
    },
    "target": "PRP-024-starpost-system-r01",
    "plan": {
@@ -5870,7 +6000,7 @@
    "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
    "priority": {
     "batch": 2,
-    "order": 206
+    "order": 211
    },
    "target": "BRD-001-wordmark-r02",
    "plan": {
@@ -5901,7 +6031,7 @@
    "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
    "priority": {
     "batch": 2,
-    "order": 207
+    "order": 212
    },
    "target": "BRD-001-emblem-icons-r02",
    "plan": {
@@ -5934,7 +6064,7 @@
    "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
    "priority": {
     "batch": 2,
-    "order": 208
+    "order": 213
    },
    "target": "BRD-002-bedroom-composition-r02",
    "plan": {
@@ -5980,7 +6110,7 @@
    "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
    "priority": {
     "batch": 2,
-    "order": 209
+    "order": 214
    },
    "target": "BRD-002-modular-layers-r02",
    "plan": {
@@ -6013,7 +6143,7 @@
    "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
    "priority": {
     "batch": 2,
-    "order": 210
+    "order": 215
    },
    "target": "BRD-003-responsive-menu-r02",
    "plan": {
@@ -6046,7 +6176,7 @@
    "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
    "priority": {
     "batch": 2,
-    "order": 211
+    "order": 216
    },
    "target": "BRD-002-atmosphere-transition-r02",
    "plan": {
@@ -6072,7 +6202,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 30,
-    "order": 212
+    "order": 217
    },
    "target": "PRP-031-locomotive-turnaround-r01",
    "plan": {
@@ -6099,7 +6229,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 30,
-    "order": 213
+    "order": 218
    },
    "target": "PRP-032-carriage-turnaround-r01",
    "plan": {
@@ -6127,7 +6257,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 30,
-    "order": 214
+    "order": 219
    },
    "target": "ARC-015-track-modules-r01",
    "plan": {
@@ -6154,7 +6284,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 30,
-    "order": 215
+    "order": 220
    },
    "target": "ARC-016-portal-construction-r01",
    "plan": {
@@ -6184,7 +6314,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 30,
-    "order": 216
+    "order": 221
    },
    "target": "ARC-017-route-composition-r01",
    "plan": {
@@ -6213,7 +6343,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 30,
-    "order": 217
+    "order": 222
    },
    "target": "ARC-017-encounter-states-r01",
    "plan": {
@@ -6239,7 +6369,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": null,
-    "order": 218
+    "order": 223
    },
    "target": "ARC-018-exterior-r01",
    "plan": {
@@ -6266,7 +6396,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 219
+    "order": 224
    },
    "target": "UI-001-birth-entry-r01",
    "plan": {
@@ -6294,7 +6424,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 220
+    "order": 225
    },
    "target": "UI-001-chart-confirmation-r01",
    "plan": {
@@ -6321,7 +6451,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 221
+    "order": 226
    },
    "target": "UI-001-responsive-accessibility-r01",
    "plan": {
@@ -6348,7 +6478,7 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 222
+    "order": 227
    },
    "target": "UI-001-guide-illustration-r01",
    "plan": {
@@ -6374,12 +6504,139 @@
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 18,
-    "order": 223
+    "order": 228
    },
    "target": "UI-002-celestial-icons-r01",
    "plan": {
     "id": "UI-002-celestial-icons-r01",
     "status": "retrospective"
+   }
+  },
+  {
+   "id": "FUR-018-getting-dressed-scene",
+   "code": "FUR-018",
+   "purpose": "getting-dressed-scene",
+   "category": "furniture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "FUR-018",
+    "FUR-002",
+    "DEC-018",
+    "CH-10"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 229
+   },
+   "target": "FUR-018-getting-dressed-scene-r01",
+   "plan": {
+    "id": "FUR-018-getting-dressed-scene-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "UI-003-getting-dressed",
+   "code": "UI-003",
+   "purpose": "getting-dressed",
+   "category": "interface",
+   "approach": "system",
+   "requirement": "required",
+   "family": "interface-states@1",
+   "subjects": [
+    "UI-003",
+    "CH-10",
+    "CH-11",
+    "CH-12",
+    "CH-14",
+    "CH-15",
+    "FUR-018"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 230
+   },
+   "target": "UI-003-getting-dressed-r01",
+   "plan": {
+    "id": "UI-003-getting-dressed-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "CH-13-egg-answers",
+   "code": "CH-13",
+   "purpose": "egg-answers",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "motion-storyboard@1",
+   "subjects": [
+    "CH-13",
+    "CH-10",
+    "CH-04:Hatchling",
+    "CH-05:Hatchling",
+    "CH-06:Hatchling",
+    "CH-07:Hatchling"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 231
+   },
+   "target": "CH-13-egg-answers-r01",
+   "plan": {
+    "id": "CH-13-egg-answers-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "PRP-033-petal-quilt",
+   "code": "PRP-033",
+   "purpose": "petal-quilt",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-033",
+    "CH-13",
+    "CH-04:Hatchling",
+    "CH-05:Hatchling",
+    "CH-06:Hatchling",
+    "CH-07:Hatchling",
+    "CH-34",
+    "CH-30",
+    "CH-28",
+    "CH-32"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": null,
+    "order": 232
+   },
+   "target": "PRP-033-petal-quilt-r01",
+   "plan": {
+    "id": "PRP-033-petal-quilt-r01",
+    "status": "approved"
    }
   }
  ],

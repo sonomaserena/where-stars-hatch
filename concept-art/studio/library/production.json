@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "8f9603b8e8f67591c9e56a7175517307bfbd9e8e2d62c0ce2557af8b38f5322e",
+   "sha256": "b61cdb582ad14c60e708e25df24edfca5b7d054a9716462995d047d131b1242c",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,19 +14,19 @@
   },
   "plans": {
    "count": 244,
-   "sha256": "7dc36ff7d284ed67003b9352aebe7bcb1440b803d9d2be592ff43567e2b76083"
+   "sha256": "efcd4d56e84d6e905d34d83eb3e796a51beeb61d656f33a9b4ada318fccd8395"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "a86b30b487fa1d019998a874f0f22b71934367a4f31f57e41f0e9f1f4ef3d7f1",
-   "files": 384
+   "sha256": "9ab640605dcf709cb733837095f040461b7c4ce2d5a1b36cf996674f84d765fe",
+   "files": 394
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
    "sha256": "8a73dce6c24061f5424d36f091149b3f591c629ff4406f87723ba6e682578c63"
   },
   "foundry": {
-   "records": 14
+   "records": 20
   }
  },
  "coverage": {
@@ -4981,10 +4981,16 @@
      "status": "approved",
      "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved",
+      "agent": null
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/places/FUR-018-getting-dressed-scene-r01.png",
+    "concept-art/places/FUR-018-getting-dressed-scene-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -4998,10 +5004,16 @@
      "status": "approved",
      "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/UI-003-getting-dressed-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved",
+      "agent": null
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/interface/UI-003-getting-dressed-r01.png",
+    "concept-art/interface/UI-003-getting-dressed-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -5015,10 +5027,16 @@
      "status": "approved",
      "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/CH-13-egg-answers-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved",
+      "agent": null
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-13-egg-answers-r01.png",
+    "concept-art/companions/CH-13-egg-answers-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -5032,10 +5050,16 @@
      "status": "approved",
      "statusDate": "2026-12-28",
      "path": "concept-art/engine/plans/PRP-033-petal-quilt-r01.md",
-     "review": null
+     "review": {
+      "founder": "approved",
+      "agent": null
+     }
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/places/PRP-033-petal-quilt-r01.png",
+    "concept-art/places/PRP-033-petal-quilt-r01-page-2.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -5327,6 +5351,78 @@
    }
   },
   {
+   "path": "experiments/player-outfits/blue-jumpsuit/asset-record.json",
+   "assetId": "CH-15-blue-jumpsuit",
+   "matched": false,
+   "route": "Scripted in Python (experiments/player-outfits). No paid generation.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pass"
+   }
+  },
+  {
+   "path": "experiments/player-outfits/embroidered-cardigan/asset-record.json",
+   "assetId": "CH-12-embroidered-cardigan",
+   "matched": false,
+   "route": "CH-10 rest space, cloth.py, Skin felt bake and fold reduction",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pass"
+   }
+  },
+  {
+   "path": "experiments/player-outfits/golden-pinafore/asset-record.json",
+   "assetId": "CH-12-golden-pinafore",
+   "matched": false,
+   "route": "CH-10 rest space, cloth.py, Skin felt bake and fold reduction",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pass"
+   }
+  },
+  {
+   "path": "experiments/player-outfits/green-overalls/asset-record.json",
+   "assetId": "CH-12-green-overalls",
+   "matched": false,
+   "route": "Python on CH-10 with Kit 2 fitting and shared cloth.py",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pass"
+   }
+  },
+  {
+   "path": "experiments/player-outfits/star-hoodie/asset-record.json",
+   "assetId": "CH-15-star-hoodie",
+   "matched": false,
+   "route": "CH-10 rest space, Kit 3 pattern, shared cloth.py, finish.sh and fold reduction",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pass"
+   }
+  },
+  {
+   "path": "experiments/player-outfits/star-sweater/asset-record.json",
+   "assetId": "CH-12-star-sweater",
+   "matched": false,
+   "route": "Scripted in Python (experiments/player-outfits). No paid generation.",
+   "gates": {
+    "preflight": "pass",
+    "geometry": "pass",
+    "articulation": "pass",
+    "runtime": "pass"
+   }
+  },
+  {
    "path": "experiments/player-yarn/asset-record.json",
    "assetId": "CH-10-scalp-fitting",
    "matched": false,
@@ -5343,7 +5439,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 37
+   "info": 43
   },
   "issues": [
    {
@@ -5519,6 +5615,48 @@
     "code": "foundry",
     "subject": "assets/starpost/asset-record.json",
     "text": "Foundry record PRP-023-starpost does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "experiments/player-outfits/blue-jumpsuit/asset-record.json",
+    "text": "Foundry record CH-15-blue-jumpsuit does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "experiments/player-outfits/embroidered-cardigan/asset-record.json",
+    "text": "Foundry record CH-12-embroidered-cardigan does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "experiments/player-outfits/golden-pinafore/asset-record.json",
+    "text": "Foundry record CH-12-golden-pinafore does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "experiments/player-outfits/green-overalls/asset-record.json",
+    "text": "Foundry record CH-12-green-overalls does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "experiments/player-outfits/star-hoodie/asset-record.json",
+    "text": "Foundry record CH-15-star-hoodie does not name a registered identity.",
+    "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "foundry",
+    "subject": "experiments/player-outfits/star-sweater/asset-record.json",
+    "text": "Foundry record CH-12-star-sweater does not name a registered identity.",
     "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
    },
    {

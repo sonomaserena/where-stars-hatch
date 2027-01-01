@@ -11277,6 +11277,282 @@
    "duplicates": [],
    "dhash": "5136324256350b31",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/FUR-018-getting-dressed-scene-r01.png",
+   "folder": "places",
+   "code": "FUR-018",
+   "title": "Getting Dressed Scene R01",
+   "bytes": 3268090,
+   "sha256": "47beb2d366fdd009549f7e1b1149c5a61ae285f2ba6e5ebc5d942bf1074df84e",
+   "width": 1408,
+   "height": 1760,
+   "thumb": "library/thumbs/47beb2d366fdd009.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "FUR-018-page1.webp"
+   },
+   "plans": [
+    "FUR-018-dressing-nook-r01",
+    "FUR-018-getting-dressed-scene-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "FUR-018-getting-dressed-scene"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "55b5952cadc3e3ab",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/FUR-018-getting-dressed-scene-r01-page-2.png",
+   "folder": "places",
+   "code": "FUR-018",
+   "title": "Getting Dressed Scene R01 Page 2",
+   "bytes": 1984362,
+   "sha256": "3e62087d9395b1f70a8fa25c3e22723c71ec0480df4d1c2d4887cbc0d345abcd",
+   "width": 1408,
+   "height": 1760,
+   "thumb": "library/thumbs/3e62087d9395b1f7.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "FUR-018-page2.webp"
+   },
+   "plans": [
+    "FUR-018-dressing-nook-r01",
+    "FUR-018-getting-dressed-scene-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "FUR-018-getting-dressed-scene"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "295456d4d4aa8855",
+   "similar": []
+  },
+  {
+   "path": "concept-art/interface/UI-003-getting-dressed-r01.png",
+   "folder": "interface",
+   "code": "UI-003",
+   "title": "Getting Dressed R01",
+   "bytes": 3570220,
+   "sha256": "9ca2475f940e316aa79105861a336323912bd3c94d87944bc57955267de3d386",
+   "width": 1920,
+   "height": 1280,
+   "thumb": "library/thumbs/9ca2475f940e316a.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "UI-003-page1.webp"
+   },
+   "plans": [
+    "UI-003-getting-dressed-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "UI-003-getting-dressed"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "84d45450aac98b9d",
+   "similar": []
+  },
+  {
+   "path": "concept-art/interface/UI-003-getting-dressed-r01-page-2.png",
+   "folder": "interface",
+   "code": "UI-003",
+   "title": "Getting Dressed R01 Page 2",
+   "bytes": 3572262,
+   "sha256": "188db09c510523eedb4086b8d1a6659a33431426588b9c63cc03dce95e9f40e3",
+   "width": 1920,
+   "height": 1280,
+   "thumb": "library/thumbs/188db09c510523ee.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "UI-003-page2.webp"
+   },
+   "plans": [
+    "UI-003-getting-dressed-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "UI-003-getting-dressed"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "34d8989846393858",
+   "similar": []
+  },
+  {
+   "path": "concept-art/companions/CH-13-egg-answers-r01.png",
+   "folder": "companions",
+   "code": "CH-13",
+   "title": "Egg Answers R01",
+   "bytes": 3450891,
+   "sha256": "25acccde87f7289057c1f529f02be5cc9e537a70cb96ea66d79a28aa1c59c0e8",
+   "width": 1920,
+   "height": 1280,
+   "thumb": "library/thumbs/25acccde87f72890.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "CH-13-page1.webp"
+   },
+   "plans": [
+    "CH-13-egg-answers-r01",
+    "CH-13-hatching-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "CH-13-egg-answers"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "718888968eea8dac",
+   "similar": []
+  },
+  {
+   "path": "concept-art/companions/CH-13-egg-answers-r01-page-2.png",
+   "folder": "companions",
+   "code": "CH-13",
+   "title": "Egg Answers R01 Page 2",
+   "bytes": 3637286,
+   "sha256": "1bb011d23fd4202d357f4e722570207bb5d4e4cdab572fa4deb4134d9fb1f75d",
+   "width": 1920,
+   "height": 1280,
+   "thumb": "library/thumbs/1bb011d23fd4202d.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "CH-13-page2.webp"
+   },
+   "plans": [
+    "CH-13-egg-answers-r01",
+    "CH-13-hatching-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "CH-13-egg-answers"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "71a6aaecaa9cbadb",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-033-petal-quilt-r01.png",
+   "folder": "places",
+   "code": "PRP-033",
+   "title": "Petal Quilt R01",
+   "bytes": 3424786,
+   "sha256": "a55711d3c4deb47dbe597a4913337461aac50052a4d279d4d1d55d63c56d6146",
+   "width": 1920,
+   "height": 1280,
+   "thumb": "library/thumbs/a55711d3c4deb47d.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-033-page1.webp"
+   },
+   "plans": [
+    "PRP-033-petal-quilt-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-033-petal-quilt"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "71aaaa2a522646c8",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-033-petal-quilt-r01-page-2.png",
+   "folder": "places",
+   "code": "PRP-033",
+   "title": "Petal Quilt R01 Page 2",
+   "bytes": 3339170,
+   "sha256": "7a7689e1eca2fc5ce19442ef4dfb57b8f72afcaf68510f623f896d8fd2606463",
+   "width": 1920,
+   "height": 1280,
+   "thumb": "library/thumbs/7a7689e1eca2fc5c.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-033-page2.webp"
+   },
+   "plans": [
+    "PRP-033-petal-quilt-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-033-petal-quilt"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "71aaaaaaaaaaaa55",
+   "similar": []
+  },
+  {
+   "path": "concept-art/characters/CH-01-winter-clothing-r01.jpg",
+   "folder": "characters",
+   "code": "CH-01",
+   "title": "Winter Clothing R01",
+   "bytes": 550899,
+   "sha256": "c93039286fe78e0a7b0ebd064e2f21d2eb24c6da706e252ec08ab5caa0fa95f7",
+   "width": 1408,
+   "height": 1760,
+   "thumb": "library/thumbs/c93039286fe78e0a.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "image(5).jpg"
+   },
+   "plans": [
+    "CH-01-expressions-r01",
+    "CH-01-identity-turnaround-r01"
+   ],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "0996969696969292",
+   "similar": []
+  },
+  {
+   "path": "concept-art/characters/CH-01-winter-seated-motion-r01.jpg",
+   "folder": "characters",
+   "code": "CH-01",
+   "title": "Winter Seated Motion R01",
+   "bytes": 682059,
+   "sha256": "37e8f5c5ede3fed22257eff2d184c4094d4b0ce72ed1de82ef2935264066ce65",
+   "width": 1408,
+   "height": 1760,
+   "thumb": "library/thumbs/37e8f5c5ede3fed2.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_2538.jpeg"
+   },
+   "plans": [
+    "CH-01-expressions-r01",
+    "CH-01-identity-turnaround-r01"
+   ],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "8954d4d4b2cdcccc",
+   "similar": []
   }
  ],
  "plans": [
@@ -36464,7 +36740,7 @@
    "assignment": "CH-13-egg-answers",
    "sha256": {
     "json": "94a905378ddc21fd3acabd0904cf9a074af88c2d5261843aab3be9665e73abe8",
-    "markdown": "ca748c7923114af1a109d6e106493cbe12428c85f34302ce6ec74721de831b44"
+    "markdown": "63f13114e19126d481bd6892ea66630293ed9137700a482a82b70f52575a6d0a"
    },
    "spec": {
     "identity": "Supplement both CH-13 hatching pages. Keep their evening cottage threshold, opaque round spiral egg, eight alternating felt petals joined at the base, raised braided cords and seed stitches. D-155 governs the new sequence in place of the three warming taps. Until the edge lifts, exclude all faces, ears, shadows of anatomy, family colours, tail shapes and family-specific movement.",
@@ -77098,7 +77374,7 @@
    "assignment": "FUR-018-getting-dressed-scene",
    "sha256": {
     "json": "0f8f68659b78a7b7ee83c6dd0162f57f20bda197edcb31c0ecaca45979955e41",
-    "markdown": "00f64f2aaa999294b9dfe6fecac69bd49a7f4172798c9c928343a611ae81082c"
+    "markdown": "4f27badb432d4c009b74029eb4425079c277e4712ebe1fa6379346614826c81e"
    },
    "spec": {
     "identity": "Return to the Dressing Nook under the stair. Frame the standing player directly, slightly left of the round window so the two waiting stars clear the hair. Keep the sloping cupboard at right, the willow nest beneath the sill and the turned pegs above it. Only the small companion would see itself in that mirror.",
@@ -88032,7 +88308,7 @@
    "assignment": "PRP-033-petal-quilt",
    "sha256": {
     "json": "68cc61c10390be1fe334c7e6bad8d50366251d95e843d24a5355a9241d946887",
-    "markdown": "f5ef4a1bc0634fca53d29511871e21d59931795c57fc917c443461ed98d49fb4"
+    "markdown": "ee7e92c5c8af69412fdc087ffc71c318e1cb3cdc5dc20a70f6f6a0fece0e5818"
    },
    "spec": {
     "identity": "Follow the eighth petal from the first meeting to both growing sleeps. Use exactly eight CH-13 felt lobes, four in each star colour. Keep the original twist, pale seed stitches and raised braided binding. Sew the roots together into a flower with soft overlaps. Keep the maker unseen. No sewing scene and no sleep at hatching.",
@@ -93120,7 +93396,7 @@
    "assignment": "UI-003-getting-dressed",
    "sha256": {
     "json": "ce4d8f824d042826973214275921014733e4082673f2cfbae119ac109566e48f",
-    "markdown": "daa57d09e105abc1a768703435af5e31dfe63decfa17198a9e47f21c2c9c9b08"
+    "markdown": "cc328b0361ed62610486d2885a4781144d179e46c26856f7ce07e12a68892670"
    },
    "spec": {
     "identity": "Continue UI-001 from the births into the same open book. Keep a live, directly visible CH-10 on the nook rug above a thumb tray. Use three equal tabs in any order, You, Hair and Clothes. Keep Undo, Surprise me and I’m ready reachable from the first frame. Repeat the sewn collar label in reach. Use “You can change your mind at the mirror.” as a copy sketch.",
@@ -100502,7 +100778,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "8f9603b8e8f67591c9e56a7175517307bfbd9e8e2d62c0ce2557af8b38f5322e",
+  "sha256": "b61cdb582ad14c60e708e25df24edfca5b7d054a9716462995d047d131b1242c",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -108639,12 +108915,16 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "plan-approved",
+    "status": "art-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/FUR-018-getting-dressed-scene-r01.md"
     ],
-    "note": "D-163 · Two stars at the window. Plan only."
+    "note": "D-163 · Two stars at the window. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+    "referencePaths": [
+     "concept-art/places/FUR-018-getting-dressed-scene-r01.png",
+     "concept-art/places/FUR-018-getting-dressed-scene-r01-page-2.png"
+    ]
    },
    {
     "id": "UI-003-getting-dressed",
@@ -108663,12 +108943,16 @@
     "approach": "system",
     "requirement": "required",
     "revision": 1,
-    "status": "plan-approved",
+    "status": "art-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/UI-003-getting-dressed-r01.md"
     ],
-    "note": "D-163 and D-164 · Getting dressed. Plan only."
+    "note": "D-163 and D-164 · Getting dressed. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+    "referencePaths": [
+     "concept-art/interface/UI-003-getting-dressed-r01.png",
+     "concept-art/interface/UI-003-getting-dressed-r01-page-2.png"
+    ]
    },
    {
     "id": "CH-13-egg-answers",
@@ -108686,12 +108970,16 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "plan-approved",
+    "status": "art-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/CH-13-egg-answers-r01.md"
     ],
-    "note": "D-155 and D-163 · The egg answers. Plan only."
+    "note": "D-155 and D-163 · The egg answers. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+    "referencePaths": [
+     "concept-art/companions/CH-13-egg-answers-r01.png",
+     "concept-art/companions/CH-13-egg-answers-r01-page-2.png"
+    ]
    },
    {
     "id": "PRP-033-petal-quilt",
@@ -108713,12 +109001,16 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "plan-approved",
+    "status": "art-approved",
     "specification": "design/game-design.md",
     "planPaths": [
      "concept-art/engine/plans/PRP-033-petal-quilt-r01.md"
     ],
-    "note": "D-153 and D-155 · The petal quilt. Plan only."
+    "note": "D-153 and D-155 · The petal quilt. Founder accepted both actual supplied pages with notes on 27 December 2026 PT; see plan's exact-image review. Original WebPs preserved; Studio PNGs are pixel-identical decodes. Concept only; production gates remain.",
+    "referencePaths": [
+     "concept-art/places/PRP-033-petal-quilt-r01.png",
+     "concept-art/places/PRP-033-petal-quilt-r01-page-2.png"
+    ]
    }
   ],
   "legacyReferences": [

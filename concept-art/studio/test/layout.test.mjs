@@ -9,7 +9,7 @@ import { layoutControls } from '../src/layout.js';
 import { renderSheet, slotGroups, placeImage, wrapText } from '../src/compose.js';
 import { validateTemplate, validateProject, newProject, updateSlot, reconcileSlots, coverageStatus, rasterReport, sha256Hex } from '../src/model.js';
 import { fillPlaceholders, clearPlaceholders, placeholderSvg } from '../src/placeholders.js';
-import { buildLibrary } from '../tools/build-library.mjs';
+import { buildLibrary, imageSize } from '../tools/build-library.mjs';
 
 const studio = new URL('../', import.meta.url);
 const load = (p) => JSON.parse(readFileSync(new URL(p, studio)));
@@ -173,12 +173,37 @@ test('T01 reference sheet: valid, verified, never enlarged, plan swatches locked
   for (const page of t.pages) assert.ok(!renderSheet(t, p, srcMeta(p), { page: page.id }).includes('data-missing'));
 });
 
+test('reference dimensions require matching PNG or JPEG data with intact headers and image boundaries', () => {
+  const png = readFileSync(new URL('../characters/CH-01-the-angler.png', studio));
+  const jpg = readFileSync(new URL('../characters/CH-01-winter-clothing-r01.jpg', studio));
+  assert.deepEqual(imageSize(png, 'art.PNG'), { width: 1536, height: 1024 });
+  assert.deepEqual(imageSize(jpg, 'art.jpeg'), { width: 1408, height: 1760 });
+  const brokenHeader = Buffer.from(png);
+  brokenHeader[19] ^= 1;
+  const badSegment = Buffer.from(jpg);
+  badSegment.writeUInt16BE(1, 4);
+  const zeroWidth = Buffer.from(jpg);
+  zeroWidth.writeUInt16BE(0, jpg.indexOf(Buffer.from([0xff, 0xc0])) + 7);
+  for (const bytes of [jpg, brokenHeader, png.subarray(0, 24), png.subarray(0, -1)]) {
+    assert.throws(() => imageSize(bytes, 'art.png'), /art\.png: invalid/);
+  }
+  for (const bytes of [png, Buffer.from('invalid'), badSegment, zeroWidth, jpg.subarray(0, 10), jpg.subarray(0, -2)]) {
+    assert.throws(() => imageSize(bytes, 'art.jpg'), /art\.jpg: invalid/);
+  }
+});
+
 test('library index is current, checksummed and has thumbnails', () => {
   const lib = buildLibrary();
   assert.equal(readFileSync(new URL('library/index.json', studio), 'utf8'), JSON.stringify(lib, null, 1) + '\n', 'run tools/build-library.mjs');
   const manifest = readFileSync(new URL('../manifest.tsv', studio), 'utf8').trim().split('\n').length - 1;
   assert.equal(lib.artwork.length, manifest);
   for (const a of lib.artwork) assert.ok(existsSync(new URL(a.thumb, studio)), a.thumb);
+  for (const [name, title] of [['clothing', 'Winter Clothing R01'], ['seated-motion', 'Winter Seated Motion R01']]) {
+    const a = lib.artwork.find((item) => item.path === `concept-art/characters/CH-01-winter-${name}-r01.jpg`);
+    assert.deepEqual([a.code, a.title, a.width, a.height], ['CH-01', title, 1408, 1760]);
+    assert.deepEqual(imageSize(readFileSync(new URL(a.thumb, studio)), a.thumb), { width: 360, height: 450 });
+    assert.ok(a.dhash);
+  }
   for (const p of lib.plans) assert.ok(p.brief, p.id + ' brief compiles');
   assert.ok(lib.projects.some((p) => p.path === 'projects/T01-cloudblossom-reference-sheet.json'));
 });
