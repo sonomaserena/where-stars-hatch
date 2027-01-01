@@ -1,4 +1,4 @@
-import { together, follow, moments, pauseNearby } from './together.js';
+import { together, follow, moments, pauseNearby, pauseHeld, makeTrial } from './together.js';
 // The first evening at the dock: the game's rules, with no engine in them (D-014).
 //
 // The loop (design 3): set out from the cottage in late-afternoon light, follow the dock lantern over
@@ -105,6 +105,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const player = { w: walkerHere, speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   let outing = null, claimed = false, sequence;
+  // its own moments nearby (2.20 B): the Test room's comparison, its idle clock's pause, and what's left of a pose when something else takes over
+  let trial = garden.pretend ? makeTrial(trialPause) : null, idleHeld = 0, nose = 0, laid = 0, lying = false, hurryUntil = 0, trialHeld = false;
   let gazed = null;      // the way you were facing, while you look at the camera (Photo mode's Look here)
   const hatch = { w: walker(nearby, player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
@@ -1195,7 +1197,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (!birdsong.home) button.update(dt, { act: birdsong.frame().birdsong.act });
     if (garden.journal.pondFrog && frogTime(visit.hour) && !garden.hints.includes('hill') && !birdsong.night.metBirdsong && dist(player.w.n, PLACES.hill) > 6 && !growthPending() && visit.sleepyAt == null) {
       visit.hillAfter = visit.hillAfter ?? visit.time + (visit.frogFoundThisVisit ? 7 : 2);
-      if (visit.time > visit.hillAfter && player.mode !== 'sitting' && !player.auto) { hint('hill'); if (hatch.mode === 'follow') { hatch.mode = 'lead'; hatch.leadT = 0; } }
+      if (visit.time > visit.hillAfter && player.mode !== 'sitting' && !player.auto) { hint('hill'); if (hatch.mode === 'follow' && !trial) { hatch.mode = 'lead'; hatch.leadT = 0; } }
     }
 
     // ---- the orchard ----
@@ -1206,7 +1208,11 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // ---- the hatchling ----
     claimed = false;
     updateHatchling(dt, nearBench, before, framed, transition);
-    if (!claimed) outing = null;
+    if (!claimed) { outing = null; if (trial && !['done', 'blocked'].includes(trial.state)) trial.state = 'busy'; }
+    nose = outing ? outing.interest || 0 : Math.max(0, nose - dt * 5);
+    laid = outing ? outing.rest || 0 : Math.max(0, laid - dt * 2.6);
+    const wasLying = lying; lying = !!outing?.down;
+    if (outing?.up > 0 || wasLying && !lying && outing?.moment?.phase !== 'rise') hurryUntil = visit.time + 0.8;
 
     // ---- camera ----
     turnBy(dt); stepHold(dt);
@@ -1706,7 +1712,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // body language (D-032): lean, tilt, ears held and standing tall ease toward what the moment asks
     for (const key in h.pose) { h.pose[key] += (h.poseTo[key] - h.pose[key]) * Math.min(1, dt * 7); h.poseTo[key] = 0; }
     if (h.mode === 'bench') h.onBenchT = (h.onBenchT || 0) + dt; else h.onBenchT = 0;
-    if (games?.tick(dt,stepToward, plays() && !h.asleep && !h.holding && !h.stretch &&
+    // (the Test room's comparison waits for none of these. An ordinary garden always does)
+    if (games?.tick(dt,stepToward, !trial && plays() && !h.asleep && !h.holding && !h.stretch &&
         !visit.ended && visit.sleepyAt == null && !quirkTest && !held && !gazed && !cam.override && !cam.tripod &&
         cam.view !== 'planet' && !teller() && !player.auto && player.mode==='free' && player.speed<0.1 &&
         !orchard.held && !orchard.st.carried && !orchard.st.gift && !planting && !nestVisit.on)) return;
@@ -1738,11 +1745,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (h.mode === 'fetch') { updateFetch(dt, stepToward); return; }
     // the hollow in the old Mitten Spruce (D-121): stop in front of it and in it goes, for as long as you stay near
     hollowIdle = player.mode === 'free' && !player.auto && player.speed < 0.1 && inFront() ? hollowIdle + dt : 0;
-    if (h.mode === 'follow' && !h.asleep && hollowIdle > 2 && visit.time > hollowNext && !orchard.st.carried && !teller() && visit.sleepyAt == null) { h.mode = 'hollow'; h.hollowT = 0; h.hollowWalk = 0; h.hollowIn = false; }
+    if (h.mode === 'follow' && !trial && !h.asleep && hollowIdle > 2 && visit.time > hollowNext && !orchard.st.carried && !teller() && visit.sleepyAt == null) { h.mode = 'hollow'; h.hollowT = 0; h.hollowWalk = 0; h.hollowIn = false; }
     if (h.mode === 'hollow') { updateHollow(dt, stepToward); return; }
     // its quirks (D-032): one of its habits, when the moment suits it, until you respond and understand it
     quirkIdle = player.mode !== 'standing' && !player.auto && player.speed < 0.1 ? quirkIdle + dt : 0;
-    if ((h.mode === 'follow' || h.mode === 'bench') && !h.jump && visit.time > quirkNext && quirkAllowed() && cam.override !== 'shake' && cam.override !== 'frog') {
+    if (!quirkIdle) idleHeld = 0;
+    if (!trial && (h.mode === 'follow' || h.mode === 'bench') && !h.jump && visit.time > quirkNext && quirkAllowed() && cam.override !== 'shake' && cam.override !== 'frog') {
       const q = (garden.hatched?.quirks || []).find(q => !garden.bond.pages[q.kind] && quirkReady(q.kind, nearBench));
       if (q) startQuirk(q.kind);
     }
@@ -1750,7 +1758,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (h.mode === 'admire') { updateAdmire(dt); return; }
     // on the hill: if you stand about near her knitting, the little one goes to have a look (Volume I, F)
     knitIdle = hill.idleNearChair ? knitIdle + dt : 0;
-    if (h.mode === 'follow' && knitIdle > 5 && !birdsong.night.hatchlingLooked) { h.mode = 'knitting'; h.visitT = 0; birdsong.night.hatchlingLooked = true; }
+    if (h.mode === 'follow' && !trial && knitIdle > 5 && !birdsong.night.hatchlingLooked) { h.mode = 'knitting'; h.visitT = 0; birdsong.night.hatchlingLooked = true; }
     // the hill lamp has come on: it goes a little way along the path round the pond and waits for you
     if (h.mode === 'lead' && player.mode === 'sitting') h.mode = 'follow';      // you've sat down instead, so it stays with you
     if (h.mode === 'lead') {
@@ -1792,7 +1800,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // its favourite spot (D-030): linger near it and it trots over and settles there for a while
     const fav = FAVOURITE[garden.hatched?.profile?.spot];
     favIdle = fav && player.mode === 'free' && !player.auto && player.speed < 0.1 && dist(player.w.n, fav.n) < 5 ? favIdle + dt : 0;
-    if (h.mode === 'follow' && fav && favIdle > 4 && visit.time > favNext) { h.mode = 'favourite'; h.favT = 0; h.favWalk = 0; h.favVia = false; }
+    if (h.mode === 'follow' && !trial && fav && favIdle > 4 && visit.time > favNext) { h.mode = 'favourite'; h.favT = 0; h.favWalk = 0; h.favVia = false; }
     if (h.mode === 'favourite') {
       if (!fav || player.mode !== 'free' || dist(player.w.n, fav.n) > 4.5 || h.favT > 24) { h.mode = 'follow'; favNext = visit.time + 90; }
       else if (!h.favT && dist(h.w.n, fav.n) > 0.2 && (h.favWalk = (h.favWalk || 0) + dt) < 9) {
@@ -1849,22 +1857,25 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       const family = garden.hatched.family || 'bunny';
       const composing = framed || held || gazed || cam.tripod || cam.override || cam.view === 'planet';
       if (!outing || outing.family !== family || outing.stage !== stage || (outing.framed && !composing)) {
+        const was = outing;
         outing = together(family, stage, { n: before, f: tangent(player.w.f, before) }, h.w);
+        if (was?.family === family && was.stage === stage) Object.assign(outing, { interest: was.interest, rest: was.rest, up: was.down ? 0.38 : 0 });
       }
       claimed = true;
       outing.framed = !!composing;
       const eligible = !composing && !visit.ended && !quirkTest && !teller() && !planting &&
         !nestVisit.on && !orchard.held && !orchard.carrying && !orchard.st.gift && !h.stretch && !h.look;
+      let nearbySpeed = null;
       if (!eligible) {
-        outing.moment = null;
-        outing.interest = outing.rest = 0;
+        if (trial && trial.state !== 'done') trial.state = composing ? 'framed' : 'busy';
+        if (dt > 0) nearbySpeed = pauseHeld(outing, player, dt, composing);
       } else if (sequence?.owner !== garden.hatched || sequence.stage !== stage) {
         sequence = { owner: garden.hatched, stage, next: moments(garden.hatched, stage) };
         outing.moment = null;
       }
-      const nearbySpeed = eligible && dt > 0
-        ? pauseNearby(outing, h.w, player, dt, sequence.next, fav, quirkIdle, garden.pretend && trialPause)
-        : null;
+      if (eligible && trial && (trialHeld || !outing.moment && !['waiting', 'left', 'done', 'blocked'].includes(trial.state))) { trial.state = 'waiting'; trial.left = 3; outing.moment = null; outing.down = outing.sniff = outing.keen = false; outing.gesture = null; }
+      if (eligible && dt > 0) nearbySpeed = pauseNearby(outing, h.w, player, trialHeld ? 0 : dt, sequence.next, fav, quirkIdle - idleHeld, trial, cam.heading);
+      if (outing.moment?.phase) idleHeld += dt;      // its small habits carry on afterwards from where they were
       h.speed = nearbySpeed ?? (dt > 0 ? follow(outing, h.w, player.w.n, dt, composing) : 0);
       if (h.speed > .05) {
         h.hopT += dt * (3.2 + h.speed * 1.3);
@@ -1920,7 +1931,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       // Near a house everyone stands square to it, but the lawn there is still as round as the planet. The grown bunny's paws and long ears lie on the
       // lawn, so she leans the way it does. By the door, on her cushion and indoors she's square like the rest
       const onLawn = lop() && !hatch.square && !hatch.jump && visit.scene !== 'cushion' && !['cushion', 'tucked', 'growing', 'nest', 'bench'].includes(hatch.mode);
-      const dip = ((outing?.interest || 0) * .15 + (outing?.rest || 0) * .065) * (reducedMotion ? .35 : 1);
+      const dip = smooth(nose) * (reducedMotion ? .25 : .36 + Math.sin(visit.time * 13) * .04);      // nose to the ground, as when it's sniffing out a spot
       const P = dip ? { ...hatch.pose, pitch: hatch.pose.pitch + dip } : hatch.pose, n0 = onLawn ? lawnUp(hatch.w.n) : benchUp(hatch.w.n, hatch.square || 0), f0 = tangent(hatch.w.f, n0), r = v.cross(n0, f0), f1 = rotate(f0, r, P.pitch), n1 = rotate(n0, r, P.pitch);
       if (typeof HOST === 'undefined' || HOST === 'web') H.level = basisQuat(n0, f0), H.nod = [P.pitch, P.roll];   // for one whose paws stay where they are: his head does it (budling-bear.js)
       // and where the lawn is higher still under the tips of her ears, she lays them on it, never in it
@@ -1928,30 +1939,35 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       H.quat = Math.abs(P.pitch) + Math.abs(P.roll) > 0.002 ? basisQuat(rotate(n1, f1, P.roll), f1) : basisQuat(n0, f0);
     }
     H.scale = [1 + (1 - squash) * 0.6, squash * (1 + stretch * 0.14), 1 + (1 - squash) * 0.6];
+    // a rest nearby: the grown bunny makes a loaf, as she does beside you. The others lie down as they do for a nap (the bears sit already, so sitting wouldn't show)
+    const loafs = lop(), resting = lying && hatch.mode === 'follow';
+    H.dozing = resting && !loafs; H.hurry = visit.time < hurryUntil;
     const ownNap = lop() && visit.scene !== 'cushion' && !['cushion', 'tucked'].includes(hatch.mode);   // she lies flat by herself, so nothing presses her flatter
     if (ownNap && (hatch.asleep || hatch.lie > 0.01)) { /* as she is */ }
     else if (hatch.asleep) { const b = Math.sin(visit.time * 1.6) * 0.025; H.scale = [1.12 + b, 0.8 - b, 1.12 + b]; }
     else if (hatch.lie > 0.01) { const k = smooth(hatch.lie); H.scale = [H.scale[0] + 0.16 * k, H.scale[1] - 0.3 * k, H.scale[2] + 0.16 * k]; }   // lying down
+    else if (laid > 0.01 && !loafs) { const k = smooth(laid); H.scale = [H.scale[0] * (1 + 0.12 * k), H.scale[1] * (1 - 0.2 * k), H.scale[2] * (1 + 0.12 * k)]; }
     const closed = visit.time < hatch.eyesClosedUntil || stretch > 0.4, drowsy = hatch.mode === 'sleepy' || hatch.mode === 'homeward';
     hatch.eyes += ((closed ? 0.12 : drowsy ? 0.5 : 1) - hatch.eyes) * 0.3;
     if (!closed && !hatch.still && rand() < 0.004) hatch.eyes = 0.15; // a blink
     H.eyes = hatch.eyes;
     H.stretch = hatch.stretch; H.cheer = hatch.cheerAt == null ? null : visit.time - hatch.cheerAt; H.rock = hatch.mode === 'favourite' && hatch.favT ? hatch.favT - 0.8 : null; H.drowsy = drowsy;   // for a companion with moves of her own (felt.js)
     { // how it feels about what's going on, and how the bear and the fox keep you company while you stand about
-      const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', reynard = fox && springs(), bun = lop(), stood = !outing?.moment?.phase && !outing?.interest && !outing?.rest && h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
+      const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', reynard = fox && springs(), bun = lop(), stood = !trial && (!outing?.moment?.phase || outing.moment.phase === 'quiet') && !nose && !laid && h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? Math.max(0, quirkIdle - idleHeld) : 0, ago = x => (x == null ? null : visit.time - x);
+      const act = h.mode === 'follow' ? outing?.gesture ?? null : null;      // looking into something nearby, grown
       h.besideT = ['bench', 'garden'].includes(h.mode) && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
       H.feeling = play?.face || (hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
-        croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null);
-      H.paw = play?.pat != null ? play.pat : !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
+        croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) || (outing?.keen ? 'curious' : null) : null);
+      H.paw = play?.pat != null ? play.pat : !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : act;   // pats the earth back down; or pats beside you, for you to look
       if (typeof HOST === 'undefined' || HOST === 'web') {   // grown, he looks back over his shoulder at his own two buds; and the axolotl, before that, spreads his frills
-        const newt = garden.hatched?.family === 'axolotl' && grown(), look = (stood - 24) % 40; H.peek = (bear && grown() || newt || reynard || bun) && stood > 24 && look < (newt ? 7 : 6.4) ? look : null; H.flare = newt && stood > 6 && stood < 10.6 ? stood - 6 : null;
-        H.twitch = bun && stood > 6 && stood < 12.4 ? stood - 6 : null;   // she gives her ears a flick, one and then the other
+        const newt = garden.hatched?.family === 'axolotl' && grown(), look = (stood - 24) % 40; H.peek = (bear && grown() || newt || reynard || bun) && stood > 24 && look < (newt ? 7 : 6.4) ? look : null; H.flare = !newt ? null : stood > 6 && stood < 10.6 ? stood - 6 : act;
+        H.twitch = !bun ? null : stood > 6 && stood < 12.4 ? stood - 6 : act;   // she gives her ears a flick, one and then the other
       }
-      H.lounge = (bear || bun) && H.peek == null && (h.mode === 'favourite' && h.favT > 5 || stood > (bun ? 14 : 11));   // then sits right back on his rump; she tucks her paws in and makes a loaf
+      H.lounge = bun && resting || !!outing?.sit && h.mode === 'follow' || (bear || bun) && H.peek == null && (h.mode === 'favourite' && h.favT > 5 || stood > (bun ? 14 : 11));   // then sits right back on his rump; she tucks her paws in and makes a loaf
       // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your
       // fingers he's after, the wiggle is over and he's already leaping (2.05 seconds in: LEAP in felt-fox.js)
-      H.pounce = !fox ? null : h.mode === 'quirk' && h.q.kind === 'pounce' && h.q.phase === 'resolve' && !(reynard && !h.q.sprung) ? (reynard ? GATHERED : 2.05) + h.q.t : stood > 6 && stood < 10.6 ? stood - 6 : null;
+      H.pounce = !fox ? null : h.mode === 'quirk' && h.q.kind === 'pounce' && h.q.phase === 'resolve' && !(reynard && !h.q.sprung) ? (reynard ? GATHERED : 2.05) + h.q.t : stood > 6 && stood < 10.6 ? stood - 6 : act;
       H.swish = fox && stood > 14 && (stood - 14) % 22 < 5.6 && !(reynard && H.peek != null) ? (stood - 14) % 22 : null;
       if (typeof HOST === 'undefined' || HOST === 'web') { H.tall = play?.tall ?? null; H.spring = !springs() ? null : h.spring ?? (h.landedAt != null && visit.time - h.landedAt < 0.35 ? leap().down + visit.time - h.landedAt : null); }
     }
@@ -2041,8 +2057,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   // Only the disposable garden gets these controls. Keep its clock, orchard, player and
   // journal intact when changing a resident's rehearsal or stepping to another landmark.
   function rehearse(c, changes) {
-    trialPause = c.pause || '';
-    if (changes.includes('pause')) outing = null;
+    trial = makeTrial(c.pause);      // any change here starts the comparison over
+    if (trial || changes.includes('pause')) { outing = null; Object.assign(hatch, { lie: 0, lieTo: 0, stretch: 0, look: 0, eyesClosedUntil: 0 }); }
     games?.stop();
     if (changes.includes('weather')) { heldWeather = c.weather; weather = makeWeather(); }
     if (changes.includes('gardener')) { heldGardener = c.gardener; gardener = makeGardener(); }
@@ -2077,6 +2093,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     } } : {}),
     comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { if (on) games?.stop(); cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
     resetFollow() { outing = null; },
+    /** The Test room's comparison (makeTrial in together.js), or null. hold: its panel is open over the little one, so the count waits */
+    get trial() { return trial; }, holdTrial(on) { trialHeld = on; },
     update, tap, act, targets, events, garden, flowerBed,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; }, get gardener() { return gardener; }, get juniper() { return juniper; },

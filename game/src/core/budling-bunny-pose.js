@@ -219,7 +219,7 @@ export function bunnyBudlingPose(B,s){
       const P=pace(m.go),x=mod(m.ph,1);if(!to0.W&&m.K.W>.4&&!sleep&&!H0&&!C0&&x<1-P.down[1])to0.W=1;      // stopped in the middle of a hop, she lands it first
       if(!to0.N)to0.T=m.K.T;else if(m.K.N<=0)m.K.T=to0.T;      // she gets up from whichever way she was lying
       // (setting off with a paw still held to her face, she takes a little longer, so it comes down gently)
-      for(const k of WAYS){const was=m.K[k];m.K[k]=to(was,to0[k],(to0[k]?ON:OFF)[k]*(to0[k]&&Math.max(m.K.W,m.K.U)>.05&&'CH'.includes(k)?.5:k==='W'&&to0.W&&m.mood==='bashful'&&m.F>.02?0.7:1));if(k in clock)m.at[k]=to0[k]?clock[k]:m.at[k]+dt}      // whatever she was in the middle of goes on as it fades
+      for(const k of WAYS){const was=m.K[k];m.K[k]=to(was,to0[k],k==='B'&&s.hurry&&!to0.B?2.6:(to0[k]?ON:OFF)[k]*(to0[k]&&Math.max(m.K.W,m.K.U)>.05&&'CH'.includes(k)?.5:k==='W'&&to0.W&&m.mood==='bashful'&&m.F>.02?0.7:1));if(k in clock)m.at[k]=to0[k]?clock[k]:m.at[k]+dt}      // whatever she was in the middle of goes on as it fades
       if(m.K.W<=dt*ON.W+1e-6&&to0.W){m.go=go0;const a=pace(go0).a;m.ph=a+(1-a)*.52}else if(go0)m.go+=(go0-m.go)*Math.min(1,dt*9);
       // stopped, she finishes the hop she's in and no more: paws that are down stay where they are, and she gathers herself and sits
       const G=pace(m.go),was=m.ph,end=Math.floor(was)+G.a+Math.min((1-G.a)*.62,G.down[0]*.97);m.ph+=dt*G.f;if(!going)m.ph=Math.max(was,Math.min(m.ph,end));

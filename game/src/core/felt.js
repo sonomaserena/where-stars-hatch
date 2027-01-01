@@ -283,7 +283,7 @@ export function feltPose(B, s) {
   if (s.trail && !still) {
     const m = memory.get(s.trail) || { t, W, N, ph: 0, mood, K, age, joy, yawn, pull: 0 }, dt = t - m.t, to = (a, b, r) => a + Math.sign(b - a) * Math.min(Math.abs(b - a), dt * r);
     if (dt >= 0 && dt < 0.5) {
-      m.W = to(m.W, W, SETTLE.walk); m.N = to(m.N, N, SETTLE.nap); m.ph += dt / STEP; m.joy = Math.max(wig, m.joy - dt);
+      m.W = to(m.W, W, SETTLE.walk); m.N = to(m.N, N, s.hurry && !N ? 2.6 : SETTLE.nap); m.ph += dt / STEP; m.joy = Math.max(wig, m.joy - dt);
       if (m.mood === want) { m.K = to(m.K, want ? much : 0, 5); m.age += dt; } else if ((m.K = to(m.K, 0, 6)) <= 0) { m.mood = want; m.age = 0; }   // one feeling fades before the next begins
       if ((s.stretch || 0) > m.pull + 0.2) m.yawn = 0; else if (m.yawn != null && m.N < 0.4 && (m.yawn += dt * 1.2) > STRETCH) m.yawn = null;
     } else Object.assign(m, { W, N, mood, K, age, joy, yawn });

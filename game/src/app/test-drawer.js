@@ -1,4 +1,4 @@
-import { walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { NEARBY, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -53,6 +53,28 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     panel.hidden = false; document.body.classList.add('testing');
     toggle.textContent = 'Hide'; toggle.setAttribute('aria-expanded', 'true'); render();
   };
+  // Walking together B: what the little one is up to and what to look for, with the panel out of the way. Nothing counts down while the panel is open.
+  const card = HOST === 'web' && el('section'), says = el('p'), todo = el('p', '', 'todo');
+  let shown = '';
+  const again = patch => { stop(); lens('Play'); change({ pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
+  const nextPair = () => { const { family, age } = walkingPairs[(walkingPairs.findIndex(p => p.family === now.family && p.age === now.age) + 1) % walkingPairs.length]; again({ family, age }); };
+  const onward = btn('Next check', () => guide(step+1));
+  if (card) {
+    card.id = 'nearby-test'; card.hidden = true; card.setAttribute('aria-label', 'What to look for'); says.setAttribute('role', 'status');
+    const style = el('style', `#nearby-test{position:fixed;z-index:17;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),420px);padding:8px 10px;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px #24163838;font-size:14px;line-height:1.25}#nearby-test[hidden]{display:none}#nearby-test p{margin:0 0 6px}#nearby-test p:empty{display:none}#nearby-test [role=status]{font-weight:800}#nearby-test div{display:flex;gap:6px}#nearby-test button{flex:1;min-height:44px;padding:2px 6px;border:1px solid var(--line);border-radius:13px;background:var(--paper2);color:inherit;font:inherit;font-weight:800}`);
+    const keys = el('div'); keys.append(btn('Again', () => again()), btn('Next animal', nextPair), onward);
+    card.append(todo, says, keys); document.head.append(style); document.body.append(card);
+  }
+  /** Every frame: trial is where the comparison has got to (makeTrial in together.js), or null. away: indoors or looking closer */
+  function watch(trial, away) {
+    if (!card) return;
+    const off = !trial || away || !panel.hidden, text = off ? '' : busy ? 'Getting the next one ready…' : NEARBY(trial, now);
+    if (card.hidden !== off) card.hidden = off;
+    if (!text || text === shown) return;
+    says.textContent = shown = text;
+    onward.hidden = step < 0 || !feature.steps[step+1];
+    todo.textContent = step < 0 || feature.steps[step].patch?.pause !== trial.choice ? '' : (step+1) + '/' + feature.steps.length + '  ' + feature.steps[step].title;
+  }
   const message = text => { msg.textContent = text || ''; };
   async function change(patch, place, done, game) {
     if (busy) return;
@@ -87,7 +109,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       btn('›', () => move(1), null, 'Next ' + label));
   }
   function guide(i) {
-    stop(); pace(1);
+    stop(); pace(1); shown = '';
     const check = feature.steps[i];
     if (!check) { step = -1; message(''); persist(); render(); return; }
     change(check.patch, check.place, () => {
@@ -133,12 +155,13 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
           picker(detail, detail === 'family' ? 'Animal' : 'Try'), picker('age'));
         if (HOST === 'web') panel.append(row(choose('Walk together', [['', 'Walk together…'], ...walkingPairs.map(({family, age}, i) =>
           [String(i), CHOICES.family[1].find(([k]) => k === family)[1] + ' · ' + CHOICES.age[1].find(([k]) => k === age)[1]])], '', i => {
-          if (i !== '') { stop(); lens('Play'); change(walkingPairs[i], 'dock', hide); }
+          if (i !== '') { if (now.pause) return again({ family: walkingPairs[i].family, age: walkingPairs[i].age });
+            stop(); lens('Play'); change(walkingPairs[i], 'dock', hide); }
         })));
         if (HOST === 'web' && ['hatchling','budling'].includes(now.age)) panel.append(row(el('strong', title('pause')),
           choose(title('pause'), [['replay', 'Compare…'], ...CHOICES.pause[1]], 'replay', pause => {
             if (pause === 'replay') return;
-            stop(); lens('Play'); change({ pause, mood: '', move: '', pose: '' }, 'doorstep', hide);
+            again({ pause });
           })));
         if (HOST === 'web' && now.age === 'hatchling') {
           panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
@@ -170,7 +193,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
           btn(now.clock === 'hold' ? 'Let time pass' : 'Hold this light', () => change({ clock: now.clock === 'hold' ? 'pass' : 'hold' }))));
     } else if (tab === 'Places') {
       const grid = el('div', '', 'tr-grid');
-      for (const [k, name] of Object.entries(PLACES)) grid.append(btn(name, () => change({}, k, hide)));
+      for (const [k, name] of Object.entries(PLACES)) grid.append(btn(name, () => change(now.pause ? { pause: '' } : {}, k, hide)));
       panel.append(grid);
     } else {
       if (ACTIVE_FEATURES.length) panel.append(row(...(step >= 0 ? [btn('End checklist', () => guide(-1))] : ACTIVE_FEATURES.map(f => btn('Test ' + f.title.toLowerCase(), () => launch(f.start, f))))));
@@ -196,10 +219,10 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   else if (pref.open && tab === 'You') lens(now.hands ? 'Hand' : 'Body');
   else if (pref.open && tab === 'Animals') lens('Animal');
   message(note());
-  if (pref.open || step >= 0) show();
+  if (pref.open || step >= 0 && !feature.steps[step].patch?.pause) show();      // a comparison to watch starts with nothing over it
   let height = panel.offsetHeight;
   new ResizeObserver(() => { height = panel.offsetHeight; }).observe(panel);
-  return { hide, show, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
+  return { hide, show, watch, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
 }
 
 // ---------- while you're getting dressed (2.17). Hosted only, so its styles travel in here ----------

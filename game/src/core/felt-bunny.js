@@ -207,7 +207,7 @@ export function bunnyPose(B, s) {
     if (dt >= 0 && dt < 0.5) {
       const to = (a, b, r) => a + Math.sign(b - a) * Math.min(Math.abs(b - a), dt * r), up = m.ph * U > LIFT && m.ph * U < HIND + 0.12;   // stopped in the air, she lands first
       if (going && m.W <= 0) m.ph = 0; if (going || (m.W > 0 && up)) m.ph += dt / time; m.ph %= 1;
-      m.W = to(m.W, going || up && m.W > 0 ? 1 : 0, going ? 7 : 4.5); m.N = to(m.N, N, 1.1); m.off += ((going ? slide(m.ph * U) : 0) - m.off) * (going ? Math.min(1, dt * 40) : Math.min(1, dt * 9)); m.joy = Math.max(wig, m.joy - dt * 0.7);
+      m.W = to(m.W, going || up && m.W > 0 ? 1 : 0, going ? 7 : 4.5); m.N = to(m.N, N, s.hurry && !N ? 2.6 : 1.1); m.off += ((going ? slide(m.ph * U) : 0) - m.off) * (going ? Math.min(1, dt * 40) : Math.min(1, dt * 9)); m.joy = Math.max(wig, m.joy - dt * 0.7);
       // CH-06 page two: ease back through calm, independently of the hop.
       if (m.expression === expression) m.strength = to(m.strength, strength, 5);
       else if ((m.strength = to(m.strength, 0, 6)) <= 0) m.expression = expression;

@@ -802,6 +802,7 @@ function step(dt) {
     return;
   }
   clock += dt;
+  liveDrawer?.watch(game.trial, indoors || far?.up || spot.open);
   if (!document.hidden && !firstFrame) played += real;
   if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
   else if (!document.hidden) { timing.push(real); hitches.see(real, clock, () => lately(real)); }
@@ -822,6 +823,7 @@ function step(dt) {
   if (heldLight) game.visit.hour = HOUR[TRY.light];
   const shot = HOST === 'web' && photo?.state;
   const framed = !!(shot && (shot.picked || shot.lock || shot.focus || shot.look || shot.gazing || shot.busy || shot.tripod));
+  if (TRY) game.holdTrial(!liveDrawer || liveDrawer.open);
   let left = dt, f, marks = false, trees = false; do { f = game.update(Math.min(left, 0.09), inp, framed, moving); marks ||= !!f.marksChanged; trees ||= !!f.treesChanged; left -= 0.09; } while (left > 0.001); if (marks) f.marksChanged = true; if (trees) f.treesChanged = true;      // a slow frame is still the time it took (D-135)
   lastFrame = f;
   if (HOST === 'web') lookBack(f, dt);
@@ -927,7 +929,7 @@ function draw(f, dt = 1 / 60) {
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod, tall: H.tall, spring: H.spring, twitch: H.twitch, rise: H.rise } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) });
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep || H.dozing, hurry: H.hurry, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod, tall: H.tall, spring: H.spring, twitch: H.twitch, rise: H.rise } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);

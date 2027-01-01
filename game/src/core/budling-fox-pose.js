@@ -192,7 +192,7 @@ export function foxBudlingPose(B,s){
       else if(m.cu>0){if(m.cu>=HELD-.01&&m.cu<LOWER)m.cu=LOWER;m.cu=m.cu>=LOWER?m.cu+dt:m.cu-dt;if(m.cu<=0||m.cu>OVER)m.cu=0}
       if(m.cu>0){for(const k of KEYS)to0[k]=k==='C'||to0[k]&&'NT'.includes(k)?1:0}
       if(!to0.N)to0.T=m.K.T;else if(m.K.N<=0)m.K.T=to0.T;   // he gets up from whichever way he was lying
-      for(const k of KEYS){const was=m.K[k];m.K[k]=to(was,to0[k],k==='W'&&to0[k]&&m.K.V>0?1.6:(to0[k]?ON:OFF)[k]*(to0[k]&&Math.max(m.K.W,m.K.U,k==='L'?0:m.K.L)>.05&&'CLH'.includes(k)?.5:1));if(k in clock)m.at[k]=to0[k]?clock[k]:m.at[k]+dt}   // whatever he was in the middle of goes on as it fades
+      for(const k of KEYS){const was=m.K[k];m.K[k]=to(was,to0[k],k==='N'&&s.hurry&&!to0.N?2.6:k==='W'&&to0[k]&&m.K.V>0?1.6:(to0[k]?ON:OFF)[k]*(to0[k]&&Math.max(m.K.W,m.K.U,k==='L'?0:m.K.L)>.05&&'CLH'.includes(k)?.5:1));if(k in clock)m.at[k]=to0[k]?clock[k]:m.at[k]+dt}   // whatever he was in the middle of goes on as it fades
       if(m.K.W<.1&&going&&!C0)m.go=go0;else m.go+=(go0-m.go)*Math.min(1,dt*9);
       m.ph+=dt*pace(m.go).f;m.cg=to(m.cg,going&&C0?1:0,2.5);if(m.cg>0)m.cp+=dt*waddled(m.go).f;
       if(m.mood===want){m.F=to(m.F,want?much:0,3.6);m.age+=dt}else if((m.F=to(m.F,0,5))<=0){m.mood=want;m.age=0}   // one feeling fades before the next begins

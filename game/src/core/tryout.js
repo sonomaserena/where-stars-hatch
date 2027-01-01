@@ -124,6 +124,32 @@ export const movesOf = c => {
 };
 export const walkingPairs = ['bunny', 'fox', 'bear', 'axolotl'].flatMap(family =>
   ['hatchling', 'budling'].map(age => ({ family, age, mood: '', move: '', pose: '' })));
+// What the Test room says while you compare what it does when you stop (Walking together B): now, and what you should be seeing
+const LIES = { bear: 'Lying flat on its tummy with its eyes closed', bunny: 'Paws tucked in, like a loaf', fox: 'Curled up with its eyes closed' };
+const LOOKS_IN = { bear: 'a pat at the ground with its paw', fox: 'down in front, a wiggle and a pounce', axolotl: 'its frills spread wide', bunny: 'a flick of one ear and then the other' };
+const FLAT = 'Lying down with its eyes closed';
+/** trial: makeTrial in together.js; c: the choices */
+export function NEARBY(trial, c) {
+  const { choice, state, left } = trial, it = FAMILY_NAME[c.family], name = CHOICES.pause[1].find(([k]) => k === choice)[1];
+  const down = c.family !== 'bunny' || c.age === 'budling' ? LIES[c.family] || FLAT : FLAT;
+  switch (state) {
+    case 'waiting': return 'The ' + it + ' is coming to stand beside you. Stay where you are.';
+    case 'ready': return name + ' starts in ' + Math.max(1, Math.ceil(left)) + '. Stand still.';
+    case 'search': case 'approach': return choice === 'rest' ? 'Walking to a spot it likes.' : 'Off for a look, a few steps from you.';
+    case 'dwell': return c.age === 'budling' ? 'A sniff, then ' + LOOKS_IN[c.family] + ', then a look at you.' : 'Nose down for a sniff, then up for a look at you. Another sniff, and a look about.';
+    case 'settle': return c.family === 'bear' ? 'Turning round, and sitting back.' : 'Turning round to face you.';
+    case 'rest': return down + '. It stays down about ten seconds.';
+    case 'rise': return 'Getting up again.';
+    case 'return': return 'Walking back to where it was.';
+    case 'quiet': return 'Staying put on purpose. It breathes and blinks, and doesn’t walk off or lie down.';
+    case 'left': return 'You walked off, so it stopped and came along. Stand still to start over.';
+    case 'framed': return 'You’re taking a picture, so it’s holding still on purpose. It starts over when you’re done.';
+    case 'busy': return 'Something else has its attention, so this can’t start yet. Finish that, then tap Again.';
+    case 'blocked': return 'There isn’t clear ground here for this. Tap Again to go back to the cottage path.';
+    default: return choice === 'quiet' ? 'Done. It stayed put, and that’s right.' : choice === 'rest' ? 'Done. It settled down, got up and came back.' : 'Done. It went off, had a sniff and a look about, and came back.';
+  }
+}
+const FAMILY_NAME = { bunny: 'Bunny', fox: 'Fox', bear: 'Bear', axolotl: 'Axolotl' };
 export const PLAYERS = ['bear', 'axolotl', 'fox', 'bunny'];   // who goes on playing once they're grown (2.12)
 /** ...and which garden games */
 export const gamesFor = c => Object.entries(GARDEN_GAMES).filter(([k]) => c.age === 'hatchling' || c.age === 'budling' && PLAYERS.includes(c.family) && (k !== 'step' || c.family === 'fox' || c.family === 'bunny'));

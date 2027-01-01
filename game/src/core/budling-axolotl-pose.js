@@ -197,7 +197,7 @@ export function axolotlBudlingPose(B,s){
       else if(m.cu>0){if(m.cu>=HELD-.01&&m.cu<LOWER)m.cu=LOWER;m.cu=m.cu>=LOWER?m.cu+dt:m.cu-dt;if(m.cu<=0||m.cu>OVER)m.cu=0}
       if(m.cu>0){for(const k of KEYS)to0[k]=k==='C'||to0[k]&&'NT'.includes(k)?1:0}
       if(!to0.N)to0.T=m.K.T;else if(m.K.N<=0)m.K.T=to0.T;   // he gets up from whichever way he was lying
-      for(const k of KEYS)m.K[k]=to(m.K[k],to0[k],(k==='W'||k==='C')&&to0[k]&&m.K.V>0?1.5:(to0[k]?ON:OFF)[k]);   // looking back, he turns round before he hurries off
+      for(const k of KEYS)m.K[k]=to(m.K[k],to0[k],(k==='W'||k==='C')&&to0[k]&&m.K.V>0?1.5:k==='N'&&s.hurry&&!to0.N?2.6:(to0[k]?ON:OFF)[k]);   // looking back, he turns round before he hurries off
       m.vt=to0.V?vt:m.vt+dt;m.ft=to0.F?ft:m.ft+dt;m.rt=to0.R?rt:m.rt+dt;m.jt=to0.J?jt:m.jt+dt;if(m.K.W<.1&&going&&!C0){m.go=go0;m.pair=paired(go0)}else{m.go+=(go0-m.go)*Math.min(1,dt*9);if(going)m.pair=to(m.pair,paired(go0),1.6)}   // his paws come into step, and out of it, over a stride or two
       m.ph+=dt*pace(m.go).f;m.cg=to(m.cg,going&&C0?1:0,2.5);if(m.cg>0)m.cp+=dt*waddled(m.go).f;
       if(m.mood===want){m.F=to(m.F,want?much:0,3.6);m.age+=dt}else if((m.F=to(m.F,0,5))<=0){m.mood=want;m.age=0}   // one feeling fades before the next begins

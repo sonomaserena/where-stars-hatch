@@ -291,7 +291,7 @@ export function foxPose(B,s){
   if(s.trail&&!still){
     const m=memory.get(s.trail)||{t:s.t,W,N,go,ph:0,mood:mood0,K,age,pat:null,wig:0,yawn,pull:0,leap:{k:0,x:null},swish:{k:0,x:null}},dt=s.t-m.t,to=(a,b,r)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt*r);
     if(dt>=0&&dt<.5){
-      m.W=to(m.W,W,going?5:3.6);m.N=to(m.N,N,.8);m.go=m.W<.1&&going?go0:m.go+(go0-m.go)*Math.min(1,dt*9);m.ph+=dt*pace(m.go).f;
+      m.W=to(m.W,W,going?5:3.6);m.N=to(m.N,N,s.hurry&&!N?2.6:.8);m.go=m.W<.1&&going?go0:m.go+(go0-m.go)*Math.min(1,dt*9);m.ph+=dt*pace(m.go).f;
       if(m.mood===want){m.K=to(m.K,want?much:0,3.6);m.age+=dt}else if((m.K=to(m.K,0,5))<=0){m.mood=want;m.age=0}   // one feeling fades before the next begins
       if(wig>.5&&wig>m.wig+.2&&!m.pat)m.pat={k:0,e:Math.min(1,wig/.8)};else if(m.pat&&(m.pat.k+=dt/PAT)>=1)m.pat=null;   // a pat plays right through
       if((s.stretch||0)>m.pull+.2)m.yawn=0;else if(m.yawn!=null&&m.N<.4&&(m.yawn+=dt)>STRETCH)m.yawn=null;

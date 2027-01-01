@@ -10,11 +10,12 @@ export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
   id: 'nearby', title: 'Walking together B', tab: 'Animals',
   start: cleanChoices({ ...walkingPairs[0], place: 'doorstep', pause: 'investigate', weather: 'dry', evening: 'first', light: 'afternoon' }),
   steps: [
-    { title: 'Stand still by the cottage for about 20 seconds. Watch the Bunny look around nearby and come back.', patch: { pause: 'investigate' }, place: 'doorstep', play: true },
-    { title: 'Walk away as the Bunny looks around. Does she come along straight away?', patch: { pause: 'investigate' }, place: 'doorstep', play: true },
-    { title: 'Watch her rest. Try Focus, Look here, Hold moment and the timer. Walk on when you’re ready.', patch: { pause: 'rest' }, place: 'doorstep', play: true },
-    { title: 'Compare Stay quietly with Natural under Animals → When you stop. Try each Walk together pair, then Take a look. Try Reduce Motion too.', patch: { pause: 'quiet' }, place: 'doorstep', play: true },
-    { title: 'Walk by the pond, play a game and visit a favourite place. Tell me the animal, age and where anything felt wrong.', patch: { pause: '' }, place: 'dock', play: true },
+    { title: 'Stand still and watch. It walks a little way off, sniffs, looks about and comes back.', patch: { pause: 'investigate' }, place: 'doorstep', play: true },
+    { title: 'Stand still until its nose is down, then walk away. It should come along at once.', patch: { pause: 'investigate' }, place: 'doorstep', play: true },
+    { title: 'Stand still and watch. It picks a spot and settles down. Tap Next animal to see the others.', patch: { pause: 'rest' }, place: 'doorstep', play: true },
+    { title: 'Once it’s down, open Photo and tap its face to focus. It should stay just as it is.', patch: { pause: 'rest' }, place: 'doorstep', play: true },
+    { title: 'Stand still. It stays beside you on purpose, and that’s all.', patch: { pause: 'quiet' }, place: 'doorstep', play: true },
+    { title: 'Last one, just as it is in your own garden. Walk about, stop for half a minute, and see what it does.', patch: { pause: '' }, place: 'hill', play: true },
   ],
 }, {
   id: 'walking-together', title: 'Walking together', tab: 'Animals', retired: true,

@@ -214,7 +214,9 @@ export function mix(a,b,k){if(k<=0)return a;if(k>=1)return b;const o={yaw:a.yaw+
   for(const n of new Set([...Object.keys(a),...Object.keys(b)])){if(skip(n))continue;const p=a[n]||{},q=b[n]||{};o[n]={r:mixF(p.r||Z,q.r||Z,k),t:mixF(p.t||Z,q.t||Z,k),s:mixF(p.s||O,q.s||O,k),w:(p.w||0)+((q.w||0)-(p.w||0))*k}}return o}
 export function plus(a,b){if(b.joy)a.f=mixF(a.f,GLEE,cl(b.joy*1.6));for(const n in b)if(!skip(n))plusTo(a,n,b[n]);return a}
 // getting up and lying down: mixing straight from sitting to all fours would drag his paws through the floor, so he rises a little on the way
-export function rise(a,b,k,n){const p=mix(a,b,k),up=S(Math.PI*cl(k));if(k<=0||k>=1||!['walk','nap','paw','carry'].includes(n))return p;plusTo(p,'hips',{t:[0,({walk:.10,paw:.10,nap:.16,carry:.02})[n]*up,0]});return p}
+export function rise(a,b,k,n){const p=mix(a,b,k),up=S(Math.PI*cl(k));if(k<=0||k>=1||!['walk','nap','paw','carry'].includes(n))return p;plusTo(p,'hips',{t:[0,({walk:.10,paw:.10,nap:.26,carry:.02})[n]*up,0]});
+  if(n==='nap')for(const[s,m]of[['L',1],['R',-1]])plusTo(p,'hindUpr.'+s,{r:[0,.8*m*up,0],s:[1,1,1-.3*up]});   // his legs go out to the sides and tuck as they pass under him, clear of the ground
+  return p}
 
 // ---- joining them to the garden ----
 // creaturePose() for him, with the Hatchling's inputs (felt-bear.js) and two of his own: peek, the seconds since he began to look round over
@@ -232,7 +234,7 @@ export function budlingPose(B,s){
   if(s.trail&&!still){
     const m=memory.get(s.trail)||{t:s.t,K:{...to0},pt,vt,go,pair:together,ph:0,cp:0,mood:mood0,F,age,pat:null,wig:0,yawn,pull:0},dt=s.t-m.t,to=(a,b,r)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt*r);
     if(dt>=0&&dt<.5){
-      for(const k of KEYS)m.K[k]=to(m.K[k],to0[k],(to0[k]?ON:OFF)[k]);
+      for(const k of KEYS)m.K[k]=to(m.K[k],to0[k],k==='N'&&s.hurry&&!to0.N?2.6:(to0[k]?ON:OFF)[k]);
       m.pt=to0.P?pt:m.pt+dt;m.vt=to0.V?vt:m.vt+dt;if(m.K.W<.1&&going&&!C0){m.go=go0;m.pair=paired(go0)}else{m.go+=(go0-m.go)*Math.min(1,dt*9);if(going)m.pair=to(m.pair,paired(go0),1.6)}   // his paws come into step, and out of it, over a stride or two
       m.ph+=dt*pace(m.go).f;m.cp+=dt*carried(m.go).f;
       if(m.mood===want){m.F=to(m.F,want?much:0,3.6);m.age+=dt}else if((m.F=to(m.F,0,5))<=0){m.mood=want;m.age=0}   // one feeling fades before the next begins
