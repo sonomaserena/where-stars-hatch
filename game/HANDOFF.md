@@ -16,7 +16,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Fox
 
-**To try · January 1, 2027.** Serena tested the Fox Budling in the private Development Room on her iPhone and approves his appearance (`7ee1be4b`). He's now in the private game, with one checklist: **Test the grown Fox**. 2.12 stays Partly built: after him comes the Bunny. No Bunny, 2.20 or 2.21 work is assigned.
+**Accepted · January 1, 2027.** Serena approved the Fox Budling in the private Development Room (`7ee1be4b`), then completed his six-step checklist in the private game at deployed main `3b337d5e`: “I had it fix it with the prompt you made and did the checklist in test room successfully. All approved”. This includes the D-201 correction. Retire only **Test the grown Fox**; retain its scenario, steps and permanent controls. 2.12 stays Partly built: only the Bunny remains, awaiting its own assignment. No 2.20 or 2.21.
 
 **How he's put together.** `assets/budlings/budling-fox-felt.glb` is the studio's file, unchanged. `src/core/budling-fox.js` dresses him, `src/core/budling-fox-pose.js` moves him, and `src/render/budling-fox.js` is his cloth: the Hatchling's, with each difference written out as a change, so it stops with an error if the Hatchling's ever moves under it. A test holds every pose, step and face to the studio's numbers. The four Hatchlings, the Bear, the Axolotl and the Bunny Budling came out identical by fingerprint (coat, wool, stitches, poses). No save changes: age, charts and genetics are read as before, and his voice is the existing Hearthspeech.
 
@@ -52,13 +52,15 @@ What it costs: in the bow and the stretch the buds sink a little deeper into the
 
 **Not supported, and left out on purpose:** open wings, as in the studio; the Hatchling's hop of surprise by the pond and when you find him; rug play, which stays with Hatchlings.
 
-**Evidence.** Build `game-ab462f25e0`. One hosted pass in headless Chromium, in four parts: two pairs of colours by day and dusk, the trot, tall step, landing, pebble, pounce, bow, nap, Look Closer, Hatchling and back, Bear and Axolotl and back, and a blocked download, then the new pounce again on the Fox, Bear and Axolotl. No page errors apart from that blocked file. **Not measured:** a real iPhone, its speed, heat and memory, and growing up overnight on a phone. Frame times from a software renderer were not taken.
+**Evidence.** Build `game-ab462f25e0`. One hosted pass in headless Chromium, in four parts: two pairs of colours by day and dusk, the trot, tall step, landing, pebble, pounce, bow, nap, Look Closer, Hatchling and back, Bear and Axolotl and back, and a blocked download, then the new pounce again on the Fox, Bear and Axolotl. No page errors apart from that blocked file. **Founder phone review:** Serena completed the checklist and accepted the corrected Fox in the private game. Quantitative iPhone frame rate, heat, memory and overnight growth remain unmeasured. Frame times from a software renderer were not taken.
 
 ### Build learning
 
 - Say a grown animal's cloth as the Hatchling's with named changes. It is short, and it fails loudly.
 - A hop needs its gather. Without the wait before take-off the spring had to begin in one frame, and every jump in the garden showed it.
 - Time a jump by how things fall. Half a second in the air over 13 cm reads as floating, and floating reads as flight.
+
+**Next:** Fox acceptance is complete. Keep D-201's grounded Budling movement and the approved studio pin; do not repeat this integration. The Bunny is the final separately assigned Kit 04; preserve the accepted three, and apply the common hosted fallback and no-flight rule.
 
 ## 2.12 — The grown Axolotl
 

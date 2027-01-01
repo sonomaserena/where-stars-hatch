@@ -1,6 +1,6 @@
 # Fox Budling (CH-34)
 
-Working masters for the Fox Budling. **Accepted by Serena in the studio on her iPhone, January 1, 2027.** He is in the private game, to try ([handoff](../../game/HANDOFF.md#212--the-grown-fox)). How he was made, what was checked and how to continue are in [the studio record](../../experiments/fox-budling/README.md).
+Working masters for the Fox Budling. **Accepted by Serena in the studio and in the private game on her iPhone, January 1, 2027** ([handoff](../../game/HANDOFF.md#212--the-grown-fox)). How he was made, what was checked and how to continue are in [the studio record](../../experiments/fox-budling/README.md).
 
 - `meshy/01a2d195-9fbd/`: the one sculpt, as it came (`model.glb.xz`), and its record.
 - `fox-budling-master.blend`: the editable, rigged master in quads, with a limbs-parted copy and the sculpt thinned for reference.

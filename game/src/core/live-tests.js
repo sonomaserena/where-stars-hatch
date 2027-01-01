@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'fox-budling', title: 'The grown Fox', tab: 'Animals',
+  id: 'fox-budling', title: 'The grown Fox', tab: 'Animals', retired: true,
   start: cleanChoices({ family: 'fox', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause', coatA: 'fire', coatB: 'air' }),
   steps: [
     { title: 'Go close. Is this the Fox you approved? Look at his face, his ears and their rope, his ruff, his brush and his two feather buds.', patch: {}, view: 'Animal' },

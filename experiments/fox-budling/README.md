@@ -2,7 +2,7 @@
 
 The Marigold Ember fox a year on (CH-34), built for phase 2.12 from [packet 03](../../design/build-packets/2.12-03-fox-budling.md), following the accepted [Bear](../bear-budling/README.md) and [Axolotl](../axolotl-budling/README.md).
 
-**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested him in the Development Room on her iPhone and approves his appearance, at `7ee1be4b`. That covers his shape, felt, face, roped ears, ruff, brush and two closed buds; keep all of them. His look and play in the garden are a separate check: he's in the private game, **to try** ([handoff](../../game/HANDOFF.md#212--the-grown-fox)).
+**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested him in the Development Room on her iPhone and approves his appearance, at `7ee1be4b`. That covers his shape, felt, face, roped ears, ruff, brush and two closed buds; keep all of them. Serena subsequently completed his six-step checklist in the private game and approved him on January 1, 2027 (deployed main `3b337d5e`), including the grounded hopping correction (D-201) ([handoff](../../game/HANDOFF.md#212--the-grown-fox)).
 
 ![The approved sheet above this fox](../../assets/fox-budling/studio-comparison.jpg)
 
@@ -42,7 +42,7 @@ Distances are in his own units: half the width of his head is about 1, and he is
 | Voice | The family's own Hearthspeech, unchanged. Once per cue, silent when muted, and no network requests. |
 | Page at 390 × 844 | Fits, every button at least 40 px, no errors. |
 
-**Studio-only positions measured:** reach, crouch, side settle, rise, turns each way. **Not supported:** open wings; the buds lift and flutter but never open. **Untested:** a real iPhone, its speed and warmth, paws on uneven ground, forward distance in the pounce (he pounces on the spot), and anything in the game.
+**Studio-only positions measured:** reach, crouch, side settle, rise, turns each way. **Not supported:** open wings; the buds lift and flutter but never open. **Studio evidence only:** the original pounce was on the spot. Subsequent phone approval and garden measurements are in the game handoff; phone speed, warmth and memory remain unmeasured.
 
 ## Where he differs from the sheet
 
