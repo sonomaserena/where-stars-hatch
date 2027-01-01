@@ -16,14 +16,30 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Bunny
 
-**To try.** Serena approved the Bunny Budling in the private Development Room on her iPhone, January 1, 2027 (`94f7f997`), and she is marked Accepted there (`lookdev-pbr` at `d1758984`). She is now in the private game, waiting for Serena: Test room → **Test the grown Bunny**, six steps. 2.12 stays Partly built. No 2.20 or 2.21.
+**Partly accepted · January 1, 2027.** Serena approved the Bunny Budling in the private Development Room on her iPhone (`94f7f997`; marked Accepted there, `lookdev-pbr` at `d1758984`). She then completed Test the grown Bunny on her iPhone (live build from `df36e0cf`, main at `17f455b4`). **Everything passed except how she travels**, which looked like walking and not like recognisable bunny hopping, unlike the Hatchling. Keep everything else as it is: her look, colours, tails, ears, resting poses, garden games, and changing between ages.
+
+**To try: her hop only.** Test room → **Test the grown Bunny**, three steps: walk and run, turn and stop, and the same beside the Hatchling. The six steps she completed are kept, retired, as `bunny-budling-first`. 2.12 stays Partly built. No 2.20 or 2.21.
+
+**Why it looked like walking.** The faster she went, the quicker and flatter her hops got. Measured on both models in the garden's own poses, at a walk of 1.4 m/s:
+
+| | Hatchling | Budling before | Budling now |
+| --- | --- | --- | --- |
+| Hops a second | 2.0 | 3.3 | 2.0 |
+| How far her hips rise | 12.2 cm | 3.5 cm | 9.9 cm |
+| How much of the time she's off the ground | 55% | 29% | 36% |
+
+**What changed**, all in `budling-bunny-pose.js` (`pace`, `bound`, and how she sets off and stops). Going faster now makes her hops longer before it makes them quicker. Each one can be seen: a low gather, both hind feet pushing together, a short hop, forepaws catching her, hind feet coming in after. Like the Hatchling, she gets ahead in the air and hangs back while she lands, so she doesn't glide. Her ears stream back going up, float out coming down and swing forward when her forepaws stop her. When she stops she finishes that hop, keeps her paws where they landed, and sits. Before, they slid as much as 11 cm.
+
+**What held.** She is never off the ground for more than .2 s or more than 5 cm, as before, and falls as things fall (D-201). Her paws stay planted, her body keeps out of the ground, and every older movement test passes on its original limits. Her model, look, games, the other families and saves weren't touched. Two new tests in `budling-bunny.test.js` fail on the old gait and pass on this one.
+
+**Evidence.** [One hop of each, slow and fast, then a turn and a stop](../assets/bunny-budling/evidence/hop-r02.jpg): headless Chromium on the hosted build, both ages in the real garden, no page errors. The grass and menus are hidden so her feet show, which also leaves the sky dark. All 93 test files pass. The single page is still 15,222,035 bytes and uses her Hatchling, as before. **Not tested:** a real iPhone, or how the hop feels in motion at phone speed.
 
 **How she's put together.** The same way as the Fox. `assets/budlings/budling-bunny-felt.glb` is the studio's file, unchanged. `src/core/budling-bunny.js` dresses her, `src/core/budling-bunny-pose.js` moves her, `src/render/budling-bunny.js` is her cloth: the Hatchling Fox's with each difference written out, sharing his wool drawing because hers is stroke for stroke the same. A test holds every studio pose, step and face to the studio's numbers. The four Hatchlings, the Bear, the Axolotl and the Fox come out identical by fingerprint. Age, charts, genetics and saves are read as before, and her voice is the existing Hearthspeech.
 
 **What's new since the studio, for Serena's eye** ([pictures](../assets/bunny-budling/evidence/garden-r01.jpg)).
 
 - *Colours.* She wears her two people's colours by the Hatchling's rule, but the second goes into her rosy ears and down her front only about half as strongly (`MINGLE`), because CH-28's ears are still rosy. At full strength the linings went flat violet.
-- *Pace.* The studio had one slow hop. Here it runs from an amble to a run, paws planted.
+- *Pace.* The studio had one slow hop. Here it runs from an amble to a run, paws planted. (Rebuilt after her iPhone check, above.)
 - *Left standing:* ears at 6 seconds, a loaf from 14, a look back at her buds from 24.
 - *Pounce:* she gathers, then hops at your fingers. Her happy hop and landings come down faster than in the studio (D-201).
 
@@ -42,10 +58,11 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Evidence.** Headless Chromium on the hosted build: three pairs of colours and three tails in Look Closer, hop, turn, tall step, pebble, stretch, ears, loaf, look back, nap, Hatchling and back, the other three Budlings and back, a blocked download, and the single page with the network off. The nap was looked at again after the lawn fix. No page errors apart from the blocked file. **Not tested:** a real iPhone, its speed, heat or memory; overnight growth; dusk light out in the garden (Look Closer keeps its own light).
 
-**Stop here** until she answers. If she approves, record it, retire only **Test the grown Bunny**, and close 2.12 if nothing else is open in its row.
+**Stop here** until she answers about the hop. If she approves, record it, retire only **Test the grown Bunny**, and close 2.12 if nothing else is open in its row.
 
 ### Build learning
 
+- **Measure a new gait beside the one already loved.** The old checks proved her paws didn't slip and she didn't float, and a scurry passes both. Hops a second and hip rise, next to the Hatchling's at the same speed, showed the fault at once. Reuse for any Budling or Bloom that should still move like its younger self.
 - **Look at a sleeping animal where it actually sleeps.** Every number said her ears cleared the ground, because the sums used flat ground. Hiding the ground in the browser showed the buried paws at once. Reuse for anything that lies down: measure against the drawn lawn, turned the way the game turns it (the last two tests in `budling-bunny.test.js`).
 - **Hang long ears by gravity, after the pose.** One last step lets each ear hang, keeps it off her cheek and lays it on the ground, so a pose only says what an ear does of its own accord. It carried over to the game unchanged. Reuse for anything long and soft on a moving head.
 - **Put the first game picture beside the approved one before tuning movement.** The colour rule was right by test and wrong by eye: her rosy ears had gone violet.

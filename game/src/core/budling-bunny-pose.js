@@ -150,26 +150,34 @@ export function mix(a,b,k){if(k<=0)return a;if(k>=1)return b;const l=n=>lerp(a[n
 const PAWS=['frontPaw.L','frontPaw.R','hindFoot.L','hindFoot.R'],sdOf=n=>n.endsWith('L')?1:-1;
 export function plus(a,b){if(b.joy)a.f=mixF(a.f,GLEE,cl(b.joy*1.6));const kept=PAWS.map(n=>[n,fk(a,n)]);for(const n in b)if(!skip(n))plusTo(a,n,b[n]);if(b.lo)for(const s of['L','R'])ear(a,s,...b.lo[s]);for(const[n,w]of kept){const m=sdOf(n),e=eq(w.q);put(a,n[0]==='f',n.slice(-1),[w.x[0]*m,w.x[1],w.x[2]],[e[0],e[1]*m,e[2]*m])}return a}
 // getting up, lying down: each paw is picked up and put where it's going, never dragged through the floor
-export function blend(a,b,k){if(k<=0)return a;if(k>=1)return b;const A=PAWS.map(n=>fk(a,n)),B=PAWS.map(n=>fk(b,n)),p=mix(a,b,k);
-  PAWS.forEach((n,i)=>{const w=[0,.5,.5,0][i]*.34,u=ez(w,w+.66,k),d=Math.hypot(B[i].x[0]-A[i].x[0],B[i].x[2]-A[i].x[2]),x=mixF(A[i].x,B[i].x,u),m=sdOf(n),e=eq(slerp(A[i].q,B[i].q,u));x[1]+=Math.min(.16,d*.35)*S(PI*u);put(p,n[0]==='f',n.slice(-1),[x[0]*m,x[1],x[2]],[e[0],e[1]*m,e[2]*m])});return p}
+// (lift is the most a paw rises on the way: setting off she's crouched, so her feet keep low, clear of her hips)
+export function blend(a,b,k,lift=.16){if(k<=0)return a;if(k>=1)return b;const A=PAWS.map(n=>fk(a,n)),B=PAWS.map(n=>fk(b,n)),p=mix(a,b,k);
+  PAWS.forEach((n,i)=>{const w=[0,.5,.5,0][i]*.34,u=ez(w,w+.66,k),d=Math.hypot(B[i].x[0]-A[i].x[0],B[i].x[2]-A[i].x[2]),x=mixF(A[i].x,B[i].x,u),m=sdOf(n),e=eq(slerp(A[i].q,B[i].q,u));x[1]+=Math.min(lift,d*.35)*S(PI*u);put(p,n[0]==='f',n.slice(-1),[x[0]*m,x[1],x[2]],[e[0],e[1]*m,e[2]*m])});return p}
 // ---- going along. In the studio she hops once in a while, at one soft speed. The garden has her ambling at a tenth of a hop and racing at ten times it, so here one hop
-// runs into the next: hind feet push, a moment off the ground, forepaws catch, hind feet swing in under her. However fast she goes, a paw that's down travels back
-// exactly as fast as she goes forward, and she's never up for longer than a thing that high should be (D-201: she covers ground on her feet) ----
+// runs into the next, and every one of them can be seen: she gathers, both hind feet push together, she's off the ground a moment, her forepaws catch her, and her hind feet
+// come in under her for the next. Going faster makes her hops longer before it makes them quicker; pattering along on quick flat ones looked like walking (Serena, January 1, 2027).
+// However fast she goes, a paw that's down travels back exactly as fast as she goes forward, and she's never up for longer than a thing that high should be (D-201) ----
 export const PULL=9.8*3.8663;      // how fast things fall, in her units
-const GRIP=[.60,.66],MID=[.84,.06];      // the furthest a paw travels while it's down, and the middle of that, front and hind
-/** hops a second; how long she's off the ground, as a part of one hop; how high; and how much of it each paw is down, front and hind */
-export const pace=u=>{const f=Math.min(1.02+.40*u,4.4),far=u/f,up=Math.min(.19,.34/f),a=up*f;return{f,far,a,high:PULL*up*up/8,down:[Math.min(.86-a,GRIP[0]/Math.max(far,.01)),Math.min(.84-a,GRIP[1]/Math.max(far,.01))]}};
+const MID=[.80,.06];      // the middle of what a paw reaches while it's down, front and hind, measured from wherever her body is
+/** hops a second; how far each goes; how long she's off the ground, as a part of one hop; how high; how much of it each paw is down, front and hind; and how much her body waits for her feet */
+export const pace=u=>{const q=smooth(cl((u-3)/6)),f=Math.max(.95,u/(1.50+.23*u)),up=.197-.022*q,a=up*f,g=1-a;return{f,far:u/f,a,high:PULL*up*up/8,down:[g*(.66-.12*q),g*(.68-.06*q)],wait:.92-.40*q}};
+// the garden carries her along evenly, but a hop doesn't go evenly: she covers ground in the air and hangs back while she lands and gathers. ahead(x) is how far in front of the garden's even pace her body is, as a part of one hop
+const ahead=(x,a,w)=>{const g=1-a,M=1-g*w/2,at=x<a?x:x-w/2*(x-a-S((x-a)/g*PI2)*g/PI2);return at/M-x-a*(1/M-1)/2};
 const wave=(x,list)=>{const n=list.length;let i=n-1;while(i>0&&list[i][0]>x)i--;const K=j=>{const k=mod(j,n),q=Math.floor(j/n);return[list[k][0]+q,list[k]]},[x1,A]=K(i),[x2,B]=K(i+1),[x0,P]=K(i-1),[x3,Q]=K(i+2),h=x2-x1,t=(x-x1)/h;
   return[1,2,3].map(g=>A[g].map((v,e)=>{const m1=(B[g][e]-P[g][e])/(x2-x0)*h,m2=(Q[g][e]-v)/(x3-x1)*h,w=B[g][e];return v+t*(m1+t*(-3*v-2*m1+3*w-m2+t*(2*v+m1-2*w+m2)))}))};
-export function bound(ph,t,go=STRIDE/HOP){const{a,high,far,down}=pace(go),q=smooth(cl((go-1)/6)),x=mod(ph,1),g=1-a,p=rest(t),amp=.80-.34*q,low=[[.47,-.34,.16],[.94,.10,.16],[1.40,.20,.02]];
-  const mean=[0,1,2].map(i=>mixF([HT,CT,DT][i],low[i],.35+.65*q)),K=(at,...b)=>[at,...b.map((v,i)=>mixF(mean[i],v,amp))];
-  const[h,c,d]=wave(x,[K(0,[.55,-.24,.12],[1.05,.20,.12],[1.53,.28,-.05]),K(a*.5,[.56,-.38,.34],[.98,.16,.30],[1.46,.28,-.02]),K(a,[.58,-.40,.48],[.88,.14,.38],[1.31,.28,.04]),K(a+g*.30,[.46,-.36,.22],[.82,.08,.20],[1.24,.18,.08]),[a+g*.58,...mean],K(a+g*.84,[.41,-.34,.04],[.82,.06,.12],[1.26,.14,.04])]);
-  at(p,h,c,d);p.air=x<a?high*4*(x/a)*(1-x/a):0;
-  for(const[s,m]of SIDES)for(const i of[0,1]){const on=i?1-down[1]:a,y=mod(x-on,1),R=down[i]*far/2,mid=MID[i],low=(i?AN:WR)[1],side=(i?AN:WR)[0];let z,up=0,tip=0;
-    if(y<down[i])z=mid+R-y*far;else{const k=(y-down[i])/(1-down[i]),e=ez(0,1,k);z=mid-R+2*R*e+(i?-.20*S(PI*Math.min(1,k*1.7))*(k<.6):0);up=(i?.17:.15+.07*q)*S(PI*k)**.8;tip=i?(.75-.33*q)*bell(0,.30,.80,k):.85*bell(0,.40,.95,k)-.12*bell(.7,.88,1,k)}
-    if(i){const k=.40*ez(1-Math.min(.14,down[1]*.4),1,x)*(y<down[1])+(y>=down[1]?.40*(1-ez(0,.35,(y-down[1])/(1-down[1]))):0);const e=Math.max(k,tip);put(p,0,s,[side-.06*q,low+Math.max(up,heel(e)*(e>0)*(y<down[1]?1:.8)),z],[e,0,0],[.5,1.7])}else put(p,1,s,[side-.02*q,low+up,z],[tip,0,0])}
-  const w=S((x-.06)*PI2),w2=S((x-.24)*PI2);p.soft=.62;ear(p,'L',.24+.50*q+w*(.34-.18*q),.12+.10*q+w2*(.15-.07*q));ear(p,'R',.22+.50*q+S((x-.08)*PI2)*(.33-.18*q),.13+.10*q+w2*(.15-.07*q));
-  tail(p,{w:-h[2]*.7,up:S((x-.35)*PI2)*(.16-.08*q)});p.fold=.35+.45*q;const b=.10+.10*hold(0,a*.5,a,a+g*.3,x);p.bud=[b+w2*.04,b-w2*.04];p.f=blink(CALM,mod(t*.21,1)<.04?1:0);return p}
+// held is how far each pair of paws, front and hind, has been kept back from that because she has stopped and they are down
+export function bound(ph,t,go=STRIDE/HOP,held=[0,0]){const{a,high,far,down,wait}=pace(go),q=smooth(cl((go-3)/6)),x=mod(ph,1),g=1-a,p=rest(t),amp=1-.14*q,fw=y=>far*ahead(mod(y,1),a,wait),z0=fw(x);
+  const mean=[[.50,-.33,.16],[.94,.11,.17],[1.38,.20,.02]],K=(at,...b)=>[at,...b.map((v,i)=>mixF(mean[i],v,amp))];
+  // leaving the ground, at the top, as her forepaws catch her, hind feet coming in, and gathered
+  const[h,c,d]=wave(x,[K(0,[.60,-.22,.04],[1.12,.25,.02],[1.60,.35,-.12]),K(a*.5,[.60,-.38,.28],[1.03,.18,.24],[1.50,.30,-.06]),K(a,[.70,-.41,.46],[.95,.14,.38],[1.37,.31,.05]),K(a+g*.28,[.58,-.37,.28],[.84,.10,.26],[1.24,.21,.09]),K(a+g*.62,[.40,-.34,.05],[.80,.06,.14],[1.22,.14,.05]),K(a+g*.82,[.42,-.32,.02],[.86,.08,.08],[1.30,.18,.02])]);
+  for(const o of[h,c,d])o[1]+=z0;at(p,h,c,d);p.air=x<a?high*4*(x/a)*(1-x/a):0;
+  const sq=(bell(a+g*.32,a+g*.62,a+g*.96,x)+.5*bell(a,a+g*.16,a+g*.42,x))*(1-.4*q);p.hips.s=[1+sq*.035,1-sq*.06,1+sq*.03];p.chest.s=[1/(1+sq*.035),1/(1-sq*.06),1/(1+sq*.03)];
+  for(const[s]of SIDES)for(const i of[0,1]){const on=i?1-down[1]:a,y=mod(x-on,1),R=down[i]*far/2,mid=MID[i]+(fw(on)+fw(on+down[i]))/2,low=(i?AN:WR)[1],side=(i?AN:WR)[0];let z,up=0,tip=0;
+    if(y<down[i])z=mid+R-y*far+held[i];else{const k=(y-down[i])/(1-down[i]),e=ez(0,1,k);z=mid-R+2*R*e+held[i];if(i){const off=mid-R-fw(on+down[i]),to=mid+R-fw(on);z=z0+lerp(lerp(off,Math.min(off,-.70),ez(0,.46,k)),to,ez(.24,1,k))+held[i]}up=(i?.16:.25)*S(PI*k)**.8;tip=i?(.55-.10*q)*bell(0,.30,.80,k):1.0*bell(0,.40,.95,k)-.14*bell(.7,.88,1,k)}
+    if(i){const k=.46*ez(1-Math.min(.16,down[1]*.4),1,x)*(y<down[1])+(y>=down[1]?.46*(1-ez(0,.35,(y-down[1])/(1-down[1]))):0);const e=Math.max(k,tip);put(p,0,s,[side-.06*q,low+Math.max(up,heel(e)*(e>0)*(y<down[1]?1:.8)),z],[e,0,0],[.5,1.7])}else put(p,1,s,[side-.02*q,low+up,z],[tip,0,0])}
+  // her ears hear about it late: streaming back as she goes up, out and floating as she comes down, forward past her cheeks once her forepaws have stopped her, then hanging while she gathers
+  const way=e=>wave(mod(x-e,1),[[0,.34,.12],[a*.55,1.02-.18*q,.16],[a*.98,.62,.46-.12*q],[a+g*.30,-.06+.22*q,.24],[a+g*.58,.10+.20*q,.10],[a+g*.82,.16+.18*q,.09]].map(([k,...v])=>[k,v,[0],[0]]))[0],L=way(.03),Rr=way(.055);p.soft=.62;ear(p,'L',L[0],L[1]);ear(p,'R',Rr[0]*.97,Rr[1]+.01);
+  const fly=hold(0,a*.35,a*.8,a+g*.25,x);tail(p,{w:-h[2]*.7,up:S((x-.35)*PI2)*(.18-.06*q)});p.fold=.35+.45*q;const b=.10+.14*fly,w2=S((x-.24)*PI2);p.bud=[b+w2*.04,b-w2*.04];p.f=blink(CALM,mod(t*.21,1)<.04?1:0);return p}
 // she turns round on her feet, never on the spot like a top: a forepaw and the far hind foot stay where they are while the other two go on ahead
 const PIVOT=.34,round=(p,y,k)=>{const far=2.72,w=smooth(cl(Math.min(y,far-y)/PIVOT))*k;if(w<=0)return p;PAWS.forEach((n,i)=>{const a=fk(p,n),m=sdOf(n),q=y/PIVOT,o=i===0||i===3?0:1,u=mod(q-o,2),on=(q-u+.5+(u<1?0:2*ez(1,2,u)))*PIVOT,rel=(on-y)*w,r=qa(0,1,0,rel),x=qv(r,a.x),e=eq(qm(r,a.q));put(p,i<2,n.slice(-1),[x[0]*m,x[1]+(u<1?0:S(PI*(u-1))*.13*w),x[2]],[e[0],e[1]*m,e[2]*m],i<2?[.55,1.40]:[.5,1.7])});return p};
 // ---- joining them to the garden ----
@@ -188,7 +196,7 @@ const AIR=Math.sqrt(8*HIGH/PULL),brisk=t=>t<=LIFT?t:t<LIFT+AIR?LIFT+(t-LIFT)*(CA
 const waddled=go=>{const f=Math.max(1/WADDLE,go/.62);return{f,reach:go/f/4}};
 const memory=new WeakMap(),during=(x,long,a,b)=>x==null||x<0||x>long?0:Math.min(ez(0,a,x),1-ez(long-b,long,x)),WAYS=['W','N','C','V','S','B','U','H','J','T'];
 // how quickly each comes on and goes: W hopping along, N asleep, C carrying, V looking round, S playing with her ears, B in a loaf, U stepping high, H in the air, J hopping for joy, T tucked up in bed
-const ON={W:3.6,N:.55,C:3.2,V:2,S:3.2,B:.9,U:2.6,H:5,J:6.6,T:.7},OFF={W:3.0,N:.7,C:2.5,V:1.25,S:2.6,B:1.8,U:2.6,H:3.2,J:3.2,T:.7};
+const ON={W:3.7,N:.55,C:3.2,V:2,S:3.2,B:.9,U:2.6,H:5,J:6.6,T:.7},OFF={W:3.0,N:.7,C:2.5,V:1.25,S:2.6,B:1.8,U:2.6,H:3.2,J:3.2,T:.7};
 export function bunnyBudlingPose(B,s){
   const still=!!s.reduced,t=still?0:s.t,wig=still?0:cl(s.wiggle||0),sleep=!!s.asleep,going=!!s.moving&&!still&&!sleep,want=s.expression||null,much=cl(s.intensity??1),on=(x,long)=>x!=null&&x>=0&&x<long&&!still&&!sleep;
   if(want&&!MOODS[want])throw RangeError('Unknown expression or intensity');
@@ -196,9 +204,9 @@ export function bunnyBudlingPose(B,s){
   const joyful=s.cheer==null?null:brisk(s.cheer),go0=going?(s.speed??1.4)*B.unit:0,C0=s.carry&&!sleep?1:0,H0=on(s.spring,HOP-.3)?1:0,free=!going&&!sleep&&!C0&&!H0;
   const to0={W:going&&!C0&&!H0?1:0,N:sleep?1:0,C:C0,V:free&&on(s.peek,PEEK)?1:0,S:free&&on(s.twitch,TWITCH-.3)?1:0,B:free&&s.lounge?1:0,U:free&&on(s.tall,1e9)?1:0,H:H0,J:free&&on(joyful,HOP-.3)?1:0,T:s.tucked?1:0};
   const clock={V:s.peek||0,S:s.twitch||0,U:s.tall||0,H:s.spring||0,J:joyful||0};
-  let K={...to0},at0={...clock},go=go0,ph=t*pace(go0).f,cp=t*waddled(go0).f,cu=3,cg=going&&C0?1:0,mood0=want,F=want?much:0,age=9,pat0=wig>0?{k:t/PAT%1,e:wig}:null,yawn=null,stop=null;
+  let K={...to0},at0={...clock},go=go0,ph=t*pace(go0).f,cp=t*waddled(go0).f,cu=3,cg=going&&C0?1:0,mood0=want,F=want?much:0,age=9,pat0=wig>0?{k:t/PAT%1,e:wig}:null,yawn=null,stop=null,kept=[0,0];
   if(s.trail&&!still){
-    const m=memory.get(s.trail)||{t:s.t,K:{...to0},at:{...clock},go,ph:0,cp:0,cu:C0?cu:0,cg,mood:mood0,F,age,pat:null,wig:0,yawn,pull:0,stop},dt=s.t-m.t,to=(a,b,r)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt*r);
+    const m=memory.get(s.trail)||{t:s.t,K:{...to0},at:{...clock},go,ph:0,cp:0,cu:C0?cu:0,cg,mood:mood0,F,age,pat:null,wig:0,yawn,pull:0,stop,kept},dt=s.t-m.t,to=(a,b,r)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),dt*r);
     if(dt>=0&&dt<.5){
       // a pebble is picked up, kept as long as it's wanted and set down again; let go of too soon, she only puts it back the way it came
       if(C0){if(m.cu>HELD+.01)m.cu=m.cu>=LOWER?Math.max(0,HELD-(m.cu-LOWER)):HELD;m.cu=Math.min(HELD,m.cu+dt)}
@@ -210,20 +218,23 @@ export function bunnyBudlingPose(B,s){
       const paws=m.yawn!=null||m.mood==='bashful'&&m.F>.02;if(to0.N&&m.K.N<=0&&paws)to0.N=0;
       const P=pace(m.go),x=mod(m.ph,1);if(!to0.W&&m.K.W>.4&&!sleep&&!H0&&!C0&&x<1-P.down[1])to0.W=1;      // stopped in the middle of a hop, she lands it first
       if(!to0.N)to0.T=m.K.T;else if(m.K.N<=0)m.K.T=to0.T;      // she gets up from whichever way she was lying
-      for(const k of WAYS){const was=m.K[k];m.K[k]=to(was,to0[k],(to0[k]?ON:OFF)[k]*(to0[k]&&Math.max(m.K.W,m.K.U)>.05&&'CH'.includes(k)?.5:1));if(k in clock)m.at[k]=to0[k]?clock[k]:m.at[k]+dt}      // whatever she was in the middle of goes on as it fades
-      if(m.K.W<=dt*ON.W+1e-6&&to0.W){m.go=go0;const a=pace(go0).a;m.ph=a+(1-a)*.60}else m.go+=(go0-m.go)*Math.min(1,dt*9);
-      m.ph+=dt*pace(m.go).f;m.cg=to(m.cg,going&&C0?1:0,2.5);if(m.cg>0)m.cp+=dt*waddled(m.go).f;
+      // (setting off with a paw still held to her face, she takes a little longer, so it comes down gently)
+      for(const k of WAYS){const was=m.K[k];m.K[k]=to(was,to0[k],(to0[k]?ON:OFF)[k]*(to0[k]&&Math.max(m.K.W,m.K.U)>.05&&'CH'.includes(k)?.5:k==='W'&&to0.W&&m.mood==='bashful'&&m.F>.02?0.7:1));if(k in clock)m.at[k]=to0[k]?clock[k]:m.at[k]+dt}      // whatever she was in the middle of goes on as it fades
+      if(m.K.W<=dt*ON.W+1e-6&&to0.W){m.go=go0;const a=pace(go0).a;m.ph=a+(1-a)*.52}else if(go0)m.go+=(go0-m.go)*Math.min(1,dt*9);
+      // stopped, she finishes the hop she's in and no more: paws that are down stay where they are, and she gathers herself and sits
+      const G=pace(m.go),was=m.ph,end=Math.floor(was)+G.a+Math.min((1-G.a)*.62,G.down[0]*.97);m.ph+=dt*G.f;if(!going)m.ph=Math.max(was,Math.min(m.ph,end));
+      m.kept=m.K.W<=0?[0,0]:m.kept.map((v,i)=>{const on=i?1-G.down[1]:G.a,down=x=>mod(x-on,1)<G.down[i];return!going&&down(was)&&down(m.ph)?v+(m.ph-was)*G.far:v*Math.exp(-dt*12)});m.cg=to(m.cg,going&&C0?1:0,2.5);if(m.cg>0)m.cp+=dt*waddled(m.go).f;
       if(!to0.W&&m.hopping)m.stop=0;else if(m.stop!=null&&(m.stop+=dt)>1)m.stop=null;m.hopping=!!to0.W;
       const wants=sleep&&want==='bashful'?null:want;if(m.mood===wants){m.F=to(m.F,wants?much:0,3.6);m.age+=dt}else if((m.F=to(m.F,0,5))<=0){m.mood=wants;m.age=0}      // one feeling fades before the next begins
       if(wig>.5&&wig>m.wig+.2&&!m.pat)m.pat={k:0,e:Math.min(1,wig/.8)};else if(m.pat&&(m.pat.k+=dt/PAT)>=1)m.pat=null;      // a pat plays right through
       if(m.yawn!=null&&m.K.N<=0&&(m.yawn+=dt*(sleep?2.2:1))>STRETCH)m.yawn=null;
-    }else Object.assign(m,{K:{...to0},at:{...clock},go,cu:C0?HELD:0,cg,mood:mood0,F,age,pat:null,yawn,stop,hopping:!!to0.W});
-    m.t=s.t;m.wig=wig;m.pull=s.stretch||0;memory.set(s.trail,m);K=Object.fromEntries(WAYS.map(k=>[k,smooth(m.K[k])]));at0=m.at;({go,ph,cp,cu,cg,age,yawn,stop}=m);pat0=m.pat;mood0=m.mood;F=smooth(m.F)}
+    }else Object.assign(m,{K:{...to0},at:{...clock},go,cu:C0?HELD:0,cg,mood:mood0,F,age,pat:null,yawn,stop,kept:[0,0],hopping:!!to0.W});
+    m.t=s.t;m.wig=wig;m.pull=s.stretch||0;memory.set(s.trail,m);K=Object.fromEntries(WAYS.map(k=>[k,smooth(m.K[k])]));at0=m.at;({go,ph,cp,cu,cg,age,yawn,stop,kept}=m);pat0=m.pat;mood0=m.mood;F=smooth(m.F)}
   const{W,N,C:held,V,S:play,B:bun,U:high,H:fly,J:hopK}=K,A=1-N,yk=yawn==null?0:during(yawn,STRETCH,.15,.2);
   const glad=want||hopK||fly?0:smooth(cl(s.delight||0))*(pat0?.4:1),busy=Math.max(F,glad,hopK,play,yk,V,held,high,fly,bun);
   let p=look(t,still?1:smooth(Math.max(busy,W,N)));
   const wears=(g,k=1)=>{if(mood0&&F>0){g.f=mixF(g.f,MOODS[mood0].f,F);plusTo(g,'head',{r:MOODS[mood0].r.map(x=>x*.5*k*F)})}return g};      // busy with something, her face and the turn of her head stay with what she's feeling
-  const upTo=(g,k)=>{p=blend(p,g,k);return p};
+  const upTo=(g,k,lift)=>{p=blend(p,g,k,lift);return p};
   if(s.drowsy&&!want)p=mix(p,mood('sleepy',t),.5);
   if(mood0)p=mix(p,mood(mood0,t,age),F);
   if(glad>0)p=mix(p,mood('delighted',t),glad);
@@ -233,7 +244,7 @@ export function bunnyBudlingPose(B,s){
   if(bun)upTo(wears(loaf(t),.4),bun);
   if(yk)upTo(stretch(yawn),yk);
   if(high)upTo(wears(tall(at0.U),.4),high);
-  if(W>0){const g=bound(ph,t,go);if(s.drowsy)ears(g,-.10,0);upTo(wears(g,.6),W)}
+  if(W>0){const g=bound(ph,t,go,kept);if(s.drowsy)ears(g,-.10,0);upTo(wears(g,.6),W,.02)}
   if(held)upTo(wears(carry(t,cu,{ph:cp,go:smooth(cg),reach:waddled(go).reach||1e-6,stone:pebble(B.unit)}),.4),held);
   const own=p.air||0;if(fly)upTo(wears(hop(Math.min(at0.H,HOP-.01),t,0),.4),fly);
   if(N>0){const bed=K.T;upTo(bed>=1?dozing(s.t,still):bed>0?blend(nap(t),dozing(s.t,still),bed):nap(t),N)}

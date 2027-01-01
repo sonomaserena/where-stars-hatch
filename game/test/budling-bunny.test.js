@@ -8,6 +8,7 @@ import { joints, placed } from '../src/core/budling-bear.js';
 import * as her from '../src/core/budling-bunny.js';
 import * as moves from '../src/core/budling-bunny-pose.js';
 import * as studio from '../../experiments/bunny-budling/pose.js';
+import { hopTime } from '../src/core/felt-bunny.js';
 import { createGame } from '../src/core/game.js';
 import { cleanChoices, gamesFor, movesOf, settle, tryoutGarden } from '../src/core/tryout.js';
 import { PLAN } from '../src/core/cottagePlan.js';
@@ -119,6 +120,27 @@ test('going along she is only ever off the ground as long as a thing that high s
   for (const speed of [0.14, 0.32, 0.6, 1.155, 1.9, 2.3]) { const g = moves.pace(speed * B.unit), up = g.a / g.f, high = g.high / B.unit; assert.ok(Math.abs(9.8 * up * up / 8 - high) < 1e-4 && up < 0.2 && high < 0.05, [speed, up, high].join()); assert.ok(g.down.every(d => d > 0.25));
     let low = 9; over(() => ({ moving: true, speed }), 2, (p, t) => { if (t > 1) { const J = joints(P.bones, p); low = Math.min(low, ...skinned(P.coat, J, some(['hindFoot.L', 'frontPaw.R'], 6)).map(q => q[1])); } }); assert.ok(low / B.unit > -0.008, `${speed}: ${(low / B.unit).toFixed(3)} m`); }
   const air = Math.sqrt(8 * moves.SPRING.high / B.unit / 9.8); let was = 0, n = 0, top = 0; for (let t = 0; t < 1.6; t += 1 / 240) { const y = pose({ t: 1, cheer: t }).shifts.root[1] / B.unit; if (y > 0.002) n++; top = Math.max(top, y); was = y; } assert.ok(Math.abs(n / 240 - air) < 0.02 && top < 0.16 && was < 0.002, [n / 240, air, top].join());
+});
+// Serena, January 1, 2027: it looked like walking. At a walk she took three flat steps a second and rose 3 cm, where the Hatchling takes two hops and rises 12
+test('going along she hops, as plainly as she did when she was small: gathers, pushes off with both hind feet, is caught by her forepaws, and brings her hind feet in after', () => {
+  const ids = ['frontPaw.L', 'frontPaw.R', 'hindFoot.L', 'hindFoot.R', 'hips', 'ear4.L', 'head'].map(id), all = skinned(P.coat, joints(P.bones, pose({})), some(P.bones.map(b => b.name), 1)).length;
+  for (const speed of [0.3, 0.6, 1.155, 1.4, 2, 2.3]) {
+    const g = moves.pace(speed * B.unit), N = 48, trail = {}, rows = []; assert.ok(g.f < 2.8 && g.f < 1.15 / hopTime(speed), `${speed}: ${g.f.toFixed(2)} hops a second`);
+    let t = 0; const step = dt => pose({ t: t += dt, moving: true, speed, trail }); for (let i = 0; i < 90; i++) step(1 / 60); for (let i = 0, was = 1; i < 900; i++) { const y = step(1 / 400).shifts.root[1]; if (y > 0 && was === 0) break; was = y; }
+    let low = 9; for (let i = 0; i < N; i++) { const p = step(1 / g.f / N), J = joints(P.bones, p); rows.push({ air: p.shifts.root[1] > 0.004, q: ids.map(k => J[k][3]) }); if (i % 4 === 0) low = Math.min(low, ...skinned(P.coat, J, some(P.bones.map(b => b.name), 9)).map(q => q[1])); }
+    const col = (k, e) => rows.map(r => r.q[k][e]), range = a => Math.max(...a) - Math.min(...a), floor = ids.map((_, k) => Math.min(...col(k, 1))), down = (k, i) => rows[i].q[k][1] < floor[k] + 0.02, lands = k => rows.findIndex((_, i) => i > 2 && down(k, i) && !down(k, i - 1));
+    assert.ok(range(col(4, 1)) / B.unit > 0.075 && range(col(4, 1)) / B.unit < 0.12, `${speed}: she rises ${(range(col(4, 1)) / B.unit).toFixed(3)} m`);
+    for (const [l, r] of [[0, 1], [2, 3]]) for (const { q } of rows) assert.ok(Math.abs(q[l][1] - q[r][1]) < 0.01 && Math.abs(q[l][2] - q[r][2]) < 0.01, 'paws go in pairs');
+    assert.ok(rows.some((r, i) => r.air && [0, 2].every(k => r.q[k][1] > floor[k] + 0.25)), `${speed}: all four are off the ground together`);
+    assert.ok(lands(0) > 0 && lands(2) - lands(0) >= N * 0.1, `${speed}: forepaws at ${lands(0)}, then hind feet at ${lands(2)}`); assert.ok(rows.filter((_, i) => down(0, i) && down(2, i)).length > N * 0.08, 'she gathers on all four');
+    const ear = rows.map(r => r.q[5][2] - r.q[6][2]); assert.ok(range(ear) > 0.5, 'her ears follow: ' + range(ear)); assert.ok(low / B.unit > -0.009, `${speed}: no part of her goes ${(-low / B.unit).toFixed(3)} m into the ground`);
+  } assert.ok(all > 1000);
+});
+test('stopped anywhere in a hop she lands, keeps the paws that are down where they are, and is sitting within a second', () => {
+  const ids = ['frontPaw.L', 'hindFoot.L', 'hips'].map(id), sat = ids.map(k => joints(P.bones, pose({}))[k][3][1]); let slip = 0, jump = 0, late = 0, end = 0;
+  for (const speed of [0.6, 1.4, 2]) for (let s = 0; s < 12; s++) { const trail = {}, stop = 90 + s * 4; let last, run = [0, 0]; for (let i = 0; i < stop + 90; i++) { const moving = i < stop, p = pose({ t: i / 60, trail, moving, speed: moving ? speed : 0 }); if (i < stop - 1) continue; const q = ids.map(k => joints(P.bones, p)[k][3]);
+    if (last) { for (const e of [0, 1]) { if (q[e][1] < sat[e] + 0.006 && last[e][1] < sat[e] + 0.006) { run[e] += Math.abs(q[e][2] - last[e][2]); slip = Math.max(slip, run[e] / B.unit); } else run[e] = 0; } const d = v.len(v.sub(q[2], last[2])) / B.unit; jump = Math.max(jump, d); if (d > 0.0006) end = Math.max(end, (i - stop) / 60); if (p.shifts.root[1] > 0.004) late = Math.max(late, (i - stop) / 60); } last = q; } }
+  assert.ok(slip < 0.03 && jump < 0.025 && late < 0.21 && end < 1, JSON.stringify({ slip, jump, late, end }));
 });
 const STATES = { sit: {}, walk: { moving: true, speed: 0.14 }, run: { moving: true, speed: 1.9 }, nap: { asleep: true }, bed: { asleep: true, tucked: true }, loaf: { lounge: true }, carry: { carry: 1 }, peek: { peek: 2 }, twitch: { twitch: 2 }, cheer: { cheer: 1 }, tall: { tall: 1 }, spring: { spring: 0.95 }, glad: { expression: 'delighted' }, hurt: { expression: 'upset' }, shy: { expression: 'bashful' } };
 const BONES = Object.fromEntries(TAILS.map(tail => [tail, made({ tail }).felt().bones]));
