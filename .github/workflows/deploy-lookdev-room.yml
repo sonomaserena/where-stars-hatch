@@ -47,3 +47,12 @@ jobs:
         run: |
           for i in 1 2 3 4 5 6; do code=$(curl -s -o /dev/null -w '%{http_code}' https://wsh-lookdev-room.neptune-archives.workers.dev/doll.glb); [ "$code" = 404 ] && break; sleep 5; done
           echo "Without the key: $code"; [ "$code" = 404 ]
+      - name: Check anonymous access to Characters
+        working-directory: experiments/lookdev-room/dist
+        run: |
+          for file in $(find characters -type f); do
+            path="${file%index.html}"
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "https://wsh-lookdev-room.neptune-archives.workers.dev/$path")
+            echo "$path without cookie: $code"
+            [ "$code" = 404 ]
+          done

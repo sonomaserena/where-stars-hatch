@@ -223,3 +223,50 @@ The library looks strongest on wicker, braid, moss, painted wood and brass.
 Checked in a desktop browser pretending to be a phone, with software drawing. **Speed, warmth and memory on a real iPhone or iPad haven't been measured.** The library's maps take about 150 MB of graphics memory (worked out from their sizes), and the hair about 65 MB more once it's fetched.
 
 Its private page is `wsh-lookdev-room` on Cloudflare, published with Serena's OK on December 24, 2026. Pushing a change to `lookdev-pbr` republishes it through `.github/workflows/deploy-lookdev-room.yml`. `python3 key.py` makes new links. Serena's link and the guest link (made for Gemini) are separate: raise `GUEST_ROUND` in `worker.js` to shut guests out without touching hers. `node --test gate.test.mjs` checks the lock.
+
+## Characters · To try
+
+Serena can use **Characters** beside **The Gardener** or bookmark
+`/characters/` after opening her usual private link. The static list fetches
+no models. Each Budling loads its own studio.js with the original model and
+optional voice embedded. Drag, pinch or scroll, tap to pat, swipe the face row,
+try poses and Carry, then His charts → Done. Reset returns to the front.
+‹ Characters returns to the list. The Gardener and Juniper keep their original
+paths and permissions. A guest link cannot enter Characters, including its
+bundles. The Worker gate covers this deployment only. Source custody and
+older standalone deployments are unchanged.
+
+### Publishing a resident or Budling
+
+1. Save the studio, master, model and records on its source branch. Verify
+   `git ls-remote origin refs/heads/BRANCH` and inspect the exact commit.
+   Review HTML, imports and network use before publishing code on the owner's
+   origin. Keep secrets, external requests and shared room dependencies out.
+2. On lookdev-pbr add a characters/catalog.json entry with a unique slug,
+   name, Accepted or Provisional status, branch for provenance, full commit,
+   studio path, model and optional voice. The commit alone selects the files.
+   Both first examples use e28db884 (Bear matches main ee6ee5d2). Serena's
+   acceptance of Axolotl supersedes the saved studio's earlier review note.
+   No source merge or game integration. Keep pinned commits reachable.
+3. Future kits should supply page.html with the module slot, main.js and
+   pose.js using the Bear controls and Three version. Import the model as
+   ./NAME.b64 and optional ./voice.b64. For other resident rigs, add an
+   explicit adapter in characters/build.py for reviewed inputs and test its
+   controls. Keep props inside that studio. Change the index grouping for
+   residents. Replace standalone publish.py, new Worker and key steps in
+   future kits with this catalog and room workflow. Leave old previews up.
+4. From the room with game dependencies installed, run
+   `node check.mjs`, `node --test gate.test.mjs` and `bash build.sh`
+   (includes built-file tests). For a studio-only rebuild use
+   `(cd characters && npm ci --ignore-scripts && python3 build.py)`
+   then `node --test characters/preview.test.mjs`. Check the phone layout,
+   requests and controls. Push only lookdev-pbr. Verify the existing Deploy
+   the look-dev room run, anonymous 404s and owner review. No guest grant
+   without Serena's direction. Revert the room change to restore 28614b70
+   behaviour if needed, keeping the same key.
+
+First pass: library and eight focused checks passed. Chromium at 390 × 844
+requested only the list and selected studio pages and bundles. Continuous
+software rendering timed out during input. A bounded retry with animation
+frames paused exercised controls and navigation. Motion and iPhone feel are
+for Serena to review. Keep loading checks separate from animation timing.

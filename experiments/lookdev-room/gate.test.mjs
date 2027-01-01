@@ -14,3 +14,12 @@ test('Moon Garden, the Gardener and their assets share the room lock', async () 
     assert.equal(await (await ask(guest + path)).text(), body);
   }
 });
+
+test('only the owner can reach character files, even through guest aliases', async () => {
+  const all = { ...env, ASSETS: { fetch: async () => new Response('private') } };
+  for (const name of ['characters', 'characters/', 'characters/bear/', 'characters/a/model.glb',
+    'characters/a/voice.mp3', '%63haracters/a/', 'characters%2Fa/', '/characters/', 'CHARACTERS/']) {
+    for (const prefix of ['/', guest]) assert.equal((await ask(prefix + name, {}, all)).status, 404, name);
+  }
+  assert.equal((await ask('/characters/', cookie, all)).status, 200);
+});

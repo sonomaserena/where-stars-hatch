@@ -1,0 +1,13 @@
+[
+  {
+    "id": "bear", "name": "Bear", "status": "Accepted",
+    "branch": "claude/quirky-maxwell-w94kd2", "commit": "e28db8840f96ddc1ac3be9187dcb65fd10ca552c",
+    "studio": "experiments/bear-budling", "model": "bear-budling.glb"
+  },
+  {
+    "id": "axolotl", "name": "Axolotl", "status": "Accepted",
+    "branch": "claude/quirky-maxwell-w94kd2", "commit": "e28db8840f96ddc1ac3be9187dcb65fd10ca552c",
+    "studio": "experiments/axolotl-budling", "model": "axolotl-budling.glb",
+    "voice": "assets/hearthspeech/axolotl.mp3"
+  }
+]

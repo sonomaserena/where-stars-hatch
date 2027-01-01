@@ -14,3 +14,5 @@ bash moon-garden/check.sh
 bash moon-garden/build.sh
 bash gardener/build.sh
 bash juniper/build.sh
+(cd characters && npm ci --ignore-scripts --no-audit --no-fund && python3 build.py)
+node --test characters/preview.test.mjs

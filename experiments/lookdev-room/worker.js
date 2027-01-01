@@ -18,7 +18,13 @@ async function file(env, url, name) {
 export default { async fetch(request, env) {
   const key = env.GATE_KEY; if (!key || key.length < 24 || !['GET', 'HEAD'].includes(request.method)) return no();
   const url = new URL(request.url), want = await pass(key), given = url.searchParams.get('k'), guest = url.pathname.match(/^\/g\/([0-9a-f]{64})\/(.*)$/);
-  if (guest) return same(guest[1], await guestKey(key)) ? file(env, url, guest[2]) : no();
+  if (guest) {
+    // Only canonical room paths. Reject encoded aliases before ASSETS can decode them.
+    const path = guest[2];
+    if (!/^[A-Za-z0-9._/-]*$/.test(path) || path.startsWith('/') ||
+        /^characters(?:\/|$)/i.test(path)) return no();
+    return same(guest[1], await guestKey(key)) ? file(env, url, path) : no();
+  }
   if (given !== null) return same(await pass(given), want) ? new Response(null, { status: 302, headers: { ...QUIET, 'Cache-Control': 'no-store', Location: '/', 'Set-Cookie': `room=${want}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000` } }) : no();
   const c = (request.headers.get('Cookie') || '').split(/;\s*/).find(c => c.startsWith('room=')); if (!c || !same(c.slice(5), want)) return no();
   return file(env, url, url.pathname.slice(1));
