@@ -1,5 +1,7 @@
 # Where Stars Hatch · Development Room
 
+**Accepted by Serena on iPhone Safari, January 1, 2027.** The lightweight directory and reusable, owner-only character studios are the approved preview workflow. Acceptance covers the room's organisation and appearance, not a new approval of every individual asset or separate performance measurement. The studio and game acceptance gates for new assets remain distinct.
+
 Choose **Moon Garden** for the [LM-01 Round 1 review and performance notes](moon-garden/README.md). The garden loads separately under the same room lock.
 
 Choose **The Gardener** for [CH-17, look-dev Round 1](gardener/README.md).
@@ -224,7 +226,7 @@ Checked in a desktop browser pretending to be a phone, with software drawing. **
 
 Its private page is `wsh-lookdev-room` on Cloudflare, published with Serena's OK on December 24, 2026. Pushing a change to `lookdev-pbr` republishes it through `.github/workflows/deploy-lookdev-room.yml`. `python3 key.py` makes new links. Serena's link and the guest link (made for Gemini) are separate: raise `GUEST_ROUND` in `worker.js` to shut guests out without touching hers. `node --test gate.test.mjs` checks the lock.
 
-## Characters · To try
+## Characters · Accepted room workflow
 
 Serena can open **Characters** → **All character studios** or bookmark
 `/characters/` after opening her usual private link. The static list fetches
@@ -268,16 +270,15 @@ older standalone deployments are unchanged.
 First pass: library and eight focused checks passed. Chromium at 390 × 844
 requested only the list and selected studio pages and bundles. Continuous
 software rendering timed out during input. A bounded retry with animation
-frames paused exercised controls and navigation. Motion and iPhone feel are
-for Serena to review. Keep loading checks separate from animation timing.
+frames paused exercised controls and navigation. The owner subsequently approved the reorganised Development Room. Character asset approval remains separate, and no new quantitative iPhone motion report was supplied. Keep loading checks separate from animation timing.
 
-## Development Room · To try
+## Development Room · Accepted January 1, 2027
 
 Acceptance criteria from 35fb243c: five sections without a renderer, maps or
 models at entry. Only documented pending previews in review. Each link opens
 a named stage with status, touch controls and a way back. Preserve ?way=1/2,
 the separate studios and the owner-only Characters boundary, including assets.
-Stop at Serena's iPhone review. No integration or new candidates.
+Serena approved the deployed directory at `eab960dc`: “new dev room is done and I approve it needs to be marked as approved”. No game integration or new candidates are authorised by this approval.
 
 The directory build uses ImageMagick to extract the existing BRD-001 title
 panel. Run the full build first. The catalogue in directory.py incorporates
@@ -296,4 +297,4 @@ renderer. Keep the gate tests separate from mobile route simulation.
 Rollback by reverting this pass on lookdev-pbr to restore 35fb243c.
 A Winter tap timed out at 1× under software drawing. One retry at 0.5× with
 a longer timeout confirmed the snowy tree, selected season and Back with no
-page errors. Real iPhone motion and comfort remain unverified.
+page errors. Serena subsequently approved the Development Room on iPhone; no separate motion, memory or thermal measurements were supplied.
