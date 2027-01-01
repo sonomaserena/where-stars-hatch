@@ -1,0 +1,28 @@
+look          lowest -0.113..-0.105  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.058  paw in head 0.000  felt pulled 0.14
+belly         lowest -0.105..-0.097  belly -0.105  front paws  0.389.. 0.405  back  0.011.. 0.011  bud in head 0.000  paw in head 0.000  felt pulled 0.49
+walk          lowest -0.118..-0.078  belly  0.225  front paws -0.055..-0.036  back -0.075..-0.037  bud in head 0.150  paw in head 0.000  felt pulled 0.58
+stand         lowest -0.076..-0.076  belly  0.230  front paws -0.033..-0.033  back -0.036..-0.036  bud in head 0.138  paw in head 0.000  felt pulled 0.53
+nap           lowest -0.099..-0.099  belly -0.089  front paws -0.057..-0.057  back -0.099..-0.099  bud in head 0.158  paw in head 0.000  felt pulled 0.51
+stretch       lowest -0.131..-0.107  belly -0.131  front paws  0.025.. 0.796  back -0.008.. 0.011  bud in head 0.090  paw in head 0.000  felt pulled 0.37
+paw           lowest -0.119..-0.119  belly  0.139  front paws -0.063..-0.063  back -0.077..-0.077  bud in head 0.168  paw in head 0.000  felt pulled 0.57
+peek          lowest -0.113..-0.105  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.039  paw in head 0.000  felt pulled 0.18
+carry         lowest -0.089..-0.089  belly  0.506  front paws  1.068.. 1.081  back -0.048..-0.048  bud in head 0.000  paw in head 0.000  felt pulled 0.36
+sniff         lowest -0.097..-0.097  belly  0.114  front paws -0.064..-0.064  back -0.057..-0.057  bud in head 0.000  paw in head 0.000  felt pulled 0.52
+crouch        lowest -0.151..-0.151  belly  0.136  front paws -0.091..-0.091  back -0.107..-0.107  bud in head 0.138  paw in head 0.000  felt pulled 0.53
+bow           lowest -0.075..-0.075  belly  0.192  front paws -0.017..-0.017  back -0.036..-0.036  bud in head 0.259  paw in head 0.009  felt pulled 0.64
+side          lowest -0.082..-0.082  belly  0.391  front paws  0.432.. 0.432  back -0.082..-0.082  bud in head 0.017  paw in head 0.000  felt pulled 0.00
+back          lowest -0.119..-0.119  belly  0.460  front paws  1.187.. 1.187  back  0.555.. 0.555  bud in head 0.000  paw in head 0.000  felt pulled 0.00
+reach         lowest -0.109..-0.109  belly -0.109  front paws -0.036..-0.036  back -0.008..-0.008  bud in head 0.098  paw in head 0.000  felt pulled 0.66
+happy         lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.000  felt pulled 0.03
+delighted     lowest -0.076..-0.076  belly -0.076  front paws  0.066.. 0.066  back  0.032.. 0.032  bud in head 0.019  paw in head 0.000  felt pulled 0.06
+curious       lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.016  paw in head 0.000  felt pulled 0.03
+sleepy        lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.000  felt pulled 0.13
+surprised     lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.000  felt pulled 0.01
+content       lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.000  felt pulled 0.03
+affectionate  lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.005  paw in head 0.000  felt pulled 0.03
+mischievous   lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.000  felt pulled 0.03
+determined    lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.000  felt pulled 0.03
+bashful       lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.189  felt pulled 0.61
+confused      lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.109  paw in head 0.000  felt pulled 0.03
+proud         lowest -0.113..-0.113  belly -0.113  front paws  0.112.. 0.112  back -0.008..-0.008  bud in head 0.039  paw in head 0.000  felt pulled 0.23
+pouty         lowest -0.113..-0.113  belly -0.113  front paws  0.025.. 0.025  back -0.008..-0.008  bud in head 0.000  paw in head 0.000  felt pulled 0.03

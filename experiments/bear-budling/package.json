@@ -1,5 +1,5 @@
 {
-  "name": "felt-bear",
+  "name": "bear-budling-studio",
   "private": true,
   "type": "module",
   "dependencies": { "three": "0.188.0" }

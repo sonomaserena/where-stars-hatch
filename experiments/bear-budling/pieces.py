@@ -116,20 +116,20 @@ def onpalm(xz): o=np.c_[xz[:,0],np.full(len(xz),-1.),xz[:,1]]; l,i,_=AT.ray.inte
 for i,(x,z,rx,rz) in enumerate(PBEAN):
     b,q=cube(5); xz=V(x,z)+b[:,[0,2]]*V(rx,rz); y=onpalm(xz); y=np.where(np.isnan(y),np.nanmean(y),y); keep(f'palm{i}L',np.c_[xz[:,0],y+np.sign(b[:,1])*np.abs(b[:,1])**.8*.022-.002,xz[:,1]],q,np.zeros(len(b),bool))
 # one pair of folded buds: a sewn leaf, blunt at the hinge and pointed at the tip, lying close across his upper back. x runs out from the hinge
-BUD=dict(at=V(.135,1.105,-.700),L=.80,W=.235,T=.082)
+BUD=dict(at=V(.19,1.115,-.715),L=1.02,W=.295,T=.085,K=.70)      # K: how far it curls forward round his shoulder by its tip
 def leaf(n=16,m=14):
     v=[];f=[]
     for sd in(1,-1):
         o=len(v)
         for i in range(n+1):
-            s=i/n; w=BUD['W']*(np.sin(np.pi*min(1,s**.86))**.78 if 0<s<1 else 0)+.012
-            for j in range(m+1): y=-1+2*j/m; v.append((s*BUD['L'],y*w-.03*np.sin(np.pi*s),sd*BUD['T']*(max(0,1-y*y)**.55)*min(1,(w/BUD['W'])**.6)))
+            s=i/n; w=BUD['W']*(np.sin(np.pi*min(1,s**.86))**.62 if 0<s<1 else 0)+.012
+            for j in range(m+1): y=-1+2*j/m; a=s*BUD['K']; h=sd*BUD['T']*(max(0,1-y*y)**.55)*min(1,(w/BUD['W'])**.6); R_=BUD['L']/BUD['K']; v.append((R_*np.sin(a)+h*np.sin(a),y*w,-R_*(1-np.cos(a))+h*np.cos(a)))
         for i in range(n):
             for j in range(m): a=o+i*(m+1)+j; g=[a,a+m+1,a+m+2,a+1]; f.append(g if sd>0 else g[::-1])
     return np.array(v,float),np.array(f)
 v,q=leaf(); keep('budflat',v,q,np.zeros(len(v),bool))
 # turned to follow the curve of his back: out, a little down, and a little forward at the tip. Its veined side looks back and out
-bx=nrm(V(.955,-.13,.23)); bz=nrm(V(.20,.10,-.97)); bz=nrm(bz-bx*(bx@bz)); by=np.cross(bz,bx); by*=1 if by[1]>0 else -1; BR=np.stack([bx,by,bz],1); w=BUD['at']+v@BR.T; det=np.linalg.det(BR); keep('budL',w,q if det>0 else q[:,::-1],np.zeros(len(v),bool))
+bx=nrm(V(.985,-.10,.10)); bz=nrm(V(.10,.12,-.98)); bz=nrm(bz-bx*(bx@bz)); by=np.cross(bz,bx); by*=1 if by[1]>0 else -1; BR=np.stack([bx,by,bz],1); w=BUD['at']+v@BR.T; det=np.linalg.det(BR); keep('budL',w,q if det>0 else q[:,::-1],np.zeros(len(v),bool))
 if __name__=='__main__':
     np.savez(H+'/work/pieces.npz',**{k+'_'+n:a for k,(v,q,h) in OUT.items() for n,a in(('v',v),('q',q),('h',h))})
     vs,fs,cs,o=[],[],[],0; pal=dict(head=(226,150,80),muzzle=(246,214,176),torso=(222,160,96),legL=(214,132,70),armL=(236,164,92),earL=(226,150,80),liningL=(200,110,80),tail=(246,222,186),nose=(110,60,34),budL=(168,140,205)); pal.update({f'palm{i}L':(226,120,90) for i in range(4)}); pal.update({f'bean{i}L':(226,120,90) for i in range(4)}); show=[k for k in OUT if k!='budflat']

@@ -1,0 +1,42 @@
+{
+  "family": "bear",
+  "path": "experiments/bear-budling/bear-budling.glb",
+  "review": "Check silhouette, intentional overlaps, openings, holds and secondary attachments visually.",
+  "sha256": "463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a",
+  "format": {
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "warningCodes": [],
+    "unsupported": []
+  },
+  "joints": 21,
+  "vertices": 25884,
+  "probes": 20,
+  "poses": {
+    "attachment": "nose",
+    "failures": [],
+    "warnings": [
+      "paw newPairs exceeds 2600",
+      "stretch extension exceeds 0.033",
+      "stretch newPairs exceeds 2600"
+    ],
+    "support": "hindFoot.R",
+    "height": 3.08378,
+    "openEdges": 96,
+    "paw": {
+      "attachmentError": 0,
+      "extension": 0.015674,
+      "split": 0,
+      "drift": 0,
+      "newPairs": 2970
+    },
+    "stretch": {
+      "attachmentError": 0,
+      "extension": 0.033983,
+      "split": 0,
+      "drift": 0,
+      "newPairs": 3864
+    }
+  }
+}

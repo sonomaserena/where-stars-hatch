@@ -7,7 +7,7 @@ from PIL import Image
 def run(jobs,dpr=1,w=720,h=1280,wear=None):
     r=[]
     with sync_playwright() as p:
-        b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); pg=b.new_page(viewport={'width':w,'height':h})
+        b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium' if os.path.exists('/opt/pw-browsers/chromium') else None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); pg=b.new_page(viewport={'width':w,'height':h})
         pg.on('console',lambda m:print('LOG',m.text[:1500]) if 'Driver' not in m.text else 0); pg.on('pageerror',lambda e:print('ERR',str(e)[:900]))
         if wear: pg.add_init_script('window.__WEAR='+json.dumps(wear))
         pg.goto(HERE + '/dist/test.html'); pg.wait_for_function('window.BEAR',timeout=60000); pg.evaluate(f'BEAR.size({w},{h},{dpr})')
