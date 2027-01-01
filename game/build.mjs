@@ -196,11 +196,11 @@ const r = await build({ plugins: [fetched], entryPoints: ['src/app/main.js'], bu
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
 const codeBytes = Buffer.from(r.outputFiles[0].contents);
 // each asset: inline as base85 text in the single page, or as its own gzip file beside the hosted page
-// The offline page has a 16 MiB ceiling. Store identical yarn images once, and
+// The offline page has a 16 MiB ceiling. Share identical images across the player body and hair, and
 // restore their exact bytes before the GLB reaches the loader.
 const images = new Set();
 function asset(key, bytes, meta, shuffled) {
-  if (!HOSTED && key.startsWith('player-hair-') && meta.name.endsWith('.glb')) {
+  if (!HOSTED && (key === 'resident-player-bare' || key.startsWith('player-hair-')) && meta.name.endsWith('.glb')) {
     const end = 20 + bytes.readUInt32LE(12);
     const glb = JSON.parse(bytes.subarray(20, end));
     meta.images = glb.images.map(image => {

@@ -4,6 +4,16 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.12 — Standalone packaging
+
+**To try.** From main `8532dc96`, the standalone page went from 16,777,171 to 15,912,391 bytes (864,825 free under 16 MiB). Build `game-5786076154`. The Fox and Bunny keep their current Budlings. Bear and Axolotl still use their larger Hatchlings offline. No new character work assigned.
+
+**Build learning.** Compare embedded images across GLBs before trimming content. The player body repeats three images already packed for hair (694,110 raw bytes). The standalone build now uses the hair image table for the body too. The existing loader inflates four image blocks when restoring the body, including one unique image. Check the reconstructed GLBs against their original hashes after any packing change. Hosted assets stay separate.
+
+**Baseline.** Base85 payloads alone included 4,204,800 bytes under `player-*`, 3,160,070 for Hatchlings, 2,585,350 for places, 2,315,970 for shared images, 2,088,615 for the body and 1,397,870 for code. The esbuild metafile still showed faraway and grove renderers (20,354 and 7,543 minified bytes before gzip). Their assets are hosted only. Leave shared code alone.
+
+**Verification.** Headless Chromium with the standalone HTML supplied locally and networking disabled started and returned matching SHA-256 for all 25 original assets and 12 image blocks via `window.__asset`. Hosted Chromium checked the body, buns, places and all four Budlings. All 259 hosted files under `a/` matched baseline. Phone timing and founder review remain unmeasured.
+
 ## 2.12 — The grown Axolotl
 
 **Accepted · January 1, 2027.** Serena approved the Axolotl Budling in the private studio on her iPhone at `e28db884`, then completed his six-step checklist in the private game at deployed main `f9254647`: “Axolotl budling is done and I did the checklist in test room so it can be removed”. Retire only **Test the grown Axolotl**; keep the scenario, steps and all permanent controls. 2.12 stays Partly built: after him come the Fox and the Bunny. No 2.20 or 2.21.
@@ -12,7 +22,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **What's new since the studio, for Serena's eye.** The studio showed him in one rose pink. Here he also wears his two people's colours, by the Hatchling's rule: the first through his coat, the second in his frills, fin and front. A plain tint turned sage and butter neon over his rose, so his shading turns with the colour, as the Hatchling's ruffles do. His cheeks stay his own. The gold crescents on his buds appear when the couple's charts stand opposite; the studio always showed them. When one Moon gives a crescent and the other gives petals, the petals sit a little higher and the small fourth one is left out, because it would lie under the moon ([pictures](../assets/axolotl-budling/evidence/garden-r01.jpg)).
 
-**If his file can't be fetched,** the larger Axolotl Hatchling stands in, the saved age stays Budling, and the next visit tries again. The single page always uses the stand-in: 16,777,171 bytes, **45 under the ceiling**. The next addition to the single page has to win back room first.
+**If his file can't be fetched,** the larger Axolotl Hatchling stands in, the saved age stays Budling, and the next visit tries again. The single page always uses the stand-in.
 
 **Budling games.** Pebble (he gathers it up in both paws, carries it over slowly, sets it down and opens his paws so it rolls to you), Hide and seek, Copycat and Somebody in the pond. When he's left standing he spreads his frills, and later looks back at his buds.
 
@@ -41,7 +51,7 @@ His two unworn fins are left out as he's dressed (6,800 to 13,000 triangles), an
 - Test getting up as well as lying down. A back leg flipped over in one frame until his feet went round with his hips.
 - For pictures, hide the player and use the dock path. It's the one clear place.
 
-**Next:** Axolotl acceptance is complete; keep all six historical checklist steps and repeatable controls. Before the next assigned family, remeasure and recover headroom in the 16 MiB fallback (the last qualified page had just 45 bytes spare). Use the approved Development Room's Characters section for new studio previews, and carry forward the measured palette, contact, transition and geometry lessons above. Fox and Bunny remain separate assignments; no 2.20/2.21 until all four families are accepted.
+**Next:** Axolotl acceptance is complete; keep all six historical checklist steps and repeatable controls. Use the approved Development Room's Characters section for new studio previews, and carry forward the measured palette, contact, transition and geometry lessons above. Fox and Bunny remain separate assignments; no 2.20/2.21 until all four families are accepted.
 
 ## 2.12 — The grown Bear
 
