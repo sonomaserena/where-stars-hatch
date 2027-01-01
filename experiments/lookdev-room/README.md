@@ -275,6 +275,9 @@ frames paused exercised controls and navigation. The owner subsequently approved
 **Fox: Accepted, January 1, 2027.** Serena tested the pinned Fox (`7ee1be4b`) on her iPhone and approves his
 appearance. That supersedes the saved studio's earlier review note. His game review is separate.
 
+**Bunny: Accepted, January 1, 2027.** Serena tested the pinned Bunny (`94f7f997`) on her iPhone and approves
+her. That supersedes the saved studio's earlier review note. Her game review is separate.
+
 ## Development Room · Accepted January 1, 2027
 
 Acceptance criteria from 35fb243c: five sections without a renderer, maps or

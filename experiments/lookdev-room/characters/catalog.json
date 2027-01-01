@@ -17,7 +17,7 @@
     "voice": "assets/hearthspeech/fox.mp3"
   },
   {
-    "id": "bunny", "name": "Bunny", "status": "Provisional",
+    "id": "bunny", "name": "Bunny", "status": "Accepted",
     "branch": "claude/gracious-ride-9nt9o9", "commit": "94f7f99790c1acfa89adeffbcd56e38e20d8ab04",
     "studio": "experiments/bunny-budling", "model": "bunny-budling.glb",
     "voice": "assets/hearthspeech/bunny.mp3"
