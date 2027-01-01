@@ -16,7 +16,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Fox
 
-**To try.** The Fox Budling (CH-34) is a provisional studio character in the private Development Room → Characters, waiting for Serena's iPhone approval. Built from main `7d34e45b`. No game file changed, and accepted Hatchlings, Bear and Axolotl are untouched. [Studio record](../experiments/fox-budling/README.md), [comparison](../assets/fox-budling/studio-comparison.jpg), [movement numbers](../assets/fox-budling/evidence/movement-check.txt).
+**To try.** The Fox Budling (CH-34) is a provisional studio character in the private Development Room → Characters, waiting for Serena's iPhone approval. Built from main `7d34e45b` on `claude/stoic-ramanujan-fr7f32`; the room pins `7ee1be4b` and was published from `lookdev-pbr` `418a41a8`. No game file changed, and accepted Hatchlings, Bear and Axolotl are untouched. [Studio record](../experiments/fox-budling/README.md), [comparison](../assets/fox-budling/studio-comparison.jpg), [movement numbers](../assets/fox-budling/evidence/movement-check.txt).
 
 **Decisions.** The old fox sculpt was rejected against CH-34. One authorized Meshy sculpt was made for 20 included credits (1,555 left) after a verified transfer into Blender; that authority is now used. Ruff and buds are built by hand, because the sculpt grew four buds and a solid ruff. Faces come from expressions r02 only.
 

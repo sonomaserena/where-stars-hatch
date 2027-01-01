@@ -8,7 +8,7 @@ The Marigold Ember fox a year on (CH-34), built for phase 2.12 from [packet 03](
 
 ## His page
 
-Development Room → Characters → Fox, behind the owner's key (D-200). It is published from a pinned commit through the catalogue on `lookdev-pbr`. He has no Worker or key of his own.
+Development Room → Characters → Fox, behind the owner's key (D-200). It is published from pinned commit `7ee1be4b` through the catalogue on `lookdev-pbr` (`418a41a8`, run 53154122643). Live, the room, this page and its script all refuse no key, a wrong key, a made-up guest link and a forged cookie. The room's own tests, with a stand-in key, show the owner gets in and a real guest link does not reach Characters. Opening the live page with the real key is Serena's to do; no agent holds it. He has no Worker or key of his own.
 
 ## How he was made
 
