@@ -1,0 +1,48 @@
+{
+ "id": "01a2d1ff-e9ac-727d-88ae-ac9d20e79cca",
+ "type": "multi-image-to-3d",
+ "what": "Bunny Budling (CH-28), whole body in the approved seated pose, lop ears hanging, folded buds at the nape, pom-pom",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 20,
+ "balance": {
+  "before": 1555,
+  "after": 1535
+ },
+ "date": "2027-01-01",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "topology": "triangle",
+  "target_polycount": 200000,
+  "source": "concept-art/companions/CH-28-turnaround-r01.png, cut by experiments/bunny-budling/cut_views.py",
+  "images": [
+   {
+    "file": "experiments/bunny-budling/views/front.png",
+    "sha256": "2aafbaccebf30a2df39f703ee42b2fac59263d93bc71daae1d47055ac69418d0"
+   },
+   {
+    "file": "experiments/bunny-budling/views/threequarter.png",
+    "sha256": "f025145250383439f76ac2c29a67b153612424434261075078e97fbf3daeb160"
+   },
+   {
+    "file": "experiments/bunny-budling/views/side.png",
+    "sha256": "17284d9d65dbd1cf757f32dd751ca8bb80f88732b55236867ee228d490f81e9a"
+   },
+   {
+    "file": "experiments/bunny-budling/views/back.png",
+    "sha256": "5586c67e88e9eb25cec172b2f94bf2a71ad397f7342a7b6b12c92b20cfdc0656"
+   }
+  ]
+ },
+ "output": {
+  "file": "assets/bunny-budling/meshy/01a2d1ff-e9ac/model.glb.xz",
+  "triangles": 200000,
+  "unpackedBytes": 8201596,
+  "unpackedSha256": "01059fe47a5c56e1fb0d478003fb9f00cc5aeeb4baf6f2b619b45e1b9521b210"
+ },
+ "transferCheck": "Before spending: the Fox's sculpt 01a2d195 was downloaded from Meshy, matched its recorded SHA-256 (4700496f...8c10c) and opened in Blender 4.3.2 here. The four views were then uploaded.",
+ "rights": "Made on Serena's Meshy Premium plan from her own approved art (research/meshy.md).",
+ "whyFresh": "The December sculpt 01a25d62 (16,000 triangles, from the older CH-28) has each ear solid with its cheek for the upper half of the head, four buds, and ears that hang narrower than r01. Kept unchanged in assets/budlings/bunny."
+}

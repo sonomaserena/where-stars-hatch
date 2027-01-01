@@ -14,6 +14,22 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Verification.** Headless Chromium with the standalone HTML supplied locally and networking disabled started and returned matching SHA-256 for all 25 original assets and 12 image blocks via `window.__asset`. Hosted Chromium checked the body, buns, places and all four Budlings. All 259 hosted files under `a/` matched baseline. Phone timing and founder review remain unmeasured.
 
+## 2.12 — The grown Bunny
+
+**To try.** The Bunny Budling (CH-28) is a provisional studio character for the private Development Room → Characters, waiting for Serena's iPhone approval. Built from main `6264d67f` on `claude/gracious-ride-9nt9o9`. No game file changed; the accepted Hatchlings, Bear, Axolotl and Fox are untouched. [Studio record](../experiments/bunny-budling/README.md), [comparison](../assets/bunny-budling/studio-comparison.jpg), [movement numbers](../assets/bunny-budling/evidence/movement-check.txt).
+
+**Decisions.** The old sculpt was rejected against CH-28: its ears are fused to its cheeks. One authorized Meshy sculpt was made for 20 included credits (1,535 left) after a verified transfer into Blender; that authority is now used. Ears, pom, longer tails and buds are built by hand. Faces come from expressions r01 only.
+
+**Remaining.** Serena's studio verdict. Only then: game integration, her Budling games, standalone weight (1,212,790 bytes spare before her) and her Test room checklist. Not tested: a real iPhone, its speed, or anything in the game.
+
+**Stop here** until she answers. No 2.20 or 2.21.
+
+### Build learning
+
+- **Hang long ears by gravity, after the pose.** Posing each ear by hand put them through cheeks and floor in the nap and loaf. One last step now lets each ear hang, keeps it off her cheek and lays it on the ground, so a pose only says what an ear does of its own accord. Observed in the studio. Reuse for anything long and soft that hangs from a moving head.
+- **Turn only while no paw is down.** Turning smoothly through the page's ring of hops would drag planted paws. Turning in the air alone keeps them within .002 (`slide.mjs`). Reuse when the hop meets the garden's curved ground.
+- **Listen for errors while pressing and patting.** A missing name froze the hop, and the pat still called the Fox's. Numbers and still pictures both looked fine; `phone.py` now pats her too. Reuse for any page grown from another character's.
+
 ## 2.12 — The grown Fox
 
 **Accepted · January 1, 2027.** Serena approved the Fox Budling in the private Development Room (`7ee1be4b`), then completed his six-step checklist in the private game at deployed main `3b337d5e`: “I had it fix it with the prompt you made and did the checklist in test room successfully. All approved”. This includes the D-201 correction. Retire only **Test the grown Fox**; retain its scenario, steps and permanent controls. 2.12 stays Partly built: only the Bunny remains, awaiting its own assignment. No 2.20 or 2.21.
