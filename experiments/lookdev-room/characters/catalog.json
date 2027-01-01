@@ -23,7 +23,7 @@
     "voice": "assets/hearthspeech/bunny.mp3"
   },
   {
-    "id": "carrying", "name": "Carrying them", "status": "Ready for review",
+    "id": "carrying", "name": "Carrying them", "status": "Accepted",
     "branch": "claude/sharp-pasteur-dtch0h", "commit": "a66dc2e2c6927f57fe8c2186de41362ee06d5dca",
     "studio": "experiments/carrying", "kit": "carrying"
   }

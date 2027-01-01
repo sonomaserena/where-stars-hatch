@@ -278,7 +278,7 @@ appearance. That supersedes the saved studio's earlier review note. His game rev
 **Bunny: Accepted, January 1, 2027.** Serena tested the pinned Bunny (`94f7f997`) on her iPhone and approves
 her. That supersedes the saved studio's earlier review note. Her game review is separate.
 
-**Carrying them: Ready for review, January 1, 2027.** The 2.16 pose studio, pinned at `a66dc2e2`. It is the player with the
+**Carrying them: Accepted in the pose studio, January 1, 2027.** Serena tested this in the Development Room and said “Claude is done with carrying them home and I approve after testing in dev room.” This is approval of the isolated poses only; later gameplay integration and actual Carry home remain unassigned. Published preview quality and limits are in the pinned studio README.  The 2.16 pose studio, pinned at `a66dc2e2`. It is the player with the
 four Hatchlings and Budlings, drawn with the game's own modules from the same commit, so `build.py` has a separate `carrying`
 adapter and the list has a heading for the player. It is not in the game. Roll back by removing its catalogue entry.
 
