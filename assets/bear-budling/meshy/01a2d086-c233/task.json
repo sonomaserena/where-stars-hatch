@@ -1,0 +1,31 @@
+{
+ "id": "01a2d086-c233-7181-9b26-a5ef4824fb1a",
+ "type": "multi-image-to-3d",
+ "what": "Bear Budling (CH-30), whole body in the approved seated pose",
+ "status": "SUCCEEDED",
+ "used": true,
+ "credits": 20,
+ "balance": {"before": 1615, "after": 1595},
+ "date": "2027-01-01",
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "topology": "triangle",
+  "target_polycount": 200000,
+  "source": "concept-art/companions/CH-30-turnaround-r01.png, cut by experiments/bear-budling/cut_views.py",
+  "images": [
+   {"file": "experiments/bear-budling/views/front.png", "sha256": "3c3405dc95fb368b5e861f6264c616d8a704ad4e7bf646d48fa75cfa5cd56be7"},
+   {"file": "experiments/bear-budling/views/threequarter.png", "sha256": "11231941777ea98adda7ebe284ab10e67800c5ffb963e98f26adf3943d077032"},
+   {"file": "experiments/bear-budling/views/side.png", "sha256": "5fea5324448ff589a91faa904a70364f6d9645d5275e5eb8c4d75d4e83839f0d"},
+   {"file": "experiments/bear-budling/views/back.png", "sha256": "11ce3707a7432de2b1f671984b792c22d6544d1f03f7038eb8fc67817bb8e394"}
+  ]
+ },
+ "output": {
+  "file": "assets/bear-budling/meshy/01a2d086-c233/model.glb.xz",
+  "triangles": 200000,
+  "unpackedBytes": 8159260,
+  "unpackedSha256": "220751959b2f455b20b995b1fe10d4ac472553204ca652515dce33162f0d3ed1"
+ },
+ "rights": "Made on Serena's Meshy Premium plan from her own approved art (research/meshy.md)."
+}
