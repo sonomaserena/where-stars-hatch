@@ -71,8 +71,9 @@ function show(f, dt) {
   doll.blink((S.clock + 1.9) % 5.1 < .15 ? 1 : 0);
 }
 function aim() {
-  const tall = 2.5 / S.zoom, wide = Math.max(1, .74 * canvas.clientHeight / canvas.clientWidth), dist = tall * wide / 2 / Math.tan(FOV * D / 2), a = S.yaw * D, p = S.pitch * D, y = S.y ?? .95 - .31 * Math.max(0, Math.min(1, (canvas.clientHeight / canvas.clientWidth - 1) * 1.4));
-  camera.setPosition(Math.sin(a) * Math.cos(p) * dist, y + Math.sin(p) * dist, Math.cos(a) * Math.cos(p) * dist + .1); camera.lookAt(S.x || 0, y, .1);
+  const big = S.who.startsWith('big-'), z = .1 + (big ? .25 : .15 * (1 - (S.last ? S.last.k : 0)));      // looks between the two of them while they're both on the ground
+  const tall = (big ? 2.85 : 2.5) / S.zoom, wide = Math.max(1, .74 * canvas.clientHeight / canvas.clientWidth), dist = tall * wide / 2 / Math.tan(FOV * D / 2), a = S.yaw * D, p = S.pitch * D, y = S.y ?? .95 - .31 * Math.max(0, Math.min(1, (canvas.clientHeight / canvas.clientWidth - 1) * 1.4));
+  camera.setPosition(Math.sin(a) * Math.cos(p) * dist, y + Math.sin(p) * dist, Math.cos(a) * Math.cos(p) * dist + z); camera.lookAt(S.x || 0, y, z);
 }
 // ---- the floor: a few soft marks that slide back under her as she walks, and her own small shadow ----
 const soft = (r, g, b, a) => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), q = x.createRadialGradient(64, 64, 4, 64, 64, 62); q.addColorStop(0, `rgba(${r},${g},${b},${a})`); q.addColorStop(.45, `rgba(${r},${g},${b},${a * .55})`); q.addColorStop(1, `rgba(${r},${g},${b},0)`); x.fillStyle = q; x.fillRect(0, 0, 128, 128); const t = new pc.Texture(app.graphicsDevice, { width: 128, height: 128, format: pc.PIXELFORMAT_RGBA8 }); t.setSource(c); const m = new pc.StandardMaterial(); m.useLighting = false; m.useFog = false; m.useTonemap = false; m.diffuse = new pc.Color(0, 0, 0); m.emissive = new pc.Color(1, 1, 1); m.emissiveMap = t; m.opacityMap = t; m.opacityMapChannel = 'a'; m.blendType = pc.BLEND_NORMAL; m.depthWrite = false; m.update(); return m; };
@@ -89,14 +90,14 @@ function solid(it) {                        // what her hair can lie against: hi
 }
 function draw(dt) {
   let f = play(DATA, S.who, clipOf(S.clip), S.t); if (S.was && S.mix < 1) { S.mix = Math.min(1, S.mix + dt / MIXED); f = blend(S.was, f, S.mix * S.mix * (3 - 2 * S.mix)); } S.last = f;
-  aim(); show(f, dt); floor(dt); doll.skin.step(); doll.patch?.step(); doll.sway?.(Math.max(dt, 1 / 120), S.still, f.k > .5 ? solid(little[S.who]) : []);
+  show(f, dt); aim(); floor(dt); doll.skin.step(); doll.patch?.step(); doll.sway?.(Math.max(dt, 1 / 120), S.still, f.k > .5 ? solid(little[S.who]) : []);
 }
 app.start(); app.autoRender = false;
 await Promise.all([dress(), friend(S.who)]); little[S.who].api.show(true);
 
 // ---- the page ----
 const NAMES = { bear: ['Bear', 'A sandbag, hugged to your chest'], fox: ['Fox', 'A scarf, draped round your neck'], bunny: ['Bunny', 'Her chin on your shoulder'], axolotl: ['Axolotl', 'Wet soap, in both hands'] };
-const fam = () => DATA.who[S.who].family, big = () => S.who.startsWith('big-'), press = (b, on) => b.setAttribute('aria-pressed', on);
+const fam = () => DATA.who[S.who].family, isBig = () => S.who.startsWith('big-'), press = (b, on) => b.setAttribute('aria-pressed', on);
 // The whole thing plays itself through, then waits. Choosing a moment stays there.
 const NEXT = { pickup: ['hold', 1e9], hold: ['walk', 4.4], walk: ['rest', 3.45], rest: ['putdown', 1.0] };
 function to(clip, story = false) {
@@ -110,18 +111,18 @@ function advance(dt) {
 }
 let said = '';
 function tell() {
-  const c = DATA.who[S.who].clips[S.clip]; let line = ''; for (const [t, words] of c.say) if (S.t >= t || c.loop) line = words; if (!S.on) line = big() ? 'Well. Look at you.' : 'Back on the ground. Tap Again, or Next animal.';
+  const c = DATA.who[S.who].clips[S.clip]; let line = ''; for (const [t, words] of c.say) if (S.t >= t || c.loop) line = words; if (!S.on) line = isBig() ? 'Well. Look at you.' : 'Back on the ground. Tap Again, or Next animal.';
   if (line !== said) $('say').textContent = said = line;
 }
-function chips() { const [n, what] = NAMES[fam()]; $('who').textContent = n; $('what').textContent = big() ? 'The day it’s too big' : what; for (const b of document.querySelectorAll('[data-p]')) press(b, b.dataset.p === (S.part === 'rest' ? 'hold' : S.part)); }
+function chips() { const [n, what] = NAMES[fam()]; $('who').textContent = n; $('what').textContent = isBig() ? 'The day it’s too big' : what; for (const b of document.querySelectorAll('[data-p]')) press(b, b.dataset.p === (S.part === 'rest' ? 'hold' : S.part)); }
 let asking = 0;
 async function choose(who, clip, story) {
   const my = ++asking; if (!little[who]) $('say').textContent = said = 'Fetching ' + NAMES[DATA.who[who].family][0] + '…';
   try { await friend(who); } catch { if (my === asking) $('say').textContent = said = 'That one didn’t arrive. Try again in a moment.'; return; }
   if (my !== asking) return; for (const id in little) little[id].api.show(id === who); S.who = who; S.last = null; to(clip, story); friend(IDS[(IDS.indexOf(fam()) + 1) % 4]).catch(() => {});
 }
-const again = () => to(big() ? 'try' : 'pickup', !big());
-$('again').onclick = again; $('next').onclick = () => { const id = IDS[(IDS.indexOf(fam()) + 1) % 4], at = S.part === 'rest' ? 'hold' : S.part; choose((big() ? 'big-' : '') + id, big() ? 'try' : S.story || !S.on ? 'pickup' : at, !big() && (S.story || !S.on)); };   // the next one, at the same moment, from the same side: that's the comparison
+const again = () => to(isBig() ? 'try' : 'pickup', !isBig());
+$('again').onclick = again; $('next').onclick = () => { const id = IDS[(IDS.indexOf(fam()) + 1) % 4], at = S.part === 'rest' ? 'hold' : S.part; choose((isBig() ? 'big-' : '') + id, isBig() ? 'try' : S.story || !S.on ? 'pickup' : at, !isBig() && (S.story || !S.on)); };   // the next one, at the same moment, from the same side: that's the comparison
 for (const b of document.querySelectorAll('[data-p]')) b.onclick = () => { const p = b.dataset.p, who = (p === 'try' ? 'big-' : '') + fam(); if (p === 'try') S.want = { yaw: 62, pitch: 5, zoom: 1 }; choose(who, p, false); };          // too big is seen from the side: from the front its own back hides it
 for (const b of document.querySelectorAll('[data-v]')) b.onclick = () => { const [y, p] = b.dataset.v.split(',').map(Number); S.want = { yaw: y, pitch: p, zoom: 1 }; };
 const flag = (id, get, set) => { const b = $(id); press(b, get()); b.onclick = () => { set(); press(b, get()); }; };
