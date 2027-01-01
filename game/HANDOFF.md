@@ -16,9 +16,9 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Bunny
 
-**Partly accepted · January 1, 2027.** Serena approved the Bunny Budling in the private Development Room on her iPhone (`94f7f997`; marked Accepted there, `lookdev-pbr` at `d1758984`). She then completed Test the grown Bunny on her iPhone (live build from `df36e0cf`, main at `17f455b4`). **Everything passed except how she travels**, which looked like walking and not like recognisable bunny hopping, unlike the Hatchling. Keep everything else as it is: her look, colours, tails, ears, resting poses, garden games, and changing between ages.
+**Partly accepted · January 1, 2027.** Serena approved the Bunny Budling in the private Development Room on her iPhone (`94f7f997`; marked Accepted there, `lookdev-pbr` at `d1758984`). She then completed Test the grown Bunny on her iPhone (live build from `df36e0cd`, main at `17f455b4`). **Everything passed except how she travels**, which looked like walking and not like recognisable bunny hopping, unlike the Hatchling. Keep everything else as it is: her look, colours, tails, ears, resting poses, garden games, and changing between ages.
 
-**To try: her hop only.** Test room → **Test the grown Bunny**, three steps: walk and run, turn and stop, and the same beside the Hatchling. The six steps she completed are kept, retired, as `bunny-budling-first`. 2.12 stays Partly built. No 2.20 or 2.21.
+**To try: her hop only**, live privately from main `d572d7db` (run 53180965113; the gate still answers 404 without the key). Test room → **Test the grown Bunny**, three steps: walk and run, turn and stop, and the same beside the Hatchling. The six steps she completed are kept, retired, as `bunny-budling-first`. 2.12 stays Partly built. No 2.20 or 2.21.
 
 **Why it looked like walking.** The faster she went, the quicker and flatter her hops got. Measured on both models in the garden's own poses, at a walk of 1.4 m/s:
 
@@ -59,6 +59,8 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 **Evidence.** Headless Chromium on the hosted build: three pairs of colours and three tails in Look Closer, hop, turn, tall step, pebble, stretch, ears, loaf, look back, nap, Hatchling and back, the other three Budlings and back, a blocked download, and the single page with the network off. The nap was looked at again after the lawn fix. No page errors apart from the blocked file. **Not tested:** a real iPhone, its speed, heat or memory; overnight growth; dusk light out in the garden (Look Closer keeps its own light).
 
 **Stop here** until she answers about the hop. If she approves, record it, retire only **Test the grown Bunny**, and close 2.12 if nothing else is open in its row.
+
+**Pass-off prompt, once Serena has looked:** "Where Stars Hatch 2.12, Bunny Budling only, from current main. Serena tried the corrected hop on her iPhone: [her words]. Read AGENTS.md, the grown Bunny in game/HANDOFF.md and D-201. If she approves, record it, retire only Test the grown Bunny, keep its steps and comparisons, and close 2.12 if nothing else in its row is open. If not, change only what she names in `pace` and `bound`, measured beside the Hatchling. Don't touch her look, the other families or the games. No 2.20 or 2.21. Stop there."
 
 ### Build learning
 
