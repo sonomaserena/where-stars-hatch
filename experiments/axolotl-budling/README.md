@@ -2,7 +2,7 @@
 
 The Pond Blossom axolotl a year on (CH-32), built for phase 2.12 from [packet 02](../../design/build-packets/2.12-02-axolotl-budling.md), following the accepted [Bear](../bear-budling/README.md).
 
-**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private studio on her iPhone at `e28db884`: “I tested the private studio on my iPhone and approve him.” That covers his sculpt, fitted face, six frills, two closed buds, three fins, sleep poses and movements; keep all of them. His look and play in the garden are a separate check.
+**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private studio on her iPhone at `e28db884`: “I tested the private studio on my iPhone and approve him.” That covers his sculpt, fitted face, six frills, two closed buds, three fins, sleep poses and movements; keep all of them. His look and play in the garden are a separate check: he's in the private game, **to try** ([handoff](../../game/HANDOFF.md#212--the-grown-axolotl)).
 
 ![The approved sheet, the corrected views, and this axolotl](../../assets/axolotl-budling/studio-comparison.jpg)
 

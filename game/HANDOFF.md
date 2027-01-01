@@ -4,6 +4,45 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.12 — The grown Axolotl
+
+**To try · January 1, 2027.** Serena approved the Axolotl Budling in the private studio on her iPhone at `e28db884`, and he's now in the private game. She hasn't seen him there yet. Test room → **Test the grown Axolotl** (six steps). 2.12 stays Partly built: after him come the Fox and the Bunny. No 2.20 or 2.21.
+
+**How he's put together.** `assets/budlings/budling-axolotl.glb` is the studio's file, unchanged. `src/core/budling-axolotl.js` dresses him, `src/core/budling-axolotl-pose.js` moves him, and `src/render/budling-axolotl.js` is his cloth. His cloth and movements come from his own studio, not from the Bear's. A test compares every pose, step and face with the studio's numbers, with each of his three fins. His buds ride the patch of felt they're sewn to (`SEAT`), so they stay on when he curls up. The four Hatchlings and the Bear came out identical by fingerprint. No save changes: age, charts and genetics are read as before, and his voice is the existing Hearthspeech.
+
+**What's new since the studio, for Serena's eye.** The studio showed him in one rose pink. Here he also wears his two people's colours, by the Hatchling's rule: the first through his coat, the second in his frills, fin and front. A plain tint turned sage and butter neon over his rose, so his shading turns with the colour, as the Hatchling's ruffles do. His cheeks stay his own. The gold crescents on his buds appear when the couple's charts stand opposite; the studio always showed them. When one Moon gives a crescent and the other gives petals, the petals sit a little higher and the small fourth one is left out, because it would lie under the moon ([pictures](../assets/axolotl-budling/evidence/garden-r01.jpg)).
+
+**If his file can't be fetched,** the larger Axolotl Hatchling stands in, the saved age stays Budling, and the next visit tries again. The single page always uses the stand-in: 16,777,171 bytes, **45 under the ceiling**. The next addition to the single page has to win back room first.
+
+**Grown games.** Pebble (he gathers it up in both paws, carries it over slowly, sets it down and opens his paws so it rolls to you), Hide and seek, Copycat and Somebody in the pond. When he's left standing he spreads his frills, and later looks back at his buds.
+
+**Measured on his skinned body.** Planted paws drift less than .026 m from .14 to 2.3 m/s. His paws press .034 m into the pebble's edge, the same as in the studio. Between any two movements nothing turns more than .5 radians in a frame or travels more than .115 m. Buds never touch his head. Fin and frills press no deeper than in the approved poses, except that the fin brushes a hind leg by up to .086 m as he lies down (.075 in the approved ones).
+
+| Drawn, or spent | Axolotl Hatchling | Bear | Axolotl |
+| --- | ---: | ---: | ---: |
+| Felt, triangles | 34,500 | 51,008 | 77,112 |
+| Cords and stitches, triangles | 18,528 | 35,448 | 47,360 |
+| Loose fibres | 34,000 | 24,500 | 30,000 |
+| All of it on screen, triangles | 132,576 | 193,546 | 194,544 |
+| On the graphics card | 3.4 MB | 4.1 MB | 5.1 MB |
+| Download | 1.05 MB | 1.54 MB | 2.61 MB |
+| Getting him ready, in Node | .22 s | .21 s | .26 s |
+| Working out a walking pose | .013 ms | .019 ms | .071 ms |
+
+His two unworn fins are left out as he's dressed (6,800 to 13,000 triangles), and his cords have about 18% fewer triangles while staying within half a millimetre of the approved line. Nothing else was thinned. Frame times here came from a software renderer and can't tell the three apart, so they say nothing about a phone.
+
+**Not supported, and left out on purpose:** a hop (so no Tall step, and he beams where the Hatchling jumps), free swimming, the pat after the pebble, and climbing out of the water. Paddling is only in the Test room, in one place by the dock. He goes up to a seat by the lift every companion shares. Rug play stays with Hatchlings.
+
+**Evidence.** Hosted pass in headless Chromium: loading, three fins, four colours, dusk, faces, a nap, paddling, the pebble, the other three games started and finished, Hatchling and back, and a blocked download, with no page errors. Several sets of pictures were retaken because of a signpost, a bush and a jumper. **Not checked:** iPhone frame rate, heat or memory; growing up overnight with the real file.
+
+### Build learning
+
+- A tint multiplied over painted rose goes neon in green and yellow. Turn the shading to the new colour and keep only its light and dark.
+- Test getting up as well as lying down. A back leg flipped over in one frame until his feet went round with his hips.
+- For pictures, hide the player and use the dock path. It's the one clear place.
+
+**Next:** Serena's iPhone review of the six steps. If she approves, record her words, retire only this checklist, and set `looks.json` to `matches`. If she wants a studio change, use the Development Room's Characters section. Don't start the Fox or the Bunny.
+
 ## 2.12 — The grown Bear
 
 **Accepted · January 1, 2027.** Serena approved the Bear Budling in the studio on her iPhone, then completed Test the grown Bear in the hosted private game (deployed main `c74f64f2`), with softer dye flecks. Her words: “I tested the bear budling in test room checklist and I approve remove the checklist”. 2.12 stays Partly built: the Axolotl, Fox and Bunny still need their own felt Budlings and grown games. No 2.20 or 2.21.

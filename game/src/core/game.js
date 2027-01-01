@@ -251,7 +251,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
   const games = typeof HOST === 'undefined' || HOST === 'web' ?
     gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family,grown}) : null;
-  const plays = () => garden.hatched && (!grown() || garden.hatched.family === 'bear');   // the bear goes on playing once he's grown (2.12)
+  const plays = () => garden.hatched && (!grown() || ['bear', 'axolotl'].includes(garden.hatched.family));   // the bear and the axolotl go on playing once they're grown (2.12)
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
   /** Sat down. Only "Stand up" gets you off a bench (D-106), so a tap that would mean walking somewhere does nothing. */
   const settled = () => player.mode === 'sitting';
@@ -562,8 +562,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (garden.charts && garden.hatched) emit('pet');   // the app offers a closer look at what the charts gave it
   }
 
-  // Only the bear and fox already had contextual faces beyond Hatchling.
-  const hasFeelings = family => FEELS.includes(family) && (!grown() || family === 'bear' || family === 'fox');
+  const hasFeelings = family => FEELS.includes(family) && (!grown() || family !== 'bunny');   // the bunny's wait for a grown face of her own
 
   // ---------- admiring it (founder, December 9, 2026) ----------
   // From the card that tapping it brings up: it sits up tall, turns slowly round for you, looks back with
@@ -1872,7 +1871,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       H.feeling = play?.face || (hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
         croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null);
       H.paw = play?.pat != null ? play.pat : !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
-      if (typeof HOST === 'undefined' || HOST === 'web') H.peek = bear && grown() && stood > 24 && (stood - 24) % 40 < 6.4 ? (stood - 24) % 40 : null;   // grown, he looks back over his shoulder at his own two buds
+      if (typeof HOST === 'undefined' || HOST === 'web') {   // grown, he looks back over his shoulder at his own two buds; and the axolotl, before that, spreads his frills
+        const newt = garden.hatched?.family === 'axolotl' && grown(), look = (stood - 24) % 40; H.peek = (bear && grown() || newt) && stood > 24 && look < (newt ? 7 : 6.4) ? look : null; H.flare = newt && stood > 6 && stood < 10.6 ? stood - 6 : null;
+      }
       H.lounge = bear && H.peek == null && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
       // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your
       // fingers he's after, the wiggle is over and he's already leaping (2.05 seconds in: LEAP in felt-fox.js)

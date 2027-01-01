@@ -21,7 +21,8 @@ const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).path
   bear: '060b7bd81dfd4d87b7af1cd445ab7a36eef006d838f39419cd79709bccd94911', axolotl: '04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d' } };
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
-  ...(HOSTED ? { bear: '463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a' } : {}),   // the single page has no room for him, so his Hatchling stands in there
+  ...(HOSTED ? { bear: '463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a',
+    axolotl: 'a5d978b1937c5c8f61f6e643bfd7a947094eb1b13ef86c7ba35a92529a9df6ce' } : {}),   // the single page has no room for the felt ones, so their Hatchlings stand in there
   fox: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997', bunny: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3' } };
 // recorded ambience (D-057, D-058): real field recordings prepared in the Sound Conservatory. Hosted build only:
 // the private single page has no room left under its 16 MiB limit, and the game stays quiet without them.
@@ -189,7 +190,7 @@ const end = id => `<i id="${id}-end" hidden></i>`;
 const worker = async name => HOSTED ? (await build({ entryPoints: ['src/app/' + name + '-worker.js'], bundle: true,
   minify: true, format: 'iife', write: false, target: ['safari16'] })).outputFiles[0].text : '';
 // what only the hosted game carries leaves the single page altogether, once nothing there asks for it
-const fetched = { name: 'fetched', setup(b) { b.onResolve({ filter: /\/budling-bear\.js$/ }, a => ({ path: join(a.resolveDir, a.path), sideEffects: false })); } };
+const fetched = { name: 'fetched', setup(b) { b.onResolve({ filter: /\/budling-(bear|axolotl|axolotl-pose)\.js$/ }, a => ({ path: join(a.resolveDir, a.path), sideEffects: false })); } };
 const r = await build({ plugins: [fetched], entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
   target: ['safari16'], legalComments: 'eof', define: { LANDSCAPE_WORKER: JSON.stringify(await worker('landscape')), FIBRES_WORKER: JSON.stringify(await worker('fibres')), HEARTHSPEECH: JSON.stringify(hearthspeech), BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });

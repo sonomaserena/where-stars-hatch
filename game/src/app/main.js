@@ -521,6 +521,7 @@ function showCreature({ c, prep, b, family }, keepOld = false, look = lookNow())
   if (HOST === 'web') { parts.grip = prep.grip ? R.node(null) : null; if (prep.grip) c.attach(prep.grip.bone, parts.grip, prep.grip.p); }   // where something he carries rests
   if (prep.hold) { const n = parts.mouthApple = R.node(appleMesh(), 'prop'); c.attach(prep.hold.bone, n, prep.hold.p); n.local(null, null, [1.4, 1.4, 1.4]); n.show(false); }
   Object.assign(parts, { creature: c, creatureEyes: eyes, creatureMouths: mouths, creatureFamily: family, creatureStage: prep.stage, creatureBones: prep.bones, creatureTail: prep.tail });
+  if (HOST === 'web') parts.creatureRides = modelFor(family, prep.stage).spec.rides;
   creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
   R.stage.include(c);
   if (!keepOld) old?.entity.destroy();
@@ -531,7 +532,7 @@ function showCreature({ c, prep, b, family }, keepOld = false, look = lookNow())
 // own little one comes back the moment the stage closes.
 // follow-through for the frills, one for the evening and one for Look Closer, so moving between them isn't a turn
 const trails = { world: makeTrail(), spot: makeTrail() };
-const CREATURE_KEYS = ['creature', 'creatureEyes', 'creatureFamily', 'creatureStage', 'creatureBones', 'creatureTail', 'buds', 'mouthApple', 'grip'];
+const CREATURE_KEYS = ['creature', 'creatureEyes', 'creatureFamily', 'creatureStage', 'creatureBones', 'creatureTail', 'creatureRides', 'buds', 'mouthApple', 'grip'];
 async function previewBudling(fam) {
   if (spot.open || spot.preview || !parts.creature) return;
   let ready;
@@ -918,15 +919,18 @@ function draw(f, dt = 1 / 60) {
   if (!away) { drawOpening(f); drawOrchard(f); drawHome(f); }
   if (P.creature) {
     // the bunny's hop, the bear's step and the fox's trot are their own, so they start from the ground instead of the small lift the others bob along on
-    P.creature.set(P.creatureBones.hops && H.bounce && !reduced() ? v.sub(H.pos, v.mul(v.norm(H.pos), H.bounce)) : H.pos, HOST === 'web' && P.creatureBones.planted ? H.level : H.quat, hs);
+    const wading = HOST === 'web' && P.creatureBones.felt === 'budling-axolotl' && TRY?.move === 'paddle' && !indoors && !H.hidden && afloat(f.player.pos);
+    if (wading) P.creature.set(...wading, hs);
+    else P.creature.set(P.creatureBones.hops && H.bounce && !reduced() ? v.sub(H.pos, v.mul(v.norm(H.pos), H.bounce)) : H.pos, HOST === 'web' && P.creatureBones.planted ? H.level : H.quat, hs);
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, nod: H.nod } : {}), expression: H.feeling || undefined, ...chosen(H.t) });
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
     if (HOST === 'web' && P.playStone && P.grip && pose.held > 0) {   // from the grass into his paws, and back
+      if (pose.stone) P.grip.local(v.mul(pose.stone, 1 / P.creatureRides));   // the axolotl's pose says where it is
       const at = P.grip.entity.getPosition(), up = v.norm(H.pos);
       P.playStone.set(v.lerp(P.stoneAt[0], v.sub([at.x, at.y, at.z], v.mul(up, 0.15 * 0.23)), pose.held), H.level);
     }
@@ -1179,10 +1183,12 @@ function birdTry(t) {
   if (!g) return { act: { face: c } };
   const at = birdHeld?.[1] ?? t % (g.seconds + 2); return { act: at < g.seconds ? { gesture: c, t: at } : null };
 }
+// The test room can set the grown axolotl down in the pond to paddle where he is, while you're near enough to watch. It's only for looking: in the garden he stays ashore
+const afloat = near => { const n = DOCK.at(-0.1, -2.05); return dist(v.norm(near), n) < 9 && [v.mul(n, RADIUS + 0.046), basisQuat(n, tangent(v.sub(DOCK.at(1.5, 1.2), n), n))]; };
 // a feeling or a move chosen in the test room, held or played over and over
 function chosen(t) {
   if (!TRY) return null;
-  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' || TRY.move === 'carry' ? true : TRY.move === 'peek' || TRY.move === 'pounce' || TRY.move === 'swish' ? t % 8 - 1 : t % 6 - 1 } : {}) };
+  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move && TRY.move !== 'paddle' ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : TRY.move === 'lounge' || TRY.move === 'carry' ? true : TRY.move === 'peek' || TRY.move === 'flare' || TRY.move === 'pounce' || TRY.move === 'swish' ? t % 8 - 1 : t % 6 - 1 } : {}) };
 }
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser(who = '') {

@@ -7,6 +7,17 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'axolotl-budling', title: 'The grown Axolotl', tab: 'Animals',
+  start: cleanChoices({ family: 'axolotl', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause', coatA: 'water', coatB: 'earth' }),
+  steps: [
+    { title: 'Go close. Is this the Axolotl you approved? Look at his face, six frills, two lily buds and the cord along his fin.', patch: {}, view: 'Animal' },
+    { title: 'Peach and butter yellow, at dusk, with the curled fin. Still soft? Then try the other fins under Tail.', patch: { light: 'dusk', coatA: 'fire', coatB: 'air', tail: 'curl' }, view: 'Animal' },
+    { title: 'Walk, run, turn and stop. Do his paws stay where he puts them? Does his fin trail without catching his legs?', patch: { light: 'afternoon', tail: 'sweep' }, place: 'hill', play: true },
+    { title: 'Choose Pebble below and stand still. Does it rest between both paws, up and down again? Then try the other three games.', patch: {}, place: 'dock' },
+    { title: 'Now he paddles, by the dock. Does he float? He only does this here for now.', patch: { move: 'paddle' }, place: 'dock' },
+    { title: 'Under Age, go back to Hatchling, then Budling. Does each one come back as you left it?', patch: { move: '' } },
+  ],
+}, {
   id: 'bear-budling', title: 'The grown Bear', tab: 'Animals', retired: true,
   start: cleanChoices({ family: 'bear', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause' }),
   steps: [

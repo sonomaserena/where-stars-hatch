@@ -69,7 +69,7 @@ For known contacts append a JSON file path, e.g. `[{"pose":"paw","vertices":[12,
 
 ### From an approved studio to the garden
 
-Learned on the Bear Budling, January 1, 2027, for the three families still to come (Axolotl, Fox, Bunny). It adds to their own kits and doesn't authorise starting one. The working example is `game/src/core/budling-bear.js`, `game/src/render/budling-bear.js` and `game/test/budling-bear.test.js`.
+Learned on the Bear Budling, January 1, 2027, and again on the Axolotl, for the families still to come. It adds to their own kits and doesn't authorise starting one. The working example is `game/src/core/budling-bear.js`, `game/src/render/budling-bear.js` and `game/test/budling-bear.test.js`.
 
 **Bring these in the kit,** because the garden needs all of them: the model and its SHA-256; its floor, top and height in metres; the eye, cheek, mouth and nose points; where wool grows and where it's cropped; one pose file with no page code in it; and a plain list of what this animal can't do yet.
 
@@ -86,7 +86,9 @@ Learned on the Bear Budling, January 1, 2027, for the three families still to co
 - *Something carried* has to be fitted to the skinned paws with the real prop, then measured standing and walking.
 - *Going from fast to slow* shows faults that neither pace shows alone. Test every movement into every other, frame by frame.
 - *The Hatchling's play leans and hops with its whole body.* A bigger animal sinks its paws that way. Let its head do the leaning, have it step round to turn, and leave out a game it has no movement for.
-- *Pictures:* wake the animal, start a game to put it on open ground, and check what stands between it and the camera before taking a whole set.
+- *Dye over a painted colour* goes neon in green and yellow. Turn the shading to the new colour and keep its light and dark (`turned` in `budling-axolotl.js`).
+- *Getting up* needs testing as much as lying down. When the hips swing right round, the back feet have to go with them.
+- *Pictures:* hide the player, wake the animal, start a game to put it on open ground, and check what stands between it and the camera before taking a whole set.
 
 ### Bounded qualification before wider reuse
 

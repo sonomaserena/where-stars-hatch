@@ -279,11 +279,12 @@ test('the tail comes round after the turn, base first, and settles', () => {
 test('every family and budling follows with its tail and blinks; reduced motion does neither', () => {
   const trail = { root: 0, tip: 0, tail: -0.2, tailTip: -0.3, eyes: 0.12 };
   for (const { bones: B } of [...Object.values(FAMILIES), ...Object.values(BUDLINGS)]) {
+    const round = B.felt === 'budling-axolotl';   // he sits with his long fin laid round his side, as Serena approved it, so it rests well off centre
     const p = creaturePose(B, { t: 2, eyes: 1, trail }), base = creaturePose(B, { t: 2, eyes: 1 }), still = creaturePose(B, { t: 2, eyes: 1, reduced: true, trail });   // (at one second the bear is blinking by himself)
     const along = B.tail.reduce((a, b) => a + p.turns[b][1] - base.turns[b][1], 0);
     assert.ok(Math.abs(along + 0.3) < 1e-9, B.tail[0] + ' ' + along);
     assert.ok(p.eyes < 0.2 && base.eyes > 0.9 && still.eyes > 0.9);
-    const quiet = creaturePose(B, { t: 7, eyes: 1, reduced: true }); for (const b of B.tail) { assert.equal(still.turns[b][1], quiet.turns[b][1], b); assert.ok(Math.abs(still.turns[b][1]) < 0.05, b); }   // (the fox's rests a hair off centre)
+    const quiet = creaturePose(B, { t: 7, eyes: 1, reduced: true }); for (const b of B.tail) { assert.equal(still.turns[b][1], quiet.turns[b][1], b); assert.ok(round || Math.abs(still.turns[b][1]) < 0.05, b); }   // (the fox's rests a hair off centre)
   }
 });
 test("a hatchling's two eyes match, turned out along its cheeks and close to the felt", () => {

@@ -138,7 +138,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     const hop = to=>{
       h.jump={t:0,from:h.w.n,to,h0:h.lift,h1:groundLift(to),face:toward(h.w,to),mode:'play',arc:reduced?0:0.23*flair};
     };
-    const big=grown(), ahead=()=>offset(h.w.n,h.w.f,0.34);
+    const big=grown(), webbed=(typeof HOST === 'undefined' || HOST === 'web') && big && family()==='axolotl', ahead=()=>offset(h.w.n,h.w.f,webbed?0.305:0.34);   // as far out as their own paws close on it
     // big paws step round; they don't spin where they are
     const round = n=>{ if (face(n)>(big?0.1:0) && big) h.speed=0.32; };
     h.speed=0; h.hop=0; h.lift=groundLift(h.w.n);
@@ -179,16 +179,16 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
       if (g.phase==='lift') {
         g.at??=ahead(); g.carry=g.t>0.45;
         pose('curious');
-        if (g.t>1.9) beat('bring');
+        if (g.t>(webbed?3.2:1.9)) beat('bring');
       } else if (g.phase==='bring') {
         pose('happy'); g.at=ahead();
         if (face(to)>0.12) h.speed=0.2;
-        else step(to,0.26,dt);
+        else step(to,webbed?0.2:0.26,dt);
         if (dist(h.w.n,to)<0.05) beat('lower');
       } else {
         face(p.w.n); g.at=ahead(); g.carry=g.t<0.35;
         pose('determined');
-        if (g.t>1.8) { g.nose=g.at; g.toes=offset(p.w.n,toward(p.w,h.w.n),0.33); beat('nose','Down it goes. One little pat.'); }
+        if (g.t>(webbed?2.55:1.8)) { g.nose=g.at; g.toes=offset(p.w.n,toward(p.w,h.w.n),0.33); beat('nose',webbed?'Down it goes. Two paws open.':'Down it goes. One little pat.'); }
       }
       if (g.at) g.stone={n:g.at,spin:0};
     } else if (g.kind==='stone') {
@@ -198,8 +198,8 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
       g.stone={n:between(g.nose,g.toes,k),spin:reduced?0:k*10};
       if (g.phase==='nose') {
         pose('curious',0.52*clamp((g.t-0.36)*2,0,1));
-        g.pat=big?g.t:null;
-        if (g.t>(big?0.82:1.1)) { g.patted=g.t; beat('roll'); }
+        g.pat=big && !webbed?g.t:null;
+        if (g.t>(webbed?0.3:big?0.82:1.1)) { g.patted=g.t; beat('roll'); }
       } else if (returning) {
         pose(g.t<1?'surprised':'delighted',g.t<1?0.22:-0.12,0,0.2);
         if (g.t>2.6) stop();
@@ -207,7 +207,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
         pose('bashful',0.23,-0.14,-0.2);
         if (g.t>2.1) stop();
       } else {
-        pose('happy',g.t<0.55?0.32:-0.19); g.pat=big && g.t<1.7?g.patted+g.t:null;
+        pose('happy',g.t<0.55?0.32:-0.19); g.pat=big && !webbed && g.t<1.7?g.patted+g.t:null;
         if (g.t>4.7) beat('shy','A shy little smile.');
       }
     } else if (g.kind==='copy') {
