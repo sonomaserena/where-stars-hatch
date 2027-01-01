@@ -113,6 +113,7 @@ The first count is commits outside pre-audit main; the second is branch-changed 
 | `claude/pensive-mendel-68b64y` | (tip equals main) | 0 / 0 | 2.18: fade, shaved head and five dyes (D-177), December 29, 2026; session branch required by the Claude Code cloud environment | Closed. Fast-forwarded into `main` with Serena's OK, December 29, 2026. The branch holds nothing main lacks. Retain until cleanup is authorized. |
 | `claude/affectionate-pascal-mkviiv` | `76c714795b48fe2f744dfc0b87bfc6ddc71d0a2e` | 0 / 0 | 2.17 B | Integrated on main. Retain pending cleanup authority. |
 | `claude/busy-franklin-ve11mg` | `02f9c3f0194ce629afe2222ce061749cc2d31e24` | 0 / 0 | 2.17 deployment notes | Integrated on main. Retain pending cleanup authority. |
+| `checkpoint/ch01-winter-fit` | `d6601a2c80ec91b90773d2b01d2cc549b1be1e86` | Unfinished | 2.14 B fitted winter headwear checkpoint, Codex → Claude; from main `6ef187bd` | Preserve outside main. Five right earflap tie-to-raised-sleeve collisions remain after one correction; asset record and reproduction on branch at work tip `3cecf2fe0149e50a5cd7e928e889b6c4f8fe7565`. No deployment or phone test. |
 
 ## Ongoing ownership
 
