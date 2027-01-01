@@ -126,8 +126,8 @@ def leafgrid(n,m,half,long,mid,thick,ruffle=None):
     for a,b_ in zip(rim,rim[1:]+rim[:1]): f.append([b_,a,a+o,b_+o])
     st=np.stack([S_,T_],-1).reshape(-1,2); return v,np.array(f),np.r_[st,st]
 def scal(u,n,a): return a*(np.abs(np.sin(np.pi*n*u))**.55-.55)        # soft scallops: round bellies, short nips
-def frill(k,wide,nsc,amp):
-    p=SS[LAB==NM.index(k)]; c=p.mean(0); d=np.linalg.svd(p-c,full_matrices=False)[2]; X=d[0]*np.sign(d[0]@(c-V(.5,2,0))); N=d[2]*np.sign(d[2][2]); U=np.cross(N,X); F=np.stack([X,U,N],1); l=(p-c)@F; x0,x1=l[:,0].min()-.26,l[:,0].max()+.05; L=x1-x0
+def frill(k,wide,nsc,amp,turn=0.):      # turn: how far the petal's face is turned outward round its own length, so it shows from his side as well as his front
+    p=SS[LAB==NM.index(k)]; c=p.mean(0); d=np.linalg.svd(p-c,full_matrices=False)[2]; X=d[0]*np.sign(d[0]@(c-V(.5,2,0))); N=d[2]*np.sign(d[2][2]); U=np.cross(N,X); F=np.stack([X,U,N],1); l=(p-c)@F; g_=(1 if (np.cos(turn)*N+np.sin(turn)*U)[0]>N[0] else -1)*turn; N,U=np.cos(g_)*N+np.sin(g_)*U,np.cos(g_)*U-np.sin(g_)*N; F=np.stack([X,U,N],1); x0,x1=l[:,0].min()-.26,l[:,0].max()+.05; L=x1-x0
     a=np.linspace(0,1,15); hi,lo=[],[]
     for s in a: q_=l[np.abs(l[:,0]-(x0+s*L))<.05]; hi.append(np.percentile(q_[:,1],99) if len(q_)>5 else np.nan); lo.append(np.percentile(q_[:,1],1) if len(q_)>5 else np.nan)
     hi,lo=np.array(hi),np.array(lo); ok=~np.isnan(hi); cen=np.polyfit(a[ok],((hi+lo)/2)[ok],3); w0=np.nanmax(hi-lo)/2*wide
@@ -151,7 +151,7 @@ def frill(k,wide,nsc,amp):
         k=dict(wave=np.sin(2*ph),scallop=1-2*np.abs(np.sin(ph))**.75,line=0*ph)[kind]; p=p+m_*(inset+amp_*k)[:,None]; j_=slice(None) if part is None else (u/d[-1]>=part[0])&(u/d[-1]<=part[1]); p=p[j_]; return inv(p[:,0],p[:,1])
     up_=1 if (F@V(0,1,0))[1]>0 else -1        # which long side is the upper one
     return dict(edge=edge,up=up_,st=st,F=F,c=c,x0=x0,L=L,cen=cen,co=co,w0=w0,root=root,mid=tip,B=B,at=lambda s,t,off=0:(c+np.stack([x0+np.asarray(s)*L*long(np.asarray(t)),np.polyval(cen,s)+np.asarray(t)*half(np.asarray(s),np.asarray(t)),mid(np.asarray(s),np.asarray(t))+np.sign(off)*thick(np.asarray(s),np.asarray(t))+off],-1)@F.T))
-FR=[frill('frillT',1.16,3.2,.10),frill('frillM',1.20,3.2,.10),frill('frillB',1.18,3.2,.10)]
+FR=[frill('frillT',1.16,3.2,.10,.62),frill('frillM',1.20,3.2,.10,.42),frill('frillB',1.18,3.2,.10,.40)]
 # ---------- the tail. One continuous fin grows from his rump, in each of Mars's three ways ----------
 RUMP=V(0,.50,-1.20)
 m=trimesh.Trimesh(SS,SF[np.isin(LAB[SF],[NM.index('tail')]).all(1)],process=False)

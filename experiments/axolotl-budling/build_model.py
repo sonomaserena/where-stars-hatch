@@ -169,9 +169,8 @@ for s in(1,-1):      # his own left bud, then his right. Each wears one behind a
         F_=budframe(s).T; look_=nrm(F_@nrm(V(dx*s,.16,dz))); ru=nrm(F_@V(0,1,0)-look_*(look_@(F_@V(0,1,0)))); rr=F_@V(1,0,0); rr=nrm(rr-look_*(rr@look_)-ru*(rr@ru)); q=np.c_[-s*.105*np.cos(cb),.125*np.sin(cb)]
         o_=V(0,BUD['H']*.42,0)+q[:,:1]*rr+q[:,1:]*ru+look_*1.2; p_=fall(BM,o_,-look_,0); dp=p_@look_; from scipy.ndimage import gaussian_filter1d as gf1,maximum_filter1d as mx1; both.append(R(p_+(gf1(mx1(dp,11,mode='nearest'),3,mode='nearest')-dp+.006)[:,None]*look_))        # lies over the petals' creases, as one piece of gold
     CRES.append(both)
-def seat(s):      # the patch of his back each bud is sewn to, and which bones move it, so a bud goes where its patch goes
-    a_=BUD['at']*[s,1,1]; i_=np.where(zn==1)[0]; d_=np.linalg.norm(v[i_]-a_,axis=1); k_=np.argsort(d_)[:24]; w_=w[i_[k_]].mean(0); o_=np.argsort(-w_)[:4]; o_=o_[w_[o_]>.01]; return [[int(b_),round(float(w_[b_]/w_[o_].sum()),4)] for b_ in o_]
-BUDS=dict(seat=[seat(1),seat(-1)],at=R(BUD['at']),q=None,H=BUD['H'],R=BUD['R'],up=R(BR[:,1]),crescent=CRES)
+SEAT=[[[1,.10],[2,.90]],[[1,.40],[2,.60]]]      # which bones carry the patch each bud is sewn to (1 hips, 2 chest). He always curls up toward his own left, so that bud keeps with his chest, clear of his cheek, and the other goes with the side that stretches
+BUDS=dict(seat=SEAT,at=R(BUD['at']),q=None,H=BUD['H'],R=BUD['R'],up=R(BR[:,1]),crescent=CRES)
 # ---------- write the GLB ----------
 bl=b''; bv=[]; ac=[]
 def put(a,ct,ty,norm=False,target=34962,mm=False):

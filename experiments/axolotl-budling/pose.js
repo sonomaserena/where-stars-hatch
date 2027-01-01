@@ -72,7 +72,7 @@ export function walk(ph,t){const p=standBody(t),u=mod(ph,1),w=S((u+.05)*PI2),w2=
   frills(p,(i,m)=>{const[a,b]=ripple(t,i,m);return[[0,.10+w2(.7+i*.25)*.04,.03+a+S((u*2+.05)*PI2-.8-i*.3)*.045],[0,.10+w2(1.3)*.06,b+S((u*2+.05)*PI2-1.6-i*.3)*.075]]});
   trail(p,k=>-w2(.55+k*.65)*(.20+.02*k),t,.20);p.bud=[hl.land*.05,hr.land*.05];p.f=blink(CALM,mod(t*.23,1)<.05?1:0);return p}
 // ---- the nap. He folds down and curls, and each fin finds its own place to rest ----
-export function nap(t){const b=S(t*PI2/3.9),p={yaw:FIN==='sweep'?-.05:-.18,air:0,f:ASLEEP.slice(),bud:[b*.03,b*.03]},short=FIN==='short',A=short?1.75:FIN==='curl'?1.35:2.10;
+export function nap(t){const b=S(t*PI2/3.9),p={yaw:FIN==='sweep'?-.05:-.18,air:0,f:ASLEEP.slice(),bud:[.55+b*.03,b*.03]},short=FIN==='short',A=short?1.75:FIN==='curl'?1.35:2.10;
   // hips come round to his left, so his back makes a C and his chin has both paws under it
   p.hips={r:[0,-A,0],t:short?[.66,-.10,.36]:FIN==='curl'?[.58,-.10,.30]:[.84,-.10,.86],s:[1.02,.86+b*.014,1]};p.chest={r:[0,A*.62,0],t:[-.06,-.10,-.04],s:[1+b*.010,.94+b*.016,1]};
   p.head={t:[short||FIN==='curl'?.02:.0,-.62+b*.008,short?.52:.34]};level(p,short?[.10,.42,-.10]:FIN==='curl'?[.08,.16,.10]:[.06,.20,.09]);
