@@ -71,7 +71,7 @@ function show(f, dt) {
   doll.blink((S.clock + 1.9) % 5.1 < .15 ? 1 : 0);
 }
 function aim() {
-  const tall = 2.5 / S.zoom, wide = Math.max(1, .74 * canvas.clientHeight / canvas.clientWidth), dist = tall * wide / 2 / Math.tan(FOV * D / 2), a = S.yaw * D, p = S.pitch * D, y = S.y ?? .95 - .36 * Math.max(0, Math.min(1, (canvas.clientHeight / canvas.clientWidth - 1) * 1.4));
+  const tall = 2.5 / S.zoom, wide = Math.max(1, .74 * canvas.clientHeight / canvas.clientWidth), dist = tall * wide / 2 / Math.tan(FOV * D / 2), a = S.yaw * D, p = S.pitch * D, y = S.y ?? .95 - .31 * Math.max(0, Math.min(1, (canvas.clientHeight / canvas.clientWidth - 1) * 1.4));
   camera.setPosition(Math.sin(a) * Math.cos(p) * dist, y + Math.sin(p) * dist, Math.cos(a) * Math.cos(p) * dist + .1); camera.lookAt(S.x || 0, y, .1);
 }
 // ---- the floor: a few soft marks that slide back under her as she walks, and her own small shadow ----
@@ -122,7 +122,7 @@ async function choose(who, clip, story) {
 }
 const again = () => to(big() ? 'try' : 'pickup', !big());
 $('again').onclick = again; $('next').onclick = () => { const id = IDS[(IDS.indexOf(fam()) + 1) % 4], at = S.part === 'rest' ? 'hold' : S.part; choose((big() ? 'big-' : '') + id, big() ? 'try' : S.story || !S.on ? 'pickup' : at, !big() && (S.story || !S.on)); };   // the next one, at the same moment, from the same side: that's the comparison
-for (const b of document.querySelectorAll('[data-p]')) b.onclick = () => { const p = b.dataset.p, who = (p === 'try' ? 'big-' : '') + fam(); choose(who, p, false); };
+for (const b of document.querySelectorAll('[data-p]')) b.onclick = () => { const p = b.dataset.p, who = (p === 'try' ? 'big-' : '') + fam(); if (p === 'try') S.want = { yaw: 62, pitch: 5, zoom: 1 }; choose(who, p, false); };          // too big is seen from the side: from the front its own back hides it
 for (const b of document.querySelectorAll('[data-v]')) b.onclick = () => { const [y, p] = b.dataset.v.split(',').map(Number); S.want = { yaw: y, pitch: p, zoom: 1 }; };
 const flag = (id, get, set) => { const b = $(id); press(b, get()); b.onclick = () => { set(); press(b, get()); }; };
 flag('slow', () => S.slow, () => { S.slow = !S.slow; }); flag('still', () => S.still, () => { S.still = !S.still; });
