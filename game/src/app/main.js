@@ -814,13 +814,15 @@ function step(dt) {
   if (keys.size) { ix = (keys.has('d') || keys.has('arrowright')) - (keys.has('a') || keys.has('arrowleft')); iy = (keys.has('w') || keys.has('arrowup')) - (keys.has('s') || keys.has('arrowdown')); }
   const inp = { x: ix, y: iy, photo: !!photo?.on, dockInView: parts.dockInView };
   if (test) test.tick(dt, inp);
-  if (far?.up) { far.tick(real); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits under the view from far away (D-122)
-  if (spot.open) { spotTick(real); return; }   // Look Closer pauses the evening; only its stage draws
+  if (far?.up) { game.resetFollow(); far.tick(real); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits under the view from far away (D-122)
+  if (spot.open) { game.resetFollow(); spotTick(real); return; }   // Look Closer pauses the evening; only its stage draws
   if (indoors) { roomStep(dt, inp); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits outside (D-061)
   const before = ordinary?.watching() && Math.hypot(ix, iy) > 0.15 && !test && !document.hidden
     ? game.player.w.n.slice() : null;
   if (heldLight) game.visit.hour = HOUR[TRY.light];
-  let left = dt, f, marks = false, trees = false; do { f = game.update(Math.min(left, 0.09), inp); marks ||= !!f.marksChanged; trees ||= !!f.treesChanged; left -= 0.09; } while (left > 0.001); if (marks) f.marksChanged = true; if (trees) f.treesChanged = true;      // a slow frame is still the time it took (D-135)
+  const shot = HOST === 'web' && photo?.state;
+  const framed = !!(shot && (shot.picked || shot.lock || shot.focus || shot.look || shot.gazing || shot.busy || shot.tripod));
+  let left = dt, f, marks = false, trees = false; do { f = game.update(Math.min(left, 0.09), inp, framed, moving); marks ||= !!f.marksChanged; trees ||= !!f.treesChanged; left -= 0.09; } while (left > 0.001); if (marks) f.marksChanged = true; if (trees) f.treesChanged = true;      // a slow frame is still the time it took (D-135)
   lastFrame = f;
   if (HOST === 'web') lookBack(f, dt);
   draw(f, dt);
@@ -1866,6 +1868,7 @@ function bindInput() {
   let playback;
   photo = createPhoto({ R, rooms, game: () => game, indoors: () => indoors, reduced, audio, print,
     pause(on) {
+      if (!on) game?.resetFollow();
       clearTimeout(tapped); tapped = null; dropStick(); keys.clear(); stamp = 0;
       if (on) playback = R.playback(0); else R.playback(playback);
     },

@@ -1,4 +1,4 @@
-import { ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -131,6 +131,10 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
         panel.append(row(choose('Change', keys.map(k => [k, title(k)]), detail, k => { detail = k; stop(); render(); }),
           btn(cycle ? 'Stop' : 'Cycle animals', () => spin('family'), !!cycle)),
           picker(detail, detail === 'family' ? 'Animal' : 'Try'), picker('age'));
+        if (HOST === 'web') panel.append(row(choose('Walk together', [['', 'Walk together…'], ...walkingPairs.map(({family, age}, i) =>
+          [String(i), CHOICES.family[1].find(([k]) => k === family)[1] + ' · ' + CHOICES.age[1].find(([k]) => k === age)[1]])], '', i => {
+          if (i !== '') { stop(); lens('Play'); change(walkingPairs[i], 'dock', hide); }
+        })));
         if (HOST === 'web' && now.age === 'hatchling') {
           panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
             stop(); lens('Play'); change({rug, mood:'', move:'', pose:''}, 'cottage', hide);

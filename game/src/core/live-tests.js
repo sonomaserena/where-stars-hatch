@@ -1,5 +1,5 @@
 // Test scenarios and current founder checklists. A retired checklist keeps its scenario and comparisons.
-import { anglerTime, LOOKS, movesOf, CHOICES, cleanChoices } from './tryout.js';
+import { walkingPairs, anglerTime, LOOKS, movesOf, CHOICES, cleanChoices } from './tryout.js';
 
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
@@ -7,6 +7,15 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'walking-together', title: 'Walking together', tab: 'Animals',
+  start: cleanChoices({ ...walkingPairs[0], place: 'dock', weather: 'dry', evening: 'pause', light: 'afternoon' }),
+  steps: [
+    { title: 'Walk, then run past a tree by the pond. Stop and turn the view. Can you see both faces without your little one circling you?', patch: {}, place: 'dock', play: true },
+    { title: 'Walk onto the jetty, turn back and walk away. Watch the paws and the space between you. Try each Walk together pair under Animals.', patch: {}, play: true },
+    { title: 'Try Focus, Look here, Hold moment, move the view and let go. Try the timer and Look Closer, then walk on.', patch: {}, play: true },
+    { title: 'Go inside together and come back out. Try Reduce Motion too. Tell me which animal and age, and where anything slid, jumped or got stuck.', patch: {}, place: 'doorstep', play: true },
+  ],
+}, {
   id: 'bunny-budling', title: 'The grown Bunny', tab: 'Animals', retired: true,
   start: cleanChoices({ family: 'bunny', age: 'budling', place: 'hill', weather: 'dry', light: 'afternoon', evening: 'pause', coatA: 'fire', coatB: 'water' }),
   steps: [

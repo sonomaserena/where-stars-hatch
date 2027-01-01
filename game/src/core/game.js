@@ -1,3 +1,4 @@
+import { together, follow } from './together.js';
 // The first evening at the dock: the game's rules, with no engine in them (D-014).
 //
 // The loop (design 3): set out from the cottage in late-afternoon light, follow the dock lantern over
@@ -103,6 +104,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const { uphill, walkerHere, beside: nearby, heading } = arrival(start);
   const player = { w: walkerHere, speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
+  let outing = null, claimed = false;
   let gazed = null;      // the way you were facing, while you look at the camera (Photo mode's Look here)
   const hatch = { w: walker(nearby, player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
@@ -774,6 +776,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const COMES = ['follow', 'bench', 'garden', 'favourite', 'lead', 'quirk', 'hollow', 'apple'], rooms = { open: false };
   /** Back out on the mat, facing the garden, with the little one beside you if it came in. */
   function comeOut(together) {
+    outing = null;
     games?.stop();
     player.w.n = DOORWAY; player.w.f = tangent(COTTAGE_FRAME.f, DOORWAY); player.lift = groundLift(DOORWAY); player.mode = 'free'; player.perch = null; player.auto = null; player.speed = 0; setPlayerClip('Idle');
     if (together) Object.assign(hatch, { mode: 'follow', asleep: false, jump: null, speed: 0, w: walker(COTTAGE.at(0.55, 4.3), COTTAGE_FRAME.f) });
@@ -1035,7 +1038,8 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
 
   // ---------- per-frame update ----------
-  function update(dt, input) {
+  function update(dt, input, framed = false, transition = false) {
+    const before = player.w.n;
     dt = Math.min(dt, 0.1);
     if (opening) return updateOpening(dt);
     visit.time += dt;
@@ -1200,7 +1204,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (byOrchard && dist(player.w.n, PLACES.orchard) < 3.5 && player.mode === 'free') hint('orchard');
 
     // ---- the hatchling ----
-    updateHatchling(dt, nearBench);
+    claimed = false;
+    updateHatchling(dt, nearBench, before, framed, transition);
+    if (!claimed) outing = null;
 
     // ---- camera ----
     turnBy(dt); stepHold(dt);
@@ -1671,7 +1677,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     h.squish = 0.9; h.mode = orchard.st.gift ? 'apple' : 'follow';
   }
 
-  function updateHatchling(dt, nearBench) {
+  function updateHatchling(dt, nearBench, before, framed, transition) {
     const h = hatch, slow = reducedMotion ? 0.35 : 1;
     h.square = clamp((h.square || 0) + ((h.jump ? h.jump.mode === 'garden' : h.mode === 'garden' || h.admire?.from === 'garden') ? dt : -dt) / 0.4, 0, 1);
     h.stretch = Math.max(0, h.stretch - dt);
@@ -1836,6 +1842,30 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     }
     // carrying an apple you gave it: once you stop for a while, it sets it down and eats it
     if (orchard.st.carried) { h.carryT = (h.carryT || 0) + dt; if (h.carryT > 6 && quirkIdle > 3 && dist(h.w.n, player.w.n) < 1.8 && orchard.putDown(h.w.n, player.w.n)) { h.mode = 'apple'; return; } }
+    const stage = stageOf(garden.hatched);
+    if (h.mode === 'follow' && transition) { h.speed = 0; return; }
+    if (garden.hatched && visit.sleepyAt == null && h.mode === 'follow' && !h.holding && !orchard.st.carried && !player.auto && player.mode === 'free' &&
+        !h.asleep && (stage === 'hatchling' || stage === 'budling')) {
+      const family = garden.hatched.family || 'bunny';
+      const composing = framed || held || gazed || cam.tripod || cam.override || cam.view === 'planet';
+      if (!outing || outing.family !== family || outing.stage !== stage || (outing.framed && !composing)) {
+        outing = together(family, stage, { n: before, f: tangent(player.w.f, before) }, h.w);
+      }
+      claimed = true;
+      outing.framed = !!composing;
+      h.speed = dt > 0 ? follow(outing, h.w, player.w.n, dt, composing) : 0;
+      if (h.speed > .05) {
+        h.hopT += dt * (3.2 + h.speed * 1.3);
+        h.hop = 1;
+        h.bounce = reducedMotion ? 0 : Math.abs(Math.sin(h.hopT)) * .09 * Math.min(1, h.speed * 2);
+      } else {
+        h.hop = Math.max(0, h.hop - dt * 4);
+        // Only the young axolotl uses this lift. The other rigs own their contacts.
+        h.bounce = family === 'axolotl' && stage === 'hatchling' ? Math.max(0, (h.bounce || 0) - dt * .65) : 0;
+      }
+      h.lift = groundLift(h.w.n) + h.bounce;
+      return;
+    }
     // follow: keep a little behind and to the side of the player, hopping as it goes (a budling a little further)
     // it stays where it is when you turn to have your picture taken
     const ahead = gazed ? tangent(gazed, player.w.n) : player.w.f, side = v.cross(player.w.n, ahead), room = 1 + (STAGE_SCALE[stageOf(garden.hatched)] - 1) * 0.8;
@@ -1847,7 +1877,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       turnToward(h.w, h.look > 0 ? toward(h.w, player.w.n) : player.w.f, dt * 2.5);
       h.lift = groundLift(h.w.n);
     }
-    if (d > 9) { h.w.n = goal; h.w.f = player.w.f; } // never lose it on the far side of the planet
+    if (d > 9 && !framed && !gazed && !held && !cam.tripod && !cam.override && cam.view !== 'planet') { h.w.n = goal; h.w.f = player.w.f; } // never lose it on the far side of the planet
     function stepToward(p, speed, dt) {
       h.speed = speed;
       turnToward(h.w, toward(h.w, p), dt * 8);
@@ -2013,6 +2043,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     games?.stop();
     if (opening || nestVisit.on || player.mode !== 'free' || player.auto || planting || cam.tripod) return false;
     const { walkerHere, beside, heading } = arrival(place);
+    outing = null;
     held = null; gazed = null;
     Object.assign(player, { w: walkerHere, speed: 0, lift: 0 });
     Object.assign(cam, VIEWS.wander, { heading, view: 'wander', lastPose: null, shift: null, override: null, blend: 0 });
@@ -2029,6 +2060,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       return games.tryGame(kind);
     } } : {}),
     comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { if (on) games?.stop(); cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
+    resetFollow() { outing = null; },
     update, tap, act, targets, events, garden, flowerBed,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; }, get gardener() { return gardener; }, get juniper() { return juniper; },
@@ -2072,6 +2104,6 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     /** Who or what the camera has hold of, by the name it's tapped by, or null */
     get held() { return held?.id || null; },
     get stage() { return stageOf(garden.hatched); },
-    debug: { talkFrom: (side, far) => { talk0.side = side; talk0.far = far; }, get talkSide() { return talk0.side; }, get seat() { return seat; }, faces: () => sitters(), get hold() { return held; }, OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, orchard, offers: () => personalChoices(), quirk: kind => { visit.pagesFound = 0; startQuirk(kind); }, respond: () => { if (hatch.q) hatch.q.t = Math.max(hatch.q.t, 1); respondQuirk(); }, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
+    debug: { get outing() { return outing; }, talkFrom: (side, far) => { talk0.side = side; talk0.far = far; }, get talkSide() { return talk0.side; }, get seat() { return seat; }, faces: () => sitters(), get hold() { return held; }, OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, orchard, offers: () => personalChoices(), quirk: kind => { visit.pagesFound = 0; startQuirk(kind); }, respond: () => { if (hatch.q) hatch.q.t = Math.max(hatch.q.t, 1); respondQuirk(); }, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
   };
 }

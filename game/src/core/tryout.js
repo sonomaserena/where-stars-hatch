@@ -121,6 +121,8 @@ export const movesOf = c => {
   if ((typeof HOST === 'undefined' || HOST === 'web') && c.age === 'budling') { if (c.family === 'bear') return [...MOVES.bear, 'peek', 'carry']; if (c.family === 'fox') return [...MOVES.fox, 'peek', 'carry', 'tall']; if (c.family === 'bunny') return ['cheer', 'stretch', 'twitch', 'lounge', 'peek', 'carry', 'tall']; if (c.family === 'axolotl') return ['rock', 'stretch', 'flare', 'peek', 'carry', 'paddle']; }
   return MOVES[c.family];
 };
+export const walkingPairs = ['bunny', 'fox', 'bear', 'axolotl'].flatMap(family =>
+  ['hatchling', 'budling'].map(age => ({ family, age, mood: '', move: '', pose: '' })));
 export const PLAYERS = ['bear', 'axolotl', 'fox', 'bunny'];   // who goes on playing once they're grown (2.12)
 /** ...and which garden games */
 export const gamesFor = c => Object.entries(GARDEN_GAMES).filter(([k]) => c.age === 'hatchling' || c.age === 'budling' && PLAYERS.includes(c.family) && (k !== 'step' || c.family === 'fox' || c.family === 'bunny'));
