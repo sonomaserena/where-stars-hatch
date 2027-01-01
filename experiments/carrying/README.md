@@ -42,6 +42,10 @@ Soft things press together. These are the deepest places, in the still hold.
 
 Six outfits, all four animals: measured and looked at. Hair: eight styles measured at rest, seven looked at (buns, puffs, afro, locs, braids, straight, bob), plus the crop. Hair was not measured while swinging. Reduce Motion: its own still hold and a walk without bobbing, slipping or hitching; the page was driven with it on. Page at 390 × 844 in desktop Chromium: every button pressed or measured, all at least 44 px, no errors. **Not checked:** a real iPhone, its speed, or anything in the garden. Overlap was measured in the still hold, not through every frame.
 
+## Handoff
+
+Branch `claude/sharp-pasteur-dtch0h`. The Room shows pinned commit `a66dc2e2c6927f57fe8c2186de41362ee06d5dca`, published from `lookdev-pbr` at `6c76df9c`. To show a changed pose, push it, put the new commit in `characters/catalog.json` there and run that Room's checks. Next, after Serena's review: her corrections here, or a separate job to bring the accepted poses into the game.
+
 ## Changing a pose
 
 Everything by hand is in [poses.py](poses.py): how the player stands, where each little one sits, where each palm goes, when a hand lets go, and the words. Then:
