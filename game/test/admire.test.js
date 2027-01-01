@@ -95,7 +95,7 @@ test('Budlings keep their existing reaction routing, including the stand-ins', (
     assert.ok(g.act('admire'));
     run(g, 1);
     assert.equal(g.frame.hatchling.stage, 'budling');
-    assert.equal(g.frame.hatchling.feeling, family === 'bunny' ? null : 'bashful');   // the axolotl has a grown face of his own now (2.12), and only the bunny waits for hers
+    assert.equal(g.frame.hatchling.feeling, 'bashful');   // each of them has a grown face of its own now (2.12)
     run(g, 4);
     assert.equal(g.frame.hatchling.mode, 'follow');
   }

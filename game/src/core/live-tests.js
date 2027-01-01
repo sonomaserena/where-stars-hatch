@@ -7,6 +7,17 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id: 'bunny-budling', title: 'The grown Bunny', tab: 'Animals',
+  start: cleanChoices({ family: 'bunny', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause', coatA: 'fire', coatB: 'water' }),
+  steps: [
+    { title: 'Go close. Is this the Bunny you approved? Look at her face, her long ears and their plaited edge, her pom-pom and her two leaf buds.', patch: {}, view: 'Animal' },
+    { title: 'Sage and butter yellow, at dusk, with the long tail. Still soft, still a bunny? Then try the other tails under Tail.', patch: { light: 'dusk', coatA: 'earth', coatB: 'air', tail: 'sweep' }, view: 'Animal' },
+    { title: 'Walk, run, turn and stop. Do her paws stay where she puts them, and do her ears swing and settle like wool? Every hop should be short, and never look like flying.', patch: { light: 'afternoon', tail: 'short' }, place: 'hill', play: true },
+    { title: 'Under Movement, choose Stretch and yawn, then Flicking its ears, then Settling down where it is. Do her ears hang, and stay clear of her cheeks and paws?', patch: {}, view: 'Animal' },
+    { title: 'Choose Tall step below and stand still. Does she step high, gather herself, hop up with all four paws on the boards, and hop down again? Then Pebble: does it rest between both paws?', patch: { move: '' }, place: 'dock' },
+    { title: 'Under Age, go back to Hatchling, then Budling. Does each one come back as you left it?', patch: {} },
+  ],
+}, {
   id: 'fox-budling', title: 'The grown Fox', tab: 'Animals', retired: true,
   start: cleanChoices({ family: 'fox', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause', coatA: 'fire', coatB: 'air' }),
   steps: [

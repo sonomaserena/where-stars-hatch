@@ -141,7 +141,7 @@ export function cords({ coat, X, look, sewn, lean }, fine = FINE) {
 // ---------- his two feather buds ----------
 // Each is one closed bud of wrapped feathers, sewn to his back just behind the neck and hung there on a hinge of its own. They turn with his chest and sit
 // on the patch of felt they're sewn to (seat), so they stay on when he bows. Returns one mesh with both in it: side 0 is his own left, 1 his right.
-function feathers(g, chest, at) {
+export function feathers(g, chest, at) {
   const { json } = g, B = json.extras.buds, a = json.meshes[1].primitives[0], P = read(g, a.attributes.POSITION, 3), N = read(g, a.attributes.NORMAL, 3), T = read(g, a.attributes.TEXCOORD_0, 2), I = read(g, a.indices, 1), n = P.length / 3, twice = q => { const o = new Float32Array(q.length * 2); o.set(q); o.set(q, q.length); return o; };
   const side = new Float32Array(n * 2).fill(1, n), idx = [...I, ...[...I].map(i => i + n)], hinge = ['L', 'R'].map((s, i) => { const b = json.nodes.find(x => x.name === 'bud.' + s); return { at: b.translation, rest: v.add(b.translation, at), q: b.rotation, side: i ? -1 : 1, seat: B.seat }; });
   return { pos: twice(P), nor: twice(N), uv: twice(T), side, idx, hinge, chest, H: B.H };

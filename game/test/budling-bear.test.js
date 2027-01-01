@@ -90,10 +90,9 @@ test('the other games end by themselves with no hop in them, and the tall step w
     for (; n < 700 && h.mode === 'play'; n++) { g.update(0.05, { x: 0, y: 0 }); assert.ok(!h.jump, kind); const a = g.frame.action?.id; if (a?.startsWith('play:')) g.act(a); }
     assert.equal(h.mode, 'follow', kind); assert.equal(JSON.stringify(g.garden.bond.pages), pages); assert.equal(JSON.stringify(g.garden.hatched), was, 'his age and what he was born with are as they were'); }
   assert.equal(grown().tryGame('step'), false);
-  assert.ok(!createGame({ ...tryoutGarden(cleanChoices({ family: 'bunny', age: 'budling', evening: 'pause' })) }).tryGame('stone'), 'the bunny waits for a model of her own');
 });
 test('the Test room offers what he can do at each age', () => {
   const c = (family, age) => cleanChoices({ family, age });
-  assert.deepEqual(gamesFor(c('bear', 'budling')).map(x => x[0]), ['hide', 'stone', 'copy', 'pond']); assert.equal(gamesFor(c('bear', 'hatchling')).length, 5); assert.equal(gamesFor(c('bunny', 'budling')).length, 0);
+  assert.deepEqual(gamesFor(c('bear', 'budling')).map(x => x[0]), ['hide', 'stone', 'copy', 'pond']); assert.equal(gamesFor(c('bear', 'hatchling')).length, 5); assert.equal(gamesFor(c('bunny', 'budling')).length, 5);
   assert.ok(movesOf(c('bear', 'budling')).includes('carry') && !movesOf(c('bear', 'hatchling')).includes('carry')); assert.equal(settle({ ...c('bear', 'hatchling'), move: 'peek' }).choices.move, '');
 });

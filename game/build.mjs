@@ -22,8 +22,8 @@ const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).path
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
   ...(HOSTED ? { bear: '463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a',
-    axolotl: 'a5d978b1937c5c8f61f6e643bfd7a947094eb1b13ef86c7ba35a92529a9df6ce', fox: '3f5dc627c83acf90641678d06b7ee222a814c066b23cf83d50690afaccbde48e' } : {}),   // the single page has no room for the felt ones, so their Hatchlings stand in there
-  bunny: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3' } };
+    axolotl: 'a5d978b1937c5c8f61f6e643bfd7a947094eb1b13ef86c7ba35a92529a9df6ce', fox: '3f5dc627c83acf90641678d06b7ee222a814c066b23cf83d50690afaccbde48e',
+    bunny: '37981368b2035f156d4c551eccc603e16392304862923363b100acaed0ca3070' } : {}) } };   // the single page has no room for them, so their Hatchlings stand in there
 // recorded ambience (D-057, D-058): real field recordings prepared in the Sound Conservatory. Hosted build only:
 // the private single page has no room left under its 16 MiB limit, and the game stays quiet without them.
 const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, files: {
@@ -190,7 +190,7 @@ const end = id => `<i id="${id}-end" hidden></i>`;
 const worker = async name => HOSTED ? (await build({ entryPoints: ['src/app/' + name + '-worker.js'], bundle: true,
   minify: true, format: 'iife', write: false, target: ['safari16'] })).outputFiles[0].text : '';
 // what only the hosted game carries leaves the single page altogether, once nothing there asks for it
-const fetched = { name: 'fetched', setup(b) { b.onResolve({ filter: /\/budling-(bear|axolotl|axolotl-pose|fox|fox-pose)\.js$/ }, a => ({ path: join(a.resolveDir, a.path), sideEffects: false })); } };
+const fetched = { name: 'fetched', setup(b) { b.onResolve({ filter: /\/budling-(bear|axolotl|axolotl-pose|fox|fox-pose|bunny|bunny-pose)\.js$/ }, a => ({ path: join(a.resolveDir, a.path), sideEffects: false })); } };
 const r = await build({ plugins: [fetched], entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
   target: ['safari16'], legalComments: 'eof', define: { LANDSCAPE_WORKER: JSON.stringify(await worker('landscape')), FIBRES_WORKER: JSON.stringify(await worker('fibres')), HEARTHSPEECH: JSON.stringify(hearthspeech), BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
   TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
@@ -236,7 +236,7 @@ for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
   asset('hatchling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
 }
 for (const [family, sha] of Object.entries(BUDLINGS.files)) {
-  const file = 'budling-' + family + (family === 'fox' ? '-felt' : '') + '.glb', bytes = readFileSync(BUDLINGS.dir + file), got = sha256(bytes);
+  const file = 'budling-' + family + (family === 'fox' || family === 'bunny' ? '-felt' : '') + '.glb', bytes = readFileSync(BUDLINGS.dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset('budling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
 }

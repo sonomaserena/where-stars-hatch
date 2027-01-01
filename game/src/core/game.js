@@ -8,7 +8,7 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE, MOON_GARDEN, COTTAGE_DOOR, DOORWAY, COTTAGE_FRAME, TREES, SPRUCE, NEST, WAYMARKS, dist, onWalkway, groundRise, upright } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE, MOON_GARDEN, COTTAGE_DOOR, DOORWAY, COTTAGE_FRAME, TREES, SPRUCE, NEST, WAYMARKS, dist, onWalkway, groundRise, rise, upright } from './world.js';
 import { flowers, latestBed, sow } from './planting.js';
 import { SPOTS, wayUp, besideYou, RAIL, SIZE } from './moonGarden.js';
 import { createBirdsong } from './hill.js';
@@ -163,7 +163,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     hatch.stretch = 0; hatch.mode = 'waiting';
     if (sc.id === 'doorstep') {
       // curled up beside the step, off to one side, so the player doesn't stand between it and the camera
-      hatch.w = walker(v.norm(v.add(COTTAGE_DOOR, v.add(v.mul(COTTAGE_FRAME.f, 0.75 / RADIUS), v.mul(COTTAGE_FRAME.r, -0.45 / RADIUS)))), v.mul(COTTAGE_FRAME.f, -1));
+      // (a grown bunny lies a little further off: her ears spread wide, and would lie through the stones of the path)
+      const aside = (typeof HOST === 'undefined' || HOST === 'web') && grown() && garden.hatched.family === 'bunny' ? -1.28 : -0.45;
+      hatch.w = walker(v.norm(v.add(COTTAGE_DOOR, v.add(v.mul(COTTAGE_FRAME.f, 0.75 / RADIUS), v.mul(COTTAGE_FRAME.r, aside / RADIUS)))), v.mul(COTTAGE_FRAME.f, -1));
       hatch.asleep = true;
       // turn round to face the door, so the sleeper is in view
       player.w.f = tangent(v.sub(COTTAGE_DOOR, player.w.n), player.w.n);
@@ -254,9 +256,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     gardenGames({h:hatch,p:player,cam,visit,caption,groundLift,reduced:reducedMotion,family:()=>garden.hatched.family,grown}) : null;
   // his own hop and pounce, in their own seconds (SPRING and LEAPS in budling-fox-pose.js, which only the hosted game carries; budling-fox.test.js holds them together)
   const SPRING = { up: 0.72, down: 1.24 }, LEAPS = { up: 2.20, down: 2.52 }, CROUCH = 0.30, GATHERED = LEAPS.up - 0.35;
-  const hopAt = (t, from, long) => (t < from ? SPRING.up + t - from : t < from + long ? SPRING.up + (t - from) / long * (SPRING.down - SPRING.up) : SPRING.down + t - from - long);
-  const springs = () => (typeof HOST === 'undefined' || HOST === 'web') && grown() && garden.hatched?.family === 'fox';   // grown, the fox gathers himself before he leaves the ground, and lands on his own four paws
-  const plays = () => garden.hatched && (!grown() || ['bear', 'axolotl', 'fox'].includes(garden.hatched.family));   // the bear, the axolotl and the fox go on playing once they're grown (2.12)
+  /** Straight up from the lawn itself, whichever way it slopes there. The steps don't count */
+  const lawnUp = n => { const a = tangent(Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], n), b = v.cross(n, a), at = (d, k) => { const q = v.norm(v.add(n, v.mul(d, k / RADIUS))); return surface(q, rise(q)); }; return v.norm(v.cross(v.sub(at(a, 0.3), at(a, -0.3)), v.sub(at(b, 0.3), at(b, -0.3)))); };
+  const BOUND = { up: 0.34, down: 0.84 }, lop = () => (typeof HOST === 'undefined' || HOST === 'web') && grown() && garden.hatched?.family === 'bunny', leap = () => lop() ? BOUND : SPRING;   // and hers (SPRING in budling-bunny-pose.js)
+  const hopAt = (t, from, long, { up, down } = leap()) => (t < from ? up + t - from : t < from + long ? up + (t - from) / long * (down - up) : down + t - from - long);
+  const springs = () => (typeof HOST === 'undefined' || HOST === 'web') && grown() && ['fox', 'bunny'].includes(garden.hatched?.family);   // grown, the fox and the bunny gather themselves before they leave the ground, and land on their own four paws
+  const plays = () => !!garden.hatched;   // every family goes on playing once it's grown (2.12)
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
   /** Sat down. Only "Stand up" gets you off a bench (D-106), so a tap that would mean walking somewhere does nothing. */
   const settled = () => player.mode === 'sitting';
@@ -550,7 +555,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (hatch.mode !== 'waiting') return;
     if (visit.scene === 'cushion') { startGrowing(); return; }
     if (hatch.asleep) {
-      hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = LONG_STRETCH[garden.hatched?.family] && !reducedMotion ? LONG_STRETCH[garden.hatched.family] + (springs() ? 0.6 : 0) : 1.5;
+      hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = lop() && !reducedMotion ? 5.8 : LONG_STRETCH[garden.hatched?.family] && !reducedMotion ? LONG_STRETCH[garden.hatched.family] + (springs() ? 0.6 : 0) : 1.5;
       caption(HATCHLING.returns[0].wake); emit('sound', { name: 'trill' });
       diary(2.5);
     } else hatch.mode = visit.scene === 'bench' ? 'bench' : 'follow';
@@ -567,7 +572,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (garden.charts && garden.hatched) emit('pet');   // the app offers a closer look at what the charts gave it
   }
 
-  const hasFeelings = family => FEELS.includes(family) && (!grown() || family !== 'bunny');   // the bunny's wait for a grown face of her own
+  const hasFeelings = family => FEELS.includes(family);
 
   // ---------- admiring it (founder, December 9, 2026) ----------
   // From the card that tapping it brings up: it sits up tall, turns slowly round for you, looks back with
@@ -1527,11 +1532,11 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
         else { h.w.f = rotate(h.w.f, h.w.n, Math.sin(t * 9) * dt * 2.2); pose(0, Math.sin(t * 6) * 0.22, -0.2, 0); }   // dizzy
       } else {
         // and then your fingers, which are much more interesting
-        // (a Budling runs up on its own feet and pounces only the last little way. The fox's own pounce takes him up; the others have the one small hop)
+        // (a Budling runs up on its own feet and pounces only the last little way. The fox's own pounce takes him up; the others have the one small hop, and the bunny gathers herself for hers)
         const near = dist(h.w.n, q.to), big = grown();
         if (big && !q.sprung) { if (near > REACH && (q.ran = (q.ran || 0) + dt) < 3) { q.t = 0; stepToward(q.to, 2.1, dt); return; } q.sprung = true; q.from = h.w.n; if (near > REACH) q.to = v.norm(v.lerp(h.w.n, q.to, REACH / near)); }
-        const j = springs() ? clamp((t - LEAPS.up + GATHERED) / (LEAPS.down - LEAPS.up), 0, 1) : Math.min(1, t / (big ? HOP_TIME : 0.5));
-        h.w.n = v.norm(v.lerp(q.from, q.to, big ? j : smooth(j))); if (!big) h.lift += Math.sin(Math.PI * j) * (garden.hatched.family === 'fox' ? 0.2 : 0.32); else if (!springs()) h.lift += hopLift(t); if (!big || near > 0.1) faceYou(10); pose(j < 1 ? 0.2 : -0.15, 0, 0.5, 0);
+        const bun = lop(), j = bun ? clamp((t - CROUCH) / HOP_TIME, 0, 1) : springs() ? clamp((t - LEAPS.up + GATHERED) / (LEAPS.down - LEAPS.up), 0, 1) : Math.min(1, t / (big ? HOP_TIME : 0.5)); if (bun && !reducedMotion) h.spring = hopAt(t, CROUCH, HOP_TIME);
+        h.w.n = v.norm(v.lerp(q.from, q.to, big ? j : smooth(j))); if (!big) h.lift += Math.sin(Math.PI * j) * (garden.hatched.family === 'fox' ? 0.2 : 0.32); else if (bun) h.lift += hopLift(t, CROUCH); else if (!springs()) h.lift += hopLift(t); if (!big || near > 0.1) faceYou(10); pose(j < 1 ? 0.2 : -0.15, 0, 0.5, 0);
         if (j >= 1 && once('land')) { h.squish = 1; h.earT = [0.01, 0.2]; emit('sound', { name: 'hop' }); }
       }
     } else if (k === 'tiptoe') {
@@ -1705,7 +1710,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       const arc = grown() ? h.jump.hop ??= hopArc(h.jump.h0, h.jump.h1) : null, long = arc ? arc.long : 0.55;   // a Budling's is a real hop (hops.js)
       if (springs() && !reducedMotion) {
         h.jump.wait ??= CROUCH;
-        if (h.jump.wait > 0) { h.jump.wait -= dt; h.spring = SPRING.up - Math.max(0, h.jump.wait); turnToward(h.w, h.jump.face, dt * 10); return; }
+        if (h.jump.wait > 0) { h.jump.wait -= dt; h.spring = leap().up - Math.max(0, h.jump.wait); turnToward(h.w, h.jump.face, dt * 10); return; }
         h.spring = hopAt(Math.min(1, h.jump.t + dt / long), 0, 1);
       }
       h.jump.t = Math.min(1, h.jump.t + dt / long);
@@ -1870,12 +1875,19 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
     H.pos = surface(hatch.w.n, hatch.lift);
     { // pitch tips it forward from its feet (nose down), roll leans it to one side
-      const P = hatch.pose, n0 = benchUp(hatch.w.n, hatch.square || 0), f0 = tangent(hatch.w.f, n0), r = v.cross(n0, f0), f1 = rotate(f0, r, P.pitch), n1 = rotate(n0, r, P.pitch);
+      // Near a house everyone stands square to it, but the lawn there is still as round as the planet. The grown bunny's paws and long ears lie on the
+      // lawn, so she leans the way it does. By the door, on her cushion and indoors she's square like the rest
+      const onLawn = lop() && !hatch.square && !hatch.jump && visit.scene !== 'cushion' && !['cushion', 'tucked', 'growing', 'nest', 'bench'].includes(hatch.mode);
+      const P = hatch.pose, n0 = onLawn ? lawnUp(hatch.w.n) : benchUp(hatch.w.n, hatch.square || 0), f0 = tangent(hatch.w.f, n0), r = v.cross(n0, f0), f1 = rotate(f0, r, P.pitch), n1 = rotate(n0, r, P.pitch);
       if (typeof HOST === 'undefined' || HOST === 'web') H.level = basisQuat(n0, f0), H.nod = [P.pitch, P.roll];   // for one whose paws stay where they are: his head does it (budling-bear.js)
+      // and where the lawn is higher still under the tips of her ears, she lays them on it, never in it
+      if (typeof HOST === 'undefined' || HOST === 'web') H.rise = onLawn && !(hatch.speed > 0.05) ? [1, -1].map(m => Math.min(0.08, Math.max(0, ...[0, 0.2, 0.4].map(z => { const q = v.norm(v.add(H.pos, v.add(v.mul(r, 0.48 * m), v.mul(f0, z)))); return v.dot(n0, v.sub(surface(q, groundLift(q)), H.pos)); })))) : null;
       H.quat = Math.abs(P.pitch) + Math.abs(P.roll) > 0.002 ? basisQuat(rotate(n1, f1, P.roll), f1) : basisQuat(n0, f0);
     }
     H.scale = [1 + (1 - squash) * 0.6, squash * (1 + stretch * 0.14), 1 + (1 - squash) * 0.6];
-    if (hatch.asleep) { const b = Math.sin(visit.time * 1.6) * 0.025; H.scale = [1.12 + b, 0.8 - b, 1.12 + b]; }
+    const ownNap = lop() && visit.scene !== 'cushion' && !['cushion', 'tucked'].includes(hatch.mode);   // she lies flat by herself, so nothing presses her flatter
+    if (ownNap && (hatch.asleep || hatch.lie > 0.01)) { /* as she is */ }
+    else if (hatch.asleep) { const b = Math.sin(visit.time * 1.6) * 0.025; H.scale = [1.12 + b, 0.8 - b, 1.12 + b]; }
     else if (hatch.lie > 0.01) { const k = smooth(hatch.lie); H.scale = [H.scale[0] + 0.16 * k, H.scale[1] - 0.3 * k, H.scale[2] + 0.16 * k]; }   // lying down
     const closed = visit.time < hatch.eyesClosedUntil || stretch > 0.4, drowsy = hatch.mode === 'sleepy' || hatch.mode === 'homeward';
     hatch.eyes += ((closed ? 0.12 : drowsy ? 0.5 : 1) - hatch.eyes) * 0.3;
@@ -1883,21 +1895,22 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     H.eyes = hatch.eyes;
     H.stretch = hatch.stretch; H.cheer = hatch.cheerAt == null ? null : visit.time - hatch.cheerAt; H.rock = hatch.mode === 'favourite' && hatch.favT ? hatch.favT - 0.8 : null; H.drowsy = drowsy;   // for a companion with moves of her own (felt.js)
     { // how it feels about what's going on, and how the bear and the fox keep you company while you stand about
-      const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', reynard = springs(), stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
+      const h = hatch, bear = garden.hatched?.family === 'bear', fox = garden.hatched?.family === 'fox', reynard = fox && springs(), bun = lop(), stood = h.mode === 'follow' && !(h.speed > 0.05) && !h.asleep ? quirkIdle : 0, ago = x => (x == null ? null : visit.time - x);
       h.besideT = ['bench', 'garden'].includes(h.mode) && player.mode === 'sitting' ? h.besideT ?? visit.time : null;
       const gift = !!orchard.st.gift, there = h.mode === 'apple' && !(h.speed > 0.05);
       H.feeling = play?.face || (hasFeelings(garden.hatched?.family) ? feeling({ mode: h.mode, habit: h.q && h.q.phase !== 'go' ? { kind: h.q.kind, t: h.q.t, done: h.q.phase === 'resolve' } : null, admired: h.admire, woke: ago(h.wokeAt),
         croak: ago(h.croakAt), ate: ago(h.ateAt), snag: ago(h.snagAt), eating: there && gift, sniffing: there && !gift, lead: h.leadT, beside: ago(h.besideT), spot: h.mode === 'hollow' ? h.hollowT : h.favT }) : null);
       H.paw = play?.pat != null ? play.pat : !bear ? null : h.mode === 'quirk' && h.q.kind === 'digging' && h.q.phase === 'resolve' ? h.q.t : stood > 6 && stood < 8.6 ? stood - 6 : null;   // pats the earth back down; or pats beside you, for you to look
       if (typeof HOST === 'undefined' || HOST === 'web') {   // grown, he looks back over his shoulder at his own two buds; and the axolotl, before that, spreads his frills
-        const newt = garden.hatched?.family === 'axolotl' && grown(), look = (stood - 24) % 40; H.peek = (bear && grown() || newt || reynard) && stood > 24 && look < (newt ? 7 : 6.4) ? look : null; H.flare = newt && stood > 6 && stood < 10.6 ? stood - 6 : null;
+        const newt = garden.hatched?.family === 'axolotl' && grown(), look = (stood - 24) % 40; H.peek = (bear && grown() || newt || reynard || bun) && stood > 24 && look < (newt ? 7 : 6.4) ? look : null; H.flare = newt && stood > 6 && stood < 10.6 ? stood - 6 : null;
+        H.twitch = bun && stood > 6 && stood < 12.4 ? stood - 6 : null;   // she gives her ears a flick, one and then the other
       }
-      H.lounge = bear && H.peek == null && (h.mode === 'favourite' && h.favT > 5 || stood > 11);   // then sits right back on his rump
+      H.lounge = (bear || bun) && H.peek == null && (h.mode === 'favourite' && h.favT > 5 || stood > (bun ? 14 : 11));   // then sits right back on his rump; she tucks her paws in and makes a loaf
       // the fox asks you to play: down in front, a wiggle, and a pounce; then his tail goes slowly from side to side. When it's your
       // fingers he's after, the wiggle is over and he's already leaping (2.05 seconds in: LEAP in felt-fox.js)
       H.pounce = !fox ? null : h.mode === 'quirk' && h.q.kind === 'pounce' && h.q.phase === 'resolve' && !(reynard && !h.q.sprung) ? (reynard ? GATHERED : 2.05) + h.q.t : stood > 6 && stood < 10.6 ? stood - 6 : null;
       H.swish = fox && stood > 14 && (stood - 14) % 22 < 5.6 && !(reynard && H.peek != null) ? (stood - 14) % 22 : null;
-      if (typeof HOST === 'undefined' || HOST === 'web') { H.tall = play?.tall ?? null; H.spring = !reynard ? null : h.spring ?? (h.landedAt != null && visit.time - h.landedAt < 0.35 ? SPRING.down + visit.time - h.landedAt : null); }
+      if (typeof HOST === 'undefined' || HOST === 'web') { H.tall = play?.tall ?? null; H.spring = !springs() ? null : h.spring ?? (h.landedAt != null && visit.time - h.landedAt < 0.35 ? leap().down + visit.time - h.landedAt : null); }
     }
     H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish; H.speed = hatch.speed || 0; H.bounce = H.moving && hatch.hop === 1 ? hatch.bounce || 0 : 0;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0) + hatch.pose.ears);

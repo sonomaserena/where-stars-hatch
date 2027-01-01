@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — Standalone packaging
 
-**To try.** From main `8532dc96`, the standalone page went from 16,777,171 to 15,912,391 bytes (864,825 free under 16 MiB). Build `game-5786076154`. The Fox and Bunny keep their current Budlings. Bear and Axolotl still use their larger Hatchlings offline. (Since then the Fox uses his too, with 1,212,790 bytes free.) No new character work assigned.
+**To try.** From main `8532dc96`, the standalone page went from 16,777,171 to 15,912,391 bytes (864,825 free under 16 MiB). Build `game-5786076154`. The Fox and Bunny keep their current Budlings. Bear and Axolotl still use their larger Hatchlings offline. (Since then the Fox and the Bunny use theirs too, with 1,555,181 bytes free.) No new character work assigned.
 
 **Build learning.** Compare embedded images across GLBs before trimming content. The player body repeats three images already packed for hair (694,110 raw bytes). The standalone build now uses the hair image table for the body too. The existing loader inflates four image blocks when restoring the body, including one unique image. Check the reconstructed GLBs against their original hashes after any packing change. Hosted assets stay separate.
 
@@ -16,19 +16,39 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Bunny
 
-**To try.** The Bunny Budling (CH-28) is a provisional studio character in the private Development Room → Characters, pinned at `94f7f997`, waiting for Serena's iPhone approval. Built from main `6264d67f` on `claude/gracious-ride-9nt9o9`. No game file changed; the accepted Hatchlings, Bear, Axolotl and Fox are untouched. [Studio record](../experiments/bunny-budling/README.md), [comparison](../assets/bunny-budling/studio-comparison.jpg), [movement numbers](../assets/bunny-budling/evidence/movement-check.txt).
+**To try.** Serena approved the Bunny Budling in the private Development Room on her iPhone, January 1, 2027 (`94f7f997`), and she is marked Accepted there (`lookdev-pbr` at `d1758984`). She is now in the private game, waiting for Serena: Test room → **Test the grown Bunny**, six steps. 2.12 stays Partly built. No 2.20 or 2.21.
 
-**Decisions.** The old sculpt was rejected against CH-28: its ears are fused to its cheeks. One authorized Meshy sculpt was made for 20 included credits (1,535 left) after a verified transfer into Blender; that authority is now used. Ears, pom, longer tails and buds are built by hand. Faces come from expressions r01 only.
+**How she's put together.** The same way as the Fox. `assets/budlings/budling-bunny-felt.glb` is the studio's file, unchanged. `src/core/budling-bunny.js` dresses her, `src/core/budling-bunny-pose.js` moves her, `src/render/budling-bunny.js` is her cloth: the Hatchling Fox's with each difference written out, sharing his wool drawing because hers is stroke for stroke the same. A test holds every studio pose, step and face to the studio's numbers. The four Hatchlings, the Bear, the Axolotl and the Fox come out identical by fingerprint. Age, charts, genetics and saves are read as before, and her voice is the existing Hearthspeech.
 
-**Remaining.** Serena's studio verdict. Only then: game integration, her Budling games, standalone weight (1,212,790 bytes spare before her) and her Test room checklist. Not tested: a real iPhone, its speed, or anything in the game.
+**What's new since the studio, for Serena's eye** ([pictures](../assets/bunny-budling/evidence/garden-r01.jpg)).
 
-**Stop here** until she answers. No 2.20 or 2.21.
+- *Colours.* She wears her two people's colours by the Hatchling's rule, but the second goes into her rosy ears and down her front only about half as strongly (`MINGLE`), because CH-28's ears are still rosy. At full strength the linings went flat violet.
+- *Pace.* The studio had one slow hop. Here it runs from an amble to a run, paws planted.
+- *Left standing:* ears at 6 seconds, a loaf from 14, a look back at her buds from 24.
+- *Pounce:* she gathers, then hops at your fingers. Her happy hop and landings come down faster than in the studio (D-201).
+
+**In the game's own movement.**
+
+- *Stretch to nap* goes through sitting, whenever sleep comes, and so does a paw held to her face. Her paw's deepest brush with her cheek wool is .08, from .21 going straight (she is 3 tall).
+- *Ears* go at most .085 into her cheek wool and never into her body or the ground.
+- *Paws* drift less than .026 m while planted, from .14 to 2.3 m/s. If she's stopped mid-hop she lands it first.
+- *Tall step:* high steps, a gather, a hop, all four paws on the boards, and down. *Pebble:* between both paws, standing and walking.
+
+**On the lawn by the cottage.** Everybody near a house stands square to the house, while the lawn there still curves with the planet. Where she sleeps when you arrive that tipped her 17 degrees, so her chin, front paws and ear tips were under the grass. She now leans with the lawn (`lawnUp`), rests her ears on it where it rises (`rise`), isn't pressed flatter by the older sleeping squash, and sleeps .8 m further from the path's stones. **The other families still tip and squash there,** as accepted. It shows on the sleeping Bear as a raised rump. Left alone; offer it to Serena as its own small job.
+
+**If her file can't be fetched,** the larger Bunny Hatchling with two buds stands in, the saved age stays Budling, and the next visit tries again. The single page always uses this stand-in instead of the old sculpt.
+
+**Weight.** Hosted, drawn triangles with wool: 142,800 (Fox 135,286, Axolotl 147,724). Single page 15,222,035 bytes, 1,555,181 free. Of the hosted files under `a/`, only hers changed.
+
+**Evidence.** Headless Chromium on the hosted build: three pairs of colours and three tails in Look Closer, hop, turn, tall step, pebble, stretch, ears, loaf, look back, nap, Hatchling and back, the other three Budlings and back, a blocked download, and the single page with the network off. The nap was looked at again after the lawn fix. No page errors apart from the blocked file. **Not tested:** a real iPhone, its speed, heat or memory; overnight growth; dusk light out in the garden (Look Closer keeps its own light).
+
+**Stop here** until she answers. If she approves, record it, retire only **Test the grown Bunny**, and close 2.12 if nothing else is open in its row.
 
 ### Build learning
 
-- **Hang long ears by gravity, after the pose.** Posing each ear by hand put them through cheeks and floor in the nap and loaf. One last step now lets each ear hang, keeps it off her cheek and lays it on the ground, so a pose only says what an ear does of its own accord. Observed in the studio. Reuse for anything long and soft that hangs from a moving head.
-- **Turn only while no paw is down.** Turning smoothly through the page's ring of hops would drag planted paws. Turning in the air alone keeps them within .002 (`slide.mjs`). Reuse when the hop meets the garden's curved ground.
-- **Listen for errors while pressing and patting.** A missing name froze the hop, and the pat still called the Fox's. Numbers and still pictures both looked fine; `phone.py` now pats her too. Reuse for any page grown from another character's.
+- **Look at a sleeping animal where it actually sleeps.** Every number said her ears cleared the ground, because the sums used flat ground. Hiding the ground in the browser showed the buried paws at once. Reuse for anything that lies down: measure against the drawn lawn, turned the way the game turns it (the last two tests in `budling-bunny.test.js`).
+- **Hang long ears by gravity, after the pose.** One last step lets each ear hang, keeps it off her cheek and lays it on the ground, so a pose only says what an ear does of its own accord. It carried over to the game unchanged. Reuse for anything long and soft on a moving head.
+- **Put the first game picture beside the approved one before tuning movement.** The colour rule was right by test and wrong by eye: her rosy ears had gone violet.
 
 ## 2.12 — The grown Fox
 

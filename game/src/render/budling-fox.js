@@ -28,11 +28,7 @@ export function budlingFoxCloth({ VERT, skin }, small) {
     ['bh=.0098*(1.-.40*smoothstep(.45,1.,abs(bx)/bw))', 'bh=.0125*(1.-.55*smoothstep(.2,1.,abs(bx)/bw))'], ['bd)*.35*bu)', 'bd)*.35)'], ['vec3(.640,.285,.095)', 'vec3(.700,.285,.085)'], ['aa(bd-bh)*bu)', 'aa(bd-bh))']]);
   const MOUTH_FS = changed(drawn.MOUTH_FS, [['vU-vec2(sh,-.030)', 'vU/1.16-vec2(sh,-.020)'], ['sm1),.085)', 'sm1),.075)']]);
 
-  // his buds: aSide is 0 on his own left and 1 on his right. uH stands each on its hinge, turned with his chest; then it's moved to wherever the felt it's
-  // sewn to has gone (seat: how much of each bone that felt follows). aUv is measured from the rib down the middle of a feather, for its veins
-  const LEAF_VS = (k, { hinge, chest }) => `attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;attribute float aSide;\nuniform mat4 uH[2];\nvarying vec2 vV;varying vec3 vP;varying vec3 vN;varying vec3 vW;varying float vSide;\n${VERT}${skin(k)}
-vec3 sewn(float s){${hinge.map((h, i) => `vec4 r${i}=vec4(${h.rest.map(n).join()},1.);vec3 d${i}=(${h.seat.map(([j, w]) => `uB[${j}]*r${i}*${n(w)}`).join('+')}-uB[${chest}]*r${i}*${n(h.seat.reduce((a, [, w]) => a + w, 0))}).xyz;`).join('')}return s<.5?d0:d1;}
-void main(){vV=aUv;vP=aPos;vSide=aSide;mat4 H=uB[${chest}]*uH[int(aSide+.5)];vN=mat3(matrix_model)*mat3(H)*aNor;vec4 w=matrix_model*vec4((H*vec4(aPos,1.)).xyz+sewn(aSide),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
+  const LEAF_VS = (k, L) => budVert(k, L, { VERT, skin });
   const LEAF_FS = H => `uniform sampler2D uTex;\nuniform vec3 view_position;\nuniform vec3 uLeafA;\nuniform vec3 uLeafB;\nvarying vec2 vV;varying vec3 vP;varying vec3 vN;varying vec3 vW;varying float vSide;\n${AIR}
 void main(){vec3 n=normalize(vN);float an=atan(vP.z,vP.x);vec2 m=vec2(an*.42,vP.y*1.0);vec3 t=texture2D(uTex,m).xyz-.5,u=texture2D(uTex,m*2.7).xyz-.5;
  n=normalize(n+vec3(t.x+u.x*.5,t.y+u.y*.5,0.)*.50);float y=vP.y/${H.toFixed(3)},r=length(vP.xz);vec3 c=mix(uLeafA,uLeafB,step(.5,vSide))*(1.+t.z*.34+u.z*.26);c=mix(c,c*vec3(.86,.66,.52),smoothstep(.34,.0,y)*.55);c=mix(c,min(vec3(1.),c*1.10+.04),smoothstep(.45,1.,y)*.5);
@@ -57,4 +53,9 @@ void main(){vec3 n=normalize(vN);float an=atan(vP.z,vP.x);vec2 m=vec2(an*.42,vP.
   };
 }
 // a turn, a stretch and a place, as the shader's matrix. What hangs here was made where the buds meet his back, so its place is measured from his own middle
-const placing = (p, q, s) => { const [x, y, z] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((d, i) => { const u = [q[0], q[1], q[2]], c = v.cross(u, d); return v.mul(v.add(d, v.mul(v.add(v.mul(c, q[3]), v.cross(u, c)), 2)), s[i]); }); return [...x, 0, ...y, 0, ...z, 0, ...p, 1]; };
+export const placing = (p, q, s) => { const [x, y, z] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((d, i) => { const u = [q[0], q[1], q[2]], c = v.cross(u, d); return v.mul(v.add(d, v.mul(v.add(v.mul(c, q[3]), v.cross(u, c)), 2)), s[i]); }); return [...x, 0, ...y, 0, ...z, 0, ...p, 1]; };
+// A pair of buds: aSide is 0 on his own left and 1 on his right. uH stands each on its hinge, turned with his chest; then it's moved to wherever the felt it's
+// sewn to has gone (seat: how much of each bone that felt follows). aUv is measured from the rib down the middle of a feather, for its veins
+export const budVert = (k, { hinge, chest }, { VERT, skin }) => `attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;attribute float aSide;\nuniform mat4 uH[2];\nvarying vec2 vV;varying vec3 vP;varying vec3 vN;varying vec3 vW;varying float vSide;\n${VERT}${skin(k)}
+vec3 sewn(float s){${hinge.map((h, i) => `vec4 r${i}=vec4(${h.rest.map(n).join()},1.);vec3 d${i}=(${h.seat.map(([j, w]) => `uB[${j}]*r${i}*${n(w)}`).join('+')}-uB[${chest}]*r${i}*${n(h.seat.reduce((a, [, w]) => a + w, 0))}).xyz;`).join('')}return s<.5?d0:d1;}
+void main(){vV=aUv;vP=aPos;vSide=aSide;mat4 H=uB[${chest}]*uH[int(aSide+.5)];vN=mat3(matrix_model)*mat3(H)*aNor;vec4 w=matrix_model*vec4((H*vec4(aPos,1.)).xyz+sewn(aSide),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;

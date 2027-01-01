@@ -13,13 +13,14 @@ import { prepareFox, foxPose } from './felt-fox.js';
 import { prepareBudling, budlingPose, dye } from './budling-bear.js';
 import { prepareAxolotl, axolotlBudlingPose } from './budling-axolotl.js';
 import { prepareGrownFox, foxBudlingPose } from './budling-fox.js';
+import { prepareGrownBunny, bunnyBudlingPose } from './budling-bunny.js';
 import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
 // zones: colour regions, applied in order: coat = mix(coat, colour, mask * amount). A mask multiplies
 // factors [axis, e0, e1] (smoothstep, or step when e0 == e1; axis x, y, z, 'ax' for |x|, '-y' and similar),
 // ['ell', e0, e1, centre, radii, 'ax'?] (distance inside an ellipsoid, mirrored to both sides with 'ax'), ['dot', e0, e1, direction] (across a tilted plane)
-// or ['n', e0, e1, direction, 'ax'?] (which way the felt faces, mirrored with 'ax': the bunny budling's ears are cupped, pink only inside).
+// or ['n', e0, e1, direction, 'ax'?] (which way the felt faces, mirrored with 'ax').
 // face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
 // [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
 // (D-075: the art leads, the model follows. Match the approved sheet, never the other way round.)
@@ -101,14 +102,9 @@ export const FAMILIES = {
 export const EARS = { bunny: 'ears', fox: 'ears', bear: 'ears', axolotl: 'frills' };
 
 // ---------- budlings (design 5, D-036, D-038) ----------
-// A budling is its own model, built from its family's Budling sheet head and all
-// (assets/budlings/<family>/scripts/build_budling.py), so its felt zones and face are its own numbers,
-// in the model's own units (floor at y = 0). Anything not given is the hatchling's.
-function budlingOf(family, rest) {
-  const H = FAMILIES[family];
-  return { ornament: H.ornament, ...rest, coat: { ...H.coat, ...rest.coat }, tint: { ...H.tint, ...rest.tint } };
-}
-// The felt ones (2.12) are fetched, so only the hosted game has them: the single page has no room, and draws the Hatchling bigger instead.
+// A budling is its own model, built from its family's Budling sheet head and all, so its felt and its face are its own numbers,
+// in the model's own units (floor at y = 0).
+// They (2.12) are fetched, so only the hosted game has them: the single page has no room, and draws the Hatchling bigger instead.
 export const BUDLINGS = {
   ...(typeof HOST === 'undefined' || HOST === 'web' ? { bear: { // CH-30, as Serena accepted him in the studio, January 1, 2027: budling-bear.js dresses and moves him, render/budling-bear.js is his cloth
     felt: 'budling-bear', file: 'budling-bear.glb', sha256: '463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a',
@@ -133,26 +129,14 @@ export const BUDLINGS = {
     coat: FAMILIES.fox.coat, tint: FAMILIES.fox.tint, ornament: 'inner', bud: null,
     face: { eyes: [0.395, 1.985], cheeks: [0.63, 1.775], mouth: [0.08, 1.81], brow: 2.31 },
     bones: { ...FAMILIES.fox.bones, felt: 'budling-fox', unit: 4.1215, planted: true },
+  }, bunny: { // CH-28, as Serena accepted her in the studio, January 1, 2027: budling-bunny.js dresses and moves her, render/budling-bunny.js is her cloth
+    felt: 'budling-bunny', file: 'budling-bunny-felt.glb', sha256: '37981368b2035f156d4c551eccc603e16392304862923363b100acaed0ca3070',
+    height: 0.775, bounds: { floor: 0.004, top: 3.0043, under: 0.0062 },
+    rides: 1.262,   // so an apple in her mouth is the size it was in the Hatchling's
+    coat: FAMILIES.bunny.coat, tint: FAMILIES.bunny.tint, ornament: 'inner', bud: null,
+    face: { eyes: [0.46, 2.19], cheeks: [0.63, 1.905], mouth: [0.08, 1.90], brow: 2.50 },
+    bones: { ...FAMILIES.bunny.bones, felt: 'budling-bunny', unit: 3.8713, planted: true },
   } } : {}),
-  bunny: budlingOf('bunny', { // CH-28: long lop ears cupped pink inside, a fuller pom-pom, two petal buds at the nape
-    file: 'budling-bunny.glb', sha256: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3',
-    height: 0.775, bounds: { floor: 0.0003, top: 1.934 },   // (1.25 times the hatchling, floor to the crown, as on CH-28's growth line)
-    // the petal buds are the felt's own, as CH-28 draws them: lavender and peach, each leaning toward its person's colour
-    // (the rest is what the first bunny hatchling wore, which this model was painted from)
-    coat: { base: '#F2E7D5', belly: '#FFF5E7', inner: '#E9AAA9', tip: '#FFF8EE', nose: '#C77F85', blush: '#ED9BA2', eye: '#3b2f4a', freckle: '#B88076', budA: '#C9B3DC', budB: '#F3BF98' },
-    tint: { base: ['A', 0.3], belly: ['B', 0.28], inner: ['B', 0.3], budA: ['A', 0.6], budB: ['B', 0.6] },
-    zones: [
-      { color: 'belly', amount: 0.6, mask: [['ell', 1.0, 0.7, [0, 0.55, 0.42], [0.36, 0.42, 0.4]]] },
-      // the inside of each ear's cup: the felt that faces forward and in, on the hanging ear, clear of the head
-      { color: 'inner', amount: 0.92, mask: [['n', 0.5, 0.75, [-0.9, 0, 0.44], 'ax'], ['ax', 0.52, 0.6], ['y', 0.5, 0.58], ['ell', 1.0, 1.05, [0, 1.45, 0.33], [0.6, 0.5, 0.62]]] },
-      { color: 'tip', amount: 0.85, mask: [['-z', 0.58, 0.68], ['-y', -0.66, -0.56]] },   // the pom-pom, paler
-      { color: 'budA', amount: 1, mask: [['ell', 1.0, 0.85, [0.3, 0.84, -0.25], [0.3, 0.2, 0.14]], ['-z', 0.17, 0.21], ['x', 0.03, 0.08]] },
-      { color: 'budB', amount: 1, mask: [['ell', 1.0, 0.85, [-0.3, 0.84, -0.25], [0.3, 0.2, 0.14]], ['-z', 0.17, 0.21], ['-x', 0.03, 0.08]] },
-    ],
-    face: { eyes: [0.26, 1.46], eye: [1.08, 1.25], cheeks: [0.4, 1.25], mouth: [0.036, 1.255], nose: [0, 1.33], spots: [[0.1, 0.35, 1], [-0.12, 0.2, 0.9], [0.05, 0.05, 0.8], [-0.04, 0.5, 0.8]], brow: 1.63 },
-    bud: null,
-    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2'], sway: { left: ['ear.R'], right: ['ear.L'] }, earIn: 0.2, legs: [['leg.L', 1], ['leg.R', -1]], buds: ['bud.L', 'bud.R'] },   // (the flaps meet the shoulders past 0.22 in, sooner as the head tilts)
-  }),
 };
 // the model drawn for a family at a stage: its own, or the hatchling standing in for one not yet made
 export const modelFor = (family, stage = 'hatchling') => (stage === 'budling' && BUDLINGS[family] ? { stage: 'budling', spec: BUDLINGS[family], key: 'budling-' + family } : { stage: 'hatchling', spec: FAMILIES[family], key: 'hatchling-' + family });
@@ -356,7 +340,7 @@ function ornamentPiece(C, o, size = 1) {
 // venus: [A's, B's] { shape, colour } };
 // without it the hatchling wears its family's own felt and plain face.
 // stage: which model the bytes are (modelFor): a budling's own, or the hatchling's
-const PREPARE = { bunny: prepareBunny, bear: prepareBear, fox: prepareFox, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': prepareBudling, 'budling-axolotl': prepareAxolotl, 'budling-fox': prepareGrownFox } : {}) };   // (the axolotl hatchling's are felt.js's)
+const PREPARE = { bunny: prepareBunny, bear: prepareBear, fox: prepareFox, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': prepareBudling, 'budling-axolotl': prepareAxolotl, 'budling-fox': prepareGrownFox, 'budling-bunny': prepareGrownBunny } : {}) };   // (the axolotl hatchling's are felt.js's)
 export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'hatchling') {
   const model = modelFor(family, stage), spec = model.spec;
   if (spec.felt) return (PREPARE[spec.felt] || prepareFelt)(bytes, spec, look, model.stage);
@@ -484,7 +468,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
-const POSE = { bunny: bunnyPose, bear: bearPose, fox: foxPose, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': budlingPose, 'budling-axolotl': axolotlBudlingPose, 'budling-fox': foxBudlingPose } : {}) };
+const POSE = { bunny: bunnyPose, bear: bearPose, fox: foxPose, ...(typeof HOST === 'undefined' || HOST === 'web' ? { 'budling-bear': budlingPose, 'budling-axolotl': axolotlBudlingPose, 'budling-fox': foxBudlingPose, 'budling-bunny': bunnyBudlingPose } : {}) };
 export function creaturePose(bones, s) {
   if (bones.felt) return (POSE[bones.felt] || feltPose)(bones, s);
   const t = s.t, still = !!s.reduced, wig = still ? 0 : s.wiggle || 0, sleep = !!s.asleep, moving = !!s.moving;
@@ -496,11 +480,10 @@ export function creaturePose(bones, s) {
   const curl = s.tail === 'curl' ? 0.32 * (bones.curl ?? 1) : 0, swing = s.tail === 'sweep' ? 1.7 : 1;   // (bones.curl: less, for a tail that already rises)
   bones.tail.forEach((b, i) => { turns[b] = [(i < 4 ? curl * (i + 1) * 0.5 : 0) + (sleep ? 0.05 : 0), still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * 0.7) * (moving ? 0.22 : 0.12) * (1 + wig * 2) * swing, 0]; });
   const sway = [...bones.sway.left.map(b => [b, -1, 0]), ...bones.sway.right.map(b => [b, 1, 1])];
-  // (positive is outward. bones.earIn caps how far in an ear that hangs beside the body may come. When the head
-  // tilts toward that ear's shoulder the flap drops as well as turns, so each unit of tilt costs about two of swing)
+  // (positive is outward)
   sway.forEach(([b, side, k], i) => {
     const out = face.lift * 0.07 + (sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35;
-    turns[b] = [0, 0, side * (bones.earIn === undefined ? out : Math.max(2.2 * Math.max(0, -side * turns[bones.head][2]) - bones.earIn, out))];
+    turns[b] = [0, 0, side * out];
   });
   // the frills trail a turn (makeTrail): each swings back from its root about the body's up, and bends further
   // along its length, so its tip lags most. (The rig's rest turns are all square to the model, so local Y is up.)
@@ -512,8 +495,6 @@ export function creaturePose(bones, s) {
   // every family's tail follows the body round a moment late, its base first
   if (tr?.tail) { const [base, ...rest] = bones.tail; turns[base][1] += tr.tail; for (const b of rest) turns[b][1] += (tr.tailTip - tr.tail) / rest.length; }
   bones.legs.forEach(([b, k]) => { turns[b] = [moving && !still ? Math.sin(t * 8) * 0.35 * k : 0, 0, 0]; });
-  // buds that are the felt's own (the bunny's petals) lift a little with each breath, and flutter when it's happy
-  (bones.buds || []).forEach((b, i) => { turns[b] = [0, 0, (i ? -1 : 1) * (still ? 0 : br * 1.5 + wig * 0.22 * (0.5 + 0.5 * Math.sin(t * 30 + i)))]; });
   return { turns, mouthWidth: 1 + face.smile * 0.15, chest: [1 + br * 0.6, 1 + br, 1 + br * 0.6], eyes: face.lid * Math.max(0.14, sleep ? 0.14 : Math.min(s.eyes ?? 1, tr?.eyes ?? 1)) };
 }
 
