@@ -16,7 +16,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Bunny
 
-**To try.** The Bunny Budling (CH-28) is a provisional studio character for the private Development Room → Characters, waiting for Serena's iPhone approval. Built from main `6264d67f` on `claude/gracious-ride-9nt9o9`. No game file changed; the accepted Hatchlings, Bear, Axolotl and Fox are untouched. [Studio record](../experiments/bunny-budling/README.md), [comparison](../assets/bunny-budling/studio-comparison.jpg), [movement numbers](../assets/bunny-budling/evidence/movement-check.txt).
+**To try.** The Bunny Budling (CH-28) is a provisional studio character in the private Development Room → Characters, pinned at `94f7f997`, waiting for Serena's iPhone approval. Built from main `6264d67f` on `claude/gracious-ride-9nt9o9`. No game file changed; the accepted Hatchlings, Bear, Axolotl and Fox are untouched. [Studio record](../experiments/bunny-budling/README.md), [comparison](../assets/bunny-budling/studio-comparison.jpg), [movement numbers](../assets/bunny-budling/evidence/movement-check.txt).
 
 **Decisions.** The old sculpt was rejected against CH-28: its ears are fused to its cheeks. One authorized Meshy sculpt was made for 20 included credits (1,535 left) after a verified transfer into Blender; that authority is now used. Ears, pom, longer tails and buds are built by hand. Faces come from expressions r01 only.
 

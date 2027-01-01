@@ -8,7 +8,7 @@ The pearl-cream lop a year on (CH-28), built for phase 2.12 from [packet 04](../
 
 ## Her page
 
-Development Room → Characters → Bunny, behind the owner's key (D-200). It is published through the catalogue on `lookdev-pbr`, pinned to one commit of this branch. Opening the live page with the real key is Serena's to do; no agent holds it. She has no Worker or key of her own.
+Development Room → Characters → Bunny, behind the owner's key (D-200). It is published from pinned commit `94f7f997` through the catalogue on `lookdev-pbr` (`6cb96c97`, run 53167609215). Live, the room, this page and its script all refuse no key, a wrong key, a made-up guest link and a forged cookie. The room's own tests, with a stand-in key, show the owner gets in and a real guest link does not reach Characters. Opening the live page with the real key is Serena's to do; no agent holds it. She has no Worker or key of her own.
 
 ## How she was made
 
