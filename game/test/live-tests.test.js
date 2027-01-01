@@ -32,13 +32,13 @@ test('accepted dressing keeps the permanent scenario and comparisons rather than
   assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
 });
 
-test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back, the Angler’s day and winter, and the grown Bear are absent from active checklist launch menus', () => {
-  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day', 'angler-winter', 'bear-budling']) {
+test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back, the Angler’s day and winter, and the Bear and Axolotl Budlings are absent from active checklist launch menus', () => {
+  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day', 'angler-winter', 'bear-budling', 'axolotl-budling']) {
     assert.equal(FEATURES.find(f => f.id === id)?.retired, true);
     assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
   }
   assert.deepEqual(ACTIVE_FEATURES, FEATURES.filter(f => !f.retired));
-  const newt = ACTIVE_FEATURES.find(f => f.id === 'axolotl-budling');   // the one waiting for Serena (2.12)
+  const newt = FEATURES.find(f => f.id === 'axolotl-budling');   // accepted, with its scenario retained
   assert.equal(newt.start.family + newt.start.age + newt.tab, 'axolotlbudlingAnimals'); assert.equal(newt.steps.length, 6);
   const bear = FEATURES.find(f => f.id === 'bear-budling');
   assert.equal(bear.start.family, 'bear');

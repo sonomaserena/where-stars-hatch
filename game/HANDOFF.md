@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Axolotl
 
-**To try · January 1, 2027.** Serena approved the Axolotl Budling in the private studio on her iPhone at `e28db884`, and he's now in the private game. She hasn't seen him there yet. Test room → **Test the grown Axolotl** (six steps). 2.12 stays Partly built: after him come the Fox and the Bunny. No 2.20 or 2.21.
+**Accepted · January 1, 2027.** Serena approved the Axolotl Budling in the private studio on her iPhone at `e28db884`, then completed his six-step checklist in the private game at deployed main `f9254647`: “Axolotl budling is done and I did the checklist in test room so it can be removed”. Retire only **Test the grown Axolotl**; keep the scenario, steps and all permanent controls. 2.12 stays Partly built: after him come the Fox and the Bunny. No 2.20 or 2.21.
 
 **How he's put together.** `assets/budlings/budling-axolotl.glb` is the studio's file, unchanged. `src/core/budling-axolotl.js` dresses him, `src/core/budling-axolotl-pose.js` moves him, and `src/render/budling-axolotl.js` is his cloth. His cloth and movements come from his own studio, not from the Bear's. A test compares every pose, step and face with the studio's numbers, with each of his three fins. His buds ride the patch of felt they're sewn to (`SEAT`), so they stay on when he curls up. The four Hatchlings and the Bear came out identical by fingerprint. No save changes: age, charts and genetics are read as before, and his voice is the existing Hearthspeech.
 
@@ -14,7 +14,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **If his file can't be fetched,** the larger Axolotl Hatchling stands in, the saved age stays Budling, and the next visit tries again. The single page always uses the stand-in: 16,777,171 bytes, **45 under the ceiling**. The next addition to the single page has to win back room first.
 
-**Grown games.** Pebble (he gathers it up in both paws, carries it over slowly, sets it down and opens his paws so it rolls to you), Hide and seek, Copycat and Somebody in the pond. When he's left standing he spreads his frills, and later looks back at his buds.
+**Budling games.** Pebble (he gathers it up in both paws, carries it over slowly, sets it down and opens his paws so it rolls to you), Hide and seek, Copycat and Somebody in the pond. When he's left standing he spreads his frills, and later looks back at his buds.
 
 **Measured on his skinned body.** Planted paws drift less than .026 m from .14 to 2.3 m/s. His paws press .034 m into the pebble's edge, the same as in the studio. Between any two movements nothing turns more than .5 radians in a frame or travels more than .115 m. Buds never touch his head. Fin and frills press no deeper than in the approved poses, except that the fin brushes a hind leg by up to .086 m as he lies down (.075 in the approved ones).
 
@@ -33,7 +33,7 @@ His two unworn fins are left out as he's dressed (6,800 to 13,000 triangles), an
 
 **Not supported, and left out on purpose:** a hop (so no Tall step, and he beams where the Hatchling jumps), free swimming, the pat after the pebble, and climbing out of the water. Paddling is only in the Test room, in one place by the dock. He goes up to a seat by the lift every companion shares. Rug play stays with Hatchlings.
 
-**Evidence.** Hosted pass in headless Chromium: loading, three fins, four colours, dusk, faces, a nap, paddling, the pebble, the other three games started and finished, Hatchling and back, and a blocked download, with no page errors. Several sets of pictures were retaken because of a signpost, a bush and a jumper. **Not checked:** iPhone frame rate, heat or memory; growing up overnight with the real file.
+**Evidence.** Hosted pass in headless Chromium: loading, three fins, four colours, dusk, faces, a nap, paddling, the pebble, the other three games started and finished, Hatchling and back, and a blocked download, with no page errors. Several sets of pictures were retaken because of a signpost, a bush and a jumper. **Founder phone review:** Serena completed the checklist and accepted the Budling; no separate measured iPhone frame rate, heat, memory or overnight-growth report was supplied.
 
 ### Build learning
 
@@ -41,7 +41,7 @@ His two unworn fins are left out as he's dressed (6,800 to 13,000 triangles), an
 - Test getting up as well as lying down. A back leg flipped over in one frame until his feet went round with his hips.
 - For pictures, hide the player and use the dock path. It's the one clear place.
 
-**Next:** Serena's iPhone review of the six steps. If she approves, record her words, retire only this checklist, and set `looks.json` to `matches`. If she wants a studio change, use the Development Room's Characters section. Don't start the Fox or the Bunny.
+**Next:** Axolotl acceptance is complete; keep all six historical checklist steps and repeatable controls. Before the next assigned family, remeasure and recover headroom in the 16 MiB fallback (the last qualified page had just 45 bytes spare). Use the approved Development Room's Characters section for new studio previews, and carry forward the measured palette, contact, transition and geometry lessons above. Fox and Bunny remain separate assignments; no 2.20/2.21 until all four families are accepted.
 
 ## 2.12 — The grown Bear
 

@@ -2,13 +2,13 @@
 
 The Pond Blossom axolotl a year on (CH-32), built for phase 2.12 from [packet 02](../../design/build-packets/2.12-02-axolotl-budling.md), following the accepted [Bear](../bear-budling/README.md).
 
-**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private studio on her iPhone at `e28db884`: “I tested the private studio on my iPhone and approve him.” That covers his sculpt, fitted face, six frills, two closed buds, three fins, sleep poses and movements; keep all of them. His look and play in the garden are a separate check: he's in the private game, **to try** ([handoff](../../game/HANDOFF.md#212--the-grown-axolotl)).
+**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private studio on her iPhone at `e28db884`: “I tested the private studio on my iPhone and approve him.” That covers his sculpt, fitted face, six frills, two closed buds, three fins, sleep poses and movements; keep all of them. Serena subsequently completed the Axolotl's six-step Test room checklist in the private game and accepted him on January 1, 2027 (deployed main `f9254647`) ([handoff](../../game/HANDOFF.md#212--the-grown-axolotl)).
 
 ![The approved sheet, the corrected views, and this axolotl](../../assets/axolotl-budling/studio-comparison.jpg)
 
 ## His page
 
-The Cloudflare Worker `wsh-axolotl-budling`, behind a private link. Without the key, or with a wrong one, it answers 404. The key is never committed. `python3 publish.py` updates the page and keeps the link. `--new` makes a new key and prints the new link once.
+The original Cloudflare Worker `wsh-axolotl-budling` remains behind its private link as historical preview evidence. For future assigned revisions use the owner-only [Development Room Characters publishing steps](https://github.com/sonomaserena/where-stars-hatch/blob/lookdev-pbr/experiments/lookdev-room/README.md#publishing-a-resident-or-budling) (D-200); no new Workers or key changes. The key is never committed.
 
 ## How he was made
 
@@ -55,4 +55,4 @@ The Cloudflare Worker `wsh-axolotl-budling`, behind a private link. Without the 
 
 ## Picking this up
 
-If Serena asks for changes, make them here, run `check.py`, `phone.py` and `compare.py`, then `publish.py`. If Serena approves, record their words above, then follow "Garden after studio approval" in the [shared steps](../../design/build-packets/2.12-studio-to-game.md). In the game, `bud.L` and `bud.R` must follow `SEAT`, not the chest alone.
+Studio and private-game acceptance are complete. Reopen only for a specific regression or founder request. For a future studio revision use the shared Development Room; repeat only affected evidence. Reuse the lessons in [Garden after studio approval](../../design/build-packets/2.12-studio-to-game.md). In the game, `bud.L` and `bud.R` must follow `SEAT`, not the chest alone.

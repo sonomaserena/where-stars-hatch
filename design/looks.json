@@ -62,8 +62,8 @@
       "sha256": "a5d978b1937c5c8f61f6e643bfd7a947094eb1b13ef86c7ba35a92529a9df6ce",
       "target": "concept-art/companions/CH-32-turnaround-r01.png",
       "motion": "design/animation-references/CH-32-axolotl-budling-01-walking-r01.mp4",
-      "state": "unchecked",
-      "note": "Serena tested the private studio on her iPhone and approved him, January 1, 2027. In the private game he is to try: her iPhone review is next. His fixed points are the studio's (fitted face, six frills, two lily buds, three fins, sleep poses). In the garden he also takes his two people's colours, which the studio didn't show."
+      "state": "matches",
+      "note": "Serena tested the private studio on her iPhone and approved him, January 1, 2027. On her iPhone in the private game (deployed main f9254647), the same day: \"Axolotl budling is done and I did the checklist in test room so it can be removed\". His fixed points are the studio's (fitted face, six frills, two lily buds, three fins, sleep poses). In the garden he also takes his two people's colours, which the studio didn't show."
     },
     {
       "id": "bear-budling",
