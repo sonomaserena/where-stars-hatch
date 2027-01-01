@@ -136,6 +136,22 @@
     "elapsedMinutes": null,
     "repairAttempts": null
   },
+  "winterFitCheckpoint": {
+    "status": "2.14 B stopped for Claude after one head-fit correction. Unfinished diagnostic only. Base main 6ef187bd. A approved and unchanged. No spending.",
+    "acceptance": "Preserve face, ears, curls and weights, ribbon bones, felt, shoes, fitted Sit and clips. Require clear crown, trim and ties through turns, look-up and interruptions before decoration. See game/HANDOFF.md §2.14 and concept-art/characters/CH-01-winter-references.md.",
+    "buildLearning": [
+      "Use assets/residents/light/angler.glb directly after finishing. Head materials 0 and 2, Body 4 and the lower head in Body 3 use only Head. All first three mesh weight sums 255. Omit straw 1, ribbon 6 and their fringe only in winter. Loose wool spans both. Baked angler-skin.bin includes hands too. No runtime variant exported yet.",
+      "The seam slopes from 1.67 to 1.206 m. The inside band turns under skin and curls, covering the opening. First ties crossed the shoulders. Shortening their drop from 162 to 69 mm and sweeping out cleared original Sit. See assets/angler/evidence/winter-fit.jpg for packed geometry with diagnostic colours, front, profile, rear, ±30° and 18° look-up.",
+      "Check simultaneous gaze and raised sleeve. New provisional arm keys reuse Mover.reach on the Sit endpoint. Foot and seat matrices unchanged. At 2.8 s with +40° yaw and 4.1/4.7 s with +30° or +40° the right tie enters the coat (13/33/77 triangle pairs). This is a posed stress test, not a browser observation. Stop here."
+    ],
+    "reproduce": [
+      "Standalone Python 3.12.14, numpy 2.3.5 scipy 1.17.0 DracoPy 2.2.0 trimesh 5.2.6 fast_simplification 0.2.0 embreex 4.4.0.post1. Blender 4.3.2 Python 3.13.5. From repo root:",
+      "python experiments/resident-rigs/angler_winter.py /tmp/winter.npz",
+      "blender -b --python-exit-code 1 -P experiments/resident-rigs/angler_winter_check.py -- /tmp/winter.npz",
+      "Expected exit 1 with five conflicts. Beat -1 is original Sit. This checks cap and trim against cloth, not every garment or contact."
+    ],
+    "remaining": "Claude to resolve combined fit first. Scarf, mittens and cuffs, knit surface, winter colours, lap bundle, seated contacts and final motion, runtime interruptions, seasonal delivery, focused tests, browser, checklist, private deployment and phone review outstanding. Leave 2.14 Partly built and 2.12 held."
+  },
   "visual": {
     "status": "pending",
     "conceptRevision": "CH-01-identity-turnaround-r01; CH-01-expressions-r01",
