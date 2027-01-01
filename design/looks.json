@@ -27,7 +27,7 @@
       "target": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
       "motion": "design/animation-references/CH-05-bear-hatchling-motion-study-r01.mp4",
       "state": "matches",
-      "note": "Serena, in the game, December 23, 2026: \"He's adorable and looks great in game! I love his walk.\" With her yes, both people's colours were made to show on him the same day (D-097), and accepted with the fox's: \"GIRL MARK THEM AS ACCEPTED TOO OMG\". His ears are nearly edge-on from the side, where the sheet turns both toward us. The two sheets draw slightly different bears: his body and stitching follow the turnaround, his eyebrows the expression sheet. His ear linings take the second person's colour, as the sheet's plan says, where its painted colour pairs show the first's. No bear Budling exists, so he is drawn larger with wing buds."
+      "note": "Serena, in the game, December 23, 2026: \"He's adorable and looks great in game! I love his walk.\" With her yes, both people's colours were made to show on him the same day (D-097), and accepted with the fox's: \"GIRL MARK THEM AS ACCEPTED TOO OMG\". His ears are nearly edge-on from the side, where the sheet turns both toward us. The two sheets draw slightly different bears: his body and stitching follow the turnaround, his eyebrows the expression sheet. His ear linings take the second person's colour, as the sheet's plan says, where its painted colour pairs show the first's. The accepted Bear Budling has its own hosted model; this Hatchling is drawn larger with wing buds only as the stage-preserving stand-in when the Budling is unavailable."
     },
     {
       "id": "bunny-hatchling",
@@ -62,8 +62,8 @@
       "sha256": "463c864ba2c68dc51cffaabb9709d3bb6876798b95f80b8f01c2eeab9096d28a",
       "target": "concept-art/companions/CH-30-turnaround-r01.png",
       "motion": "design/animation-references/CH-30-bear-budling-01-getting-up-and-walking-r01.mp4",
-      "state": "unchecked",
-      "note": "Serena tested the private studio on her iPhone and approved him, January 1, 2027. He is in the private game to try from the same day, with the excessive dye flecks softened as she asked. She hasn't seen him in the game yet, so this stays unchecked. He has no hop, and his head does the leaning that the Hatchling's whole body does."
+      "state": "matches",
+      "note": "Serena tested the private studio on her iPhone and approved him, January 1, 2027. In the private game on the same day (deployed main c74f64f2), with the excessive dye flecks softened: \"I tested the bear budling in test room checklist and I approve remove the checklist\". He has no hop, and his head does the leaning that the Hatchling's whole body does. See the studio record for the accepted visual compromises."
     },
     {
       "id": "player-hair-buns",

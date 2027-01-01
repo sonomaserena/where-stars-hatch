@@ -6,9 +6,9 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.12 — The grown Bear
 
-**To try · January 1, 2027.** Serena accepted the Bear Budling in the studio on her iPhone and asked for softer dye flecks. He's now in the hosted private game. 2.12 stays Partly built: no Axolotl, Fox or Bunny, and no 2.20 or 2.21.
+**Accepted · January 1, 2027.** Serena approved the Bear Budling in the studio on her iPhone, then completed Test the grown Bear in the hosted private game (deployed main `c74f64f2`), with softer dye flecks. Her words: “I tested the bear budling in test room checklist and I approve remove the checklist”. 2.12 stays Partly built: the Axolotl, Fox and Bunny still need their own felt Budlings and grown games. No 2.20 or 2.21.
 
-**To check on the phone:** Test room → Test the grown Bear (six steps). Permanent controls: Animals → Age, Movement (two new ones for him, looking back at his buds and carrying) and Garden game.
+**Completed phone checklist (historical; no repeat required):** Test room → Test the grown Bear (six steps). Retire only that checklist; retain its scenario, all six steps and permanent controls: Animals → Age, Movement (looking back at his buds and carrying) and Garden game.
 
 **How he's put together.** `assets/budlings/budling-bear.glb` is the studio's file, unchanged. `src/core/budling-bear.js` dresses and moves him; its poses are the studio's numbers, and a test compares the two. `src/render/budling-bear.js` is the Hatchling's cloth with a short list of swapped numbers, plus his two leaves. The Hatchling's file, wool, stitches, shaders and poses came out identical before and after (checked by fingerprint). No save changes: his age, charts and genetics are read as they always were, and his voice is the existing Hearthspeech at the Budling's pitch.
 
@@ -22,7 +22,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Not supported, and left out on purpose:** a hop (so no Tall step, and he beams where the Hatchling jumps), a flutter over a puddle (waits for real puddles, 4.5), a deep play bow, and turning on planted paws. He still goes up to a seat or down by the lift every companion shares, with no climbing pose of his own. Rug play stays with Hatchlings.
 
-**Evidence.** Full suite 717/717. Both builds. One hosted pass in headless Chromium: loading, four colours, dusk, the pebble and a blocked download, with no page errors. Two rounds of colour pictures were retaken because a jumper, then a bush, stood in front of him. **Not checked:** iPhone Safari's speed, heat and memory with him in the garden, the overnight growing-up change with the real file, and the other three games by eye.
+**Evidence.** Full suite 717/717. Both builds. One hosted pass in headless Chromium: loading, four colours, dusk, the pebble and a blocked download, with no page errors. Two rounds of colour pictures were retaken because a jumper, then a bush, stood in front of him. **Desktop limits:** the overnight growing-up change with the real file and the other three games by eye were not qualified by this browser pass. Serena subsequently completed the in-game checklist and approved. No separate quantitative iPhone Safari performance/heat/memory report or actual overnight-growth report was supplied.
 
 ### Build learning
 
@@ -30,9 +30,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 - A pace change must not reshuffle which paw goes when. Moving from a run to a walk flicked a front paw .88 radians in a frame, until the pairing eased over a stride or two.
 - Fit what he carries to the skinned paws, not the bones. Halfway between his palms put the stone inside them; resting on both pads, it sits right.
 
-**Next prompt, after Serena has looked:**
-
-> Phase 2.12, Bear Budling only, from current `main`. Read `AGENTS.md` and `game/HANDOFF.md`, 2.12 — The grown Bear. Serena's words from her iPhone: [paste them here]. If she approved, record it in `design/build-plan.md` and `design/looks.json`, and retire only the `bear-budling` checklist in `game/src/core/live-tests.js`, keeping its start and every control. If she asked for changes, make only those, run the focused tests, deploy privately and stop for her again. Keep 2.12 Partly built. Don't start another family, 2.20 or 2.21.
+**Next handoff:** Bear studio and game acceptance are complete. For the next explicitly assigned family, use the previously surveyed art, family-specific rig and [From an approved studio to the garden](../asset-foundry/README.md#from-an-approved-studio-to-the-garden). Reuse the Bear's studio-to-game lessons above without reopening him or copying his fit to a different species. Keep 2.12 Partly built until all four are accepted; no further family or 2.20/2.21 is authorised by this approval.
 
 ## 2.14 — Checkpoint A
 

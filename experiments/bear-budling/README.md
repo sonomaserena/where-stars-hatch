@@ -2,7 +2,7 @@
 
 The Woodland Bear a year on (CH-30), built for phase 2.12 from the [clean packet](../../design/build-packets/2.12-01-bear-budling.md). Serena resumed 2.12 for this bear only.
 
-**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private page on her iPhone and approved the Bear. That covers his sculpt, rig, proportions, embroidery and expressions; keep all of them. She asked for one change on the way into the game: soften the dye flecks. That's done, and he's in the private game **to try**; his look and play in the garden wait for her there ([handoff](../../game/HANDOFF.md#212--the-grown-bear)).
+**Where he stands: accepted by Serena in the studio, January 1, 2027.** She tested the private page on her iPhone and approved the Bear. That covers his sculpt, rig, proportions, embroidery and expressions; keep all of them. She asked for one change on the way into the game: soften the dye flecks. That's done, and Serena completed the Bear's Test room checklist and approved him in the private game on January 1, 2027 (deployed main `c74f64f2`) ([handoff](../../game/HANDOFF.md#212--the-grown-bear)).
 
 ![The approved sheet above, this bear below](../../assets/bear-budling/studio-comparison.jpg)
 
@@ -31,7 +31,7 @@ The Python needs numpy, scipy, trimesh, embreex, scikit-image, fast-simplificati
 | [His own movements](../../assets/bear-budling/evidence/movement-check.txt), 28 of them | His paws stay out of his head except bashful, where the hand is meant to touch his chin. On all fours the buds tuck about .15 under the back of his head (his head is 2 wide). |
 | Walking paws | They slide .09 to .12 while planted, out of a .80 stride. |
 | The live page at phone size, in Chromium | Opens with the key, and refuses no key and a wrong key. Blink, walk and nap work there, and chart choices in the same build opened locally, with no errors. |
-| iPhone Safari, real speed and heat | **Not checked.** Only Serena's phone can say. |
+| iPhone Safari | Serena approved the studio and subsequently the in-game checklist. No separate measured speed, heat or memory report. |
 
 **Movement range (D-188).** Shown on the page: sit, walk, nap, belly sit, stretch and yawn, paw pat, looking back at his buds, carrying, thirteen faces and neutral. Tried in the studio only: low sniff, crouch, reach, lying on his side, lying on his back. **Not supported yet:** a deep play bow, where the buds press .26 into the back of his head. Turning on planted paws isn't tested.
 

@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id: 'bear-budling', title: 'The grown Bear', tab: 'Animals',
+  id: 'bear-budling', title: 'The grown Bear', tab: 'Animals', retired: true,
   start: cleanChoices({ family: 'bear', age: 'budling', place: 'dock', weather: 'dry', evening: 'pause' }),
   steps: [
     { title: 'Go close. Is this the Bear you approved? Is the wool a soft honey now, without the speckles?', patch: {}, view: 'Animal' },
