@@ -6,7 +6,10 @@ import { STAGE_SCALE } from '../core/growth.js';
 export function pebblePlay(P, R, origin, H, scale, buds, still) {
   const up=[0,1,0], floor=v.add(origin,[0,.042,-.17]), size=STAGE_SCALE[H.stage];
   let t=H.t;
+  const hint='Tap the pebble to roll it back.';
   return {
+    name:'Pebble play', touch:'Roll the pebble back', hint,
+    accept:(x,y)=>Math.abs(x)<Math.max(36,-y*.65) && y<32 && y>-innerHeight*.55?0:null,
     handles:[P.creature,P.rug,P.playStone],
     draw(sample,dt,button) {
       const {face,pitch,ears,spin,k}=sample;
@@ -27,7 +30,7 @@ export function pebblePlay(P, R, origin, H, scale, buds, still) {
       const [x,y]=project(camera,34,R.aspect,v.add(stone,[0,.035,0]));
       const diameter=Math.max(68,innerHeight*.46/d);
       Object.assign(button.style,{left:x*100+'%',top:y*100+'%',width:diameter+'px',height:diameter+'px'});
-      return face==='surprised'?'What a surprise.':face==='delighted'?'A delighted smile.':'Tap the pebble to roll it back.';
+      return face==='surprised'?'What a surprise.':face==='delighted'?'A delighted smile.':hint;
     }
   };
 }

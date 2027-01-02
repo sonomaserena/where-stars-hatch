@@ -49,7 +49,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
   const springy=()=>(typeof HOST === 'undefined' || HOST === 'web') && grown() && (family()==='fox' || family()==='bunny'), lop=()=>family()==='bunny';
   let g, next = 32, last, idle = 0;
   let owner;
-  const offer = () => !owner && g?.kind==='stone' && action()?.id==='play:roll' ? g.token : null;
+  const offer = () => !owner && ({stone:'play:roll',copy:'play:watch'}[g?.kind] || NaN)===action()?.id ? g.token : null;
   const flairForFamily=()=>({bear:.7,fox:1.05,bunny:1.2,axolotl:.9}[family()] || 1);
   const amount=()=>flairForFamily()*(reduced ? .38 : 1);
   function reply(t) {
@@ -57,27 +57,72 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     const tilt=amount();
     return {k,spin:reduced?0:k*10,face:t<1?'surprised':'delighted',pitch:(t<1 ? .22 : -.12)*tilt,ears:.2,done:t>2.6};
   }
+  // Copycat, t seconds into one turn: how far round you are, how far round it is, and how it's getting on. The first try stops short.
+  function twirl(t,right) {
+    const angle=reduced?1.2:Math.PI, big=grown(), long=big?1.3:0.88, late=long-0.88, mine=(t-0.48)/long;
+    const k=x=>smooth(clamp(x,0,1));
+    return {
+      angle, you:k(t/0.88), me:k(mine)*angle*(right?1:0.45), stepping:big && mine>-0.1 && mine<0.9, copied:mine>=1,
+      face:t<1.3?'determined':right?'delighted':'confused', roll:0.1*Math.sin(t*5)*amount(),
+      again:!right && t>1.62+late, said:right && t>1.38+late
+    };
+  }
+  // The same game up close. The two in the garden stay put, so the turns are only counted here. Nothing runs out while it's your go.
+  function closeCopy() {
+    let you=0, me=0, dir=1, lead=0, from=0;
+    return {
+      send(way,lean) {
+        const again=g.phase==='check';
+        // with reduced motion each turn is a small one, so the second goes back the way it came
+        dir=way || (again && reduced ? -dir : dir);
+        lead=lean*dir; from=you;
+      },
+      sample(dt) {
+        const big=grown();
+        // round to face you again, by the shorter way, or on round after getting it right
+        const settle=()=>{ const left=Math.abs(me), by=Math.min(left,dt*7); me-=Math.sign(me)*by; return big && left>0.1; };
+        if (g.phase==='watch' || g.phase==='check') {
+          const stepping=settle();
+          return {ready:true,phase:g.phase,you,me,stepping,face:g.phase==='watch'?'curious':'confused',roll:0.16*amount()};
+        }
+        const right=g.phase==='match', T=twirl(g.t+=dt,right);
+        you=from+dir*(lead+(T.angle-lead)*T.you);
+        let stepping=T.stepping;
+        if (right && T.copied) {
+          if (!g.round) { g.round=true; me=dir*(reduced?T.angle:T.angle-2*Math.PI); }
+          stepping=settle();
+        } else me=dir*T.me;
+        if (T.again) beat('check');
+        return {phase:g.phase,you,me,stepping,face:T.face,roll:T.roll,said:T.said,done:right && g.t>3.6};
+      }
+    };
+  }
   function claim(token) {
     if (!token || token!==offer()) return;
     let sent=false;
+    const copy=g.kind==='copy' && closeCopy();
     const valid=()=>owner===session && g?.token===token;
     const session={
       valid,
-      send() {
-        if (!valid() || sent || action()?.id!=='play:roll') return false;
-        respond('play:roll',session);
+      kind:g.kind,
+      send(way=0,lean=0) {
+        const id=valid() && action()?.id;
+        if (!id) return false;
+        copy?.send?.(way,lean);
+        respond(id,session);
         return sent=true;
       },
       sample(dt) {
         if (!valid()) throw Error('Offer ended');
-        if (!sent) return {face:g.face,k:1,spin:reduced?0:10,pitch:h.poseTo.pitch,ears:h.poseTo.ears};
+        if (copy) return copy.sample(dt);
+        if (!sent) return {ready:true,face:g.face,k:1,spin:reduced?0:10,pitch:h.poseTo.pitch,ears:h.poseTo.ears};
         return reply(g.t+=dt);
       },
       finish(leave=false) {
         if (!valid()) return;
         owner=null;
         if (sent) stop();
-        else if (leave) beat('shy','A shy little smile.');
+        else if (leave) { if (copy) stop(); else beat('shy','A shy little smile.'); }
       }
     };
     return owner=session;
@@ -256,15 +301,13 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
         round(p.w.n); pose(g.phase==='watch'?'curious':'confused',0,0.16);
         if (g.t>3.6) stop();
       } else {
-        const right=g.phase==='match', angle=reduced?1.2:Math.PI;
-        const turn=(w,f,k,a)=>{ w.f=rotate(f,w.n,smooth(clamp(k,0,1))*a); };
-        const long=big?1.3:0.88, late=long-0.88, mine=(g.t-0.48)/long;
-        turn(p.w,g.you,g.t/0.88,angle);
-        turn(h.w,g.me,mine,angle*(right?1:0.45));
-        if (big && mine>-0.1 && mine<0.9) h.speed=0.35;
-        pose(g.t<1.3?'determined':right?'delighted':'confused',0,0.1*Math.sin(g.t*5));
-        if (!right && g.t>1.62+late) beat('check','Half a turn. Was that it?');
-        if (right && g.t>1.38+late && !g.said) { caption('Just like you.'); g.said=true; }
+        const T=twirl(g.t,g.phase==='match');
+        p.w.f=rotate(g.you,p.w.n,T.you*T.angle);
+        h.w.f=rotate(g.me,h.w.n,T.me);
+        if (T.stepping) h.speed=0.35;
+        g.face=T.face; Object.assign(h.poseTo,{pitch:0,roll:T.roll,ears:0,tall:0});
+        if (T.again) beat('check','Half a turn. Was that it?');
+        if (T.said && !g.said) { caption('Just like you.'); g.said=true; }
         if (g.t>3) stop();
       }
     } else if (g.phase==='still') {

@@ -2088,10 +2088,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
 
   return {
     stopGame: games?.stop,
-    pebble: games && {
+    // a game it has asked you to play, which can be played up close (D-181)
+    invite: games && {
+      get kind() { return games.current?.kind; },
       offer: () => games.offer() && freeToPlay() ? games.offer() : null,
       claim: token => freeToPlay() && games.claim(token),
-      get phase() { return games.current?.kind==='stone' ? games.current.phase : ''; }
+      get phase() { return ['stone','copy'].includes(games.current?.kind) ? games.current.phase : ''; }
     },
     ...(garden.pretend ? { rehearse, jump, tryGame(kind) {
       if (!games || !plays() || !jump('dock')) return false;

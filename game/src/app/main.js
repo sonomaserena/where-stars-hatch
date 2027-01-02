@@ -2,6 +2,7 @@
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { activityStage } from './activity-stage.js';
 import { pebblePlay } from './pebble-play.js';
+import { copycatPlay } from './copycat-play.js';
 import { impression } from '../render/pond.js';
 import { introductions } from './introductions.js';
 import { glance } from './stills.js';
@@ -793,15 +794,20 @@ document.addEventListener('visibilitychange', () => { stamp = 0; });
 const lately = real => { const now = performance.now(), near = Object.entries(T).filter(([, t]) => t > now - real * 1000 - 2500).map(([k]) => k), at = lastFrame?.player.pos; return [indoors ? 'indoors' : far?.up ? 'far away' : at ? Math.round(Math.acos(Math.min(1, v.dot(v.norm(at), PLACES.hill))) * RADIUS) + ' m from the hill' : 'opening', ...near, ...R.recentBuilds(now - real * 1000 - 100)].join(', '); };
  let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
 let test = null, lastTest = null, lastFar = null, lastRooms = [], lastMemory = [], farShapes = 0, far = null, savePending = 0;
-// Emergency rollback is local to the hosted dispatch. The original outdoor rule remains live.
-const CLOSE_PEBBLE = HOST==='web';
-let activity, offer, broken=false, clearGestures, returnFrame=false, worldTicks=0;
+// The garden games that can be played up close (D-181), and their buttons. Taking one out of here sends it back to the outdoor button,
+// which still works. Hide and seek and the tall step stay outside: one is about where it's hiding, the other about the real boards.
+const CLOSE = HOST==='web' ? {
+  stone: { label:'Play with the pebble', ready:()=>parts.playStone, play:(...a)=>pebblePlay(...a) },
+  copy: { label:'Play Copycat', ready:()=>parts.player?.grips && parts.player.whole(), play:(...a)=>copycatPlay(...a) },
+} : {};
+const broken={};      // a close game that failed isn't offered again this visit
+let activity, offer, clearGestures, returnFrame=false, worldTicks=0;
 const available=()=>!indoors && !moving && !spot.open && !far?.up && !test && !document.hidden &&
   !photo?.on && !photo?.state.busy && !photo?.state.frozen && !game.tripod && !liveDrawer?.open &&
   !game.opening && veils.every(n=>n.hidden) && !$('game').matches('.talking,.clean,.spot,.far-up');
-function joinPebble(token) {
-  if (!available() || activity || !token || token!==game.pebble.offer()) return;
-  const session=game.pebble.claim(token);
+function joinPlay(token) {
+  if (!available() || activity || !token || token!==game.invite.offer()) return;
+  const session=game.invite.claim(token);
   if (!session) return;
   const P=parts, prior=spot.dark, background=$('game').style.getPropertyValue('--spotbg');
   clearGestures(); dropStick(); spot.open=true;
@@ -810,35 +816,35 @@ function joinPebble(token) {
     $('game').style.setProperty('--spotbg',background);
     // Felt uses shader matrices and lighting as well as entity transforms.
     try { P.restoreCreature?.(); } catch(e) { failed(e); }
-    if (sent) P.playStone.show(false);
+    if (sent) P.playStone?.show(false);
     if (sent||leave) { game.frame.action=null; if (sent) game.frame.stone=null; }
     dropStick(); stamp=null; returnFrame=true;
     actionButton(sent||leave?null:game.frame.action);
     ($('action').hidden ? $('photo-btn') || $('scene') : $('action')).focus({preventScroll:true});
   };
-  const failed=e=>{broken=true;console.error(e);};
+  const failed=e=>{broken[session.kind]=true;console.error(e);};
   try {
-    const play=pebblePlay(P,R,SPOT.at,game.frame.hatchling,standIn(game.stage),drawBuds,reduced());
+    const play=CLOSE[session.kind].play(P,R,SPOT.at,game.frame.hatchling,standIn(game.stage),drawBuds,reduced());
     const mounted=activityStage({session,renderer:R,play,still:reduced(),restore,failed,
       backdrop:()=>hangCloth((lastFrame?.sky?.stars??0)>.5?'night':'day')});
     if (mounted.phase!=='idle') activity=mounted;
   } catch(e) { session.finish();failed(e);restore(); }
 }
-function pebbleState() {
-  return {phase:activity?.phase || game.pebble.phase, offer:!!game.pebble.offer(), broken,
+function playState() {
+  return {phase:activity?.phase || game.invite.phase, offer:!!game.invite.offer(), broken:!!broken[TRY.closeGame],
     face:activity?.face || game.frame.hatchling?.feeling, away:!activity&&!available()};
 }
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
-  if (HOST === 'web' && game?.pebble) {
-    if (TRY?.pebble) liveDrawer?.pebble?.(pebbleState());
+  if (HOST === 'web' && game?.invite) {
+    if (TRY?.pebble) liveDrawer?.play?.(playState());
     if (activity) {
       timing.push(real);
       if (savePending) {savePending=0;writeSave();}
       activity.tick(Math.min(.1,real)); return;
     }
     if (returnFrame) {returnFrame=false;stamp=null;return;}
-    if (TRY?.pebble && game.pebble.phase && (liveDrawer?.open || document.hidden)) return;
+    if (TRY?.pebble && game.invite.phase && (liveDrawer?.open || document.hidden)) return;
   }
   if (HOST === 'web' && photo?.state.frozen) {
     const delta = Math.min(.08, real), f = photo.state.drawn;
@@ -977,7 +983,7 @@ function draw(f, dt = 1 / 60) {
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
     const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep || H.dozing, hurry: H.hurry, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod, tall: H.tall, spring: H.spring, twitch: H.twitch, rise: H.rise } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) });
-    if (HOST==='web' && f.stone) {
+    if (HOST==='web' && game.invite?.phase) {
       const c=P.creature, pos=H.pos.slice(), q=(P.creatureBones.planted?H.level:H.quat).slice();
       P.restoreCreature=()=>{
         if (P.creature!==c) return;
@@ -1057,8 +1063,9 @@ function skyCss(s) {
 let lastAction = '';
 function actionButton(a) {
   if (HOST === 'web') {
-    offer=CLOSE_PEBBLE && a?.id==='play:roll' && !broken && TRY?.pebble!=='garden' && parts.creature && parts.playStone && parts.rug && available() && game.pebble.offer();
-    if (offer) a={...a,label:'Play with the pebble'};
+    const kind=a?.id?.startsWith('play:') && game.invite?.kind, close=CLOSE[kind];
+    offer=close && !broken[kind] && TRY?.pebble!=='garden' && parts.creature && parts.rug && close.ready() && available() && game.invite.offer();
+    if (offer) a={...a,label:close.label};
   }
   const key = a ? a.id + a.label : '';
   if (key === lastAction) return; lastAction = key;
@@ -1923,9 +1930,9 @@ function bindInput() {
   addEventListener('blur', () => keys.clear());
 
   $('action').onclick = () => { const id = $('action').dataset.id;
-    if (HOST === 'web' && id==='play:roll') {
-      if (offer) return joinPebble(offer);
-      if (!available() || !game.pebble.offer()) return;
+    if (HOST === 'web' && (id==='play:roll' || id==='play:watch')) {
+      if (offer) return joinPlay(offer);
+      if (!available() || !game.invite.offer()) return;
     }
     if (id) { if (indoors) roomAct(id); else { if (id === 'door') ordinary?.tap(); game.act(id); } } };
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
@@ -2449,9 +2456,9 @@ else setUpTestRoom({
     runSpeed: startTest, runSwaps: HOST === 'web' ? swapTest : null,
     pilot: HOST === 'web' ? {
       sample:()=>({...R.stats(),...R.memory(),...R.stage.work(),worldTicks}),
-      settings:()=>({build:BUILD_ID,ua:navigator.userAgent,viewport:[innerWidth,innerHeight,devicePixelRatio],reduced:reduced(),...Object.fromEntries(['family','age','weather','clock','light','season'].map(k=>[k,TRY[k]]))}),
-      start:route=>{TRY.pebble=route;return game.tryGame('stone');},
-      join:()=>joinPebble(game.pebble.offer()), send:()=>activity?activity.send():game.act('play:roll'),
+      settings:()=>({build:BUILD_ID,ua:navigator.userAgent,viewport:[innerWidth,innerHeight,devicePixelRatio],reduced:reduced(),...Object.fromEntries(['closeGame','family','age','weather','clock','light','season'].map(k=>[k,TRY[k]]))}),
+      start:route=>{TRY.pebble=route;return game.tryGame(TRY.closeGame);},
+      join:()=>joinPlay(game.invite.offer()), send:()=>activity?activity.send():game.act('play:'+game.invite.phase),
       cancel:()=>{activity?.close();game.stopGame();}
     } : null,
     camera: testLens, speed: rate => R.playback(rate), apply: applyTrial,

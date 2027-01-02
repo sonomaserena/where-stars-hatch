@@ -1938,3 +1938,14 @@ In the game, a Budling leaves the ground only in one short hop that clears what 
 ## D-203 · One bed at home
 
 **January 1, 2027. Founder-approved planned refinement.** Serena noticed the purple placeholder cushion by the cottage door and preferred retiring it rather than commissioning another bed, because the indoor companion bed, Mitten Spruce and ordinary outdoor resting already exist. In current main `06fc949c`, `game/src/core/growth.js` defines `CUSHION`, and `game/src/core/game.js` uses it for homeward routing, tuck-in, sleeping and the next-visit awakening. It is not yet removable. [Cottage specification](cottage-spec.md) and [Budling](game-design.md#budling) already require this ritual indoors. In 5.7, complete that migration using the accepted ground-floor companion bed before retiring the outdoor placeholder; verify both growth sleeps as applicable, door/room transitions, age-specific bed/blanket clearance, intentional bedtime, old saves at every pending phase and exactly-once growth/awakening. Reuse the Mitten Spruce, cottage-step favourite and 2.20 natural rest; preserve outdoor egg hatching and return scenes. No separate outdoor bed, seasonal variants, new art requirement or runtime change now. [Build plan](build-plan.md).
+
+## D-204 · Which games come up close
+
+**January 2, 2027. Working decision in 2.21 B, open to Serena's review.** D-181 asks for the close stage only where touching the thing itself makes the moment better. Going through the remaining garden games:
+
+- **Copycat comes up close.** It is all about two bodies and two faces, and outdoors your own back hides most of it. Up close you touch your own doll to turn it, and you can see the little one get it wrong, look worried, try again and look pleased. Outdoors it ends facing away from you; up close it then turns on round to show you its face.
+- **Hide and seek stays outdoors.** The game is which tree, and whether you look the right way. On a rug there is nowhere to hide and nothing to find.
+- **Tall step stays outdoors.** It is about one real step up to the real jetty, and only some animals need the push. A rug has no step, and a pretend one would need new art.
+- **Somebody in the pond stays outdoors.** Nobody asks you to join in, and the water is the point.
+
+The outdoor Copycat is unchanged, and is the way back if the close one ever fails. This adds no game, reward, art or saved field.

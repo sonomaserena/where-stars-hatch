@@ -451,8 +451,9 @@ export function createRenderer(canvas, { lost } = {}) {
       const skin = feltSkin(app, e, { tone, camera, fibres: Math.round(FIBRES * fur), baked, hats: hat ? [hat] : [], rose });
       let cold = null;      // the Angler's winter things, if it's winter and they fit
       if (HOST === 'web' && winter) { let things; try { things = await loadAsset('container', winter, 'model/gltf-binary', name + ' winter.glb'); cold = wintry(app, e, things.resource, { wool, grain: weave, skin, material, durations }); } catch (error) { console.error(error); if (things) release(things); } }
-      if (hair) app.on('update', dt => { if (!exclusive) passed += dt; });
-      app.on('prerender', () => { if (exclusive || !holder.enabled) return; dollSteps++; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); cold?.place(); doll.outfit?.()?.patch?.step(light); });
+      const waiting = () => exclusive && !exclusive.cast.has(holder);      // a little activity is on, and they're not in it
+      if (hair) app.on('update', dt => { if (!waiting()) passed += dt; });
+      app.on('prerender', () => { if (waiting() || !holder.enabled) return; dollSteps++; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); cold?.place(); doll.outfit?.()?.patch?.step(light); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       let shades = [];      // light shapes for their shadow (D-171), once somebody hands them over
@@ -636,7 +637,7 @@ export function createRenderer(canvas, { lost } = {}) {
             for (const [node,on] of hidden) node.enabled=on;
             for (const resume of after) queueMicrotask(resume);
           });
-          exclusive={after};
+          exclusive={after,cast:allowed};
           for (const node of allowed) node.forEach(n=>saved.push([n,n.getLocalPosition().clone(),n.getLocalRotation().clone(),n.getLocalScale().clone(),n.enabled]));
           for (const node of app.root.children) {
             if (node.light || node.findComponent?.('anim') || node.findComponents?.('render')?.some(r=>r.layers.includes(stageLayer.id))) filter(node);

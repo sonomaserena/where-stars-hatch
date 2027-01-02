@@ -1,7 +1,8 @@
 import { stats } from '../core/timing.js';
 
 // One sample per application update, attributed to the preceding rendered frame.
-export function measurePebble(pilot,progress,finish) {
+// A game with two goes, such as Copycat, has the second answered as soon as it's offered, and both count as one reply.
+export function measurePlay(pilot,progress,finish) {
   const report={...pilot.settings(),source:'engine estimates MiB, frame intervals and next-update latency proxies. Process memory, thermal state and presentation unavailable',cycles:[]};
   let phase='idle', started=performance.now(), lastTime=started, cycle, previous=pilot.sample(), frames=[], stopped=false;
   const memory=s=>[s.pictures,s.shapes].map(x=>x/1048576);
@@ -58,10 +59,11 @@ export function measurePebble(pilot,progress,finish) {
         if(elapsed<700) break;
         next('send');pilot.send();break;
       case 'send':
-        if(!['return','replying'].includes(state.phase)) return stop('No reply');
+        if(!['return','miss','replying'].includes(state.phase)) return stop('No reply');
         next('reply');break;
       case 'reply':
         if(cycle.run==='interrupted' && elapsed>400) {next('exit');pilot.cancel();}
+        else if(['ready','check'].includes(state.phase)) pilot.send();
         else if(!state.phase) next(cycle.route==='close'?'exit':'settled');
         break;
       case 'exit': next('settled');break;

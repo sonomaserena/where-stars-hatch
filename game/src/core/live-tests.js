@@ -7,8 +7,18 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id:'pebble',title:'Pebble',tab:'Animals',retired:true,
-  start:cleanChoices({...walkingPairs[0],place:'dock',evening:'first',weather:'dry',light:'afternoon',clock:'hold',pebble:'garden'}),
+  // game: played with the little card that follows along (test-drawer.js), not with the panel open
+  id:'copycat',title:'Copycat',tab:'Animals',game:'copy',
+  start:cleanChoices({...walkingPairs[0],place:'dock',evening:'first',weather:'dry',light:'afternoon',clock:'hold',pebble:'close',closeGame:'copy'}),
+  steps:[
+    {title:'Tap Play Copycat, then tap yourself to turn round. Your little one gets it wrong. Turn again. Do you see it look pleased?',patch:{pebble:'close'},play:true},
+    {title:'Tap Next animal. This time slide across yourself, and leave half-way. Are you back where you were? Walk, then try Photo.',patch:{pebble:'close'},play:true},
+    {title:'The same game out in the garden, with its button. Which would you rather have?',patch:{pebble:'garden'},play:true},
+    {title:'Only if you feel like it. Measure plays by itself for about three minutes, then gives you a report to copy.',patch:{pebble:'close'},play:true,measure:true}
+  ],
+}, {
+  id:'pebble',title:'Pebble',tab:'Animals',retired:true,game:'stone',
+  start:cleanChoices({...walkingPairs[0],place:'dock',evening:'first',weather:'dry',light:'afternoon',clock:'hold',pebble:'garden',closeGame:'stone'}),
   steps:[
     {title:'Wait for the shy smile. Tap Again and roll it back outdoors.',patch:{pebble:'garden'},play:true},
     {title:'Join and tap. After the smile, walk, turn and try Photo.',patch:{pebble:'close'},play:true},
@@ -201,7 +211,7 @@ export const FOLK = {
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
 export const ANIMAL = ['family', 'age', ...LOOKS, ...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : [])];
 export const NATURAL = Object.fromEntries(['hands', 'pose', 'pebble', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
-const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
+const live = new Set(['closeGame', ...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
   if (!before) return true;
   const ordinary = c => ['hatchling', 'budling'].includes(c.age);

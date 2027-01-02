@@ -1,4 +1,4 @@
-import { measurePebble } from './pebble-measure.js';
+import { measurePlay } from './play-measure.js';
 import { NEARBY, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
@@ -68,44 +68,55 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
     card.append(todo, says, keys); document.head.append(style); document.body.append(card);
   }
   let run, result, lastPhase='', status='', savedRoute;
+  const playing=()=>step>=0 && feature.game;
   const cancel=btn('Cancel',()=>run?.stop('Cancelled'));
-  const measure=btn('Measure both routes',()=>{
+  const startMeasure=()=>{
     if (busy || run) return;
     savedRoute=now.pebble;
     hide();
     change({pause:'',pebble:'garden',move:'',pose:'',mood:'',clock:'hold'},'dock',()=>{
-      run=measurePebble(pilot,text=>{says.textContent=text;},report=>{
+      run=measurePlay(pilot,text=>{says.textContent=text;},report=>{
         result=JSON.stringify(report,(k,v)=>typeof v==='number'?+v.toFixed(3):v);
-        run=null;now.pebble=savedRoute;cancel.hidden=true;keys.hidden=false;show();
+        run=null;now.pebble=savedRoute;cancel.hidden=true;keys.hidden=false;tab='Animals';show();
       });
       keys.hidden=true;cancel.hidden=false;todo.textContent='Keep the garden in view.';
     });
-  });
+  };
+  const measure=btn('Measure both routes',startMeasure), measureNow=btn('Measure',startMeasure);
   function replay(patch={}) {
     stop();hide();lastPhase=status='';
-    const route=patch.pebble||now.pebble;
-    change({pause:'',move:'',pose:'',mood:'',...patch},'dock',hide,route==='natural'?null:'stone');
+    const route=patch.pebble||now.pebble, kind=patch.closeGame||now.closeGame;
+    change({pause:'',move:'',pose:'',mood:'',...patch},'dock',hide,route==='natural'?null:kind);
   }
-  function pebble(state) {
+  const SAYS={
+    stone:{garden:'Roll it back, or wait for a shy smile.',close:'Tap Play with the pebble.',ready:()=>'Tap or slide the pebble.',go:'Walking to the pebble.',
+      replying:face=>face==='delighted'?'A delighted smile.':'Watch the little face.',
+      shy:'A shy smile.',return:'Watch it roll back.',lift:'Picking it up.',bring:'Carrying it over.',lower:'Putting it down.',nose:'A little nudge.',roll:'Here it comes.'},
+    copy:{garden:'Tap Turn round.',close:'Tap Play Copycat.',ready:face=>face==='confused'?'Not quite. Turn again.':'Tap yourself, or slide across.',go:'Walking over to face you.',
+      replying:face=>face==='delighted'?'The same as you.':'Watch your little one.',
+      watch:'It’s watching you.',miss:'It stops short on purpose.',check:'Not quite. Tap Turn again.',match:'The same as you.'}
+  };
+  function play(state) {
     if (!now.pebble && !run) return;
     const {phase,offer,away}=state, close=['entering','ready','replying'].includes(phase);
     const hideCard=!run && (away || !panel.hidden);
     if(card.hidden!==hideCard) card.hidden=hideCard;
     card.classList.toggle('stage',close);
     if (run) { run.tick(state); return; }
-    const guided=step>=0 && feature.id==='pebble';
-    if (lastPhase && !phase) status=['return','replying','shy'].includes(lastPhase)?'Back in the garden. Walk or try Photo.':'Stopped. Stand still and try Again.';
-    const line=busy?'Getting the next one ready…':offer?(now.pebble==='garden'||state.broken?'Roll it back, or wait for a shy smile.':'Tap Play with the pebble.'):
-      ({entering:'Getting ready…',ready:'Tap or slide the pebble.',replying:state.face==='delighted'?'A delighted smile.':'Watch the little face.',shy:'A shy smile.',return:'Watch it roll back.',lift:'Picking it up.',bring:'Carrying it over.',lower:'Putting it down.',nose:'A little nudge.',roll:'Here it comes.'})[phase] ||
-      (phase?'Walking to the pebble.':now.pebble==='natural'?'Natural play. An offer may come in its own time.':status||'Tap Again for a new offer.');
+    const guided=playing(), words=SAYS[now.closeGame], said=words[phase];
+    if (lastPhase && !phase) status=['return','replying','shy','match'].includes(lastPhase)?'Back in the garden. Walk or try Photo.':'Stopped. Stand still and try Again.';
+    const line=busy?'Getting the next one ready…':offer?(now.pebble==='garden'||state.broken?words.garden:words.close):
+      phase==='entering'?'Getting ready…':(typeof said==='function'?said(state.face):said) ||
+      (phase?words.go:now.pebble==='natural'?'Natural play. An offer may come in its own time.':status||'Tap Again for a new offer.');
     lastPhase=phase;
     if (says.textContent!==line) says.textContent=shown=line;
     const instruction=guided&&!close?feature.steps[step].title:'';
     if (todo.textContent!==instruction) todo.textContent=instruction;
     onward.hidden=!guided||!feature.steps[step+1];
+    measureNow.hidden=!guided||!feature.steps[step].measure;
   }
   if (pilot) {
-    cancel.hidden=true;card.append(cancel);
+    cancel.hidden=true;measureNow.hidden=true;keys.append(measureNow);card.append(cancel);
     for (const type of ['pagehide','visibilitychange']) addEventListener(type,()=>{if(document.hidden||type==='pagehide')run?.stop('Interrupted');});
   }
   /** Every frame: trial is where the comparison has got to (makeTrial in together.js), or null. away: indoors or looking closer */
@@ -155,7 +166,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
     stop(); pace(1); shown = '';
     const check = feature.steps[i];
     if (!check) { step = -1; message(''); persist(); render(); return; }
-    if(feature.id==="pebble"){step=i;return replay(check.patch);}
+    if(feature.game){step=i;return replay({closeGame:feature.game,...check.patch});}
     change(check.patch, check.place, () => {
       tab = feature.tab; step = i; lens(check.view || 'Play');
       if (check.play) hide();
@@ -193,15 +204,17 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
     } else if (tab === 'Animals') {
       if (!['hatchling','budling'].includes(now.age)) panel.append(btn('Choose a new age', () => advanced(now, 'age')));
       else {
-        if (pilot && gamesFor(now).some(([key])=>key==='stone')) {
-          panel.append(row(choose('Pebble',CHOICES.pebble[1],now.pebble,pebble=>{
+        if (pilot && gamesFor(now).some(([key])=>key===now.closeGame)) {
+          panel.append(row(choose(title('closeGame'),CHOICES.closeGame[1],now.closeGame,closeGame=>{
+            step=-1;if(now.pebble) replay({closeGame});else change({closeGame});
+          }),choose(title('pebble'),CHOICES.pebble[1],now.pebble,pebble=>{
             step=-1;if(pebble) replay({pebble});else change({pebble});
           }),measure));
           if(result) {
-            const box=el('textarea'); box.readOnly=true;box.value=result;box.setAttribute('aria-label','Pebble results');
+            const box=el('textarea'); box.readOnly=true;box.value=result;box.setAttribute('aria-label','Results');
             panel.append(row(el('strong',JSON.parse(result).reason),btn('Copy results',async()=>{
               box.select();try{await navigator.clipboard.writeText(result);message('Copied.');}catch{message('Select the report and copy it.');}
-            }),box));
+            })),row(box));
           }
         }
         const keys = ['family', 'mood', 'move', ...LOOKS];
@@ -225,7 +238,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
         }
         if (HOST === 'web' && gamesFor(now).length) {
           panel.append(row(choose('Garden game', [['','Garden games'],...gamesFor(now)], '', key => {
-            if (key) { stop(); change({pebble:key==='stone'?'garden':'',pause:'',mood:'',move:'',pose:''}, 'dock', hide, key); }
+            if (key) { stop(); const close=CHOICES.closeGame[1].some(([k])=>k===key);change({pebble:close?'garden':'',...(close?{closeGame:key}:{}),pause:'',mood:'',move:'',pose:''}, 'dock', hide, key); }
           })));
         }
       }
@@ -274,11 +287,11 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
   else if (pref.open && tab === 'You') lens(now.hands ? 'Hand' : 'Body');
   else if (pref.open && tab === 'Animals') lens('Animal');
   message(note());
-  if (step>=0 && feature.id==="pebble") replay();
+  if (playing()) replay({closeGame:feature.game,...feature.steps[step].patch});
   else if (pref.open || step >= 0 && !feature.steps[step].patch?.pause) show();      // a comparison to watch starts with nothing over it
   let height = panel.offsetHeight;
   new ResizeObserver(() => { height = panel.offsetHeight; }).observe(panel);
-  return { hide, show, watch, get measuring(){return !!run;}, pebble:pilot?pebble:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
+  return { hide, show, watch, get measuring(){return !!run;}, play:pilot?play:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
 }
 
 // ---------- while you're getting dressed (2.17). Hosted only, so its styles travel in here ----------
