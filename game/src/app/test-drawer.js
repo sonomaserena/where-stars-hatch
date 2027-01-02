@@ -1,5 +1,5 @@
 import { measurePlay } from './play-measure.js';
-import { NEARBY, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { NEARBY, CARRIED, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -57,8 +57,11 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
   // Walking together B: what the little one is up to and what to look for, with the panel out of the way. Nothing counts down while the panel is open.
   const card = HOST === 'web' && el('section'), says = el('p'), todo = el('p', '', 'todo');
   let shown = '';
-  const again = patch => { if(now.pebble && !Object.hasOwn(patch||{},'pause')) return replay(patch); stop(); lens('Play'); change({ pebble:"", pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
-  const nextPair = () => { const { family, age } = walkingPairs[(walkingPairs.findIndex(p => p.family === now.family && p.age === now.age) + 1) % walkingPairs.length]; again({ family, age }); };
+  // Carrying them: the same moment over again, or with the next animal
+  const lift = patch => { stop(); hide(); done = false; lens('Play'); change({ carry: now.carry, pause: '', pebble: '', mood: '', move: '', pose: '', hands: '', ...patch }, (patch?.carry || now.carry) === 'home' ? 'dock' : 'garden', hide, 'carry'); };
+  let done = false;
+  const again = patch => { if (now.carry && !Object.hasOwn(patch || {}, 'pause')) return lift(patch); if(now.pebble && !Object.hasOwn(patch||{},'pause')) return replay(patch); stop(); lens('Play'); change({ pebble:"", pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
+  const nextPair = () => { if (now.carry) { const all = ['fox', 'bear', 'bunny', 'axolotl']; return lift({ family: all[(all.indexOf(now.family) + 1) % 4] }); } const { family, age } = walkingPairs[(walkingPairs.findIndex(p => p.family === now.family && p.age === now.age) + 1) % walkingPairs.length]; again({ family, age }); };
   const onward = btn('Next check', () => guide(step+1));
   const keys = el('div');
   if (card) {
@@ -121,7 +124,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
   }
   /** Every frame: trial is where the comparison has got to (makeTrial in together.js), or null. away: indoors or looking closer */
   function watch(trial, away) {
-    if (!card || now.pebble || run) return;
+    if (!card || now.carry || now.pebble || run) return;
     const off = !trial || away || !panel.hidden, text = off ? '' : busy ? 'Getting the next one ready…' : NEARBY(trial, now);
     if (card.hidden !== off) card.hidden = off;
     if (!text || text === shown) return;
@@ -129,9 +132,17 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
     onward.hidden = step < 0 || !feature.steps[step+1];
     todo.textContent = step < 0 || feature.steps[step].patch?.pause !== trial.choice ? '' : (step+1) + '/' + feature.steps.length + '  ' + feature.steps[step].title;
   }
+  /** Every frame while you're carrying one about: where that's got to */
+  function carrying(s) {
+    if (!card || run) return; const off = !panel.hidden || s.away; if (card.hidden !== off) card.hidden = off; if (off) return;
+    if (s.phase && s.phase !== 'walkup') done = true;
+    const text = busy ? 'Getting the next one ready…' : CARRIED({ ...s, done }, now), guided = step >= 0 && feature.carry && feature.steps[step].patch.carry === now.carry, title = guided ? (step+1) + '/' + feature.steps.length + '  ' + feature.steps[step].title : '';
+    if (says.textContent !== text) says.textContent = shown = text; if (todo.textContent !== title) todo.textContent = title; onward.hidden = !guided || !feature.steps[step+1];
+  }
   const message = text => { msg.textContent = text || ''; };
   async function change(patch, place, done, game) {
     if (busy || run) return;
+    if (now.carry && !Object.hasOwn(patch, 'carry') && ['age', 'pause', 'pebble', 'rug', 'move', 'pose'].some(k => patch[k] != null && Object.hasOwn(patch, k))) patch = { ...patch, carry: '' };      // something else to look at now
     const settled = settle({ ...now, ...patch, ...(place ? { place } : {}) });
     if (needsRestart(now, settled.choices)) { stop(); advanced(settled.choices, Object.keys(patch)[0]); return; }
     busy = true; panel.setAttribute('aria-busy', 'true');
@@ -166,6 +177,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
     stop(); pace(1); shown = '';
     const check = feature.steps[i];
     if (!check) { step = -1; message(''); persist(); render(); return; }
+    if (feature.carry) { step = i; tab = feature.tab; return lift(check.patch); }
     if(feature.game){step=i;return replay({closeGame:feature.game,...check.patch});}
     change(check.patch, check.place, () => {
       tab = feature.tab; step = i; lens(check.view || 'Play');
@@ -231,6 +243,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
             if (pause === 'replay') return;
             again({ pause });
           })));
+        if (HOST === 'web') panel.append(row(el('strong', title('carry')), choose(title('carry'), CHOICES.carry[1], now.carry, carry => { step = -1; if (carry) lift({ carry }); else change({ carry }); })));
         if (HOST === 'web' && now.age === 'hatchling') {
           panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
             stop(); lens('Play'); change({pebble:'',rug, mood:'', move:'', pose:''}, 'cottage', hide);
@@ -287,11 +300,12 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
   else if (pref.open && tab === 'You') lens(now.hands ? 'Hand' : 'Body');
   else if (pref.open && tab === 'Animals') lens('Animal');
   message(note());
-  if (playing()) replay({closeGame:feature.game,...feature.steps[step].patch});
+  if (step >= 0 && feature.carry) lift(feature.steps[step].patch);
+  else if (playing()) replay({closeGame:feature.game,...feature.steps[step].patch});
   else if (pref.open || step >= 0 && !feature.steps[step].patch?.pause) show();      // a comparison to watch starts with nothing over it
   let height = panel.offsetHeight;
   new ResizeObserver(() => { height = panel.offsetHeight; }).observe(panel);
-  return { hide, show, watch, get measuring(){return !!run;}, play:pilot?play:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
+  return { hide, show, watch, carrying, get measuring(){return !!run;}, play:pilot?play:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
 }
 
 // ---------- while you're getting dressed (2.17). Hosted only, so its styles travel in here ----------

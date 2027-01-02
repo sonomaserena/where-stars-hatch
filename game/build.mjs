@@ -138,6 +138,8 @@ const MAPS = {
 // every map in the textile library (D-111), by the names in src/look/textileRegistry.js, which the look-dev room reads too. A visit
 // fetches only the ones a cloth asks for: so far, the bumps in the planet's ground (D-112). Hosted build only too
 const CLOTH = { dir: new URL('../assets/textures/pbr/', import.meta.url).pathname, files: Object.fromEntries(ALL_FILES.map(f => [assetOf(f), [f, MAPS[f]]])) };
+// how they're carried (2.16): tools/pack-carrying.mjs packs the movements Serena accepted and writes down what each file has to be. The single page has no Budling models, so it doesn't need the one where they're too big
+const CARRYING = { dir: new URL('../assets/carrying/', import.meta.url).pathname, files: JSON.parse(readFileSync(new URL('../assets/carrying/files.json', import.meta.url))) };
 // the trees and bushes, one file a season, and a visit asks for one (D-115). Baked by tools/bake-trees.mjs. Hosted build only too
 const GROVE = { dir: new URL('../assets/trees/garden/', import.meta.url).pathname, files: { 'grove-spring': ['grove-spring.bin', 'ace8565166dcc715fd84d9fa75ec193b8d1d9ecba44014f27eb0cb29b3db3352'],
   'grove-summer': ['grove-summer.bin', '763306c64c627a74fcb6f0d5d6f57c41c614081b7c98bde3da71f919e2e47a69'],
@@ -243,8 +245,8 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
-  if (!HOSTED && !filesFor().includes(key) && !(key.startsWith('player-hair-') && file.endsWith('.glb'))) continue;
+for (const [dir, key, [file, sha]] of [AUDIO, CARRYING, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+  if (!HOSTED && !filesFor().includes(key) && key !== 'carrying-hatchlings' && !(key.startsWith('player-hair-') && file.endsWith('.glb'))) continue;
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

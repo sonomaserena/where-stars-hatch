@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Carrying them</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#f7eee4;color:#6a3b20;font:500 15px/1.35 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+header{position:fixed;top:calc(62px + env(safe-area-inset-top));left:16px;right:16px;max-width:430px;margin:auto;text-align:center;pointer-events:none}
+h1{margin:0;font-size:22px;font-weight:650}#what{margin:0;opacity:.85}#say{margin:8px auto 0;min-height:44px;padding:8px 14px;border-radius:18px;background:#fff9efe0;text-wrap:balance}
+nav{position:fixed;left:0;right:0;bottom:0;padding:0 0 calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center;pointer-events:none}
+nav div{display:flex;gap:6px;max-width:100%}
+button{pointer-events:auto;flex:none;font:inherit;color:inherit;min-height:44px;padding:0 13px;border-radius:22px;border:1.5px dashed #dca46e;background:#f8ead9;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button[aria-pressed=true]{background:#fbd3a8;border-style:solid;border-color:#e09348}
+.main button{min-height:50px;padding:0 24px;border-radius:25px;background:#6a3b20;border:1.5px solid #6a3b20;color:#fff1e0;font-weight:650}
+button:focus-visible{outline:3px solid #a8521c;outline-offset:2px}
+#drawer{display:grid;gap:4px;width:100%;padding:8px 0;background:#f7ead8e8;pointer-events:auto}#drawer[hidden]{display:none}
+#drawer div{overflow-x:auto;padding:2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#drawer div::-webkit-scrollbar{display:none}
+#wait{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#f7eee4}#wait[hidden]{display:none}
+</style></head><body><canvas id="c" role="img" aria-label="The player picking up a little felt animal, carrying it and putting it down. Drag to turn them, pinch to look closer."></canvas>
+<header><h1 id="who">Bear</h1><p id="what"></p><p id="say" aria-live="polite"></p></header>
+<nav><div id="drawer" hidden><div id="outfits" role="group" aria-label="Clothes"></div><div id="hairs" role="group" aria-label="Hair"></div></div>
+<div role="group" aria-label="Look and feel"><button data-v="0,5">Front</button><button data-v="80,5">Side</button><button data-v="180,5">Back</button><button id="wear" aria-expanded="false" aria-controls="drawer">Clothes and hair</button></div>
+<div role="group" aria-label="Which moment"><button data-p="pickup">Lift</button><button data-p="hold">Hold</button><button data-p="walk">Walk</button><button data-p="putdown">Down</button><button data-p="try">Too big</button></div>
+<div role="group" aria-label="How it moves"><button id="slow">Slowly</button><button id="still">Reduce Motion</button></div>
+<div class="main"><button id="again">Again</button><button id="next">Next animal</button></div></nav>
+<div id="wait"><p>Fetching the wool…</p></div>
+<script type="module" src="main.js"></script></body></html>

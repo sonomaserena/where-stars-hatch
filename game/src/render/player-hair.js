@@ -39,15 +39,16 @@ function hollowed(m) {
 export const hollowFor = (brown, shade) => shade ? shade.map(x => x * lum(brown) / lum(shade)) : brown;
 
 /** For a style that hangs: moves its bones, once a frame, after the body has its pose. Null for one that doesn't. size: how big they stand
- *  now, because the swing is worked out at the model's own size. still: motion is reduced, so it hangs without swinging. */
+ *  now, because the swing is worked out at the model's own size. still: motion is reduced, so it hangs without swinging.
+ *  more: what else it can lie against just now, as solidsFrom gives them, in the world: somebody in their arms. */
 export function swayHair(pc, body, hair) {
   const bones = []; for (let i = 0, a; (a = hair.findByName(`Sway ${i} a`)); i++) bones.push(['a', 'b', 'c'].map(k => k === 'a' ? a : hair.findByName(`Sway ${i} ${k}`))); if (!bones.length) return null;
   const sum = (p, q) => p.map((x, i) => x + q[i]), at = e => { const p = e.getLocalPosition(); return [p.x, p.y, p.z]; }, head = body.findByName('Head'), v = new pc.Vec3(), q = new pc.Quat(), named = {};
   const sway = createSway(bones.map(([a, b, c]) => { const p = at(a), r = sum(p, at(b)); return { a: p, b: r, c: sum(r, at(c)) }; })); let size = 0;
-  return (dt, still = false) => {
+  return (dt, still = false, more = []) => {
     const big = head.getWorldTransform().getScale(v).x; if (Math.abs(big - size) > 1e-4) { sway.reset(); size = big; }
     const spot = (n, p) => { (named[n] ||= body.findByName(n)).getWorldTransform().transformPoint(v.set(p[0], p[1], p[2]), v); return [v.x / big, v.y / big, v.z / big]; }, r = head.getRotation(), quat = [r.x, r.y, r.z, r.w], u = body.up;
-    sway.step(dt, { pos: spot('Head', [0, 0, 0]), quat }, solidsFrom(spot, quat, sway.long), { still, up: [u.x, u.y, u.z] }).forEach((turns, i) => turns.forEach((t, k) => bones[i][k].setLocalRotation(q.set(t[0], t[1], t[2], t[3]))));
+    sway.step(dt, { pos: spot('Head', [0, 0, 0]), quat }, [...solidsFrom(spot, quat, sway.long), ...more.map(([a, b, r]) => [a.map(x => x / big), b.map(x => x / big), r, null])], { still, up: [u.x, u.y, u.z] }).forEach((turns, i) => turns.forEach((t, k) => bones[i][k].setLocalRotation(q.set(t[0], t[1], t[2], t[3]))));
   };
 }
 

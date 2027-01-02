@@ -28,6 +28,7 @@ import { cottageStudio, COTTAGE_CLOTHS } from './cottage.js';
 import { nookScene } from './nook.js';
 import { playerFace } from './player-face.js';
 import { COTTAGE_FRAME } from '../core/world.js';
+import { handPose } from '../core/you.js';
 import { drawingSurface } from '../core/surface.js';
 import { createMaking } from '../core/making.js';
 import { honeyed, halos, mingle, INDOORS } from '../look/storybookRig.js';
@@ -232,7 +233,7 @@ export function createRenderer(canvas, { lost } = {}) {
   // a figure on the doll's bones: where it stands, which clip it plays, what it holds
   function puppet(holder, e, durations) {
     let current = '', rot = new Quat(), jam;
-    const boneCache = {}, tq = new Quat(), hq = new Quat(), hv = new Vec3(); let lidded = null;
+    const boneCache = {}, tq = new Quat(), hq = new Quat(), hv = new Vec3(), hips = {}; let lidded = null, far = false;
     return {
       clips: Object.keys(durations), durations,
       play(name, rate = 1, phase = null, fade = 0.25) {
@@ -248,6 +249,15 @@ export function createRenderer(canvas, { lost } = {}) {
           const b = boneCache[name] ??= e.findByName(name); if (!b) continue;
           const t = pose[name]; tq.set(t[0], t[1], t[2], t[3]);
           b.setLocalRotation(k >= 1 ? tq : hq.slerp(b.getLocalRotation(), tq, k));
+        }
+      },
+      // a whole movement of their own over the clip's (carry-clips.js): every joint, open hands, and their hips moved to where it has them
+      settle(f, k) {
+        if (!far) { far = true; for (const r of e.findComponents('render')) for (const mi of r.meshInstances) mi.cull = false; }      // bent over, arms and hair reach past where the model thinks it ends
+        this.hold(f.bones, k); for (const s of ['.L', '.R']) for (const [b, q] of Object.entries(handPose(s, 0))) if (!f.bones[b]) this.hold({ [b]: q }, k);
+        for (const [n, to] of [['Root', [0, 0, 0]], ['Pelvis', f.hips]]) {
+          const b = boneCache[n] ??= e.findByName(n), p = b.getLocalPosition(), own = hips[n]?.put === `${p.x},${p.y},${p.z}` ? hips[n].was : [p.x, p.y, p.z];      // a clip that leaves them be hasn't moved them since last time
+          b.setLocalPosition(...own.map((x, i) => x + (to[i] - x) * k)); const q = b.getLocalPosition(); hips[n] = { was: own, put: `${q.x},${q.y},${q.z}` };
         }
       },
       // turn a bone from wherever the clip has put it: axis [x, y, z], degrees, how much
@@ -389,6 +399,7 @@ export function createRenderer(canvas, { lost } = {}) {
       };
     },
     // a movable mesh (or an empty group when d is null), optionally inside a parent node
+    /** Nothing to see: a place to hang on a bone and ask after */ marker: () => new Entity(),
     node(d, kind = 'prop', parent = null) {
       const e = new Entity('node');
       let mat = null;
@@ -453,7 +464,7 @@ export function createRenderer(canvas, { lost } = {}) {
       if (HOST === 'web' && winter) { let things; try { things = await loadAsset('container', winter, 'model/gltf-binary', name + ' winter.glb'); cold = wintry(app, e, things.resource, { wool, grain: weave, skin, material, durations }); } catch (error) { console.error(error); if (things) release(things); } }
       const waiting = () => exclusive && !exclusive.cast.has(holder);      // a little activity is on, and they're not in it
       if (hair) app.on('update', dt => { if (!waiting()) passed += dt; });
-      app.on('prerender', () => { if (waiting() || !holder.enabled) return; dollSteps++; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); cold?.place(); doll.outfit?.()?.patch?.step(light); });
+      app.on('prerender', () => { if (waiting() || !holder.enabled) return; dollSteps++; swing?.(passed, calm(), doll.meets?.()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); cold?.place(); doll.outfit?.()?.patch?.step(light); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       let shades = [];      // light shapes for their shadow (D-171), once somebody hands them over

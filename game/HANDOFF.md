@@ -4,6 +4,33 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.16 — Carrying them
+
+**To try.** Built January 2, 2027 from main `c33c3b50` with the accepted studio (`claude/sharp-pasteur-dtch0h` at `484cf92a`) merged in. Serena approved the four poses there; nothing about them was redrawn. Waiting for her iPhone review. 3.12 and 5.7 are untouched.
+
+**What it does.** Tap your little one and choose **Pick up**. It comes round in front of you, you go down, and up it comes: the bear hugged to your chest, the fox round your neck, the bunny with its chin on your shoulder, the axolotl in both hands. Walk about, talk to people, go indoors. **Put down** is always there. Anything that needs your hands says so instead. Keep walking and after about eleven seconds its eyes start closing; by about twenty it's asleep, and the button says **Carry home**. You walk the whole way back, in at the door and across to its own bed. Steer off at any time and the button comes back. A Budling is too big: both hands, one good heave, and only the front half leaves the ground.
+
+**Its bed.** Being put to bed from your arms is a nap. It never starts growing up, even for a little one who is ready; only the garden cushion does that, when you choose it (D-203). Wake it gently and it follows you again, or go out and it comes along. Nothing about carrying is saved.
+
+**How.** `tools/pack-carrying.mjs` packs the studio's `clips.json` into `assets/carrying/` (1.75 MB to 519 KB, 56 KB compressed; every frame kept). `carry-clips.js` plays them, `carrying.js` runs the lift, hold, nodding off and put-down, `game.js` and `rooms.js` own the garden and the cottage, and the puppet's `settle` in `playcanvas.js` puts the clip on the doll. Reduce Motion uses its own fitted clips.
+
+**Measured on the drawn figures, in the browser.** Palm to nearest fur: at most 9 mm for the fox (standing and walking, two hairstyles, Star Hoodie, and Star Sweater with Reduce Motion), 7 mm bear and 6 mm bunny and axolotl, walking. The first live build was worse: up to 98 mm, because the fox kept swaying his tail and looking about while your hands stayed where the studio put them. In your arms the body now keeps still and the face, ears and breathing stay alive; the fox's head is also quieter, because his chin is in your hand. Long hair is pushed off the fox as you walk: 32 to 56 mm still overlaps, against about 128 mm in the studio with the hair at rest. The accepted snug overlaps remain, the fox's cheek and shoulder most of all. They were looked at in four outfits and read as snuggled. My live reading into cloth and cheek is a rough one (nearest point, not a true depth), so use the studio's figures for those.
+
+**Turning it off.** Make `liftable()` in `main.js` return nothing and stop setting `game.carryMoves`; no button offers it. No saved garden changes.
+
+**Try it again.** Test room → More → **Test carrying them**: three checks, with a card that says what is happening and what to look at, **Again** and **Next animal**. Animals → Carrying them keeps the three moments for good.
+
+**Verification.** All 919 tests passed in one run, in two halves (25 new). They include all eight animals and ages with and without Reduce Motion, and a ready-to-grow Hatchling put to bed without growing. Separately, 258 random starts on the planet, hill and dock all got home. In desktop Chromium with software drawing, by the real buttons: fox lifted, walked and put down, Next animal, Again, Next check, the whole way home from the dock into bed, Too big with the bear, and the bunny with Reduce Motion. No errors. Single page: 15,297,505 bytes, 1,479,711 spare. It can carry Hatchlings; the Budlings' Too big clip is only on the hosted page.
+
+**Not measured.** iPhone frame rate, and VoiceOver. Live contact was not measured during the lift or put-down, nor in every outfit and hairstyle.
+
+### Build learning
+
+- **Choice:** in your arms, the little one's body keeps to the moment the studio fitted the hands to. **Reason and evidence:** its own idle moves pulled it up to 98 mm from your palm; now 9 mm at most. **Next use:** any pose where two characters touch. Measure it live, with both of them idling.
+- **Choice:** carrying is slower than walking (0.72 m/s) and turns gently. **Reason and evidence:** at ordinary turning speed the little one swung round like a bag. **Next use:** anything held in both arms.
+- **Choice:** Carry home plans a path round benches, water and people. **Reason and evidence:** straight lines stuck behind the bench and behind the Gardener. **Next use:** any long walk the game takes for you.
+
+
 ## 2.21 B — Copycat
 
 **Done · accepted January 2, 2027.** Serena was asked to try Test copycat on her iPhone in the private build at `32b7768f`, and replied: “I approve didn't do the optional report because I didn't feel like it make it approved”. Checkpoint B is accepted and 2.21 is closed. Her reply did not name the animals she played. She chose to skip the optional speed report, so there are no iPhone timings for Copycat; that is a known gap, not outstanding work for her. Only the checklist is retired. The scenario, comparisons, live card, replay and Measure stay. Built on main `5795ecc5`. Nothing here reopens Pebble.

@@ -388,6 +388,31 @@ export const WAYMARK_LINES = {
   ribbon: 'A knitted ribbon, tied in a good firm knot. The path carries on past here.',
 };
 
+// Carrying them (D-122): what each kind is like in your arms, and getting heavy
+export const CARRYING = {
+  up: {
+    bear: n => `${n} goes heavy against your chest, like a sandbag that likes you.`,
+    fox: n => `${n} pours itself round your neck like a scarf and looks out from your shoulder.`,
+    bunny: n => `${n} puts its chin on your shoulder to watch where you’ve been.`,
+    axolotl: n => `${n} is all slither, like wet soap. You keep both hands under it.`,
+  },
+  drowsy: n => `${n} blinks slowly. It’s the walking that does it.`,
+  asleep: n => `${n} has gone twice as heavy. It’s asleep. You could carry it home.`,
+  asleepHere: n => `${n} has gone twice as heavy. It’s asleep.`,
+  home: n => `You hold ${n} a little closer and turn for home.`,
+  tooBig: n => `The front half of ${n} comes up. The rest of it stays where it is.`,
+  noRoom: 'There isn’t room to bend down here. A few steps along, perhaps.',
+  full: n => `Your arms are full of ${n}.`,
+  asleepIn: n => `${n} has gone twice as heavy. It’s asleep.`,
+  beside: n => `${n} looks up at you.`,
+  card: n => `${n} is quite comfortable where it is.`,
+  tucked: n => `You lay ${n} in its own bed. It wriggles into the middle, sighs, and sleeps on.`,
+  tuckedAwake: n => `You tuck ${n} into its bed. It means to stay awake, and doesn’t.`,
+  woken: n => `${n} stretches to the ends of its toes and climbs out to find you.`,
+  along: n => `${n} hears the door and comes along, still warm from its bed.`,
+  buttons: { up: 'Pick up', down: 'Put down', home: 'Carry home', tuck: 'Tuck it in', wake: 'Wake it gently' },
+};
+
 export const GROWTH = {
   sleepy: n => `${n} yawns, so wide its ears go back. It blinks at you slowly, then looks towards home.`,
   waits: 'It sits down on the path to wait for you, eyes half shut.',

@@ -1949,3 +1949,14 @@ In the game, a Budling leaves the ground only in one short hop that clears what 
 - **Somebody in the pond stays outdoors.** Nobody asks you to join in, and the water is the point.
 
 The outdoor Copycat is unchanged, and is the way back if the close one ever fails. This adds no game, reward, art or saved field.
+
+## D-205 · How carrying behaves
+
+**January 2, 2027. Made while building 2.16, for Serena to accept or change with the build.** D-122 and the approved studio settle what carrying looks like. These fill in what they left open:
+
+- **From your arms, bed means a nap.** Tucking in a sleepy little one you carried home never starts growing up, even if it's ready to. The garden cushion still does that, by your choice, until 5.7 (D-203).
+- **Nodding off takes about twenty seconds of gentle walking**, with its eyes starting to close after eleven. Standing still doesn't count, so Carry home comes from taking it for a walk.
+- **You walk slower with your arms full**, and can't run, climb the stairs, sit down or play. You can still talk to people and go indoors.
+- **It can come back out.** Wake it gently, or go outside and it gets up and comes along. Staying home without you belongs to 3.12.
+
+Nothing about carrying is saved, so there is nothing to undo in anyone's garden.
