@@ -8,7 +8,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
   // the card that follows along says what's happening (CARRIED in tryout.js). Again and Next animal start the same moment over
-  id: 'carrying', title: 'Carrying them', tab: 'Animals', carry: true,
+  id: 'carrying', title: 'Carrying them', tab: 'Animals', carry: true, retired: true,
   start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'garden', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', carry: 'lift' }),
   steps: [
     { title: 'Look all round it, walk, turn and stop. Then Put down, and Next animal.', patch: { carry: 'lift' }, play: true },

@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.16 — Carrying them
 
-**To try.** Built January 2, 2027 from main `c33c3b50` with the accepted studio (`claude/sharp-pasteur-dtch0h` at `484cf92a`) merged in. Serena approved the four poses there; nothing about them was redrawn. Deployed to the private page at `2f424bb4` (`game-5da5ced0c6`), gate checked. Waiting for her iPhone review. 3.12 and 5.7 are untouched.
+**Done · accepted January 2, 2027 (Pacific).** Built from main `c33c3b50` with the accepted studio (`claude/sharp-pasteur-dtch0h` at `484cf92a`) merged in. Serena approved the four poses there; nothing about them was redrawn. Private build `game-5da5ced0c6`, deployed tag `917cc262`; [deployment run 53266497098](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53266497098) passed all 919 tests and the unauthenticated access gate. Serena reported: “2.16 is done and passed the Test carrying them checklist. I skipped the measuring thing because it’s optional and I’m not interested in doing those 23 tests everytime and probably won’t use that again”. Record functional acceptance; retire only the completed checklist, retain its scenarios and controls. No phone timings claimed and no further review or benchmark requested. 3.12 and 5.7 are untouched.
 
 **What it does.** Tap your little one and choose **Pick up**. It comes round in front of you, you go down, and up it comes: the bear hugged to your chest, the fox round your neck, the bunny with its chin on your shoulder, the axolotl in both hands. Walk about, talk to people, go indoors. **Put down** is always there. Anything that needs your hands says so instead. Keep walking and after about eleven seconds its eyes start closing; by about twenty it's asleep, and the button says **Carry home**. You walk the whole way back, in at the door and across to its own bed. Steer off at any time and the button comes back. A Budling is too big: both hands, one good heave, and only the front half leaves the ground.
 
@@ -18,11 +18,11 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Turning it off.** Make `liftable()` in `main.js` return nothing and stop setting `game.carryMoves`; no button offers it. No saved garden changes.
 
-**Try it again.** Test room → More → **Test carrying them**: three checks, with a card that says what is happening and what to look at, **Again** and **Next animal**. Animals → Carrying them keeps the three moments for good.
+**Completed checklist (historical; no repeat required).** Test room → More → **Test carrying them** had three checks, with a card that says what is happening and what to look at, **Again** and **Next animal**. Animals → Carrying them keeps the three moments for good.
 
 **Verification.** All 919 tests passed in one run, in two halves (25 new). They include all eight animals and ages with and without Reduce Motion, and a ready-to-grow Hatchling put to bed without growing. Separately, 258 random starts on the planet, hill and dock all got home. In desktop Chromium with software drawing, by the real buttons: fox lifted, walked and put down, Next animal, Again, Next check, the whole way home from the dock into bed, Too big with the bear, and the bunny with Reduce Motion. No errors. Single page: 15,297,505 bytes, 1,479,711 spare. It can carry Hatchlings; the Budlings' Too big clip is only on the hosted page.
 
-**Not measured.** iPhone frame rate, and VoiceOver. Live contact was not measured during the lift or put-down, nor in every outfit and hairstyle.
+**Not measured.** iPhone frame rate (optional benchmark declined), and VoiceOver. Live contact was not measured during the lift or put-down, nor in every outfit and hairstyle. These limitations remain distinct from accepted functionality; do not request another founder test without new material evidence.
 
 ### Build learning
 

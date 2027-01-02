@@ -32,12 +32,15 @@ test('accepted dressing keeps the permanent scenario and comparisons rather than
   assert.ok(COMPARE.some(([label]) => label === 'Afro and hoodie'));
 });
 
-test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back, the Angler’s day and winter, all four Budlings, both Walking together checkpoints, the Pebble pilot and Copycat are absent from active checklist launch menus', () => {
-  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day', 'angler-winter', 'bear-budling', 'axolotl-budling', 'fox-budling', 'bunny-budling', 'bunny-budling-first', 'walking-together', 'nearby', 'pebble', 'copycat']) {
+test('accepted stills, little films, dressing, garden faces, garden games, rug play, looking back, the Angler’s day and winter, all four Budlings, both Walking together checkpoints, the Pebble pilot, Copycat and Carrying them are absent from active checklist launch menus', () => {
+  for (const id of ['stills', 'little-films', 'getting-dressed', 'faces', 'games', 'rug', 'introductions', 'angler-day', 'angler-winter', 'bear-budling', 'axolotl-budling', 'fox-budling', 'bunny-budling', 'bunny-budling-first', 'walking-together', 'nearby', 'pebble', 'copycat', 'carrying']) {
     assert.equal(FEATURES.find(f => f.id === id)?.retired, true);
     assert.ok(!ACTIVE_FEATURES.some(f => f.id === id));
   }
   assert.deepEqual(ACTIVE_FEATURES, FEATURES.filter(f => !f.retired));
+  const carrying = FEATURES.find(f => f.id === 'carrying');
+  assert.equal(carrying.tab, 'Animals'); assert.equal(carrying.steps.length, 3); assert.equal(carrying.start.carry, 'lift');
+  assert.ok(optionsFor(carrying.start, 'carry').some(([key]) => key === 'home'));
   const pebble = FEATURES.find(f => f.id === 'pebble');
   assert.equal(pebble.tab, 'Animals'); assert.equal(pebble.steps.length, 3); assert.equal(pebble.start.pebble, 'garden');
   assert.ok(optionsFor(pebble.start, 'pebble').some(([key]) => key === 'close'));
