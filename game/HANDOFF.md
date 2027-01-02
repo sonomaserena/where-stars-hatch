@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 3.3 — Tea at home and the last fittings
 
-**To try · Checkpoint B, January 2, 2027.** From main `35d3261c` on `claude/happy-curie-qrjazd` ([packet](../design/build-packets/3.2-3.3-finishing-the-cottage.md), [D-210](../design/decisions.md#d-210--tea-at-home-and-the-cottages-last-fittings)). Private deployment: pending.
+**To try · Checkpoint B, January 2, 2027.** From main `35d3261c` on `claude/happy-curie-qrjazd` ([packet](../design/build-packets/3.2-3.3-finishing-the-cottage.md), [D-210](../design/decisions.md#d-210--tea-at-home-and-the-cottages-last-fittings)). Privately deployed at `d0f8fa88` (build `game-0eae1e9945`; [run 53308632908](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53308632908) passed tests, build, deploy and the privacy gate). The commit that records this changes only these notes.
 
 **Try it.** Test room → **Test tea at home** opens a fresh pretend garden inside the cottage with the panel shut: pour it yourself, the easy pour, changing your mind and going up to bed, less motion, then the new things one at a time. Again and Next check are on the card. Places → Making tea keeps the same five for later.
 
