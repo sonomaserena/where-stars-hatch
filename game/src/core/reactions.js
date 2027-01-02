@@ -10,8 +10,8 @@ const ARM = { shoulder: [-0.215, 0.225, -0.005], upper: 0.2051, fore: 0.2251, re
 const PALM = unit([ARM.palm[0], 0, ARM.palm[2]]), OPEN = basisQuat(Y, PALM);
 const mirrored = q => [q[0], -q[1], -q[2], q[3]];
 
-/** The three turns that put her right palm at a spot. fingers, facing: which way they point and the palm looks. bend: where the elbow leans. twist: how much of the wrist's turn the forearm takes */
-export function reach({ at, fingers, facing, bend }) {
+/** The three turns that put her right palm at a spot. fingers, facing: which way they point and the palm looks. bend: where the elbow leans. twist: how much of the wrist's turn the forearm takes. from: where that turn is counted from, so a hand that keeps moving never flips right round */
+export function reach({ at, fingers, facing, bend, from = -Math.PI / 2 }) {
   const hand = quatMul(basisQuat(unit(fingers), unit(facing)), back(OPEN)), { shoulder: s, upper: a, fore: b } = ARM;
   const wrist = add(at, rotate(hand, ARM.palm), -1), line = add(wrist, s, -1), far = Math.min(Math.hypot(...line), (a + b) * 0.998), dir = unit(line);
   const along = (a * a + far * far - b * b) / (2 * far), off = Math.sqrt(Math.max(0, a * a - along * along)), side = unit(add(bend, dir, -dot(bend, dir)));
@@ -19,7 +19,7 @@ export function reach({ at, fingers, facing, bend }) {
   let upper = quatMul(swing(rotate(ARM.rest, Y), unit(add(elbow, s, -1))), ARM.rest);
   const plain = quatMul(upper, ARM.elbow), on = unit(add(end, elbow, -1)); let fore = quatMul(swing(rotate(plain, Y), on), plain);
   // shared down the arm. The wrist would take the whole turn otherwise, and wool wrings
-  const left = quatMul(back(fore), hand), t = 2 * Math.atan2(left[1], left[3]), turn = ((t + Math.PI / 2) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI / 2, roll = k => [0, Math.sin(turn * k / 2), 0, Math.cos(turn * k / 2)];
+  const left = quatMul(back(fore), hand), t = 2 * Math.atan2(left[1], left[3]), turn = ((t - from) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) + from, roll = k => [0, Math.sin(turn * k / 2), 0, Math.cos(turn * k / 2)];
   upper = quatMul(upper, roll(0.4)); fore = quatMul(fore, roll(0.7));
   return { UpperArm: upper, Forearm: quatMul(back(upper), fore), Hand: quatMul(back(fore), hand), short: Math.hypot(...line) - far, turn };
 }

@@ -30,7 +30,7 @@ import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, twigMesh, strapButtonMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { dockInView, rodAt, rodMeshes, corkAt, REST_ARMS, ROD, BUTTON_AT } from '../core/angler.js';
-import { JOURNAL, BOND, GROWTH, CARRYING, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
+import { JOURNAL, BOND, GROWTH, CARRYING, RESTING, BRUSHING, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
 import { graphicsLog } from '../platform/graphics-log.js';
 import { createPace } from '../core/pace.js';
 import { wardrobe } from '../render/player-outfit.js';
@@ -47,6 +47,9 @@ import { createRenderer } from '../render/playcanvas.js';
 import { redye } from '../render/felt-skin.js';
 import { createRooms } from '../core/rooms.js';
 import { unpackCarrying } from '../core/carry-clips.js';
+import { brushPlay } from './brush-play.js';
+import { PILLOW } from '../core/resting.js';
+import { cloudsOver } from './clouds.js';
 import { settled, AS_FITTED, CHIN, shadeUnder, HAIR_MEETS } from '../core/carrying.js';
 import { lead } from '../core/stage.js';
 import { createAudio } from '../platform/audio.js';
@@ -267,7 +270,7 @@ function confirmFresh() {
 }
 
 // ---------- starting the evening ----------
-let R, game, trees, parts = {}, cozyLayer, festiveLayer, ambientPatch, drawCosmos;
+let R, game, trees, parts = {}, cozyLayer, festiveLayer, ambientPatch, drawCosmos, drawClouds;
 const visitDate = TRY ? dateFor(TRY) : new Date();
 function applyGardenDecor() {
   const layers = gardenLayers(SEASON, garden.settings, visitDate.getMonth()+1);
@@ -364,6 +367,7 @@ async function begin(g) {
   festiveLayer = R.node(decor.festive, 'lit');
   ambientPatch = R.node(decor.motes, SEASON === 'summer' ? 'firefly' : 'lit');
   applyGardenDecor();
+  drawClouds = cloudsOver($('clouds'));
   drawCosmos = gardenSky($('cosmos'), lookNow());
   R.addStatic(decor.lit, 'lit');
   R.addStatic(decor.water, 'water');
@@ -817,7 +821,16 @@ const available=()=>!indoors && !moving && !spot.open && !far?.up && !test && !d
 function joinPlay(token) {
   if (!available() || activity || !token || token!==game.invite.offer()) return;
   const session=game.invite.claim(token);
-  if (!session) return;
+  if (session) upClose(session,CLOSE[session.kind].play);
+}
+// Brushing has no invitation: you ask it, from its card. The next picture shows where it's standing, which is where it goes back to
+let brushSoon=false; const brushable=()=>HOST==='web' && game.canBrush && !!parts.creature?.near && !broken.brush;
+function joinBrush() {
+  brushSoon=false; if (!available() || activity || !brushable()) return false;
+  const session=game.claimBrush(); if (!session) return false;
+  upClose(session,(...a)=>brushPlay(...a,{mind:session.mind,name:garden.hatched.name,sound:k=>k==='brush'?audio.play('brush'):playCall('trill',{gain:k==='moth'?.35:.45})})); return !!activity;
+}
+function upClose(session,start) {
   const P=parts, prior=spot.dark, background=$('game').style.getPropertyValue('--spotbg');
   clearGestures(); dropStick(); spot.open=true;
   const restore=(sent,leave)=>{
@@ -833,11 +846,15 @@ function joinPlay(token) {
   };
   const failed=e=>{broken[session.kind]=true;console.error(e);};
   try {
-    const play=CLOSE[session.kind].play(P,R,SPOT.at,game.frame.hatchling,standIn(game.stage),drawBuds,reduced());
+    const play=start(P,R,SPOT.at,game.frame.hatchling,standIn(game.stage),drawBuds,reduced());
     const mounted=activityStage({session,renderer:R,play,still:reduced(),restore,failed,
       backdrop:()=>hangCloth((lastFrame?.sky?.stars??0)>.5?'night':'day')});
     if (mounted.phase!=='idle') activity=mounted;
   } catch(e) { session.finish();failed(e);restore(); }
+}
+function togetherState() {
+  const r = game.resting, mind = game.brushing?.mind, m = mind?.moth;
+  return { phase: activity ? activity.phase : r ? r.meet ? 'meet' : r.c.phase : '', moth: m && (m.land > .5 ? 'down' : 'up'), away: indoors || far?.up || photo?.on || spot.open && !activity };
 }
 function playState() {
   return {phase:activity?.phase || game.invite.phase, offer:!!game.invite.offer(), broken:!!broken[TRY.closeGame],
@@ -846,6 +863,7 @@ function playState() {
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
   if (HOST === 'web' && game?.invite) {
+    if (TRY?.affection) liveDrawer?.together?.(togetherState());
     if (TRY?.pebble) liveDrawer?.play?.(playState());
     if (activity) {
       timing.push(real);
@@ -891,6 +909,7 @@ function step(dt) {
   lastFrame = f;
   if (HOST === 'web') lookBack(f, dt);
   draw(f, dt);
+  if (brushSoon) joinBrush();
   if (before) ordinary.step(before, game.player);
   handleEvents();
   if (savePending && clock > savePending) { savePending = 0; writeSave(); }
@@ -964,6 +983,7 @@ function draw(f, dt = 1 / 60) {
   P.carry = YOU.closing(P.carry, P.holds, dt); const held = P.carry * P.carry * (3 - 2 * P.carry);
   if (held > 0) P.player.hold(CARRY.bones, held);
   const hand = YOU.handTurn(P.player.grips, '.R', held); if (hand) P.player.hold(hand, 1);
+  if (f.player.rest) { game.neck = PILLOW[P.player.style] || 0; P.player.settle(f.player.rest.f, f.player.rest.weight); }      // down in the grass (2.15)
   if (f.player.carry) P.player.settle(f.player.carry.f, f.player.carry.weight);      // both arms round the little one (2.16)
   P.angler?.set(f.angler.pos, f.angler.quat);
   expecting(f, dt);
@@ -996,9 +1016,10 @@ function draw(f, dt = 1 / 60) {
     const C = H.carried, how = { t: H.t, moving: H.moving, asleep: H.asleep || H.dozing, hurry: H.hurry, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod, tall: H.tall, spring: H.spring, twitch: H.twitch, rise: H.rise } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) };
     let pose = creaturePose(P.creatureBones, how);
     if (C) pose = { ...settled(pose, P.creatureStill ||= creaturePose(P.creatureBones, AS_FITTED), C.hold, C.f.k, CHIN[P.creatureFamily]), air: C.air };
+    if (H.rests) pose = settled(pose, P.creatureStill ||= creaturePose(P.creatureBones, AS_FITTED), H.rests.hold(), H.rests.k, 1);
     if (C || P.creatureUp) { const s = P.creature.entity.findByName('shade'); if (s) s.enabled = !C || shadeUnder(C.f) > 0.02; P.creatureUp = !!C; }      // no shade under one that's in the air
     if (P.player.entity) P.player.meets = C && C.f.k > 0.5 ? leaning : null;
-    if (HOST==='web' && game.invite?.phase) {
+    if (HOST==='web' && (game.invite?.phase || brushSoon)) {
       const c=P.creature, pos=H.pos.slice(), q=(P.creatureBones.planted?H.level:H.quat).slice();
       P.restoreCreature=()=>{
         if (P.creature!==c) return;
@@ -1048,7 +1069,7 @@ function draw(f, dt = 1 / 60) {
   // Keep the seated silhouette through distance culling while the last
   // rendered lens can still see it, including a locked Test room camera.
   P.dockInView = !indoors && dockInView(lens, f.angler.pos, R.aspect, lens.fov || R.wide);
-  R.setCamera(lens.pos, lens.target, lens.up, lens.fov, inspect ? [0, liveDrawer.height / innerHeight] : null); P.player.entity && R.under(P.player, !f.player.lying && !inThere);
+  R.setCamera(lens.pos, lens.target, lens.up, lens.fov, inspect ? [0, liveDrawer.height / innerHeight] : null); P.player.entity && R.under(P.player, !f.player.lying && !inThere && !(f.player.rest?.f.lying > 0.3));
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   // The flared skirt sits proud of the quilt over her knees. Allow room only for this cut.
   const quilt = indoors ? (room.bed?.quilt || 0) * (['golden-pinafore', 'embroidered-cardigan'].includes(P.player?.dressed) ? 1.22 : 1) : 0;
@@ -1064,6 +1085,8 @@ function draw(f, dt = 1 / 60) {
     const t = H.t;
     ambientPatch.set([0.10*Math.sin(t*0.52),0.08*Math.sin(t*0.73),0]);
   }
+  if (P.inGrass !== !!f.rest) $('game').classList.toggle('resting', P.inGrass = !!f.rest);
+  drawClouds(indoors ? null : f.rest, s, dt, reduced());
   drawCosmos(s.stars, game.camera.view === 'planet', visitDate.getTime(), nearFull);
   audio.night((s.hour - 18.4) / 2);
   actionButton(f.action); placeRemark();
@@ -1132,8 +1155,8 @@ function offerCloser() {
   if (speech.open || !garden.charts?.a || !garden.birth || spot.open || closerOffer || performance.now() - closerOfferedAt < 1200) return;
   closerOfferedAt = performance.now();
   const name = garden.hatched?.name || 'your hatchling';
-  const el = closerOffer = card('closer-offer', `<p>${esc(name)} sits still for you a moment.</p><div class="row"><button class="primary" data-look>Look closer</button><button data-admire>Admire</button>${game.canCarry ? `<button data-up>${esc(CARRYING.buttons.up)}</button>` : ''}</div>`);
-  el.onclick = ev => { if (ev.target.closest('[data-look]')) openCloser(); else if (ev.target.closest('[data-admire]')) game.act('admire'); else if (ev.target.closest('[data-up]')) game.act('carry:up'); else return; dropOffer(); };
+  const el = closerOffer = card('closer-offer', `<p>${esc(name)} sits still for you a moment.</p><div class="row"><button class="primary" data-look>Look closer</button><button data-admire>Admire</button>${game.canCarry ? `<button data-up>${esc(CARRYING.buttons.up)}</button>` : ''}${brushable() ? `<button data-brush>${esc(BRUSHING.button)}</button>` : ''}${game.canRest ? `<button data-rest>${esc(RESTING.buttons.down)}</button>` : ''}</div>`);
+  el.onclick = ev => { if (ev.target.closest('[data-look]')) openCloser(); else if (ev.target.closest('[data-admire]')) game.act('admire'); else if (ev.target.closest('[data-up]')) game.act('carry:up'); else if (ev.target.closest('[data-rest]')) game.act('rest:down'); else if (ev.target.closest('[data-brush]')) brushSoon = true; else return; dropOffer(); };
   setTimeout(() => { if (closerOffer === el) dropOffer(); }, 9000);
 }
 // The same card when it's in your arms, or beside you indoors: the one thing there is to do about it
@@ -1693,7 +1716,7 @@ function placeRemark() {
   el.style.transform = `translate(${Math.round(Math.max(8, Math.min(W - w - 8, right ? x + gap : x - gap - w)))}px, ${Math.round(Math.max(64, q[1] * H - h - 6))}px)`;
 }
 function showHint(text) {
-  if (HOST === 'web' && TRY?.carry) return;      // nothing in front of what's being looked at
+  if (HOST === 'web' && (TRY?.carry || TRY?.affection)) return;      // nothing in front of what's being looked at
   if (speech.wait(() => showHint(text))) return;
   hintCard?.remove();
   const el = hintCard = card('hint', `<p>${esc(text)}</p>`);
@@ -1701,7 +1724,7 @@ function showHint(text) {
   setTimeout(() => el.remove(), 9000);
 }
 function showDiary(text) {
-  if (HOST === 'web' && TRY?.carry) return;
+  if (HOST === 'web' && (TRY?.carry || TRY?.affection)) return;
   if (speech.wait(() => showDiary(text))) return;
   const el = card('diary', `<div class="who name">Left on your doorstep</div><p>“${esc(text)}”</p><div class="row"><button class="primary">Smile</button></div>`);
   el.onclick = () => el.remove();
@@ -2382,7 +2405,7 @@ const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debu
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
 // from its own middle: x toward the cottage, z across it
 const lookAtMoonGarden = (x, y, z, tx = 0, ty = 0.4, tz = 0) => { const F = MOON_GARDEN.frame; window.__wsh.debugCam = { pos: place(F, x, y, z), target: place(F, tx, ty, tz), up: F.u }; };
-window.__wsh = { tryout: applyTrial, wearing: () => { const p = parts.player; return p && { outfit: p.dressed || 'default', hair: p.style, skin: p.skinKey, shadow: !!p.shadeFits, pose: p.state.clip }; }, lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, get nook() { return nook; }, get dressing() { return dressing; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { tryout: applyTrial, brush: () => { brushSoon = true; }, wearing: () => { const p = parts.player; return p && { outfit: p.dressed || 'default', hair: p.style, skin: p.skinKey, shadow: !!p.shadeFits, pose: p.state.clip }; }, lookAtMoonGarden, NEST, HILL, errors, grass: () => R.meadow.triangles, grove: () => trees?.triangles, get trees() { return TREES.map(t => t.n); }, closer: who => openCloser(who), get far() { return far; }, spot, tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, get photo() { return photo; }, print, get R() { return R; }, get nook() { return nook; }, get dressing() { return dressing; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), rooms, room: () => room, stats: () => R.stats(), casters: () => R.casters(), abed: ABED, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, timing, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
@@ -2454,6 +2477,8 @@ async function applyTrial(next, place, gameName) {
   if (changes.includes('hands')) parts.handClock = 0;
   game.rehearse(next, changes);
   if (HOST === 'web' && gameName === 'carry') { await carryingReady; if (next.carry === 'home') await cottageBuilt; if (!game.tryCarry(next.carry)) throw new Error('Wait for the garden to wake up, then tap Again.'); }
+  else if (HOST === 'web' && gameName === 'lie') { if (!game.tryRest()) throw new Error('Wait for the garden to wake up, then tap Again.'); }
+  else if (HOST === 'web' && gameName === 'brush') { if (!game.tryBrush()) throw new Error('Wait for the garden to wake up, then tap Again.'); brushSoon = true; }
   else if (HOST === 'web' && gameName && !game.tryGame(gameName)) throw new Error('Wait for the garden to wake up.');
   Object.assign(TRY, next);
   if (changes.includes('clock') || changes.includes('light')) setTheLight();

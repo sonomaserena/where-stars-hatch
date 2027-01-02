@@ -223,3 +223,19 @@ export function blanketMesh(colours = ['#e8bd77', '#a99bc9']) {
   lathe(mb, LOCAL, [[r(0.25), 0.25], [r(0.27) + 0.012, 0.268], [r(0.27) - 0.01, 0.27], [r(0.25) - 0.03, 0.245], [r(0.1) - 0.035, 0.1], [r(0) - 0.04, 0.005]], cream, 28);
   return mb.finish();
 }
+
+// Brushing (2.15): a round-backed wooden brush with cream bristles and a stitched star on its back. Its bristles point down (-y) and end at nothing; its handle runs along +z
+export function brushMesh() {
+  const mb = new MeshBuilder(), wood = hex('#b97f4e'), pale = hex('#d9a871'), cream = hex('#fff1d8'), star = hex('#e8bd77');
+  for (let i = -3; i <= 3; i++) for (let j = -4; j <= 4; j++) { const x = i * 0.0125, z = j * 0.0135; if ((x / 0.046) ** 2 + (z / 0.064) ** 2 > 1) continue; tube(mb, LOCAL, [[x * 1.12, 0, z * 1.1], [x, 0.028, z]], 0.0042, cream, 4); }
+  ellipsoid(mb, LOCAL, [0, 0.034, 0], [0.054, 0.012, 0.073], pale, 18); ellipsoid(mb, LOCAL, [0, 0.042, 0], [0.050, 0.016, 0.069], wood, 18);
+  tube(mb, LOCAL, [[0, 0.041, 0.055], [0, 0.043, 0.095], [0, 0.047, 0.135], [0, 0.049, 0.172]], 0.0135, wood, 10); ellipsoid(mb, LOCAL, [0, 0.049, 0.176], [0.0175, 0.0155, 0.02], wood, 12);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; ellipsoid(mb, LOCAL, [Math.sin(a) * 0.014, 0.0575, Math.cos(a) * 0.014], [0.0065 + Math.abs(Math.sin(a)) * 0.005, 0.002, 0.0065 + Math.abs(Math.cos(a)) * 0.005], star, 8); }
+  return mb.finish();
+}
+/** One wing of a small felt butterfly, its root at nothing, out along +x. side: 1 or -1 */
+export function wingMesh(side = 1) {
+  const mb = new MeshBuilder(), a = hex('#e6a9be'), b = hex('#f3cf8e'), c = hex('#fff1d8');
+  ellipsoid(mb, LOCAL, [side * 0.026, 0, 0.012], [0.027, 0.003, 0.021], a, 12); ellipsoid(mb, LOCAL, [side * 0.020, 0, -0.016], [0.020, 0.003, 0.016], b, 12); ellipsoid(mb, LOCAL, [side * 0.032, 0.0025, 0.014], [0.009, 0.002, 0.008], c, 8); return mb.finish();
+}
+export function mothBodyMesh() { const mb = new MeshBuilder(); ellipsoid(mb, LOCAL, [0, 0.003, 0], [0.0055, 0.0055, 0.024], hex('#6f5a74'), 10); for (const s of [1, -1]) tube(mb, LOCAL, [[0, 0.006, 0.02], [s * 0.008, 0.014, 0.034]], 0.0012, hex('#6f5a74'), 4); return mb.finish(); }

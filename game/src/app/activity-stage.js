@@ -1,7 +1,8 @@
 // A single reversible lease on the portrait shell. No second render loop.
 // session: the game's own turn of play (garden-games.js claim). sample(dt) says ready while it's waiting for you, and done when it's over.
 // play: what's drawn and touched. handles, name, touch (the button's words), hint, draw(sample, dt, button) and accept(dx, dy), which
-// gives the way a finger sent it, or nothing for a miss. drag(dx) and release() if it needs them.
+// gives the way a finger sent it, or nothing for a miss. drag(dx) and release() if it needs them. stroke(x, y), across and down the screen from
+// 0 to 1, for something you do for as long as your finger's down. It gets nothing at all once your finger's gone.
 export function activityStage({session, renderer, play, backdrop, restore, still, failed}) {
   const undo=[], defer=f=>undo.push(f), events=new AbortController();
   const on=(node,type,fn)=>node.addEventListener(type,fn,{signal:events.signal,capture:true});
@@ -66,6 +67,7 @@ export function activityStage({session, renderer, play, backdrop, restore, still
       .playing .spot-close{top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 10px);z-index:2}
       #play-touch{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;box-shadow:none;border-radius:50%;touch-action:none}
       #play-touch:focus-visible{outline:3px solid #704c87;box-shadow:0 0 0 6px white}
+      .playing:not(.keys) #play-touch.wide{outline:0;box-shadow:none}
       .playing [role=status]{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:6px 14px;border-radius:18px;background:var(--paper);color:var(--ink);text-align:center;font-weight:800}`;
     document.head.append(style);
     button.id='play-touch'; button.setAttribute('aria-label',play.touch);
@@ -86,20 +88,21 @@ export function activityStage({session, renderer, play, backdrop, restore, still
     on(button,'click',e=>{e.stopPropagation();if (!e.detail) send();});
     on(button,'mousedown',e=>e.preventDefault());
     on(window,'keydown',e=>{
-      e.stopImmediatePropagation();
+      e.stopImmediatePropagation();root.classList.add('keys');      // somebody using keys needs to see where they are
       if (e.key==='Escape') {e.preventDefault();close(true);}
       if (e.key==='Tab') {e.preventDefault();(sent||document.activeElement===button?exit:button).focus();}
     });
     const cancel=()=>{
       if (pointer && button.hasPointerCapture(pointer.pointerId)) button.releasePointerCapture(pointer.pointerId);
-      pointer=null; play.drag?.(0);
+      pointer=null; play.drag?.(0); play.stroke?.();
     };
     defer(cancel);
+    const under=e=>{ if (phase==='ready') play.stroke?.(e.clientX/innerWidth,e.clientY/innerHeight); };
     on(window,'pointerdown',e=>{
       if (pointer || !e.isPrimary) return cancel();
-      if (e.target===button && e.button===0) {pointer=e;button.setPointerCapture(e.pointerId);}
+      if (e.target===button && e.button===0) {pointer=e;button.setPointerCapture(e.pointerId);under(e);}
     });
-    on(window,'pointermove',e=>{if (pointer?.pointerId===e.pointerId && phase==='ready') play.drag?.(e.clientX-pointer.clientX);});
+    on(window,'pointermove',e=>{if (pointer?.pointerId===e.pointerId && phase==='ready') {play.drag?.(e.clientX-pointer.clientX);under(e);}});
     on(stage,'pointerdown',e=>e.stopImmediatePropagation());
     on(window,'resize',cancel);
     on(stage,'wheel',e=>e.stopImmediatePropagation());

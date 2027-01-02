@@ -4,6 +4,32 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.15 — Time together
+
+**To try · January 2, 2027.** Built from main `a4d1151` on `claude/festive-thompson-lndus9`. Petting, admiring, carrying, sitting and bedtime are untouched. The models, outfits, hairstyles and gaits are as they were: no new art, clips or spending.
+
+**What it does.** Pat your little one and the card now offers **Brush** and **Lie in the grass**.
+
+*Lying in the grass.* It comes round beside you, you sit, lean back on your hands and go down, and it settles in its own way: the bear on its back with its feet in the air, the fox on its back as a Hatchling and stretched out chin up as a Budling, the bunny flopped, the axolotl as though it's in a bath. Every so often a cloud turns into something (teapot, snail, boat, whale, hare), you point and it looks. Drag to look about. **Get up** or walk off at any moment. At night there are stars.
+
+*Brushing.* On the felt rug, your finger has the brush and the bristles stay on its coat. Each family leans its own way and has a favourite place: the bear's tummy, the fox's cheeks, the bunny's crown, the axolotl's frills. Budlings do it all more quietly. Its first habit decides the rest (D-206).
+
+**How.** `core/resting.js` has your pose, solved from planted feet and placed hands, and eight fitted poses for them. `core/brushing.js` has what the little one makes of the brush. Neither knows about the engine. `app/clouds.js` draws the clouds, `app/brush-play.js` the rug. `felt.js` gained `near`, which finds the coat under your finger as it's posed in that picture. `activity-stage.js` gained an optional `stroke`; Pebble and Copycat don't use it. `reach` in `reactions.js` takes an optional starting roll and is unchanged without it.
+
+**Test room.** More → **Test time together**: three checks, with **Again**, **Next animal** through all eight, and **Next check**. While you're lying down only the buttons show, along the bottom, so the sky is clear. Animals → Time together and Brushing keep every case for good, including each of the four ways it can take it.
+
+**Turning it off.** Make `canRest` and `canBrush` in `game.js` return false. No button offers either. No saved garden changes.
+
+**Verification.** All 981 tests were run once, in three parts: 980 passed and one caption broke the house voice. It was reworded and that file passed. 61 tests are new and cover all eight animals with and without Reduce Motion, getting up at any moment, walking off, trees, wet weather and nothing being kept. In desktop Chromium with software drawing: the checklist's buttons, both card buttons, a keyboard stroke, all eight lying down and all eight brushed, afro, braids and locs, a skirt, dusk, night and winter. No page errors. Single page 15,320,248 bytes, 1,456,968 spare.
+
+**Not checked.** An iPhone, VoiceOver, sound by ear, and every outfit and hairstyle lying down. The budling Bunny was only seen at night. Brushing isn't offered indoors.
+
+### Build learning
+
+- **Choice:** choose the place to lie by what the camera will see, and settle which trees step aside once. **Reason and evidence:** on the first spot tried, leaves filled the whole picture. **Next use:** any held view outdoors.
+- **Choice:** let small idle movements die away when a pose ends. **Reason and evidence:** heads snapped up to 20° in one frame on getting up, and 28° when the butterfly left. Tests comparing one frame with the next caught both, and the screenshots hadn't. **Next use:** every new pose or reaction.
+- **Choice:** find the coat from the figure as it's drawn that frame. **Reason and evidence:** the brush stays on while it leans, turns and hops. **Next use:** anything you do to it with your finger.
+
 ## 2.16 — Carrying them
 
 **Done · accepted January 2, 2027 (Pacific).** Built from main `c33c3b50` with the accepted studio (`claude/sharp-pasteur-dtch0h` at `484cf92a`) merged in. Serena approved the four poses there; nothing about them was redrawn. Private build `game-5da5ced0c6`, deployed tag `917cc262`; [deployment run 53266497098](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53266497098) passed all 919 tests and the unauthenticated access gate. Serena reported: “2.16 is done and passed the Test carrying them checklist. I skipped the measuring thing because it’s optional and I’m not interested in doing those 23 tests everytime and probably won’t use that again”. Record functional acceptance; retire only the completed checklist, retain its scenarios and controls. No phone timings claimed and no further review or benchmark requested. 3.12 and 5.7 are untouched.

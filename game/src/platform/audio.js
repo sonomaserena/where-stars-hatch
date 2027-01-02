@@ -225,6 +225,7 @@ export function createAudio() {
     warm: () => [0, 4, 7, 11].forEach((s, i) => voice(hz(62 + s), { type: 'triangle', attack: 0.5, hold: 0.4, release: 1.4, gain: 0.035, bus: sfxBus, cutoff: 1500, when: i * 0.08 })),
     sparkle: () => { for (let i = 0; i < 9; i++) voice(hz(81 + PENT[(Math.random() * 5) | 0] + (i > 4 ? 12 : 0)), { type: 'sine', attack: 0.003, release: 0.7, gain: 0.04, bus: sfxBus, when: 0.9 + i * 0.11, toDelay: 0.5 }); },
     // the orchard (D-023): a shaken tree, an apple landing, small bites, birds in the branches
+    brush: () => hush(0.34, { gain: 0.03, centre: 3300 }),      // bristles through wool
     rustle: () => { for (let i = 0; i < 3; i++) hush(0.45, { gain: 0.045, centre: 2600 + i * 700, when: i * 0.12 }); },
     thump: () => { voice(85, { type: 'sine', attack: 0.005, release: 0.25, gain: 0.16, bus: sfxBus, cutoff: 260, glide: 55 }); hush(0.12, { gain: 0.03, centre: 700, when: 0.01 }); },
     nibble: () => { for (let i = 0; i < 3; i++) voice(1250 + Math.random() * 300, { type: 'triangle', attack: 0.002, release: 0.035, gain: 0.03, bus: sfxBus, cutoff: 3000, when: i * 0.08 }); },

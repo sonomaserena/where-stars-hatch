@@ -50,7 +50,9 @@ export const CHOICES = {
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
   ...(typeof HOST==='undefined'||HOST==='web'?{pebble:['Close play', [['','Compare…'],['garden','Garden'],['close','Close'],['natural','Natural']]], closeGame:['Which close game', [['stone','Pebble'],['copy','Copycat']]]}:{}),
-  ...(typeof HOST === 'undefined' || HOST === 'web' ? { carry: ['Carrying them', [['', 'Whenever you choose'], ['lift', 'Picked up, held and put down'], ['home', 'Asleep, ready to carry home'], ['big', 'Too big']]] } : {}),
+  ...(typeof HOST === 'undefined' || HOST === 'web' ? { carry: ['Carrying them', [['', 'Whenever you choose'], ['lift', 'Picked up, held and put down'], ['home', 'Asleep, ready to carry home'], ['big', 'Too big']]],
+    affection: ['Time together', [['', 'Whenever you choose'], ['lie', 'Lying in the grass'], ['brush', 'Being brushed']]],
+    manner: ['How it takes a brushing', [['', 'The way its habits say'], ['melts', 'Goes soft'], ['proud', 'Shows off'], ['ticklish', 'Ticklish'], ['plays', 'Would rather play']]] } : {}),
   pause: ['When you stop', [['', 'Natural'], ['investigate', 'Take a look'], ['rest', 'Rest nearby'], ['quiet', 'Stay quietly']]],
   mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
   move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn'], ['paw', 'Patting with a paw'], ['lounge', 'Settling down where it is'], ['pounce', 'Pouncing'], ['swish', 'Sweeping its tail'], ...(typeof HOST === 'undefined' || HOST === 'web' ? [['peek', 'Looking back at its buds'], ['carry', 'Up, with something to carry'], ['tall', 'Stepping high'], ['twitch', 'Flicking its ears'], ['flare', 'Spreading its frills'], ['paddle', 'Paddling in place, by the dock']] : [])]],
@@ -100,7 +102,7 @@ export const LOOKS = ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail'
 export const GROUPS = [
   ['Where and when', ['place', 'season', 'weather', 'light', 'clock', 'moon', 'evening']],
   ['You', ['skin', 'hair', 'haircolour', 'outfit', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['brow', 'freckles', 'beautyMark', 'dressing'] : []), 'pose', 'hands']],
-  ['The little one', ['family', 'age', 'mood', 'move', 'pause', ...(typeof HOST==='undefined'||HOST==='web'?['carry','pebble','closeGame']:[]), 'arrive', 'pages', 'habit']],
+  ['The little one', ['family', 'age', 'mood', 'move', 'pause', ...(typeof HOST==='undefined'||HOST==='web'?['carry','affection','manner','pebble','closeGame']:[]), 'arrive', 'pages', 'habit']],
   ['How it looks', LOOKS],
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The orchard', ['juniper', 'juniperface']],
@@ -172,6 +174,24 @@ export function CARRIED(s, c) {
     default: return !s.done ? 'Tap Again to start.' : c.carry === 'big' ? 'That’s all of it that leaves the ground. Tap Again, or Next animal.' : 'Back on its own feet. Tap Again, or Next animal.';
   }
 }
+// ...and while you lie in the grass or brush it (2.15)
+const LIKES = { bear: 'its tummy', fox: 'its cheeks', bunny: 'the top of its head', axolotl: 'its frills' };
+/** s: { phase, seen, part, moth, offered, done }. phase is meet, down, lie or up in the grass, and entering or ready with the brush; c: the choices */
+export function TOGETHER(s, c) {
+  const it = FAMILY_NAME[c.family];
+  switch (s.phase) {
+    case 'meet': return 'The ' + it + ' is coming round beside you.';
+    case 'down': return 'Down you both go.';
+    case 'lie': return 'Lying back. Drag to look about. Get up whenever you like.';
+    case 'up': return 'Up you both get.';
+    case 'entering': return 'Getting the brush…';
+    case 'ready': case 'replying':
+      if (s.moth === 'up') return 'It’s watching the butterfly.'; if (s.moth === 'down') return 'Keeping very still for it.';
+      if (c.manner === 'plays') return 'Brush it if you can. A butterfly’s on its way.';
+      return 'Brush it all over. The ' + it + ' likes ' + LIKES[c.family] + ' best.';
+    default: return s.done ? 'All done. Tap Again, or Next animal.' : 'Tap Again to start.';
+  }
+}
 const FAMILY_NAME = { bunny: 'Bunny', fox: 'Fox', bear: 'Bear', axolotl: 'Axolotl' };
 export const PLAYERS = ['bear', 'axolotl', 'fox', 'bunny'];   // who goes on playing once they're grown (2.12)
 /** ...and which garden games */
@@ -179,6 +199,7 @@ export const gamesFor = c => Object.entries(GARDEN_GAMES).filter(([k]) => c.age 
 export function settle(c) {
   const out = cleanChoices(c), own = ELEMENT_OF_FAMILY[out.family];
   if (typeof HOST === 'undefined' || HOST === 'web') { if (out.dressing === 'older') { if (['egg', 'waking'].includes(out.age)) out.age = 'hatchling'; } else if (out.dressing) out.age = 'egg'; }      // you get dressed before the egg, except in a garden that had none of this
+  if (out.carry) out.affection = ''; if (out.affection && !['hatchling', 'budling'].includes(out.age)) out.age = 'hatchling';
   if (out.carry) out.age = out.carry === 'big' ? 'budling' : 'hatchling';
   if (out.move && !movesOf(out)?.includes(out.move)) out.move = '';
   if (out.coatA !== out.coatB || out.coatA === own) return { choices: out, note: '' };

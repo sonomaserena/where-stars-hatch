@@ -268,6 +268,18 @@ export function feltStudio(app, camera) {
         /** Marmalade all over its face, made the first time it's wanted */
         get jamEnabled() { return !!jam?.enabled; },
         marmalade(on) { if (on && !jam) { jam = feltJam(P, { shape, draw, material, VERT, skin: skin(n), AIR: cloth.AIR || AIR, chin: cloth.chin }).e; jam.render.layers = [...holder.findByName('coat').render.layers]; } if (jam && jam.enabled !== !!on) jam.enabled = !!on; },
+        /** Where a line from the camera meets their coat as it is this moment: { p, n, bone, rest }, in the world's space, or null if it goes wide. slack: how wide, in metres */
+        near(o, d, slack = 0.05) {
+          const m = inner.getWorldTransform(), back = m.clone().invert(), a = back.transformPoint(new Vec3(...o)), b = back.transformVector(new Vec3(...d)); const S = b.length(); b.normalize();
+          const reach = (slack * S) ** 2, J = c.jnt, W = c.wgt, V = c.pos, N = c.nor; let best = -1, least = Infinity, bx = 0, by = 0, bz = 0;
+          for (let k = 0; k < c.zone.length; k += 3) {
+            let j = 0; for (let i = 1; i < 4; i++) if (W[k * 4 + i] > W[k * 4 + j]) j = i; const q = J[k * 4 + j] * 16, X = V[k * 3], Y0 = V[k * 3 + 1], Z = V[k * 3 + 2], x = list[q] * X + list[q + 4] * Y0 + list[q + 8] * Z + list[q + 12], y = list[q + 1] * X + list[q + 5] * Y0 + list[q + 9] * Z + list[q + 13], z = list[q + 2] * X + list[q + 6] * Y0 + list[q + 10] * Z + list[q + 14];
+            const ux = x - a.x, uy = y - a.y, uz = z - a.z, t = ux * b.x + uy * b.y + uz * b.z, off = ux * ux + uy * uy + uz * uz - t * t; if (off > reach) continue;
+            const score = t + off / reach * slack * S * 1.5; if (score < least) { least = score; best = k; bx = x; by = y; bz = z; }      // the nearest to you of whatever's under it
+          }
+          if (best < 0) return null; let j = 0; for (let i = 1; i < 4; i++) if (W[best * 4 + i] > W[best * 4 + j]) j = i; const q = J[best * 4 + j], r = at[q], p = m.transformPoint(new Vec3(bx, by, bz)), n = m.transformVector(r.transformVector(new Vec3(N[best * 3], N[best * 3 + 1], N[best * 3 + 2]))).normalize();
+          return { p: [p.x, p.y, p.z], n: [n.x, n.y, n.z], bone: P.bones[q].name, rest: [V[best * 3], V[best * 3 + 1], V[best * 3 + 2]] };
+        },
         /** Where their coat is right now, as [height above the floor, distance from their middle]. One point in nine, and the longest wool */
         outline(floor) {
           const m = inner.getWorldTransform(), S = fit.scale * holder.getLocalScale().y, out = [], a = pv; for (let k = 0; k < c.zone.length; k += 9) {

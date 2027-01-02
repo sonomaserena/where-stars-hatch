@@ -7,6 +7,15 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  // the card that follows along says what's happening (TOGETHER in tryout.js). Again and Next animal start the same thing over
+  id: 'affection', title: 'Time together', tab: 'Animals', affection: true,
+  start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'garden', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', affection: 'lie' }),
+  steps: [
+    { title: 'Lie back until you’ve seen two clouds, then Get up. Next animal goes through all eight.', patch: { affection: 'lie', manner: '' }, play: true },
+    { title: 'Brush it with your finger. Does it lean into the brush?', patch: { affection: 'brush', manner: 'melts' }, play: true },
+    { title: 'This one would rather play. Wait for the butterfly.', patch: { affection: 'brush', manner: 'plays' }, play: true },
+  ],
+}, {
   // the card that follows along says what's happening (CARRIED in tryout.js). Again and Next animal start the same moment over
   id: 'carrying', title: 'Carrying them', tab: 'Animals', carry: true, retired: true,
   start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'garden', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', carry: 'lift' }),
@@ -219,7 +228,7 @@ export const FOLK = {
 };
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
 export const ANIMAL = ['family', 'age', ...LOOKS, ...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : [])];
-export const NATURAL = Object.fromEntries(['hands', 'pose', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['carry'] : []), 'pebble', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
+export const NATURAL = Object.fromEntries(['hands', 'pose', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['carry', 'affection', 'manner'] : []), 'pebble', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
 const live = new Set(['closeGame', ...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
   if (!before) return true;

@@ -1,5 +1,5 @@
 import { measurePlay } from './play-measure.js';
-import { NEARBY, CARRIED, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { NEARBY, CARRIED, TOGETHER, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -58,15 +58,17 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
   const card = HOST === 'web' && el('section'), says = el('p'), todo = el('p', '', 'todo');
   let shown = '';
   // Carrying them: the same moment over again, or with the next animal
-  const lift = patch => { stop(); hide(); done = false; lens('Play'); change({ carry: now.carry, pause: '', pebble: '', mood: '', move: '', pose: '', hands: '', ...patch }, (patch?.carry || now.carry) === 'home' ? 'dock' : 'garden', hide, 'carry'); };
+  const lift = patch => { stop(); hide(); done = false; lens('Play'); change({ carry: now.carry, affection: '', pause: '', pebble: '', mood: '', move: '', pose: '', hands: '', ...patch }, (patch?.carry || now.carry) === 'home' ? 'dock' : 'garden', hide, 'carry'); };
+  // Lying in the grass, and brushing (2.15)
+  const settleDown = patch => { stop(); hide(); done = false; lens('Play'); change({ affection: now.affection, carry: '', pause: '', pebble: '', mood: '', move: '', pose: '', hands: '', ...patch }, 'garden', hide, patch?.affection || now.affection); };
   let done = false;
-  const again = patch => { if (now.carry && !Object.hasOwn(patch || {}, 'pause')) return lift(patch); if(now.pebble && !Object.hasOwn(patch||{},'pause')) return replay(patch); stop(); lens('Play'); change({ pebble:"", pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
+  const again = patch => { if (now.affection && !Object.hasOwn(patch || {}, 'pause')) return settleDown(patch); if (now.carry && !Object.hasOwn(patch || {}, 'pause')) return lift(patch); if(now.pebble && !Object.hasOwn(patch||{},'pause')) return replay(patch); stop(); lens('Play'); change({ pebble:"", pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
   const nextPair = () => { if (now.carry) { const all = ['fox', 'bear', 'bunny', 'axolotl']; return lift({ family: all[(all.indexOf(now.family) + 1) % 4] }); } const { family, age } = walkingPairs[(walkingPairs.findIndex(p => p.family === now.family && p.age === now.age) + 1) % walkingPairs.length]; again({ family, age }); };
   const onward = btn('Next check', () => guide(step+1));
   const keys = el('div');
   if (card) {
     card.id = 'nearby-test'; card.hidden = true; card.setAttribute('aria-label', 'What to look for'); says.setAttribute('role', 'status');
-    const style = el('style', `#nearby-test{position:fixed;z-index:17;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),420px);padding:8px 10px;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px #24163838;font-size:14px;line-height:1.25}#nearby-test[hidden]{display:none}#nearby-test p{margin:0 0 6px}#nearby-test p:empty{display:none}#nearby-test [role=status]{font-weight:800}#nearby-test div{display:flex;gap:6px}#nearby-test button{flex:1;min-height:44px;padding:2px 6px;border:1px solid var(--line);border-radius:13px;background:var(--paper2);color:inherit;font:inherit;font-weight:800}#nearby-test [hidden]{display:none!important}#nearby-test.stage{top:calc(env(safe-area-inset-top) + 6px);left:6px;transform:none;width:calc(100% - 190px);max-width:290px;pointer-events:none}#nearby-test.stage div,#nearby-test.stage .todo{display:none}#nearby-test.stage button{pointer-events:auto}@media(orientation:landscape){#nearby-test:not(.stage){left:6px;transform:none;width:32%;top:56px}}`);
+    const style = el('style', `#nearby-test{position:fixed;z-index:17;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),420px);padding:8px 10px;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px #24163838;font-size:14px;line-height:1.25}#nearby-test[hidden]{display:none}#nearby-test p{margin:0 0 6px}#nearby-test p:empty{display:none}#nearby-test [role=status]{font-weight:800}#nearby-test div{display:flex;gap:6px}#nearby-test button{flex:1;min-height:44px;padding:2px 6px;border:1px solid var(--line);border-radius:13px;background:var(--paper2);color:inherit;font:inherit;font-weight:800}#nearby-test [hidden]{display:none!important}#nearby-test.low{top:auto;bottom:calc(env(safe-area-inset-bottom) + 6px)}#nearby-test.low p{display:none}#nearby-test.side{top:calc(env(safe-area-inset-top) + 6px);left:6px;transform:none;width:calc(100% - 158px);max-width:300px}#nearby-test.side button{font-size:13px;padding:2px}#nearby-test.stage{top:calc(env(safe-area-inset-top) + 6px);left:6px;transform:none;width:calc(100% - 190px);max-width:290px;pointer-events:none}#nearby-test.stage div,#nearby-test.stage .todo{display:none}#nearby-test.stage button{pointer-events:auto}@media(orientation:landscape){#nearby-test:not(.stage){left:6px;transform:none;width:32%;top:56px}}`);
     keys.append(btn('Again', () => again()), btn('Next animal', nextPair), onward);
     card.append(todo, says, keys); document.head.append(style); document.body.append(card);
   }
@@ -124,7 +126,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
   }
   /** Every frame: trial is where the comparison has got to (makeTrial in together.js), or null. away: indoors or looking closer */
   function watch(trial, away) {
-    if (!card || now.carry || now.pebble || run) return;
+    if (!card || now.carry || now.affection || now.pebble || run) return;
     const off = !trial || away || !panel.hidden, text = off ? '' : busy ? 'Getting the next one ready…' : NEARBY(trial, now);
     if (card.hidden !== off) card.hidden = off;
     if (!text || text === shown) return;
@@ -139,10 +141,18 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
     const text = busy ? 'Getting the next one ready…' : CARRIED({ ...s, done }, now), guided = step >= 0 && feature.carry && feature.steps[step].patch.carry === now.carry, title = guided ? (step+1) + '/' + feature.steps.length + '  ' + feature.steps[step].title : '';
     if (says.textContent !== text) says.textContent = shown = text; if (todo.textContent !== title) todo.textContent = title; onward.hidden = !guided || !feature.steps[step+1];
   }
+  /** Every frame while you lie in the grass or have the brush out. s: see TOGETHER */
+  function together(s) {
+    if (!card || run) return; const off = !panel.hidden || s.away, lying = s.phase === 'lie', close = ['entering', 'ready', 'replying'].includes(s.phase); if (card.hidden !== off) card.hidden = off; if (off) return;
+    if (s.phase) done = true; card.classList.toggle('low', lying); card.classList.toggle('side', close);      // out of the way of the clouds, and of the brush
+    const text = busy ? 'Getting the next one ready…' : TOGETHER({ ...s, done }, now), guided = step >= 0 && feature.affection && feature.steps[step].patch.affection === now.affection, title = guided && !close && !lying ? (step+1) + '/' + feature.steps.length + '  ' + feature.steps[step].title : '';
+    if (says.textContent !== text) says.textContent = shown = text; if (todo.textContent !== title) todo.textContent = title; onward.hidden = !guided || !feature.steps[step+1];
+  }
   const message = text => { msg.textContent = text || ''; };
   async function change(patch, place, done, game) {
     if (busy || run) return;
-    if (now.carry && !Object.hasOwn(patch, 'carry') && ['age', 'pause', 'pebble', 'rug', 'move', 'pose'].some(k => patch[k] != null && Object.hasOwn(patch, k))) patch = { ...patch, carry: '' };      // something else to look at now
+    if (now.carry && !Object.hasOwn(patch, 'carry') && ['age', 'pause', 'pebble', 'rug', 'move', 'pose'].some(k => patch[k] != null && Object.hasOwn(patch, k))) patch = { ...patch, carry: '' };
+    if (now.affection && !Object.hasOwn(patch, 'affection') && ['pause', 'pebble', 'rug', 'move', 'pose', 'carry'].some(k => patch[k])) patch = { ...patch, affection: '' };      // something else to look at now
     const settled = settle({ ...now, ...patch, ...(place ? { place } : {}) });
     if (needsRestart(now, settled.choices)) { stop(); advanced(settled.choices, Object.keys(patch)[0]); return; }
     busy = true; panel.setAttribute('aria-busy', 'true');
@@ -177,7 +187,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
     stop(); pace(1); shown = '';
     const check = feature.steps[i];
     if (!check) { step = -1; message(''); persist(); render(); return; }
-    if (feature.carry) { step = i; tab = feature.tab; return lift(check.patch); }
+    if (feature.carry) { step = i; tab = feature.tab; return lift(check.patch); } if (feature.affection) { step = i; tab = feature.tab; return settleDown(check.patch); }
     if(feature.game){step=i;return replay({closeGame:feature.game,...check.patch});}
     change(check.patch, check.place, () => {
       tab = feature.tab; step = i; lens(check.view || 'Play');
@@ -235,7 +245,7 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
           picker(detail, detail === 'family' ? 'Animal' : 'Try'), picker('age'));
         if (HOST === 'web') panel.append(row(choose('Walk together', [['', 'Walk together…'], ...walkingPairs.map(({family, age}, i) =>
           [String(i), CHOICES.family[1].find(([k]) => k === family)[1] + ' · ' + CHOICES.age[1].find(([k]) => k === age)[1]])], '', i => {
-          if (i !== '') { if (now.pause) return again({ family: walkingPairs[i].family, age: walkingPairs[i].age });
+          if (i !== '') { if (now.pause || now.affection) return again({ family: walkingPairs[i].family, age: walkingPairs[i].age });
             stop(); lens('Play'); change(walkingPairs[i], 'dock', hide); }
         })));
         if (HOST === 'web' && ['hatchling','budling'].includes(now.age)) panel.append(row(el('strong', title('pause')),
@@ -244,6 +254,8 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
             again({ pause });
           })));
         if (HOST === 'web') panel.append(row(el('strong', title('carry')), choose(title('carry'), CHOICES.carry[1], now.carry, carry => { step = -1; if (carry) lift({ carry }); else change({ carry }); })));
+        if (HOST === 'web') panel.append(row(el('strong', title('affection')), choose(title('affection'), CHOICES.affection[1], now.affection, affection => { step = -1; if (affection) settleDown({ affection }); else change({ affection }); })),
+          row(el('strong', 'Brushing'), choose(title('manner'), CHOICES.manner[1], now.manner, manner => { step = -1; settleDown({ affection: 'brush', manner }); })));
         if (HOST === 'web' && now.age === 'hatchling') {
           panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
             stop(); lens('Play'); change({pebble:'',rug, mood:'', move:'', pose:''}, 'cottage', hide);
@@ -301,11 +313,12 @@ export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, a
   else if (pref.open && tab === 'Animals') lens('Animal');
   message(note());
   if (step >= 0 && feature.carry) lift(feature.steps[step].patch);
+  else if (step >= 0 && feature.affection) settleDown(feature.steps[step].patch);
   else if (playing()) replay({closeGame:feature.game,...feature.steps[step].patch});
   else if (pref.open || step >= 0 && !feature.steps[step].patch?.pause) show();      // a comparison to watch starts with nothing over it
   let height = panel.offsetHeight;
   new ResizeObserver(() => { height = panel.offsetHeight; }).observe(panel);
-  return { hide, show, watch, carrying, get measuring(){return !!run;}, play:pilot?play:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
+  return { hide, show, watch, carrying, together, get measuring(){return !!run;}, play:pilot?play:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
 }
 
 // ---------- while you're getting dressed (2.17). Hosted only, so its styles travel in here ----------

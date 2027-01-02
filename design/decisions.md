@@ -1960,3 +1960,15 @@ The outdoor Copycat is unchanged, and is the way back if the close one ever fail
 - **It can come back out.** Wake it gently, or go outside and it gets up and comes along. Staying home without you belongs to 3.12.
 
 Nothing about carrying is saved, so there is nothing to undo in anyone's garden.
+
+## D-206 · Time together
+
+January 2, 2027, for [affection](game-design.md#affection) (2.15). Routine choices made while building, open to change when Serena tries them.
+
+- **You ask, from the same card as Pick up.** Pat your little one and the card offers **Brush** and **Lie in the grass**. Nothing prompts you, counts it or remembers it, and nothing is lost by never doing either.
+- **Habits decide how it takes a brushing.** Its first habit from the charts makes it go soft, show off, get ticklish, or want to play. One that would rather play watches a butterfly and holds still when it lands. That's its personality, and there is no way to fail.
+- **Brushing is up close, on the felt rug; lying down stays in the garden.** The clouds are the point of the second one, so the camera lowers and the trees in front of the sky step aside.
+- **No lying down in the rain or snow**, or where there isn't room for two. At night there are stars instead of clouds.
+- **Brushing is on the hosted page only**, like Copycat. Lying in the grass is in both.
+
+Nothing is saved, so there is nothing to undo in anyone's garden.

@@ -23,6 +23,8 @@ import { LAP_BEATS, lapMoment, anglerDay, anglerClip, anglerFace, glance, heldMo
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { createCarry, inArms, reachOf, GENTLE } from './carrying.js';
+import { createBrushing, mannerOf } from './brushing.js';
+import { createRest, lieBeside, PATCH } from './resting.js';
 import { walker, walk, turnToward, toward, cameraPose, inTheWay } from './movement.js';
 import { everyday } from './lens.js';
 import { HOLD, STEADY, SEAT, hidden, clearTurn, holdPose, seated, seatPose } from './hold.js';
@@ -30,7 +32,7 @@ import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, mixSky, MORNING, inWeather, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { TRIP, homeward } from './felt-frog.js';
-import { ANGLER, GARDENER, JUNIPER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER, WAYMARK_LINES, CARRYING } from './content.js';
+import { ANGLER, GARDENER, JUNIPER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH, WEATHER, WAYMARK_LINES, CARRYING, RESTING, BRUSHING } from './content.js';
 import { createWeather } from './weather.js';
 import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
 import { gardenGames } from './garden-games.js';
@@ -108,6 +110,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   let outing = null, claimed = false, sequence;
   // its own moments nearby (2.20 B): the Test room's comparison, its idle clock's pause, and what's left of a pose when something else takes over
   let trial = garden.pretend ? makeTrial(trialPause) : null, idleHeld = 0, nose = 0, laid = 0, lying = false, hurryUntil = 0, trialHeld = false;
+  let rest = null, lastRest = { f: null }, neck = 0;      // the two of you lying in the grass (resting.js), and how far your hair lifts your head off it
   let carry = null, moves = null, lullRate = 1;      // what's in your arms (carrying.js), how each animal is carried once those files are here, and how soon it nods off in the Test room
   let gazed = null;      // the way you were facing, while you look at the camera (Photo mode's Look here)
   const hatch = { w: walker(nearby, player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
@@ -730,6 +733,96 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     caption(CARRYING.full(garden.hatched.name)); return false;
   }
 
+  // ---------- brushing (D-122, build plan 2.15) ----------
+  // Close up, on the felt rug, while the garden waits (app/brush-play.js). The little one's own habits decide what it makes of it. Nothing's kept
+  let brushing = null, heldManner = '';
+  function canBrush() {
+    return !brushing && !rest && !carry && !!garden.hatched && !opening && !hatch.jump && !hatch.holding && !hatch.asleep && player.mode === 'free' && !player.auto && !planting && !nestVisit.on && !orchard.held && !orchard.st.carried && !orchard.st.gift &&
+      !visit.ended && !cam.tripod && ['follow', 'favourite', 'lead'].includes(hatch.mode) && dist(player.w.n, hatch.w.n) < 3.2;
+  }
+  /** One go of it, for the close-up stage (activity-stage.js). It's over when you've had enough */
+  function claimBrush() {
+    if (!canBrush()) return null; games?.stop(); letGo(); outing = null; const H = garden.hatched, mode = hatch.mode, mind = createBrushing({ stage: stageOf(H), family: H.family, manner: heldManner || mannerOf(H.quirks) }, { still: reducedMotion });
+    return brushing = { kind: 'brush', mind, valid: () => !!brushing && hatch.mode === mode && player.mode === 'free' && !visit.ended, send: () => mind.stroke(), sample: () => ({ ready: mind.ready, done: false, face: mind.feeling }),
+      finish(leave) { if (!brushing) return; brushing = null; if (!leave || !mind.strokes) return; hatch.squish = 1; hatch.cheerAt = visit.time; hatch.earT = [0.01, 0.2]; hatch.look = 1.5; caption(BRUSHING.after[mind.manner](H.name)); } };
+  }
+  /** The Test room's: it's beside you, and ready */
+  function tryBrush() {
+    putBack(); upAndAbout(); games?.stop(); player.auto = null; if (!garden.hatched || hatch.jump || hatch.asleep || player.mode !== 'free') return false;
+    Object.assign(hatch, { mode: 'follow', w: walker(ahead(player.w.n, player.w.f, 0.95), v.mul(player.w.f, -1)), stretch: 0, admire: null, holding: null, q: null }); hatch.lift = groundLift(hatch.w.n); return canBrush();
+  }
+
+  // ---------- lying in the grass (D-122, build plan 2.15) ----------
+  // From the same card. You find a clear bit of grass, it comes round to your left, and the two of you go down together, each in its own way. You're
+  // there until you'd like to get up, and nothing is kept of it. Steer, and you're up. Rain gets you both up too
+  function canRest() {
+    return !rest && !brushing && !carry && !!garden.hatched && !opening && !trial && !hatch.jump && !hatch.holding && !hatch.asleep && player.mode === 'free' && !planting && !nestVisit.on && !orchard.held && !orchard.st.carried && !orchard.st.gift &&
+      !visit.ended && !cam.tripod && !weather.falling && weather.damp < 0.35 && ['follow', 'favourite', 'lead'].includes(hatch.mode);
+  }
+  const beside2 = (n, f, left, along) => { const q = ahead(n, f, along); return Math.abs(left) < 1e-4 ? q : ahead(q, v.cross(q, tangent(f, q)), left); };
+  /** A way to lie down here with nothing in the way, as near as can be to facing the camera */
+  function clearGrass(first) {
+    const n = player.w.n, folk = [gardener, juniper].map(r => r.at()?.n).filter(Boolean); if (onWalkway(n)) return null;
+    let best = null, least = Infinity;      // the clearest sky behind you, and the less turning about the better
+    for (const a of [0, 0.4, -0.4, 0.8, -0.8, 1.25, -1.25, 1.7, -1.7, 2.3, -2.3, Math.PI]) {
+      const f = rotate(first, n, a); if (!PATCH.every(([left, along]) => { const q = beside2(n, f, left, along); return roomAt(q) && folk.every(p => dist(p, q) > 0.6); })) continue;
+      const view = restView(n, f), on = v.norm(v.sub(view.target, view.pos)); if (inTheWay(view.pos)) continue;
+      const hides = TREES.reduce((sum, t) => { const to = v.sub(v.mul(t.n, RADIUS + t.crown), view.pos), far = v.len(to), off = Math.acos(clamp(v.dot(to, on) / far, -1, 1)), wide = Math.atan(t.reach / far); return sum + (far < 16 && off - wide < 0.35 ? wide * (off < 0.3 ? 2 : 1) : 0); }, Math.abs(a) * 0.12 + (leaves(view.pos) ? 2.5 : 0) + (walls(view.pos, on, n) ? 2 : 0));
+      if (hides < least) { least = hides; best = f; }
+    }
+    return best;
+  }
+  const walls = (eye, on, up) => [-0.3, 0, 0.3].some(a => [4, 6, 8, 11].some(d => inTheWay(v.add(eye, v.mul(v.add(rotate(on, up, a), v.mul(up, 0.12)), d)))));      // the cottage, or the Nest
+  function lieDown() {
+    if (!canRest()) return false; const face = clearGrass(v.mul(tangent(cam.heading, player.w.n), -1)); if (!face) { caption(RESTING.noRoom); return false; }
+    games?.stop(); letGo(); outing = null; player.auto = null; player.speed = 0; if (hatch.q || hatch.mode === 'favourite') { hatch.q = null; hatch.favT = 0; }
+    const H = garden.hatched, S = stageOf(H), place = lieBeside(S, H.family), n = player.w.n, spot = beside2(n, face, place.left, place.along), side = v.cross(n, face);
+    // how the lawn falls away behind you, so your head comes down onto it
+    const up = upright(n), here = surface(n, groundLift(n)), low = along => { const q = ahead(n, face, along); return v.dot(v.sub(surface(q, groundLift(q)), here), up); }, drop = Math.atan2(low(-0.2) - low(-1.1), 0.9) * 180 / Math.PI;
+    rest = { c: createRest({ stage: S, family: H.family }, { still: reducedMotion, drop: clamp(drop, -8, 10), neck }), f: face, n: spot, face: rotate(tangent(face, spot), spot, place.face), side, meet: { t: 0, round: v.dot(v.sub(hatch.w.n, n), side) < 0.3 / RADIUS }, turn: 0, tilt: 0, said: 0 };
+    Object.assign(hatch, { mode: 'resting', still: false, lieTo: 0, lie: 0, hop: 0, admire: null }); cam.view = 'wander'; cam.override = 'rest'; emit('sound', { name: 'trill', gain: 0.5 }); return true;
+  }
+  function restView(n, f, turn = 0, tilt = 0) {
+    const mid = beside2(n, f, 0.3, -0.5), d = rotate(tangent(f, mid), mid, 0.2 + turn), up = v.norm(mid), base = surface(mid, groundLift(mid));
+    // low down beyond your feet, with the two of you along the bottom of the picture and the sky over the rest
+    return { pos: v.add(base, v.add(v.mul(d, 3.7), v.mul(up, 1.5))), target: v.add(base, v.mul(up, 0.74 + tilt)), up };
+  }
+  /** The trees that would be between you and the clouds. Settled once, so none of them comes back while you look about */
+  function openSky() {
+    const view = restView(player.w.n, rest.f), on = v.norm(v.sub(view.target, view.pos));
+    return treesInTheWay(player.w.n, view.pos, [[0, 0.18], [0, 0.34], [0, 0.5], [-0.2, 0.34], [0.2, 0.34]].map(([a, high]) => v.add(view.pos, v.mul(v.add(rotate(on, view.up, a), v.mul(view.up, high)), 14))));
+  }
+  const restPose = () => restView(player.w.n, rest?.f || lastRest.f, rest?.turn || 0, (rest?.tilt || 0) + (rest && !reducedMotion ? smooth(rest.c.up) * 0.07 : 0));
+  function getUp() {
+    if (!rest) return false; if (rest.meet) { upAndAbout(); return true; } if (!rest.c.rise()) return false;
+    lastRest = { f: rest.f }; cam.override = null; cam.heading = v.mul(tangent(rest.f, player.w.n), -1); return true;
+  }
+  /** On your feet, both of you, whatever you were in the middle of */
+  function upAndAbout() {
+    if (!rest) return; lastRest = { f: rest.f }; if (cam.override === 'rest') cam.override = null; rest = null; setPlayerClip('Idle');
+    if (hatch.mode === 'resting') hatch.mode = 'follow'; sequence = null; quirkIdle = 0; favIdle = 0; hollowIdle = 0;
+  }
+  function stepRest(dt) {
+    const h = hatch, c = rest.c, name = garden.hatched.name; h.mode = 'resting'; h.speed = 0; player.speed = 0;
+    if (rest.meet) {
+      const m = rest.meet, goal = m.round ? ahead(player.w.n, rest.f, 0.8) : rest.n, d = dist(h.w.n, goal); m.t += dt; const faced = turnToward(player.w, rest.f, dt * 4);
+      if (m.round && d < 0.25) m.round = false;
+      if (m.round || d > 0.015) { const s = Math.min(1.5, 0.35 + d * 2.4) + (m.round ? 0.4 : 0); h.speed = s; turnToward(h.w, toward(h.w, goal), dt * 9); h.w.n = v.norm(v.lerp(h.w.n, goal, Math.min(1, s * dt / Math.max(d, 1e-4)))); h.hopT += dt * (3.2 + s * 1.3); h.hop = 1; h.bounce = Math.abs(Math.sin(h.hopT)) * 0.07 * (reducedMotion ? 0.3 : 1) * Math.min(1, d * 4); }
+      else { h.w.n = rest.n; h.hop = 0; h.bounce = 0; if (turnToward(h.w, rest.face, dt * 7) < 0.03 && faced < 0.01) { player.w.f = tangent(rest.f, player.w.n); h.w.f = rest.face; rest.meet = null; } }
+      h.lift = groundLift(h.w.n) + (h.bounce || 0); if (m.t > 9) { h.w.n = rest.n; m.round = false; } return;
+    }
+    c.step(dt); h.w = walker(rest.n, c.spin ? rotate(rest.face, rest.n, c.spin * Math.PI * 2) : rest.face); h.lift = groundLift(rest.n);
+    if (!rest.said && c.k > 0.5) { rest.said = 1; caption(RESTING.down[stageOf(garden.hatched)][garden.hatched.family](name)); emit('sound', { name: 'hop', gain: 0.5 }); }
+    const night = skyAt(visit.hour).stars > 0.5; if (c.phase === 'lie' && c.seen > (rest.shown || 0)) { rest.shown = c.seen; h.look = 0; const L = night ? RESTING.stars : RESTING.clouds; if (c.seen <= L.length) caption(L[c.seen - 1](name)); if (c.seen % 2) h.earT = [0.01, 0.01]; }
+    if (weather.falling && c.phase !== 'up') { caption(RESTING.rain); getUp(); }
+    if (c.phase === 'gone') upAndAbout();
+  }
+  /** The Test room's: straight there, wherever you are, with whoever's in the garden */
+  function tryRest() {
+    putBack(); upAndAbout(); games?.stop(); player.auto = null; if (!garden.hatched || hatch.jump || hatch.asleep || player.mode !== 'free') return false;
+    const side = v.cross(player.w.n, v.mul(tangent(cam.heading, player.w.n), -1)); Object.assign(hatch, { mode: 'follow', w: walker(ahead(player.w.n, side, 0.9), player.w.f), stretch: 0, admire: null, holding: null }); hatch.lift = groundLift(hatch.w.n); return lieDown();
+  }
+
   // ---------- growing up (design 5, "Budling") ----------
   // Once the last page is found it yawns and leads you home, along the path and round the pond, to its
   // cushion by the cottage door. You tuck it in; then a bedtime-to-morning, or the next visit, and it wakes
@@ -940,6 +1033,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       return label ? caption(label) : requestSeed(i);
     }
     if (opening) { if (id === 'egg') warmEgg(); return; }
+    if (rest) { if (id === 'hatchling' && rest.c.settled) { hatch.squish = 0.6; hatch.eyesClosedUntil = visit.time + 1.1; hatch.earT = [0.01, 0.25]; emit('sound', { name: 'trill', gain: 0.5 }); } return; }      // a pat, without getting up
     if (carry && !withArmsFull(id)) return;
     if (id === 'angler' && angler.gone) return;
     if (settled() && !(['hatchling', 'angler', 'frog'].includes(id) && !player.perch || id === 'hatchling' || id === 'gardener' && byGardener(2.1) || id.startsWith('waymark:'))) return;
@@ -1008,7 +1102,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   // Look Closer is the app's own stage: the evening pauses while it is open (the app stops updating the
   // game), so here it only says whether the little one is there to be looked at.
   let feltAfter = 4;
-  function openCloser() { return !!garden.hatched && !opening && !carry && !['waiting', 'waking', 'cushion', 'tucked', 'growing'].includes(hatch.mode); }
+  function openCloser() { return !!garden.hatched && !opening && !carry && !rest && !['waiting', 'waking', 'cushion', 'tucked', 'growing'].includes(hatch.mode); }
   function closeCloser() {}
 
   // ---------- the hill ----------
@@ -1031,6 +1125,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (quirkOpen() && (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting' && hatch.q.kind === 'stillness')) return { id: 'quirk', label: BOND.kinds[hatch.q.kind].respond };
     if (hatch.mode === 'cushion' && dist(player.w.n, CUSHION.n) < 2.8) return { id: 'tuck', label: 'Tuck it in' };
     if (hatch.mode === 'waiting' && visit.scene === 'cushion' && dist(player.w.n, CUSHION.n) < 3) return { id: 'wake', label: 'Wake it gently' };
+    if (rest) return rest.c.phase === 'up' ? null : { id: 'rest:up', label: RESTING.buttons.up };
     if (carry) return carryAction();
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
@@ -1051,6 +1146,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     games?.stop();
     if (id === 'nest:out') return nestVisit.leave();
     if (planting || nestVisit.on) return;
+    if (id === 'rest:down') return lieDown();
+    if (id === 'rest:up') return getUp();
+    if (rest) return;
     if (id === 'carry:up') return liftUp();
     if (id === 'carry:down') return putDown();
     if (id === 'carry:home') return carryHome();
@@ -1210,8 +1308,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     let mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
     if (mag > 0.15 && player.auto) player.auto = null;
     if (mag > 0.15 && settled()) { lookRound(); push.x -= ix * SEAT.stick[0] * dt; push.y -= iy * SEAT.stick[1] * dt; }      // sitting down, the stick turns the view
+    if (rest && mag > 0.15) getUp();
     if (carry?.meet && mag > 0.15) putBack();      // you've walked off: it was only coming to be picked up
-    if (carry && (carry.c.phase !== 'held' || carry.turn)) { player.auto = null; mag = 0; } else if (planting) { stepSeed(dt); mag = 0; } else if (nestVisit.on) { stepNest(dt, mag > 0.15); mag = 0; } else if (player.perch) { stepPerch(dt); if (player.mode === 'sitting') visit.sitTime += dt; mag = 0;
+    if (rest) { player.auto = null; mag = 0; } else if (carry && (carry.c.phase !== 'held' || carry.turn)) { player.auto = null; mag = 0; } else if (planting) { stepSeed(dt); mag = 0; } else if (nestVisit.on) { stepNest(dt, mag > 0.15); mag = 0; } else if (player.perch) { stepPerch(dt); if (player.mode === 'sitting') visit.sitTime += dt; mag = 0;
     } else if (player.mode === 'sitting' || player.mode === 'standing') {
       player.seatT = Math.min(1, player.seatT + dt / 0.45);
       const t = smooth(player.seatT);
@@ -1248,7 +1347,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
         if (a.tries > 6 || a.stall > 2.5) player.auto = null; // truly blocked: stop rather than push forever
         mag = d > 2.5 ? 1 : 0.7;
       }
-    } else if (input.dir && !onCard) { dir = tangent(input.dir, player.w.n); mag = 1;
+    } else if (input.dir && !onCard && !rest) { dir = tangent(input.dir, player.w.n); mag = 1;
     } else if (mag > 0.15) {
       const h = tangent(cam.tripod?.pos ? v.sub(cam.tripod.target, cam.tripod.pos) : cam.heading, player.w.n), right = v.cross(h, player.w.n);
       dir = v.norm(v.add(v.mul(h, iy), v.mul(right, ix)));
@@ -1367,7 +1466,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     let pose = games?.current?.view || follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'plant' ? plantingView : cam.held === 'nest' ? NEST_VIEW : cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : cam.held === 'garden' ? gardenPose() : cam.held === 'lift' ? liftPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'rest' ? restPose() : cam.held === 'plant' ? plantingView : cam.held === 'nest' ? NEST_VIEW : cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'waymark' ? waymarkPose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'talk' ? speechPose() : cam.held === 'button' ? buttonPose() : cam.held === 'hollow' ? hollowPose() : cam.held === 'garden' ? gardenPose() : cam.held === 'lift' ? liftPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     // from one held view to another, as from the bench to a face: glide, or with reduced motion go almost at once
@@ -1386,6 +1485,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (telling) seen.push(surface(speaker(told).n, speaker(told).eye));   // and whoever is talking
     if (shaken >= 0 && seen.length) seen.push(surface(TREES[shaken].n, TREES[shaken].crown));   // and whatever hides the tree itself
     const hidden = treesInTheWay(player.w.n, pose.pos, seen);
+    if (rest && !rest.meet) for (const i of rest.open ||= openSky()) hidden.add(i);
     hidden.delete(shaken);
     const game = games?.current;
     if (game?.tree != null && !treesInTheWay(player.w.n,pose.pos,seen.slice(0,1)).has(game.tree)) hidden.delete(game.tree);
@@ -1799,7 +1899,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     h.squish = 0.9; h.mode = orchard.st.gift ? 'apple' : 'follow';
   }
 
-  const freeToPlay = () => !trial && !carry && plays() && !hatch.asleep && !hatch.holding && !hatch.stretch &&
+  const freeToPlay = () => !trial && !carry && !rest && plays() && !hatch.asleep && !hatch.holding && !hatch.stretch &&
         !visit.ended && visit.sleepyAt == null && !quirkTest && !held && !gazed && !cam.override && !cam.tripod &&
         cam.view !== 'planet' && !teller() && !player.auto && player.mode==='free' && player.speed<0.1 &&
         !orchard.held && !orchard.st.carried && !orchard.st.gift && !planting && !nestVisit.on;
@@ -1852,6 +1952,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       if (h.jump.t >= 1) { if (springs() && !reducedMotion) h.landedAt = visit.time; h.mode = h.jump.mode; h.jump = null; if (h.mode === 'bench' && !h.firstHop) { if (!angler.gone) caption(HATCHLING.hopUp); h.firstHop = true; } }
       return;
     }
+    if (rest) { stepRest(dt); return; }
     if (carry) { stepCarry(dt); return; }      // before growing up: it waits until it's down again
     // growing up (design 5): sleepy once the last page is found, the walk home, the cushion, the waking
     if (visit.sleepyAt != null && visit.time > visit.sleepyAt && ['follow', 'bench', 'favourite', 'garden'].includes(h.mode)) { getSleepy(); if (h.jump) return; }
@@ -2039,7 +2140,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     { const up = benchUp(player.w.n, player.perch ? smooth(player.perch.k) : planting?.k || 0); P.quat = basisQuat(up, tangent(player.w.f, up)); }
     P.hidden = nestVisit.youHidden; frame.hatchling.hidden = nestVisit.littleHidden;
     P.marmalade = nestVisit.marmalade.you || ['both', 'you'].includes(heldMarmalade); frame.hatchling.marmalade = nestVisit.marmalade.little || ['both', 'little'].includes(heldMarmalade);
-    P.carry = null; frame.hatchling.carried = null;
+    P.carry = null; frame.hatchling.carried = null; P.rest = null; frame.hatchling.rests = null;
     P.phase = planting?.phase; P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
     const play = games?.current;
     if (typeof HOST === "undefined" || HOST === "web") { frame.stone=play?.stone; frame.reflection=play?.reflection; frame.hatchling.carry=!!play?.carry; }
@@ -2097,6 +2198,9 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (hatch.place) { H.pos = hatch.place.pos; H.quat = basisQuat(hatch.place.up, hatch.place.face); }
     if (carry && !carry.meet) { const c = carry.c; Object.assign(H, carryPlace(P), { scale: [1, 1, 1], moving: false, asleep: false, bounce: 0, speed: 0, wiggle: 0, feeling: null, peek: null, flare: null, twitch: null, swish: null, pounce: null, paw: null, lounge: false, nod: null, rise: null, stretch: 0, cheer: null, dozing: false });
       H.level = H.quat; H.eyes = Math.min(H.eyes, 1 - 0.88 * c.drowse); P.carry = c; H.carried = c; }
+    if (rest && !rest.meet) { const c = rest.c, n0 = lawnUp(hatch.w.n), round = c.spin > 0; Object.assign(H, { level: basisQuat(n0, tangent(hatch.w.f, n0)), scale: [1 + hatch.squish * 0.03, 1 - hatch.squish * 0.04, 1 + hatch.squish * 0.03], moving: round, speed: round ? 0.4 : 0, asleep: false, bounce: 0, wiggle: 0, peek: null, flare: null, twitch: null, swish: null, pounce: null, paw: null, lounge: false, nod: null, rise: null, stretch: 0, cheer: null, dozing: false });
+      H.quat = H.level; H.feeling = c.up > 0.3 ? 'delighted' : c.phase === 'lie' ? (c.clock > 60 ? 'sleepy' : 'content') : 'happy'; P.rest = c; H.rests = c; }
+    frame.rest = rest && !rest.meet ? { k: rest.c.phase === 'up' ? 0 : 1, turn: rest.turn, tilt: rest.tilt, seen: rest.c.seen, t: rest.c.phase === 'lie' ? rest.c.t : 0 } : null;
     // its stage, and the wing buds twitching when it's happy: any glad squish sets them going
     if (hatch.squish >= 0.75 && hatch.squish > (hatch.prevSquish || 0) + 0.2) hatch.glad = 1;
     hatch.prevSquish = hatch.squish;
@@ -2170,6 +2274,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   const push = { x: 0, y: 0, z: 0 };
   function turnBy(dt) {
     if (Math.abs(push.x) + Math.abs(push.y) + Math.abs(push.z) < 1e-5 && !settled()) return; const k = 1 - Math.exp(-dt * (reducedMotion ? 30 : 6)), V = VIEWS[cam.view];
+    if (rest) { rest.turn = clamp(rest.turn + push.x * k, -0.85, 0.85); rest.tilt = clamp(rest.tilt - push.y * k * 1.6, -0.35, 1.5); for (const a in push) push[a] *= 1 - k; return; }
     if (settled()) { turnSeat(dt, k); for (const a in push) push[a] *= 1 - k; return; }
     if (games?.current?.view) games.current.view=null;
     cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, push.x * k); const [low, high] = cam.view === 'planet' ? [0.02, 1.5] : [Math.min(V.pitch, STEADY.low), STEADY.high]; V.pitch = clamp(V.pitch + push.y * k, low, high);
@@ -2184,7 +2289,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (changes.includes('weather')) { heldWeather = c.weather; weather = makeWeather(); }
     if (changes.includes('gardener')) { heldGardener = c.gardener; gardener = makeGardener(); }
     if (changes.includes('juniper')) { heldJuniper = c.juniper; juniper = makeJuniper(); }
-    putBack(); lullRate = c.carry === 'home' ? 3 : 1;
+    heldManner = c.manner || ''; putBack(); upAndAbout(); lullRate = c.carry === 'home' ? 3 : 1;
     if (changes.includes('button')) { heldButton = c.button; button = makeButton(); }
     if (changes.includes('angler')) heldAngler = c.angler;
     if (changes.includes('frog')) {
@@ -2193,7 +2298,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     }
   }
   function jump(place) {
-    games?.stop(); if (carry && !cam.tripod) { putBack(); player.auto = null; }
+    games?.stop(); if (rest && !cam.tripod) upAndAbout(); if (carry && !cam.tripod) { putBack(); player.auto = null; }
     if (opening || nestVisit.on || player.mode !== 'free' || player.auto || planting || cam.tripod) return false;
     const { walkerHere, beside, heading } = arrival(place);
     sequence = null;
@@ -2223,6 +2328,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     /** How each animal is carried, by age and family (carry-clips.js). Nobody's picked up until it's here */
     set carryMoves(m) { moves = m; }, get carryMoves() { return moves; },
     /** What's in your arms, or null */ get carrying() { return carry; }, get canCarry() { return canLift(); }, tryCarry,
+    /** The two of you in the grass, or null */ get resting() { return rest; }, get canRest() { return canRest(); }, tryRest, get canBrush() { return canBrush(); }, claimBrush, tryBrush, get brushing() { return brushing; }, set manner(m) { heldManner = m || ''; }, set neck(deg) { neck = deg; }, putUp: upAndAbout,
     comeOut, bedtime, turnIn, get rooms() { return rooms; }, set tripod(on) { if (on) games?.stop(); cam.tripod = on; if (on) push.x = push.y = push.z = 0; }, get tripod() { return cam.tripod || null; },
     resetFollow() { outing = null; },
     /** The Test room's comparison (makeTrial in together.js), or null. hold: its panel is open over the little one, so the count waits */

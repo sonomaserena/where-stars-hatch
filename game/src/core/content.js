@@ -389,6 +389,58 @@ export const WAYMARK_LINES = {
 };
 
 // Carrying them (D-122): what each kind is like in your arms, and getting heavy
+// Brushing (2.15). says: as the bristles find each part of it. own: what this kind has to add. manners: what it's like to brush, once you know it
+export const BRUSHING = {
+  button: 'Brush', hint: 'Brush it wherever you like.',
+  says: {
+    crown: n => `The top of the head. ${n} pushes back.`, cheek: n => `${n} turns its cheek so you can get at all of it.`, ear: n => `Behind the ears. ${n} leans so far over that it nearly tips up.`,
+    tummy: n => `${n} would like you to do the tummy again.`, side: n => `All the way down. ${n} leans on the brush.`, tail: n => `The tail has ideas of its own.`, paw: n => `${n} lends you a paw.`,
+    giggle: n => `${n} holds out as long as it can, and that isn’t long.`, moth: n => `${n} has seen a butterfly. You may have to wait.`, landed: n => `${n} isn’t going to move. Not for anything.`,
+  },
+  own: {
+    bear: { tummy: n => `That’s the place. One of ${n}’s back feet has started going.` },
+    fox: { cheek: n => `Under the chin. ${n} puts it up as high as it goes.` },
+    bunny: { crown: n => `${n} goes flat, ears and all. That’s as pleased as bunnies get.` },
+    axolotl: { ear: n => `The frills open one after another, like somebody thinking.` },
+  },
+  manners: {
+    melts: n => `${n} would stay here until the stars came out.`, proud: n => `${n} holds still and turns, so you can do the other side.`,
+    ticklish: n => `${n} is trying very hard to keep still.`, plays: n => `${n} thinks the brush is a game. You can still get a few strokes in.`,
+  },
+  after: { melts: n => `${n} is very soft, and knows it.`, proud: n => `${n} looks over its own shoulder to see how it came out.`, ticklish: n => `${n} shakes itself all over, and is exactly as fluffy as before.`, plays: n => `${n} is half brushed, and off to see about that butterfly.` },
+};
+// Lying in the grass (2.15). The clouds come over in this order, and each is the shape its line says (app/clouds.js)
+export const RESTING = {
+  noRoom: 'There isn’t room to lie down here. A few steps along, perhaps.',
+  down: {
+    hatchling: {
+      bear: n => `${n} sits, leans back to look, and keeps going.`,
+      fox: n => `${n} goes round once, as if the grass were a basket, and rolls in beside you.`,
+      bunny: n => `${n} puts its front half down, and then its back half, with the feet kicked out behind.`,
+      axolotl: n => `${n} tips slowly over backwards, like somebody getting into a bath.`,
+    },
+    budling: {
+      bear: n => `${n} lies back with its feet up. You feel it in the ground.`,
+      fox: n => `${n} goes round once, stretches out as long as it gets, and puts its chin up.`,
+      bunny: n => `${n} looks at the grass for a bit, and then falls over into it. Rabbits do.`,
+      axolotl: n => `${n} pours itself out flat beside you.`,
+    },
+  },
+  clouds: [
+    () => 'That one’s a teapot. You can see the spout.',
+    n => `And there’s a snail. ${n} saw it first.`,
+    () => 'A little boat, going nowhere much.',
+    n => `A whale. ${n} thinks it’s a large fish, and you leave it at that.`,
+    () => 'The last one’s a hare. Then they’re only clouds again.',
+  ],
+  stars: [
+    n => `You pick a star each. ${n} picks a big one.`,
+    () => 'One of them’s a bit yellower than the rest.',
+    n => `${n} has lost its star, and picks another.`,
+  ],
+  rain: 'A drop lands on your nose. Time to get up.',
+  buttons: { down: 'Lie in the grass', up: 'Get up' },
+};
 export const CARRYING = {
   up: {
     bear: n => `${n} goes heavy against your chest, like a sandbag that likes you.`,
