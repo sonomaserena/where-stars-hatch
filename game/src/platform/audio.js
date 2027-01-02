@@ -24,8 +24,10 @@ const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
 const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 0.5, fadeIn: 3, fadeOut: 2.5, length: 58.3976 },
   // Planet's own music (D-141). It doesn't end where it begins, so its end melts into its beginning, and it's let go when you come down
   'far-music': { level: 1, fadeIn: 6, fadeOut: 3, overlap: 8, music: true } };
-// short recorded cues, in both builds: [file, gain]. 'path' is the soft wooden tap where you've chosen to walk (D-197), about as loud as the tap on a door
-const CUES = { path: ['path-tap', 0.3] };
+// The tap where you've chosen to walk (D-197) is Astral Bloom's own: sfx.tap() in its prototype/world/world.js, with that world's mix (.55 effects, .75 overall)
+// and its soft room (.32). level is the only thing that isn't the original's: this garden's music is louder than that one's,
+// and at 3 the tap sits just under it, 6 dB below the recorded one Serena found too loud (January 2, 2027)
+const TAP = { low: 560, spread: 90, mix: 0.55 * 0.75, room: 0.32, level: 3 };
 const HUSH = 1.45;       // the hush of space, set to sit where it did in the film Serena approved (D-141)
 const LOUD = 1.3;      // the music's own level. At 0.9 most of the garden's sat under what a phone's speaker can carry (December 24, 2026)
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
@@ -84,10 +86,10 @@ export function createAudio() {
 
   // a soft breath of filtered noise: leaves, a scuff in the grass
   let noiseBuf = null;
+  const whiteNoise = () => { if (!noiseBuf) { noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return noiseBuf; };
   function hush(dur, { gain = 0.05, centre = 2800, q = 0.8, when = 0 } = {}) {
-    if (!noiseBuf) { noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     const at = t0() + when, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    src.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = centre; f.Q.value = q;
+    src.buffer = whiteNoise(); f.type = 'bandpass'; f.frequency.value = centre; f.Q.value = q;
     g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
     src.connect(f); f.connect(g); g.connect(sfxBus); src.start(at, Math.random() * 0.5); src.stop(at + dur + 0.05);
   }
@@ -214,6 +216,7 @@ export function createAudio() {
   }
 
   const SFX = {
+    path: k => pathTap(k),
     tap: () => { voice(330, { type: 'sine', attack: 0.004, release: 0.16, gain: 0.12, bus: sfxBus, cutoff: 1200 }); voice(660, { type: 'triangle', attack: 0.002, release: 0.05, gain: 0.04, bus: sfxBus }); },
     chime: () => [0, 4, 7, 12].forEach((s, i) => voice(hz(74 + s), { type: 'sine', attack: 0.01, release: 2.2, gain: 0.07, bus: sfxBus, when: i * 0.13, toDelay: 0.3 })),
     croak: (k = 1) => { for (let i = 0; i < 3; i++) voice(150 + i * 6, { type: 'sawtooth', attack: 0.015, hold: 0.04, release: 0.09, gain: 0.05 * k, bus: sfxBus, cutoff: 520, when: i * 0.09, glide: 120 }); },
@@ -234,14 +237,19 @@ export function createAudio() {
     chirp: () => { const n = 2 + (Math.random() * 2 | 0), f0 = 2300 + Math.random() * 500; for (let i = 0; i < n; i++) voice(f0, { type: 'sine', attack: 0.006, release: 0.07, gain: 0.018, bus: sfxBus, cutoff: 5000, when: i * 0.11, glide: f0 * 1.25, toDelay: 0.2 }); },
     shuffle: () => { for (let i = 0; i < 2; i++) voice(110, { type: 'triangle', attack: 0.03, release: 0.2, gain: 0.04, bus: sfxBus, cutoff: 400, when: i * 0.25 }); },
   };
-  // A cue that hasn't arrived yet, or never does, is simply silent: late would be worse. A quick second one takes over from the first
-  const cues = {};
-  function fetchCues() {
-    for (const [name, [file]] of Object.entries(CUES)) cues[name] ||= { ready: Promise.resolve().then(() => window.__asset(file)).then(({ bytes }) => ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))).then(buf => { cues[name].buf = buf; }).catch(() => {}) };
+  // Astral Bloom's tap: a small sine with one faint partial above it, a breath of noise as it lands, and the room. Every one is a little higher or lower
+  let tapOut = null, tapBus;
+  function tapRoom() {
+    if (tapOut) return; tapOut = ctx.createGain(); tapOut.gain.value = on.sounds ? 1 : 0; tapOut.connect(sfxBus); tapBus = ctx.createGain(); tapBus.gain.value = TAP.mix * TAP.level; tapBus.connect(tapOut);
+    const len = Math.floor(ctx.sampleRate * 3), buf = ctx.createBuffer(2, len, ctx.sampleRate), verb = ctx.createConvolver(), wet = ctx.createGain();
+    for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3.4; }
+    verb.buffer = buf; wet.gain.value = TAP.room; tapBus.connect(verb); verb.connect(wet); wet.connect(tapOut);
   }
-  function cue(name, k = 1) {
-    const c = cues[name]; if (!c?.buf) return; const src = ctx.createBufferSource(), g = ctx.createGain(), t = t0();
-    c.last?.gain.setTargetAtTime(0, t, 0.01); c.last = g; g.gain.value = CUES[name][1] * k; src.buffer = c.buf; src.connect(g); g.connect(sfxBus); src.onended = () => { g.disconnect(); if (c.last === g) c.last = null; }; src.start(t);
+  function tapEnv(at, peak, attack, dur) { const g = ctx.createGain(); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(peak, at + attack); g.gain.exponentialRampToValueAtTime(0.0001, at + dur); g.connect(tapBus); return g; }
+  function pathTap(k = 1) {
+    tapRoom(); const at = t0(), f = TAP.low + Math.random() * TAP.spread, g = tapEnv(at, 0.09 * k, 0.005, 0.14);
+    for (const [m, a] of [[1, 1], [2.6, 0.22]]) { const o = ctx.createOscillator(), part = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; part.gain.value = a; o.connect(part); part.connect(g); o.start(at); o.stop(at + 0.19); }
+    const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(); src.buffer = whiteNoise(); band.type = 'bandpass'; band.frequency.value = 1600; band.Q.value = 1.2; src.connect(band); band.connect(tapEnv(at, 0.03 * k, 0.004, 0.025)); src.start(at); src.stop(at + 0.075);
   }
   const calls = typeof HEARTHSPEECH === 'undefined' ? {} : HEARTHSPEECH;
   const decoded = new Map();
@@ -292,7 +300,7 @@ export function createAudio() {
       wanted = true;
       if (!init()) return false;
       rouse();
-      if (!started) { started = true; timer = setInterval(tick, 250); fetchCues(); for (const n of Object.keys(amb)) wake(n); }
+      if (!started) { started = true; timer = setInterval(tick, 250); tapRoom(); for (const n of Object.keys(amb)) wake(n); }
       musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music && mode !== 'faraway' ? LOUD : 0, t0(), 2.5); if (mode === 'faraway' && !space) { space = hushOfSpace(); settle(); }
       return true;
     },
@@ -300,9 +308,9 @@ export function createAudio() {
       on[kind] = value;
       if (kind === 'voices' && !value) { utterance++; lastCall?.gain.setTargetAtTime(0, t0(), 0.01); }
       if (!ctx) return;
+      if (kind === 'sounds') tapOut?.gain.setTargetAtTime(value ? 1 : 0, t0(), 0.01);
       if (kind === 'music' || kind === 'voices' || mode === 'faraway') announce();
       if (mode === 'faraway') { settle(0.9); for (const n of Object.keys(amb)) applyAmb(n); return; }
-      if (kind === 'sounds' && !value) for (const c of Object.values(cues)) c.last?.gain.setTargetAtTime(0, t0(), 0.01);
       if (kind === 'sounds') for (const n of Object.keys(amb)) applyAmb(n);
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? LOUD : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
@@ -326,7 +334,6 @@ export function createAudio() {
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {
         if (Object.hasOwn(calls, name)) { if (on.voices) say(name, opts).catch(() => decoded.delete(name)); }
-        else if (CUES[name]) { if (on.sounds) cue(name, opts.gain); }
         else if (SFX[name] && on.sounds) SFX[name](opts.gain);
       };
       opts.delay ? setTimeout(go, opts.delay * 1000) : go();

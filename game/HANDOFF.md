@@ -8,11 +8,15 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **To try · built January 2, 2027.** From main `597b5c01` on `claude/gifted-cori-wqkkx1` ([D-197](../design/decisions.md#d-197--quiet-controls-and-walking)). Privately deployed at `2cce2c3f` (build `game-a924b65701`; [deployment run 53288497090](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53288497090) passed test, build and the access gate, and the address answers 404 without the key or with a wrong one). Not on `main` until Serena accepts it.
 
+**Serena's iPhone review, January 2, 2027.** The checklist mostly passes: the controls, movement and mark are accepted as built. One thing was wrong, the ElevenLabs tap: too loud, clashing with the music, not ambient. It's replaced by Astral Bloom's own tap, and **only that sound is waiting for her ear**. Not yet redeployed.
+
+*The tap now.* `pathTap` in `audio.js` is `sfx.tap()` from Astral Bloom's `prototype/world/world.js` (commit `f29d4518`, blob `eff64fac`): a sine somewhere from 560 to 650 Hz with one faint partial at 2.6 times it, 0.14 s, a 0.025 s breath of noise, its effects mix and its soft room. Run side by side in Chromium, the two measure within 0.1 dB. Only `TAP.level` is ours. Loudest 0.4 s, K-weighted: garden music about −27 dB, the recorded tap −31, this one about −37. Keeping Astral Bloom's own balance of tap to music would have landed back at −31, as loud as the one she turned down, because its music is some 16 dB quieter than ours. It makes no file and no fetch, sits behind the Sounds switch as before, and the music and every other sound are untouched. To make it softer or louder, change that one number.
+
 **What it does.** The bar holds Our chart, Bond book, **Toolbox** and the door. The Toolbox opens a small tray: Journal, Photo, Closer, Planet and Garden (Reset view in place of the two views indoors). Choosing something, tapping the garden, letting go of the circle or Escape shuts it. While somebody talks, in bed, or before the egg hatches, the bar is away and a small Toolbox in the top corner keeps the sound switches and the camera. Left alone for five seconds the walking circle folds to half its size; a touch brings it back centred under your thumb, so a touch alone goes nowhere.
 
 *Tapping the ground.* A tap on grass or planks you can see walks you there. A new place replaces the old one; the circle, the keys, opening Photo or tapping somebody ends it. The sky, water, anything solid and anything hidden behind something do nothing but let go of whoever the camera had. Buttons for what you pass still appear. It works with your little one in your arms.
 
-**How.** `groundUnder` in `movement.js` finds the place. `strollTo` in `game.js` sends the existing `player.auto` walker there with `then: 'ground'`; `roundIt` plans the way round the cottage and the pond. `walkThere` in `main.js` is the last thing a tap can mean, after people and things. `frame.spot` and `pathMarkMesh` are the mark. `CUES` in `audio.js` has the sound ([provenance](../assets/audio/README.md)). Nothing is saved.
+**How.** `groundUnder` in `movement.js` finds the place. `strollTo` in `game.js` sends the existing `player.auto` walker there with `then: 'ground'`; `roundIt` plans the way round the cottage and the pond. `walkThere` in `main.js` is the last thing a tap can mean, after people and things. `frame.spot` and `pathMarkMesh` are the mark. `pathTap` in `audio.js` is the sound. Nothing is saved.
 
 **Founder tools** have their own sheet: Test room → **For the founder**, or More → **For the founder** in the live controls. Builds made for players have neither.
 
@@ -20,11 +24,11 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Turning it off.** Make `canStroll` in `game.js` return false and the ground does nothing, as before.
 
-**Verification.** All 1,003 tests pass (21 new). In desktop Chromium with software drawing, hosted page: closed and open at 390 × 844, 320 × 568 and 844 × 390, no clipped names, nothing overlapping, every target at least 44 px; tap, change of mind, circle, sky, drag, pinch, Photo, Sounds off with Reduce motion, Escape and its focus. The single page opens into the same checklist. No page errors. Single page 15,332,319 bytes, 1,444,897 spare.
+**Verification.** All 1,002 tests pass (20 new). In desktop Chromium with software drawing, hosted page: closed and open at 390 × 844, 320 × 568 and 844 × 390, no clipped names, nothing overlapping, every target at least 44 px; tap, change of mind, circle, sky, drag, pinch, Photo, Sounds off with Reduce motion, Escape and its focus. The single page opens into the same checklist. No page errors. Single page 15,326,797 bytes, 1,450,419 spare.
 
-**Limits.** Nobody has heard the tap yet: it was chosen by measurement, so Serena's ear is its audition. The game has a Sounds switch and no volume slider, so volume is the phone's own. Not checked: an iPhone, VoiceOver, text enlarged by the browser. ElevenLabs: 20 included credits, no overage.
+**Limits.** The new tap has been measured, not heard: Serena's ear decides. The game has a Sounds switch and no volume slider, so volume is the phone's own. Not checked: an iPhone, VoiceOver, text enlarged by the browser. ElevenLabs: 20 included credits, no overage.
 
-**Lessons.** Aim a test tap with the game's own picking before calling a miss a fault: most misses were the fox, sitting where the tap landed. Map where taps land in each starting place before choosing one for a checklist. Software drawing can turn a scripted tap into a long press, so send both halves at once.
+**Lessons.** Measure a new sound against the music it plays over, in the game's own mix, before choosing its level. Aim a test tap with the game's own picking before calling a miss a fault: most misses were the fox, sitting where the tap landed. Map where taps land in each starting place before choosing one for a checklist.
 
 ## 2.15 — Time together
 

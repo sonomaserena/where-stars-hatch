@@ -251,11 +251,11 @@
     },
     {
       "id": "AUD-025",
-      "name": "Soft wooden tap",
+      "name": "Astral Bloom tap",
       "category": "sfx",
-      "action": "produce",
+      "action": "adapt-existing",
       "context": "Once for each outdoor place you tap to walk to (D-197)",
-      "source": "ElevenLabs sound effects; no real-world source (D-057)",
+      "source": "Astral Bloom prototype/world/world.js sfx.tap(), blob eff64facdc18f0c8388b83d5b0f1785018df83de; made in the browser",
       "requirement": "required",
       "status": "pending-verification"
     }

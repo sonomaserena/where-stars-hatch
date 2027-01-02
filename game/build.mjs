@@ -36,8 +36,6 @@ const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, file
   'far-mumble-0': ['far-mumble-0-v1.m4a', '2cc0a9021bbf07cd3cd7c66b8f153fe68aee1543c29d0e6dc81541d94741962f'],
   'far-mumble-1': ['far-mumble-1-v1.m4a', '8389aad5ab276044789111e58a119e54ded7b3a6f8a7692b81a056a9375459d7'],
   'far-mumble-2': ['far-mumble-2-v1.m4a', '53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996'] } };
-// the soft wooden tap where you've chosen to walk (D-197). Small enough for both builds
-const CUES = { dir: AUDIO.dir, files: { 'path-tap': ['path-tap-v1.m4a', 'c417b4ba8f6cbe07e124a0b0d2f2c3c444e77c7cd09590f6dcd99c4d85d7358f'] } };
 // the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. The single page includes the player and all the hair.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
   // Mrs. Birdsong's second body (D-103). Her first one's files stay in the folder and no longer ship
@@ -247,8 +245,8 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-for (const [dir, key, [file, sha]] of [AUDIO, CUES, CARRYING, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
-  if (!HOSTED && !filesFor().includes(key) && key !== 'carrying-hatchlings' && !CUES.files[key] && !(key.startsWith('player-hair-') && file.endsWith('.glb'))) continue;
+for (const [dir, key, [file, sha]] of [AUDIO, CARRYING, RESIDENTS, CLOTH, GROVE, NEST, COTTAGE, STARPOST, FARAWAY].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+  if (!HOSTED && !filesFor().includes(key) && key !== 'carrying-hatchlings' && !(key.startsWith('player-hair-') && file.endsWith('.glb'))) continue;
   const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);

@@ -2,7 +2,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { CONTROLS } from '../src/core/tryout.js';
 import { FEATURES, ACTIVE_FEATURES } from '../src/core/live-tests.js';
 import { HINTS } from '../src/core/content.js';
@@ -36,17 +35,24 @@ test('the checklist is the one outstanding, and its card follows what has been t
     ...walked(2, [{}], [{}, { walking: true }], [{ jetty: 1 }], [{ jetty: 1, nowhere: 1 }]), ...walked(3, [{}], [{ photo: 1 }], [{ photo: 1, hushed: 1 }])];
   assert.equal(new Set(all).size, all.length, 'every moment has something of its own to say'); assert.ok(all.every(t => t && !/undefined/.test(t)));
 });
-test('the soft tap is the recorded one, in both builds', () => {
-  const build = read('../build.mjs'), [, file, sha] = build.match(/'path-tap': \['([^']+)', '([0-9a-f]{64})'\]/), bytes = readFileSync(new URL('../../assets/audio/' + file, import.meta.url));
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), sha); assert.ok(bytes.length < 8000); assert.match(build, /!CUES\.files\[key\]/);
-});
-test('one tap plays it once, a quick second takes over, and Sounds off means none at all', async () => {
-  const played = [], stopped = [], param = () => new Proxy({ value: 0 }, { get: (o, k) => (k in o ? o[k] : () => {}) });
-  const node = extra => new Proxy({ connect() {}, disconnect() {}, start() {}, stop() {}, getChannelData: () => new Float32Array(60), ...extra }, { get: (o, k) => (k in o ? o[k] : (o[k] = param())), set: (o, k, x) => { o[k] = x; return true; } });
-  const tap = { tap: true }, asked = [];
-  class Ctx { constructor() { this.state = 'running'; this.currentTime = 0; this.sampleRate = 10; return new Proxy(this, { get: (o, k) => (k in o ? (typeof o[k] === 'function' ? o[k].bind(o) : o[k]) : k === 'createBufferSource' ? () => { const s = node({ start() { if (s.buffer === tap) played.push(s); } }); return s; } : k === 'createGain' ? () => node({ gain: { value: 0, setTargetAtTime: to => { if (!to) stopped.push(1); }, cancelScheduledValues() {}, setValueCurveAtTime() {}, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} } }) : /^create/.test(k) ? () => node() : undefined) }); } async decodeAudioData() { return tap; } async resume() {} async suspend() {} }
-  globalThis.window = { AudioContext: Ctx, __asset: async id => { asked.push(id); return { bytes: new Uint8Array(4) }; } }; globalThis.document ??= Object.assign(new EventTarget(), { hidden: false });
-  const { createAudio } = await import('../src/platform/audio.js'), audio = createAudio(); audio.set('music', false); audio.start(); audio.play('path'); assert.equal(played.length, 0, 'not here yet: silence, never a late one');
-  await new Promise(r => setTimeout(r, 20)); assert.deepEqual(asked.filter(a => a === 'path-tap'), ['path-tap']); audio.play('path'); assert.equal(played.length, 1); const before = stopped.length; audio.play('path'); assert.equal(played.length, 2); assert.ok(stopped.length > before, 'the first gives way');
-  audio.set('sounds', false); audio.play('path'); assert.equal(played.length, 2); audio.set('sounds', true); audio.play('path'); assert.equal(played.length, 3); audio.close();
+test('one tap is Astral Bloom’s tap once: its two partials, its breath of noise, its room, a little different each time; and Sounds off means none at all', async () => {
+  const tones = [], breaths = [], gains = [], links = [], code = read('../src/platform/audio.js'), param = at => ({ value: 0, at: [], setValueAtTime(v) { this.at.push(v); }, linearRampToValueAtTime(v, t) { this.at.push([v, +t.toFixed(4)]); }, exponentialRampToValueAtTime(v, t) { this.at.push([v, +t.toFixed(4)]); }, setTargetAtTime(v) { this.value = v; }, cancelScheduledValues() {} });
+  class Ctx {
+    constructor() { this.state = 'running'; this.currentTime = 0; this.sampleRate = 100; this.destination = {}; } resume() { return Promise.resolve(); } close() {}
+    node(kind, more = {}) { const n = { kind, connect: to => { links.push([n, to]); }, disconnect() {}, start() {}, stop() {}, ...Object.fromEntries(['gain', 'frequency', 'Q', 'delayTime', 'threshold', 'ratio', 'detune', 'pan', 'playbackRate'].map(k => [k, param()])), ...more }; return n; }
+    createBuffer(c, len) { return { len, getChannelData: () => new Float32Array(len) }; }
+    createGain() { const g = this.node('gain'); gains.push(g); return g; } createOscillator() { const o = this.node('osc', { start: () => tones.push(o) }); return o; } createBufferSource() { const b = this.node('noise', { start: () => breaths.push(b) }); return b; }
+    createConvolver() { return this.node('room'); } createBiquadFilter() { return this.node('filter'); } createDelay() { return this.node('delay'); } createDynamicsCompressor() { return this.node('comp'); } createChannelMerger() { return this.node('merge'); } createStereoPanner() { return this.node('pan'); }
+  }
+  globalThis.window = { AudioContext: Ctx, __asset: () => Promise.reject(new Error('the tap needs nothing fetched')) }; globalThis.document ??= Object.assign(new EventTarget(), { hidden: false });
+  const { createAudio } = await import('../src/platform/audio.js'), audio = createAudio(); audio.set('music', false); audio.start();
+  const from = n => links.filter(l => l[0] === n).map(l => l[1]), clear = () => { tones.length = breaths.length = 0; }; clear(); audio.play('path');
+  assert.equal(tones.length, 2); assert.equal(breaths.length, 1); const [low, high] = tones.map(o => o.frequency.value); assert.ok(low >= 560 && low < 650, `${low}`); assert.ok(Math.abs(high / low - 2.6) < 1e-9);
+  assert.deepEqual(tones.map(o => from(o)[0].gain.value), [1, 0.22]); const env = from(from(low && tones[0])[0])[0]; assert.deepEqual(env.gain.at, [0, [0.09, 0.005], [0.0001, 0.14]]);
+  const band = from(breaths[0])[0]; assert.deepEqual([band.type, band.frequency.value, band.Q.value], ['bandpass', 1600, 1.2]); assert.deepEqual(from(band)[0].gain.at, [0, [0.03, 0.004], [0.0001, 0.025]]);
+  const bus = from(env)[0], out = from(bus), room = out.find(n => n.kind === 'room'); assert.ok(room, 'and it has the room'); assert.equal(from(room)[0].gain.value, 0.32); assert.ok(Math.abs(bus.gain.value - 0.55 * 0.75 * 3) < 1e-9);
+  const pitches = new Set(); for (let i = 0; i < 20; i++) { clear(); audio.play('path'); assert.equal(tones.length, 2); pitches.add(tones[0].frequency.value); } assert.ok(pitches.size > 10, 'never quite the same twice');
+  const way = out.find(n => n.kind === 'gain'); clear(); audio.set('sounds', false); audio.play('path'); assert.equal(tones.length + breaths.length, 0); assert.equal(way.gain.value, 0, 'and the room goes quiet too');
+  audio.mode('faraway'); audio.set('sounds', true); audio.mode('garden'); assert.equal(way.gain.value, 1, 'turned back on from far away'); clear(); audio.play('path'); assert.equal(tones.length, 2); audio.close();
+  assert.doesNotMatch(read('../build.mjs'), /path-tap/, 'the recorded one no longer ships'); assert.match(code, /path: k => pathTap\(k\)/);
 });
