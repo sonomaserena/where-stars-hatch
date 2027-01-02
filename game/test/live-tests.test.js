@@ -179,8 +179,8 @@ test('the door camera stays in front of the door, whatever it’s asked, and let
   camera.set('Play'); assert.ok(!camera.door); assert.equal(take(0.6), f.camera);
 });
 
-test('Test tea at home starts inside the cottage, and each check leads from the real state of the cup', () => {
-  const f = ACTIVE_FEATURES.find(f => f.id === 'tea'); assert.ok(f.tea); assert.equal(f.start.place, 'cottage'); assert.deepEqual(f.steps.map(s => s.patch.tea), ['make', 'easy', 'leave', 'quiet', 'look']); assert.ok(f.steps.every(s => s.play));
+test('Tea at home checklist is retired after approval, and its scenarios still start inside the cottage and follow the real cup', () => {
+  const f = FEATURES.find(f => f.id === 'tea'); assert.equal(f.retired, true); assert.ok(!ACTIVE_FEATURES.some(f => f.id === 'tea')); assert.ok(f.tea); assert.equal(f.start.place, 'cottage'); assert.deepEqual(f.steps.map(s => s.patch.tea), ['make', 'easy', 'leave', 'quiet', 'look']); assert.ok(f.steps.every(s => s.play));
   assert.deepEqual(tryoutGarden(f.start).garden, tryoutGarden({ ...f.start, tea: '' }).garden); assert.equal(NATURAL.tea, '');
   for (const tea of ['make', 'easy', 'leave', 'quiet']) assert.ok(!needsRestart(f.start, { ...f.start, tea }), tea);
   const at = (tea, s) => TEATIME({ here: true, nook: 'kitchen', ...s }, { tea });

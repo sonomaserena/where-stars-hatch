@@ -2008,7 +2008,7 @@ It's worked out on the device each time and never saved, so there is nothing to 
 
 ## D-210 · Tea at home, and the cottage's last fittings
 
-**January 2, 2027. To try: waiting for Serena's iPhone review.** Checkpoint B of the [build packet](build-packets/3.2-3.3-finishing-the-cottage.md), for the day-one kitchen and storage in the [cottage specification](cottage-spec.md).
+**January 2, 2027. Accepted.** Serena, on her iPhone: "Test checklist successful." In the same message she found the room cramped, near the new things by the fire and at the kitchen table; that is [D-211](#d-211--a-roomier-cottage-walked-before-its-built). Checkpoint B of the [build packet](build-packets/3.2-3.3-finishing-the-cottage.md), for the day-one kitchen and storage in the [cottage specification](cottage-spec.md).
 
 - **Tea is made by looking at the kitchen.** Make tea and Step back are both there from then on. You walk over to the table if you aren't at it, then hold a finger on the ring round the nearest cup until it fills. Letting go only pauses it. A tap on the ring, or Pour it for me, does the whole pour. All of them end the same way: steam, and "Tea is ready."
 - **Hold, not trace.** The packet asked for a forgiving gesture over the cup. Holding needs no path to follow and can't be done wrongly.
@@ -2024,3 +2024,31 @@ The fittings that fit, all built from the cottage's own wood, willow, linen and 
 **Left out, for Serena to decide: the reading-wall shelf** planned under the letter board. At 307° nobody would ever see it. On the wall that stays, it would hit the lampshade, or hang at head height over floor you can walk on, or run into the picture rail. Fitting it means moving the lamp, and accepted furniture doesn't move without her. Default: leave it out.
 
 To undo the tea, take `room:tea` out of `action()` in `game/src/core/rooms.js`. To undo the fittings, remove their PLACES entries in `experiments/lookdev-room/cottage-things.js` and bake again. No garden is affected either way.
+
+## D-211 · A roomier cottage, walked before it's built
+
+**January 2, 2027. Approved by Serena:** "I approve your recommendations." Playing 3.3 on her iPhone she felt "a little cramped", with things close together that "catch on other ends making it hard to move between them like the new objects by the fireplace and the kitchen table", as the companion's bed and the stairs once did (D-135). She asked whether the cottage is big enough for what's in it and what's planned. Amends the 7 metres in [D-062](#d-062--the-cottage-is-sized-for-its-furniture-and-the-blueprint-leads).
+
+**What was measured.** Read from the collision code at `8846ae2a`, and repeatable with `node game/tools/cottage-gaps.mjs`. These are estimates on a 3 cm grid, not phone results.
+
+| Inside, across | Floor with 70 cm clear | Tightest gap: door to kitchen | Door to fire | Door to stairs |
+| --- | ---: | ---: | ---: | ---: |
+| 7 m, as built | 21% | 52 cm | 52 cm | 48 cm |
+| 7.5 m | 27% | 66 cm | 66 cm | 98 cm |
+| 8 m | 33% | 82 cm | 92 cm | 114 cm |
+| 8.5 m | 38% | 82 cm | 116 cm | 158 cm |
+
+- [Blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) asks for 90 cm on every way through. The room was sized by how much wall the furniture needs, and the middle filled up afterwards.
+- The table and left armchair are 25 cm apart. The log basket is 4 cm from the yarn basket. It closed no floor, because the hearthstone already stops you there, but that corner was already tight.
+- Rearranging alone, with the poufs gone, the table pushed back, its chairs tucked and the armchairs moved, reaches about 75 to 85 cm. Not chosen: it loses the poufs, crowds the kitchen and still misses 90.
+
+**The recommendation she approved.**
+
+1. About **8 metres across inside**, a third more floor. Much past that the kitchen gap stops improving and the room starts to feel like a hall.
+2. Every piece of furniture stays. Things along the wall move out with it. A small nudge to the middle pieces is expected to close the last few centimetres to 90.
+3. **Walk it first.** A plain 8-metre room in the Test room, with simple walls and the real furniture, beside today's room. The real cottage stays as it is until she has felt the difference and said yes.
+4. Do it before 3.4 to 3.12 put more in the room. Most of those hang on walls or use what's there, so the pressure is bodies: a grown companion with its wings open, a second person, somewhere to stand and dress.
+
+**Not settled.** The outside would grow by about a seventh. How that sits with the paths, the Moon Garden, the Starpost and the cottage's level ground hasn't been checked. No new concept art or spending is expected.
+
+**Who does what.** Codex writes the build kit into the existing [cottage packet](build-packets/3.2-3.3-finishing-the-cottage.md), and Claude builds from it in a new session.

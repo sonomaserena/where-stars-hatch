@@ -6,9 +6,9 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 3.3 — Tea at home and the last fittings
 
-**To try · Checkpoint B, January 2, 2027.** From main `35d3261c` on `claude/happy-curie-qrjazd` ([packet](../design/build-packets/3.2-3.3-finishing-the-cottage.md), [D-210](../design/decisions.md#d-210--tea-at-home-and-the-cottages-last-fittings)). Privately deployed at `d0f8fa88` (build `game-0eae1e9945`; [run 53308632908](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53308632908) passed tests, build, deploy and the privacy gate). The commit that records this changes only these notes.
+**Checkpoint B accepted, January 2, 2027.** Serena, on her iPhone: "Test checklist successful." She also found the room cramped, recorded with measurements and the approved way forward in [D-211](../design/decisions.md#d-211--a-roomier-cottage-walked-before-its-built) (build plan 3.14). 3.3 stays open only for the reading-wall shelf. From main `35d3261c` on `claude/happy-curie-qrjazd` ([packet](../design/build-packets/3.2-3.3-finishing-the-cottage.md), [D-210](../design/decisions.md#d-210--tea-at-home-and-the-cottages-last-fittings)). Privately deployed at `d0f8fa88` (build `game-0eae1e9945`; [run 53308632908](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53308632908) passed tests, build, deploy and the privacy gate). The commit that records this changes only these notes.
 
-**Try it.** Test room → **Test tea at home** opens a fresh pretend garden inside the cottage with the panel shut: pour it yourself, the easy pour, changing your mind and going up to bed, less motion, then the new things one at a time. Again and Next check are on the card. Places → Making tea keeps the same five for later.
+**Accepted review.** The retired **Test tea at home** checklist opened a fresh pretend garden inside the cottage with the panel shut: pour it yourself, the easy pour, changing your mind and going up to bed, less motion, then the new things one at a time. Again and Next check are on the card. Places → Making tea keeps the same five.
 
 **How.** `core/rooms.js` owns the cup: `tea` is `walk`, `pour` or `ready`, and one check each frame clears it if the kitchen view, your hands or your feet are busy with anything else. `also()` is the way back while the tea has the main button. `app/main.js` puts the ring over the cup and refuses tea during a fade, Photo or Look Closer. `render/cottage.js` makes the steam the first time it's needed and turns it off afterwards. The fittings are in `experiments/lookdev-room/cottage-things.js`, baked by `tools/bake-cottage.mjs`.
 
@@ -21,6 +21,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 ### Build learning
 
 - **Choice:** the steam was drawn three times over before it could be seen. The chimney's own strength vanished against cream and honey. **Next use:** judge a quiet cue at phone size against the colours behind it.
+- **Evidence:** unchanged walkable floor on a 10 cm map was reported as proof of fit, and the room still felt cramped. **Next use:** measure the width of each way through, and hold it to the blueprint's 90 cm.
 - **Evidence:** a planned place on the front arc of the wall can't be seen indoors, because that wall comes away. **Next use:** check a fitting's angle against the cutaway before measuring anything else.
 - **Evidence:** a test view of one object can be blocked by the player. **Next use:** put the player somewhere known first.
 

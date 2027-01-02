@@ -8,7 +8,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
   // the card that follows along says what to do next (TEATIME in tryout.js). Again starts the same cup over
-  id: 'tea', title: 'Tea at home', tab: 'Places', tea: true,
+  id: 'tea', title: 'Tea at home', tab: 'Places', tea: true, retired: true,
   start: cleanChoices({ family: 'bunny', age: 'hatchling', place: 'cottage', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', tea: 'make' }),
   steps: [
     { title: 'Look round the kitchen. Make tea, then step back.', patch: { tea: 'make' }, play: true },
