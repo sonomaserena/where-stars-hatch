@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.15 — Time together
 
-**To try · January 2, 2027.** Built from main `a4d1151` on `claude/festive-thompson-lndus9`. Petting, admiring, carrying, sitting and bedtime are untouched. The models, outfits, hairstyles and gaits are as they were: no new art, clips or spending.
+**Done · accepted January 2, 2027 (Pacific).** Built from main `a4d1151` on `claude/festive-thompson-lndus9`, privately deployed at `331376af` (build `game-e11338e9d6`; [deployment run 53283357689](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53283357689) passed test/build and the access gate). Serena completed Test time together on iPhone Safari: “The checklist worked successfully and I approve. I’m satisfied that it was able to make new poses and movements as well”. She particularly enjoyed the new poses and reactions. Integrated with her acceptance. Petting, admiring, carrying, sitting and bedtime are untouched. The models, outfits, hairstyles and gaits are as they were: no new art, clips or spending.
 
 **What it does.** Pat your little one and the card now offers **Brush** and **Lie in the grass**.
 
@@ -16,13 +16,13 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **How.** `core/resting.js` has your pose, solved from planted feet and placed hands, and eight fitted poses for them. `core/brushing.js` has what the little one makes of the brush. Neither knows about the engine. `app/clouds.js` draws the clouds, `app/brush-play.js` the rug. `felt.js` gained `near`, which finds the coat under your finger as it's posed in that picture. `activity-stage.js` gained an optional `stroke`; Pebble and Copycat don't use it. `reach` in `reactions.js` takes an optional starting roll and is unchanged without it.
 
-**Test room.** More → **Test time together**: three checks, with **Again**, **Next animal** through all eight, and **Next check**. While you're lying down only the buttons show, along the bottom, so the sky is clear. Animals → Time together and Brushing keep every case for good, including each of the four ways it can take it.
+**Completed checklist (historical; no repeat required).** More → **Test time together**: three checks, with **Again**, **Next animal** through all eight, and **Next check**. While you're lying down only the buttons show, along the bottom, so the sky is clear. Animals → Time together and Brushing keep every case for good, including each of the four ways it can take it.
 
 **Turning it off.** Make `canRest` and `canBrush` in `game.js` return false. No button offers either. No saved garden changes.
 
 **Verification.** All 981 tests were run once, in three parts: 980 passed and one caption broke the house voice. It was reworded and that file passed. 61 tests are new and cover all eight animals with and without Reduce Motion, getting up at any moment, walking off, trees, wet weather and nothing being kept. In desktop Chromium with software drawing: the checklist's buttons, both card buttons, a keyboard stroke, all eight lying down and all eight brushed, afro, braids and locs, a skirt, dusk, night and winter. No page errors. Single page 15,320,248 bytes, 1,456,968 spare.
 
-**Not checked.** An iPhone, VoiceOver, sound by ear, and every outfit and hairstyle lying down. The budling Bunny was only seen at night. Brushing isn't offered indoors.
+**Acceptance and limits.** The founder's iPhone checklist passed. Quantitative phone timings, VoiceOver, sound by ear and every outfit and hairstyle lying down were not separately qualified; the desktop Budling Bunny was only seen at night. No routine measurement or additional founder review requested. Brushing isn't offered indoors.
 
 ### Build learning
 

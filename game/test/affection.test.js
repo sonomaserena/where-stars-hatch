@@ -6,7 +6,7 @@ import { buildDecor, TREES } from '../src/core/world.js';
 import { createRest, lieOf, youAt, LONG, TURNS } from '../src/core/resting.js';
 import { createBrushing, mannerOf, partOf, MANNERS, FAVOURITE } from '../src/core/brushing.js';
 import { tryoutGarden, cleanChoices, walkingPairs, CHOICES, TOGETHER, settle } from '../src/core/tryout.js';
-import { FEATURES, NATURAL, needsRestart } from '../src/core/live-tests.js';
+import { FEATURES, ACTIVE_FEATURES, NATURAL, needsRestart } from '../src/core/live-tests.js';
 import { WHERE } from '../src/core/quirks.js';
 import { RESTING, BRUSHING } from '../src/core/content.js';
 import { brushShot } from '../src/app/brush-play.js';
@@ -90,8 +90,8 @@ test('all of it fits on any screen, ears and frills and all', () => {
 });
 
 // ---------- the Test room ----------
-test('the Test room has one short launch for both, and says what’s happening the whole way', () => {
-  const f = FEATURES.find(x => x.id === 'affection'); assert.equal(f.steps.length, 3); for (const s of f.steps) { assert.ok(CHOICES.affection[1].some(([k]) => k === s.patch.affection)); assert.ok(CHOICES.manner[1].some(([k]) => k === s.patch.manner)); }
+test('the accepted Test room launch is retired, but retains all three comparisons and live guidance', () => {
+  const f = FEATURES.find(x => x.id === 'affection'); assert.equal(f.retired, true); assert.ok(!ACTIVE_FEATURES.some(x => x.id === 'affection')); assert.equal(f.steps.length, 3); for (const s of f.steps) { assert.ok(CHOICES.affection[1].some(([k]) => k === s.patch.affection)); assert.ok(CHOICES.manner[1].some(([k]) => k === s.patch.manner)); }
   assert.equal(NATURAL.affection, ''); const c = cleanChoices({ affection: 'lie' }); assert.equal(needsRestart(c, { ...c, affection: 'brush', manner: 'plays', family: 'bear', age: 'budling' }), false); assert.equal(settle({ affection: 'lie', carry: 'lift' }).choices.affection, '');
   for (const { family, age } of walkingPairs) for (const phase of ['', 'meet', 'down', 'lie', 'up', 'entering', 'ready', 'replying']) for (const moth of [null, 'up', 'down']) assert.ok(TOGETHER({ phase, moth }, { family, age, manner: '' }).length > 5);
   assert.notEqual(TOGETHER({ phase: 'replying', done: true }, c), TOGETHER({ phase: '', done: true }, c));

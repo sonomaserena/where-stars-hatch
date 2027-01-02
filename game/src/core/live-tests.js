@@ -8,7 +8,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
   // the card that follows along says what's happening (TOGETHER in tryout.js). Again and Next animal start the same thing over
-  id: 'affection', title: 'Time together', tab: 'Animals', affection: true,
+  id: 'affection', title: 'Time together', tab: 'Animals', affection: true, retired: true,
   start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'garden', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', affection: 'lie' }),
   steps: [
     { title: 'Lie back until you’ve seen two clouds, then Get up. Next animal goes through all eight.', patch: { affection: 'lie', manner: '' }, play: true },
