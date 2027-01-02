@@ -165,8 +165,8 @@ test('Garden faces uses natural reactions in one pretend garden, including both 
   }
 });
 
-test('Our door is a guided checklist by the cottage, kept to pretend pairs, and its scenarios stay in the room', () => {
-  const f = FEATURES.find(f => f.id === 'our-door'); assert.ok(f.door); assert.equal(f.tab, 'Places'); assert.equal(f.start.place, 'doorstep'); assert.equal(f.start.light, 'afternoon');
+test('Our door checklist is retired after approval while its pretend-pair scenarios stay in the room', () => {
+  const f = FEATURES.find(f => f.id === 'our-door'); assert.equal(f.retired, true); assert.ok(!ACTIVE_FEATURES.some(f => f.id === 'our-door')); assert.ok(f.door); assert.equal(f.tab, 'Places'); assert.equal(f.start.place, 'doorstep'); assert.equal(f.start.light, 'afternoon');
   assert.deepEqual(f.steps.map(s => s.patch.door), ['look', 'look', 'look', 'open', 'dark']); assert.ok(f.steps.every(s => s.play));
   assert.deepEqual(optionsFor(f.start, 'door').map(([k]) => k), ['', 'look', 'open', 'dark']);
   assert.ok(tryoutGarden(f.start).garden.pretend); assert.deepEqual(tryoutGarden({ ...f.start, door: 'open' }).garden, tryoutGarden({ ...f.start, door: '' }).garden);

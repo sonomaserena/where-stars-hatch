@@ -8,7 +8,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
   // the card that follows along says what's on the door (DOOR in tryout.js). Every pair is a fresh pretend one
-  id: 'our-door', title: 'Our door', tab: 'Places', door: true,
+  id: 'our-door', title: 'Our door', tab: 'Places', door: true, retired: true,
   start: cleanChoices({ ...DOOR_PAIRS[0][1], place: 'doorstep', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', door: 'look' }),
   steps: [
     { title: 'Can you see both stars, with gold all the way round them?', patch: { ...DOOR_PAIRS[0][1], door: 'look', light: 'afternoon' }, play: true },

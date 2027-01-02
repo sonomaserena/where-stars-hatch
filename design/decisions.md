@@ -1994,7 +1994,7 @@ Nothing is saved. To make either softer or louder, change its one number in `CUE
 
 ## D-209 · The two stars on the door
 
-**January 2, 2027. Made while building 3.2, for Serena to accept or change with the build.** [The pair's emblem](game-design.md#the-pairs-emblem) asks for two star marks from the charts' elements and aspect types. The [build packet](build-packets/3.2-3.3-finishing-the-cottage.md) proposed how, and this is what was built.
+**January 2, 2027. Accepted by Serena on iPhone.** The five-check Test our door review passed at `963aa6ef`; her approval closes 3.2. Permanent comparisons remain. [The pair's emblem](game-design.md#the-pairs-emblem) asks for two star marks from the charts' elements and aspect types. The [build packet](build-packets/3.2-3.3-finishing-the-cottage.md) proposed how, and this is what was built.
 
 - **The large star is the first person's and the small one the second's**, in the egg's four colours, from each person's strongest element. The gold stays all the way round both.
 - **One point of each star is brighter.** It shows which kind of aspect the two charts make most often: the top for conjunctions, then round to the left for sextiles, squares, trines and oppositions. The small star mirrors the large. A tie goes to the first in that order.
