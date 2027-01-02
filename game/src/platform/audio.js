@@ -24,6 +24,8 @@ const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
 const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 0.5, fadeIn: 3, fadeOut: 2.5, length: 58.3976 },
   // Planet's own music (D-141). It doesn't end where it begins, so its end melts into its beginning, and it's let go when you come down
   'far-music': { level: 1, fadeIn: 6, fadeOut: 3, overlap: 8, music: true } };
+// short recorded cues, in both builds: [file, gain]. 'path' is the soft wooden tap where you've chosen to walk (D-197), about as loud as the tap on a door
+const CUES = { path: ['path-tap', 0.3] };
 const HUSH = 1.45;       // the hush of space, set to sit where it did in the film Serena approved (D-141)
 const LOUD = 1.3;      // the music's own level. At 0.9 most of the garden's sat under what a phone's speaker can carry (December 24, 2026)
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
@@ -232,6 +234,15 @@ export function createAudio() {
     chirp: () => { const n = 2 + (Math.random() * 2 | 0), f0 = 2300 + Math.random() * 500; for (let i = 0; i < n; i++) voice(f0, { type: 'sine', attack: 0.006, release: 0.07, gain: 0.018, bus: sfxBus, cutoff: 5000, when: i * 0.11, glide: f0 * 1.25, toDelay: 0.2 }); },
     shuffle: () => { for (let i = 0; i < 2; i++) voice(110, { type: 'triangle', attack: 0.03, release: 0.2, gain: 0.04, bus: sfxBus, cutoff: 400, when: i * 0.25 }); },
   };
+  // A cue that hasn't arrived yet, or never does, is simply silent: late would be worse. A quick second one takes over from the first
+  const cues = {};
+  function fetchCues() {
+    for (const [name, [file]] of Object.entries(CUES)) cues[name] ||= { ready: Promise.resolve().then(() => window.__asset(file)).then(({ bytes }) => ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))).then(buf => { cues[name].buf = buf; }).catch(() => {}) };
+  }
+  function cue(name, k = 1) {
+    const c = cues[name]; if (!c?.buf) return; const src = ctx.createBufferSource(), g = ctx.createGain(), t = t0();
+    c.last?.gain.setTargetAtTime(0, t, 0.01); c.last = g; g.gain.value = CUES[name][1] * k; src.buffer = c.buf; src.connect(g); g.connect(sfxBus); src.onended = () => { g.disconnect(); if (c.last === g) c.last = null; }; src.start(t);
+  }
   const calls = typeof HEARTHSPEECH === 'undefined' ? {} : HEARTHSPEECH;
   const decoded = new Map();
   let utterance = 0, lastCall, turn = 1;
@@ -281,7 +292,7 @@ export function createAudio() {
       wanted = true;
       if (!init()) return false;
       rouse();
-      if (!started) { started = true; timer = setInterval(tick, 250); for (const n of Object.keys(amb)) wake(n); }
+      if (!started) { started = true; timer = setInterval(tick, 250); fetchCues(); for (const n of Object.keys(amb)) wake(n); }
       musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music && mode !== 'faraway' ? LOUD : 0, t0(), 2.5); if (mode === 'faraway' && !space) { space = hushOfSpace(); settle(); }
       return true;
     },
@@ -291,6 +302,7 @@ export function createAudio() {
       if (!ctx) return;
       if (kind === 'music' || kind === 'voices' || mode === 'faraway') announce();
       if (mode === 'faraway') { settle(0.9); for (const n of Object.keys(amb)) applyAmb(n); return; }
+      if (kind === 'sounds' && !value) for (const c of Object.values(cues)) c.last?.gain.setTargetAtTime(0, t0(), 0.01);
       if (kind === 'sounds') for (const n of Object.keys(amb)) applyAmb(n);
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? LOUD : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
@@ -314,6 +326,7 @@ export function createAudio() {
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {
         if (Object.hasOwn(calls, name)) { if (on.voices) say(name, opts).catch(() => decoded.delete(name)); }
+        else if (CUES[name]) { if (on.sounds) cue(name, opts.gain); }
         else if (SFX[name] && on.sounds) SFX[name](opts.gain);
       };
       opts.delay ? setTimeout(go, opts.delay * 1000) : go();

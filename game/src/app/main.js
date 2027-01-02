@@ -12,7 +12,7 @@ import { readScenery, scheduleScenery } from '../platform/landscape-cache.js';
 import { startLandscape } from './landscape.js';
 import { plantMeadow } from '../core/meadow.js';
 import { openGrove } from '../core/grove.js';
-import { dist, MOON_GARDEN, NEST, WAYMARKS, RADIUS, OBSTACLES, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
+import { onWalkway, dist, MOON_GARDEN, NEST, WAYMARKS, RADIUS, OBSTACLES, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, HILL, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { SIZE, along, STITCH } from '../core/songbird.js';
@@ -27,7 +27,7 @@ import { hatchlingFamily, inherit } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, hatchlingParts, frogParts, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, twigMesh, strapButtonMesh } from '../core/props.js';
+import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, pathMarkMesh, hatchlingParts, frogParts, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, twigMesh, strapButtonMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { dockInView, rodAt, rodMeshes, corkAt, REST_ARMS, ROD, BUTTON_AT } from '../core/angler.js';
 import { JOURNAL, BOND, GROWTH, CARRYING, RESTING, BRUSHING, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
@@ -175,7 +175,7 @@ function titleState() {
     $('return-sub').textContent = (garden.birth ? garden.birth.a.name + ' and ' + garden.birth.b.name + ' · ' : '') + summary(garden).text;
     $('play-sub').textContent = 'Start a fresh garden';
   }
-  if (loaded.status === 'damaged') $('play-sub').textContent = 'The saved garden could not be read. Bring back a copy from the Garden menu';
+  if (loaded.status === 'damaged') $('play-sub').textContent = 'The saved garden could not be read. Open the Toolbox, then Garden, to bring back a copy';
 }
 titleState();
 
@@ -464,6 +464,7 @@ async function begin(g) {
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
   parts.apples = Array.from({ length: 4 }, () => { const n = R.node(appleMesh(), 'prop'); n.show(false); return n; });
   parts.ring = R.node(holdRingMesh(), 'felt'); parts.ring.entity.render.castShadows = false; parts.ring.show(false); parts.ringIn = 0;
+  parts.spot = R.node(pathMarkMesh(), 'felt'); parts.spot.entity.render.castShadows = false; parts.spot.show(false);
   // the sculpted creature of the family the two charts chose (D-016, D-024), as its stage's model; if anything
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
@@ -798,7 +799,7 @@ function showMeet(e) {
 }
 
 // ---------- each frame ----------
-const input = { x: 0, y: 0 }, keys = new Set(); let dropStick = () => {};
+const input = { x: 0, y: 0 }, keys = new Set(); let dropStick = () => {}, stickHeld = false, stickAt = Infinity, stickSmall = false;
 let seenFirst; const pictured = new Promise(r => { seenFirst = r; }); pictured.then(() => { loadMark('pictured'); R.aside(); });   // the first picture is on the screen
 const pace = createPace(), timing = createTiming(), hitches = createHitches(); let peopleDrawn = [], costing = false, lastCosts = [], roomCosts = [];
 // coming back to the page isn't a slow frame
@@ -842,7 +843,7 @@ function upClose(session,start) {
     if (sent||leave) { game.frame.action=null; if (sent) game.frame.stone=null; }
     dropStick(); stamp=null; returnFrame=true;
     actionButton(sent||leave?null:game.frame.action);
-    ($('action').hidden ? $('photo-btn') || $('scene') : $('action')).focus({preventScroll:true});
+    ($('action').hidden ? $('tools-btn') : $('action')).focus({preventScroll:true});
   };
   const failed=e=>{broken[session.kind]=true;console.error(e);};
   try {
@@ -882,10 +883,12 @@ function step(dt) {
     return;
   }
   clock += dt;
-  if (HOST === 'web' && TRY?.carry) { const a = indoors ? rooms.arms : game.carrying, c = a?.c; liveDrawer?.carrying({ phase: !a ? game.player.auto?.then === 'carry' ? 'walkup' : '' : a.meet ? 'meet' : c.phase, t: c?.t, walking: c?.walking, drowse: c?.drowse, asleep: c?.asleep, auto: indoors ? !!rooms.auto : !!game.player.auto, indoors, nap: indoors && !a && !!rooms.pet.bed, away: far?.up || spot.open || photo?.on }); }
+  if (HOST === 'web' && TRY?.carry) { const a = indoors ? rooms.arms : game.carrying, c = a?.c; liveDrawer?.carrying({ phase: !a ? game.player.auto?.then === 'carry' ? 'walkup' : '' : a.meet ? 'meet' : c.phase, t: c?.t, walking: c?.walking, drowse: c?.drowse, asleep: c?.asleep, auto: indoors ? !!rooms.auto : !!game.player.auto && game.player.auto.then !== 'ground', indoors, nap: indoors && !a && !!rooms.pet.bed, away: far?.up || spot.open || photo?.on }); }
   liveDrawer?.watch(game.trial, indoors || far?.up || spot.open);
+  if (TEST_ROOM) liveDrawer?.controls?.(tried, { walking: game.player.auto?.then === 'ground', onJetty: !indoors && onWalkway(game.player.w.n), away: far?.up || spot.open || veils.some(el => !el.hidden) });
+  restStick();
   if (!document.hidden && !firstFrame) played += real;
-  if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
+  if (firstFrame) { firstFrame = false; stickAt = performance.now() + 7000; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
   else if (!document.hidden) { timing.push(real); hitches.see(real, clock, () => lately(real)); }
   if (!liveDrawer?.measuring && !far?.up && !spot.open && !document.hidden && !costing) { const fine = pace.tick(real); if (fine) { R.fine(fine); test?.resized(); } }      // struggling: a slightly softer picture, if that helps
   R.sharpen(real, !liveDrawer?.measuring && !document.hidden && !far?.up && !spot.open && !photo?.on && !test && !speed && !costing && !game.opening && veils.every(el => el.hidden));
@@ -933,6 +936,11 @@ function drawRing(f, dt) {
   const P = parts, h = !indoors && !photo?.on ? f.held : null; if (h) { if (P.ringFor !== h.id) P.ringIn = 0; P.ringFor = h.id; P.ringAt = h; } else if (!P.ringAt) return;
   P.ringIn = reduced() || photo?.on || indoors ? (h ? 1 : 0) : Math.min(1, Math.max(0, P.ringIn + (h ? dt / 0.35 : -dt / 0.2))); P.ring.show(P.ringIn > 0.01); if (P.ringIn <= 0) { P.ringAt = P.ringFor = null; return; }
   const { pos, size } = P.ringAt, n = v.norm(pos), side = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], k = size * smooth(P.ringIn); P.ring.set(v.add(pos, v.mul(n, 0.012)), basisQuat(n, tangent(side, n)), [k, 0.4, k]);
+}
+/** The small stitched mark where you've tapped to walk to (D-197): a second of it, whether or not you can hear the tap. With Reduce motion on it only comes and goes */
+function drawSpot(f) {
+  const S = parts.spot, h = !indoors && !photo?.on ? f.spot : null; S.show(!!h); if (!h) return;
+  const n = v.norm(h.pos), side = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], k = 0.24 * (reduced() ? 1 : h.size); S.set(v.add(h.pos, v.mul(n, 0.015)), basisQuat(n, tangent(side, n)), [k, 0.24, k]);
 }
 function lookBack(f, dt) {
   const root = $('game'), P = parts;
@@ -998,7 +1006,7 @@ function draw(f, dt = 1 / 60) {
   P.birdSeen = herSeen;
   if (P.button) drawButton(f.button);
   if (!away) P.telescope.set(f.telescope.pos, f.telescope.quat);
-  drawRing(f, dt);
+  drawRing(f, dt); drawSpot(f);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
   const H = f.hatchling, S = standIn(H.stage), hs = H.scale.map(x => x * S);   // a stand-in hatchling is drawn bigger for the stage it stands in for
   P.hatch.set(H.pos, H.quat, hs);
@@ -1684,7 +1692,7 @@ function card(cls, html) {
   return el;
 }
 // The speech card (D-089): src/app/speech.js. While it's up the walking controls and the bottom menu are away
-const putAway = on => { $('game').classList.toggle('talking', on); if (!on) return; dropStick(); dropOffer(); hintCard?.remove(); hideRemark(); for (const b of document.querySelectorAll('[data-view]')) b.classList.remove('on'); if (performance.now() - captionAt < 1600) { const t = $('caption').textContent; speech.wait(() => showCaption(t)); } $('caption').classList.remove('on'); };
+const putAway = on => { $('game').classList.toggle('talking', on); if (!on) return; dropStick(); dropOffer(); hintCard?.remove(); hideRemark(); showView(''); if (performance.now() - captionAt < 1600) { const t = $('caption').textContent; speech.wait(() => showCaption(t)); } $('caption').classList.remove('on'); };
 const speech = createSpeech({ size: TRY?.words || '', game: () => game, play: (voice, mood) => voice && playCall(voice, { mood }), closer: who => openCloser(who),
   closerFor: voice => voice === BIRDSONG.voice && parts.bird?.live ? 'birdsong' : voice === 'angler' && lastFrame?.angler.show && parts.angler?.live ? 'angler' : voice === 'gardener' && parts.gardener ? 'gardener' : voice === 'juniper' && parts.juniper ? 'juniper' : '',
   settle: () => handleEvents(), shown: () => putAway(true), gone: () => putAway(false) });
@@ -1919,21 +1927,45 @@ async function handOver(text) {
   return false;
 }
 
+// ---------- the toolbox (D-197) ----------
+// Everything that isn't one of the books or the door: one small tray, shut until it's asked for, and shut again once you've chosen
+const toolsOpen = () => !$('tools').hidden;
+function toolbox(open) {
+  if (open === toolsOpen()) return; const inside = $('tools').contains(document.activeElement);
+  if (open) showView(game.camera.view); $('tools').hidden = !open; $('tools-btn').setAttribute('aria-expanded', String(open)); $('game').classList.toggle('tools', open);
+  if (inside) $('tools-btn').focus({ preventScroll: true }); if (open) note('tools'); else note('shut');
+}
+function showView(view) { for (const b of document.querySelectorAll('[data-view]')) { b.classList.toggle('on', b.dataset.view === view); b.setAttribute('aria-pressed', String(b.dataset.view === view)); } }
+/** What's been tried on the Test room's checklist for this (2.22): counts, and nothing about where or when */
+const tried = {}, note = k => { if (TEST_ROOM && TRY) tried[k] = (tried[k] || 0) + 1; };
+/** Left alone for a few seconds, the circle folds down to a small one in its corner. A touch brings it back, centred under your thumb */
+function restStick() {
+  const small = !stickHeld && performance.now() - stickAt > 5000; if (small === stickSmall) return; stickSmall = small;
+  $('stick').style.transition = reduced() ? 'none' : ''; $('stick').classList.toggle('idle', small);
+}
+const handsOnStick = () => stickHeld || keys.size > 0;
+
 // ---------- input ----------
 function bindInput() {
   const stick = $('stick'), knob = $('knob'), canvas = $('scene');
-  let stickId = null; dropStick = () => { stickId = null; input.x = input.y = 0; knob.style.transform = ''; keys.clear(); };
+  let stickId = null, from = null;
+  const stickDone = () => { stickId = null; from = null; if (stickHeld) stickAt = performance.now(); stickHeld = false; input.x = input.y = 0; knob.style.transform = stick.style.translate = ''; };
+  dropStick = () => { stickDone(); keys.clear(); toolbox(false); };
   const stickMove = e => {
-    const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, max = r.width / 2;
+    const r = stick.getBoundingClientRect(), cx = from ? from[0] : r.left + r.width / 2, cy = from ? from[1] : r.top + r.height / 2, max = stick.offsetWidth / 2;
     let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy);
     if (d > max) { dx *= max / d; dy *= max / d; }
     knob.style.transform = `translate(${dx}px, ${dy}px)`;
-    input.x = dx / max; input.y = -dy / max;
+    input.x = dx / max; input.y = -dy / max; if (Math.hypot(input.x, input.y) > 0.15 && game?.player.auto?.then === 'ground') note('stick');
     if (!indoors && !moving && !test) ordinary?.steer(input.x, input.y);
   };
-  stick.addEventListener('pointerdown', e => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stickMove(e); e.preventDefault(); });
+  stick.addEventListener('pointerdown', e => {
+    stickId = e.pointerId; stickHeld = true; stick.setPointerCapture(e.pointerId);
+    if (stickSmall) { from = [e.clientX, e.clientY]; stick.style.transition = 'none'; stickSmall = false; stick.classList.remove('idle'); const r = stick.getBoundingClientRect(); stick.style.translate = `${e.clientX - r.left - r.width / 2}px ${e.clientY - r.top - r.height / 2}px`; }      // where your thumb landed is the middle, so a touch alone goes nowhere
+    stickMove(e); e.preventDefault();
+  });
   stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
-  const stickEnd = e => { if (e.pointerId !== stickId) return; stickId = null; input.x = input.y = 0; knob.style.transform = ''; };
+  const stickEnd = e => { if (e.pointerId !== stickId) return; stickDone(); toolbox(false); };
   stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
 
   // calm camera gestures (founder test, P3-04A): a 12 px dead zone, an 8% pinch threshold; a short
@@ -1991,9 +2023,12 @@ function bindInput() {
     if (id) { if (indoors) roomAct(id); else { if (id === 'door') ordinary?.tap(); game.act(id); } } };
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
     if (far && b.dataset.view === 'planet') return far.open();
-    const view = game.setView(b.dataset.view);
-    for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === view);
+    showView(game.setView(b.dataset.view));
   };
+  $('tools-btn').onclick = () => toolbox(!toolsOpen());
+  $('tools').addEventListener('click', e => { if (e.target.closest('button')) toolbox(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && toolsOpen() && veils.every(el => el.hidden)) { e.preventDefault(); e.stopImmediatePropagation(); toolbox(false); $('tools-btn').focus({ preventScroll: true }); } }, true);
+  $('pocket').addEventListener('click', e => { const b = e.target.closest('#pocket > button'); if (!b || b.id === 'tools-btn') return; note({ 'chart-btn': 'chart', 'bond-btn': 'bond', 'home-btn': 'door' }[b.id]); toolbox(false); });
   $('journal-btn').onclick = openJournal;
   $('bond-btn').onclick = openBond;
   $('home-btn').onclick = () => { if (indoors) leaveCottage(); else { ordinary?.tap(); game.act('home'); } };
@@ -2025,11 +2060,11 @@ function bindInput() {
   $('import-file').onchange = async e => { const f = e.target.files[0]; if (f) { $('import-text').value = await f.text(); checkImport(); } };
   $('import-check').onclick = checkImport;
   $('title-btn').onclick = reopen;
-  $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
+  $('results-btn').onclick = () => { $('founder').hidden = true; showResults(); };
   if (TEST_ROOM && HOST === 'web' && ordinary) {
     $('loading-report').hidden = false;
     $('loading-report').onclick = () => {
-      $('menu').hidden = true;
+      $('founder').hidden = true;
       $('copy').textContent = 'Copy results';
       $('results').querySelector('h2').textContent = 'Loading report';
       $('results').querySelector('.ask').hidden = true;
@@ -2043,21 +2078,21 @@ function bindInput() {
   $('test-btn').onclick = () => startTest();
   $('long-test').onclick = () => startTest(true);
   // for the founder's tests only: the Bond Book's pace takes evenings, so this lets the next habit show now
-  $('habit-btn').onclick = () => { $('menu').hidden = true; showHabit(); };
+  $('habit-btn').onclick = () => { $('founder').hidden = true; showHabit(); };
   // for the founder's tests only: growing up waits on every Bond Book page; this makes it sleepy now. It is for
   // good, like real growth, so the first tap asks and the second does it
   let growArmed = 0;
   $('grow-btn').onclick = () => {
     if (!growArmed) { growArmed = setTimeout(() => { growArmed = 0; $('grow-btn').textContent = 'Grow it up now'; }, 5000); $('grow-btn').textContent = 'Tap again: it grows up for good'; return; }
     clearTimeout(growArmed); growArmed = 0; $('grow-btn').textContent = 'Grow it up now';
-    $('menu').hidden = true;
+    $('founder').hidden = true;
     const name = garden.hatched?.name || 'Your hatchling';
     showHint(game.act('grow:test') ? `${name} is getting sleepy. Follow it home to its cushion by the door, and tuck it in.` : garden.hatched?.stage === 'budling' ? `${name} has already grown up.` : `${name} is already asleep by the door.`);
   };
   // for the founder: the budlings made so far, each but their own little one's once it has grown into it
   for (const fam of Object.keys(BUDLINGS)) {
     const b = document.createElement('button'); b.textContent = `See the ${fam} budling`; b.dataset.budling = fam;
-    b.onclick = () => { $('menu').hidden = true; previewBudling(fam); };
+    b.onclick = () => { $('founder').hidden = true; previewBudling(fam); };
     $('preview-row').append(b);
   }
   $('copy').onclick = async () => {
@@ -2078,11 +2113,18 @@ function rayAt(x, y) { const c = $('scene').getBoundingClientRect(), p = photo?.
 const pickAt = (x, y) => { const hit = indoors ? null : pick(rayAt(x, y), game.targets()); return hit?.id === 'player' && (!parts.player?.grips || photo?.on) ? null : hit; };
 let tapped = null;
 function tapAt(x, y) {
+  if (toolsOpen()) return toolbox(false);      // a tap outside it shuts it, and that's all it does
+  if (photo?.on) note('photo');
   if (speech.open && !photo?.state.frozen) { speech.turn(); return; }
   if (photo.tapped(x / innerWidth, y / innerHeight)) return;
   // indoors one tap walks somewhere or sits you down, and two look closely at a thing, so the first waits a moment to see if there's a second
   if (indoors) { const ray = rayAt(x, y); if (tapped) { clearTimeout(tapped); tapped = null; rooms.tapTwice(ray); return; } tapped = setTimeout(() => { tapped = null; if (!indoors || photo?.state.frozen) return; const hit = pick(ray, rooms.targets(), 0.02); if (hit) roomAct(hit.id); else rooms.tapFloor(ray); }, 300); return; }
-  const hit = pickAt(x, y); if (hit?.id === 'player') offerYou(); else if (hit) { if (hit.id === 'door') ordinary?.tap(); game.tap(hit.id); } else game.letGo();      // the ground, or the sky: the camera lets go of whoever it had
+  const hit = pickAt(x, y); if (hit?.id === 'player') offerYou(); else if (hit) { if (hit.id === 'door') ordinary?.tap(); game.tap(hit.id); } else walkThere(x, y);
+}
+/** The ground: you walk there (D-197). The sky, the water, or any time it isn't yours to walk: the camera only lets go of whoever it had */
+function walkThere(x, y) {
+  const going = game.player.auto?.then === 'ground', free = !photo?.on && !moving && !test && !far?.up && !liveDrawer?.open && !handsOnStick();
+  if (free && game.strollTo(rayAt(x, y))) note(!garden.settings.sounds && reduced() ? 'hushed' : going ? 'again' : 'walk'); else { game.letGo(); if (free) note('nowhere'); }
 }
 function openMenu() {
   writeSave();
@@ -2091,11 +2133,17 @@ function openMenu() {
   $('export-box').hidden = true; $('import-box').hidden = true; $('import-preview').innerHTML = '';
   $('keep-menu').hidden = !!TRY;
   $('births-menu').hidden = !garden.birth || !!TRY; $('birth-sync').checked = !!garden.birthSync;
+  $('menu').hidden = false;
+}
+/** The founder's own sheet, from the Test room alone */
+const founderReady = () => TEST_ROOM && !!game && !speed && !test;
+function openFounder() {
+  if (!founderReady()) return;
   $('grow-row').hidden = !garden.hatched || (garden.hatched.stage && garden.hatched.stage !== 'hatchling') || !!game.opening;
   const own = b => parts.creatureFamily === b.dataset.budling && parts.creatureStage === 'budling';
   for (const b of $('preview-row').children) b.hidden = own(b);
   $('preview-row').hidden = !garden.hatched || !garden.charts?.a || !garden.birth || !!game.opening || [...$('preview-row').children].every(own);
-  $('menu').hidden = false;
+  $('founder').hidden = false;
 }
 function checkImport() {
   const p = store.preview($('import-text').value), out = $('import-preview');
@@ -2510,6 +2558,7 @@ else if (snapshot) {
 });
 else setUpTestRoom({
   live: {
+    founder: { ready: founderReady, open: openFounder },
     runSpeed: startTest, runSwaps: HOST === 'web' ? swapTest : null,
     pilot: HOST === 'web' ? {
       sample:()=>({...R.stats(),...R.memory(),...R.stage.work(),worldTicks}),

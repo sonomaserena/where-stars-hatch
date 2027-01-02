@@ -214,6 +214,17 @@ export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
     { title: 'Last, start Getting dressed again. Under Compare, choose Start again, an older garden.', patch: {} },
   ],
 }] : [];
+// Quiet controls and walking (D-197, build plan 2.22). Both builds: it's all in the ordinary page
+FEATURES.push({
+  id: 'quiet-controls', title: 'Quiet controls and walking', tab: 'More', controls: true,
+  start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'doorstep', weather: 'dry', evening: 'pause', light: 'afternoon', clock: 'hold' }),
+  steps: [
+    { title: 'Is the garden calmer? The rest is in the Toolbox. The books and the door are still one tap.', patch: {}, place: 'doorstep', play: true },
+    { title: 'Tap to walk. Listen for one soft tap each time, and look for the small stitched star.', patch: {}, place: 'doorstep', play: true },
+    { title: 'The jetty takes you. The pond and the sky don’t.', patch: {}, place: 'dock', play: true },
+    { title: 'Photo keeps you still. Sounds off and Reduce motion are kept too.', patch: {}, place: 'doorstep', play: true },
+  ],
+});
 // Both Test room menus list only outstanding checklists; retained scenarios still support comparisons.
 export const ACTIVE_FEATURES = FEATURES.filter(f => !f.retired);
 /** Looks to put side by side while you're dressing, any time. */

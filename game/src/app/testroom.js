@@ -96,7 +96,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
     show(now ? note() : ''); room.hidden = false;
   }
   function open() {
-    go.hidden = true; choices = cleanChoices(read('localStorage', LAST) || choicesFrom(ownGarden()));
+    $('testroom-founder').hidden = !live.founder.ready(); go.hidden = true; choices = cleanChoices(read('localStorage', LAST) || choicesFrom(ownGarden()));
     $('testroom-config').hidden = true; $('testroom-welcome').hidden = false;
     room.hidden = false; show('');
   }
@@ -106,6 +106,7 @@ export function setUpTestRoom({ now, note, listen, ownGarden, beforeLeaving, ent
   $('testroom-leave').hidden = !now;
   $('testroom-start').onclick = () => launch(choices);
   $('testroom-custom').onclick = () => advanced(choices);
+  $('testroom-founder').onclick = () => { room.hidden = true; live.founder.open(); };
   let last = $('testroom-feature');
   ACTIVE_FEATURES.forEach((f, i) => {
     const b = i ? last.cloneNode() : last; if (i) { b.removeAttribute('id'); last.after(b); last = b; }

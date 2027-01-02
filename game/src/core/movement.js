@@ -1,6 +1,6 @@
 // Walking on a sphere, the follow camera and tap picking. Engine-independent.
 import { v, rotate, tangent, signedAngle } from './math.js';
-import { RADIUS, OBSTACLES, onWalkway, dist, groundRise, upright, inCottage } from './world.js';
+import { RADIUS, OBSTACLES, TREES, onWalkway, ontoDeck, dist, groundRise, upright, inCottage } from './world.js';
 
 // a walker is a unit surface point n and a facing tangent f
 export const walker = (n, f) => ({ n: v.norm(n), f: tangent(f, v.norm(n)) });
@@ -55,6 +55,27 @@ export function screenRay(pose, fovDeg, aspect, x, y) {
   const t = Math.tan(fovDeg * Math.PI / 360);
   const d = v.norm(v.add(f, v.add(v.mul(r, (x * 2 - 1) * t * aspect), v.mul(u, (1 - y * 2) * t))));
   return { o: pose.pos, d };
+}
+/** Where on the ground a finger is pointing (D-197): somewhere you can see and can stand, as a unit point. null for the sky, the water, and anything
+ *  with something in front of it. lift: how high the jetty's planks are. trees: how solid each crown is now, since one that has melted away hides nothing. */
+export function groundUnder(ray, lift, trees = []) {
+  const TOP = RADIUS + 4.5, b = v.dot(ray.o, ray.d), gap = b * b - v.dot(ray.o, ray.o) + TOP * TOP; if (gap <= 0) return null;      // the sky
+  const solid = OBSTACLES.filter(([, , , water, passable]) => !water && !passable), water = OBSTACLES.filter(o => o[3]);
+  const at = t => v.add(ray.o, v.mul(ray.d, t)), above = t => { const p = at(t), n = v.norm(p); return v.len(p) - RADIUS - (ontoDeck(n) ? lift : groundRise(n)); };
+  const crowns = TREES.filter((_, i) => (trees[i] ?? 1) > 0.5).map(t => { const c = v.sub(v.mul(t.n, RADIUS + t.crown), ray.o), along = v.dot(c, ray.d); return along > 0 && v.dot(c, c) - along * along < (t.reach * 0.85) ** 2 ? along : Infinity; });
+  let t = Math.max(0, -b - Math.sqrt(gap)); const end = -b + Math.sqrt(gap);
+  for (; t < end; t += 0.08) {
+    const high = above(t); if (high > 4) { t += Math.min(1, (high - 4) * 0.5); continue; }
+    if (high <= 0) break;
+    const p = at(t), n = v.norm(p); if (inCottage(p) || solid.some(([q, r, top]) => high < (top || 0.9) && dist(n, q) < r)) return null;      // a wall, a post or a boulder is in the way
+  }
+  if (t >= end) return null;
+  let near = Math.max(0, t - 0.08), far = t; for (let i = 0; i < 12; i++) { const m = (near + far) / 2; if (above(m) > 0) near = m; else far = m; }
+  if (crowns.some(along => along < far)) return null;
+  const seen = v.norm(at(far)), deck = ontoDeck(seen); if (deck) return deck;
+  if ([...water, ...solid].some(([q, r]) => dist(seen, q) < r)) return null;
+  const w = walker(seen, [0.3, 0.5, 0.8]); walk(w, w.f, 0);      // right up against something: the nearest place there's room for you
+  return dist(w.n, seen) < 0.4 && !solid.some(([q, r]) => dist(w.n, q) < r + 0.28) ? w.n : null;
 }
 // and the other way about: where a point falls on the screen (0..1 from the top left), or null behind the camera
 export function project(pose, fovDeg, aspect, p) {

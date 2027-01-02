@@ -155,6 +155,13 @@ export function NEARBY(trial, c) {
 }
 // What the Test room says while you carry one about (2.16): what's happening now, and what to look at
 const HELD = { bear: 'Hugged to your chest, a hand on each side.', fox: 'Round your neck, face on your left shoulder, tail behind.', bunny: 'Chin on your shoulder, watching where you’ve been.', axolotl: 'In both hands, sliding a little.' };
+/** What to look for on the Quiet controls and walking checklist (2.22). step: which one. s: how many times each thing has been tried. now: this moment */
+export function CONTROLS(step, s, now = {}) {
+  if (step === 0) return !s.tools ? 'Tap Toolbox.' : !s.shut ? 'Tap it again, or tap the garden, and it shuts.' : !s.chart ? 'Now Our chart.' : !s.bond ? 'Now Bond book.' : !s.door ? 'Now the door.' : 'That’s all of them. Come back out when you’re ready.';
+  if (step === 1) return !s.walk ? 'Tap the grass, a good way off.' : !s.again ? now.walking ? 'On your way. Tap somewhere else.' : 'You’re there. Go further, and change your mind on the way.' : !s.stick ? now.walking ? 'The new place wins. Now push the circle.' : 'Tap the grass once more, and push the circle on the way.' : 'It’s yours again. Is your little one keeping up?';
+  if (step === 2) return !s.jetty ? now.walking ? 'Off you go.' : 'Tap the far end of the planks.' : !s.nowhere ? 'Now tap the water, and the sky.' : 'No walk, no mark and no sound. Just as it should be.';
+  return !s.photo ? 'Toolbox, then Photo. Tap the grass, and you should stay put.' : !s.hushed ? 'Done, then Toolbox, then Garden. Sounds off, Reduce motion on. Tap the grass.' : 'A still mark, and no sound. That’s everything.';
+}
 /** s: { phase, t, walking, drowse, asleep, auto, indoors, nap, done }; c: the choices */
 export function CARRIED(s, c) {
   const it = 'The ' + FAMILY_NAME[c.family], home = c.carry === 'home';

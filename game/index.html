@@ -39,12 +39,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #game{position:fixed;inset:0;display:none;touch-action:none;-webkit-user-select:none;user-select:none;background:var(--sky,linear-gradient(180deg,#9fb0e0,#c3cdee 40%,#ecdfe6 70%,#fbead6))}
 #game.on{display:block}
 /* inside the cottage (D-134): the evening's own sky stays behind it, a little dimmer, so the rooms are the bright thing */
-#game.indoors #cosmos{opacity:.35}#game.indoors .views:not(.in),#game:not(.indoors) .views.in{display:none}
+#game.indoors #cosmos{opacity:.35}
 /* a barely-there darkening toward the edges, like an old lens */
 #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 74% at 50% 48%,rgba(46,28,58,0) 58%,rgba(46,28,58,.13) 88%,rgba(46,28,58,.24) 100%)}#game:is(.spot,.far-up) #vignette{display:none}
 #fade.full{opacity:1;transition:opacity .25s}#fade.warm{background:radial-gradient(ellipse 95% 75% at 50% 58%,#f7cf97,#c98560 48%,#6d4550)}
 /* going to bed (D-135): the picture to itself, and one small note at the bottom of it */
-#game.abed :is(#pocket,#stick,.pad,#cards,#photo-btn){opacity:0;visibility:hidden;pointer-events:none}
+#game.abed :is(#stick,.pad,#cards){opacity:0;visibility:hidden;pointer-events:none}
 #goodnight{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(calc(100% - 28px),350px);padding:8px 11px 9px;border-radius:18px;background:rgba(255,248,236,.93);color:var(--ink);box-shadow:0 4px 14px rgba(37,40,79,.22);z-index:3;animation:rise .5s ease-out}#goodnight[hidden]{display:none}
 #goodnight .who{font-size:16px;color:var(--rose)}#goodnight p{margin:1px 0 0;font-size:14.5px;line-height:1.3}
 #goodnight .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}#goodnight button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:13px;background:var(--paper2);color:var(--ink);font-size:13.5px;font-weight:800;line-height:1.1;font-family:inherit;box-shadow:inset 0 0 0 1.5px rgba(74,63,92,.35);touch-action:manipulation}
@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #photo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);width:min(calc(100% - 16px),460px);display:flex;flex-direction:column;gap:6px;z-index:3}#photo[hidden],#unclean[hidden]{display:none}
 #photo div{display:flex;gap:6px}#photo button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font:800 13.5px/1.1 inherit;font-family:inherit;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#photo button:is([aria-pressed=true],#adjust-btn[aria-expanded=true]){background:var(--ink);color:var(--paper2)}
 #game:not(.indoors) .snaps{display:none!important}
-#game.photo :is(#pocket,.top,#cards,#remark,#named,.views){visibility:hidden;pointer-events:none}#game.photo{--pocket:48px}#game.photo #action:is([data-id=door],[data-id="room:out"]){display:none}#game.adjusting :is(#stick,.pad){visibility:hidden;pointer-events:none}
+#game.photo :is(#pocket,.top,#cards,#remark,#named){visibility:hidden;pointer-events:none}#game.photo{--pocket:48px}#game.photo #action:is([data-id=door],[data-id="room:out"]){display:none}#game.adjusting :is(#stick,.pad){visibility:hidden;pointer-events:none}
 #look-btn{min-width:112px;min-height:48px;border:0;border-radius:17px;padding:0 18px;background:rgba(255,248,236,.92);color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#look-btn[hidden]{display:none}#look-btn[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
 #photo-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:min(100%,300px);margin:0;padding:6px 13px;border-radius:14px;background:rgba(52,54,95,.78);color:#fff8ec;font-size:14.5px;font-style:italic;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}#photo-tip.on{opacity:1}#game.photo:not(.adjusting) #photo-tip{bottom:calc(100% + 158px)}@media (max-height:480px){#game.photo:not(.adjusting) #photo-tip{bottom:calc(100% + 14px)}}
 #photo .drawer{flex-direction:column}#photo .drawer[hidden]{display:none}#photo .films button{padding:4px 3px;font-size:13px}#photo [data-film=stopmotion]{flex:0 1 86px}#photo #film-back{flex:0 0 64px}#photo .films label{flex:1;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 14px;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font-weight:800;font-size:13.5px}#photo .films input{flex:1;min-width:0;height:38px;margin:0;accent-color:var(--ink)}
@@ -81,12 +81,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #pocket small{position:absolute;top:3px;right:5px;padding:0 5px;border-radius:9px;background:#efe4fb;font-weight:800;color:#6e528e;font-size:10.5px;line-height:16px}
 #pocket small:empty{display:none}
 @media (max-width:360px){#pocket button{font-size:11.5px}}
+/* the toolbox (D-197): one small tray above the bar, shut until it's asked for. While it's open the stick and the buttons stand above it */
+#tools{position:absolute;left:-2px;right:-2px;bottom:calc(100% + 8px);display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:22px;background:rgba(255,250,240,.96);border:2px solid #d6c5ee;box-shadow:0 8px 22px rgba(51,38,66,.22)}
+#pocket #tools button{flex:1 1 54px}#pocket button:is(.on,[aria-expanded=true]){background:#e6d8f7;border-color:#8c6fb0}
+#game.indoors #tools [data-view],#game:not(.indoors) #reset-view,#game:is(.resting,.opening,.talking) #tools [data-view],#game:is(.opening,.talking,.abed) #journal-btn,#game.abed #reset-view,#game.abed #photo-btn{display:none}
+@media (max-width:759px){#game.tools:not(.talking,.abed,.opening){--pocket:152px}}
 #stick{position:absolute;left:calc(env(safe-area-inset-left) + 22px);bottom:calc(env(safe-area-inset-bottom) + var(--pocket) + 18px);width:128px;height:128px;border-radius:50%;background:rgba(255,248,236,.3);border:2px solid rgba(255,248,236,.8);touch-action:none}
+#stick.idle{transform:scale(.5);opacity:.8}#stick{transform-origin:0 100%}
 #knob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#fff8ec;box-shadow:0 2px 6px rgba(37,40,79,.35);pointer-events:none}
 .pad{position:absolute;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + var(--pocket) + 16px);display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.pad .views{display:flex;gap:8px}
-.pad .views button{min-width:72px;min-height:42px;border-radius:14px;border:0;background:rgba(255,248,236,.85);font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(37,40,79,.2)}
-.pad .views button.on{background:var(--ink);color:var(--paper2)}
 #action{min-width:150px;min-height:58px;border-radius:20px;border:0;background:var(--honey);color:#3b2f4a;font-weight:800;font-size:18px;padding:0 20px;box-shadow:0 3px 0 rgba(74,63,92,.4)}
 #action:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(74,63,92,.4)}
 /* cards rise from the bottom, between the thumbs */
@@ -129,10 +132,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media (max-height:480px){.talk{--w:min(var(--words),1.15);width:min(100%,720px);padding:8px 16px}#speech-asks{flex-direction:row;flex-wrap:wrap}#speech-line{line-height:1.35;min-height:2.7em}}
 /* the controls and other cards slip away while someone talks, and come back after */
 #stick,.pad,#pocket{transition:opacity .25s,transform .25s,visibility 0s}
-#game.resting :is(#stick,.views){opacity:0;visibility:hidden;pointer-events:none}#game.resting .dock{left:calc(env(safe-area-inset-left) + 14px);transform:none;width:min(400px,calc(100vw - 196px));bottom:calc(env(safe-area-inset-bottom) + var(--pocket) + 18px)}#game.resting #caption{align-self:flex-start;text-align:left}
+#game.resting #stick{opacity:0;visibility:hidden;pointer-events:none}#game.resting .dock{left:calc(env(safe-area-inset-left) + 14px);transform:none;width:min(400px,calc(100vw - 196px));bottom:calc(env(safe-area-inset-bottom) + var(--pocket) + 18px)}#game.resting #caption{align-self:flex-start;text-align:left}
 #game.talking :is(#stick,.pad,#pocket){opacity:0;transform:translateY(24px);visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility 0s .25s}
 #game.talking #pocket{transform:translate(-50%,24px)}
 #game.talking #cards{visibility:hidden}
+/* while somebody talks, in bed, or before the egg hatches, the bar is away, and a small toolbox in the corner still has the sound switches and the camera */
+#game:is(.talking,.abed,.opening):not(.photo,.clean,.spot,.far) #pocket{left:calc(env(safe-area-inset-left) + 10px);top:calc(env(safe-area-inset-top) + 4px);bottom:auto;transform:none;width:auto;padding:0;border:0;background:none;box-shadow:none;opacity:1;visibility:visible;pointer-events:auto;transition:none}
+#game:is(.talking,.abed,.opening) #pocket>button:not(#tools-btn){display:none}#game:is(.talking,.abed,.opening) #pocket #tools-btn{min-width:72px;box-shadow:0 2px 6px rgba(37,40,79,.2)}
+#game:is(.talking,.abed,.opening) #tools{left:0;right:auto;bottom:auto;top:calc(100% + 8px);min-width:156px}
 #game.spot #speech{visibility:hidden}
 /* a passing remark: a small stitched label beside whoever said it */
 #remark{position:absolute;left:0;top:0;max-width:min(220px,56vw);padding:6px 12px;border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;line-height:1.35;outline:1.5px dashed #d9bfae;outline-offset:-4px;box-shadow:0 3px 10px rgba(37,40,79,.25);opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
@@ -247,8 +254,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tr-msg:not(:empty){padding:5px;font-size:13px}
 #live-tests .tr-hide{width:100%;background:none;border:0;min-height:36px}
 #live-tests[aria-busy=true] :is(button,select){pointer-events:none}
-body.testing #game :is(#pocket,#stick,.pad,#cards,#caption,#photo-btn,#menu-btn,#remark,#named){visibility:hidden;pointer-events:none}
-body.testing #game #menu-btn{display:none}
+body.testing #game :is(#pocket,#stick,.pad,#cards,#caption,#remark,#named){visibility:hidden;pointer-events:none}
 @media(max-height:680px){#live-tests .tr-hide{display:none}.tr-grip{height:15px}}
 @media(max-height:480px){#live-tests{max-height:66dvh}}
 #testroom{position:fixed;z-index:30}
@@ -324,7 +330,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 #chart-list .asp td{font-size:14.5px}
 .flag{display:inline-block;font-size:12px;font-weight:800;color:var(--rose);border:1px solid var(--rose);border-radius:8px;padding:0 6px;margin-left:4px}
 /* the opening (D-021): no walking while the egg is on the path; the name written in stars */
-#game.opening #stick,#game.opening .views,#game.opening #pocket{visibility:hidden}
+#game.opening #stick{visibility:hidden}
 #named{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1.2s}
 #named.on{opacity:1}
 #named svg{width:min(88vw,520px);height:auto;filter:drop-shadow(0 0 6px rgba(255,226,170,.75))}
@@ -383,7 +389,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="testroom-welcome">
     <p class="soft">Try things as you play. Nothing in this pretend garden changes your own.</p>
     <div class="row"><button class="primary" id="testroom-feature" hidden></button></div>
-    <div class="row"><button id="testroom-start">Open live controls</button><button id="testroom-custom">Set up a garden</button></div>
+    <div class="row"><button id="testroom-start">Open live controls</button><button id="testroom-custom">Set up a garden</button><button id="testroom-founder" hidden>For the founder</button></div>
   </div>
   <div id="testroom-config" hidden>
     <label class="pick">Section<select id="testroom-section"></select></label>
@@ -413,17 +419,24 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="fade"></div>
   <div id="night" hidden aria-live="polite"><p class="name" id="night-text"></p></div>
   <div class="top">
-    <button class="pill" id="menu-btn" aria-label="Garden menu">Garden</button>
-    <button class="pill" id="testroom-btn" hidden>Test room</button>
     <span class="grow"></span>
-    <button class="pill" id="photo-btn" aria-label="Photo mode">Photo</button>
+    <button class="pill" id="testroom-btn" hidden>Test room</button>
     <span class="pill" id="fps" hidden>– fps</span>
   </div>
-  <!-- the pocket toolbar (D-033): the books and the door, always one tap away, in one place at the bottom -->
-  <nav id="pocket" aria-label="Garden books and the door">
+  <!-- the pocket toolbar (D-033, D-197): the books and the door, always one tap away, in one place at the bottom. Everything else is in the toolbox.
+       The Map goes between the Bond Book and the toolbox when it comes -->
+  <nav id="pocket" aria-label="Garden books, toolbox and door">
+    <div id="tools" role="group" aria-label="Toolbox" hidden>
+      <button id="journal-btn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3" fill="#dcebd2"/><path d="M11 4v24"/><path d="M16 20c0-5 3-8 6-9-1 4-2 7-6 9zm0 0c-1-3-3-4-5-4 1 2 2 4 5 4"/></svg><span>Journal</span></button>
+      <button id="photo-btn" aria-label="Photo mode"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 11h5l2-4h8l2 4h5v14H5z" fill="#f8d6b4"/><circle cx="16" cy="17.5" r="4.6" fill="#e4d5f6"/></svg><span>Photo</span></button>
+      <button data-view="closer" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5" fill="#eee4fc"/><path d="m20.5 20.5 7 7M14 10.5v7M10.5 14h7"/></svg><span>Closer</span></button>
+      <button data-view="planet" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="8" fill="#dcebd2"/><path d="M8.6 19.6C4.4 22.6 2.6 25 3.6 26.2c1.5 1.8 8.4-1.3 15.4-7S30.6 7.5 29.1 5.7c-1-1.2-4-.3-7.8 2"/></svg><span>Planet</span></button>
+      <button id="reset-view"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16a9 9 0 1 0 3-6.7M7 5v6h6" /><circle cx="16" cy="16" r="2.4" fill="#f8d6b4"/></svg><span>Reset view</span></button>
+      <button id="menu-btn" aria-label="Garden menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22M5 16h22M5 23h22"/><circle cx="12" cy="9" r="3" fill="#f8d6b4"/><circle cx="21" cy="16" r="3" fill="#dcebd2"/><circle cx="10" cy="23" r="3" fill="#e4d5f6"/></svg><span>Garden</span></button>
+    </div>
     <button id="chart-btn" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#eee4fc"/><circle cx="16" cy="16" r="7.5"/><path d="M16 4v4m0 16v4M4 16h4m16 0h4M8 8l2.6 2.6m10.8 10.8L24 24M24 8l-2.6 2.6M10.6 21.4 8 24"/><path d="m16 11.5 1.4 3.1 3.1 1.4-3.1 1.4-1.4 3.1-1.4-3.1-3.1-1.4 3.1-1.4z" fill="#f8d6b4"/></svg><span>Our chart</span></button>
     <button id="bond-btn" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8c-4-4-9-4-13-1v18c4-3 9-3 13 1 4-4 9-4 13-1V7c-4-3-9-3-13 1z" fill="#f8e1bf"/><path d="M16 8v18M7 11c3-1 5 0 6 1M7 15c3-1 5 0 6 1m6-4c2-1 4-2 6-1m-6 5c2-1 4-2 6-1"/><path d="M21 3v6l2-1.4L25 9V3" fill="#ef9fb8"/></svg><span>Bond book</span><small id="bond-count"></small></button>
-    <button id="journal-btn"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="3" fill="#dcebd2"/><path d="M11 4v24"/><path d="M16 20c0-5 3-8 6-9-1 4-2 7-6 9zm0 0c-1-3-3-4-5-4 1 2 2 4 5 4"/></svg><span>Journal</span></button>
+    <button id="tools-btn" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13h24v13H4z" fill="#eee4fc"/><path d="M11 13V9a2.5 2.5 0 0 1 2.5-2.5h5A2.5 2.5 0 0 1 21 9v4M4 18.5h24"/><path d="M14 16.5h4v4h-4z" fill="#f8d6b4"/></svg><span>Toolbox</span></button>
     <button id="home-btn"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 15 16 5l10 10M9 13v14h14V13" fill="#f8d6b4"/><path d="M13 27v-9a3 3 0 0 1 6 0v9" fill="#e4d5f6"/><path d="M5 27h22"/></svg><span>Go inside</span></button>
   </nav>
   <div id="named" hidden></div>
@@ -439,8 +452,6 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   </div>
   <div id="stick" aria-label="Walk: drag in this circle"><div id="knob"></div></div>
   <div class="pad">
-    <div class="views"><button data-view="closer">Closer</button><button data-view="planet">Planet</button></div>
-    <div class="views in"><button id="reset-view">Reset view</button></div>
     <button id="look-btn" aria-pressed="false" hidden>Look here</button>
     <button id="action" hidden></button>
   </div>
@@ -527,21 +538,25 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
       <div id="import-preview"></div>
     </div>
     </div>
-    <h3>For the founder</h3>
+    <div class="row"><button id="title-btn">Back to the title</button><button class="primary" data-close>Close</button></div>
+  </div></div>
+
+  <!-- for the founder's tests only (D-197): reached from the Test room, never from the garden's own buttons -->
+  <div class="veil" id="founder" hidden><div class="sheet" role="dialog" aria-label="For the founder">
+    <h2 class="name">For the founder</h2>
     <div class="row"><button id="results-btn">Results and questions</button><button id="test-btn">Run the two-minute test</button></div>
-    <button id="loading-report" hidden>Loading report</button>
-    <button id="long-test" hidden>Long speed test · Nest, Gardener and Juniper</button>
+    <div class="row"><button id="loading-report" hidden>Loading report</button><button id="long-test" hidden>Long speed test · Nest, Gardener and Juniper</button></div>
     <p class="soft" id="speed-note"></p>
     <div class="row" id="habit-row" hidden><button id="habit-btn">Show me a habit now</button></div>
     <div class="row" id="grow-row" hidden><button id="grow-btn">Grow it up now</button></div>
     <div class="row" id="preview-row" hidden></div>
-    <div class="row"><button id="title-btn">Back to the title</button><button class="primary" data-close>Close</button></div>
+    <div class="row"><button class="primary" data-close>Close</button></div>
   </div></div>
 
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>In the Garden menu, under For the founder, tap “See the fox budling”. It’s the first budling with a model of its own, wearing your little one’s colours. Turn it round and look at its face. Does it look like the fox you met at hatching, only grown, and is it still soft enough to love?</li>
+      <li>In the Test room, under For the founder, tap “See the fox budling”. It’s the first budling with a model of its own, wearing your little one’s colours. Turn it round and look at its face. Does it look like the fox you met at hatching, only grown, and is it still soft enough to love?</li>
       <li>Its tail is a long brush with a cream point now, like the concept sheet’s. Does that feel right to you, or too much tail?</li>
       <li>When you’re happy to let your own little one grow up (it’s for good), tap “Grow it up now” twice in the same menu, follow it home and tuck it in. When it wakes, does the morning feel like a real moment, and can you see both buds?</li>
     </ol></div>

@@ -364,14 +364,14 @@ export const HATCHLING = {
 };
 
 export const HINTS = {
-  start: 'The lantern down by the pond is lit. Walk over the rise to find it.',
+  start: 'The lantern down by the pond is lit, over the rise. Tap the grass to walk there, or push the circle.',
   move: 'Drag in the circle to walk. Push further to jog.',
   tap: 'Tap people and things to say hello.',
   sit: 'There’s room on the bench. Sitting lets the evening go by.',
   home: 'When you’re ready, the cottage door takes you in for the night.',
   hill: 'A lamp has come on up the hill, along the path past the pond. Somebody is setting up a telescope.',
   orchard: 'The path home runs through the orchard. Give a tree a shake, or take an apple from the basket.',
-  bond: 'Your Bond Book keeps what you learn about your hatchling. It’s up at the top, any time.',
+  bond: 'Your Bond Book keeps what you learn about your hatchling. It’s down by the door, any time.',
   sleepy: 'Your hatchling is sleepy. Follow it home. It knows the way.',
   budling: 'Your budling can carry things now. Try giving it an apple from the orchard.',
 };

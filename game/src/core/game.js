@@ -25,7 +25,7 @@ import { buildEgg } from './egg.js';
 import { createCarry, inArms, reachOf, GENTLE } from './carrying.js';
 import { createBrushing, mannerOf } from './brushing.js';
 import { createRest, lieBeside, PATCH } from './resting.js';
-import { walker, walk, turnToward, toward, cameraPose, inTheWay } from './movement.js';
+import { walker, walk, turnToward, toward, cameraPose, inTheWay, groundUnder } from './movement.js';
 import { everyday } from './lens.js';
 import { HOLD, STEADY, SEAT, hidden, clearTurn, holdPose, seated, seatPose } from './hold.js';
 import { treesInTheWay, stepFades } from './foliage.js';
@@ -708,9 +708,24 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     const bench = at(D.bench.x, D.bench.z), ends = [at(D.bench.x - 1.6, D.bench.z + 1), at(D.bench.x + 1.6, D.bench.z + 1)]; let last = player.w.n;
     return route.flatMap(p => { const way = dist(p, bench) < 1.3 ? [...ends].sort((a, b) => dist(a, last) - dist(b, last)) : [p]; last = way.at(-1); return way; });
   }
+  /** Can you walk straight from one to the other? */
+  function openWay(n, q, ok = () => true) { for (let k = 1, m = Math.ceil(dist(n, q) / 0.12); k < m; k++) { const p = v.norm(v.lerp(n, q, k / m)), w = walker(p, player.w.f); walk(w, w.f, 0); if (dist(w.n, p) > 0.03 || !ok(p)) return false; } return true; }
+  // ---------- a tap on the ground (D-197) ----------
+  // It's the walk you take to a bench or a friend, with nobody at the end of it. The stick, a new place or anything else you do takes over at once
+  let spot = null; const strolling = () => player.auto?.then === 'ground', SPOT = { on: 0.12, stay: 0.6, off: 0.3 };
+  const canStroll = () => !opening && !onCard && !rest && !planting && !nestVisit.on && !brushing && player.mode === 'free' && !player.perch && !cam.tripod && cam.view !== 'planet' && !(carry && (carry.c.phase !== 'held' || carry.turn || carry.meet));
+  /** ray: where the finger pointed. Gives the place you've set off for, or null if that isn't somewhere to walk to */
+  function strollTo(ray) {
+    if (!canStroll()) return null; const n = groundUnder(ray, JETTY_LIFT, frame.trees); if (!n || dist(n, player.w.n) < 0.3) return null;
+    letGo(); if (strolling() && dist(n, player.auto.point) < 0.25) return n;      // that's where you're going already
+    walkTo(n, 'ground', 0.16); spot = { n, t: 0 }; emit('sound', { name: 'path' }); return n;
+  }
+  function stepSpot(dt) { if (spot && ((spot.t += dt) > SPOT.on + SPOT.stay + SPOT.off || player.auto?.point !== spot.n)) spot = null; }
+  /** The stitched mark where you're going: it opens, stays a moment and closes. With Reduce Motion on, main.js only shows it and puts it away */
+  const spotMark = () => spot && !cam.tripod ? { pos: surface(spot.n, groundLift(spot.n)), size: smooth(Math.min(1, spot.t / SPOT.on, (SPOT.on + SPOT.stay + SPOT.off - spot.t) / SPOT.off)) } : null;
   /** The way round whatever's between here and there, looked for a foot at a time. Empty if there isn't one */
-  function roundIt(from, to) {
-    if (dist(from, to) > 11) to = ahead(from, toward(walker(from, player.w.f), to), 9);      // as far as anybody would look
+  function roundIt(from, to, most = 11) {
+    if (dist(from, to) > most) to = ahead(from, toward(walker(from, player.w.f), to), most - 2);      // as far as anybody would look
     const folk = [gardener, juniper].map(r => r.at()?.n).filter(Boolean), apart = n => folk.every(q => dist(n, q) > 0.75);      // round people as well
     const mid = v.norm(v.add(from, to)), f = tangent(v.sub(to, from), mid), x = v.cross(mid, f), long = dist(from, to), CELL = 0.24, N = Math.ceil((long / 2 + 2.4) / CELL), S = N * 2 + 1;
     const spot = i => ahead(ahead(mid, f, (Math.floor(i / S) - N) * CELL), x, (i % S - N) * CELL), all = Array.from({ length: S * S }, (_, i) => spot(i)), free = new Int8Array(S * S), open = i => free[i] ||= (w => (walk(w, w.f, 0), dist(w.n, all[i]) < 0.02 && apart(all[i]) ? 1 : -1))(walker(all[i], f));
@@ -719,12 +734,12 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     const came = new Int32Array(S * S).fill(-1), cost = new Float32Array(S * S).fill(Infinity), queue = [a]; cost[a] = 0;
     for (let q = 0; q < queue.length; q++) { const i = queue[q], cx = i % S, cz = Math.floor(i / S); for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const X = cx + dx, Z = cz + dz, j = Z * S + X; if (X < 0 || Z < 0 || X >= S || Z >= S || open(j) < 0 || dx && dz && (open(cz * S + X) < 0 || open(Z * S + cx) < 0)) continue; const c = cost[i] + Math.hypot(dx, dz); if (c < cost[j] - 1e-4) { cost[j] = c; came[j] = i; queue.push(j); } } }
     if (came[z] < 0) return []; const way = []; for (let i = z; i !== a; i = came[i]) way.unshift(all[i]);
-    const clear = (n, q) => { for (let k = 1, m = Math.ceil(dist(n, q) / 0.12); k < m; k++) { const p = v.norm(v.lerp(n, q, k / m)), w = walker(p, f); walk(w, w.f, 0); if (dist(w.n, p) > 0.03 || !apart(p)) return false; } return true; };
+    const clear = (n, q) => openWay(n, q, apart);
     const corners = []; let here = way[0]; if (here) corners.push(here); for (let k = 1; k < way.length; k++) if (k === way.length - 1 || !clear(here, way[k + 1])) { corners.push(way[k]); here = way[k]; } return corners;
   }
   function homeNow(route = []) { const left = [...route]; while (left.length > 1 && dist(player.w.n, left[0]) < 0.45) left.shift(); const next = left.shift(); if (next) player.auto = { point: next, then: 'carryhome', arrive: left.length ? 0.4 : 0.3, route: left }; else walkTo(DOORWAY, 'inside', 0.5); }
   function carryAction() {
-    if (carry.c.phase !== 'held' || carry.turn || player.auto) return null; if (carry.c.asleep && rooms.open) return { id: 'carry:home', label: CARRYING.buttons.home };
+    if (carry.c.phase !== 'held' || carry.turn || player.auto && !strolling()) return null; if (carry.c.asleep && rooms.open) return { id: 'carry:home', label: CARRYING.buttons.home };
     if ((near(COTTAGE_DOOR, 1.5) || near(DOORWAY, 0.9)) && rooms.open) return { id: 'door', label: 'Go inside' }; return { id: 'carry:down', label: CARRYING.buttons.down };
   }
   // what you can still do with your arms full: read a sign, talk to anybody, go in. Anything else, and it says why not
@@ -1022,7 +1037,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     return player.mode === 'sitting' ? list.filter(t => t.id !== (player.perch ? 'gardenbench' : 'bench')) : list;
   }
   function tap(id) {
-    games?.stop();
+    games?.stop(); if (strolling()) player.auto = null;
     if (planting || nestVisit.on) return;
     if (id === 'beds') {
       bed = bed ? bed - 1 : latestBed(garden.seeds); row = null;
@@ -1128,7 +1143,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     if (rest) return rest.c.phase === 'up' ? null : { id: 'rest:up', label: RESTING.buttons.up };
     if (carry) return carryAction();
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
-    if (player.auto) return null;
+    if (player.auto && !strolling()) return null;      // on the way somewhere. Just walking, you can stop for whatever you pass
     if (!angler.gone && near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
     if (player.mode === 'free' && !orchard.held && near(M.n, 3.65) && canPlant() && !near(benchEnd(nearEnd()), 0.85)) return { id: 'plant', label: 'Plant a seed' };
     if (byGardener(1.9) && gardener.free) return { id: 'gardener', label: 'Talk' };
@@ -1143,7 +1158,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
   }
   function act(id) {
     if (id?.startsWith('play:')) return games?.respond(id);
-    games?.stop();
+    games?.stop(); if (strolling()) player.auto = null;
     if (id === 'nest:out') return nestVisit.leave();
     if (planting || nestVisit.on) return;
     if (id === 'rest:down') return lieDown();
@@ -1306,7 +1321,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     // ---- player movement ----
     let ix = onCard ? 0 : input.x || 0, iy = onCard ? 0 : input.y || 0;
     let mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
-    if (mag > 0.15 && player.auto) player.auto = null;
+    if (mag > 0.15 && player.auto || input.photo && strolling()) player.auto = null;      // the stick takes over, and nobody wanders off while you're choosing a picture
     if (mag > 0.15 && settled()) { lookRound(); push.x -= ix * SEAT.stick[0] * dt; push.y -= iy * SEAT.stick[1] * dt; }      // sitting down, the stick turns the view
     if (rest && mag > 0.15) getUp();
     if (carry?.meet && mag > 0.15) putBack();      // you've walked off: it was only coming to be picked up
@@ -1335,6 +1350,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
           const foot = at(D.jetty.x, D.jetty.from + 0.5), entry = at(D.jetty.x, D.jetty.from - 0.25);
           const on = onWalkway(player.w.n), there = onWalkway(a.point);
           a.way = on === there ? [] : on ? [entry, foot] : [foot, entry];
+          if (a.then === 'ground') { const from = on && !there ? foot : player.w.n, to = there && !on ? foot : a.point, round = on && there || openWay(from, to) ? [] : roundIt(from, to, 20); a.way = on ? [...a.way, ...round] : [...round, ...a.way]; }      // round the house, not into it
         }
         while (a.way.length && dist(player.w.n, a.way[0]) < 0.22) { a.way.shift(); a.best = Infinity; a.stall = 0; a.veer = 0; }
         const goal = a.way[0] || a.point, gd = dist(player.w.n, goal);
@@ -1343,7 +1359,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
         else if ((a.stall = (a.stall || 0) + dt) > 0.4 && !(a.veer > 0) && !careful) { a.veer = carry ? 1.9 : 0.9; a.side = a.side ? -a.side : 1; }
         dir = toward(player.w, goal);
         if (a.veer > 0) { a.veer -= dt; dir = rotate(dir, player.w.n, 1.2 * a.side); if (a.veer <= 0) { a.stall = 0; a.best = gd; a.tries = (a.tries || 0) + 1; } }
-        if (carry?.home && (a.tries > 0 || a.stall > 1) && (a.found || 0) < 4) { a.found = (a.found || 0) + 1; const way = roundIt(player.w.n, a.point); if (way.length) { a.way = way; a.best = Infinity; a.stall = a.veer = a.tries = 0; } }      // something big in the way home
+        if ((carry?.home || a.then === 'ground') && (a.tries > 0 || a.stall > 1) && (a.found || 0) < 4) { a.found = (a.found || 0) + 1; const way = roundIt(player.w.n, a.point); if (way.length) { a.way = way; a.best = Infinity; a.stall = a.veer = a.tries = 0; } }      // something big in the way home
         if (a.tries > 6 || a.stall > 2.5) player.auto = null; // truly blocked: stop rather than push forever
         mag = d > 2.5 ? 1 : 0.7;
       }
@@ -1369,6 +1385,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       if (player.gait === 'Jog') setPlayerClip('Jog', Math.max(0.5, player.speed / JOG_SPEED));
       else setPlayerClip('Walk', WALK_RATE * Math.max(0.5, player.speed / WALK_SPEED));
     } else if (player.mode === 'free') { player.speed = 0; cam.walked = 0; player.gait = 'Walk'; if (visit.time >= (player.waveUntil || 0)) setPlayerClip('Idle'); }
+    stepSpot(dt);
     if (!visit.beenOut && dist(player.w.n, COTTAGE_DOOR) > 6) visit.beenOut = true;
     const lift = groundLift(player.w.n);
     if (!player.perch && !planting && !nestVisit.on) player.lift += (lift - player.lift) * Math.min(1, dt * 12);
@@ -2013,7 +2030,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
       h.visitT += dt; h.speed = 0; h.hop = 0; h.lift = 0;
       turnToward(h.w, toward(h.w, chair), dt * 4);
       if (h.visitT > 4.5) { caption(BIRDSONG_LOOK.done); h.mode = 'follow'; }
-      if (!player.auto && player.speed > 0.5) h.mode = 'follow';
+      if ((!player.auto || strolling()) && player.speed > 0.5) h.mode = 'follow';
       return;
     }
     // its favourite spot (D-030): linger near it and it trots over and settles there for a while
@@ -2264,7 +2281,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     frame.nest = { moment: nestVisit.moment || (heldNest && heldNest !== 'invite' ? (birdsong.home || !MOMENTS[heldNest]?.home ? heldNest : 'out') : birdsong.home || 'out'), strands: strandsOf(garden) };
     frame.button = button.frame(); frame.button.show = frame.birdsong.show;
     frame.orchard = orchard.frame(); frame.player.holding = orchard.held ? 'apple' : null;
-    frame.held = ring();
+    frame.held = ring(); frame.spot = spotMark();
     frame.action = games?.action() || action();
     frame.hour = visit.hour;
   }
@@ -2333,7 +2350,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     resetFollow() { outing = null; },
     /** The Test room's comparison (makeTrial in together.js), or null. hold: its panel is open over the little one, so the count waits */
     get trial() { return trial; }, holdTrial(on) { trialHeld = on; },
-    update, tap, act, targets, events, garden, flowerBed,
+    update, tap, act, strollTo, targets, events, garden, flowerBed,
     get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; }, get gardener() { return gardener; }, get juniper() { return juniper; },
     get visit() { return visit; },

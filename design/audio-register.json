@@ -248,6 +248,16 @@
       "source": "Original quiet felt piano/soft strings; approved D-183 direction, pending budget and audition",
       "requirement": "required",
       "status": "pending-verification"
+    },
+    {
+      "id": "AUD-025",
+      "name": "Soft wooden tap",
+      "category": "sfx",
+      "action": "produce",
+      "context": "Once for each outdoor place you tap to walk to (D-197)",
+      "source": "ElevenLabs sound effects; no real-world source (D-057)",
+      "requirement": "required",
+      "status": "pending-verification"
     }
   ]
 }

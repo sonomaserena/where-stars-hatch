@@ -1,6 +1,6 @@
 # Recorded sound for the game
 
-Real field recordings, prepared in the private Sound Conservatory and packed into the hosted build by `game/build.mjs`, which checks each file against the SHA-256 below (D-057, D-058). The single-page test build leaves them out for room; the game stays quiet without them.
+Real field recordings, prepared in the private Sound Conservatory and packed into the hosted build by `game/build.mjs`, which checks each file against the SHA-256 below (D-057, D-058). The single-page test build leaves them out for room, except the soft wooden tap; the game stays quiet without them.
 
 ## hearth-src036-v1.m4a (AUD-012, the hearth)
 
@@ -32,3 +32,13 @@ Not field recordings: made with ElevenLabs on December 26, 2026 (D-141), and app
 | `far-mumble-0-v1.m4a` | AUD-022 | `EjMVvaqWHE3tEI5TWdSP`. SHA-256 `2cc0a9021bbf07cd3cd7c66b8f153fe68aee1543c29d0e6dc81541d94741962f` |
 | `far-mumble-1-v1.m4a` | AUD-022 | `npAVEJGjhORyPcd8tbKK`. SHA-256 `8389aad5ab276044789111e58a119e54ded7b3a6f8a7692b81a056a9375459d7` |
 | `far-mumble-2-v1.m4a` | AUD-022 | `ZhAjOSuJbWZyWfHxefwS`. SHA-256 `53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996` |
+
+## path-tap-v1.m4a (AUD-025, tap to walk)
+
+- **What it is:** one soft wooden note, for the place you've tapped to walk to (D-197). 0.46 s, mono, AAC-LC, 44.1 kHz, 4,843 bytes. In both builds.
+- **SHA-256:** `c417b4ba8f6cbe07e124a0b0d2f2c3c444e77c7cd09590f6dcd99c4d85d7358f`
+- **Source:** original, made with ElevenLabs `eleven_text_to_sound_v3` on January 2, 2027 from Serena's included credits. Generation `IrgC7bpGEiPTDgGBnxnU`, 0.8 s, prompt influence 0.5. The take as it came is `path-tap-v1-source.mp3`, SHA-256 `cc6dc173903591214ac06b96a2294b990a7512fec55eae0185683bd3cc9ac5c2`.
+- **Prompt:** "A single soft kalimba-like wooden tock, one small wood block touched with a felt mallet, mid-high pitch, with a tiny sparkling celesta overtone that fades within half a second. Clean studio close-up, game interface sound, one hit at the very start, then silence."
+- **Why this one:** chosen from eight takes by measurement, not by ear. It's an A, a note of the garden's own scale, starts cleanest of its four, and has nothing under 200 Hz for a phone to lose. Serena's ear decides.
+- **Encoding:** `ffmpeg -i path-tap-v1-source.mp3 -af "atrim=start=0.009,asetpts=PTS-STARTPTS,afade=t=in:d=0.002,atrim=0:0.46,afade=t=out:st=0.22:d=0.24:curve=qsin,volume=0.5dB" -ac 1 -ar 44100 -c:a aac -b:a 64k -movflags +faststart -map_metadata -1 -fflags +bitexact -flags:a +bitexact path-tap-v1.m4a`
+- **In the game:** gain 0.3 (`CUES` in `audio.js`), about as loud as the tap on a door. It follows the Sounds switch.

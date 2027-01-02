@@ -292,6 +292,12 @@ export function onWalkway(n) {
   const fr = DOCK.frame, d = v.sub(v.mul(n, RADIUS), fr.o), x = v.dot(d, fr.r), z = v.dot(d, fr.f), J = DOCK.jetty;
   return Math.abs(x - J.x) < J.halfWidth - 0.12 && z < J.from + 0.25 && z > J.to + 0.12 && v.dot(n, fr.u) > 0.9;
 }
+/** The planks as you see them, out to their edges. A finger there means the jetty, so this gives the nearest place on it you can stand, or null. */
+export function ontoDeck(n) {
+  const fr = DOCK.frame, d = v.sub(v.mul(n, RADIUS), fr.o), x = v.dot(d, fr.r), z = v.dot(d, fr.f), J = DOCK.jetty, side = J.halfWidth - 0.16;
+  if (Math.abs(x - J.x) > J.halfWidth || z > J.from + 0.25 || z < J.to || v.dot(n, fr.u) < 0.9) return null;
+  return DOCK.at(J.x + Math.max(-side, Math.min(side, x - J.x)), Math.max(J.to + 0.2, Math.min(J.from + 0.2, z)));
+}
 export const DECOR_COUNTS = {};
 
 // The old Mitten Spruce with the nightcap (D-121), on the last stretch of path home from the orchard. Its hollow looks out over the

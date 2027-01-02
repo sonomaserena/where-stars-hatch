@@ -160,6 +160,13 @@ export function rugMesh() {
   return mb.finish();
 }
 
+// Where you've tapped to walk to (D-197): eight cream stitches round a small star, as if somebody had marked the place with a needle
+export function pathMarkMesh() {
+  const mb = new MeshBuilder(), cream = hex('#fff1d2'), gold = hex('#f3c667');
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); ellipsoid(mb, { o: [c, 0, s], r: [-s, 0, c], u: [0, 1, 0], f: [c, 0, s] }, [0, 0.05, 0], [0.24, 0.08, 0.1], cream, 8); }
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); ellipsoid(mb, { o: [c * 0.22, 0, s * 0.22], r: [c, 0, s], u: [0, 1, 0], f: [-s, 0, c] }, [0, 0.05, 0], [0.22, 0.07, 0.085], gold, 8); }
+  return mb.finish();
+}
 // The ring under whoever the camera has hold of (D-089): running stitch in thick gold wool, as if somebody had sewn round their feet. One metre
 // across the middle of it from side to side is two of its own units, so it's set to the size of whoever's standing in it
 export function holdRingMesh(stitches = 18) {

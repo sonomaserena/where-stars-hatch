@@ -4,6 +4,28 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.22 — Quiet controls and walking
+
+**To try · built January 2, 2027.** From main `597b5c01` on `claude/gifted-cori-wqkkx1` ([D-197](../design/decisions.md#d-197--quiet-controls-and-walking)). Not yet deployed.
+
+**What it does.** The bar holds Our chart, Bond book, **Toolbox** and the door. The Toolbox opens a small tray: Journal, Photo, Closer, Planet and Garden (Reset view in place of the two views indoors). Choosing something, tapping the garden, letting go of the circle or Escape shuts it. While somebody talks, in bed, or before the egg hatches, the bar is away and a small Toolbox in the top corner keeps the sound switches and the camera. Left alone for five seconds the walking circle folds to half its size; a touch brings it back centred under your thumb, so a touch alone goes nowhere.
+
+*Tapping the ground.* A tap on grass or planks you can see walks you there. A new place replaces the old one; the circle, the keys, opening Photo or tapping somebody ends it. The sky, water, anything solid and anything hidden behind something do nothing but let go of whoever the camera had. Buttons for what you pass still appear. It works with your little one in your arms.
+
+**How.** `groundUnder` in `movement.js` finds the place. `strollTo` in `game.js` sends the existing `player.auto` walker there with `then: 'ground'`; `roundIt` plans the way round the cottage and the pond. `walkThere` in `main.js` is the last thing a tap can mean, after people and things. `frame.spot` and `pathMarkMesh` are the mark. `CUES` in `audio.js` has the sound ([provenance](../assets/audio/README.md)). Nothing is saved.
+
+**Founder tools** have their own sheet: Test room → **For the founder**, or More → **For the founder** in the live controls. Builds made for players have neither.
+
+**Checklist.** Test room → **Test quiet controls and walking**: four checks. The card follows what you've done, with **Again** and **Next check**.
+
+**Turning it off.** Make `canStroll` in `game.js` return false and the ground does nothing, as before.
+
+**Verification.** All 1,003 tests pass (21 new). In desktop Chromium with software drawing, hosted page: closed and open at 390 × 844, 320 × 568 and 844 × 390, no clipped names, nothing overlapping, every target at least 44 px; tap, change of mind, circle, sky, drag, pinch, Photo, Sounds off with Reduce motion, Escape and its focus. The single page opens into the same checklist. No page errors. Single page 15,332,319 bytes, 1,444,897 spare.
+
+**Limits.** Nobody has heard the tap yet: it was chosen by measurement, so Serena's ear is its audition. The game has a Sounds switch and no volume slider, so volume is the phone's own. Not checked: an iPhone, VoiceOver, text enlarged by the browser. ElevenLabs: 20 included credits, no overage.
+
+**Lessons.** Aim a test tap with the game's own picking before calling a miss a fault: most misses were the fox, sitting where the tap landed. Map where taps land in each starting place before choosing one for a checklist. Software drawing can turn a scripted tap into a long press, so send both halves at once.
+
 ## 2.15 — Time together
 
 **Done · accepted January 2, 2027 (Pacific).** Built from main `a4d1151` on `claude/festive-thompson-lndus9`, privately deployed at `331376af` (build `game-e11338e9d6`; [deployment run 53283357689](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53283357689) passed test/build and the access gate). Serena completed Test time together on iPhone Safari: “The checklist worked successfully and I approve. I’m satisfied that it was able to make new poses and movements as well”. She particularly enjoyed the new poses and reactions. Integrated with her acceptance. Petting, admiring, carrying, sitting and bedtime are untouched. The models, outfits, hairstyles and gaits are as they were: no new art, clips or spending.
