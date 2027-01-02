@@ -1941,7 +1941,7 @@ In the game, a Budling leaves the ground only in one short hop that clears what 
 
 ## D-204 · Which games come up close
 
-**January 2, 2027. Working decision in 2.21 B, open to Serena's review.** D-181 asks for the close stage only where touching the thing itself makes the moment better. Going through the remaining garden games:
+**January 2, 2027. Made while building 2.21 B, set out for Serena with the build, which she accepted the same day.** D-181 asks for the close stage only where touching the thing itself makes the moment better. Going through the remaining garden games:
 
 - **Copycat comes up close.** It is all about two bodies and two faces, and outdoors your own back hides most of it. Up close you touch your own doll to turn it, and you can see the little one get it wrong, look worried, try again and look pleased. Outdoors it ends facing away from you; up close it then turns on round to show you its face.
 - **Hide and seek stays outdoors.** The game is which tree, and whether you look the right way. On a rug there is nowhere to hide and nothing to find.

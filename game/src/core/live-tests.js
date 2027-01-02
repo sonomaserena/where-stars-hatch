@@ -8,7 +8,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
   // game: played with the little card that follows along (test-drawer.js), not with the panel open
-  id:'copycat',title:'Copycat',tab:'Animals',game:'copy',
+  id:'copycat',title:'Copycat',tab:'Animals',retired:true,game:'copy',
   start:cleanChoices({...walkingPairs[0],place:'dock',evening:'first',weather:'dry',light:'afternoon',clock:'hold',pebble:'close',closeGame:'copy'}),
   steps:[
     {title:'Tap Play Copycat, then tap yourself to turn round. Your little one gets it wrong. Turn again. Do you see it look pleased?',patch:{pebble:'close'},play:true},

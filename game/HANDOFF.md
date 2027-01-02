@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.21 B — Copycat
 
-**To try · January 2, 2027.** Built on main `5795ecc5`, on branch `claude/zen-einstein-c02yt7`. Serena has not looked at it yet. Nothing here reopens Pebble, which stays accepted.
+**Done · accepted January 2, 2027.** Serena was asked to try Test copycat on her iPhone in the private build at `32b7768f`, and replied: “I approve didn't do the optional report because I didn't feel like it make it approved”. Checkpoint B is accepted and 2.21 is closed. Her reply did not name the animals she played. She chose to skip the optional speed report, so there are no iPhone timings for Copycat; that is a known gap, not outstanding work for her. Only the checklist is retired. The scenario, comparisons, live card, replay and Measure stay. Built on main `5795ecc5`. Nothing here reopens Pebble.
 
 **What it does.** When the little one comes over to copy you, the button says **Play Copycat**. The garden gives way to the felt rug with the two of you on it. Tap yourself, or slide across yourself the way you want to go, and your doll turns with your finger. The little one stops short, looks back worried and waits for as long as you like. Turn again, and it gets it right, comes round to face you and looks pleased. Back to garden works throughout. Before you turn, leaving is the same as ignoring it outdoors; an interruption puts the invitation back. Once you've turned, any way out ends the game once, with its usual rest before the next.
 
@@ -16,7 +16,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Staying outdoors:** Hide and seek, Tall step and the pond, with reasons in [D-204](../design/decisions.md#d-204--which-games-come-up-close).
 
-**Try it.** Test room → **Test copycat**. Three checks, then an optional fourth: Measure plays 23 rounds by itself in about three minutes (3.2 on the test's clock) and gives one report to copy. Permanent comparisons are in Animals: which close game, and Garden, Close or Natural.
+**Try it again.** Test room → Animals: choose Copycat as the close game, then Garden, Close or Natural. Measure both routes is beside them. It plays 23 rounds by itself in about three minutes (3.2 on the test's clock) and gives one report to copy. The retired checklist had three checks and that as an optional fourth.
 
 **Verification.** All 893 tests passed in one direct run (21 new). They cover all eight animals and ages, with and without Reduce Motion, against the outdoor game frame by frame; waiting without a limit; leaving, interruption and stale invitations; framing on seven screen shapes; and the whole measuring run. Afterwards only the Copy results button moved to a line of its own, and the five affected test files were run again. In desktop Chromium with software drawing: Bunny Hatchling by touch and slide, Bear Budling at night and Fox Budling in landscape by keyboard, Axolotl Budling with Reduce Motion, a Bear Hatchling interrupted mid-turn, leaving early, Next animal, Next check, starting and cancelling Measure, and Pebble again. You came back to exactly the same spot each time. The little one's walk afterwards matches the outdoor game's. Nothing unrelated was drawn while playing. The close picture took 51–55 draws, against Pebble's 10 or so, because your whole doll is in it.
 
@@ -24,7 +24,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ### Build learning
 
-- **Choice:** the doll is about 1.3 times the little one's height on the rug, as in the accepted rug play, not the garden's 2.7. At the true size the little one's face would be tiny. Budlings keep the same proportion. **Next use:** any activity with both of you on the stage; check with Serena.
+- **Choice:** the doll is about 1.3 times the little one's height on the rug, as in the accepted rug play, not the garden's 2.7. At the true size the little one's face would be tiny. Budlings keep the same proportion. Accepted with the build. **Next use:** any activity with both of you on the stage.
 - **Choice:** after its correct turn the little one comes round to face you. Keeping strictly to the outdoor ending hid its happiest face. **Next use:** in a close scene, make sure the last beat is a face you can see.
 - **Choice:** run the measuring tool against the real rules on a pretend clock. It caught a wrong estimate (seven minutes, really three) before it reached Serena. **Next use:** any timed Test room run.
 
