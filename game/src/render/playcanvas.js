@@ -49,7 +49,7 @@ const SHADE = 0.62;      // how dark the shade on the land is: 0 is none, 1 is a
 export function createRenderer(canvas, { lost } = {}) {
   const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
   const trial = textureTrial(app, HOST === 'web');
-  let grainReady, decoderStarted = false, held = false;
+  let grainReady, decoderStarted = false, held = false, exclusive=null;
   app.maxDeltaTime = 0.25;
   // New shaders are made off to one side where the browser can, so the walk doesn't stop for them (D-135). Whatever needs one shows when it's
   // ready, a few frames later. Not before the first picture, which should have everything in it
@@ -57,7 +57,7 @@ export function createRenderer(canvas, { lost } = {}) {
   // Give incoming hair the same blocking first draw as the player at startup.
   const foreground = new WeakSet();
   device.setShader = shader => {
-    const background = aside && !foreground.has(shader);
+    const background = aside && !exclusive && !foreground.has(shader);
     if (shader.ready || shader.failed) making.done(shader);
     else if (background) making.add(shader);
     useShader(shader, background);
@@ -213,6 +213,11 @@ export function createRenderer(canvas, { lost } = {}) {
   // its shadows are of the house and whoever's in it, and nothing else. They used to take in every tree in the garden (Serena's phone, December 25, 2026)
   { const [x, y, z] = COTTAGE_FRAME.o.map((q, i) => q + 2.4 * COTTAGE_FRAME.u[i]); roomKey.light.shadowBounds = new BoundingBox(new Vec3(x, y, z), new Vec3(4.5, 4.5, 4.5)); }
   roomKey.setEulerAngles(46, -34, 0); roomKey.enabled = false; app.root.addChild(roomKey);
+  let dollSteps=0, submissions=0, unrelated=0;
+  if (HOST==='web') app.scene.on('prerender:layer',(_,layer)=>{
+    submissions++;
+    if (exclusive && layer!==stageLayer) unrelated++;
+  });
   let stamp = null, base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
   const felt = feltStudio(app, camera), lens = lensStudio({ RenderPassShaderQuad, ShaderUtils, RenderTarget, Texture, SEMANTIC_POSITION, PIXELFORMAT_RGBA8, PIXELFORMAT_DEPTH, FILTER_LINEAR, FILTER_NEAREST, ADDRESS_CLAMP_TO_EDGE }, app, camera, straight), level = new Vec2(), corner = new Vec3(), bone = new Mat4();
@@ -446,8 +451,8 @@ export function createRenderer(canvas, { lost } = {}) {
       const skin = feltSkin(app, e, { tone, camera, fibres: Math.round(FIBRES * fur), baked, hats: hat ? [hat] : [], rose });
       let cold = null;      // the Angler's winter things, if it's winter and they fit
       if (HOST === 'web' && winter) { let things; try { things = await loadAsset('container', winter, 'model/gltf-binary', name + ' winter.glb'); cold = wintry(app, e, things.resource, { wool, grain: weave, skin, material, durations }); } catch (error) { console.error(error); if (things) release(things); } }
-      if (hair) app.on('update', dt => { passed += dt; });
-      app.on('prerender', () => { if (!holder.enabled) return; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); cold?.place(); doll.outfit?.()?.patch?.step(light); });
+      if (hair) app.on('update', dt => { if (!exclusive) passed += dt; });
+      app.on('prerender', () => { if (exclusive || !holder.enabled) return; dollSteps++; swing?.(passed, calm()); passed = 0; const light = felt.at(e.getPosition()); skin.light(light); skin.step(); cold?.place(); doll.outfit?.()?.patch?.step(light); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] }); alsoShades(layer);
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft, name, layer, holder }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       let shades = [];      // light shapes for their shadow (D-171), once somebody hands them over
@@ -522,10 +527,11 @@ export function createRenderer(canvas, { lost } = {}) {
       let warming = false; doll.whole = () => !warming; const show = doll.show; doll.show = on => show(on || warming);
       // (four seconds at the most, and then they come on whatever's missing)
       doll.warm = () => {
+        if (exclusive) return exclusive.after.push(doll.warm);
         const left = e.findComponents('render').flatMap(r => r.meshInstances).filter(mi => mi.visible), ink = [...new Set(left.map(mi => mi.material))].map(m => [m, m.redWrite, m.greenWrite, m.blueWrite, m.alphaWrite, m.depthWrite]);
         const inked = on => { for (const [m, r, g, b, a, d] of ink) { m.redWrite = on && r; m.greenWrite = on && g; m.blueWrite = on && b; m.alphaWrite = on && a; m.depthWrite = on && d; } }; inked(false);
         warming = true; doll.show(true);
-        warmResident(app, camera.camera.camera, left, allMade, () => { inked(true); warming = false; });
+        warmResident(app, camera.camera.camera, left, allMade, () => { inked(true); warming = false; },()=>!!exclusive);
       };
       // a spot measured from her head bone, and which way her face is turned: where Button stands
       const crownAt = new Vec3(); doll.crown = p => { const h = e.findByName('Head').getWorldTransform(), q = h.transformPoint(crownAt.set(p[0], p[1], p[2])), d = h.transformVector(new Vec3(0, 0, 1)); return { pos: [q.x, q.y, q.z], ahead: [d.x, d.y, d.z] }; };
@@ -583,7 +589,7 @@ export function createRenderer(canvas, { lost } = {}) {
       };
     },
     // fov: the lens, 50 unless somebody says. shift: how far off the middle of the screen the picture's own middle sits, without bending it
-    setCamera(p, t, up, fov = FOV, shift = null) { const c = camera.camera; if (c.fov !== fov) c.fov = fov; if (shift || level.x || level.y) c.projectionOffset = level.set(shift ? -shift[0] : 0, shift ? -shift[1] : 0); camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); if (base === worldLayers) { meadow.look(); grove.look(); } },      // indoors, which grass and trees are in view is nobody's business (D-140)
+    setCamera(p, t, up, fov = FOV, shift = null) { const c = camera.camera; if (c.fov !== fov) c.fov = fov; if (shift || level.x || level.y) c.projectionOffset = level.set(shift ? -shift[0] : 0, shift ? -shift[1] : 0); camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); if (!exclusive && base === worldLayers) { meadow.look(); grove.look(); } },      // indoors, which grass and trees are in view is nobody's business (D-140)
     /** A little of the sky between you and what's far off (D-138), so it falls back and what's near you stands out. sky: the colour low down. k: 0 none */
     air(sky, k) { const g = app.scene.fog; if (sky) g.color.fromString(sky); g.end = k > 0.02 ? AIR.start + (AIR.end - AIR.start) / k : 9999; },
     /** The shade under the doll's feet, wherever they are. show: false when they're lying down */
@@ -603,6 +609,54 @@ export function createRenderer(canvas, { lost } = {}) {
     },
     // stage mode: draw only the stage layer, lit by its own lights and a soft ambient
     stage: {
+      ...(HOST === 'web' ? {
+        whenFree(fn) { if (exclusive) exclusive.after.push(fn); else fn(); },
+        borrow(handles, defer) {
+          if (exclusive || staged) throw Error('Stage occupied');
+          const allowed = new Set([camera,stageKey,stageFill,...handles.map(h=>h.entity)]);
+          const ambient=app.scene.ambientLight.clone(), lens=camera.camera, fov=lens.fov, shift=level.clone();
+          const after=[], hidden=new Map(), saved=[];
+          function filter(node) {
+            if (allowed.has(node)) return;
+            if (!hidden.has(node)) hidden.set(node,node.enabled);
+            node.enabled=false;
+          }
+          function arrivals() {
+            for (const {holder,back} of residents) { filter(holder); filter(back); }
+          }
+          defer(()=>{
+            exclusive=null;
+            app.off('prerender',arrivals);
+            this.show(false);
+            app.scene.ambientLight=ambient;
+            lens.fov=fov; lens.projectionOffset=level.copy(shift);
+            for (const [node,p,q,s,on] of saved) {
+              node.setLocalPosition(p); node.setLocalRotation(q); node.setLocalScale(s); node.enabled=on;
+            }
+            for (const [node,on] of hidden) node.enabled=on;
+            for (const resume of after) queueMicrotask(resume);
+          });
+          exclusive={after};
+          for (const node of allowed) node.forEach(n=>saved.push([n,n.getLocalPosition().clone(),n.getLocalRotation().clone(),n.getLocalScale().clone(),n.enabled]));
+          for (const node of app.root.children) {
+            if (node.light || node.findComponent?.('anim') || node.findComponents?.('render')?.some(r=>r.layers.includes(stageLayer.id))) filter(node);
+          }
+          arrivals(); app.on('prerender',arrivals);
+          for (const handle of handles) {
+            for (const r of handle.entity.findComponents('render')) {
+              if (r.layers.includes(stageLayer.id)) continue;
+              const layers=r.layers.slice(),cast=r.castShadows;
+              defer(()=>{r.layers=layers;r.castShadows=cast;});
+              r.layers=[stageLayer.id];
+            }
+          }
+        },
+        work() {
+          return {dollSteps,submissions,unrelated, layers:camera.camera.layers.length, shadows:app.stats.drawCalls.shadow,
+            shadowUpdates:app.stats.frame.shadowMapUpdates, roots:app.root.children.length};
+        }
+      } : {}),
+
       add(node) { for (const r of node.entity.findComponents('render')) r.layers = [stageLayer.id]; },   // on the stage only
       include(handle) { onStage(handle.entity); },                                                        // in the world and on the stage
       show(on, light = 'day') {
@@ -622,6 +676,7 @@ export function createRenderer(canvas, { lost } = {}) {
       show(on) { base = on ? [roomLayer.id] : worldLayers; if (!staged) camera.camera.layers = base; roomKey.enabled = on && !staged; sun.enabled = landSun.enabled = !on && !staged; },
       /** Draws the rooms once where nobody can see, a postage stamp of them, so everything they need is on its way before the door opens */
       rehearse(shape, set) {
+        if (exclusive) return;
         const was = { layers: camera.camera.layers, base, target: camera.camera.renderTarget, pos: camera.getPosition().clone(), rot: camera.getRotation().clone(), ambient: app.scene.ambientLight.clone() };
         stamp ||= (t => new RenderTarget({ colorBuffer: t, depth: true }))(new Texture(device, { width: 32, height: 32, format: PIXELFORMAT_RGBA8, mipmaps: false }));
         this.show(true); camera.camera.renderTarget = stamp; camera.setPosition(...shape.pos); camera.lookAt(new Vec3(...shape.target), new Vec3(...shape.up)); set(true); app.render();

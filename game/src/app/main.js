@@ -1,5 +1,7 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
+import { activityStage } from './activity-stage.js';
+import { pebblePlay } from './pebble-play.js';
 import { impression } from '../render/pond.js';
 import { introductions } from './introductions.js';
 import { glance } from './stills.js';
@@ -368,7 +370,7 @@ async function begin(g) {
   loadMark('groveWait');
   const planted = await Promise.race([groveReady, new Promise(r => setTimeout(r, 5000, 'late'))]), plantTrees = l => { const plain = trees; trees = R.plantGrove(openGrove(l[0]), haloMesh()); spent(l); plain?.remove(); applyGardenDecor(); game?.frame.trees.forEach((k, i) => trees.fade(i, k)); mark('treesPlanted'); }, sorry = err => { console.error(err); errors.push('The trees: ' + (err.message || err)); };
   if (planted && planted !== 'late') try { plantTrees(planted); } catch (err) { trees = null; sorry(err); }
-  if (!trees) { trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)), decor.bushes); if (planted === 'late') groveReady.then(b => b && plantTrees(b)).catch(sorry); }
+  if (!trees) { trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)), decor.bushes); if (planted === 'late') groveReady.then(b => b && (HOST==='web'?R.stage.whenFree(()=>plantTrees(b)):plantTrees(b))).catch(sorry); }
   mark('worldReady');
   say('Waking everyone up…', 80);
   parts.telescope = R.node(telescopeMesh(), 'prop');
@@ -791,8 +793,53 @@ document.addEventListener('visibilitychange', () => { stamp = 0; });
 const lately = real => { const now = performance.now(), near = Object.entries(T).filter(([, t]) => t > now - real * 1000 - 2500).map(([k]) => k), at = lastFrame?.player.pos; return [indoors ? 'indoors' : far?.up ? 'far away' : at ? Math.round(Math.acos(Math.min(1, v.dot(v.norm(at), PLACES.hill))) * RADIUS) + ' m from the hill' : 'opening', ...near, ...R.recentBuilds(now - real * 1000 - 100)].join(', '); };
  let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
 let test = null, lastTest = null, lastFar = null, lastRooms = [], lastMemory = [], farShapes = 0, far = null, savePending = 0;
+// Emergency rollback is local to the hosted dispatch. The original outdoor rule remains live.
+const CLOSE_PEBBLE = HOST==='web';
+let activity, offer, broken=false, clearGestures, returnFrame=false, worldTicks=0;
+const available=()=>!indoors && !moving && !spot.open && !far?.up && !test && !document.hidden &&
+  !photo?.on && !photo?.state.busy && !photo?.state.frozen && !game.tripod && !liveDrawer?.open &&
+  !game.opening && veils.every(n=>n.hidden) && !$('game').matches('.talking,.clean,.spot,.far-up');
+function joinPebble(token) {
+  if (!available() || activity || !token || token!==game.pebble.offer()) return;
+  const session=game.pebble.claim(token);
+  if (!session) return;
+  const P=parts, prior=spot.dark, background=$('game').style.getPropertyValue('--spotbg');
+  clearGestures(); dropStick(); spot.open=true;
+  const restore=(sent,leave)=>{
+    activity=null; spot.open=false; spot.dark=prior;
+    $('game').style.setProperty('--spotbg',background);
+    // Felt uses shader matrices and lighting as well as entity transforms.
+    try { P.restoreCreature?.(); } catch(e) { failed(e); }
+    if (sent) P.playStone.show(false);
+    if (sent||leave) { game.frame.action=null; if (sent) game.frame.stone=null; }
+    dropStick(); stamp=null; returnFrame=true;
+    actionButton(sent||leave?null:game.frame.action);
+    ($('action').hidden ? $('photo-btn') || $('scene') : $('action')).focus({preventScroll:true});
+  };
+  const failed=e=>{broken=true;console.error(e);};
+  try {
+    const play=pebblePlay(P,R,SPOT.at,game.frame.hatchling,standIn(game.stage),drawBuds,reduced());
+    const mounted=activityStage({session,renderer:R,play,still:reduced(),restore,failed,
+      backdrop:()=>hangCloth((lastFrame?.sky?.stars??0)>.5?'night':'day')});
+    if (mounted.phase!=='idle') activity=mounted;
+  } catch(e) { session.finish();failed(e);restore(); }
+}
+function pebbleState() {
+  return {phase:activity?.phase || game.pebble.phase, offer:!!game.pebble.offer(), broken,
+    face:activity?.face || game.frame.hatchling?.feeling, away:!activity&&!available()};
+}
 function step(dt) {
   const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
+  if (HOST === 'web' && game?.pebble) {
+    if (TRY?.pebble) liveDrawer?.pebble?.(pebbleState());
+    if (activity) {
+      timing.push(real);
+      if (savePending) {savePending=0;writeSave();}
+      activity.tick(Math.min(.1,real)); return;
+    }
+    if (returnFrame) {returnFrame=false;stamp=null;return;}
+    if (TRY?.pebble && game.pebble.phase && (liveDrawer?.open || document.hidden)) return;
+  }
   if (HOST === 'web' && photo?.state.frozen) {
     const delta = Math.min(.08, real), f = photo.state.drawn;
     const base = indoors ? rooms.reframe(delta,R.aspect) : game.reframe(delta);
@@ -806,8 +853,8 @@ function step(dt) {
   if (!document.hidden && !firstFrame) played += real;
   if (firstFrame) { firstFrame = false; mark('firstFrame'); requestAnimationFrame(() => setTimeout(seenFirst, 60)); }
   else if (!document.hidden) { timing.push(real); hitches.see(real, clock, () => lately(real)); }
-  if (!far?.up && !spot.open && !document.hidden && !costing) { const fine = pace.tick(real); if (fine) { R.fine(fine); test?.resized(); } }      // struggling: a slightly softer picture, if that helps
-  R.sharpen(real, !document.hidden && !far?.up && !spot.open && !photo?.on && !test && !speed && !costing && !game.opening && veils.every(el => el.hidden));
+  if (!liveDrawer?.measuring && !far?.up && !spot.open && !document.hidden && !costing) { const fine = pace.tick(real); if (fine) { R.fine(fine); test?.resized(); } }      // struggling: a slightly softer picture, if that helps
+  R.sharpen(real, !liveDrawer?.measuring && !document.hidden && !far?.up && !spot.open && !photo?.on && !test && !speed && !costing && !game.opening && veils.every(el => el.hidden));
   fpsAcc.push(real);
   if (clock - fpsShown > 0.5) { $('fps').textContent = Math.round(fpsAcc.length / fpsAcc.reduce((a, b) => a + b, 0)) + ' fps'; fpsAcc = []; fpsShown = clock; }
 
@@ -824,7 +871,7 @@ function step(dt) {
   const shot = HOST === 'web' && photo?.state;
   const framed = !!(shot && (shot.picked || shot.lock || shot.focus || shot.look || shot.gazing || shot.busy || shot.tripod));
   if (TRY) game.holdTrial(!liveDrawer || liveDrawer.open);
-  let left = dt, f, marks = false, trees = false; do { f = game.update(Math.min(left, 0.09), inp, framed, moving); marks ||= !!f.marksChanged; trees ||= !!f.treesChanged; left -= 0.09; } while (left > 0.001); if (marks) f.marksChanged = true; if (trees) f.treesChanged = true;      // a slow frame is still the time it took (D-135)
+  let left = dt, f, marks = false, trees = false; do { worldTicks++; f = game.update(Math.min(left, 0.09), inp, framed, moving); marks ||= !!f.marksChanged; trees ||= !!f.treesChanged; left -= 0.09; } while (left > 0.001); if (marks) f.marksChanged = true; if (trees) f.treesChanged = true;      // a slow frame is still the time it took (D-135)
   lastFrame = f;
   if (HOST === 'web') lookBack(f, dt);
   draw(f, dt);
@@ -886,8 +933,8 @@ function draw(f, dt = 1 / 60) {
       const {n,spin}=f.stone, stone=P.playStone ??= R.node(pebbleMesh(0.23),'prop');
       const roll=quatAxis([1,0,0],spin);
       P.stoneAt=[v.mul(n,RADIUS+0.045*Math.abs(Math.sin(spin))),quatMul(basisQuat(n,tangent(f.player.pos,n)),roll)];
-      stone.set(...P.stoneAt);
-    } else if (P.playStone) { P.playStone.entity.destroy(); P.playStone.material.destroy(); P.playStone=null; }
+      stone.show(true); stone.set(...P.stoneAt);
+    } else if (P.playStone) { P.playStone.show(false); }
   }
   P.player.set(f.player.pos, f.player.quat);
   const inThere = !!f.player.hidden; if (inThere || P.playerIn) P.player.show(!inThere); P.playerIn = inThere; P.player.marmalade?.(!!f.player.marmalade);      // in the Nest, with the door shut
@@ -930,6 +977,14 @@ function draw(f, dt = 1 / 60) {
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
     const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep || H.dozing, hurry: H.hurry, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, paw: H.paw, lounge: H.lounge, pounce: H.pounce, swish: H.swish, ...(HOST === 'web' ? { carry: H.carry, peek: H.peek, flare: H.flare, nod: H.nod, tall: H.tall, spring: H.spring, twitch: H.twitch, rise: H.rise } : {}), expression: H.feeling || undefined, ...chosen(H.t), ...(wading ? { paddle: H.t, moving: false, asleep: false, carry: 0, nod: null } : {}) });
+    if (HOST==='web' && f.stone) {
+      const c=P.creature, pos=H.pos.slice(), q=(P.creatureBones.planted?H.level:H.quat).slice();
+      P.restoreCreature=()=>{
+        if (P.creature!==c) return;
+        c.pose(pose.turns,[P.creatureBones.chest,pose.chest],pose);
+        c.set(pos,q,hs);
+      };
+    }
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
@@ -1001,6 +1056,10 @@ function skyCss(s) {
 }
 let lastAction = '';
 function actionButton(a) {
+  if (HOST === 'web') {
+    offer=CLOSE_PEBBLE && a?.id==='play:roll' && !broken && TRY?.pebble!=='garden' && parts.creature && parts.playStone && parts.rug && available() && game.pebble.offer();
+    if (offer) a={...a,label:'Play with the pebble'};
+  }
   const key = a ? a.id + a.label : '';
   if (key === lastAction) return; lastAction = key;
   $('action').hidden = !a;
@@ -1819,6 +1878,11 @@ function bindInput() {
   // calm camera gestures (founder test, P3-04A): a 12 px dead zone, an 8% pinch threshold; a short
   // touch that barely moves is a tap on whatever is under the finger
   const touches = new Map(); let pinch = null, holdTimer = 0;
+  clearGestures=()=>{
+    clearTimeout(holdTimer);clearTimeout(tapped);tapped=null;
+    for (const id of touches.keys()) if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    touches.clear(); pinch=null;
+  };
   const DEAD = 12, TURN = 0.0045, TILT = 0.003, SLOWER = 0.72;      // with nobody held and nowhere to sit, it turns less for the same finger (D-089)
   canvas.addEventListener('pointerdown', e => {
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), live: false, tap: touches.size === 0, left: e.pointerType === 'touch' && e.clientX < innerWidth / 2 });      // indoors the left thumb walks and the right one looks
@@ -1858,7 +1922,12 @@ function bindInput() {
   addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
   addEventListener('blur', () => keys.clear());
 
-  $('action').onclick = () => { const id = $('action').dataset.id; if (id) { if (indoors) roomAct(id); else { if (id === 'door') ordinary?.tap(); game.act(id); } } };
+  $('action').onclick = () => { const id = $('action').dataset.id;
+    if (HOST === 'web' && id==='play:roll') {
+      if (offer) return joinPebble(offer);
+      if (!available() || !game.pebble.offer()) return;
+    }
+    if (id) { if (indoors) roomAct(id); else { if (id === 'door') ordinary?.tap(); game.act(id); } } };
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
     if (far && b.dataset.view === 'planet') return far.open();
     const view = game.setView(b.dataset.view);
@@ -2288,6 +2357,7 @@ async function lightShadows() {
     who.shaded = all; who.shadeFits = false;
     try {
       const shadows = await Promise.all([own, hair, clothes].map(k => k && fetchFile(k + '-shade')));
+      if (activity) await new Promise(resolve=>R.stage.whenFree(resolve));
       if (who.shaded !== all) continue; // another haircut or change of clothes arrived during the download
       if (!who.shadeWith(...shadows)) throw new Error(own + ' has no light shadow that fits.');
       who.shadeFits = true;
@@ -2300,6 +2370,7 @@ async function lightShadows() {
 // a face with nothing chosen for it is left the way she was made
 const plainFace = c => c.brow === 'arched' && c.freckles === 'none' && c.beautyMark === 'none';
 async function applyTrial(next, place, gameName) {
+  activity?.close();
   if (!TRY || !game.rehearse || spot.open || far?.up || moving) throw new Error('Come back to the garden first.');
   const changes = Object.keys(next).filter(k => next[k] !== TRY[k]);
   let message = '';
@@ -2376,6 +2447,13 @@ else if (snapshot) {
 else setUpTestRoom({
   live: {
     runSpeed: startTest, runSwaps: HOST === 'web' ? swapTest : null,
+    pilot: HOST === 'web' ? {
+      sample:()=>({...R.stats(),...R.memory(),...R.stage.work(),worldTicks}),
+      settings:()=>({build:BUILD_ID,ua:navigator.userAgent,viewport:[innerWidth,innerHeight,devicePixelRatio],reduced:reduced(),...Object.fromEntries(['family','age','weather','clock','light','season'].map(k=>[k,TRY[k]]))}),
+      start:route=>{TRY.pebble=route;return game.tryGame('stone');},
+      join:()=>joinPebble(game.pebble.offer()), send:()=>activity?activity.send():game.act('play:roll'),
+      cancel:()=>{activity?.close();game.stopGame();}
+    } : null,
     camera: testLens, speed: rate => R.playback(rate), apply: applyTrial,
     ready(drawer) { liveDrawer = drawer; testLens.bind($('scene')); },
   },

@@ -47,7 +47,7 @@ export function preparePlayer(app, holder, body, foreground) {
 // Residents warm two more pieces each frame, with colour and depth writes
 // disabled. Once a ready forward shader has had a draw, leave that piece out
 // of subsequent camera passes. Other passes still see the uncullable piece.
-export function warmResident(app, camera, pieces, allMade, finish) {
+export function warmResident(app, camera, pieces, allMade, finish, paused=()=>false) {
   const restore = [];
   let next = 0, shown;
   for (const mi of pieces) {
@@ -64,6 +64,7 @@ export function warmResident(app, camera, pieces, allMade, finish) {
     };
   }
   function more() {
+    if (paused()) return;
     const end = Math.min(next + 2, pieces.length);
     while (next < end) pieces[next++].visible = true;
     if (next < pieces.length) return;

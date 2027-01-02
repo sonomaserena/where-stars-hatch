@@ -1,3 +1,4 @@
+import { measurePebble } from './pebble-measure.js';
 import { NEARBY, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
@@ -28,7 +29,7 @@ const choose = (label, options, value, change) => {
 const row = (...children) => { const r = el('div', '', 'tr-row'); r.append(...children); return r; };
 const title = k => CHOICES[k][0];
 
-export function testDrawer({ now, apply, camera, speed, remember, pref, advanced, launch, note, leave, runSpeed, runSwaps }) {
+export function testDrawer({ now, apply, pilot, camera, speed, remember, pref, advanced, launch, note, leave, runSpeed, runSwaps }) {
   const panel = el('section'), toggle = document.getElementById('testroom-btn');
   panel.id = 'live-tests'; panel.setAttribute('aria-label', 'Test room'); panel.hidden = true;
   document.body.append(panel);
@@ -56,18 +57,60 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   // Walking together B: what the little one is up to and what to look for, with the panel out of the way. Nothing counts down while the panel is open.
   const card = HOST === 'web' && el('section'), says = el('p'), todo = el('p', '', 'todo');
   let shown = '';
-  const again = patch => { stop(); lens('Play'); change({ pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
+  const again = patch => { if(now.pebble && !Object.hasOwn(patch||{},'pause')) return replay(patch); stop(); lens('Play'); change({ pebble:"", pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
   const nextPair = () => { const { family, age } = walkingPairs[(walkingPairs.findIndex(p => p.family === now.family && p.age === now.age) + 1) % walkingPairs.length]; again({ family, age }); };
   const onward = btn('Next check', () => guide(step+1));
+  const keys = el('div');
   if (card) {
     card.id = 'nearby-test'; card.hidden = true; card.setAttribute('aria-label', 'What to look for'); says.setAttribute('role', 'status');
-    const style = el('style', `#nearby-test{position:fixed;z-index:17;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),420px);padding:8px 10px;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px #24163838;font-size:14px;line-height:1.25}#nearby-test[hidden]{display:none}#nearby-test p{margin:0 0 6px}#nearby-test p:empty{display:none}#nearby-test [role=status]{font-weight:800}#nearby-test div{display:flex;gap:6px}#nearby-test button{flex:1;min-height:44px;padding:2px 6px;border:1px solid var(--line);border-radius:13px;background:var(--paper2);color:inherit;font:inherit;font-weight:800}`);
-    const keys = el('div'); keys.append(btn('Again', () => again()), btn('Next animal', nextPair), onward);
+    const style = el('style', `#nearby-test{position:fixed;z-index:17;top:calc(env(safe-area-inset-top) + 58px);left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),420px);padding:8px 10px;background:var(--paper);color:var(--ink);border-radius:16px;box-shadow:0 4px 18px #24163838;font-size:14px;line-height:1.25}#nearby-test[hidden]{display:none}#nearby-test p{margin:0 0 6px}#nearby-test p:empty{display:none}#nearby-test [role=status]{font-weight:800}#nearby-test div{display:flex;gap:6px}#nearby-test button{flex:1;min-height:44px;padding:2px 6px;border:1px solid var(--line);border-radius:13px;background:var(--paper2);color:inherit;font:inherit;font-weight:800}#nearby-test [hidden]{display:none!important}#nearby-test.stage{top:calc(env(safe-area-inset-top) + 6px);left:6px;transform:none;width:calc(100% - 190px);max-width:290px;pointer-events:none}#nearby-test.stage div,#nearby-test.stage .todo{display:none}#nearby-test.stage button{pointer-events:auto}@media(orientation:landscape){#nearby-test:not(.stage){left:6px;transform:none;width:32%;top:56px}}`);
+    keys.append(btn('Again', () => again()), btn('Next animal', nextPair), onward);
     card.append(todo, says, keys); document.head.append(style); document.body.append(card);
+  }
+  let run, result, lastPhase='', status='', savedRoute;
+  const cancel=btn('Cancel',()=>run?.stop('Cancelled'));
+  const measure=btn('Measure both routes',()=>{
+    if (busy || run) return;
+    savedRoute=now.pebble;
+    hide();
+    change({pause:'',pebble:'garden',move:'',pose:'',mood:'',clock:'hold'},'dock',()=>{
+      run=measurePebble(pilot,text=>{says.textContent=text;},report=>{
+        result=JSON.stringify(report,(k,v)=>typeof v==='number'?+v.toFixed(3):v);
+        run=null;now.pebble=savedRoute;cancel.hidden=true;keys.hidden=false;show();
+      });
+      keys.hidden=true;cancel.hidden=false;todo.textContent='Keep the garden in view.';
+    });
+  });
+  function replay(patch={}) {
+    stop();hide();lastPhase=status='';
+    const route=patch.pebble||now.pebble;
+    change({pause:'',move:'',pose:'',mood:'',...patch},'dock',hide,route==='natural'?null:'stone');
+  }
+  function pebble(state) {
+    if (!now.pebble && !run) return;
+    const {phase,offer,away}=state, close=['entering','ready','replying'].includes(phase);
+    const hideCard=!run && (away || !panel.hidden);
+    if(card.hidden!==hideCard) card.hidden=hideCard;
+    card.classList.toggle('stage',close);
+    if (run) { run.tick(state); return; }
+    const guided=step>=0 && feature.id==='pebble';
+    if (lastPhase && !phase) status=['return','replying','shy'].includes(lastPhase)?'Back in the garden. Walk or try Photo.':'Stopped. Stand still and try Again.';
+    const line=busy?'Getting the next one ready…':offer?(now.pebble==='garden'||state.broken?'Roll it back, or wait for a shy smile.':'Tap Play with the pebble.'):
+      ({entering:'Getting ready…',ready:'Tap or slide the pebble.',replying:state.face==='delighted'?'A delighted smile.':'Watch the little face.',shy:'A shy smile.',return:'Watch it roll back.',lift:'Picking it up.',bring:'Carrying it over.',lower:'Putting it down.',nose:'A little nudge.',roll:'Here it comes.'})[phase] ||
+      (phase?'Walking to the pebble.':now.pebble==='natural'?'Natural play. An offer may come in its own time.':status||'Tap Again for a new offer.');
+    lastPhase=phase;
+    if (says.textContent!==line) says.textContent=shown=line;
+    const instruction=guided&&!close?feature.steps[step].title:'';
+    if (todo.textContent!==instruction) todo.textContent=instruction;
+    onward.hidden=!guided||!feature.steps[step+1];
+  }
+  if (pilot) {
+    cancel.hidden=true;card.append(cancel);
+    for (const type of ['pagehide','visibilitychange']) addEventListener(type,()=>{if(document.hidden||type==='pagehide')run?.stop('Interrupted');});
   }
   /** Every frame: trial is where the comparison has got to (makeTrial in together.js), or null. away: indoors or looking closer */
   function watch(trial, away) {
-    if (!card) return;
+    if (!card || now.pebble || run) return;
     const off = !trial || away || !panel.hidden, text = off ? '' : busy ? 'Getting the next one ready…' : NEARBY(trial, now);
     if (card.hidden !== off) card.hidden = off;
     if (!text || text === shown) return;
@@ -77,7 +120,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   }
   const message = text => { msg.textContent = text || ''; };
   async function change(patch, place, done, game) {
-    if (busy) return;
+    if (busy || run) return;
     const settled = settle({ ...now, ...patch, ...(place ? { place } : {}) });
     if (needsRestart(now, settled.choices)) { stop(); advanced(settled.choices, Object.keys(patch)[0]); return; }
     busy = true; panel.setAttribute('aria-busy', 'true');
@@ -87,7 +130,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
       message(info || settled.note);
       done?.();
       persist();
-    } catch (err) { stop(); message(err.message); }
+    } catch (err) { stop(); message(err.message); if (patch.pebble) show(); }
     finally { busy = false; panel.removeAttribute('aria-busy'); if (!panel.hidden) render(); }
   }
   function spin(k) {
@@ -112,6 +155,7 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     stop(); pace(1); shown = '';
     const check = feature.steps[i];
     if (!check) { step = -1; message(''); persist(); render(); return; }
+    if(feature.id==="pebble"){step=i;return replay(check.patch);}
     change(check.patch, check.place, () => {
       tab = feature.tab; step = i; lens(check.view || 'Play');
       if (check.play) hide();
@@ -149,6 +193,17 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
     } else if (tab === 'Animals') {
       if (!['hatchling','budling'].includes(now.age)) panel.append(btn('Choose a new age', () => advanced(now, 'age')));
       else {
+        if (pilot && gamesFor(now).some(([key])=>key==='stone')) {
+          panel.append(row(choose('Pebble',CHOICES.pebble[1],now.pebble,pebble=>{
+            step=-1;if(pebble) replay({pebble});else change({pebble});
+          }),measure));
+          if(result) {
+            const box=el('textarea'); box.readOnly=true;box.value=result;box.setAttribute('aria-label','Pebble results');
+            panel.append(row(el('strong',JSON.parse(result).reason),btn('Copy results',async()=>{
+              box.select();try{await navigator.clipboard.writeText(result);message('Copied.');}catch{message('Select the report and copy it.');}
+            }),box));
+          }
+        }
         const keys = ['family', 'mood', 'move', ...LOOKS];
         panel.append(row(choose('Change', keys.map(k => [k, title(k)]), detail, k => { detail = k; stop(); render(); }),
           btn(cycle ? 'Stop' : 'Cycle animals', () => spin('family'), !!cycle)),
@@ -165,12 +220,12 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
           })));
         if (HOST === 'web' && now.age === 'hatchling') {
           panel.append(row(el('strong','Rug play'), choose('Rug play', CHOICES.rug[1], now.rug, rug => {
-            stop(); lens('Play'); change({rug, mood:'', move:'', pose:''}, 'cottage', hide);
+            stop(); lens('Play'); change({pebble:'',rug, mood:'', move:'', pose:''}, 'cottage', hide);
           })));
         }
         if (HOST === 'web' && gamesFor(now).length) {
           panel.append(row(choose('Garden game', [['','Garden games'],...gamesFor(now)], '', key => {
-            if (key) { stop(); change({mood:'',move:'',pose:''}, 'dock', hide, key); }
+            if (key) { stop(); change({pebble:key==='stone'?'garden':'',pause:'',mood:'',move:'',pose:''}, 'dock', hide, key); }
           })));
         }
       }
@@ -219,10 +274,11 @@ export function testDrawer({ now, apply, camera, speed, remember, pref, advanced
   else if (pref.open && tab === 'You') lens(now.hands ? 'Hand' : 'Body');
   else if (pref.open && tab === 'Animals') lens('Animal');
   message(note());
-  if (pref.open || step >= 0 && !feature.steps[step].patch?.pause) show();      // a comparison to watch starts with nothing over it
+  if (step>=0 && feature.id==="pebble") replay();
+  else if (pref.open || step >= 0 && !feature.steps[step].patch?.pause) show();      // a comparison to watch starts with nothing over it
   let height = panel.offsetHeight;
   new ResizeObserver(() => { height = panel.offsetHeight; }).observe(panel);
-  return { hide, show, watch, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
+  return { hide, show, watch, get measuring(){return !!run;}, pebble:pilot?pebble:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
 }
 
 // ---------- while you're getting dressed (2.17). Hosted only, so its styles travel in here ----------

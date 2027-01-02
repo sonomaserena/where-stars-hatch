@@ -48,7 +48,42 @@ function stage(kind) {
 export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,grown=()=>false}) {
   const springy=()=>(typeof HOST === 'undefined' || HOST === 'web') && grown() && (family()==='fox' || family()==='bunny'), lop=()=>family()==='bunny';
   let g, next = 32, last, idle = 0;
+  let owner;
+  const offer = () => !owner && g?.kind==='stone' && action()?.id==='play:roll' ? g.token : null;
+  const flairForFamily=()=>({bear:.7,fox:1.05,bunny:1.2,axolotl:.9}[family()] || 1);
+  const amount=()=>flairForFamily()*(reduced ? .38 : 1);
+  function reply(t) {
+    const k=1-smooth(Math.min(1,t/1.1));
+    const tilt=amount();
+    return {k,spin:reduced?0:k*10,face:t<1?'surprised':'delighted',pitch:(t<1 ? .22 : -.12)*tilt,ears:.2,done:t>2.6};
+  }
+  function claim(token) {
+    if (!token || token!==offer()) return;
+    let sent=false;
+    const valid=()=>owner===session && g?.token===token;
+    const session={
+      valid,
+      send() {
+        if (!valid() || sent || action()?.id!=='play:roll') return false;
+        respond('play:roll',session);
+        return sent=true;
+      },
+      sample(dt) {
+        if (!valid()) throw Error('Offer ended');
+        if (!sent) return {face:g.face,k:1,spin:reduced?0:10,pitch:h.poseTo.pitch,ears:h.poseTo.ears};
+        return reply(g.t+=dt);
+      },
+      finish(leave=false) {
+        if (!valid()) return;
+        owner=null;
+        if (sent) stop();
+        else if (leave) beat('shy','A shy little smile.');
+      }
+    };
+    return owner=session;
+  }
   function stop() {
+    owner=null;
     if (!g) return;
     next = visit.time + 55;
     last = g.kind; idle = 0;
@@ -82,7 +117,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     }
     if (!route) return false;
     h.mode='play';
-    g={kind,...route,anchor:a,time:0,face:'curious'};
+    g={kind,...route,anchor:a,time:0,face:'curious',token:{}};
     beat('go');
     return true;
   }
@@ -109,9 +144,10 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
       g.phase==='peek' ? 'Found you' : g.phase==='feet' && g.t>0.62 ? 'Give a little push' : null;
     if (label) return {id:'play:'+g.phase,label};
   }
-  function respond(id) {
+  function respond(id,source) {
+    if (owner && owner!==source) return;
     if (action()?.id!==id) return;
-    if (g.phase==='roll') beat('return','Back it comes.');
+    if (g.phase==='roll') beat('return',source?null:'Back it comes.');
     else if (g.kind==='copy') {
       g.you=p.w.f; g.me=h.w.f;
       beat(g.phase==='watch'?'miss':'match');
@@ -120,6 +156,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     else { g.kneel=0; beat('up','A little push…'); }
   }
   function tick(dt,step,free) {
+    if (owner) return true;
     if (!free || (g && (h.mode!=='play' || dist(p.w.n,g.anchor)>0.8 || (g.time+=dt)>(grown()?24:16)))) {
       idle=0; stop(); return false;
     }
@@ -132,8 +169,7 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     }
     if (h.jump) return false; // game.js owns the entire flight
     g.t+=dt;
-    const flair={bear:0.7,fox:1.05,bunny:1.2,axolotl:0.9}[family()] || 1;
-    const tilt=(reduced?0.38:1)*flair;
+    const flair=flairForFamily(), tilt=amount();
     function pose(face,pitch=0,roll=0,ears=0,tall=0) {
       g.face=face;
       Object.assign(h.poseTo,{pitch:pitch*tilt,roll:roll*tilt,ears,tall:tall*tilt});
@@ -198,15 +234,16 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     } else if (g.kind==='stone') {
       face(p.w.n);
       const returning=g.phase==='return', shy=g.phase==='shy';
-      const k=g.phase==='nose'?0:shy?1:returning?1-smooth(Math.min(1,g.t/1.1)):smooth(Math.min(1,g.t/1.1));
+      const back=returning && reply(g.t);
+      const k=g.phase==='nose'?0:shy?1:returning?back.k:smooth(Math.min(1,g.t/1.1));
       g.stone={n:between(g.nose,g.toes,k),spin:reduced?0:k*10};
       if (g.phase==='nose') {
         pose('curious',0.52*clamp((g.t-0.36)*2,0,1));
         g.pat=big && !webbed?g.t:null;
         if (g.t>(webbed?0.3:big?0.82:1.1)) { g.patted=g.t; beat('roll'); }
       } else if (returning) {
-        pose(g.t<1?'surprised':'delighted',g.t<1?0.22:-0.12,0,0.2);
-        if (g.t>2.6) stop();
+        g.face=back.face; Object.assign(h.poseTo,{pitch:back.pitch,ears:back.ears,roll:0,tall:0});
+        if (back.done) stop();
       } else if (shy) {
         pose('bashful',0.23,-0.14,-0.2);
         if (g.t>2.1) stop();
@@ -276,5 +313,5 @@ export function gardenGames({h,p,cam,visit,caption,groundLift,reduced,family,gro
     } else stop();
     return !!g;
   }
-  return {tick,stop,tryGame,action,respond,get current(){return g;}};
+  return {offer,claim,tick,stop,tryGame,action,respond,get current(){return g;}};
 }

@@ -1683,6 +1683,10 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     h.squish = 0.9; h.mode = orchard.st.gift ? 'apple' : 'follow';
   }
 
+  const freeToPlay = () => !trial && plays() && !hatch.asleep && !hatch.holding && !hatch.stretch &&
+        !visit.ended && visit.sleepyAt == null && !quirkTest && !held && !gazed && !cam.override && !cam.tripod &&
+        cam.view !== 'planet' && !teller() && !player.auto && player.mode==='free' && player.speed<0.1 &&
+        !orchard.held && !orchard.st.carried && !orchard.st.gift && !planting && !nestVisit.on;
   function updateHatchling(dt, nearBench, before, framed, transition) {
     const h = hatch, slow = reducedMotion ? 0.35 : 1;
     h.square = clamp((h.square || 0) + ((h.jump ? h.jump.mode === 'garden' : h.mode === 'garden' || h.admire?.from === 'garden') ? dt : -dt) / 0.4, 0, 1);
@@ -1713,10 +1717,7 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
     for (const key in h.pose) { h.pose[key] += (h.poseTo[key] - h.pose[key]) * Math.min(1, dt * 7); h.poseTo[key] = 0; }
     if (h.mode === 'bench') h.onBenchT = (h.onBenchT || 0) + dt; else h.onBenchT = 0;
     // (the Test room's comparison waits for none of these. An ordinary garden always does)
-    if (games?.tick(dt,stepToward, !trial && plays() && !h.asleep && !h.holding && !h.stretch &&
-        !visit.ended && visit.sleepyAt == null && !quirkTest && !held && !gazed && !cam.override && !cam.tripod &&
-        cam.view !== 'planet' && !teller() && !player.auto && player.mode==='free' && player.speed<0.1 &&
-        !orchard.held && !orchard.st.carried && !orchard.st.gift && !planting && !nestVisit.on)) return;
+    if (games?.tick(dt,stepToward, freeToPlay())) return;
     // a hop up onto the bench or the cushion, or down again
     if (h.jump) {
       h.speed = 0;   // in the air, not walking
@@ -2087,6 +2088,11 @@ export function createGame({ garden, canPlant = () => false, trialPlanting = "",
 
   return {
     stopGame: games?.stop,
+    pebble: games && {
+      offer: () => games.offer() && freeToPlay() ? games.offer() : null,
+      claim: token => freeToPlay() && games.claim(token),
+      get phase() { return games.current?.kind==='stone' ? games.current.phase : ''; }
+    },
     ...(garden.pretend ? { rehearse, jump, tryGame(kind) {
       if (!games || !plays() || !jump('dock')) return false;
       return games.tryGame(kind);

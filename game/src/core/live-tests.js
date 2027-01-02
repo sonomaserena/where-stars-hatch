@@ -7,6 +7,14 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  id:'pebble',title:'Pebble',tab:'Animals',
+  start:cleanChoices({...walkingPairs[0],place:'dock',evening:'first',weather:'dry',light:'afternoon',clock:'hold',pebble:'garden'}),
+  steps:[
+    {title:'Wait for the shy smile. Tap Again and roll it back outdoors.',patch:{pebble:'garden'},play:true},
+    {title:'Join and tap. After the smile, walk, turn and try Photo.',patch:{pebble:'close'},play:true},
+    {title:'Next animal. Slide, leave early or switch away mid-roll. Try muted and Reduce Motion.',patch:{pebble:'close'},play:true}
+  ],
+}, {
   id: 'nearby', title: 'Walking together B', tab: 'Animals', retired: true,
   start: cleanChoices({ ...walkingPairs[0], place: 'doorstep', pause: 'investigate', weather: 'dry', evening: 'first', light: 'afternoon' }),
   steps: [
@@ -192,7 +200,7 @@ export const FOLK = {
 };
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
 export const ANIMAL = ['family', 'age', ...LOOKS, ...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : [])];
-export const NATURAL = Object.fromEntries(['hands', 'pose', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
+export const NATURAL = Object.fromEntries(['hands', 'pose', 'pebble', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
 const live = new Set([...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
   if (!before) return true;
