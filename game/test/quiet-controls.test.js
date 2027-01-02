@@ -27,8 +27,8 @@ test('everything you press is big enough, and the bar keeps clear of the edges o
   assert.match(page, /#pocket\{[^}]*safe-area-inset-bottom/); assert.match(page, /\(\.talking,\.abed,\.opening\)[^{]*#pocket\{[^}]*safe-area-inset-top/);
 });
 test('the first hint tells you both ways to walk, and the Bond Book’s says where it is', () => { assert.match(HINTS.start, /Tap the grass/); assert.match(HINTS.start, /circle/); assert.doesNotMatch(HINTS.bond, /top/); });
-test('the checklist is the one outstanding, and its card follows what has been tried', () => {
-  assert.deepEqual(ACTIVE_FEATURES.map(f => f.id), ['quiet-controls']); const f = FEATURES.find(f => f.id === 'quiet-controls'); assert.equal(f.steps.length, 4);
+test('the accepted checklist is retired, and its retained card follows what has been tried', () => {
+  assert.ok(!ACTIVE_FEATURES.some(f => f.id === 'quiet-controls')); const f = FEATURES.find(f => f.id === 'quiet-controls'); assert.equal(f.retired, true); assert.equal(f.steps.length, 4);
   const walked = (step, ...rows) => rows.map(([s, now]) => CONTROLS(step, s, now)), all = [
     ...walked(0, [{}], [{ tools: 1 }], [{ tools: 1, shut: 1 }], [{ tools: 1, shut: 1, chart: 1 }], [{ tools: 1, shut: 1, chart: 1, bond: 1 }], [{ tools: 1, shut: 1, chart: 1, bond: 1, door: 1 }]),
     ...walked(1, [{}], [{ walk: 1 }, { walking: true }], [{ walk: 1 }], [{ walk: 1, again: 1 }, { walking: true }], [{ walk: 1, again: 1 }], [{ walk: 1, again: 1, stick: 1 }]),

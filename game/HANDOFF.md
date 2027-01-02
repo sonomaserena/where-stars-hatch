@@ -6,9 +6,9 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.22 — Quiet controls and walking
 
-**To try · built January 2, 2027.** From main `597b5c01` on `claude/gifted-cori-wqkkx1` ([D-197](../design/decisions.md#d-197--quiet-controls-and-walking)). Privately deployed at `2cce2c3f` (build `game-a924b65701`; [deployment run 53288497090](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53288497090) passed test, build and the access gate, and the address answers 404 without the key or with a wrong one). Not on `main` until Serena accepts it.
+**Done · accepted January 2, 2027 (Pacific).** From main `597b5c01` on `claude/gifted-cori-wqkkx1` ([D-197](../design/decisions.md#d-197--quiet-controls-and-walking)). Privately deployed at `2cce2c3f` (build `game-a924b65701`; [deployment run 53288497090](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53288497090) passed test, build and the access gate, and the address answers 404 without the key or with a wrong one). Integrated on `main` with the founder's final approval after the sound correction.
 
-**Serena's iPhone review, January 2, 2027.** The checklist mostly passes: the controls, movement and mark are accepted as built. One thing was wrong, the ElevenLabs tap: too loud, clashing with the music, not ambient. It's replaced by Astral Bloom's own tap, and **only that sound is waiting for her ear**. Privately redeployed at `4ec02aac` (build `game-f00e2b7a05`; [run 53291037773](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53291037773)), and the gate still answers 404 without the key.
+**Serena's iPhone review, January 2, 2027.** The checklist mostly passes: the controls, movement and mark are accepted as built. One thing was wrong, the ElevenLabs tap: too loud, clashing with the music, not ambient. It was replaced by Astral Bloom's own tap. Privately redeployed at `4ec02aac` (build `game-f00e2b7a05`; [run 53291037773](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53291037773)), and the gate still answers 404 without the key. Serena rechecked on her iPhone: “Done. The tap sound works well and checklist passes. I approve.” The corrected sound and full checklist are accepted.
 
 *The tap now.* `pathTap` in `audio.js` is `sfx.tap()` from Astral Bloom's `prototype/world/world.js` (commit `f29d4518`, blob `eff64fac`): a sine somewhere from 560 to 650 Hz with one faint partial at 2.6 times it, 0.14 s, a 0.025 s breath of noise, its effects mix and its soft room. Run side by side in Chromium, the two measure within 0.1 dB. Only `TAP.level` is ours. Loudest 0.4 s, K-weighted: garden music about −27 dB, the recorded tap −31, this one about −37. Keeping Astral Bloom's own balance of tap to music would have landed back at −31, as loud as the one she turned down, because its music is some 16 dB quieter than ours. It makes no file and no fetch, sits behind the Sounds switch as before, and the music and every other sound are untouched. To make it softer or louder, change that one number.
 
@@ -20,13 +20,13 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 **Founder tools** have their own sheet: Test room → **For the founder**, or More → **For the founder** in the live controls. Builds made for players have neither.
 
-**Checklist.** Test room → **Test quiet controls and walking**: four checks. The card follows what you've done, with **Again** and **Next check**.
+**Completed checklist (historical; no repeat required).** Test room → **Test quiet controls and walking**: four checks. Retired only the checklist after acceptance; permanent controls, movement, comparison scenarios and test behaviour remain.
 
 **Turning it off.** Make `canStroll` in `game.js` return false and the ground does nothing, as before.
 
 **Verification.** All 1,002 tests pass (20 new). In desktop Chromium with software drawing, hosted page: closed and open at 390 × 844, 320 × 568 and 844 × 390, no clipped names, nothing overlapping, every target at least 44 px; tap, change of mind, circle, sky, drag, pinch, Photo, Sounds off with Reduce motion, Escape and its focus. The single page opens into the same checklist. No page errors. Single page 15,326,797 bytes, 1,450,419 spare.
 
-**Limits.** The new tap has been measured, not heard: Serena's ear decides. The game has a Sounds switch and no volume slider, so volume is the phone's own. Not checked: an iPhone, VoiceOver, text enlarged by the browser. ElevenLabs: 20 included credits, no overage.
+**Acceptance and limits.** Serena's iPhone checklist and listening review passed. The game has a Sounds switch and no volume slider, so volume is the phone's own. Quantitative phone measurements, VoiceOver and enlarged browser text were not separately qualified. No further founder review required. ElevenLabs: 20 included credits used for the rejected first sound, no overage; the accepted cue uses no new generation.
 
 **Lessons.** Measure a new sound against the music it plays over, in the game's own mix, before choosing its level. Aim a test tap with the game's own picking before calling a miss a fault: most misses were the fox, sitting where the tap landed. Map where taps land in each starting place before choosing one for a checklist.
 

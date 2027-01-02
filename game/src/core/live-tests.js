@@ -216,7 +216,7 @@ export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
 }] : [];
 // Quiet controls and walking (D-197, build plan 2.22). Both builds: it's all in the ordinary page
 FEATURES.push({
-  id: 'quiet-controls', title: 'Quiet controls and walking', tab: 'More', controls: true,
+  id: 'quiet-controls', title: 'Quiet controls and walking', tab: 'More', controls: true, retired: true,
   start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'doorstep', weather: 'dry', evening: 'pause', light: 'afternoon', clock: 'hold' }),
   steps: [
     { title: 'Is the garden calmer? The rest is in the Toolbox. The books and the door are still one tap.', patch: {}, place: 'doorstep', play: true },
