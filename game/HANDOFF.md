@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.16 — Carrying them
 
-**To try.** Built January 2, 2027 from main `c33c3b50` with the accepted studio (`claude/sharp-pasteur-dtch0h` at `484cf92a`) merged in. Serena approved the four poses there; nothing about them was redrawn. Waiting for her iPhone review. 3.12 and 5.7 are untouched.
+**To try.** Built January 2, 2027 from main `c33c3b50` with the accepted studio (`claude/sharp-pasteur-dtch0h` at `484cf92a`) merged in. Serena approved the four poses there; nothing about them was redrawn. Deployed to the private page at `2f424bb4` (`game-5da5ced0c6`), gate checked. Waiting for her iPhone review. 3.12 and 5.7 are untouched.
 
 **What it does.** Tap your little one and choose **Pick up**. It comes round in front of you, you go down, and up it comes: the bear hugged to your chest, the fox round your neck, the bunny with its chin on your shoulder, the axolotl in both hands. Walk about, talk to people, go indoors. **Put down** is always there. Anything that needs your hands says so instead. Keep walking and after about eleven seconds its eyes start closing; by about twenty it's asleep, and the button says **Carry home**. You walk the whole way back, in at the door and across to its own bed. Steer off at any time and the button comes back. A Budling is too big: both hands, one good heave, and only the front half leaves the ground.
 
