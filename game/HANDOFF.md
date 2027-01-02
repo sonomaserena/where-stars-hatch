@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.9 — The Nest's kettle and spoon
 
-**To try · January 2, 2027.** From main `77c70cea` on `claude/zen-galileo-3w1tyc` ([D-208](../design/decisions.md#d-208--what-you-hear-through-the-nests-wall)). DEPLOYED
+**To try · January 2, 2027.** From main `77c70cea` on `claude/zen-galileo-3w1tyc` ([D-208](../design/decisions.md#d-208--what-you-hear-through-the-nests-wall)). Privately deployed at `d61e6e39` (build `game-e3640f9b96`; [deployment run 53297367258](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53297367258) passed test, build and the access gate, and the address answers 404 without the key). On the branch only; it goes into `main` when she accepts.
 
 **To check.** Test room → **Test the nest’s kettle and spoon**. One listening check, on the existing **She asks you in** evening. Her answer closes 2.9.
 
