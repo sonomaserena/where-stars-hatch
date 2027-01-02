@@ -6,7 +6,7 @@ Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). T
 
 ## 2.22 — Quiet controls and walking
 
-**To try · built January 2, 2027.** From main `597b5c01` on `claude/gifted-cori-wqkkx1` ([D-197](../design/decisions.md#d-197--quiet-controls-and-walking)). Not yet deployed.
+**To try · built January 2, 2027.** From main `597b5c01` on `claude/gifted-cori-wqkkx1` ([D-197](../design/decisions.md#d-197--quiet-controls-and-walking)). Privately deployed at `2cce2c3f` (build `game-a924b65701`; [deployment run 53288497090](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53288497090) passed test, build and the access gate, and the address answers 404 without the key or with a wrong one). Not on `main` until Serena accepts it.
 
 **What it does.** The bar holds Our chart, Bond book, **Toolbox** and the door. The Toolbox opens a small tray: Journal, Photo, Closer, Planet and Garden (Reset view in place of the two views indoors). Choosing something, tapping the garden, letting go of the circle or Escape shuts it. While somebody talks, in bed, or before the egg hatches, the bar is away and a small Toolbox in the top corner keeps the sound switches and the camera. Left alone for five seconds the walking circle folds to half its size; a touch brings it back centred under your thumb, so a touch alone goes nowhere.
 
