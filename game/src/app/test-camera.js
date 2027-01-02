@@ -1,4 +1,6 @@
 import { v, tangent, rotate } from '../core/math.js';
+import { COTTAGE_FRAME } from '../core/world.js';
+import { PLAN } from '../core/cottagePlan.js';
 
 // A real garden camera, with a little space below the subject for the drawer.
 // Never move the doll or the ordinary camera to take a closer look.
@@ -7,6 +9,8 @@ export function testCamera() {
   const pointers = new Map();
   const gap = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x-b.x, a.y-b.y); };
   return {
+    /** in front of the cottage door, which it can stay at with the panel shut */
+    get door() { return view === 'Door'; },
     set(next, angle = 0) {
       fixed = next === 'Lock' && rendered ? structuredClone(rendered) : null;
       view = next; yaw = angle; pitch = 0; zoom = 1; pointers.clear();
@@ -31,6 +35,11 @@ export function testCamera() {
     frame(base, f, parts, folk, aspect) {
       if (view === 'Play') return rendered = base;
       if (view === 'Lock') return rendered = fixed ||= structuredClone(base);
+      if (view === 'Door') {
+        const { o, u, f: out, r } = COTTAGE_FRAME, [x, y, z] = PLAN.spec.joints.hinge, at = (a, b, c) => v.add(o, v.add(v.mul(r, a), v.add(v.mul(u, b), v.mul(out, c))));
+        const centre = at(x - 0.67, PLAN.up + y + (aspect < 1 ? 1.52 : 1.36), z), k = Math.max(-0.9, Math.min(0.9, yaw)), side = rotate(out, u, k), up = Math.max(0, Math.min(0.5, pitch + 0.06));
+        return rendered = { pos: v.add(centre, v.mul(v.add(v.mul(side, Math.cos(up)), v.mul(u, Math.sin(up))), 2 * Math.max(0.6, Math.min(2.4, zoom)) * Math.max(1, 0.72 / aspect))), target: centre, up: u, fov: 50 };
+      }
       const pet = view === 'Animal', who = view === 'Resident' ? (folk === 'bird' ? 'birdsong' : folk) : pet ? 'hatchling' : 'player';
       const subject = who === 'button' ? parts.buttonTrial : f[who], pos = subject?.pos;
       if (!pos || subject.hidden || subject.show === false) return rendered = base;

@@ -1991,3 +1991,17 @@ Nothing is saved, so there is nothing to undo in anyone's garden.
 Nothing is saved. To make either softer or louder, change its one number in `CUES`, `game/src/platform/audio.js`. To take them out again, remove `sound` from the two lines in `content.js`.
 
 **Founder acceptance, January 2, 2027:** Serena completed the listening checklist and approved both effects. Phase 2.9 is Done; no further phone measurements required. The separately recorded invitation/knitting timing fault remains a maintenance item, not a failed sound check.
+
+## D-209 · The two stars on the door
+
+**January 2, 2027. Made while building 3.2, for Serena to accept or change with the build.** [The pair's emblem](game-design.md#the-pairs-emblem) asks for two star marks from the charts' elements and aspect types. The [build packet](build-packets/3.2-3.3-finishing-the-cottage.md) proposed how, and this is what was built.
+
+- **The large star is the first person's and the small one the second's**, in the egg's four colours, from each person's strongest element. The gold stays all the way round both.
+- **One point of each star is brighter.** It shows which kind of aspect the two charts make most often: the top for conjunctions, then round to the left for sextiles, squares, trines and oppositions. The small star mirrors the large. A tie goes to the first in that order.
+- **No kind of aspect looks better than another.** Each only moves the light to a different point.
+- **Plain gold when a chart is missing.** With an unknown birth time, contacts that depend on the hour don't count. With none left, no point is brighter.
+- **Across the garden only the colour carries.** At the farthest distance the bright point is left out.
+
+Most pairs will see one of the two lower points lit: of 400 made-up couples, 155 came out as squares and 158 as trines, because those can form on either side of the sky and have a wide reach. Butter yellow is the nearest of the four to the gold edge, so an air person's star is the quietest change.
+
+It's worked out on the device each time and never saved, so there is nothing to undo in anyone's garden. To go back to gold, return null from `emblemOf` in `game/src/core/pair-emblem.js`.

@@ -164,3 +164,17 @@ test('Garden faces uses natural reactions in one pretend garden, including both 
     play(5);
   }
 });
+
+test('Our door is a guided checklist by the cottage, kept to pretend pairs, and its scenarios stay in the room', () => {
+  const f = FEATURES.find(f => f.id === 'our-door'); assert.ok(f.door); assert.equal(f.tab, 'Places'); assert.equal(f.start.place, 'doorstep'); assert.equal(f.start.light, 'afternoon');
+  assert.deepEqual(f.steps.map(s => s.patch.door), ['look', 'look', 'look', 'open', 'dark']); assert.ok(f.steps.every(s => s.play));
+  assert.deepEqual(optionsFor(f.start, 'door').map(([k]) => k), ['', 'look', 'open', 'dark']);
+  assert.ok(tryoutGarden(f.start).garden.pretend); assert.deepEqual(tryoutGarden({ ...f.start, door: 'open' }).garden, tryoutGarden({ ...f.start, door: '' }).garden);
+});
+
+test('the door camera stays in front of the door, whatever it’s asked, and lets go', () => {
+  const camera = testCamera(), f = trial(start).update(1/60, { x: 0, y: 0 }), take = aspect => camera.frame(f.camera, f, { player: {} }, 'juniper', aspect);
+  assert.ok(!camera.door); camera.set('Door'); assert.ok(camera.door); const tall = take(390 / 664); f.player.pos[0] += 3; assert.deepEqual(take(390 / 664), tall);
+  for (const shot of [tall, take(664 / 390)]) assert.ok([...shot.pos, ...shot.target].every(Number.isFinite));
+  camera.set('Play'); assert.ok(!camera.door); assert.equal(take(0.6), f.camera);
+});

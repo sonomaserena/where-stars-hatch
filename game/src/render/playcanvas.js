@@ -367,7 +367,7 @@ export function createRenderer(canvas, { lost } = {}) {
     plantGrove(pack, halo) { grove.plant(pack, () => ({ mesh: meshOf(halo), material: material('halo') })); return grove; },
     async buildNest([bytes, stone, brass], season, fetchFile) { const C = cloths(fetchFile); await C.need(CLOTHS); C.season(season); const N = nestStudio(app, camera, fine, C, { layer: home, shade, air: app.scene.layers.getLayerByName('World') }); await N.open(bytes, stone, brass, season); return nest = N; },
     // the cottage and its Starpost (ARC-001, D-134): the outside now, and the rooms when somebody hands over their file
-    async buildCottage(files, season, fetchFile) { const C = cloths(fetchFile); await C.need(COTTAGE_CLOTHS); C.season(season); const H = cottageStudio(app, camera, fine, C, { layer: home, shade: eaves, room: roomLayer, air: app.scene.layers.getLayerByName('World') }); await H.open(files, season); return house = H; },
+    async buildCottage(files, season, fetchFile, emblem) { const C = cloths(fetchFile); await C.need(COTTAGE_CLOTHS); C.season(season); const H = cottageStudio(app, camera, fine, C, { layer: home, shade: eaves, room: roomLayer, air: app.scene.layers.getLayerByName('World') }); await H.open(files, season, emblem); return house = H; },
     // the signposts and ribbons (D-130)
     async buildWaymarks(season, fetchFile) { const C = cloths(fetchFile); await C.need(WAYMARK_CLOTHS); C.season(season); return waymarkStudio(app, camera, fine, C, season, { layer: home, shade }); },
     // the Moon Garden (LM-01, D-144), once the cottage is up, because it's cut from the same cloths

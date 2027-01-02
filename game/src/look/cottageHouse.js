@@ -35,6 +35,7 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
       aim(far) { far = Math.min(far, top); t.want = far; if (lods[far] === undefined && !wanted.some(([p, k]) => p === t && k === far)) wanted.push([t, far]); t.show(); },
       show() { const k = lods[t.want] !== undefined ? t.want : [1, 2, 3, -1, -2, -3].map(d => t.want + d).find(i => lods[i] !== undefined); lods.forEach((l, i) => { if (l) l.o.enabled = i === k; }); },
       cut() { if (t.part !== null) for (const l of lods) if (l) { const n = l.mi.mesh.ends[t.part]; l.mi.mesh.primitive[0].count = n; l.mi.visible = n > 0; } }, use(k) { t.part = k; t.cut(); },
+      redye() { lods.forEach((l, far) => { if (l) { l.mi.mesh.setColors32(shapes.part(name, far).colors); l.mi.mesh.update(pc.PRIMITIVE_TRIANGLES, false); } }); },
       wear(m) { t.swap = m; for (const l of lods) if (l) l.mi.material = m; }, each(f) { for (const l of lods) if (l) f(l.mi, l.o); }, set enabled(x) { e.enabled = x; }, get enabled() { return e.enabled; } };
     t.want = Math.min(level, top); t.build(t.want); pieces.push(t); return t;
   }
@@ -142,6 +143,8 @@ export function cottageHouse({ pc, app, make, shapes, sculpt, parent, shade, lay
     /** state: one of the spec's `states`. lifted: the roof is up. opened: the front wall is away. bare: nothing grows on the roof, to see its line.
      *  waiting: there's a letter, so the flag is up. mailbox: its door is open. washroom, cupboard: so are those. ajar: the front door is, whatever the state says. roofless: the roof isn't there at all. within: all of it shut, and the camera inside */
     show({ state = 'day', season = 'summer', lifted = false, opened = false, bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, roofless = false, within = false } = {}) { now = { state, season, lifted, opened, bare, waiting, mailbox, washroom, cupboard, ajar, roofless, within }; dressed(now); if (thin) thinned(); },
+    /** the same piece in the colours its shapes have now */
+    redye(name) { for (const t of pieces) if (t.name === name) t.redye(); },
     /** how much detail to draw: 0 close by, 3 far off */
     weight(k) { if (k !== level) { level = k; wanted.length = 0; for (const t of pieces) t.aim(k); } }, get level() { return level; },
     /** null outdoors, 1 whole, 0 gone. Only a partial roof needs the shader with discard. */

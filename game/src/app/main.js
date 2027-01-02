@@ -24,6 +24,7 @@ import * as POND from '../core/felt-frog.js';
 import { screenRay, project, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose, modelFor, BUDLINGS, makeTrail } from '../core/creatures.js';
 import { hatchlingFamily, inherit } from '../core/hatching.js';
+import { emblemOf } from '../core/pair-emblem.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
@@ -327,7 +328,7 @@ async function makeScene(look) {
 }
 /** The cottage, once. bytes: its files, or null if they didn't come */
 let raised = null;
-const raiseCottage = files => raised ||= Promise.resolve(files).then(async b => b && R.buildCottage(b, SEASON, fetchFile).finally(() => spent(b))).then(h => { if (h) { parts.cottage = h; mark('cottageReady'); } else raised = null; return h; }, error => { raised = null; throw error; });
+const raiseCottage = files => raised ||= Promise.resolve(files).then(async b => b && R.buildCottage(b, SEASON, fetchFile, emblemOf(garden.charts)).finally(() => spent(b))).then(h => { if (h) { h.emblem(emblemOf(garden.charts)); parts.cottage = h; mark('cottageReady'); } else raised = null; return h; }, error => { raised = null; throw error; });
 async function begin(g) {
   loadMark('begin');
   if (!scene) graphics?.start();
@@ -382,7 +383,7 @@ async function begin(g) {
   say('Waking everyone up…', 80);
   parts.telescope = R.node(telescopeMesh(), 'prop');
   nestReady.then(b => b && R.buildNest(b, SEASON, fetchFile).finally(() => spent(b))).then(n => { if (n) { parts.nest = n; plainChairs.show(false); parts.telescope.show(false); mark('nestReady'); } }).catch(err => { console.error(err); errors.push('The Nest: ' + (err.message || err)); });
-  cottageBuilt = (raised || Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => raiseCottage(b))).then(h => { if (h) { plainHouse.show(false); if (game) game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
+  cottageBuilt = (raised || Promise.all([cottageReady, ['cottage', 'bed'].includes(TRY?.place) || pictured]).then(([b]) => raiseCottage(b))).then(h => { if (h) { h.emblem(emblemOf(garden.charts)); plainHouse.show(false); if (game) game.rooms.open = true; roomsReady.then(b => furnishHouse(h, b)).catch(err => console.error(err)); } return h; }).catch(err => { console.error(err); errors.push('The cottage: ' + (err.message || err)); });
   // the signposts and ribbons, in the same cloths, once the people are in (D-130)
   if (HOST === 'web') second.then(() => R.buildWaymarks(SEASON, fetchFile)).then(w => { parts.waymarks = w; window.__wsh.waymarks = WAYMARKS; mark('waymarksReady'); }).catch(err => { console.error(err); errors.push('The signposts: ' + (err.message || err)); });
   // the Moon Garden (D-144), after the cottage. Sample arrangements stay in the Test room.
@@ -853,6 +854,18 @@ function upClose(session,start) {
     if (mounted.phase!=='idle') activity=mounted;
   } catch(e) { session.finish();failed(e);restore(); }
 }
+// Our door (3.2): each time the Test room asks, the real door swings open, stands a moment and shuts. shown: the last time it finished
+const swinging = { now: 0, shown: 0, held: 0, shutting: false };
+function doorState() {
+  const h = parts.cottage;
+  return { here: !!h, ready: !!h?.ready && (TRY.door !== 'open' || h.furnished) && veils.every(el => el.hidden), emblem: h?.stars, swing: h?.swing || 0, shown: swinging.shown, indoors, away: far?.up || spot.open || photo?.on || moving };
+}
+function swingDoor(asked, dt) {
+  const S = swinging, h = parts.cottage; if (S.now !== asked) { if (S.now) Object.assign(S, { now: 0, held: 0, shutting: false }); if (asked && S.shown !== asked && h?.ready && h.furnished && h.swing < 0.01 && (S.held += dt) > 1) Object.assign(S, { now: asked, held: 0 }); return; }
+  if (asked && !S.shutting && h.swing > 0.99 && (S.held += dt) > 1.8) S.shutting = true;
+  if (S.shutting && h.swing < 0.01) Object.assign(S, { now: 0, shown: asked, held: 0, shutting: false });
+}
+const doorSwing = () => swinging.now && !swinging.shutting ? 'arrival' : '';
 function togetherState() {
   const r = game.resting, mind = game.brushing?.mind, m = mind?.moth;
   return { phase: activity ? activity.phase : r ? r.meet ? 'meet' : r.c.phase : '', moth: m && (m.land > .5 ? 'down' : 'up'), away: indoors || far?.up || photo?.on || spot.open && !activity };
@@ -884,6 +897,7 @@ function step(dt) {
   }
   clock += dt;
   if (HOST === 'web' && TRY?.carry) { const a = indoors ? rooms.arms : game.carrying, c = a?.c; liveDrawer?.carrying({ phase: !a ? game.player.auto?.then === 'carry' ? 'walkup' : '' : a.meet ? 'meet' : c.phase, t: c?.t, walking: c?.walking, drowse: c?.drowse, asleep: c?.asleep, auto: indoors ? !!rooms.auto : !!game.player.auto && game.player.auto.then !== 'ground', indoors, nap: indoors && !a && !!rooms.pet.bed, away: far?.up || spot.open || photo?.on }); }
+  if (HOST === 'web' && TRY && liveDrawer) swingDoor(liveDrawer.door(TRY.door ? doorState() : {}), dt);
   liveDrawer?.watch(game.trial, indoors || far?.up || spot.open);
   if (TEST_ROOM) liveDrawer?.controls?.(tried, { walking: game.player.auto?.then === 'ground', onJetty: !indoors && onWalkway(game.player.w.n), away: far?.up || spot.open || veils.some(el => !el.hidden) });
   restStick();
@@ -1070,7 +1084,7 @@ function draw(f, dt = 1 / 60) {
   if (!away) P.flies.forEach((n, i) => { const x = f.fireflies[i]; n.show(!!x); if (x) { n.set(x.pos); n.brightness(x.bright * 1.6); } });
   if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const from = window.__wsh.debugCam || (!indoors && game.tripod) || f.camera, c = photo ? photo.through(from, f, dt, R.aspect) : from;  // a fixed camera for local layout checks only
-  const inspect = liveDrawer?.height && !photo?.on;
+  const inspect = (liveDrawer?.height || !indoors && testLens?.door) && !photo?.on;
   const lens = snapshot || inspect ? testLens.frame(c, f, P, liveDrawer?.folk, R.aspect) : c;
   // The game fades trees for its play camera. The outfit orbit may be inside a different crown.
   if (snapshot?.outfit) for (const i of treesInTheWay(v.norm(f.player.pos), lens.pos, [lens.target, f.player.pos])) trees.fade(i, 0);
@@ -1081,7 +1095,7 @@ function draw(f, dt = 1 / 60) {
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   // The flared skirt sits proud of the quilt over her knees. Allow room only for this cut.
   const quilt = indoors ? (room.bed?.quilt || 0) * (['golden-pinafore', 'embroidered-cardigan'].includes(P.player?.dressed) ? 1.22 : 1) : 0;
-  P.cottage?.step(dt, { hour: TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: quilt, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
+  P.cottage?.step(dt, { hour: HOST === 'web' && doorSwing() || TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: quilt, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
@@ -2501,7 +2515,7 @@ async function applyTrial(next, place, gameName) {
     const ready = await readyCreature(hatched.family, hatched.stage, hatched.profile);
     if (spot.open || far?.up) { ready.c.entity.destroy(); throw new Error('Come back to the garden first.'); }
     showCreature(ready, false, hatched.profile);
-    Object.assign(garden, { hatched, charts, bond });
+    Object.assign(garden, { hatched, charts, bond }); parts.cottage?.emblem(emblemOf(charts));
     if (indoors) indoorFolk();
     pretend.missed = trial.missed;
     if (trial.missed.length) message = 'The closest match differs in ' + trial.missed.map(k => LABEL[k]).join(' and ') + '.';

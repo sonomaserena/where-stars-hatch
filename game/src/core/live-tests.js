@@ -1,5 +1,5 @@
 // Test scenarios and current founder checklists. A retired checklist keeps its scenario and comparisons.
-import { walkingPairs, anglerTime, LOOKS, movesOf, CHOICES, cleanChoices } from './tryout.js';
+import { DOOR_PAIRS, walkingPairs, anglerTime, LOOKS, movesOf, CHOICES, cleanChoices } from './tryout.js';
 
 // Alongside the current art check, both automated routes use a fresh pretend garden.
 export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no recording. Each test reopens in a winter garden. Keep the game in view, then copy the speed report.';
@@ -7,6 +7,17 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  // the card that follows along says what's on the door (DOOR in tryout.js). Every pair is a fresh pretend one
+  id: 'our-door', title: 'Our door', tab: 'Places', door: true,
+  start: cleanChoices({ ...DOOR_PAIRS[0][1], place: 'doorstep', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', door: 'look' }),
+  steps: [
+    { title: 'Can you see both stars, with gold all the way round them?', patch: { ...DOOR_PAIRS[0][1], door: 'look', light: 'afternoon' }, play: true },
+    { title: 'Another pair with the same two colours. Can you tell what changed?', patch: { ...DOOR_PAIRS[1][1], door: 'look', light: 'afternoon' }, play: true },
+    { title: 'Lavender on a lavender door. Do both stars still stand out? Next pair shows the others.', patch: { ...DOOR_PAIRS[4][1], door: 'look', light: 'afternoon' }, play: true },
+    { title: 'Watch the door open and shut. Do the stars stay on it?', patch: { door: 'open', light: 'afternoon' }, play: true },
+    { title: 'Come home after dark. Can you still tell the two stars as you reach the door?', patch: { door: 'dark', light: 'dusk' }, play: true },
+  ],
+}, {
   // the same evening as The Nest → She asks you in (D-156), with the kettle and the spoon through the wall (2.9, D-191)
   id: 'nest-sounds', title: 'The Nest’s kettle and spoon', tab: 'Folk', folk: 'bird', retired: true,
   start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'nest', nest: 'invite', evening: 'pause', light: 'dusk', clock: 'hold' }),
@@ -246,7 +257,7 @@ export const FOLK = {
 };
 export const PLACES = { orchard: 'Orchard', moongarden: 'Moon Garden', dock: 'Dock', hill: 'Hill', nest: 'Nest', spruce: 'Spruce', doorstep: 'Doorstep', cottage: 'Cottage', garden: 'Garden' };
 export const ANIMAL = ['family', 'age', ...LOOKS, ...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : [])];
-export const NATURAL = Object.fromEntries(['hands', 'pose', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['carry', 'affection', 'manner'] : []), 'pebble', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
+export const NATURAL = Object.fromEntries(['hands', 'pose', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['carry', 'affection', 'manner', 'door'] : []), 'pebble', 'pause', 'mood', 'move', 'gardenerface', 'juniperface', ...Object.keys(FOLK)].map(k => [k, '']));
 const live = new Set(['closeGame', ...ANIMAL, ...Object.keys(NATURAL), 'skin', 'hair', 'haircolour', 'outfit', 'brow', 'freckles', 'beautyMark', 'light', 'clock', 'weather', 'place', 'house', 'mailbox', 'cupboard', 'speaker', 'feeling', 'callAge']);
 export function needsRestart(before, after) {
   if (!before) return true;

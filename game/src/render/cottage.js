@@ -27,7 +27,7 @@ const WARM = {
 
 export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air }) {
   const F = COTTAGE_FRAME, q = basisQuat(F.u, F.f), plot = new pc.Entity('the cottage’s plot'), middle = v.add(F.o, v.mul(F.u, 2.6)), breath = () => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0))); plot.setPosition(...F.o); plot.setRotation(new pc.Quat(...q)); app.root.addChild(plot);
-  let inner = null, outer = null, house = null, pack = null, season = 'summer', key = '', level = 0, showing = true, furnishing = null, made = false;
+  let inner = null, outer = null, house = null, pack = null, season = 'summer', key = '', level = 0, showing = true, furnishing = null, made = false, worn = 'null';
   const WIDE = 6.5, CLOSE = 4.3, HANGS = [[-0.2, 2.0, 1.2], [-0.1, 1.0, -0.8]];      // how far the hearth's glow reaches and where it comes from: the whole house by day, and in the evening only the rug and the chairs, so the corners and the loft go blue
   let hung = 0; const hang = (G, e) => { if (e === hung) return; hung = e; G.hearth.light.range = WIDE + (CLOSE - WIDE) * e; G.hearth.setLocalPosition(...HANGS[0].map((x, i) => x + (HANGS[1][i] - x) * e)); };
   const GLOW = new pc.Color(1, 0.76, 0.56);      // the hearth's bounce, off cream felt: warm, but the walls stay cream
@@ -40,13 +40,15 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
   async function container(bytes) { const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' })), asset = new pc.Asset('starpost', 'container', { url, filename: 'starpost.glb' }); app.assets.add(asset); await new Promise((ok, no) => { asset.ready(ok); asset.on('error', no); app.assets.load(asset); }); URL.revokeObjectURL(url); return asset.resource; }
   return {
     /** files: [cottage.bin, the season's own bin, the Starpost's glb and its picture]. Built with a breath between the pieces, so a phone isn't held up mid-walk */
-    async open([bytes, leaves, glb, jpg], when) {
-      season = when; pack = cottagePack(bytes); pack.season(season, leaves); await breath();
+    async open([bytes, leaves, glb, jpg], when, emblem = null) {
+      season = when; pack = cottagePack(bytes); pack.emblem = emblem; worn = JSON.stringify(emblem); pack.season(season, leaves); await breath();
       const [file, img] = await Promise.all([container(glb), createImageBitmap(new Blob([jpg], { type: 'image/jpeg' }))]), map = new pc.Texture(app.graphicsDevice, { width: img.width, height: img.height, format: pc.PIXELFORMAT_SRGBA8, mipmaps: true, anisotropy: 4 }); map.setSource(img);
       const from = file.instantiateRenderEntity(), pieces = {}, at = {}; for (const r of from.findComponents('render')) { pieces[r.entity.name] = r.meshInstances[0].mesh; const p = r.entity.getLocalPosition(); at[r.entity.name] = [p.x, p.y, p.z]; }
       house = cottageHouse({ pc, app, clip: (mi, d) => clipRanges(mi, camera, boundsFor(d.positions, d.indices)), make: cloth.flat(), shapes: pack, sculpt: { pieces, at, picture: map, from, file }, parent: plot, shade, layers: [layer.id, room.id], air, tint: [1, 0.93, 0.93], post: stand() });
       house.root.enabled = false; for (const _ of house.build()) await breath(); house.show({ season }); house.root.enabled = true; made = true; outer = halos(pc, app, WARM.out.map(sited), [air.id]);
     },
+    /** Whose stars are on the door, if that's changed since it was built */
+    emblem(e) { const next = JSON.stringify(e); if (!made || next === worn) return; worn = next; pack.emblem = e; house.redye('doorBrass'); },
     /** Everything the rooms need that the garden doesn't, made ahead of anybody going in (D-135). draw(look, set): draws them out of sight. quiet(): waits for a good moment, and says false if there won't be one */
     async rehearse(draw, quiet) {
       const at = (x, y, z) => place(F, x, FLOOR + y, z), wide = { pos: at(0, 3.4, 9.6), target: at(0, 1.6, 0), up: F.u }, set = on => { house.show(on ? { state: 'twilight', season, opened: true } : { state: key.split(',')[0] || 'day', season }); house.fade(on ? 1 : null); if (on) house.tuck(1); else { house.tuck(0); key = ''; } inner.set(on ? 0.5 : 0); plot.enabled = on || showing; };
@@ -67,6 +69,8 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
     },
     /** the lamps the little one's coat catches indoors */
     lamps: [[0, 1.0, -2.2], PLAN.spec.glows.lamp].map(([x, y, z]) => place(F, x, FLOOR + y, z)),
+    /** how far the front door has swung, 0 to 1, and whose stars are on it */
+    get swing() { return made ? house.parts.hinge.getLocalEulerAngles().y / PLAN.spec.joints.swing : 0; }, get stars() { return JSON.parse(worn); },
     get ready() { return made && house.ready; }, get level() { return level; }, get triangles() { return made && showing ? house.tris : 0; }, get house() { return house; },
   };
 }

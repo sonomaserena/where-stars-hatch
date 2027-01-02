@@ -7,7 +7,7 @@ import { residents, animals, contours, stages } from './hearthspeech.js';
 // Engine-free.
 import { mercury } from './rug.js';
 import { elements, elementOf, signOf, ELEMENTS, PLANETS, CHART_VERSION } from './chart.js';
-import { inherit, FAMILIES } from './hatching.js';
+import { inherit, FAMILIES, STAR_COLOURS } from './hatching.js';
 import { traits, profileOf, MARK_OF, VENUS_SHAPE, SPOTS } from './traits.js';
 import { quirksOf, WHERE, KIND_OF } from './quirks.js';
 import { HATCHLING } from './content.js';
@@ -74,6 +74,7 @@ export const CHOICES = {
   nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening'], ['goodnight', 'The door opening again, as you leave'], ['invite', 'She asks you in: talk to her in her chair']]],
   marmalade: ['Marmalade', [['', 'Only after she’s had you in'], ['both', 'On your sleeve and its face'], ['little', 'Only on its face'], ['you', 'Only on your sleeve']]],
   house: ['The cottage', [['', 'Whatever the hour brings'], ['arrival', 'The door standing open']]],
+  ...(typeof HOST === 'undefined' || HOST === 'web' ? { door: ['The door’s two stars', [['', 'Whenever you choose'], ['look', 'Close to the door'], ['open', 'The door opening and shutting'], ['dark', 'Coming home after dark']]] } : {}),
   mailbox: ['The Starpost', [['', 'Nothing in it'], ['waiting', 'Flag up, a letter waiting'], ['open', 'Its door open, and the letter in it']]],
   cupboard: ['The little cupboard', [['', 'Shut'], ['open', 'Open']]],
   planting: ['Plant a seed', [['', 'Show the sample flowers'], ['fast', 'Grow in 68 seconds'], ['double', 'Double bloom in 68 seconds']]],
@@ -107,7 +108,7 @@ export const GROUPS = [
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The orchard', ['juniper', 'juniperface']],
   ['The dock and the hill', ['angler', 'frog', 'bird', 'button', 'talk', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['introductions'] : [])]],
-  ['The cottage', [...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug'] : []), 'house', 'mailbox', 'cupboard']],
+  ['The cottage', [...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug', 'door'] : []), 'house', 'mailbox', 'cupboard']],
   ['The Nest', ['nest', 'marmalade', 'strands']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
   ['Voices and words', ['speaker', 'feeling', 'callAge', 'words']],
@@ -161,6 +162,23 @@ export function CONTROLS(step, s, now = {}) {
   if (step === 1) return !s.walk ? 'Tap the grass, a good way off.' : !s.again ? now.walking ? 'On your way. Tap somewhere else.' : 'You’re there. Go further, and change your mind on the way.' : !s.stick ? now.walking ? 'The new place wins. Now push the circle.' : 'Tap the grass once more, and push the circle on the way.' : 'It’s yours again. Is your little one keeping up?';
   if (step === 2) return !s.jetty ? now.walking ? 'Off you go.' : 'Tap the far end of the planks.' : !s.nowhere ? 'Now tap the water, and the sky.' : 'No walk, no mark and no sound. Just as it should be.';
   return !s.photo ? 'Toolbox, then Photo. Tap the grass, and you should stay put.' : !s.hushed ? 'Done, then Toolbox, then Garden. Sounds off, Reduce motion on. Tap the grass.' : 'A still mark, and no sound. That’s everything.';
+}
+// Pretend pairs for the two stars on the cottage door (3.2). Each is a fresh pair of charts, worked out like any other choice here. The second
+// has the first one's colours and another pattern, and the third has them the other way up
+const pair = (label, coatA, coatB, more) => [label, { family: 'axolotl', age: 'hatchling', coatA, coatB, markA: 'blush', markB: 'crescent', earA: 'teardrop', earB: 'waves', tail: 'curl', spot: 'step', ...more }];
+export const DOOR_PAIRS = typeof HOST === 'undefined' || HOST === 'web' ? [
+  pair('Peach over sage', 'fire', 'earth'), pair('Peach over sage, another pattern', 'fire', 'earth', { spot: 'jetty' }), pair('Sage over peach', 'earth', 'fire'),
+  pair('Butter yellow over lavender', 'air', 'water', { tail: 'sweep' }), pair('Lavender over lavender', 'water', 'water'),
+] : [];
+const POINT = ['top', 'upper left', 'lower left', 'lower right', 'upper right'];
+/** s: { here, ready, emblem, swing, done, indoors, been }; c: the choices. What the card by the door says */
+export function DOOR(s, c) {
+  if (!s.ready) return s.here ? 'Just a moment…' : 'The cottage is on its way.';
+  if (c.door === 'open') return s.done ? 'Shut again. Tap Again to see it once more.' : s.swing > 0.98 ? 'Wide open.' : s.swing > 0.02 ? 'There it goes.' : 'Watch the door.';
+  if (c.door === 'dark') return s.indoors ? 'You’re home. Go back outside when you’re ready.' : s.been ? 'Home, and out again. Are they the same two stars?' : 'Tap the door to go in.';
+  if (!s.emblem) return 'Both stars are plain gold.';
+  const dye = hex => COLOR[ELEMENTS.find(k => STAR_COLOURS[k] === hex)], { upper, lower, facet } = s.emblem;
+  return `${dye(upper)} above, ${dye(lower).toLowerCase()} below. ` + (facet === null ? 'No point is brighter than the rest.' : `The big star’s ${POINT[facet]} point is the bright one, and the small star mirrors it.`);
 }
 /** s: { phase, t, walking, drowse, asleep, auto, indoors, nap, done }; c: the choices */
 export function CARRIED(s, c) {

@@ -4,6 +4,24 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 3.2 — The pair's two stars
+
+**To try · Checkpoint A only, January 2, 2027.** From main `e5a2df51` on `claude/wizardly-fermat-pdljvq` ([packet](../design/build-packets/3.2-3.3-finishing-the-cottage.md), [D-209](../design/decisions.md#d-209--the-two-stars-on-the-door)). The [branch register](../governance/branches.md) has the deployed commit. 3.2 stays Partly built until Serena accepts it. Checkpoint B (3.3) is not started.
+
+**What to try.** Test room → **Test our door** opens a fresh pretend garden with the panel shut and a fixed view of the door. The card says which colours and which point you should be seeing. Again, From the path or Close up, Next pair and Next check. The permanent controls are under Places → Our door.
+
+**How.** `core/pair-emblem.js` turns the saved charts into two palette colours and one of five points, and that is all that goes on to the drawing. `look/doorStars.js` dyes a copy of `doorBrass`'s vertex colours as `cottagePack.js` hands over each weight. `emblem()` in `render/cottage.js` redyes the built weights if the charts change, which only the Test room does live. No change to shapes, packs, hinge, materials or saves.
+
+**Verification.** All 1,023 tests pass, 12 of them new. Against main at the same view, the settled house draws the same pieces (38, 38, 37, 33) and triangles (203,441, 141,617, 92,909, 31,743) at its four weights, and asks for the same files. Hosted desktop Chromium: the whole checklist by its own buttons, with and without Reduce Motion (going in and out was called directly); all five pairs at 390 × 664 and 664 × 390; snow at dusk, rain at night, spring sunset and summer afternoon; each weight and back; an older save opened from the title. No page errors. The player build keeps the Test room shut. Single page 15,329,797 bytes, 1,447,419 free; it has no packed cottage, so its plain stand-in door is unchanged.
+
+**Limits.** Not seen on a phone yet. Desktop drawing was too slow to judge the swing's smoothness or shimmer while walking. Mid-swing was not caught in a still, only open and shut. Getting dressed was not opened in the browser; it builds the cottage by the same call. From the starting spot on the path your own head hides the small star, as before.
+
+### Build learning
+
+- **Choice:** the dye fades out before the rim instead of filling the face. Filling it left a hairline of gold that nearly vanished at phone size. **Next use:** judge an edge at 390 wide, not from the mesh.
+- **Choice:** more dye reaches the edge at the lighter weights, because simplifying had removed most of the middle points there and the bright point nearly vanished. **Next use:** check any vertex-colour detail at every weight, not only close up.
+- **Evidence:** one-frame draw calls for the same view ranged from 152 to 266 while people were still arriving. **Next use:** compare a settled house piece by piece, not one frame of the whole garden.
+
 ## 2.9 — The Nest's kettle and spoon
 
 **Done · accepted January 2, 2027 (Pacific).** From main `77c70cea` on `claude/zen-galileo-3w1tyc` ([D-208](../design/decisions.md#d-208--what-you-hear-through-the-nests-wall)). Privately deployed at `d61e6e39` (build `game-e3640f9b96`; [deployment run 53297367258](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53297367258) passed test, build and the access gate, and the address answers 404 without the key). Integrated on `main` with the founder's final approval.

@@ -13,7 +13,7 @@ import { elements, ELEMENTS } from './chart.js';
 // name. The colours are the approved Astral Bloom egg colours (CH-13).
 export const STAR_COLOURS = { fire: '#ff9f86', earth: '#98cc86', air: '#ffd866', water: '#ad94ea' };
 export const FAMILIES = { fire: 'fox', earth: 'bear', air: 'bunny', water: 'axolotl' };
-const strongest = e => ELEMENTS.reduce((best, k) => (e[k] > e[best] + 1e-9 ? k : best), ELEMENTS[0]);
+export const strongest = e => ELEMENTS.reduce((best, k) => (e[k] > e[best] + 1e-9 ? k : best), ELEMENTS[0]);
 export function inherit(charts) {
   const ea = elements(charts.a), eb = elements(charts.b), both = {};
   for (const k of ELEMENTS) both[k] = ea[k] + eb[k];
