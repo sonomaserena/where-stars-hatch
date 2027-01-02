@@ -4,6 +4,26 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 2.9 — The Nest's kettle and spoon
+
+**To try · January 2, 2027.** From main `77c70cea` on `claude/zen-galileo-3w1tyc` ([D-208](../design/decisions.md#d-208--what-you-hear-through-the-nests-wall)). DEPLOYED
+
+**To check.** Test room → **Test the nest’s kettle and spoon**. One listening check, on the existing **She asks you in** evening. Her answer closes 2.9.
+
+**How.** The two captions in `content.js` name their `sound`, and the spoon waits `after` 1.2 s. `nestVisit.js` has both fetched as you set off, plays each once, and stops both in `comeOut`, which early and ordinary goodnights share. `playCue` and `hushCue` in `audio.js` do the sounding: one play at a time, a file that arrives after goodnight never starts, the Sounds switch works mid-sound, and the memory is let go on the way out. Captions, their timing, her voice and everything you see are as they were.
+
+**Verification.** All 1,011 tests pass, eight of them new. In the hosted page in desktop Chromium, launched from the Test room, recording what reaches the speaker: a whole visit, and one with Music off, Sounds switched off and on, and goodnight mid-spoon. Silent with Sounds off, back when it's on, silent again after goodnight. No page errors. Single page 15,327,342 bytes, 1,449,874 spare; it has neither the Nest nor its sounds.
+
+**Limits.** Nobody has listened yet: takes and levels were chosen by measurement. Not heard on an iPhone. Software drawing ran the garden slowly, so the scripts hurried the walk and held the visit to real time. ElevenLabs: twelve takes, 372 included credits, no overage.
+
+**Found, not fixed: an older fault, and its own small job.** If your little one goes off to play with her wool (`knitting`) while her question is up, **Go in with her** does nothing for about six seconds. `goToNest` in `game.js` checks `mayAsk` again, and `askable` is false in that mode. Tap her again and it works. It's in the accepted invitation, so this pass left it alone. To see it: start at the Nest with `nest: 'invite'`, and answer 5 to 10 seconds after she asks.
+
+**Build learning.**
+
+- **Choice:** levels set from her murmur, not the music. It measures −44, far below everything else, and the first kettle would have covered it. **Next use:** measure the quietest thing a new sound plays beside, not only the loudest.
+- **Choice:** a second round of kettles that asked for the bubbles. The first was nearly all rumble, under the music's pads and beyond a phone. **Next use:** ask for the part of a sound a small speaker can carry.
+- **Choice:** raw takes kept out of this public repository, by ElevenLabs' rule on isolated audio files. Earlier raw takes are already here (`experiments/planet-roomier/sound/`, `path-tap-v1-source.mp3`) and were left alone. **Next use:** record IDs and checksums; Serena to decide about the old ones.
+
 ## 2.22 — Quiet controls and walking
 
 **Done · accepted January 2, 2027 (Pacific).** From main `597b5c01` on `claude/gifted-cori-wqkkx1` ([D-197](../design/decisions.md#d-197--quiet-controls-and-walking)). Privately deployed at `2cce2c3f` (build `game-a924b65701`; [deployment run 53288497090](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53288497090) passed test, build and the access gate, and the address answers 404 without the key or with a wrong one). Integrated on `main` with the founder's final approval after the sound correction.

@@ -6,6 +6,9 @@ import { newGarden } from '../src/core/save.js';
 import { HILL, NEST, dist, OBSTACLES } from '../src/core/world.js';
 import { asksTonight, GAP, INSIDE } from '../src/core/nestVisit.js';
 import { BIRDSONG } from '../src/core/content.js';
+import { readFileSync } from 'node:fs';
+import { FEATURES } from '../src/core/live-tests.js';
+import { CHOICES } from '../src/core/tryout.js';
 
 const NOW = Date.UTC(2026, 11, 8, 23), SPOT = [HILL.chair[0] + 0.4, HILL.chair[1] - 0.8];
 const run = (g, s, each) => { const out = []; for (let i = 0; i < s * 30; i++) { g.update(1 / 30, {}); each?.(g.frame, i / 30); out.push(...g.events.splice(0)); } return out; };
@@ -62,3 +65,49 @@ test('while it lasts nothing else can be tapped, and you can say goodnight early
 });
 test('the Test room can have her ask straight away', () => { const g = evening({ nest: 'invite', known: false, visits: 1 }); run(g, 8); assert.equal(g.frame.nest.moment, 'out'); assert.ok(wantsYou(ask(g))); });
 test('nothing she says gives away who else might be in', () => { assert.doesNotMatch(JSON.stringify(BIRDSONG.nest), /Mr\.|somebody|someone|shadow|husband| he | they /i); });
+
+// ---------- the kettle and the spoon, through the wall (2.9, D-191) ----------
+const NAMES = BIRDSONG.nest.outside.filter(o => o.sound).map(o => o.sound), cues = evs => evs.filter(e => e.type === 'sound' && NAMES.includes(e.name)).map(e => [e.name, e.ready ? 'ready' : e.stop ? 'stop' : 'play']);
+const inside = g => { ask(g); g.act('nest:in'); const evs = []; let t = 0; while (g.nestVisit.phase !== 'inside' && t++ < 60 * 30) { g.update(1 / 30, {}); evs.push(...g.events.splice(0)); } return evs; };
+test('the kettle and the spoon are heard once each, with their own captions, and never over her voice', () => {
+  const g = later(evening()), before = inside(g); assert.deepEqual(cues(before), NAMES.map(n => [n, 'ready']), 'fetched on the way in'); const at = [];
+  for (let i = 0; i < 40 * 30; i++) { g.update(1 / 30, {}); for (const e of g.events.splice(0)) at.push([i / 30, e]); }
+  assert.deepEqual(cues(at.map(a => a[1])), [...NAMES.map(n => [n, 'play']), ...NAMES.map(n => [n, 'stop'])]);
+  const when = f => at.filter(a => f(a[1])).map(a => a[0]), line = k => when(e => e.type === 'caption' && e.text === BIRDSONG.nest.outside[k].text)[0], rings = n => when(e => e.name === n && !e.stop)[0], voice = when(e => e.name === 'birdsong');
+  assert.ok(Math.abs(line(0) - 1.6) < 0.1 && Math.abs(line(1) - 9) < 0.1 && Math.abs(line(2) - 17) < 0.1, 'the accepted timing'); assert.equal(voice.length, 2); assert.ok(at.filter(a => a[1].name === 'birdsong').every(a => a[1].muffled && a[1].gain === 0.8));
+  assert.ok(rings('nest-kettle') - line(0) < 0.1); assert.ok(rings('nest-spoon') >= voice[0] + 1, 'after the murmur, which lasts 0.9 s');
+  for (const [name, secs] of Object.entries(SECONDS)) for (const v of voice) assert.ok(v + 0.9 <= rings(name) || v >= rings(name) + secs, name + ' leaves her voice alone');
+  assert.ok(rings('nest-spoon') + SECONDS['nest-spoon'] < INSIDE, 'over before the door opens');
+});
+for (const [name, wait, played] of [['before the kettle', 1, 0], ['while the kettle’s on', 4, 1], ['between the murmur and the spoon', 9.6, 1], ['with the spoon going round', 12, 2]]) test('say goodnight ' + name + ' and nothing is left sounding, or still to come', () => {
+  const g = later(evening()); inside(g); assert.equal(cues(run(g, wait)).filter(c => c[1] === 'play').length, played); g.act('nest:out'); const after = cues(run(g, 30)); assert.deepEqual(after, NAMES.map(n => [n, 'stop']));
+});
+const SECONDS = { 'nest-kettle': 7.3, 'nest-spoon': 6.6 };      // how long the files are (assets/audio/README.md)
+
+test('the engine plays each once, obeys Sounds, and lets go on the way out, even if the file is late', async () => {
+  const started = [], param = () => ({ value: 1, to: [], setTargetAtTime(v) { this.value = v; }, setValueAtTime(v) { this.value = v; }, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}, cancelScheduledValues() {} }), files = [];
+  class Ctx {
+    constructor() { this.state = 'running'; this.currentTime = 0; this.sampleRate = 100; this.destination = {}; } resume() { return Promise.resolve(); }
+    node(more = {}) { const n = { out: [], connect(to) { n.out.push(to); }, disconnect() { n.gone = true; }, start() {}, stop() {}, ...Object.fromEntries(['gain', 'frequency', 'Q', 'delayTime', 'threshold', 'ratio', 'detune', 'playbackRate'].map(k => [k, param()])), ...more }; return n; }
+    createBuffer(c, len) { return { getChannelData: () => new Float32Array(len) }; } async decodeAudioData(b) { return { from: b, duration: 5 }; }
+    createBufferSource() { const b = this.node({ start() { if (b.buffer?.from) started.push(b); }, stop(t) { b.stopped = t; } }); return b; }
+  }
+  for (const k of ['Gain', 'Oscillator', 'Convolver', 'BiquadFilter', 'Delay', 'DynamicsCompressor', 'ChannelMerger']) Ctx.prototype['create' + k] = function () { return this.node(); };
+  globalThis.window = { AudioContext: Ctx, __asset: id => new Promise((yes, no) => files.push({ id, yes: () => yes({ bytes: new Uint8Array(4) }), no: () => no(new Error('not in this build')) })) }; globalThis.document ??= Object.assign(new EventTarget(), { hidden: false });
+  const { createAudio } = await import('../src/platform/audio.js'), audio = createAudio(), settle = () => new Promise(r => setTimeout(r, 5)); audio.start();
+  audio.play('nest-kettle', { ready: true }); assert.equal(files.length, 1); files[0].yes(); await settle(); assert.equal(started.length, 0, 'ready isn’t playing');
+  audio.play('nest-kettle'); await settle(); assert.equal(files.length, 1, 'fetched once'); assert.equal(started.length, 1); const [kettle] = started, own = kettle.out[0], gate = own.out[0]; assert.ok(own.gain.value > 0 && own.gain.value < 1);
+  audio.set('sounds', false); assert.equal(gate.gain.value, 0, 'Sounds off, mid-simmer'); audio.play('nest-spoon', { ready: true }); audio.play('nest-spoon'); await settle(); assert.equal(started.length, 1); assert.equal(files.length, 1, 'nothing fetched for nobody');
+  audio.set('sounds', true); assert.equal(gate.gain.value, 1, 'and on again'); audio.set('music', false); audio.set('voices', false); assert.equal(gate.gain.value, 1, 'the other switches leave it be');
+  audio.play('nest-kettle', { stop: true }); assert.equal(own.gain.value, 0); assert.ok(kettle.stopped > 0 && kettle.stopped < 1, 'gone within a second');
+  audio.play('nest-spoon'); audio.play('nest-spoon', { stop: true }); files[1].yes(); await settle(); assert.equal(started.length, 1, 'you had already said goodnight');
+  audio.play('nest-spoon'); files[2].no(); await settle(); assert.equal(started.length, 1, 'a build without them is only quiet'); audio.play('nest-spoon'); assert.equal(files.length, 4, 'and it may try again'); files[3].yes(); await settle(); assert.equal(started.length, 2);
+  audio.mode('faraway'); assert.equal(started[1].out[0].gain.value, 0); audio.close();
+});
+test('only the hosted build carries them, and every sound a caption asks for is there', () => {
+  const build = readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'), audio = build.slice(build.indexOf('const AUDIO'), build.indexOf('} };', build.indexOf('const AUDIO'))), code = readFileSync(new URL('../src/platform/audio.js', import.meta.url), 'utf8');
+  assert.deepEqual(NAMES, ['nest-kettle', 'nest-spoon']); for (const n of NAMES) { assert.ok(audio.includes(`'${n}': ['${n}-v1.m4a'`), n); assert.ok(code.match(/const CUES = (.*);/)[1].includes(`'${n}'`), n); }
+});
+test('there’s one short check for it in the Test room, and it’s the evening she asks you in', () => {
+  const f = FEATURES.find(f => f.id === 'nest-sounds'); assert.equal(f.steps.length, 1); assert.equal(f.start.nest, 'invite'); assert.ok(CHOICES.nest[1].some(([k]) => k === f.start.nest)); assert.equal(f.start.weather, '');
+});

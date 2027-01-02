@@ -597,8 +597,8 @@ export const BIRDSONG = {
     ask: { both: 'That’s me done with the sky. There’s a new jar of marmalade in there, and I can’t get through it alone. Come in for a bit, the pair of you.', you: 'That’s me done with the sky. There’s a new jar of marmalade in there, and I can’t get through it alone. Come in for a bit.' },
     go: 'Go in with her', still: 'Is there still marmalade?', leave: 'Say goodnight',
     outside: [
-      { at: 1.6, text: 'The door shuts. Her boots go out on the step, and the kettle goes on.' },
-      { at: 9, text: 'From out here it’s only a murmur, and a spoon going round a cup.', voice: true },
+      { at: 1.6, text: 'The door shuts. Her boots go out on the step, and the kettle goes on.', sound: 'nest-kettle' },
+      { at: 9, text: 'From out here it’s only a murmur, and a spoon going round a cup.', voice: true, sound: 'nest-spoon', after: 1.2 },      // once she's said it
       { at: 17, text: 'Mrs. Birdsong laughs at something. The lid goes back on the jar, and comes off again.', voice: true },
     ],
     marmalade: { both: 'You come out with marmalade on your sleeve. {n} has it on its whole face.', you: 'You come out with marmalade on your sleeve.' },

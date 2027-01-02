@@ -1126,7 +1126,7 @@ function handleEvents() {
   const evs = game.events.splice(0).sort((a, b) => (b.type === 'say') - (a.type === 'say'));
   for (const e of evs) {
     if (e.type === 'save') { savePending = clock + 0.3; pocketState(); }
-    else if (e.type === 'sound') playCall(e.name, { gain: e.gain, delay: e.delay, muffled: e.muffled });
+    else if (e.type === 'sound') playCall(e.name, { gain: e.gain, delay: e.delay, muffled: e.muffled, ready: e.ready, stop: e.stop });
     else if (e.type === 'say') speech.show(e);
     else if (e.type === 'remark') setTimeout(() => showRemark(e), (e.delay || 0) * 1000);
     else if (e.type === 'caption') { if (game.button?.st.ask && e.from !== 'button') continue;   // one voice at a time

@@ -35,7 +35,10 @@ const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, file
   'far-star-1': ['far-star-1-v1.m4a', '39c4e711099d1dc5dc4ff0b012adaee41ec11212441241b3aeea8d623b4dcf2f'],
   'far-mumble-0': ['far-mumble-0-v1.m4a', '2cc0a9021bbf07cd3cd7c66b8f153fe68aee1543c29d0e6dc81541d94741962f'],
   'far-mumble-1': ['far-mumble-1-v1.m4a', '8389aad5ab276044789111e58a119e54ded7b3a6f8a7692b81a056a9375459d7'],
-  'far-mumble-2': ['far-mumble-2-v1.m4a', '53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996'] } };
+  'far-mumble-2': ['far-mumble-2-v1.m4a', '53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996'] ,
+  // the kettle and the spoon through the Nest's wall (2.9), made with ElevenLabs. The Nest itself is only in the hosted game
+  'nest-kettle': ['nest-kettle-v1.m4a', '82901e6bf8e06e89fa22465c99a8403144766c2de52cc857eabffd9fa5c7d70c'],
+  'nest-spoon': ['nest-spoon-v1.m4a', '7401cf8e61711d8b8064a8beaaf92a41c4de2b39bdf19c275ed1a12aaf2cf86e'] } };
 // the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. The single page includes the player and all the hair.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
   // Mrs. Birdsong's second body (D-103). Her first one's files stay in the folder and no longer ship

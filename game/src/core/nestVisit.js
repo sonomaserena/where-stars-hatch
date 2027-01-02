@@ -41,10 +41,12 @@ export function createNestVisit({ player, hatch, birdsong, emit, clip, name }) {
     if (!S.little) return true; const h = hatch, there = step(S.little, PACE * 1.05, dt);
     h.speed = there ? 0 : PACE; h.hop = there ? 0 : 1; if (!there) h.hopT += dt * (3.2 + PACE * 1.3); h.bounce = there ? 0 : Math.abs(Math.sin(h.hopT)) * 0.09 * (still ? 0.35 : 1); h.lift = floorRise(h.w.n) + h.bounce; return there;
   }
+  // the kettle and the spoon (platform/audio.js), heard from out here
+  const heard = L.outside.filter(o => o.sound).map(o => ({ name: o.sound, at: o.at + (o.after || 0) })), sounds = what => { for (const { name } of heard) emit('sound', { name, ...what }); };
   const face = (w, n, dt) => { if (dist(w.n, n) > 0.1) turnToward(w, toward(w, n), dt * 5); };
   function to(phase) { S.phase = phase; S.t = 0; }
   function comeOut() {
-    to('out'); S.moment = 'goodnight';
+    to('out'); S.moment = 'goodnight'; sounds({ stop: true });
     S.you.way = [fromDoor(3.5), NEST.at(-0.3, 4.15)]; if (S.little) S.little.way = [fromDoor(3.5), NEST.at(-1.05, 4.3)];
   }
   return {
@@ -54,9 +56,9 @@ export function createNestVisit({ player, hatch, birdsong, emit, clip, name }) {
     /** together: the little one comes too */
     start(together) {
       const [x, z] = NEST.local(player.w.n), side = x > 0.87 ? 1 : 0, round = z > 5.6 ? [side ? NEST.at(1.5, 5.5) : NEST.at(0, 5.4)] : [];
-      S = { phase: 'walk', t: 0, moment: 'out', youIn: false, littleIn: false, said: 0,
+      S = { phase: 'walk', t: 0, moment: 'out', youIn: false, littleIn: false, said: 0, rung: 0,
         you: walker(player.w, [...round, side ? NEST.at(1.3, 4.6) : NEST.at(0.1, 4.5)]), little: together ? walker(hatch.w, [side ? NEST.at(1.0, 5.35) : NEST.at(-0.35, 5.2)]) : null };
-      player.mode = 'nest'; player.auto = null; player.waveUntil = 0; clip('Idle');
+      sounds({ ready: true }); player.mode = 'nest'; player.auto = null; player.waveUntil = 0; clip('Idle');
       if (together) Object.assign(hatch, { mode: 'nest', asleep: false, still: false, lieTo: 0, lie: 0, jump: null });
       birdsong.goIn(HER_WAY, () => { S.moment = 'open'; }, () => { to('in'); S.you.way = [fromDoor(3.3), fromDoor(GONE)]; });
     },
@@ -72,6 +74,7 @@ export function createNestVisit({ player, hatch, birdsong, emit, clip, name }) {
         if (S.youIn && (S.littleIn || !S.little)) { S.moment = 'asked'; sticky.you = true; if (S.little) sticky.little = true; to('inside'); }
       } else if (S.phase === 'inside') {
         const next = L.outside[S.said]; if (next && S.t > next.at) { S.said++; emit('caption', { text: next.text }); if (next.voice) emit('sound', { name: BIRDSONG.voice, gain: 0.8, muffled: true }); }
+        const sound = heard[S.rung]; if (sound && S.t > sound.at) { S.rung++; emit('sound', { name: sound.name }); }
         if (S.t > INSIDE) comeOut();
       } else if (S.phase === 'out') {
         if (S.t < 1.1) return false;

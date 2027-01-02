@@ -7,6 +7,13 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
+  // the same evening as The Nest → She asks you in (D-156), with the kettle and the spoon through the wall (2.9, D-191)
+  id: 'nest-sounds', title: 'The Nest’s kettle and spoon', tab: 'Folk', folk: 'bird',
+  start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'nest', nest: 'invite', evening: 'pause', light: 'dusk', clock: 'hold' }),
+  steps: [
+    { title: 'Hide the controls, tap Mrs. Birdsong and go in with her. Listen for the kettle, then the spoon. Say goodnight while it’s still going round. Does it stop? And are they too loud, too faint, or right?', patch: {}, play: true },
+  ],
+}, {
   // the card that follows along says what's happening (TOGETHER in tryout.js). Again and Next animal start the same thing over
   id: 'affection', title: 'Time together', tab: 'Animals', affection: true, retired: true,
   start: cleanChoices({ family: 'fox', age: 'hatchling', place: 'garden', evening: 'pause', weather: 'dry', light: 'afternoon', clock: 'hold', affection: 'lie' }),

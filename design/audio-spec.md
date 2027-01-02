@@ -78,6 +78,10 @@ A shooting star, `eleven_text_to_sound_v3`, 6 seconds, three takes:
 
 **D-057 historical context, updated by D-191.** Falling stars, space and the astronaut are make-believe. Preserve the accepted Planet audio. Species-accurate cricket sounds remain subject to the wildlife fidelity rule in [current audio routing](#audio-production-routing-d-191).
 
+## Through the Nest's wall (D-208)
+
+Waiting for Serena's ear. While Mrs. Birdsong has you in, a kettle begins to simmer as its caption comes up, and a teaspoon goes round a cup about a second after her first murmur. Each is heard once, quiet, with the wall and a small room around it. Neither ever sounds under her voice: it's very soft, and the kettle is as low as it is. Both stop when you come out. AUD-026 and AUD-027; takes, levels and rights are in [the audio README](../assets/audio/README.md).
+
 ## The settling soundscape (D-183)
 
 **Approved creative direction, December 30, 2026.** Serena wants the game to be a place an anxious or overstimulated player might choose for its music and sound alone: calming, soothing, beautiful and unmistakably Celestial Folkcraft. The artwork should be heard as well as seen. This is a comfort-oriented entertainment experience, not treatment for anxiety, a clinical claim or a promise of sleep. Keep the approved title/egg/milestone identity, Planet soundtrack and pending original Little Portraits recording (AUD-003); no substitutes or reopening unrelated accepted audio.

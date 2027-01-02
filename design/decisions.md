@@ -1978,3 +1978,14 @@ Nothing is saved, so there is nothing to undo in anyone's garden.
 ## D-207 · A living sky
 
 **January 2, 2027. Founder-approved planned refinement.** Serena wants the garden sky beautiful by day and night and across seasons, with a relaxing magical Celestial Folkcraft sun, moon, stars and clouds. Adopt [A living sky](game-design.md#light-sky-and-sound) within 4.4, borrowing 4.16's layered paper-theatre approach as live, lightweight, independently moving sky elements rather than a fixed video. Preserve D-198 local time/weather, true astronomical sun/moon positions and lunar phase, natural versus symbolic star layers, the telescope, Astral Horizon, seasonal coherence, 2.15 cloud-watching shapes and comfortable readable lighting with reduced-motion alternatives. The accepted SKY-001, SKY-002, LGT-001 and LGT-002 studies already cover the visual direction; identify any missing production layers only at the assigned phase, with a matched Development Room comparison. No new video, art campaign, phase, paid work or runtime sky change now. 4.4 remains Partly built and the accepted Planet overlay remains separate.
+
+## D-208 · What you hear through the Nest's wall
+
+**January 2, 2027. Made while building 2.9's kettle and spoon, for Serena to accept or change.** D-156 settled the visit, and left these two sounds to the captions alone.
+
+- **Once each, and never under her voice.** The kettle starts with its own caption and has gone before she murmurs. The spoon waits until the murmur is over.
+- **As quiet as she is.** Both peak level with her muffled murmur, about 6 dB softer than the walking tap Serena accepted. The first tap was turned down for being too loud, so these start low.
+- **The spoon is less muffled than she is.** A wall as thick as the one on her voice would swallow a spoon whole. Hers hasn't changed.
+- **Saying goodnight ends them,** over about half a second, and anything still to come never starts.
+
+Nothing is saved. To make either softer or louder, change its one number in `CUES`, `game/src/platform/audio.js`. To take them out again, remove `sound` from the two lines in `content.js`.

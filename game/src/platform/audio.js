@@ -28,6 +28,9 @@ const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { lev
 // and its soft room (.32). level is the only thing that isn't the original's: this garden's music is louder than that one's,
 // and at 3 the tap sits just under it, 6 dB below the recorded one Serena found too loud (January 2, 2027)
 const TAP = { low: 560, spread: 90, mix: 0.55 * 0.75, room: 0.32, level: 3 };
+// What comes through the Nest's wall while you're in there (2.9, D-191): the kettle, then a spoon going round a cup, once each. The wall and the room are
+// already in the files (experiments/nest-sounds). These are their levels, set against the garden's music and her muffled voice in this engine's own mix
+const CUES = { 'nest-kettle': 0.13, 'nest-spoon': 0.1 };
 const HUSH = 1.45;       // the hush of space, set to sit where it did in the film Serena approved (D-141)
 const LOUD = 1.3;      // the music's own level. At 0.9 most of the garden's sat under what a phone's speaker can carry (December 24, 2026)
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
@@ -251,6 +254,25 @@ export function createAudio() {
     for (const [m, a] of [[1, 1], [2.6, 0.22]]) { const o = ctx.createOscillator(), part = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; part.gain.value = a; o.connect(part); part.connect(g); o.start(at); o.stop(at + 0.19); }
     const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(); src.buffer = whiteNoise(); band.type = 'bandpass'; band.frequency.value = 1600; band.Q.value = 1.2; src.connect(band); band.connect(tapEnv(at, 0.03 * k, 0.004, 0.025)); src.start(at); src.stop(at + 0.075);
   }
+  // ---------- the kettle and the spoon: fetched as you go in, let go as you come out ----------
+  const cues = {}; let cueOut = null;
+  const cue = name => cues[name] ||= { turn: 0, buf: null, playing: null };
+  function fetchCue(name) {
+    const c = cue(name);
+    return c.buf ||= window.__asset(name).then(({ bytes }) => ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength))).catch(() => { c.buf = null; return null; });      // a build without them is quiet
+  }
+  async function playCue(name, k = 1) {
+    hushCue(name, true); const c = cue(name), turn = c.turn, buf = await fetchCue(name);
+    if (!buf || turn !== c.turn || !on.sounds || ctx.state !== 'running') return;      // you may have said goodnight while it was being fetched
+    if (!cueOut) { cueOut = ctx.createGain(); cueOut.connect(sfxBus); } cueOut.gain.cancelScheduledValues(t0()); cueOut.gain.value = 1;
+    const src = ctx.createBufferSource(), gain = ctx.createGain(); src.buffer = buf; gain.gain.value = CUES[name] * k; src.connect(gain); gain.connect(cueOut);
+    const playing = c.playing = { src, gain }; src.onended = () => { gain.disconnect(); if (c.playing === playing) c.playing = null; }; src.start(t0());
+  }
+  /** Stops it over about half a second, or stops it from starting. keep: hold on to the recording */
+  function hushCue(name, keep = false) {
+    const c = cue(name); c.turn++; if (!keep) c.buf = null; if (!c.playing) return;
+    const { src, gain } = c.playing; c.playing = null; gain.gain.setTargetAtTime(0, t0(), 0.12); src.stop(t0() + 0.7);
+  }
   const calls = typeof HEARTHSPEECH === 'undefined' ? {} : HEARTHSPEECH;
   const decoded = new Map();
   let utterance = 0, lastCall, turn = 1;
@@ -308,7 +330,7 @@ export function createAudio() {
       on[kind] = value;
       if (kind === 'voices' && !value) { utterance++; lastCall?.gain.setTargetAtTime(0, t0(), 0.01); }
       if (!ctx) return;
-      if (kind === 'sounds') tapOut?.gain.setTargetAtTime(value ? 1 : 0, t0(), 0.01);
+      if (kind === 'sounds') { tapOut?.gain.setTargetAtTime(value ? 1 : 0, t0(), 0.01); cueOut?.gain.setTargetAtTime(value ? 1 : 0, t0(), 0.05); }
       if (kind === 'music' || kind === 'voices' || mode === 'faraway') announce();
       if (mode === 'faraway') { settle(0.9); for (const n of Object.keys(amb)) applyAmb(n); return; }
       if (kind === 'sounds') for (const n of Object.keys(amb)) applyAmb(n);
@@ -318,7 +340,7 @@ export function createAudio() {
     // 'lullaby' (title, births, egg), 'garden' (the evening's pads and plucks) or 'faraway' (Planet: music of its own, over the hush of space).
     // 'dressing' is quiet: Little Portraits (AUD-003) belongs there, and nothing stands in for it until the approved recording is here
     mode(m) {
-      if (m === mode) return; const was = mode; mode = m; this.ambience('far-music', m === 'faraway'); if (!ctx) return; announce();
+      if (m === mode) return; const was = mode; mode = m; for (const name of Object.keys(cues)) hushCue(name); this.ambience('far-music', m === 'faraway'); if (!ctx) return; announce();
       if (m === 'faraway' || was === 'faraway') { settle(m === 'faraway' ? 1.2 : 0.5); if (m === 'faraway') { space?.stop(t0()); space = hushOfSpace(); } else { space?.stop(t0() + 4); space = null; } }
       if (m !== 'faraway' && was !== 'faraway' && (m === 'dressing' || was === 'dressing')) musicBus.gain.setTargetAtTime(on.music && m !== 'dressing' ? LOUD : 0, t0(), 0.6);
       nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); nextSnore = t0() + 14; farShot = t0() + 8;
@@ -330,10 +352,13 @@ export function createAudio() {
       await say(key, opts);
       return true;
     },
+    /** stop and ready are for the kettle and the spoon: let it go, or fetch it now so that it's in time */
     play(name, opts = {}) {
+      if (opts.stop) { if (cues[name]) hushCue(name); return; }
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {
-        if (Object.hasOwn(calls, name)) { if (on.voices) say(name, opts).catch(() => decoded.delete(name)); }
+        if (Object.hasOwn(CUES, name)) { if (on.sounds) opts.ready ? fetchCue(name) : playCue(name, opts.gain); }
+        else if (Object.hasOwn(calls, name)) { if (on.voices) say(name, opts).catch(() => decoded.delete(name)); }
         else if (SFX[name] && on.sounds) SFX[name](opts.gain);
       };
       opts.delay ? setTimeout(go, opts.delay * 1000) : go();

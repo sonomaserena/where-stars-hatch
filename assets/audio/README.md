@@ -33,6 +33,21 @@ Not field recordings: made with ElevenLabs on December 26, 2026 (D-141), and app
 | `far-mumble-1-v1.m4a` | AUD-022 | `npAVEJGjhORyPcd8tbKK`. SHA-256 `8389aad5ab276044789111e58a119e54ded7b3a6f8a7692b81a056a9375459d7` |
 | `far-mumble-2-v1.m4a` | AUD-022 | `ZhAjOSuJbWZyWfHxefwS`. SHA-256 `53c4ea42fca756bda74b3e9873a0283f779d23bf891f68e85bf32fbb5b66c996` |
 
+## nest-*.m4a (AUD-026, AUD-027, the Nest)
+
+Not field recordings: original sounds made with ElevenLabs `eleven_text_to_sound_v3` on January 2, 2027, from Serena's included credits (372 in all, no overage). They're what you hear through the wall when Mrs. Birdsong has you in (2.9, D-208). [`sounds.py`](../../experiments/nest-sounds/sounds.py) makes both from the takes, with the small room and the wall already in them. Another encoder may give other bytes, so update `game/build.mjs` after running it. Not yet heard by Serena.
+
+| File | For | What it is |
+| --- | --- | --- |
+| `nest-kettle-v1.m4a` | AUD-026 | the kettle beginning to simmer. 7.2 s, mono, AAC-LC 64 kbps, 44.1 kHz, 59,347 bytes. SHA-256 `82901e6bf8e06e89fa22465c99a8403144766c2de52cc857eabffd9fa5c7d70c` |
+| `nest-spoon-v1.m4a` | AUD-027 | a teaspoon going round a cup. 6.58 s, the same format, 54,002 bytes. SHA-256 `7401cf8e61711d8b8064a8beaaf92a41c4de2b39bdf19c275ed1a12aaf2cf86e` |
+
+- **Takes used.** Bubbles: `Dq4xYGI6PKmWYPBnmLCX`, 9 s, prompt influence 0.6, SHA-256 `3f4f25dc5f21aa6e267959c2b326bd585b5fa8dec7f8a54f320ec44d108b956c`. The rumble under them: `KxDCiOfb9IJQnrQcwz6R`, 12 s, 0.5, SHA-256 `50e56f65106f11fc15e333f549e880741aa2b2d9a9c25b7359dc64bbbe7cf5bf`. Spoon: `mhME9Jt9YGwafF1Wf4rN`, 7 s, 0.5, SHA-256 `0811cfc2838e07ad0561e5a7ad846524a7c2ae53ef0132245a6c68314361b5b5`. All twelve takes are in Serena's ElevenLabs account, flow `uvROqxNT6xhBxImzsorP`.
+- **Prompts.** Bubbles: "Water in a small metal kettle starting to simmer, distinct little bubbles popping and ticking against the metal, a few at first then more, faint soft steam hiss, light and crisp, close-mic, no rumble, no whistle". Rumble: "Small enamel stovetop kettle just beginning to simmer, soft low rumble with tiny gentle bubbles slowly gathering, warm and quiet, close-mic in a small cosy kitchen, no whistle, no voices, no music". Spoon: "Teaspoon slowly stirring tea in a ceramic teacup, soft round unhurried circles, light gentle clinks of metal on china, two quiet taps on the rim at the end, close-mic, no voices, no music".
+- **Why these.** Chosen by measurement, not by ear. This kettle's bubbles really do gather, two or three a second and then six or more. The others ended in a clank, stopped dead or were all rumble, which a phone can't carry. The spoon has the most even circling, and the lowest ring of the four, so it gets through a wall best.
+- **In the game:** `CUES` in `audio.js`, 0.13 and 0.1. Loudest 0.4 s, K-weighted, in the game's own mix: garden music −22 (typically −28), the accepted walking tap −38, her muffled murmur −44, the kettle −44, the spoon −44. They follow the Sounds switch. The single page leaves them out, as it does the Nest.
+- **Rights,** read January 2, 2027 in ElevenLabs' [sound effects terms](https://elevenlabs.io/sound-effects-terms) (Exhibit 4, updated December 18, 2026) and [terms of service](https://elevenlabs.io/terms-of-use) (October 9, 2026): a paid plan may use them commercially inside a game, and no credit or revenue limit was found for sound effects. They may not be offered as "isolated audio files or samples" or in a sound library. This repository is public, so the raw takes stay in the account and aren't kept here. Nothing says outright that the rights outlast the subscription, so check before release.
+
 ## path-tap-v1.m4a (not used)
 
 **Turned down by Serena on January 2, 2027:** on her iPhone it was too loud, clashed with the music and didn't feel ambient. The game now makes Astral Bloom's own tap instead (AUD-025, `TAP` in `audio.js`), with no file. Kept as a record; neither build carries it.

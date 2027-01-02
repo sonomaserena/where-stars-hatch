@@ -258,6 +258,28 @@
       "source": "Astral Bloom prototype/world/world.js sfx.tap(), blob eff64facdc18f0c8388b83d5b0f1785018df83de; made in the browser",
       "requirement": "required",
       "status": "pending-verification"
+    },
+    {
+      "id": "AUD-026",
+      "name": "The Nest’s kettle",
+      "category": "sfx",
+      "action": "produce",
+      "context": "Once each visit, through the Nest’s wall while Mrs. Birdsong has you in (D-208)",
+      "source": "ElevenLabs sound effects, January 2, 2027; a kettle beginning to simmer; made in experiments/nest-sounds/sounds.py",
+      "requirement": "required",
+      "status": "pending-verification",
+      "asset": "assets/audio/nest-kettle-v1.m4a"
+    },
+    {
+      "id": "AUD-027",
+      "name": "The Nest’s teaspoon",
+      "category": "sfx",
+      "action": "produce",
+      "context": "Once each visit, through the Nest’s wall while Mrs. Birdsong has you in (D-208)",
+      "source": "ElevenLabs sound effects, January 2, 2027; a teaspoon going round a cup; made in experiments/nest-sounds/sounds.py",
+      "requirement": "required",
+      "status": "pending-verification",
+      "asset": "assets/audio/nest-spoon-v1.m4a"
     }
   ]
 }
