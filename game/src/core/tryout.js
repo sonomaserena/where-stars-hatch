@@ -74,7 +74,8 @@ export const CHOICES = {
   nest: ['The Nest', [['', 'Whatever the moment brings'], ['reading', 'Reading indoors, in the rain or snow'], ['asked', 'The window lit, the evening she’s asked you in'], ['open', 'The door opening'], ['goodnight', 'The door opening again, as you leave'], ['invite', 'She asks you in: talk to her in her chair']]],
   marmalade: ['Marmalade', [['', 'Only after she’s had you in'], ['both', 'On your sleeve and its face'], ['little', 'Only on its face'], ['you', 'Only on your sleeve']]],
   house: ['The cottage', [['', 'Whatever the hour brings'], ['arrival', 'The door standing open']]],
-  ...(typeof HOST === 'undefined' || HOST === 'web' ? { door: ['The door’s two stars', [['', 'Whenever you choose'], ['look', 'Close to the door'], ['open', 'The door opening and shutting'], ['dark', 'Coming home after dark']]] } : {}),
+  ...(typeof HOST === 'undefined' || HOST === 'web' ? { door: ['The door’s two stars', [['', 'Whenever you choose'], ['look', 'Close to the door'], ['open', 'The door opening and shutting'], ['dark', 'Coming home after dark']]],
+    tea: ['Making tea', [['', 'Whenever you choose'], ['make', 'Pour it yourself'], ['easy', 'The easy pour'], ['leave', 'Changing your mind'], ['quiet', 'With less motion'], ['look', 'The new things in the room']]] } : {}),
   mailbox: ['The Starpost', [['', 'Nothing in it'], ['waiting', 'Flag up, a letter waiting'], ['open', 'Its door open, and the letter in it']]],
   cupboard: ['The little cupboard', [['', 'Shut'], ['open', 'Open']]],
   planting: ['Plant a seed', [['', 'Show the sample flowers'], ['fast', 'Grow in 68 seconds'], ['double', 'Double bloom in 68 seconds']]],
@@ -108,7 +109,7 @@ export const GROUPS = [
   ['The Moon Garden', ['planting', 'plots', 'growth', 'gardenMotion', 'gardener', 'gardenerface']],
   ['The orchard', ['juniper', 'juniperface']],
   ['The dock and the hill', ['angler', 'frog', 'bird', 'button', 'talk', ...(typeof HOST === 'undefined' || HOST === 'web' ? ['introductions'] : [])]],
-  ['The cottage', [...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug', 'door'] : []), 'house', 'mailbox', 'cupboard']],
+  ['The cottage', [...(typeof HOST === 'undefined' || HOST === 'web' ? ['rug', 'door', 'tea'] : []), 'house', 'mailbox', 'cupboard']],
   ['The Nest', ['nest', 'marmalade', 'strands']],
   ['From far away', ['neighbour', 'pair', 'sleepers', 'passing', 'wonder']],
   ['Voices and words', ['speaker', 'feeling', 'callAge', 'words']],
@@ -179,6 +180,24 @@ export function DOOR(s, c) {
   if (!s.emblem) return 'Both stars are plain gold.';
   const dye = hex => COLOR[ELEMENTS.find(k => STAR_COLOURS[k] === hex)], { upper, lower, facet } = s.emblem;
   return `${dye(upper)} above, ${dye(lower).toLowerCase()} below. ` + (facet === null ? 'No point is brighter than the rest.' : `The big star’s ${POINT[facet]} point is the bright one, and the small star mirrors it.`);
+}
+// The cottage's last fittings (3.3), each from somewhere you can see it properly. In the camera's own terms (stage.js)
+export const FITTINGS = typeof HOST === 'undefined' || HOST === 'web' ? [
+  { says: 'A basket of logs by the stove.', at: [-0.49, 0.30, -2.42], yaw: 12, pitch: 38, fit: [1.5, 1.3] },
+  { says: 'An empty shelf of your own, over your bed.', at: [-1.2, 2.95, -2.2], yaw: 0, pitch: 12, fit: [2.2, 1.7] },
+  { says: 'And one over the other bed.', at: [1.2, 2.95, -2.2], yaw: 0, pitch: 12, fit: [2.2, 1.7] },
+  { says: 'A letter board by the reading lamp, with nothing on it yet.', at: [-2.95, 1.6, 1.15], yaw: 50, pitch: 8, fit: [1.7, 1.6] },
+] : [];
+/** s: { here, nook, step, floor, bed, made, left, thing }; c: the choices. What the card says while you make tea */
+export function TEATIME(s, c) {
+  if (!s.here) return 'Tap Again to go back inside.';
+  if (c.tea === 'look') return s.nook === 'fitting' ? FITTINGS[s.thing].says : 'Have a look round, or tap Next thing.';
+  if (s.step === 'walk') return 'Walking over to the table.';
+  if (s.step === 'pour') return c.tea === 'make' ? 'Hold the ring until it’s gold all the way round. Let go and start again if you like.' : c.tea === 'leave' ? 'Pour a little, then tap Step back.' : s.poured > 0 ? 'Here it comes.' : 'Tap Pour it for me.';
+  if (s.step === 'ready') return c.tea === 'quiet' ? 'The steam hangs still. Can you still tell it’s ready?' : c.tea === 'leave' ? 'That’s a whole cup. Tap Again, and step back sooner.' : 'Steam from the cup. Tap Step back when you’ve seen it.';
+  if (c.tea === 'leave' && s.left) return s.floor === 'loft' || s.bed ? 'Up you got. That’s everything here.' : 'All cleared away. Now go past the little bed and up to yours.';
+  if (s.made) return 'That’s tea. Tap Again, or Next check.';
+  return s.nook === 'kitchen' ? 'Tap Make tea.' : 'Double tap the little table on the left.';
 }
 /** s: { phase, t, walking, drowse, asleep, auto, indoors, nap, done }; c: the choices */
 export function CARRIED(s, c) {

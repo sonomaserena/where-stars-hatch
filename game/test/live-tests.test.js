@@ -1,9 +1,9 @@
 import { HAIR } from '../src/core/you.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ANGLER_TIMES, anglerTime, cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
+import { TEATIME, FITTINGS, ANGLER_TIMES, anglerTime, cleanChoices, settle, tryoutGarden } from '../src/core/tryout.js';
 import { createGame } from '../src/core/game.js';
-import { FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
+import { NATURAL, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, nextValue, needsRestart, optionsFor } from '../src/core/live-tests.js';
 import { testCamera } from '../src/app/test-camera.js';
 
 const start = cleanChoices({ place: 'orchard', season: 'autumn', family: 'bunny', planting: 'fast' });
@@ -177,4 +177,14 @@ test('the door camera stays in front of the door, whatever it’s asked, and let
   assert.ok(!camera.door); camera.set('Door'); assert.ok(camera.door); const tall = take(390 / 664); f.player.pos[0] += 3; assert.deepEqual(take(390 / 664), tall);
   for (const shot of [tall, take(664 / 390)]) assert.ok([...shot.pos, ...shot.target].every(Number.isFinite));
   camera.set('Play'); assert.ok(!camera.door); assert.equal(take(0.6), f.camera);
+});
+
+test('Test tea at home starts inside the cottage, and each check leads from the real state of the cup', () => {
+  const f = ACTIVE_FEATURES.find(f => f.id === 'tea'); assert.ok(f.tea); assert.equal(f.start.place, 'cottage'); assert.deepEqual(f.steps.map(s => s.patch.tea), ['make', 'easy', 'leave', 'quiet', 'look']); assert.ok(f.steps.every(s => s.play));
+  assert.deepEqual(tryoutGarden(f.start).garden, tryoutGarden({ ...f.start, tea: '' }).garden); assert.equal(NATURAL.tea, '');
+  for (const tea of ['make', 'easy', 'leave', 'quiet']) assert.ok(!needsRestart(f.start, { ...f.start, tea }), tea);
+  const at = (tea, s) => TEATIME({ here: true, nook: 'kitchen', ...s }, { tea });
+  assert.equal(at('make', { nook: null }), 'Double tap the little table on the left.'); assert.equal(at('make', {}), 'Tap Make tea.'); assert.match(at('make', { step: 'pour', poured: 0 }), /^Hold the ring/); assert.match(at('easy', { step: 'pour', poured: 0 }), /Pour it for me/);
+  assert.match(at('make', { step: 'ready' }), /Step back/); assert.match(at('quiet', { step: 'ready' }), /hangs still/); assert.match(at('leave', { nook: null, left: true, floor: 'ground' }), /up to yours/); assert.match(at('leave', { nook: null, left: true, floor: 'loft' }), /everything/); assert.match(at('make', { here: false }), /back inside/);
+  assert.equal(FITTINGS.length, 4); FITTINGS.forEach((t, thing) => assert.equal(at('look', { nook: 'fitting', thing }), t.says));
 });

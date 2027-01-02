@@ -1,5 +1,5 @@
 import { measurePlay } from './play-measure.js';
-import { DOOR, DOOR_PAIRS, NEARBY, CONTROLS, CARRIED, TOGETHER, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
+import { TEATIME, FITTINGS, DOOR, DOOR_PAIRS, NEARBY, CONTROLS, CARRIED, TOGETHER, walkingPairs, ANGLER_TIMES, anglerTime, gamesFor, CHOICES, LOOKS, settle } from '../core/tryout.js';
 import { SKIN_TONES } from '../look/textileRegistry.js';
 import { SPEED_CHECK, FEATURES, ACTIVE_FEATURES, COMPARE, FOLK, PLACES, NATURAL, nextValue, optionsFor, needsRestart } from '../core/live-tests.js';
 
@@ -65,9 +65,12 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
   let been = false, swung = 0;
   const front = patch => { stop(); hide(); done = been = false; swung++; change({ door: now.door || 'look', carry: '', affection: '', pause: '', pebble: '', mood: '', move: '', pose: '', hands: '', ...patch }, 'doorstep', () => { hide(); if (now.door !== 'dark') lens('Door'); }); };
   const closer = btn('From the path', () => lens(view === 'Door' ? 'Play' : 'Door'));
+  // Tea at home (3.3): each time it's asked for, you're looking at the kitchen again, or at the first of the new things
+  let brewed = false, left = false, was = '', ask = null, thing = 0;
+  const brew = patch => { stop(); hide(); lens('Play'); change({ tea: now.tea || 'make', carry: '', affection: '', pause: '', pebble: '', mood: '', move: '', pose: '', hands: '', rug: '', ...patch }, 'cottage', () => { hide(); brewed = left = false; was = ''; thing = 0; ask = now.tea === 'look' ? FITTINGS[0] : now.tea === 'make' ? {} : 'kitchen'; }); };
   let done = false;
-  const again = patch => { if (now.door && !Object.hasOwn(patch || {}, 'pause')) return front(patch); if (now.affection && !Object.hasOwn(patch || {}, 'pause')) return settleDown(patch); if (now.carry && !Object.hasOwn(patch || {}, 'pause')) return lift(patch); if(now.pebble && !Object.hasOwn(patch||{},'pause')) return replay(patch); stop(); lens('Play'); change({ pebble:"", pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
-  const nextPair = () => { if (now.door) { const i = DOOR_PAIRS.findIndex(([, p]) => Object.keys(p).every(k => p[k] === now[k])); return front(DOOR_PAIRS[(i + 1) % DOOR_PAIRS.length][1]); } if (now.carry) { const all = ['fox', 'bear', 'bunny', 'axolotl']; return lift({ family: all[(all.indexOf(now.family) + 1) % 4] }); } const { family, age } = walkingPairs[(walkingPairs.findIndex(p => p.family === now.family && p.age === now.age) + 1) % walkingPairs.length]; again({ family, age }); };
+  const again = patch => { if (now.tea && !Object.hasOwn(patch || {}, 'pause')) return brew(patch); if (now.door && !Object.hasOwn(patch || {}, 'pause')) return front(patch); if (now.affection && !Object.hasOwn(patch || {}, 'pause')) return settleDown(patch); if (now.carry && !Object.hasOwn(patch || {}, 'pause')) return lift(patch); if(now.pebble && !Object.hasOwn(patch||{},'pause')) return replay(patch); stop(); lens('Play'); change({ pebble:"", pause: now.pause, mood: '', move: '', pose: '', ...patch }, 'doorstep', hide); };
+  const nextPair = () => { if (now.tea) { thing = (thing + 1) % FITTINGS.length; ask = FITTINGS[thing]; return; } if (now.door) { const i = DOOR_PAIRS.findIndex(([, p]) => Object.keys(p).every(k => p[k] === now[k])); return front(DOOR_PAIRS[(i + 1) % DOOR_PAIRS.length][1]); } if (now.carry) { const all = ['fox', 'bear', 'bunny', 'axolotl']; return lift({ family: all[(all.indexOf(now.family) + 1) % 4] }); } const { family, age } = walkingPairs[(walkingPairs.findIndex(p => p.family === now.family && p.age === now.age) + 1) % walkingPairs.length]; again({ family, age }); };
   const onward = btn('Next check', () => guide(step+1)), another = btn('Next animal', nextPair), controlling = () => step >= 0 && !!feature.controls; let seen = {};
   const keys = el('div');
   if (card) {
@@ -130,7 +133,7 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
   }
   /** Every frame: trial is where the comparison has got to (makeTrial in together.js), or null. away: indoors or looking closer */
   function watch(trial, away) {
-    if (!card || now.door || now.carry || now.affection || now.pebble || run || controlling()) return;
+    if (!card || now.tea || now.door || now.carry || now.affection || now.pebble || run || controlling()) return;
     const off = !trial || away || !panel.hidden, text = off ? '' : busy ? 'Getting the next one ready…' : NEARBY(trial, now);
     if (card.hidden !== off) card.hidden = off;
     if (!text || text === shown) return;
@@ -140,7 +143,7 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
   }
   /** Every frame: what's been tried so far on the Quiet controls and walking checklist, which this clears when a check starts over */
   function controls(tried, s) {
-    seen = tried; if (!card) return; if (another.hidden !== controlling()) another.hidden = controlling(); if (!controlling()) return;
+    seen = tried; if (!card) return; const alone = controlling() || !!now.tea && now.tea !== 'look'; if (another.hidden !== alone) another.hidden = alone; if (!controlling()) return;
     const off = !panel.hidden || s.away; if (card.hidden !== off) card.hidden = off; if (s.onJetty && step === 2) tried.jetty = 1; if (off) return;
     const text = busy ? 'Just a moment…' : CONTROLS(step, tried, s), title = (step+1) + '/' + feature.steps.length + '  ' + feature.steps[step].title;
     if (says.textContent !== text) says.textContent = shown = text; if (todo.textContent !== title) todo.textContent = title; onward.textContent = feature.steps[step+1] ? 'Next check' : 'Finish'; onward.hidden = false;
@@ -161,7 +164,7 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
   }
   /** Every frame by the door. s: see DOOR. Says whether the door should be standing open, which it is once for each time it's asked for */
   function door(s) {
-    if (!card) return false; const on = !!now.door && !run, name = on ? 'Next pair' : 'Next animal';
+    if (!card) return false; const on = !!now.door && !run, name = on ? 'Next pair' : now.tea ? 'Next thing' : 'Next animal';
     if (another.textContent !== name) another.textContent = name; if (closer.hidden !== (!on || now.door === 'dark')) closer.hidden = !closer.hidden; if (!on) { if (view === 'Door') lens('Play'); return false; }
     const off = !panel.hidden || s.away; if (card.hidden !== off) card.hidden = off;
     if (s.indoors) been = true; if (now.door === 'open' && s.shown === swung) done = true;
@@ -170,12 +173,21 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
     if (says.textContent !== text) says.textContent = shown = text; if (todo.textContent !== title) todo.textContent = title; onward.hidden = !guided; onward.textContent = guided && !feature.steps[step+1] ? 'Finish' : 'Next check';
     return now.door === 'open' && !busy && panel.hidden ? swung : 0;
   }
+  /** Every frame indoors with tea to make. s: see TEATIME. Gives back what to look at, once for each time it's asked for */
+  function tea(s) {
+    if (!card || !s || run) return null; const off = !panel.hidden || s.away; if (card.hidden !== off) card.hidden = off; if (off) return null;
+    if (s.step === 'ready') brewed = true; if (was && was !== 'ready' && !s.step) left = true; if (s.step) left = false; was = s.step || '';
+    const text = busy ? 'Just a moment…' : TEATIME({ ...s, made: brewed, left, thing }, now), guided = step >= 0 && feature.tea && feature.steps[step].patch.tea === now.tea, title = guided ? (step+1) + '/' + feature.steps.length + '  ' + feature.steps[step].title : '';
+    if (says.textContent !== text) says.textContent = shown = text; if (todo.textContent !== title) todo.textContent = title; onward.hidden = !guided; onward.textContent = guided && !feature.steps[step+1] ? 'Finish' : 'Next check';
+    if (busy || !s.here || !ask) return null; const a = ask; ask = null; brewed = left = false; was = ''; return a;
+  }
   const message = text => { msg.textContent = text || ''; };
   async function change(patch, place, done, game) {
     if (busy || run) return;
     if (now.carry && !Object.hasOwn(patch, 'carry') && ['age', 'pause', 'pebble', 'rug', 'move', 'pose'].some(k => patch[k] != null && Object.hasOwn(patch, k))) patch = { ...patch, carry: '' };
     if (now.affection && !Object.hasOwn(patch, 'affection') && ['pause', 'pebble', 'rug', 'move', 'pose', 'carry'].some(k => patch[k])) patch = { ...patch, affection: '' };      // something else to look at now
     if (now.door && !Object.hasOwn(patch, 'door') && (place && place !== 'doorstep' || ['age', 'pause', 'pebble', 'rug', 'move', 'pose', 'carry', 'affection'].some(k => patch[k]))) patch = { ...patch, door: '' };
+    if (now.tea && !Object.hasOwn(patch, 'tea') && (place && place !== 'cottage' || ['age', 'pause', 'pebble', 'rug', 'move', 'pose', 'carry', 'affection', 'door'].some(k => patch[k]))) patch = { ...patch, tea: '' };
     const settled = settle({ ...now, ...patch, ...(place ? { place } : {}) });
     if (needsRestart(now, settled.choices)) { stop(); advanced(settled.choices, Object.keys(patch)[0]); return; }
     busy = true; panel.setAttribute('aria-busy', 'true');
@@ -209,7 +221,8 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
   function guide(i) {
     stop(); pace(1); shown = '';
     const check = feature.steps[i];
-    if (!check) { step = -1; message(''); onward.textContent = 'Next check'; persist(); render(); if (now.door) change({ door: '' }); return; }
+    if (!check) { step = -1; message(''); onward.textContent = 'Next check'; persist(); render(); if (now.door) change({ door: '' }); if (now.tea) change({ tea: '' }); return; }
+    if (feature.tea) { step = i; tab = feature.tab; return brew(check.patch); }
     if (feature.door) { step = i; tab = feature.tab; return front(check.patch); }
     if (feature.carry) { step = i; tab = feature.tab; return lift(check.patch); } if (feature.affection) { step = i; tab = feature.tab; return settleDown(check.patch); }
     if(feature.game){step=i;return replay({closeGame:feature.game,...check.patch});}
@@ -315,6 +328,7 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
       panel.append(grid);
       if (HOST === 'web' && ['hatchling','budling'].includes(now.age)) panel.append(row(el('strong', 'Our door'), choose(title('door'), CHOICES.door[1], now.door, door => { step = -1; if (door) front({ door, ...(door === 'dark' ? { light: 'dusk' } : {}) }); else change({ door }); }),
         choose('A pretend pair', [['', 'Whose stars…'], ...DOOR_PAIRS.map(([label], i) => [String(i), label])], '', i => { if (i !== '') { step = -1; front(DOOR_PAIRS[i][1]); } })));
+      if (HOST === 'web' && ['hatchling','budling'].includes(now.age)) panel.append(row(el('strong', title('tea')), choose(title('tea'), CHOICES.tea[1], now.tea, tea => { step = -1; if (tea) brew({ tea }); else change({ tea }); })));
     } else {
       if (ACTIVE_FEATURES.length) panel.append(row(...(step >= 0 ? [btn('End checklist', () => guide(-1))] : ACTIVE_FEATURES.map(f => btn('Test ' + f.title.toLowerCase(), () => launch(f.start, f))))));
       panel.append(row(btn('Two-minute speed test', () => runSpeed(false)), btn('Long speed test', () => runSpeed(true))), el('p', SPEED_CHECK));
@@ -341,12 +355,13 @@ export function testDrawer({ now, apply, founder, pilot, camera, speed, remember
   message(note());
   if (step >= 0 && feature.carry) lift(feature.steps[step].patch);
   else if (step >= 0 && feature.affection) settleDown(feature.steps[step].patch);
+  else if (now.tea) brew(step >= 0 && feature.tea ? feature.steps[step].patch : {});
   else if (now.door) front(step >= 0 && feature.door ? feature.steps[step].patch : {});
   else if (playing()) replay({closeGame:feature.game,...feature.steps[step].patch});
   else if (pref.open || step >= 0 && !feature.controls && !feature.steps[step].patch?.pause) show();      // a comparison to watch starts with nothing over it
   let height = panel.offsetHeight;
   new ResizeObserver(() => { height = panel.offsetHeight; }).observe(panel);
-  return { hide, show, watch, controls, carrying, together, door, get measuring(){return !!run;}, play:pilot?play:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
+  return { hide, show, watch, controls, carrying, together, door, tea, get measuring(){return !!run;}, play:pilot?play:null, get open() { return !panel.hidden; }, get folk() { return folk; }, get height() { return panel.hidden ? 0 : height; }, change };
 }
 
 // ---------- while you're getting dressed (2.17). Hosted only, so its styles travel in here ----------

@@ -53,7 +53,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #photo div{display:flex;gap:6px}#photo button{flex:1 1 auto;min-height:44px;padding:4px 8px;border:0;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font:800 13.5px/1.1 inherit;font-family:inherit;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#photo button:is([aria-pressed=true],#adjust-btn[aria-expanded=true]){background:var(--ink);color:var(--paper2)}
 #game:not(.indoors) .snaps{display:none!important}
 #game.photo :is(#pocket,.top,#cards,#remark,#named){visibility:hidden;pointer-events:none}#game.photo{--pocket:48px}#game.photo #action:is([data-id=door],[data-id="room:out"]){display:none}#game.adjusting :is(#stick,.pad){visibility:hidden;pointer-events:none}
-#look-btn{min-width:112px;min-height:48px;border:0;border-radius:17px;padding:0 18px;background:rgba(255,248,236,.92);color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#look-btn[hidden]{display:none}#look-btn[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
+#look-btn{min-width:112px;min-height:48px;border:0;border-radius:17px;padding:0 18px;background:rgba(255,248,236,.92);color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(37,40,79,.2);touch-action:manipulation}#look-btn[hidden]{display:none}#also{min-width:112px;min-height:48px;border:0;border-radius:17px;padding:0 18px;background:rgba(255,248,236,.92);color:var(--ink);font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(37,40,79,.2)}#also[hidden],#pour[hidden]{display:none}#pour{position:absolute;left:-44px;top:-44px;width:88px;height:88px;padding:0;border:0;border-radius:50%;touch-action:none;background:conic-gradient(var(--honey) calc(var(--poured,0)*1turn),rgba(255,248,236,.85) 0);-webkit-mask:radial-gradient(circle,rgba(0,0,0,.14) 33px,#000 34px);mask:radial-gradient(circle,rgba(0,0,0,.14) 33px,#000 34px)}#look-btn[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
 #photo-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:min(100%,300px);margin:0;padding:6px 13px;border-radius:14px;background:rgba(52,54,95,.78);color:#fff8ec;font-size:14.5px;font-style:italic;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}#photo-tip.on{opacity:1}#game.photo:not(.adjusting) #photo-tip{bottom:calc(100% + 158px)}@media (max-height:480px){#game.photo:not(.adjusting) #photo-tip{bottom:calc(100% + 14px)}}
 #photo .drawer{flex-direction:column}#photo .drawer[hidden]{display:none}#photo .films button{padding:4px 3px;font-size:13px}#photo [data-film=stopmotion]{flex:0 1 86px}#photo #film-back{flex:0 0 64px}#photo .films label{flex:1;display:flex;align-items:center;gap:10px;min-height:38px;padding:0 14px;border-radius:15px;background:rgba(255,248,236,.9);color:var(--ink);font-weight:800;font-size:13.5px}#photo .films input{flex:1;min-width:0;height:38px;margin:0;accent-color:var(--ink)}
 @media (max-height:480px){#photo{width:min(calc(100% - 16px),800px)}#photo .drawer{flex-direction:row}#photo .drawer>div{flex:1 1 50%}}
@@ -254,7 +254,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .tr-msg:not(:empty){padding:5px;font-size:13px}
 #live-tests .tr-hide{width:100%;background:none;border:0;min-height:36px}
 #live-tests[aria-busy=true] :is(button,select){pointer-events:none}
-body.testing #game :is(#pocket,#stick,.pad,#cards,#caption,#remark,#named){visibility:hidden;pointer-events:none}
+body.testing #game :is(#pocket,#stick,.pad,#pour,#cards,#caption,#remark,#named){visibility:hidden;pointer-events:none}
 @media(max-height:680px){#live-tests .tr-hide{display:none}.tr-grip{height:15px}}
 @media(max-height:480px){#live-tests{max-height:66dvh}}
 #testroom{position:fixed;z-index:30}
@@ -453,8 +453,10 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="stick" aria-label="Walk: drag in this circle"><div id="knob"></div></div>
   <div class="pad">
     <button id="look-btn" aria-pressed="false" hidden>Look here</button>
+    <button id="also" hidden></button>
     <button id="action" hidden></button>
   </div>
+  <button id="pour" hidden></button>
   <div id="goodnight" role="group" aria-label="Goodnight" aria-live="polite" hidden></div>
   <div id="error" hidden></div>
   <!-- Photo mode, indoors and out (D-134): put the camera on its tripod, pick an angle, or clear everything off the picture -->

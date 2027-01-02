@@ -2005,3 +2005,22 @@ Nothing is saved. To make either softer or louder, change its one number in `CUE
 Most pairs will see one of the two lower points lit: of 400 made-up couples, 155 came out as squares and 158 as trines, because those can form on either side of the sky and have a wide reach. Butter yellow is the nearest of the four to the gold edge, so an air person's star is the quietest change.
 
 It's worked out on the device each time and never saved, so there is nothing to undo in anyone's garden. To go back to gold, return null from `emblemOf` in `game/src/core/pair-emblem.js`.
+
+## D-210 · Tea at home, and the cottage's last fittings
+
+**January 2, 2027. To try: waiting for Serena's iPhone review.** Checkpoint B of the [build packet](build-packets/3.2-3.3-finishing-the-cottage.md), for the day-one kitchen and storage in the [cottage specification](cottage-spec.md).
+
+- **Tea is made by looking at the kitchen.** Make tea and Step back are both there from then on. You walk over to the table if you aren't at it, then hold a finger on the ring round the nearest cup until it fills. Letting go only pauses it. A tap on the ring, or Pour it for me, does the whole pour. All of them end the same way: steam, and "Tea is ready."
+- **Hold, not trace.** The packet asked for a forgiving gesture over the cup. Holding needs no path to follow and can't be done wrongly.
+- **Nothing is kept.** No drinking, no reward, no count, nothing in the save. Anything else you do ends it: stepping back, walking, a chair, the stairs, bed, your little one, Photo, leaving, or switching away from the page.
+- **The cup carries the cue.** On an upright phone the kettle is usually out of the kitchen view, so its steam is extra.
+
+The fittings that fit, all built from the cottage's own wood, willow, linen and brass:
+
+- **Log basket**, smaller than the sheet's. The gap between the stove and the brick pier is about 25 cm and the sheet's basket is about 39 cm, so this one is 27 cm across and stands on the slab at the stove's front left corner, beside the yarn.
+- **Two personal shelves**, empty, one over each bed on the loft's low wall.
+- **Letter board**, empty, 64 by 48 cm where the plan had 80 by 60. The planned place at 307° is on the part of the wall that comes away whenever you look in, and would also hit the arched window's frame. It hangs at 292° instead, between the reading lamp and the picture rail.
+
+**Left out, for Serena to decide: the reading-wall shelf** planned under the letter board. At 307° nobody would ever see it. On the wall that stays, it would hit the lampshade, or hang at head height over floor you can walk on, or run into the picture rail. Fitting it means moving the lamp, and accepted furniture doesn't move without her. Default: leave it out.
+
+To undo the tea, take `room:tea` out of `action()` in `game/src/core/rooms.js`. To undo the fittings, remove their PLACES entries in `experiments/lookdev-room/cottage-things.js` and bake again. No garden is affected either way.

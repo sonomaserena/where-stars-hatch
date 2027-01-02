@@ -388,6 +388,9 @@ export const WAYMARK_LINES = {
   ribbon: 'A knitted ribbon, tied in a good firm knot. The path carries on past here.',
 };
 
+// Making tea at home (3.3): what to do with your finger, and what's said when there's nothing left to do
+export const TEA_TEXT = { ring: 'Hold to pour, or tap to have it poured for you', pour: 'The kettle’s hot. Hold your finger on the cup, and let go whenever you like.', ready: 'Tea is ready.' };
+
 // Carrying them (D-122): what each kind is like in your arms, and getting heavy
 // Brushing (2.15). says: as the bristles find each part of it. own: what this kind has to add. manners: what it's like to brush, once you know it
 export const BRUSHING = {

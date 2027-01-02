@@ -58,6 +58,9 @@ export const SPOTS = [
   { id: 'nook:kitchen', at: [-1.02, -1.05], near: 0.8, label: 'Look round the kitchen' }, { id: 'nook:desk', at: [-2.30, -0.02], near: 0.75, label: 'Look at the desk' },
   { id: 'nook:companion', at: [0.82, 1.66], near: 0.55, label: 'Look at the nook' }, { id: 'nook:washroom', at: [1.18, -1.28], near: 0.5, label: 'Look in the washroom' },
 ];
+// making tea (3.3): the cup nearest where you stand, the kettle's spout, and how long the whole pour takes when it's done for you. Nothing is saved or counted
+const KITCHEN = SPOTS[0].at, BACK = { id: 'nook:', label: 'Step back' };
+export const TEA = { cup: [-1.42, 0.80, -1.12], spout: [-0.02, 1.01, -2.90], long: 1.5 };
 // what a double tap on something shows: the middle of it and how big it is
 const PROPS = [['hearth', [0, 0.9, -2.8], 0.75], ['kitchen', [-1.62, 0.7, -1.18], 0.5], ['kitchen', [-2.2, 0.9, -2.4], 0.7], ['desk', [-3.1, 0.9, 0.3], 0.7], ['companion', [1.39, 0.4, 2.46], 0.65], ['washroom', [2.1, 1.0, -2.2], 0.8], ['loft', [-1.2, 2.75, -1.95], 0.7], ['loft', [1.2, 2.75, -1.95], 0.7]];
 
@@ -78,7 +81,7 @@ export const COTSIDE = beside;
 
 export function createRooms({ fov = 50 } = {}) {
   const w = { x: 0, z: 0, y: 0, floor: 'ground', s: 0, face: [0, -1], speed: 0, gait: 'Walk', clip: 'Idle', rate: 1, loop: true, seat: null, seatT: 0, bed: null, off: [0, 0] }, cam = createStage(fov);
-  const pet = { on: false, x: 0, z: 0, y: 0, face: [0, -1], speed: 0, hopT: 0, bounce: 0, knit: 0, nap: 0 }; let crumbs = [], auto = null, shape = 1, quiet = false, view = null, arms = null; const news = [];      // arms: { c, meet, turn, cot }, what you're carrying (carrying.js). news: what there is to say about it
+  const pet = { on: false, x: 0, z: 0, y: 0, face: [0, -1], speed: 0, hopT: 0, bounce: 0, knit: 0, nap: 0 }; let crumbs = [], auto = null, shape = 1, quiet = false, view = null, arms = null, tea = null; const news = [];      // arms: { c, meet, turn, cot }, what you're carrying (carrying.js). news: what there is to say about it
   const put = (x, z) => { w.x = x; w.z = z; }, foot = () => (w.y = 0, w.floor = 'ground', put(STAIRS.foot[0] + w.off[0], STAIRS.foot[1] + w.off[1])), top = () => (w.floor = 'loft', put(STAIRS.top[0] + w.off[0], STAIRS.top[1] + w.off[1]));
   const near = (p, d) => Math.hypot(w.x - p[0], w.z - p[1]) < d;
   function face(dir, dt, quick = 8) { const a = Math.atan2(w.face[0], w.face[1]); let d = Math.atan2(dir[0], dir[1]) - a; d = Math.atan2(Math.sin(d), Math.cos(d)); const n = a + clamp(d, -dt * quick, dt * quick); w.face = [Math.sin(n), Math.cos(n)]; return Math.abs(d); }
@@ -97,6 +100,15 @@ export function createRooms({ fov = 50 } = {}) {
     if (w.bed) up(true); if (w.seat) stand(); const S = [STAIRS.foot, STAIRS.top], way = [], here = w.floor, from = here === 'ground' ? [w.x, w.z] : STAIRS.foot;
     if (floor === 'ground') { if (here !== 'ground') way.push({ climb: -1 }); way.push(...route(...from, x, z).map(p => ({ p }))); } else { if (here === 'ground') way.push(...route(w.x, w.z, ...S[0]).map(p => ({ p }))); if (here !== 'loft') way.push({ climb: 1 }); way.push({ p: [clamp(x, -2.4, 1.05), clamp(z, -1.25, -0.95)] }); }
     auto = { way, then, stall: 0 };
+  }
+  // ---- a cup of tea ---- tea: { step: 'walk' | 'pour' | 'ready', poured: 0 to 1, by: pouring by itself }. It only lasts while you're looking at the kitchen
+  const canBrew = () => cam.nook === 'kitchen' && !arms && !w.seat && !w.bed && w.floor !== 'stair';
+  function brew() { if (!canBrew() || tea && tea.step !== 'ready') return; const t = tea = { step: 'walk', poured: 0, by: false }, there = () => { if (tea === t) { t.step = 'pour'; w.speed = 0; } }; if (w.floor === 'ground' && near(KITCHEN, 0.2)) there(); else go(...KITCHEN, 'ground', there); }
+  function noTea() { if (!tea) return; if (tea.step === 'walk') auto = null; tea = null; }
+  function steep(dt) {
+    if (!tea) return; if (cam.nook !== 'kitchen' || arms || w.seat || w.bed || tea.step === 'walk' && !auto) return noTea(); if (tea.step === 'walk') return;
+    const d = [TEA.cup[0] - w.x, TEA.cup[2] - w.z], l = Math.hypot(...d); face([d[0] / l, d[1] / l], dt, 5);
+    if (tea.step === 'pour' && tea.by) tea.poured = Math.min(1, tea.poured + dt / (quiet ? 0.05 : TEA.long)); if (tea.step === 'pour' && tea.poured >= 1) { tea.step = 'ready'; tea.by = false; }
   }
   const sit = i => { const c = chairs[i]; w.seat = { i, from: [w.x, w.z], to: [c.x + c.f[0] * SEAT.back, c.z + c.f[1] * SEAT.back], f: c.f }; w.seatT = 0; w.clip = 'Sit'; w.rate = 1; w.loop = false; cam.look('hearth', fireside(Math.sign(c.x) || 1)); };
   function stand() { if (!w.seat) return; const c = chairs[w.seat.i]; put(...c.front); w.y = 0; w.seat = null; w.clip = 'Idle'; w.loop = true; cam.leave(); }
@@ -121,6 +133,7 @@ export function createRooms({ fov = 50 } = {}) {
   const clearAhead = (reach, first) => { for (const a of [0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4, 1.9, -1.9, 2.5, -2.5, Math.PI]) { const c = Math.cos(a), s = Math.sin(a), f = [first[0] * c + first[1] * s, first[1] * c - first[0] * s]; if (w.floor === 'loft' ? loftOK(w.x + f[0] * reach, w.z + f[1] * reach) : groundOK(w.x + f[0] * reach, w.z + f[1] * reach, 0.1)) return f; } return null; };
   const busy = () => !!arms && (arms.meet || arms.turn || arms.c.phase !== 'held');
   function lift(set, big = false) {
+    noTea();
     if (arms || !pet.on || pet.bed || pet.nap || w.seat || w.bed || w.floor === 'stair') return false; const d = [pet.x - w.x, pet.z - w.z], l = Math.hypot(...d) || 1, f = clearAhead(reachOf(set), l > 0.05 ? [d[0] / l, d[1] / l] : w.face); if (!f) { news.push('noRoom'); return false; }
     auto = null; cam.leave(); arms = { c: createCarry(set, { still: quiet, big }), meet: f, reach: reachOf(set), set }; return true;
   }
@@ -165,7 +178,10 @@ export function createRooms({ fov = 50 } = {}) {
   const R = {
     walker: w, pet, cam, get auto() { return auto; },
     /** In through the front door. with_: whether the little one comes too */
-    enter({ with_ = false, still = false, grown = false, carried: c = null, home = false } = {}) { arms = c ? { c } : null; news.length = 0; pet.arms = pet.bed = null; c?.calm(still); Object.assign(w, { x: 0, z: 2.75, y: 0, floor: 'ground', s: 0, face: [0, -1], speed: 0, gait: 'Walk', clip: 'Idle', rate: 1, loop: true, seat: null, bed: null, off: [0, 0] }); Object.assign(pet, { grown, on: with_, x: 0.35, z: 3.1, y: 0, face: [0, -1], speed: 0, bounce: 0, knit: 0, nap: 0 }); crumbs = []; auto = null; quiet = still; if (c && home) tuck(); cam.enter(w.x, w.y, w.z); },
+    enter({ with_ = false, still = false, grown = false, carried: c = null, home = false } = {}) { arms = c ? { c } : null; news.length = 0; pet.arms = pet.bed = null; c?.calm(still); Object.assign(w, { x: 0, z: 2.75, y: 0, floor: 'ground', s: 0, face: [0, -1], speed: 0, gait: 'Walk', clip: 'Idle', rate: 1, loop: true, seat: null, bed: null, off: [0, 0] }); Object.assign(pet, { grown, on: with_, x: 0.35, z: 3.1, y: 0, face: [0, -1], speed: 0, bounce: 0, knit: 0, nap: 0 }); crumbs = []; auto = tea = null; quiet = still; if (c && home) tuck(); cam.enter(w.x, w.y, w.z); },
+    /** The tea you're making, or null. */ get tea() { return tea; }, /** Puts it out of mind, wherever it had got to */ noTea,
+    /** A little more in the cup, from a finger on it. amount: 1 is the whole of it */
+    pour(amount) { if (tea?.step === 'pour' && !tea.by && amount > 0) tea.poured = Math.min(1, tea.poured + amount); },
     calm(on) { quiet = on; arms?.c.calm(on); },
     /** What's in your arms (carrying.js), once it's settled there. Null for empty hands */ get carrying() { return busy() ? null : arms?.c || null; }, get arms() { return arms; },
     /** set: how this one's carried. It comes over, and up it goes */ lift, get canLift() { return !arms && pet.on && !pet.bed && !pet.nap && !w.seat && !w.bed && w.floor !== 'stair'; },
@@ -201,7 +217,7 @@ export function createRooms({ fov = 50 } = {}) {
       } else { w.speed = 0; w.gait = 'Walk'; w.clip = 'Idle'; w.rate = 1; }
       if (!w.seat && !w.bed) { const y = w.floor === 'loft' ? L.deck : w.floor === 'stair' ? STAIRS.at(w.s).y : 0; w.y += (y - w.y) * Math.min(1, dt * 14); }
       if (inWash(w.x, w.z) && w.floor === 'ground') cam.look('washroom'); else if (cam.nook === 'washroom' && dir) cam.leave();
-      follow(dt); view = cam.step(dt, w, shape, quiet); return R.frame();
+      steep(dt); follow(dt); view = cam.step(dt, w, shape, quiet); return R.frame();
     },
     reframe(dt, aspect) {
       view = cam.step(dt, w, aspect, quiet);
@@ -213,19 +229,22 @@ export function createRooms({ fov = 50 } = {}) {
       return { player: { pos: P ? P.pos : toWorld(w.x, w.y, w.z), quat: P ? P.quat : basisQuat(F.u, turned(...F_)), clip: P ? P.clip : w.clip, rate: P ? 1.25 : w.rate, loop: P ? P.clip !== 'Sit' : w.loop, floor: w.floor, lying: P ? P.lie : 0, carry: arms && !arms.meet ? arms.c : null, lids: b ? ended * (b.out ? (b.shut ??= part(b.wasT ?? BED.asleep, ...BED.lids)) : part(t, ...BED.lids)) : 0 },
         bed: b ? { quilt: b.out ? ended * b.was : part(t, ...BED.quilt), settled: !b.out && t >= BED.asleep, breath: quiet ? 0 : Math.sin(t * 1.5) } : null,
         pet: pet.on ? { pos: pet.arms ? pet.arms.pos : toWorld(pet.x, pet.y + pet.bounce, pet.z), quat: pet.arms ? pet.arms.quat : basisQuat(F.u, turned(...G)), carried: pet.arms ? arms.c : null, bed: !!pet.bed, moving: pet.speed > 0.05, speed: pet.speed, bounce: pet.bounce, nap: pet.nap } : null,
-        camera: { pos: toWorld(...view.pos), target: toWorld(...view.target), up: F.u, fov: view.fov }, roof: view.roof, washroom: cam.nook === 'washroom' || Math.hypot(w.x - WASH_DOOR[0], w.z - WASH_DOOR[1]) < 0.95 && w.floor === 'ground', ajar: w.floor === 'ground' && near(DOOR, 0.9), action: R.action() };
+        camera: { pos: toWorld(...view.pos), target: toWorld(...view.target), up: F.u, fov: view.fov }, roof: view.roof, washroom: cam.nook === 'washroom' || Math.hypot(w.x - WASH_DOOR[0], w.z - WASH_DOOR[1]) < 0.95 && w.floor === 'ground', ajar: w.floor === 'ground' && near(DOOR, 0.9), action: R.action(), also: R.also(), tea: tea && { step: tea.step, poured: tea.poured, by: tea.by, cup: toWorld(...TEA.cup) } };
     },
     action() {
       if (arms) { if (busy() || auto) return null; if (near(DOOR, 0.75)) return { id: 'room:out', label: 'Go outside' }; return arms.c.asleep || Math.hypot(w.x - COT.at[0], w.z - COT.at[1]) < COT.near ? { id: 'room:tuck', label: 'Tuck it in' } : { id: 'room:down', label: 'Put down' }; }
       if (pet.bed && pet.bed.out == null && pet.nap === 1 && !w.seat && !w.bed && !auto && !cam.nook && w.floor === 'ground' && Math.hypot(w.x - COT.at[0], w.z - COT.at[1]) < COT.near) return { id: 'room:wake', label: 'Wake it gently' };
-      if (w.bed) return w.bed.out || w.bed.t < BED.asleep ? null : { id: 'room:up', label: 'Get up' }; if (w.seat) return { id: 'room:stand', label: 'Stand up' }; if (auto) return null; if (cam.nook && cam.nook !== 'washroom') return { id: 'nook:', label: 'Step back' };
+      if (w.bed) return w.bed.out || w.bed.t < BED.asleep ? null : { id: 'room:up', label: 'Get up' }; if (w.seat) return { id: 'room:stand', label: 'Stand up' }; if (tea?.step === 'walk') return BACK; if (auto) return null; if (tea?.step === 'pour') return tea.by ? BACK : { id: 'room:pour', label: 'Pour it for me' }; if (canBrew()) return { id: 'room:tea', label: tea ? 'Make tea again' : 'Make tea' }; if (cam.nook && cam.nook !== 'washroom') return BACK;
       if (w.floor === 'loft') return near(STAIRS.top, 0.5) ? { id: 'room:stairs', label: 'Go downstairs' } : { id: 'room:bed', label: 'Go to bed' }; if (w.floor === 'stair') return null;
       if (near(DOOR, 0.75)) return { id: 'room:out', label: 'Go outside' }; if (near(STAIRS.foot, 0.8)) return { id: 'room:stairs', label: 'Go up to the loft' };
       const c = chairs.findIndex(c => near(c.front, 0.55)); if (c >= 0) return { id: 'room:sit' + c, label: 'Sit by the fire' };
       const s = SPOTS.filter(s => near(s.at, s.near)).sort((a, b) => Math.hypot(w.x - a.at[0], w.z - a.at[1]) - Math.hypot(w.x - b.at[0], w.z - b.at[1]))[0]; return s ? { id: s.id, label: s.label } : null;
     },
+    /** The way back, whenever the first button is taken up by the tea */
+    also() { const a = R.action(); return a && ['room:tea', 'room:pour'].includes(a.id) ? BACK : null; },
     /** Does it. 'out' comes back for the page to see to */
     act(id) {
+      if (id === 'room:tea') { brew(); return null; } if (id === 'room:pour') { if (tea?.step === 'pour') tea.by = true; return null; } noTea();
       if (id === 'room:tuck') { if (arms && !busy()) tuck(); return null; } if (id === 'room:down') { if (arms && !busy()) down(); return null; } if (id === 'room:wake') { wake(); return null; } if (id === 'room:pet') return 'pet';
       if (arms && id !== 'room:out' && !id.startsWith('nook:')) { if (!busy()) news.push('full'); return null; }
       if (w.seat && id !== 'room:stand' && !id.startsWith('nook:')) return null;      // only "Stand up" gets you up
@@ -236,13 +255,13 @@ export function createRooms({ fov = 50 } = {}) {
     targets: () => w.bed ? [] : [...(pet.on && !arms && !pet.nap && !pet.bed ? [{ id: 'room:pet', centre: toWorld(pet.x, pet.y + 0.2, pet.z), radius: 0.26 }] : []), ...(w.floor === 'loft' ? [{ id: 'room:bed', centre: toWorld(B.at[0], L.deck + 0.45, B.at[2]), radius: 0.6 }] : []), { id: 'room:out', centre: toWorld(0, 1.0, 3.6), radius: 0.35 }, ...chairs.map((c, i) => ({ id: 'room:sit' + i, centre: toWorld(c.x, 0.5, c.z), radius: 0.36 })), { id: 'room:stairs', centre: toWorld(2.95, 1.0, 0.35), radius: 0.55 }],
     /** ray: { o, d } in the world. Walks to the board under a tap, on whichever floor it lands on */
     tapFloor(ray) {
-      if (w.bed || w.seat || busy()) return false;
+      if (w.bed || w.seat || busy()) return false; noTea();
       const o = v.sub(ray.o, F.o), h = v.dot(o, F.u) - PLAN.up, dn = v.dot(ray.d, F.u); if (dn > -1e-3) return false; const hit = y => { const t = (y - h) / dn, p = v.add(o, v.mul(ray.d, t)); return [v.dot(p, F.r), v.dot(p, F.f)]; };
       const a = hit(L.deck); if (h > L.deck && !arms && a[1] < L.edge && Math.hypot(...a) < 3.3) { go(...a, 'loft'); cam.leave(); return true; } const b = hit(0); if (Math.hypot(...b) > 3.7) return false; go(...b, 'ground'); cam.leave(); return true;
     },
     /** ray: the double tap's. Glides to the bookmark of what's under it, or back out */
-    tapTwice(ray) { if (w.bed) return; if (cam.nook) { cam.leave(); return; } let best = null, bt = Infinity; for (const [id, p, r] of PROPS) { const oc = v.sub(toWorld(...p), ray.o), t = v.dot(oc, ray.d); if (t > 0 && t < bt && Math.sqrt(Math.max(0, v.dot(oc, oc) - t * t)) < r) { bt = t; best = id; } } if (best) { auto = null; cam.look(best); } },
-    stop() { auto = null; }, leaving: false, NOOKS,
+    tapTwice(ray) { if (w.bed) return; noTea(); if (cam.nook) { cam.leave(); return; } let best = null, bt = Infinity; for (const [id, p, r] of PROPS) { const oc = v.sub(toWorld(...p), ray.o), t = v.dot(oc, ray.d); if (t > 0 && t < bt && Math.sqrt(Math.max(0, v.dot(oc, oc) - t * t)) < r) { bt = t; best = id; } } if (best) { auto = null; cam.look(best); } },
+    stop() { noTea(); auto = null; }, leaving: false, NOOKS,
   };
   return R;
 }

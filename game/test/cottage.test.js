@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { cottagePack } from '../src/look/cottagePack.js';
 import { readPack } from '../src/look/pack.js';
 import { BULBS } from '../src/core/world.js';
+import { TEA } from '../src/core/rooms.js';
 import { STARS, BACK, HARDWARE, starAt } from '../src/look/doorStars.js';
 import { stamp } from '../tools/cottage-sources.mjs';
 import { ground, onSteps, standing, FLOOR, EDGE, PLAN } from '../src/core/cottageLot.js';
@@ -70,4 +71,14 @@ test('another pair’s stars never show through, and the packed file is left as 
   }
   p.emblem = A; for (const k of ['potStar', 'frontMetal', 'door']) assert.deepEqual(p.part(k, 0).colors, open().part(k, 0).colors, k);
   assert.equal(sum(bytes), was);
+});
+
+test('the last fittings are packed in, and the kettle and both cups are where tea expects them (3.3)', () => {
+  const p = open(); p.inside(readFileSync(new URL('cottage-inside.bin', HOME)));
+  // how many different points of a stuff fall in a box, with the ordinary cutaway view's pieces (the first two runs)
+  const count = (stuff, at, [wide, low, high], run = 1) => { const d = p.part('things-' + stuff), seen = new Set(), end = d.ends[run]; for (let i = 0; i < end; i++) { const k = d.indices[i] * 3, [x, y, z] = d.positions.subarray(k, k + 3); if (Math.hypot(x - at[0], z - at[1]) < wide && y > low && y < high) seen.add([x, y, z].join()); } return seen.size; };
+  const on = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, Math.cos(deg * Math.PI / 180) * r];
+  assert.ok(count('brass', [-0.20, -2.90], [0.14, 0.807, 1.2]) > 150, 'the kettle'); for (const x of [-1.82, -1.42]) assert.ok(count('glaze', [x, -1.12], [0.063, 0.739, 0.98]) > 90, 'a cup');
+  assert.ok(Math.hypot(TEA.cup[0] + 1.42, TEA.cup[2] + 1.12) < 0.001);
+  assert.ok(count('wood', [-0.49, -2.42], [0.16, 0.06, 0.45]) > 20, 'logs'); for (const a of [152, 208]) assert.ok(count('wood', on(a, 3.2), [0.5, 2.6, 2.95]) > 20, 'a shelf ' + a); assert.ok(count('wood', on(292, 3.35), [0.45, 1.45, 2.03]) > 20, 'the letter board');
 });

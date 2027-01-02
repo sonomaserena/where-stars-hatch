@@ -5,6 +5,7 @@ import { boundsFor, clipRanges } from './ranges.js';
 import { cottageHouse, COTTAGE_CLOTHS } from '../look/cottageHouse.js';
 import { cottagePack } from '../look/cottagePack.js';
 import { COTTAGE, COTTAGE_FRAME, RADIUS, BULBS, upright } from '../core/world.js';
+import { TEA } from '../core/rooms.js';
 import { INDOORS, halos } from '../look/storybookRig.js';
 import { PLAN, FLOOR } from '../core/cottageLot.js';
 import { v, basisQuat } from '../core/math.js';
@@ -38,6 +39,13 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
     const f = v.norm(v.sub(face, v.mul(up, v.dot(face, up)))), y = COTTAGE.local(p)[2]; return { at: [x, y - PLAN.up, z], turn: basisQuat(local(up), local(f)) };
   };
   async function container(bytes) { const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' })), asset = new pc.Asset('starpost', 'container', { url, filename: 'starpost.glb' }); app.assets.add(asset); await new Promise((ok, no) => { asset.ready(ok); asset.on('error', no); app.assets.load(asset); }); URL.revokeObjectURL(url); return asset.resource; }
+  // steam off the kettle's spout and the nearest cup, in the same soft puffs as the chimney's smoke. Made the first time there's tea, and not drawn at any other time
+  const STEAM = [[TEA.spout, 0.19, 0.50], [[TEA.cup[0], TEA.cup[1] + 0.02, TEA.cup[2]], 0.16, 0.44]], EACH = 6; let steam = null, warm = [0, 0];
+  function steep(tea, dt, quiet) {
+    if (!tea && !steam?.enabled) return; if (tea && !steam) { steam = new pc.Entity('steam'); const m = house.parts.breath.clone(); m.emissive = new pc.Color(1, 0.97, 0.93); m.update(); for (let i = 0; i < STEAM.length * EACH; i++) { const e = new pc.Entity('steam puff'); e.addComponent('render', { type: 'plane', material: m, castShadows: false, receiveShadows: false, layers: [room.id] }); steam.addChild(e); } steam.t = 0; plot.addChild(steam); }
+    steam.enabled = !!tea; if (!tea) { warm = [0, 0]; return; } const want = tea.step === 'walk' ? [0, 0] : [1, tea.poured]; warm = warm.map((x, i) => quiet ? want[i] : x + Math.max(-dt * 2, Math.min(dt * 2, want[i] - x))); if (!quiet) steam.t = (steam.t + dt / 2.6) % 1;
+    const q = camera.getRotation(); steam.children.forEach((e, n) => { const k = Math.floor(n / EACH), [at, wide, high] = STEAM[k], t = (steam.t + (n % EACH) / EACH + 0.1) % 1, size = wide * (0.6 + 1.2 * t); e.enabled = warm[k] > 0.01; if (!e.enabled) return; e.setLocalPosition(at[0] + 0.035 * t * Math.sin(5 * t + 2 * k), FLOOR + at[1] + high * t, at[2]); e.setLocalScale(size, size, size); e.setRotation(q); e.rotateLocal(90, 0, 0); e.render.meshInstances[0].setParameter('material_opacity', 3.4 * warm[k] * Math.min(1, t * 6) * (1 - t)); });
+  }
   return {
     /** files: [cottage.bin, the season's own bin, the Starpost's glb and its picture]. Built with a breath between the pieces, so a phone isn't held up mid-walk */
     async open([bytes, leaves, glb, jpg], when, emblem = null) {
@@ -57,7 +65,7 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
     /** The rooms, once. They're only drawn while somebody's inside, or a little of them past the open door */
     furnish: bytes => furnishing ||= (async () => { pack.inside(bytes); await breath(); for (const _ of house.indoors()) await breath(); inner = halos(pc, app, WARM.in.map(sited), [room.id]); })(), get furnished() { return !!house?.furnished; },
     /** within: shut up, with the camera inside, for getting dressed. hour: one of the plan's states. stage: null outdoors, or { roof: how much of it is there, 0 to 1 }. washroom, cupboard, mailbox, ajar: what's open */
-    step(dt, { hour = 'day', bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, stage = null, within = false, glow = 0, quiet = false, bed = 0, breath = 0 }) {
+    step(dt, { hour = 'day', bare = false, waiting = false, mailbox = false, washroom = false, cupboard = false, ajar = false, stage = null, within = false, glow = 0, quiet = false, bed = 0, breath = 0, tea = null }) {
       if (!made) return;
       const c = camera.getPosition(), eye = [c.x, c.y, c.z], cam = camera.camera, fov = cam.horizontalFov ? 360 / Math.PI * Math.atan(Math.tan(cam.fov * Math.PI / 360) / cam.aspectRatio) : cam.fov, high = v.len(eye);
       const sight = Math.acos(Math.min(1, RADIUS / Math.max(RADIUS, high))) + Math.acos(RADIUS / (RADIUS + TOP)) + 5 / RADIUS, seen = !!stage || within || Math.acos(Math.min(1, v.dot(v.norm(eye), COTTAGE.n))) < sight; if (seen !== showing) { showing = seen; plot.enabled = seen; } if (!seen) return;
@@ -65,7 +73,7 @@ export function cottageStudio(app, camera, pc, cloth, { layer, shade, room, air 
       house.fade(stage ? stage.roof : null); const next = Math.min(stage || within ? 1 : 3, weightAt(v.len(v.sub(eye, middle)), fov, level)); house.tuck(stage ? bed : 0, breath); if (next !== level) { level = next; house.weight(level); }
       if ((stage || within) && house.furnished) { const G = house.parts, e = hour === 'twilight' ? 1 : 0, [day, dusk] = INDOORS.hearth; G.hearth.light.intensity = day + (dusk - day) * e; G.hearth.light.color = GLOW; hang(G, e); G.fire.light.intensity = 1.5 + 0.5 * e; G.upstairs.light.intensity = 0.9 - 0.55 * e; G.fire.light.range = 3.2 + 1.3 * e; }      // the fire does more of the work once you're in
       else if (hung) hang(house.parts, 0);
-      outer?.set(stage || within ? 0 : glow); inner?.set(stage || within ? 0.55 + 0.45 * glow : 0); house.step(dt, camera, false, quiet);
+      outer?.set(stage || within ? 0 : glow); inner?.set(stage || within ? 0.55 + 0.45 * glow : 0); house.step(dt, camera, false, quiet); steep(stage && house.furnished ? tea : null, dt, quiet);
     },
     /** the lamps the little one's coat catches indoors */
     lamps: [[0, 1.0, -2.2], PLAN.spec.glows.lamp].map(([x, y, z]) => place(F, x, FLOOR + y, z)),

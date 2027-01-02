@@ -4,6 +4,26 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+## 3.3 — Tea at home and the last fittings
+
+**To try · Checkpoint B, January 2, 2027.** From main `35d3261c` on `claude/happy-curie-qrjazd` ([packet](../design/build-packets/3.2-3.3-finishing-the-cottage.md), [D-210](../design/decisions.md#d-210--tea-at-home-and-the-cottages-last-fittings)). Private deployment: pending.
+
+**Try it.** Test room → **Test tea at home** opens a fresh pretend garden inside the cottage with the panel shut: pour it yourself, the easy pour, changing your mind and going up to bed, less motion, then the new things one at a time. Again and Next check are on the card. Places → Making tea keeps the same five for later.
+
+**How.** `core/rooms.js` owns the cup: `tea` is `walk`, `pour` or `ready`, and one check each frame clears it if the kitchen view, your hands or your feet are busy with anything else. `also()` is the way back while the tea has the main button. `app/main.js` puts the ring over the cup and refuses tea during a fade, Photo or Look Closer. `render/cottage.js` makes the steam the first time it's needed and turns it off afterwards. The fittings are in `experiments/lookdev-room/cottage-things.js`, baked by `tools/bake-cottage.mjs`.
+
+**Fit.** The walkable floor is the same 1,830 of the map's 10 cm squares before and after, in the same places. Only one new thing stands on the floor, the basket, and it's on the slab where you couldn't walk. Repacking shifted the existing cloth by 2.2 mm at most and the brass by 0.04 mm.
+
+**Verification.** All tests pass, eight of them new. Hosted desktop Chromium with software drawing, at 390 × 664 and 664 × 390: the checklist by its own buttons, pouring by holding, letting go half-way and carrying on, the button, a tap on the ring, Photo opening mid-pour, stepping back, less motion, dusk, leaving and coming back. The kitchen view and the walk to bed were started by script rather than by double tap. No page errors, and nothing new fetched after the room was open. The steam is at most 12 extra pieces to draw while there's tea, and none otherwise. Single page 15,333,849 bytes, 1,443,367 free; it has no packed cottage.
+
+**Limits.** Not heard or felt on a phone yet. Software drawing was too slow to judge how the steam moves. VoiceOver wasn't run, though the ring and both buttons are ordinary labelled buttons. The reading-wall shelf is outstanding (D-210).
+
+### Build learning
+
+- **Choice:** the steam was drawn three times over before it could be seen. The chimney's own strength vanished against cream and honey. **Next use:** judge a quiet cue at phone size against the colours behind it.
+- **Evidence:** a planned place on the front arc of the wall can't be seen indoors, because that wall comes away. **Next use:** check a fitting's angle against the cutaway before measuring anything else.
+- **Evidence:** a test view of one object can be blocked by the player. **Next use:** put the player somewhere known first.
+
 ## 3.2 — The pair's two stars
 
 **Done · Checkpoint A accepted, January 2, 2027 (Pacific).** From main `e5a2df51` on `claude/wizardly-fermat-pdljvq` ([packet](../design/build-packets/3.2-3.3-finishing-the-cottage.md), [D-209](../design/decisions.md#d-209--the-two-stars-on-the-door)). Privately deployed at `963aa6ef` (build `game-5043a70fcc`; [run 53304573833](https://github.com/sonomaserena/where-stars-hatch/actions/runs/53304573833) passed tests, build, deploy and privacy gate). Serena reported: “Checkpoint A is approved and I did the checklist in test room and it can be cleared.” Her iPhone approval closes 3.2. Full branch history integrated on main; no Checkpoint B (3.3) work started.

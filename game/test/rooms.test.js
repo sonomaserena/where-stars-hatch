@@ -1,7 +1,8 @@
 // Living in the cottage (D-134): where you can walk, the stairs, the chairs, the little one coming too, and the way out
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRooms, toWorld, groundOK, loftOK, route, DOOR, STAIRS, SPOTS, BEDSIDE, BED } from '../src/core/rooms.js';
+import { createRooms, toWorld, groundOK, loftOK, route, DOOR, STAIRS, SPOTS, BEDSIDE, BED, TEA } from '../src/core/rooms.js';
+import { PLAN } from '../src/core/cottagePlan.js';
 import { createGame } from '../src/core/game.js';
 import { cleanChoices, tryoutGarden } from '../src/core/tryout.js';
 
@@ -89,4 +90,49 @@ test('framing a held moment moves only the cottage camera and obeys the tripod',
   r.cam.hold(true); r.cam.turn(-2,.1);
   assert.deepEqual(r.reframe(.1,.5),camera);
   assert.deepEqual([r.walker,r.pet],before);
+});
+
+// ---------- tea (3.3) ----------
+const KITCHEN = SPOTS.find(s => s.id === 'nook:kitchen').at, atKitchen = (o = {}) => { const r = inside(o); Object.assign(r.walker, { x: KITCHEN[0], z: KITCHEN[1] }); r.act('nook:kitchen'); step(r, 0.2); return r; };
+const look = r => { const f = r.frame(); return [f.action?.id, f.also?.id, r.tea?.step]; };
+
+test('tea: from the kitchen you can make it, pour it yourself, and step back at every moment', () => {
+  const r = atKitchen(), spot = [r.walker.x, r.walker.z]; assert.deepEqual(look(r), ['room:tea', 'nook:', undefined]);
+  r.act('room:tea'); step(r, 0.1); assert.deepEqual(look(r), ['room:pour', 'nook:', 'pour']);
+  r.pour(0.4); step(r, 3); assert.equal(r.tea.poured, 0.4, 'a pause waits for you'); r.pour(-1); r.pour(0.7); const f = step(r, 0.1); assert.equal(r.tea.step, 'ready'); assert.equal(f.tea.poured, 1); assert.deepEqual(look(r), ['room:tea', 'nook:', 'ready']);
+  assert.deepEqual([r.walker.x, r.walker.z], spot); assert.equal(r.cam.nook, 'kitchen'); r.act('nook:'); step(r, 0.1); assert.equal(r.tea, null); assert.equal(r.cam.nook, null);
+});
+
+test('tea: one tap pours the same cup, with less motion too, as often as you like, and with nobody along', () => {
+  for (const o of [{}, { still: true }, { with_: false }]) {
+    const r = atKitchen(o); for (let i = 0; i < 3; i++) { r.act('room:tea'); step(r, 0.1); r.act('room:pour'); r.act('room:pour'); const f = step(r, TEA.long + 0.2); assert.deepEqual([r.tea.step, f.tea.poured], ['ready', 1]); assert.equal(r.action().label, 'Make tea again'); }
+  }
+});
+
+test('tea: looked at from across the room, you walk to the table first and pour nothing on the way', () => {
+  const r = inside(); r.act('nook:kitchen'); r.act('room:tea'); step(r, 0.3); assert.deepEqual(look(r), ['nook:', undefined, 'walk']); r.pour(1); r.act('room:pour'); step(r, 0.2); assert.equal(r.tea.step, 'walk'); assert.equal(r.tea.poured, 0);
+  step(r, 8); assert.equal(r.tea.step, 'pour'); assert.ok(Math.hypot(r.walker.x - KITCHEN[0], r.walker.z - KITCHEN[1]) < 0.2); assert.equal(r.tea.poured, 0); const d = [TEA.cup[0] - r.walker.x, TEA.cup[2] - r.walker.z], l = Math.hypot(...d); assert.ok((d[0] * r.walker.face[0] + d[1] * r.walker.face[1]) / l > 0.99, 'facing the cup');
+});
+
+test('tea: stepping back, walking off, or anything else you do ends it, and no pour turns up later', () => {
+  const down = { o: toWorld(-0.3, 3, 1.2), d: toWorld(-0.3, 2, 1.2).map((x, i) => x - toWorld(-0.3, 3, 1.2)[i]) };
+  const ways = { back: r => r.act('nook:'), stick: r => r.update(1 / 30, { x: 0.6, y: -0.6 }, 1.4), floor: r => r.tapFloor(down), twice: r => r.tapTwice(down), chair: r => r.act('room:sit1'), stairs: r => r.act('room:stairs'), bed: r => r.act('room:bed'), pet: r => r.act('room:pet'), turned: r => r.cam.turn(0.2, 0), away: r => r.stop(), again: r => r.enter({ with_: true }) };
+  for (const [name, end] of Object.entries(ways)) for (const when of ['walk', 'pour', 'by', 'ready']) {
+    const r = when === 'walk' ? inside() : atKitchen(); if (when === 'walk') r.act('nook:kitchen'); r.act('room:tea'); step(r, 0.2); if (when === 'by' || when === 'ready') r.act('room:pour'); step(r, when === 'ready' ? 2 : 0.3); assert.ok(r.tea, name + when);
+    end(r); step(r, 0.1); assert.equal(r.tea, null, `${name} while it's ${when}`); for (let i = 0; i < 60; i++) { r.pour(0.1); r.act('room:pour'); step(r, 0.1); assert.equal(r.tea, null, name); }
+  }
+});
+
+test('tea: not with your arms full, on the stairs, in a chair or in bed, and the little one’s button and the way out still work', () => {
+  const r = inside(); r.act('room:sit1'); step(r, 12); r.cam.look('kitchen'); r.act('room:tea'); assert.equal(r.tea, null); assert.equal(r.action().id, 'room:stand');
+  const b = inside(); b.act('room:bed'); step(b, 14); b.cam.look('kitchen'); b.act('room:tea'); assert.equal(b.tea, null); assert.equal(b.action().id, 'room:up');
+  const s = inside(); s.act('room:stairs'); while (s.walker.floor !== 'stair') step(s, 0.1); s.cam.look('kitchen'); s.act('room:tea'); assert.equal(s.tea, null);
+  const k = atKitchen(); k.act('room:tea'); step(k, 0.2); assert.equal(k.act('room:pet'), 'pet'); assert.equal(k.tea, null); assert.ok(k.targets().some(t => t.id === 'room:pet'));
+  const u = inside(); u.act('room:stairs'); step(u, 20); u.cam.look('kitchen'); u.act('room:tea'); step(u, 20); assert.equal(u.tea.step, 'pour', 'from the loft you come down first'); assert.equal(u.walker.floor, 'ground');
+});
+
+test('the last fittings take no floor: the walkable boards, the stairs and the loft lane are as they were (3.3)', () => {
+  const basket = PLAN.stands.filter(s => s.what === 'logBasket'); assert.equal(basket.length, 1); const [x, , z] = basket[0].at;
+  for (let a = 0; a < 6.28; a += 0.1) for (let r = 0; r <= 0.14 + 0.13; r += 0.03) { const p = [x + Math.sin(a) * r, z + Math.cos(a) * r]; if (groundOK(...p)) assert.fail('inside the basket: ' + p); }
+  let n = 0; for (let i = -35; i <= 35; i++) for (let j = -35; j <= 35; j++) if (groundOK(i / 10, j / 10)) n++; assert.equal(n, 1830); assert.ok(loftOK(0, -1.28) && loftOK(0, -0.92));
 });

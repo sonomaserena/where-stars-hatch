@@ -31,7 +31,7 @@ import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, holdRingMesh, pathMarkMesh, hatchlingParts, frogParts, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, twigMesh, strapButtonMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { dockInView, rodAt, rodMeshes, corkAt, REST_ARMS, ROD, BUTTON_AT } from '../core/angler.js';
-import { JOURNAL, BOND, GROWTH, CARRYING, RESTING, BRUSHING, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
+import { JOURNAL, BOND, GROWTH, CARRYING, TEA_TEXT, RESTING, BRUSHING, ANGLER, GARDENER, JUNIPER, BUTTON, BIRDSONG, EVENING_END, YOU as PLAYER } from '../core/content.js';
 import { graphicsLog } from '../platform/graphics-log.js';
 import { createPace } from '../core/pace.js';
 import { wardrobe } from '../render/player-outfit.js';
@@ -46,7 +46,7 @@ import { LENS, rings, around, studio, studioFocus } from '../core/lens.js';
 import { clockText, season, moonTonight } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { redye } from '../render/felt-skin.js';
-import { createRooms } from '../core/rooms.js';
+import { createRooms, TEA } from '../core/rooms.js';
 import { unpackCarrying } from '../core/carry-clips.js';
 import { brushPlay } from './brush-play.js';
 import { PILLOW } from '../core/resting.js';
@@ -571,7 +571,7 @@ const groveReady = later(Promise.resolve(), ['grove-' + SEASON]);
 // her hat for the season
 const hatReady = later(first, [HER.FILE + '-hat-' + SEASON]).then(l => l?.[0]);
 const nearFull = moonTonight(visitDate).lit >= 0.995;
-const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => HOST === 'web' && TRY?.tea === 'quiet' || (garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 function makeProps() {
   const H = hatchlingParts(), F = frogParts();
@@ -865,6 +865,9 @@ function swingDoor(asked, dt) {
   if (asked && !S.shutting && h.swing > 0.99 && (S.held += dt) > 1.8) S.shutting = true;
   if (S.shutting && h.swing < 0.01) Object.assign(S, { now: 0, shown: asked, held: 0, shutting: false });
 }
+// Tea at home (3.3): where that's got to. Asked for again, the Test room takes you to the kitchen, or to one of the new things
+const teaState = () => ({ here: indoors && !moving, nook: rooms.cam.nook, step: rooms.tea?.step, poured: rooms.tea?.poured, floor: rooms.walker.floor, bed: !!rooms.walker.bed, away: far?.up || spot.open || photo?.on || moving });
+function seeTea(ask) { if (!ask || !indoors || moving) return; rooms.stop(); if (ask === 'kitchen') rooms.act('nook:kitchen'); else if (ask.fit) { rooms.enter({ with_: rooms.pet.on, still: reduced(), grown: garden.hatched?.stage === 'budling' }); rooms.cam.look('fitting', ask); } else rooms.cam.leave(); }
 const doorSwing = () => swinging.now && !swinging.shutting ? 'arrival' : '';
 function togetherState() {
   const r = game.resting, mind = game.brushing?.mind, m = mind?.moth;
@@ -898,6 +901,7 @@ function step(dt) {
   clock += dt;
   if (HOST === 'web' && TRY?.carry) { const a = indoors ? rooms.arms : game.carrying, c = a?.c; liveDrawer?.carrying({ phase: !a ? game.player.auto?.then === 'carry' ? 'walkup' : '' : a.meet ? 'meet' : c.phase, t: c?.t, walking: c?.walking, drowse: c?.drowse, asleep: c?.asleep, auto: indoors ? !!rooms.auto : !!game.player.auto && game.player.auto.then !== 'ground', indoors, nap: indoors && !a && !!rooms.pet.bed, away: far?.up || spot.open || photo?.on }); }
   if (HOST === 'web' && TRY && liveDrawer) swingDoor(liveDrawer.door(TRY.door ? doorState() : {}), dt);
+  if (HOST === 'web' && TRY) seeTea(liveDrawer?.tea?.(TRY.tea ? teaState() : null));
   liveDrawer?.watch(game.trial, indoors || far?.up || spot.open);
   if (TEST_ROOM) liveDrawer?.controls?.(tried, { walking: game.player.auto?.then === 'ground', onJetty: !indoors && onWalkway(game.player.w.n), away: far?.up || spot.open || veils.some(el => !el.hidden) });
   restStick();
@@ -1095,7 +1099,7 @@ function draw(f, dt = 1 / 60) {
   if (!indoors) { P.waymarks?.step(dt, reduced()); if (P.moonGarden) { moonGardenTry(dt); P.moonGarden.step(dt, { late: f.sky.glow > 1.08, quiet: reduced() }); } }
   // The flared skirt sits proud of the quilt over her knees. Allow room only for this cut.
   const quilt = indoors ? (room.bed?.quilt || 0) * (['golden-pinafore', 'embroidered-cardigan'].includes(P.player?.dressed) ? 1.22 : 1) : 0;
-  P.cottage?.step(dt, { hour: HOST === 'web' && doorSwing() || TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: quilt, breath: indoors ? room.bed?.breath || 0 : 0, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
+  P.cottage?.step(dt, { hour: HOST === 'web' && doorSwing() || TRY?.house || (f.sky.glow > 0.8 ? 'twilight' : 'day'), waiting: !!TRY?.mailbox, mailbox: TRY?.mailbox === 'open', cupboard: TRY?.cupboard === 'open', glow: f.sky.glow > 0.3 ? Math.min(1, f.sky.glow) : 0.25, stage: indoors ? { roof: room.roof } : null, bed: quilt, breath: indoors ? room.bed?.breath || 0 : 0, tea: indoors ? room.tea : null, washroom: indoors && room.washroom, ajar: indoors ? room.ajar : f.action?.id === 'door' && game.rooms.open, quiet: reduced() });
   const s = f.sky; if (!indoors) P.nest?.step(dt, { ...f.nest, tilt: f.telescope.tilt, glow: s.glow, damp: f.weather?.damp || 0, quiet: reduced() });
   if (f.weather) R.weather.step(dt, { ...f.weather, eye: c.pos, cold: SEASON === 'winter', still: reduced() });
   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
@@ -1133,6 +1137,14 @@ function actionButton(a) {
   if (a) { $('action').textContent = a.label; $('action').dataset.id = a.id; }
 }
 
+// the tea's second button, and the ring over the cup: hold it to pour, or tap it and it pours by itself
+let pouring = 0, held = 0, teaStep = '';
+function teaButtons(f) {
+  const a = f?.also, t = f?.tea, on = !!t && t.step === 'pour', el = $('pour'), b = $('also'); if (b.hidden !== !a) { b.hidden = !a; if (a) b.textContent = a.label; }
+  if (teaStep !== (t?.step || '')) { teaStep = t?.step || ''; if (TEA_TEXT[teaStep]) showCaption(TEA_TEXT[teaStep]); }
+  const q = on && project(f.camera, f.camera.fov || R.wide, R.aspect, t.cup); if (el.hidden === !!q) el.hidden = !q; if (!q) { pouring = 0; return; }
+  const W = $('game').clientWidth, H = $('game').clientHeight; el.style.transform = `translate(${Math.round(Math.max(50, Math.min(W - 50, q[0] * W)))}px,${Math.round(Math.max(50, Math.min(H - 50, q[1] * H)))}px)`; el.style.setProperty('--poured', t.poured.toFixed(3));
+}
 // ---------- events from the game: cards, captions, sounds, saves ----------
 let hintCard = null, captionTimer = 0;
 function handleEvents() {
@@ -1820,7 +1832,7 @@ async function enterCottage({ with: together = true, carried = null, home = fals
 }
 async function leaveCottage() {
   if (HOST === 'web' && rug) closeCloser();
-  if (moving || !indoors) return; moving = true; dropStick();
+  if (moving || !indoors) return; moving = true; dropStick(); rooms.noTea(); teaButtons(null);
   ordinary?.leave();
   $('fade').classList.add('full', 'warm'); await blink(reduced() ? 30 : 260);
   indoors = false; noGoodnight(); $('game').classList.remove('abed'); R.room.show(false); pace.fresh(); { const c = rooms.carrying, asleep = !!rooms.pet.bed; game.comeOut(rooms.pet.on, c); if (asleep) showCaption(CARRYING.along(garden.hatched.name)); } photo.hold(false);
@@ -1830,11 +1842,16 @@ async function leaveCottage() {
 }
 function roomAct(id) {
   if (HOST === 'web' && id === 'room:rug') return openRug();
+  if (/^room:(tea|pour)$/.test(id) && !teaTime()) return;
   const then = rooms.act(id); if (then === 'out') leaveCottage(); else if (then === 'pet') offerArms(); }
+// nothing else going on: no fade, no picture being taken, nobody looked at closely
+const teaTime = () => indoors && !moving && !photo?.on && !spot.open && !speech.open && !document.hidden && !$('fade').classList.contains('on');
 function roomStep(dt, inp) {
+  if (rooms.tea && !teaTime()) rooms.noTea(); if (pouring) { held += dt; if (held > 0.2) rooms.pour(dt / TEA.long); }
   room = rooms.update(dt, moving || $('fade').classList.contains('on') ? {} : inp, R.aspect); roomT += dt; if (rooms.leaving) { rooms.leaving = false; leaveCottage(); return; }
   for (const k of rooms.told()) { const n = garden.hatched.name; showCaption(k === 'noRoom' ? CARRYING.noRoom : k === 'up' ? CARRYING.up[garden.hatched.family](n) : CARRYING[k === 'asleep' ? 'asleepIn' : k](n)); }
   if (HOST === 'web' && !room.action && canSit()) room.action = {id:'room:rug', label:'Sit on the rug'};
+  if (room.also && !teaTime()) { room.action = room.also; room.also = null; } teaButtons(room);
   const B = room.bed, down = !!B && !rooms.walker.bed?.out; if (down !== abed) { abed = down; $('game').classList.toggle('abed', down); if (down) { dropStick(); photo.set(false); } else noGoodnight(); } if (B?.settled && $('goodnight').hidden && !moving) goodnight(game.bedtime());
   const o = lastFrame || game.frame, gone = { ...o.angler, show: false }, p = room.pet, t = roomT;
   draw({ ...o, player: { ...o.player, ...room.player, holding: null }, camera: room.camera, action: room.action, angler: gone, gardener: { ...o.gardener, show: false }, juniper: { ...o.juniper, show: false }, birdsong: { ...o.birdsong, show: false }, frog: { ...o.frog, visible: false, ripples: [] }, halos: o.halos.map(h => ({ ...h, size: 0 })), fireflies: [], treesChanged: false, marksChanged: false, weather: null,
@@ -2029,6 +2046,10 @@ function bindInput() {
   addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
   addEventListener('blur', () => keys.clear());
 
+  const ring = $('pour'); ring.setAttribute('aria-label', TEA_TEXT.ring); $('also').onclick = () => roomAct('nook:');
+  ring.onpointerdown = e => { if (pouring) return; pouring = 1; held = 0; ring.setPointerCapture(e.pointerId); };
+  ring.onpointerup = ring.onpointercancel = ring.onlostpointercapture = () => { pouring = 0; };
+  ring.onclick = e => { if (!e.detail || held <= 0.2) roomAct('room:pour'); };      // a tap, or the keyboard
   $('action').onclick = () => { const id = $('action').dataset.id;
     if (HOST === 'web' && (id==='play:roll' || id==='play:watch')) {
       if (offer) return joinPlay(offer);
@@ -2114,7 +2135,7 @@ function bindInput() {
     catch { const r = document.createRange(); r.selectNodeContents($('report')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it'; }
     setTimeout(() => { $('copy').textContent = speed ? 'Copy speed report' : 'Copy results'; }, 2500);
   };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (speed) interrupted = true; writeSave(); audio.suspend(); } else audio.resume(); stamp = 0; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { rooms.noTea(); pouring = 0; if (speed) interrupted = true; writeSave(); audio.suspend(); } else audio.resume(); stamp = 0; });
   addEventListener('pagehide', () => writeSave());
 }
 function showHabit() {
