@@ -35,7 +35,7 @@ Not field recordings: made with ElevenLabs on December 26, 2026 (D-141), and app
 
 ## nest-*.m4a (AUD-026, AUD-027, the Nest)
 
-Not field recordings: original sounds made with ElevenLabs `eleven_text_to_sound_v3` on January 2, 2027, from Serena's included credits (372 in all, no overage). They're what you hear through the wall when Mrs. Birdsong has you in (2.9, D-208). [`sounds.py`](../../experiments/nest-sounds/sounds.py) makes both from the takes, with the small room and the wall already in them. Another encoder may give other bytes, so update `game/build.mjs` after running it. Not yet heard by Serena.
+Not field recordings: original sounds made with ElevenLabs `eleven_text_to_sound_v3` on January 2, 2027, from Serena's included credits (372 in all, no overage). They're what you hear through the wall when Mrs. Birdsong has you in (2.9, D-208). [`sounds.py`](../../experiments/nest-sounds/sounds.py) makes both from the takes, with the small room and the wall already in them. Another encoder may give other bytes, so update `game/build.mjs` after running it. Serena approved both effects in the iPhone Test room on January 2, 2027.
 
 | File | For | What it is |
 | --- | --- | --- |

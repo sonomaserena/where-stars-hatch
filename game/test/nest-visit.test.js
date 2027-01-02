@@ -7,7 +7,7 @@ import { HILL, NEST, dist, OBSTACLES } from '../src/core/world.js';
 import { asksTonight, GAP, INSIDE } from '../src/core/nestVisit.js';
 import { BIRDSONG } from '../src/core/content.js';
 import { readFileSync } from 'node:fs';
-import { FEATURES } from '../src/core/live-tests.js';
+import { FEATURES, ACTIVE_FEATURES } from '../src/core/live-tests.js';
 import { CHOICES } from '../src/core/tryout.js';
 
 const NOW = Date.UTC(2026, 11, 8, 23), SPOT = [HILL.chair[0] + 0.4, HILL.chair[1] - 0.8];
@@ -108,6 +108,6 @@ test('only the hosted build carries them, and every sound a caption asks for is 
   const build = readFileSync(new URL('../build.mjs', import.meta.url), 'utf8'), audio = build.slice(build.indexOf('const AUDIO'), build.indexOf('} };', build.indexOf('const AUDIO'))), code = readFileSync(new URL('../src/platform/audio.js', import.meta.url), 'utf8');
   assert.deepEqual(NAMES, ['nest-kettle', 'nest-spoon']); for (const n of NAMES) { assert.ok(audio.includes(`'${n}': ['${n}-v1.m4a'`), n); assert.ok(code.match(/const CUES = (.*);/)[1].includes(`'${n}'`), n); }
 });
-test('there’s one short check for it in the Test room, and it’s the evening she asks you in', () => {
-  const f = FEATURES.find(f => f.id === 'nest-sounds'); assert.equal(f.steps.length, 1); assert.equal(f.start.nest, 'invite'); assert.ok(CHOICES.nest[1].some(([k]) => k === f.start.nest)); assert.equal(f.start.weather, '');
+test('the accepted sound checklist is retired, retaining its evening scenario', () => {
+  const f = FEATURES.find(f => f.id === 'nest-sounds'); assert.equal(f.retired, true); assert.ok(!ACTIVE_FEATURES.some(f => f.id === 'nest-sounds')); assert.equal(f.steps.length, 1); assert.equal(f.start.nest, 'invite'); assert.ok(CHOICES.nest[1].some(([k]) => k === f.start.nest)); assert.equal(f.start.weather, '');
 });

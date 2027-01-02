@@ -80,7 +80,7 @@ A shooting star, `eleven_text_to_sound_v3`, 6 seconds, three takes:
 
 ## Through the Nest's wall (D-208)
 
-Waiting for Serena's ear. While Mrs. Birdsong has you in, a kettle begins to simmer as its caption comes up, and a teaspoon goes round a cup about a second after her first murmur. Each is heard once, quiet, with the wall and a small room around it. Neither ever sounds under her voice: it's very soft, and the kettle is as low as it is. Both stop when you come out. AUD-026 and AUD-027; takes, levels and rights are in [the audio README](../assets/audio/README.md).
+Accepted by Serena on iPhone, January 2, 2027. While Mrs. Birdsong has you in, a kettle begins to simmer as its caption comes up, and a teaspoon goes round a cup about a second after her first murmur. Each is heard once, quiet, with the wall and a small room around it. Neither ever sounds under her voice: it's very soft, and the kettle is as low as it is. Both stop when you come out. AUD-026 and AUD-027; takes, levels and rights are in [the audio README](../assets/audio/README.md).
 
 ## The settling soundscape (D-183)
 

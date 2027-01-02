@@ -1599,7 +1599,7 @@ Serena confirmed the new doll in her private garden at `545c86c` and asked for p
 - **When she asks.** After dusk, once the telescope's been offered and she's back in her chair. She looks over at the Nest, and asks when you next talk to her. Never on the evening you meet, never when the little one is ready for its growing sleep, and then every third evening at most.
 - **Saying no costs nothing.** She stays in her chair, and you can bring it up again that evening.
 - **What you see.** She walks to the door and goes in, then you, then the little one. The curtain and the glow are all that shows. The door shuts, her boots go out on the step, and the view stays on the lit window for about 25 seconds, or until you say goodnight.
-- **What you hear.** Her own recorded voice, dulled by the wall. The kettle and the spoon are only written, because D-057 asks for real recordings and there aren't any yet.
+- **What you hear.** Her own recorded voice, dulled by the wall. At this original build, the kettle and spoon were only written; D-208 subsequently adds the approved sounds under D-191.
 - **She stays in afterwards,** with the window lit. You and the little one come out alone.
 - **The marmalade is only in the words.** Neither the sleeve nor the little one's face is painted.
 - **Mr. Birdsong stays unsolved.** One voice, no shadow, nobody else mentioned. A test keeps it that way.
@@ -1981,7 +1981,7 @@ Nothing is saved, so there is nothing to undo in anyone's garden.
 
 ## D-208 · What you hear through the Nest's wall
 
-**January 2, 2027. Made while building 2.9's kettle and spoon, for Serena to accept or change.** D-156 settled the visit, and left these two sounds to the captions alone.
+**January 2, 2027. Made while building 2.9's kettle and spoon, accepted by Serena on her iPhone the same day.** D-156 settled the visit, and left these two sounds to the captions alone.
 
 - **Once each, and never under her voice.** The kettle starts with its own caption and has gone before she murmurs. The spoon waits until the murmur is over.
 - **As quiet as she is.** Both peak level with her muffled murmur, about 6 dB softer than the walking tap Serena accepted. The first tap was turned down for being too loud, so these start low.
@@ -1989,3 +1989,5 @@ Nothing is saved, so there is nothing to undo in anyone's garden.
 - **Saying goodnight ends them,** over about half a second, and anything still to come never starts.
 
 Nothing is saved. To make either softer or louder, change its one number in `CUES`, `game/src/platform/audio.js`. To take them out again, remove `sound` from the two lines in `content.js`.
+
+**Founder acceptance, January 2, 2027:** Serena completed the listening checklist and approved both effects. Phase 2.9 is Done; no further phone measurements required. The separately recorded invitation/knitting timing fault remains a maintenance item, not a failed sound check.
