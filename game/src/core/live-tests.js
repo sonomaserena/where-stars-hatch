@@ -7,7 +7,7 @@ export const SPEED_CHECK = 'Start with a cool phone, Low Power Mode off and no r
 // Getting dressed (2.17). dress and older are what to do while you're dressing and on an older garden's title. steps come after, in the garden.
 const deep = { skin: 'deep', hair: 'crop', haircolour: 'natural-black', outfit: 'default', brow: 'thick', freckles: 'bridge', beautyMark: 'mouth' };
 export const FEATURES = typeof HOST === 'undefined' || HOST === 'web' ? [{
-  id:'pebble',title:'Pebble',tab:'Animals',
+  id:'pebble',title:'Pebble',tab:'Animals',retired:true,
   start:cleanChoices({...walkingPairs[0],place:'dock',evening:'first',weather:'dry',light:'afternoon',clock:'hold',pebble:'garden'}),
   steps:[
     {title:'Wait for the shy smile. Tap Again and roll it back outdoors.',patch:{pebble:'garden'},play:true},
